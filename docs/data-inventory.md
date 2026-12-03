@@ -78,6 +78,9 @@ Notes:
   stored).
 - Time taken is measured on the device from when the question appears; it is not linked to
   any device or browser details.
+- The parent dashboard and the weekly summary only **read** this data; they add no new
+  fields or tables. The weekly summary is worked out when needed (nickname, number of sessions,
+  minutes, topic titles) and is not stored.
 - Practice is not written to the audit log (it is ordinary learning activity, not a sensitive
   event).
 

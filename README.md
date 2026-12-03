@@ -96,6 +96,26 @@ topic yet."
   topic that needed practice, at most 50 XP a day (South African time). XP is only a number
   for now; it can never be bought, lost, or spent on anything but looks.
 
+## Parent dashboard (Stage 6)
+
+On `/account`, each child has a card: when they last practised, and this week's sessions, time
+and number of topics (weeks start Monday, South African time). Tapping the child opens their
+**progress page**:
+
+- **Worth practising together**: only topics the cautious mastery rule has flagged (several
+  answers over at least 2 sessions, mostly wrong), with a short explanation for the parent.
+- **Topics** by subject and term, labelled "Getting started", "Building confidence" or
+  "Strong" (never percentages). A topic only gets a label when every part the child has
+  practised has reached it.
+- **Recent activity**: the last 10 sessions ("7 of 10 right", or "Stopped after 4 questions").
+- **Edit profile or change PIN** (the edit page is now `/account/children/<id>/edit`).
+
+Time practised counts each answer for at most 3 minutes, so a phone left on a question does not
+add hours. A **weekly summary** (`weeklySummary` in `src/dashboard/dashboard.ts`) is built from
+the same data, ready for a weekly email once an email service is chosen; nothing extra is
+stored for it. Locally, the demo child Lindi has made-up practice history so there is
+something to see.
+
 ## Important settings
 
 `ALLOW_DRAFT_CONTENT` decides whether children can see curriculum content that no teacher has
@@ -126,7 +146,7 @@ that is already in the database.
 3. Child profiles and child login - **done**
 4. Curriculum browsing and admin review - **done**
 5. Practice loop - **done**
-6. Parent dashboard
+6. Parent dashboard - **done**
 7. Privacy features and hardening
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

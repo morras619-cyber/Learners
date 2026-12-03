@@ -74,8 +74,11 @@ test("add a child, set up the device, child logs in with PIN, lockout and PIN re
   // The parent logs in and resets the PIN, which unlocks it
   await logIn(page, email);
   await expect(page).toHaveURL(/\/account$/);
+  await expect(page.getByText(/Locked \(too many wrong PINs\)/)).toBeVisible();
   await page.getByRole("link", { name: /Ayanda/ }).click();
   await expect(page.getByText(/profile is locked/)).toBeVisible();
+  await page.getByRole("link", { name: "Set a new PIN" }).click();
+  await expect(page.getByText(/profile is locked/).filter({ visible: true })).toBeVisible();
   await page.getByLabel("PIN (4 numbers)").fill("1357");
   await page.getByLabel("Type the PIN again").fill("1357");
   await page.getByRole("button", { name: "Save new PIN" }).click();

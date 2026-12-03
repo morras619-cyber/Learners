@@ -4,10 +4,11 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Alert, Page, SecondaryButton } from "@/components/ui";
 import { getDb } from "@/db/client";
+import { familyOverview } from "@/dashboard/dashboard";
+import { formatLastActive, formatMinutes } from "@/dashboard/format";
 import { avatarFor } from "@/lib/avatars";
 import { listAccountConsents } from "@/lib/consent";
 import { listDevices } from "@/lib/family-device";
-import { listChildren } from "@/lib/learners";
 import { requireParent } from "@/lib/session";
 import { logoutAction, withdrawConsentAction } from "./actions";
 import { removeDeviceAction, setUpDeviceAction } from "./children/actions";
@@ -38,7 +39,7 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
   const parent = await requireParent();
   const db = getDb();
   const [children, devices, consents] = await Promise.all([
-    listChildren(db, parent.userId),
+    familyOverview(db, parent.userId),
     listDevices(db, parent.userId),
     listAccountConsents(db, parent.userId),
   ]);
@@ -59,30 +60,42 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-bold">Your children</h2>
         {children.length === 0 && <p className="text-base text-zinc-700">No children added yet.</p>}
-        <ul className="flex flex-col gap-2">
+        <ul className="flex flex-col gap-3">
           {children.map((c) => (
-            <li key={c.id}>
-              <Link
-                href={`/account/children/${c.id}`}
-                className="flex min-h-16 items-center gap-3 rounded-lg border-2 border-zinc-300 p-3 hover:bg-zinc-50"
-              >
+            <li key={c.id} className="flex flex-col gap-2 rounded-lg border-2 border-zinc-300 p-3">
+              <Link href={`/account/children/${c.id}`} className="flex min-h-14 items-center gap-3">
                 <span className="text-4xl" aria-hidden>
                   {avatarFor(c.avatarKey).emoji}
                 </span>
                 <span className="flex flex-col">
                   <strong className="text-lg">{c.nickname}</strong>
-                  <span className="text-sm text-zinc-700">
-                    Grade {c.gradeNumber}
-                    {c.pinLockedUntil &&
-                      c.pinLockedUntil > now &&
-                      " - locked (too many wrong PINs)"}
-                  </span>
+                  <span className="text-sm text-zinc-700">Grade {c.gradeNumber}</span>
                 </span>
-                <span className="ml-auto text-sm text-blue-700 underline">Edit</span>
+                <span className="ml-auto text-base font-semibold text-blue-700 underline">
+                  Progress
+                </span>
               </Link>
+              {c.locked && (
+                <p className="text-sm font-semibold text-red-800">
+                  Locked (too many wrong PINs). Open Progress to set a new PIN.
+                </p>
+              )}
+              <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
+                <dt className="text-zinc-700">Last active</dt>
+                <dd>{formatLastActive(c.lastActiveAt, now)}</dd>
+                <dt className="text-zinc-700">Sessions this week</dt>
+                <dd>{c.thisWeek.sessions}</dd>
+                <dt className="text-zinc-700">Time this week</dt>
+                <dd>{formatMinutes(c.thisWeek.minutes)}</dd>
+                <dt className="text-zinc-700">Topics this week</dt>
+                <dd>{c.thisWeek.topics}</dd>
+              </dl>
             </li>
           ))}
         </ul>
+        {children.length > 0 && (
+          <p className="text-xs text-zinc-600">Weeks start on Monday. Times are South African.</p>
+        )}
         <Link
           href="/account/children/new"
           className="flex min-h-12 items-center justify-center rounded-lg bg-blue-700 px-4 text-lg font-semibold text-white"

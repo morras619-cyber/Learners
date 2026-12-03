@@ -2,48 +2,177 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { Alert, Page } from "@/components/ui";
 import { getDb } from "@/db/client";
-import { ChildNotFoundError, getChild } from "@/lib/learners";
+import { childProgress } from "@/dashboard/dashboard";
+import { formatDay, formatTime } from "@/dashboard/format";
+import { avatarFor } from "@/lib/avatars";
+import { ChildNotFoundError } from "@/lib/learners";
 import { requireParent } from "@/lib/session";
-import { resetPinAction, updateChildAction } from "../actions";
-import { ChildForm, ResetPinForm } from "../ChildForm";
 
-export const metadata: Metadata = { title: "Child profile - Learners" };
+export const metadata: Metadata = { title: "Progress - Learners" };
 
-async function EditChild({ params }: { params: Promise<{ childId: string }> }) {
+const LEVEL_STYLES: Record<string, string> = {
+  getting_started: "bg-sky-100 text-sky-950",
+  building_confidence: "bg-violet-100 text-violet-950",
+  strong: "bg-green-100 text-green-950",
+};
+
+async function Progress({ params }: { params: Promise<{ childId: string }> }) {
   const parent = await requireParent();
   const { childId } = await params;
-  // Only this parent's own children can be opened; anything else is "not found".
-  const child = await getChild(getDb(), parent.userId, childId).catch((e) => {
+  // Only this parent's own children; anything else is "not found".
+  const p = await childProgress(getDb(), parent.userId, childId).catch((e) => {
     if (e instanceof ChildNotFoundError) notFound();
     throw e;
   });
-  const locked = child.pinLockedUntil && child.pinLockedUntil > new Date();
+  const now = new Date();
+  const { child } = p;
+  const locked = child.pinLockedUntil && child.pinLockedUntil > now;
+  const editHref = `/account/children/${child.id}/edit`;
+
   return (
     <>
-      <ChildForm action={updateChildAction.bind(null, child.id)} mode="edit" initial={child} />
+      {p.showsDraft && <PrototypeBanner />}
+      <div className="flex items-center gap-3">
+        <span className="text-5xl" aria-hidden>
+          {avatarFor(child.avatarKey).emoji}
+        </span>
+        <div>
+          <h2 className="text-2xl font-bold">{child.nickname}</h2>
+          <p className="text-base text-zinc-700">Grade {child.gradeNumber}</p>
+        </div>
+      </div>
+      {locked && (
+        <Alert kind="error">
+          {child.nickname}&apos;s profile is locked after too many wrong PINs.{" "}
+          <Link href={editHref} className="underline">
+            Set a new PIN
+          </Link>{" "}
+          to unlock it now, or wait 15 minutes.
+        </Alert>
+      )}
+
+      {p.suggestions.length > 0 && (
+        <section className="flex flex-col gap-2">
+          <h2 className="text-xl font-bold">Worth practising together</h2>
+          <ul className="flex flex-col gap-2">
+            {p.suggestions.map((s) => (
+              <li key={s.objectiveId} className="rounded-lg border-2 border-amber-300 p-3">
+                <p className="font-semibold">
+                  {s.topicTitle} <span className="font-normal text-zinc-700">({s.subject})</span>
+                </p>
+                <p className="text-base">{s.objectiveText}</p>
+                <p className="mt-1 text-sm text-zinc-700">
+                  {child.nickname} has answered {s.answers} questions on this over {s.sessions}{" "}
+                  practice sessions, and fewer than half of the recent ones were right. A few short
+                  sessions, or doing a couple together, usually helps. This is a pointer, not a test
+                  result.
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold">Change PIN</h2>
-        {locked && (
-          <Alert kind="error">
-            {child.nickname}&apos;s profile is locked after too many wrong PINs. Set a new PIN to
-            unlock it now, or wait 15 minutes.
-          </Alert>
+        <h2 className="text-xl font-bold">Topics</h2>
+        {p.subjects.length === 0 && (
+          <p className="text-base text-zinc-700">
+            {child.nickname} has not practised any topics yet.
+          </p>
         )}
-        <ResetPinForm action={resetPinAction.bind(null, child.id)} />
+        {p.subjects.map((s) => (
+          <div key={s.name} className="flex flex-col gap-2">
+            <h3 className="text-lg font-semibold">{s.name}</h3>
+            {s.terms.map((t) => (
+              <div key={t.number} className="flex flex-col gap-1">
+                <h4 className="text-base font-semibold text-zinc-700">Term {t.number}</h4>
+                <ul className="flex flex-col gap-1">
+                  {t.topics.map((topic) => (
+                    <li
+                      key={topic.id}
+                      className="flex items-center justify-between gap-2 rounded-lg border border-zinc-300 p-3"
+                    >
+                      <span className="text-base">{topic.title}</span>
+                      <span
+                        className={`shrink-0 rounded-full px-3 py-1 text-sm font-semibold ${LEVEL_STYLES[topic.level] ?? ""}`}
+                      >
+                        {topic.label}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        ))}
+        <details className="text-sm text-zinc-700">
+          <summary className="min-h-12 cursor-pointer py-3 font-semibold">
+            What do these labels mean?
+          </summary>
+          <ul className="flex list-disc flex-col gap-1 pl-6">
+            <li>
+              <strong>Getting started</strong>: has begun this topic. Early days.
+            </li>
+            <li>
+              <strong>Building confidence</strong>: getting at least half right over several
+              questions.
+            </li>
+            <li>
+              <strong>Strong</strong>: most answers right, over at least 2 separate sessions.
+            </li>
+          </ul>
+          <p className="mt-2">
+            A topic only moves up when every part {child.nickname} has practised gets there. Labels
+            are based on practice in this app only.
+          </p>
+        </details>
       </section>
+
+      <section className="flex flex-col gap-2">
+        <h2 className="text-xl font-bold">Recent activity</h2>
+        {p.recent.length === 0 && <p className="text-base text-zinc-700">Nothing yet.</p>}
+        <ul className="flex flex-col gap-1">
+          {p.recent.map((r) => (
+            <li key={r.id} className="rounded-lg border border-zinc-300 p-3 text-base">
+              <span className="text-sm text-zinc-700">
+                {formatDay(r.at, now)}, {formatTime(r.at)}
+              </span>
+              <br />
+              {r.topicTitle}
+              <br />
+              <span className="text-sm text-zinc-700">
+                {r.finished
+                  ? `${r.correct} of ${r.answered} right`
+                  : `Stopped after ${r.answered} question${r.answered === 1 ? "" : "s"}`}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <Link
+        href={editHref}
+        className="flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 text-lg font-semibold"
+      >
+        Edit profile or change PIN
+      </Link>
+      <p className="text-sm text-zinc-600">
+        Downloading or deleting {child.nickname}&apos;s data is added in the next build stage.
+      </p>
     </>
   );
 }
 
-export default function ChildPage({ params }: PageProps<"/account/children/[childId]">) {
+export default function ChildProgressPage({ params }: PageProps<"/account/children/[childId]">) {
   return (
-    <Page title="Child profile">
+    <Page title="Progress">
       <Suspense fallback={<p>Loading...</p>}>
-        <EditChild params={params} />
+        <Progress params={params} />
       </Suspense>
-      <Link href="/account" className="text-blue-700 underline">
+      <Link href="/account" className="min-h-12 text-blue-700 underline">
         Back to your account
       </Link>
     </Page>

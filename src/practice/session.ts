@@ -70,7 +70,7 @@ export async function startPractice(
   db: Db,
   learner: Learner,
   topicId: string,
-  opts: { allowDraftContent: boolean; rng?: Rng },
+  opts: { allowDraftContent: boolean; rng?: Rng; now?: Date },
 ) {
   if (!z.uuid().safeParse(topicId).success) return null;
   const rng = opts.rng ?? Math.random;
@@ -106,6 +106,7 @@ export async function startPractice(
     data: {
       learnerProfileId: learner.id,
       topicId,
+      ...(opts.now && { startedAt: opts.now }),
       plan: plan as unknown as Prisma.InputJsonValue,
     },
   });
