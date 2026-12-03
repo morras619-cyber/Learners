@@ -35,13 +35,14 @@
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "exceljs": "^4.4.0",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "prisma": "^7.10.1",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5",
-    "vitest": "^5.1.2",
-    "prisma": "^7.10.1"
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22"

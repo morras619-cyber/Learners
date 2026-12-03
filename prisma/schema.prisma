@@ -1,0 +1,513 @@
+// Database design for Learners. DRAFT for founder approval (Stage 1): not migrated yet.
+//
+// Two separate Postgres schemas keep the two kinds of data apart:
+//   curriculum  - what is taught (CAPS/ATP content, questions). No personal data.
+//   app         - accounts and learner data (personal data, POPIA applies).
+//
+// Rules that Prisma cannot express are added as raw SQL in the first migration and are
+// covered by tests: CHECK constraints (grade 1-7, page numbers > 0, ...), and triggers that
+// make xp_ledger and audit_log append-only.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["curriculum", "app"]
+}
+
+// ═══════════════════════════════ CURRICULUM ═══════════════════════════════
+
+enum ContentStatus {
+  draft
+  in_review
+  approved
+  retired
+
+  @@schema("curriculum")
+}
+
+enum TopicKind {
+  topic // teachable content; can have objectives and questions
+  assessment // formal assessment task (shown in the term plan, not practised)
+  revision
+
+  @@schema("curriculum")
+}
+
+/// A named edition of the curriculum, e.g. "2026 ATP". New years are imported as new
+/// versions; nothing is overwritten.
+model CurriculumVersion {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @unique // "2026 ATP"
+  description String?
+  isActive    Boolean  @default(false) // the version learners currently see
+  createdAt   DateTime @default(now())
+
+  terms  Term[]
+  topics Topic[]
+  flags  CurriculumFlag[]
+
+  @@map("curriculum_versions")
+  @@schema("curriculum")
+}
+
+/// An official document we cite. Every topic/objective points at one, with a page.
+model SourceDocument {
+  id           String   @id @default(uuid()) @db.Uuid
+  title        String // "2026 Annual Teaching Plans: English Mathematics: Grade 4"
+  versionLabel String // "2026 ATP", "CAPS 2011"
+  year         Int
+  fileRef      String? // path in docs/sources
+  createdAt    DateTime @default(now())
+
+  topics          Topic[]
+  topicReferences TopicReference[]
+  objectives      Objective[]
+  priorKnowledge  PriorKnowledge[]
+
+  @@unique([title, versionLabel])
+  @@map("source_documents")
+  @@schema("curriculum")
+}
+
+model Subject {
+  id     String  @id @default(uuid()) @db.Uuid
+  code   String  @unique // "MATH"
+  name   String // "Mathematics"
+  topics Topic[]
+
+  @@map("subjects")
+  @@schema("curriculum")
+}
+
+/// Grades 1-7 (CHECK constraint in SQL).
+model Grade {
+  id     String  @id @default(uuid()) @db.Uuid
+  number Int     @unique
+  name   String // "Grade 4"
+  topics Topic[]
+
+  @@map("grades")
+  @@schema("curriculum")
+}
+
+/// A school term within a curriculum version (1-4).
+model Term {
+  id                  String            @id @default(uuid()) @db.Uuid
+  curriculumVersionId String            @db.Uuid
+  curriculumVersion   CurriculumVersion @relation(fields: [curriculumVersionId], references: [id], onDelete: Restrict)
+  number              Int
+  topics              Topic[]
+
+  @@unique([curriculumVersionId, number])
+  @@map("terms")
+  @@schema("curriculum")
+}
+
+/// One column of the ATP term plan, e.g. "WHOLE NUMBERS: ADDITION AND SUBTRACTION".
+model Topic {
+  id                  String            @id @default(uuid()) @db.Uuid
+  curriculumVersionId String            @db.Uuid
+  curriculumVersion   CurriculumVersion @relation(fields: [curriculumVersionId], references: [id], onDelete: Restrict)
+  subjectId           String            @db.Uuid
+  subject             Subject           @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  gradeId             String            @db.Uuid
+  grade               Grade             @relation(fields: [gradeId], references: [id], onDelete: Restrict)
+  termId              String            @db.Uuid
+  term                Term              @relation(fields: [termId], references: [id], onDelete: Restrict)
+
+  code      String // "G4-T1-03", unique within a version
+  kind      TopicKind
+  title     String // exactly as printed
+  note      String? // printed notes, e.g. "Note: Ensure that the strategies ..."
+  weeks     String // as printed, e.g. "4-6"
+  hours     String // as printed, e.g. "18" or "6 + 3"
+  sortOrder Int
+
+  sourceDocumentId String         @db.Uuid
+  sourceDocument   SourceDocument @relation(fields: [sourceDocumentId], references: [id], onDelete: Restrict)
+  sourcePages      String // "1-2"
+
+  status       ContentStatus @default(draft)
+  reviewedById String?       @db.Uuid
+  reviewedBy   User?         @relation("TopicReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedAt   DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  objectives       Objective[]
+  references       TopicReference[]
+  priorKnowledge   PriorKnowledge[]
+  practiceSessions PracticeSession[]
+
+  @@unique([curriculumVersionId, code])
+  @@index([curriculumVersionId, gradeId, subjectId, termId, sortOrder])
+  @@index([status])
+  @@map("topics")
+  @@schema("curriculum")
+}
+
+/// Cross-reference from a topic to another document, e.g. the matching CAPS section.
+model TopicReference {
+  id               String         @id @default(uuid()) @db.Uuid
+  topicId          String         @db.Uuid
+  topic            Topic          @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  sourceDocumentId String         @db.Uuid
+  sourceDocument   SourceDocument @relation(fields: [sourceDocumentId], references: [id], onDelete: Restrict)
+  label            String // "1.1 Whole numbers"
+  pages            String // "14-15"
+  placedInTerms    Int[] // terms this document puts the topic in, e.g. {1,2,3,4}
+
+  @@index([topicId])
+  @@map("topic_references")
+  @@schema("curriculum")
+}
+
+/// One ATP bullet point, copied word for word.
+model Objective {
+  id                  String  @id @default(uuid()) @db.Uuid
+  curriculumVersionId String  @db.Uuid // copied from topic so codes are unique per version
+  topicId             String  @db.Uuid
+  topic               Topic   @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  code                String // "G4-T1-03-02"
+  concept             String // the sub-heading above the bullet
+  text                String // word for word; never edited by imports
+  transcriberNote     String?
+  sortOrder           Int
+
+  sourceDocumentId String         @db.Uuid
+  sourceDocument   SourceDocument @relation(fields: [sourceDocumentId], references: [id], onDelete: Restrict)
+  sourcePage       Int
+
+  status       ContentStatus @default(draft)
+  reviewedById String?       @db.Uuid
+  reviewedBy   User?         @relation("ObjectiveReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedAt   DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  requires   ObjectivePrerequisite[] @relation("Requires")
+  requiredBy ObjectivePrerequisite[] @relation("RequiredBy")
+  questions  Question[]
+  attempts   Attempt[]
+  mastery    Mastery[]
+
+  @@unique([curriculumVersionId, code])
+  @@index([topicId, sortOrder])
+  @@index([status])
+  @@map("objectives")
+  @@schema("curriculum")
+}
+
+/// The ATP's own "Prerequisite skill or pre-knowledge" statements for a topic.
+model PriorKnowledge {
+  id               String         @id @default(uuid()) @db.Uuid
+  topicId          String         @db.Uuid
+  topic            Topic          @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  text             String
+  sortOrder        Int
+  sourceDocumentId String         @db.Uuid
+  sourceDocument   SourceDocument @relation(fields: [sourceDocumentId], references: [id], onDelete: Restrict)
+  sourcePage       Int
+  status           ContentStatus  @default(draft)
+
+  @@index([topicId, sortOrder])
+  @@map("prior_knowledge")
+  @@schema("curriculum")
+}
+
+/// "Objective A needs objective B first". Empty until a teacher adds links.
+model ObjectivePrerequisite {
+  objectiveId         String    @db.Uuid
+  objective           Objective @relation("Requires", fields: [objectiveId], references: [id], onDelete: Cascade)
+  requiresObjectiveId String    @db.Uuid
+  requiresObjective   Objective @relation("RequiredBy", fields: [requiresObjectiveId], references: [id], onDelete: Cascade)
+  addedById           String?   @db.Uuid
+  addedBy             User?     @relation(fields: [addedById], references: [id], onDelete: SetNull)
+  reason              String?
+  createdAt           DateTime  @default(now())
+
+  @@id([objectiveId, requiresObjectiveId])
+  @@map("objective_prerequisites")
+  @@schema("curriculum")
+}
+
+/// Differences/problems found while importing (CAPS vs ATP etc.), for a teacher to decide.
+model CurriculumFlag {
+  id                  String            @id @default(uuid()) @db.Uuid
+  curriculumVersionId String            @db.Uuid
+  curriculumVersion   CurriculumVersion @relation(fields: [curriculumVersionId], references: [id], onDelete: Cascade)
+  area                String
+  issue               String
+  whereToLook         String
+  decision            String?
+  decidedAt           DateTime?
+  createdAt           DateTime          @default(now())
+
+  @@map("curriculum_flags")
+  @@schema("curriculum")
+}
+
+enum QuestionType {
+  multiple_choice
+  numeric
+
+  @@schema("curriculum")
+}
+
+enum QuestionSource {
+  template // generated by code; code computes the answer
+  authored // written by a person; answer stored here
+
+  @@schema("curriculum")
+}
+
+/// A practice question. Template questions store which generator to use; the actual numbers
+/// are generated per attempt and snapshotted on the attempt.
+model Question {
+  id          String         @id @default(uuid()) @db.Uuid
+  objectiveId String         @db.Uuid
+  objective   Objective      @relation(fields: [objectiveId], references: [id], onDelete: Restrict)
+  type        QuestionType
+  source      QuestionSource
+  templateKey String? // e.g. "add-4-digit", for source=template
+  params      Json? // template settings, e.g. number ranges
+  prompt      String? // for source=authored
+  choices     Json? // for multiple choice (authored)
+  answer      String? // for source=authored
+  hint        String?
+
+  status       ContentStatus @default(draft)
+  reviewedById String?       @db.Uuid
+  reviewedBy   User?         @relation("QuestionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedAt   DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  attempts Attempt[]
+
+  @@index([objectiveId, status])
+  @@map("questions")
+  @@schema("curriculum")
+}
+
+// ═══════════════════════════════ ACCOUNTS & LEARNER DATA (app) ═══════════════════════════════
+// The login library chosen in Stage 2 adds its own session/password tables next to `users`.
+
+enum UserRole {
+  parent
+  admin // never self-registered; created by a script
+
+  @@schema("app")
+}
+
+/// Adults who sign in: parents/guardians and admins. Children are NOT users.
+model User {
+  id              String    @id @default(uuid()) @db.Uuid
+  email           String    @unique // stored lower-case
+  emailVerifiedAt DateTime?
+  role            UserRole  @default(parent)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  guardianLinks      GuardianLink[]
+  consentRecords     ConsentRecord[]
+  reviewedTopics     Topic[]                 @relation("TopicReviewer")
+  reviewedObjectives Objective[]             @relation("ObjectiveReviewer")
+  reviewedQuestions  Question[]              @relation("QuestionReviewer")
+  prerequisitesAdded ObjectivePrerequisite[]
+
+  @@map("users")
+  @@schema("app")
+}
+
+enum GuardianRelationship {
+  primary // the parent who created the child profile and gave consent
+  guardian // a second guardian (not in the UI yet)
+
+  @@schema("app")
+}
+
+/// Which adults may see/manage which child. Every learner-data query goes through this.
+model GuardianLink {
+  id               String               @id @default(uuid()) @db.Uuid
+  userId           String               @db.Uuid
+  user             User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  learnerProfileId String               @db.Uuid
+  learnerProfile   LearnerProfile       @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  relationship     GuardianRelationship
+  createdAt        DateTime             @default(now())
+
+  @@unique([userId, learnerProfileId])
+  @@index([learnerProfileId])
+  @@map("guardian_links")
+  @@schema("app")
+}
+
+/// A child. Deliberately minimal: nickname, grade, avatar, PIN. Nothing else.
+model LearnerProfile {
+  id                String    @id @default(uuid()) @db.Uuid
+  nickname          String // first name or nickname, max 30 chars (CHECK)
+  gradeNumber       Int // 1-7 (CHECK)
+  avatarKey         String // one of our built-in avatars
+  pinHash           String // hashed by a vetted library (argon2), never stored plain
+  pinFailedAttempts Int       @default(0)
+  pinLockedUntil    DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  guardianLinks    GuardianLink[]
+  consentRecords   ConsentRecord[]
+  practiceSessions PracticeSession[]
+  attempts         Attempt[]
+  mastery          Mastery[]
+  xpEntries        XpLedger[]
+
+  @@map("learner_profiles")
+  @@schema("app")
+}
+
+enum ConsentType {
+  terms_of_service
+  privacy_notice
+  child_data_processing // parent consents to processing a specific child's data
+
+  @@schema("app")
+}
+
+/// Who agreed to what, when, and which version of the document.
+model ConsentRecord {
+  id               String          @id @default(uuid()) @db.Uuid
+  userId           String          @db.Uuid
+  user             User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  learnerProfileId String?         @db.Uuid // set for child_data_processing
+  learnerProfile   LearnerProfile? @relation(fields: [learnerProfileId], references: [id], onDelete: SetNull)
+  type             ConsentType
+  documentVersion  String // e.g. "privacy-notice-2026-12-draft"
+  givenAt          DateTime        @default(now())
+  withdrawnAt      DateTime?
+
+  @@index([userId])
+  @@index([learnerProfileId])
+  @@map("consent_records")
+  @@schema("app")
+}
+
+model PracticeSession {
+  id               String         @id @default(uuid()) @db.Uuid
+  learnerProfileId String         @db.Uuid
+  learnerProfile   LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  topicId          String         @db.Uuid
+  topic            Topic          @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  startedAt        DateTime       @default(now())
+  completedAt      DateTime?
+  questionCount    Int            @default(0)
+  correctCount     Int            @default(0)
+
+  attempts  Attempt[]
+  xpEntries XpLedger[]
+
+  @@index([learnerProfileId, startedAt])
+  @@map("practice_sessions")
+  @@schema("app")
+}
+
+/// One answer to one question. Stores exactly what was shown, so history stays correct even
+/// if the question or template changes later.
+model Attempt {
+  id                String          @id @default(uuid()) @db.Uuid
+  practiceSessionId String          @db.Uuid
+  practiceSession   PracticeSession @relation(fields: [practiceSessionId], references: [id], onDelete: Cascade)
+  learnerProfileId  String          @db.Uuid
+  learnerProfile    LearnerProfile  @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  objectiveId       String          @db.Uuid
+  objective         Objective       @relation(fields: [objectiveId], references: [id], onDelete: Restrict)
+  questionId        String?         @db.Uuid
+  question          Question?       @relation(fields: [questionId], references: [id], onDelete: SetNull)
+  shown             Json // prompt, choices and correct answer as shown
+  answerGiven       String // max 50 chars (CHECK); numbers or a choice key, never free text
+  isCorrect         Boolean
+  timeTakenMs       Int?
+  answeredAt        DateTime        @default(now())
+
+  @@index([learnerProfileId, answeredAt])
+  @@index([practiceSessionId])
+  @@index([learnerProfileId, objectiveId])
+  @@map("attempts")
+  @@schema("app")
+}
+
+enum MasteryLevel {
+  not_started
+  getting_started
+  building_confidence
+  strong
+
+  @@schema("app")
+}
+
+/// Summary per child per objective. A weak flag needs several questions across more than
+/// one session (rule implemented in Stage 5).
+model Mastery {
+  learnerProfileId String         @db.Uuid
+  learnerProfile   LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  objectiveId      String         @db.Uuid
+  objective        Objective      @relation(fields: [objectiveId], references: [id], onDelete: Restrict)
+  attemptsCount    Int            @default(0)
+  correctCount     Int            @default(0)
+  sessionsCount    Int            @default(0)
+  level            MasteryLevel   @default(not_started)
+  needsPractice    Boolean        @default(false) // the "weak topic" flag
+  lastPractisedAt  DateTime?
+  updatedAt        DateTime       @updatedAt
+
+  @@id([learnerProfileId, objectiveId])
+  @@map("mastery")
+  @@schema("app")
+}
+
+enum XpReason {
+  session_completed
+  weak_topic_improved
+
+  @@schema("app")
+}
+
+/// XP points. Append-only: rows are never changed (trigger). Removed only when the child's
+/// whole profile is deleted.
+model XpLedger {
+  id                String           @id @default(uuid()) @db.Uuid
+  learnerProfileId  String           @db.Uuid
+  learnerProfile    LearnerProfile   @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  practiceSessionId String?          @db.Uuid
+  practiceSession   PracticeSession? @relation(fields: [practiceSessionId], references: [id], onDelete: Cascade)
+  amount            Int // > 0 (CHECK)
+  reason            XpReason
+  createdAt         DateTime         @default(now())
+
+  @@index([learnerProfileId, createdAt])
+  @@map("xp_ledger")
+  @@schema("app")
+}
+
+/// Record of sensitive events. Append-only (trigger). Holds IDs only - never names, PINs or
+/// answers - so it does not need to change when a child is deleted.
+model AuditLog {
+  id          String   @id @default(uuid()) @db.Uuid
+  actorUserId String?  @db.Uuid // no foreign key on purpose: the log outlives accounts
+  actorType   String // "parent" | "admin" | "learner" | "system"
+  action      String // e.g. "auth.login", "consent.given", "learner.pin_reset"
+  targetType  String?
+  targetId    String?  @db.Uuid
+  metadata    Json? // small, non-personal details only
+  createdAt   DateTime @default(now())
+
+  @@index([actorUserId, createdAt])
+  @@index([targetType, targetId])
+  @@index([action, createdAt])
+  @@map("audit_log")
+  @@schema("app")
+}
