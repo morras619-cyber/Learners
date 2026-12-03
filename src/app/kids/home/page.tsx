@@ -8,6 +8,7 @@ import { avatarFor } from "@/lib/avatars";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { switchChildAction } from "../actions";
+import { totalXp } from "@/practice/session";
 import { KidsPage } from "../KidsPage";
 import { subjectEmoji } from "../subjects";
 
@@ -15,6 +16,7 @@ export const metadata: Metadata = { title: "Learners" };
 
 async function ChildHome() {
   const { learner } = await requireChild();
+  const xp = await totalXp(getDb(), learner.id);
   const { subjects, showsDraft } = await subjectsForGrade(getDb(), {
     gradeNumber: learner.gradeNumber,
     allowDraftContent: getConfig().allowDraftContent,
@@ -26,7 +28,9 @@ async function ChildHome() {
         {avatarFor(learner.avatarKey).emoji}
       </span>
       <h1 className="text-4xl font-bold">Hi {learner.nickname}!</h1>
-      <p className="text-xl">Grade {learner.gradeNumber}</p>
+      <p className="text-xl">
+        Grade {learner.gradeNumber} · <span aria-label={`${xp} XP`}>⭐ {xp} XP</span>
+      </p>
       {subjects.length === 0 ? (
         <p className="rounded-2xl bg-amber-100 p-4 text-xl">
           Nothing to practise for your grade yet. Check again soon!

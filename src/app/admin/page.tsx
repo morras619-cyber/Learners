@@ -33,7 +33,7 @@ async function Overview() {
             </tr>
           </thead>
           <tbody>
-            {(["topics", "objectives"] as const).map((k) => (
+            {(["topics", "objectives", "questions"] as const).map((k) => (
               <tr key={k} className="border-t">
                 <th className="py-1 capitalize">{k}</th>
                 {STATUSES.map((s) => (

@@ -10,9 +10,10 @@ import { z } from "zod";
 import type { Db } from "@/db/client";
 import { visibleStatuses } from "./status";
 
-type Options = { gradeNumber: number; allowDraftContent: boolean };
+export type Options = { gradeNumber: number; allowDraftContent: boolean };
 
-const topicFilter = ({ gradeNumber, allowDraftContent }: Options) => ({
+/** Topics a learner may see. */
+export const topicFilter = ({ gradeNumber, allowDraftContent }: Options) => ({
   curriculumVersion: { isActive: true },
   grade: { number: gradeNumber },
   kind: "topic" as const,
@@ -115,9 +116,10 @@ export async function adminOverview(db: Db) {
     },
     orderBy: [{ grade: { number: "asc" } }, { term: { number: "asc" } }, { sortOrder: "asc" }],
   });
-  const [topicCounts, objectiveCounts] = await Promise.all([
+  const [topicCounts, objectiveCounts, questionCounts] = await Promise.all([
     db.topic.groupBy({ by: ["status"], _count: true }),
     db.objective.groupBy({ by: ["status"], _count: true }),
+    db.question.groupBy({ by: ["status"], _count: true }),
   ]);
   return {
     versions,
@@ -125,6 +127,7 @@ export async function adminOverview(db: Db) {
     counts: {
       topics: Object.fromEntries(topicCounts.map((c) => [c.status, c._count])),
       objectives: Object.fromEntries(objectiveCounts.map((c) => [c.status, c._count])),
+      questions: Object.fromEntries(questionCounts.map((c) => [c.status, c._count])),
     },
   };
 }
@@ -144,7 +147,13 @@ export async function adminTopic(db: Db, topicId: string) {
       reviewedBy: { select: { email: true } },
       objectives: {
         orderBy: { sortOrder: "asc" },
-        include: { reviewedBy: { select: { email: true } } },
+        include: {
+          reviewedBy: { select: { email: true } },
+          questions: {
+            orderBy: { createdAt: "asc" },
+            include: { reviewedBy: { select: { email: true } } },
+          },
+        },
       },
     },
   });

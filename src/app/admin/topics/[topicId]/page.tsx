@@ -8,6 +8,7 @@ import { adminTopic } from "@/curriculum/browse";
 import { requireAdmin } from "@/lib/session";
 import { StatusBadge } from "../../StatusBadge";
 import { StatusButtons } from "../../StatusButtons";
+import { QuestionReview } from "./QuestionReview";
 
 export const metadata: Metadata = { title: "Admin: topic - Learners" };
 
@@ -100,6 +101,9 @@ async function TopicReview({ params }: { params: Promise<{ topicId: string }> })
                 status={o.status}
                 label={`objective ${o.code}`}
               />
+              {o.questions.map((q) => (
+                <QuestionReview key={q.id} question={q} objectiveCode={o.code} />
+              ))}
             </li>
           ))}
         </ol>

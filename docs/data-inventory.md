@@ -60,12 +60,26 @@ free-text answers.
 
 ## Learning activity
 
-| Table             | Field(s)                                                                 | Why                                 |
-| ----------------- | ------------------------------------------------------------------------ | ----------------------------------- |
-| practice_sessions | topic, start/finish time, counts                                         | Parent dashboard, progress          |
-| attempts          | question shown, answer given (numbers/choice only), correct?, time taken | Feedback, mastery, parent dashboard |
-| mastery           | counts, level, needs-practice flag                                       | Progress labels and suggestions     |
-| xp_ledger         | points, reason, time                                                     | Rewards                             |
+| Table             | Field(s)                                                                   | Why                                         |
+| ----------------- | -------------------------------------------------------------------------- | ------------------------------------------- |
+| practice_sessions | topic, start/finish time, counts, the session's list of questions (`plan`) | Parent dashboard, progress; marking answers |
+| attempts          | question number, answer given (numbers/choice only), correct?, time taken  | Feedback, mastery, parent dashboard         |
+| mastery           | counts, level, needs-practice flag                                         | Progress labels and suggestions             |
+| xp_ledger         | points, reason, time                                                       | Rewards                                     |
+
+Notes:
+
+- `practice_sessions.plan` holds the 10 questions made for that session (the question text,
+  choices, correct answer and worked step). It is generated from templates and contains no
+  personal information; it is kept so answers can be marked on the server and shown to the
+  parent later. The correct answers are never sent to the child's browser before they answer.
+- `attempts.answerGiven` is a number or the choice tapped. Children cannot type free text
+  (a number box only accepts digits; anything else gets "Please type a number." and is not
+  stored).
+- Time taken is measured on the device from when the question appears; it is not linked to
+  any device or browser details.
+- Practice is not written to the audit log (it is ordinary learning activity, not a sensitive
+  event).
 
 ## Security records
 

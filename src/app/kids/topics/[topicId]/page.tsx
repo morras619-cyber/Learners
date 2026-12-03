@@ -7,19 +7,23 @@ import { getDb } from "@/db/client";
 import { topicForLearner } from "@/curriculum/browse";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
+import { hasPracticeQuestions } from "@/practice/session";
 import { KidsPage } from "../../KidsPage";
+import { startPracticeAction } from "../../practice/actions";
 
 export const metadata: Metadata = { title: "Topic - Learners" };
 
 async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
   const { learner } = await requireChild();
   const { topicId } = await params;
+  const { allowDraftContent } = getConfig();
   // Only topics for the child's own grade, in the active curriculum, with a visible status.
   const topic = await topicForLearner(getDb(), topicId, {
     gradeNumber: learner.gradeNumber,
-    allowDraftContent: getConfig().allowDraftContent,
+    allowDraftContent,
   });
   if (!topic) notFound();
+  const canPractise = await hasPracticeQuestions(getDb(), learner, topic.id, allowDraftContent);
   return (
     <>
       {topic.showsDraft && <PrototypeBanner />}
@@ -27,7 +31,20 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
         {topic.subject.name} · Term {topic.term.number}
       </p>
       <h1 className="text-3xl font-bold">{topic.title}</h1>
-      <p className="w-full rounded-2xl bg-amber-100 p-4 text-xl">Practice is coming soon.</p>
+      {canPractise ? (
+        <form action={startPracticeAction.bind(null, topic.id)} className="w-full">
+          <button
+            type="submit"
+            className="min-h-20 w-full rounded-2xl bg-blue-700 text-2xl font-bold text-white"
+          >
+            Start practice
+          </button>
+        </form>
+      ) : (
+        <p className="w-full rounded-2xl bg-amber-100 p-4 text-xl">
+          No practice questions for this topic yet.
+        </p>
+      )}
       <details className="w-full rounded-lg border border-zinc-300 p-3 text-left">
         <summary className="min-h-12 cursor-pointer py-3 text-base font-semibold">
           For grown-ups: what this topic covers

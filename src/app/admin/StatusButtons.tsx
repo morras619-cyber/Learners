@@ -15,7 +15,7 @@ export function StatusButtons({
   status,
   label,
 }: {
-  type: "topic" | "objective";
+  type: "topic" | "objective" | "question";
   id: string;
   status: ContentStatus;
   label: string;

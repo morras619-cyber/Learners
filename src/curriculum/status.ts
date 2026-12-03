@@ -47,7 +47,7 @@ export class InvalidTransitionError extends Error {
 }
 
 export const StatusChangeSchema = z.object({
-  type: z.enum(["topic", "objective"]),
+  type: z.enum(["topic", "objective", "question"]),
   id: z.uuid(),
   to: z.enum(["draft", "in_review", "approved", "retired"]),
 });
@@ -55,7 +55,7 @@ export const StatusChangeSchema = z.object({
 export type StatusChange = z.infer<typeof StatusChangeSchema>;
 
 /**
- * Change a topic's or objective's status. The actor's admin role is checked here, in the
+ * Change a topic's, objective's or question template's status. The actor's admin role is checked here, in the
  * database, as well as on the page (defence in depth).
  */
 export async function changeContentStatus(db: Db, actorUserId: string, input: StatusChange) {
@@ -66,7 +66,11 @@ export async function changeContentStatus(db: Db, actorUserId: string, input: St
   const current =
     change.type === "topic"
       ? await db.topic.findUniqueOrThrow({ where: { id: change.id } })
-      : await db.objective.findUniqueOrThrow({ where: { id: change.id } });
+      : change.type === "objective"
+        ? await db.objective.findUniqueOrThrow({ where: { id: change.id } })
+        : await db.question
+            .findUniqueOrThrow({ where: { id: change.id } })
+            .then((q) => ({ ...q, code: `${q.templateKey ?? "authored"}` }));
   if (!ALLOWED_TRANSITIONS[current.status].includes(change.to)) {
     throw new InvalidTransitionError(current.status, change.to);
   }
@@ -74,8 +78,10 @@ export async function changeContentStatus(db: Db, actorUserId: string, input: St
   const data = { status: change.to, reviewedById: actorUserId, reviewedAt: new Date() };
   if (change.type === "topic") {
     await db.topic.update({ where: { id: change.id }, data });
-  } else {
+  } else if (change.type === "objective") {
     await db.objective.update({ where: { id: change.id }, data });
+  } else {
+    await db.question.update({ where: { id: change.id }, data });
   }
   await audit(db, {
     action: "admin.content_status_changed",

@@ -172,6 +172,7 @@ describe("curriculum rules", () => {
     await db.attempt.create({
       data: {
         practiceSessionId: session.id,
+        questionIndex: 0,
         learnerProfileId: child.id,
         objectiveId: objective.id,
         shown: { prompt: "1+1" },
@@ -216,6 +217,7 @@ describe("account and child-data rules", () => {
       db.attempt.create({
         data: {
           practiceSessionId: session.id,
+          questionIndex: 0,
           learnerProfileId: child.id,
           objectiveId: objective.id,
           shown: {},
@@ -288,6 +290,7 @@ describe("account and child-data rules", () => {
     await db.attempt.create({
       data: {
         practiceSessionId: session.id,
+        questionIndex: 0,
         learnerProfileId: child.id,
         objectiveId: objective.id,
         shown: {},

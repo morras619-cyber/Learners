@@ -131,6 +131,32 @@ describe("changing content status", () => {
     expect(logs[0].actorUserId).toBe(adminId);
   });
 
+  it("practice questions are reviewed the same way, recorded by template name", async () => {
+    const t = await multiplication();
+    const q = await db.question.findFirstOrThrow({
+      where: { objectiveId: { in: t.objectives.map((o) => o.id) }, templateKey: "multiply" },
+    });
+    await db.question.update({ where: { id: q.id }, data: { status: "draft" } });
+    const start = new Date();
+    await expect(
+      changeContentStatus(db, adminId, { type: "question", id: q.id, to: "approved" }),
+    ).rejects.toBeInstanceOf(InvalidTransitionError);
+    await changeContentStatus(db, adminId, { type: "question", id: q.id, to: "in_review" });
+    await changeContentStatus(db, adminId, { type: "question", id: q.id, to: "approved" });
+    const after = await db.question.findUniqueOrThrow({ where: { id: q.id } });
+    expect(after.status).toBe("approved");
+    expect(after.reviewedById).toBe(adminId);
+    const logs = await db.auditLog.findMany({
+      where: { action: "admin.content_status_changed", targetId: q.id, createdAt: { gte: start } },
+      orderBy: { createdAt: "asc" },
+    });
+    expect(logs.map((l) => l.metadata)).toEqual([
+      { code: "multiply", from: "draft", to: "in_review" },
+      { code: "multiply", from: "in_review", to: "approved" },
+    ]);
+    await db.question.update({ where: { id: q.id }, data: { status: "draft" } });
+  });
+
   it("content cannot skip review (draft straight to approved)", async () => {
     const t = await multiplication();
     await expect(

@@ -73,6 +73,29 @@ npm run admin:grant -- person@example.com
 npm run admin:revoke -- person@example.com
 ```
 
+## Practice (Stage 5)
+
+On a topic that has practice questions, a child taps **Start practice** and gets 10 questions,
+one at a time: big answer buttons, or a number box with the number keypad. After each answer
+they see whether it was right, the correct answer, and a worked step. At the end they see their
+score and the XP they earned. Topics without questions say "No practice questions for this
+topic yet."
+
+- **Questions come from templates** (`src/practice/templates.ts`): code makes up the numbers and
+  works out the answer, so answers are never typed in by hand. Which template is used for
+  which ATP objective, and with which number ranges, is in
+  `data/curriculum/grade4_maths_question_templates.json`, each with the ATP wording it is based
+  on. All of them start as **draft**; admins can see three examples of each and review them
+  at `/admin`.
+- **Every answer is stored** (the answer given, right or wrong, time taken).
+- **Mastery** (`src/practice/mastery.ts`) is careful: a topic is only marked "needs practice"
+  after at least 6 answers over at least 2 separate sessions with fewer than half right, and
+  only from the last 10 answers. One bad session never does it. Children never see this flag;
+  it is for the parent dashboard (Stage 6).
+- **XP** (`src/practice/xp.ts`): 10 XP for finishing a session, 5 more for doing better on a
+  topic that needed practice, at most 50 XP a day (South African time). XP is only a number
+  for now; it can never be bought, lost, or spent on anything but looks.
+
 ## Important settings
 
 `ALLOW_DRAFT_CONTENT` decides whether children can see curriculum content that no teacher has
@@ -102,7 +125,7 @@ that is already in the database.
 2. Parent auth and consent - **done**
 3. Child profiles and child login - **done**
 4. Curriculum browsing and admin review - **done**
-5. Practice loop
+5. Practice loop - **done**
 6. Parent dashboard
 7. Privacy features and hardening
 

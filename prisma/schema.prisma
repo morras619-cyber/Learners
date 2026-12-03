@@ -519,6 +519,9 @@ model PracticeSession {
   completedAt      DateTime?
   questionCount    Int            @default(0)
   correctCount     Int            @default(0)
+  /// The questions generated for this session, with their correct answers, so answers are
+  /// checked on the server. Not personal data (no answers from the child are stored here).
+  plan             Json           @default("{}")
 
   attempts  Attempt[]
   xpEntries XpLedger[]
@@ -540,14 +543,15 @@ model Attempt {
   objective         Objective       @relation(fields: [objectiveId], references: [id], onDelete: Restrict)
   questionId        String?         @db.Uuid
   question          Question?       @relation(fields: [questionId], references: [id], onDelete: SetNull)
+  questionIndex     Int // 0-9: position in the session; each position can be answered once
   shown             Json // prompt, choices and correct answer as shown
   answerGiven       String // max 50 chars (CHECK); numbers or a choice key, never free text
   isCorrect         Boolean
   timeTakenMs       Int?
   answeredAt        DateTime        @default(now())
 
+  @@unique([practiceSessionId, questionIndex])
   @@index([learnerProfileId, answeredAt])
-  @@index([practiceSessionId])
   @@index([learnerProfileId, objectiveId])
   @@map("attempts")
   @@schema("app")
