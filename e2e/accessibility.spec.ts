@@ -4,7 +4,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import { freshVisitor, signUpConfirmedParent, uniqueEmail, logInAsDemoAdmin } from "./helpers";
 
 test.beforeEach(({ page }) => freshVisitor(page));
 
@@ -125,7 +125,7 @@ test("children's pages", async ({ page }) => {
 });
 
 test("admin pages", async ({ page }) => {
-  await logIn(page, "demo.admin@example.com");
+  await logInAsDemoAdmin(page);
   await page.goto("/admin");
   await check(page, "admin overview");
   await page

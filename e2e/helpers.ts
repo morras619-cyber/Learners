@@ -1,3 +1,4 @@
+import { demoAdminCode } from "./totp";
 import { expect, type Page } from "@playwright/test";
 
 export const MAILPIT = process.env.MAILPIT_URL ?? "http://localhost:8025";
@@ -48,4 +49,15 @@ export async function logIn(page: Page, email: string) {
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: "Log in" }).click();
+}
+
+/** Log in as the made-up demo admin, including the two-step code. */
+export async function logInAsDemoAdmin(page: Page) {
+  await page.goto("/login");
+  await page.getByLabel("Email").fill("demo.admin@example.com");
+  await page.getByLabel("Password", { exact: true }).fill("demo-password-123");
+  await page.getByRole("button", { name: "Log in" }).click();
+  await page.getByLabel("6-digit code").fill(demoAdminCode());
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page).toHaveURL(/\/account$/);
 }

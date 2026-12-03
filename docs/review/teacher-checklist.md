@@ -1,0 +1,62 @@
+# Review checklist: Grade 4 Mathematics teacher
+
+**For: an experienced Intermediate Phase maths teacher who knows CAPS and the 2026 Annual
+Teaching Plan (ATP).** Children only ever see content a reviewer has approved (outside
+development). Until then the app shows "Prototype - content not yet teacher-reviewed".
+
+Please mark each item "OK", "change" (with what), or "discuss".
+
+## How you review
+
+You get an admin account. On first log-in it asks you to set up two-step login with an
+authenticator app on your phone (for example Google Authenticator or Microsoft Authenticator).
+Then the admin area lists every Grade 4 topic and its practice questions.
+
+- Every topic and objective shows its source: document name, year and page.
+- Status goes **draft → in review → approved** (or **retired**). Only approved content
+  reaches real children.
+- Each question template shows three example questions with their answers, so you see
+  exactly what children get before approving it.
+
+## 1. Topics and objectives (2026 ATP, Grade 4 Mathematics)
+
+1. Do the topics, objectives and term placements match the ATP? Objectives were copied word
+   for word; please check nothing was missed or misread, especially from printed tables.
+2. Page references: are they right?
+3. The "Flags" sheet in `data/curriculum/grade4_maths_2026_atp_topic_map.xlsx` lists 23 places
+   where 2012 CAPS and the 2026 ATP disagree, or the ATP looks misprinted. Please decide each
+   one (open question 6).
+
+## 2. Practice questions (open question 7)
+
+Questions come from templates: the computer makes the numbers and works out the answer, so the
+arithmetic is always right. What needs a teacher is whether each template fits its objective.
+
+4. For each of the 6 topics with questions: is the type of question right, and are the number
+   ranges right for Grade 4 in that term?
+5. Choices marked "NOT FROM ATP" in `data/curriculum/grade4_maths_question_templates.json` were
+   ours: missing-addend sums up to 100, exact division only, fraction sums below 1, no halves.
+   Keep or change?
+6. Wording: is each question clear for a 9- or 10-year-old, including second-language English
+   readers? Is the feedback after a wrong answer (the worked step) helpful?
+7. Fractions are written as "3/8" for now. Acceptable for Grade 4, or must they be drawn as
+   stacked fractions first?
+
+## 3. Progress labels shown to parents (open questions 8 and 10)
+
+8. A topic is suggested to the parent for more practice after at least 6 answers over 2 or
+   more sessions with under 50% right in the last 10 answers. "Strong" needs at least 8
+   answers, 2 or more sessions and 80% or more. Are these sensible? (A child is never flagged
+   from a single session.)
+9. A topic shows its weakest part's label. Too cautious?
+10. Is the wording parents see ("Not started", "Getting started", "Building confidence",
+    "Strong") kind and clear? Parents never see percentages on topics.
+
+## 4. Rewards (open question 9)
+
+11. 10 XP per finished session, 5 extra for improving a weak topic, at most 50 a day. XP is
+    cosmetic only. Any concerns from a classroom point of view?
+
+## 5. Next grades
+
+12. Which grade and subject should come next, and would you review it?

@@ -9,6 +9,7 @@ const NOTICES: Record<string, string> = {
   verify_error: "That confirmation link has expired or was already used. Log in to get a new one.",
   withdrawn: "Your consent has been withdrawn and you have been logged out.",
   logged_out: "You have been logged out.",
+  account_deleted: "Your account and your children's data have been deleted.",
 };
 
 async function Notice({ searchParams }: { searchParams: Promise<{ notice?: string }> }) {

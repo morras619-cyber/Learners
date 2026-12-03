@@ -10,17 +10,19 @@ Retention periods are **not decided** and need a POPIA-experienced lawyer (open 
 | email                 | Sign-in, email verification, account notices                                    |
 | emailVerified         | Proves the parent controls the address (needed for consent)                     |
 | role                  | parent or admin, to decide what they may do                                     |
+| twoFactorEnabled      | Admins only in practice: whether two-step login is switched on                  |
 | createdAt / updatedAt | Account history, support                                                        |
 | name, image           | **Always empty.** Required by the login library; the database refuses any value |
 
 ## Sign-in records (managed by the login library, Better Auth)
 
-| Table         | Field(s)                                                       | Why                                                                                                                                                                                                                                 |
-| ------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| accounts      | user, password (argon2 one-way hash only), timestamps          | Checking the password at log in                                                                                                                                                                                                     |
-| sessions      | user, random token, expiry (7 days), timestamps                | Keeping the parent logged in. IP address and browser are **never** stored (database refuses them)                                                                                                                                   |
-| verifications | email-confirmation token data, expiry (1 hour)                 | Confirming the parent's email address                                                                                                                                                                                               |
-| rate_limits   | key = visitor IP address + page path, count, last request time | Slowing down password guessing. **Contains IP addresses**; old rows are not yet cleaned up automatically (retention: open question 2). Our own limits use keys `app:pin:<device ID>` and `app:export:<parent ID>` (IDs only, no IP) |
+| Table         | Field(s)                                                                                          | Why                                                                                                                                                                                                                                                                        |
+| ------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| accounts      | user, password (argon2 one-way hash only), timestamps                                             | Checking the password at log in                                                                                                                                                                                                                                            |
+| sessions      | user, random token, expiry (7 days), timestamps                                                   | Keeping the parent logged in. IP address and browser are **never** stored (database refuses them)                                                                                                                                                                          |
+| verifications | email-confirmation token data, expiry (1 hour)                                                    | Confirming the parent's email address                                                                                                                                                                                                                                      |
+| rate_limits   | key = visitor IP address + page path, count, last request time                                    | Slowing down password guessing. **Contains IP addresses**; rows not used for 24 hours are deleted automatically (checked at most every 10 minutes, on log-ins and PIN tries). Our own limits use keys `app:pin:<device ID>` and `app:export:<parent ID>` (IDs only, no IP) |
+| two_factors   | user, authenticator secret (encrypted), 10 backup codes (encrypted), failed-code count, lock time | Two-step login for admins. Encrypted with the server's secret key, so a copy of the database alone cannot be used to make codes                                                                                                                                            |
 
 Emails sent: email confirmation, and a notice to an existing account holder if someone tries to
 sign up with their address. Locally these go to Mailpit; no real email provider is chosen yet.
@@ -94,7 +96,7 @@ Audit actions so far: sign-up, email confirmed, log in, failed log in (reason on
 or password), log out, consent given, consent withdrawn; child added, child details changed
 (field names only, never the values), PIN reset, child log in, wrong PIN, profile locked, child
 log out; family device set up, family device removed; admin granted / removed, content status changed
-(item code, old and new status); child's data downloaded, child deleted.
+(item code, old and new status); child's data downloaded, child deleted, whole account deleted.
 
 ## Download and delete (parents' rights)
 
@@ -108,6 +110,13 @@ log out; family device set up, family device removed; admin granted / removed, c
   unlinked (proof of consent; how long to keep it is open question 5), and audit log entries,
   which hold only random IDs. Backups, once there are any, will still hold the data until they
   expire (to decide with hosting).
+- **Delete the whole account**: the parent types their password and ticks a box. Every child
+  only they look after is deleted as above; a child who also has another guardian is kept for
+  that guardian. Then the parent's login, sessions, family devices, email-confirmation records,
+  two-step login records **and their consent records** are deleted. What stays: audit entries
+  with random IDs only (an "account deleted" entry records how many children were deleted, no
+  email). Whether proof of consent must be kept after an account is deleted is a question for
+  the lawyer (lawyer checklist, question 8).
 
 ## Not personal data
 

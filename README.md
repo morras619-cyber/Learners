@@ -135,6 +135,21 @@ something to see.
   kind of screen and checks children's buttons are at least 48px tall.
 - **Lighthouse** (mobile): results and how to re-run are in `docs/lighthouse.md`.
 
+## Before launch (launch items)
+
+- **Delete my account**: on the account page. The parent types their password and ticks a box;
+  every child only they look after is deleted with them.
+- **Two-step login for admins**: an admin must set up an authenticator app (Google
+  Authenticator, Microsoft Authenticator and similar) on their first visit to `/admin`, and
+  from then on log-in asks for a 6-digit code. They also get 10 one-time backup codes. Admins
+  without it cannot open the admin area or change content status. Parents are not asked.
+- **Old rate-limit records** (they contain IP addresses) are deleted after 24 hours.
+- **Decisions for you** (nothing bought or switched on):
+  [hosting and email](docs/decisions/hosting-and-email.md),
+  [leaked-password check](docs/decisions/leaked-password-check.md).
+- **Checklists for reviewers**: [lawyer](docs/review/lawyer-checklist.md),
+  [teacher](docs/review/teacher-checklist.md).
+
 ## Important settings
 
 `ALLOW_DRAFT_CONTENT` decides whether children can see curriculum content that no teacher has
@@ -147,8 +162,10 @@ it to `true` in production, the app **refuses to start** (unless the override
 Parent `demo.parent@example.com`, password `demo-password-123`, with two children: **Lindi**
 (Grade 4, lion, PIN 1234) and **Kabelo** (Grade 2, giraffe, PIN 2468). Log in as the demo
 parent and tap "Set up this device for my children" to try child log-in. Demo admin:
-`demo.admin@example.com`, same password. The demo family is
-never created in production.
+`demo.admin@example.com`, same password; it asks for a two-step code. To get codes, add
+this made-up key to an authenticator app: `NRSWC4TOMVZHGZDFNVXWCZDNNFXG2YLEMV2XA43FMNZGK5BQGAYQ` (or use a backup code: `demo1-backup`,
+`demo2-backup`, `demo3-backup`; each works once until the next `npm run db:seed`). The demo
+family is never created in production.
 
 ## Curriculum content
 

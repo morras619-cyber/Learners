@@ -307,16 +307,18 @@ enum UserRole {
 /// Adults who sign in: parents/guardians and admins. Children are NOT users.
 /// Field names follow the login library (Better Auth).
 model User {
-  id            String   @id @default(uuid()) @db.Uuid
-  email         String   @unique // stored lower-case
-  emailVerified Boolean  @default(false)
+  id               String   @id @default(uuid()) @db.Uuid
+  email            String   @unique // stored lower-case
+  emailVerified    Boolean  @default(false)
   /// Required by the login library; we do NOT collect parent names, so this stays empty.
-  name          String   @default("")
+  name             String   @default("")
   /// Required by the login library; unused (no profile pictures).
-  image         String?
-  role          UserRole @default(parent)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  image            String?
+  role             UserRole @default(parent)
+  /// Two-step login (authenticator app). Required for admins; parents do not use it.
+  twoFactorEnabled Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
 
   sessions           Session[]
   accounts           Account[]
@@ -327,6 +329,7 @@ model User {
   reviewedQuestions  Question[]              @relation("QuestionReviewer")
   prerequisitesAdded ObjectivePrerequisite[]
   familyDevices      FamilyDevice[]
+  twoFactors         TwoFactor[]
 
   @@map("users")
   @@schema("app")
@@ -336,6 +339,24 @@ model User {
 
 /// A signed-in browser. The cookie holds a random token; we do not store IP address or
 /// browser details (they are removed before saving).
+/// Admins' two-step login settings (managed by the login library). The secret and backup
+/// codes are stored encrypted with the app's secret key.
+model TwoFactor {
+  id                      String    @id @default(uuid()) @db.Uuid
+  userId                  String    @db.Uuid
+  user                    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  secret                  String
+  backupCodes             String
+  verified                Boolean   @default(true)
+  failedVerificationCount Int       @default(0)
+  lockedUntil             DateTime?
+
+  @@index([userId])
+  @@index([secret])
+  @@map("two_factors")
+  @@schema("app")
+}
+
 model Session {
   id        String   @id @default(uuid()) @db.Uuid
   userId    String   @db.Uuid

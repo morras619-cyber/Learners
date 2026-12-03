@@ -1,6 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { resetDb, testDb } from "@/db/test-helpers";
-import { hitRateLimit } from "./rate-limit";
+import { hitRateLimit, maybePruneRateLimits, pruneOldRateLimits } from "./rate-limit";
 
 const db = testDb();
 const limit = { max: 3, windowSeconds: 60 };
@@ -29,5 +29,35 @@ describe("rate limit", () => {
       Array.from({ length: 6 }, () => hitRateLimit(db, "test:c", limit, t0)),
     );
     expect(results.filter(Boolean)).toHaveLength(3);
+  });
+});
+
+describe("cleaning up old counters (they can contain IP addresses)", () => {
+  const hoursLater = (h: number) => new Date(t0.getTime() + h * 60 * 60 * 1000);
+  const keys = async () =>
+    (await db.rateLimit.findMany({ orderBy: { key: "asc" } })).map((r) => r.key);
+
+  it("deletes counters not used for 24 hours and keeps recent ones", async () => {
+    await db.rateLimit.create({
+      data: { key: "203.0.113.9/sign-in/email", count: 2, lastRequest: BigInt(t0.getTime()) },
+    });
+    await hitRateLimit(db, "pin:recent-device", limit, hoursLater(23));
+    expect(await pruneOldRateLimits(db, hoursLater(23))).toBe(0);
+    expect(await pruneOldRateLimits(db, hoursLater(25))).toBe(1);
+    expect(await keys()).toEqual(["app:pin:recent-device"]);
+  });
+
+  it("runs on ordinary traffic, but at most once every 10 minutes", async () => {
+    const start = hoursLater(1000);
+    const old = (key: string) =>
+      db.rateLimit.create({ data: { key, count: 1, lastRequest: BigInt(t0.getTime()) } });
+    await old("first");
+    await maybePruneRateLimits(db, start);
+    expect(await keys()).toEqual([]);
+    await old("second");
+    await maybePruneRateLimits(db, new Date(start.getTime() + 5 * 60 * 1000));
+    expect(await keys()).toEqual(["second"]);
+    await maybePruneRateLimits(db, new Date(start.getTime() + 11 * 60 * 1000));
+    expect(await keys()).toEqual([]);
   });
 });

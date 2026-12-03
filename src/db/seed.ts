@@ -2,6 +2,7 @@
  * Seed data: grades 1-7, the Grade 4 topic map, and a made-up DEMO family.
  * Safe to run more than once. Refuses to add the demo family in production.
  */
+import { symmetricEncrypt } from "better-auth/crypto";
 import type { Db } from "@/db/client";
 import { importTopicMap } from "@/curriculum/import";
 import { readTopicMap } from "@/curriculum/topic-map";
@@ -121,7 +122,17 @@ async function ensureDemoPassword(db: Db, userId: string) {
 }
 
 /** A made-up admin for trying the admin area. Never created in production. */
-export async function seedDemoAdmin(db: Db, { isProduction }: { isProduction: boolean }) {
+/**
+ * The demo admin's made-up two-step login (local and preview links only). Add the key to an
+ * authenticator app to try the admin area: DEMO_ADMIN_TOTP_SECRET as "Learners demo admin".
+ */
+export const DEMO_ADMIN_TOTP_SECRET = "learnersdemoadminmadeupsecret001";
+export const DEMO_ADMIN_BACKUP_CODES = ["demo1-backup", "demo2-backup", "demo3-backup"];
+
+export async function seedDemoAdmin(
+  db: Db,
+  { isProduction, authSecret }: { isProduction: boolean; authSecret: string },
+) {
   if (isProduction) throw new Error("Refusing to create the demo admin in production.");
   let admin = await db.user.findUnique({ where: { email: DEMO_ADMIN_EMAIL } });
   if (!admin) {
@@ -144,5 +155,23 @@ export async function seedDemoAdmin(db: Db, { isProduction }: { isProduction: bo
     });
   }
   await ensureDemoPassword(db, admin.id);
-  return admin;
+  await ensureDemoTwoFactor(db, admin.id, authSecret);
+  return db.user.findUniqueOrThrow({ where: { id: admin.id } });
+}
+
+/** Two-step login for the demo admin, stored exactly as the login library stores it. */
+async function ensureDemoTwoFactor(db: Db, userId: string, authSecret: string) {
+  if (await db.twoFactor.count({ where: { userId } })) return;
+  await db.twoFactor.create({
+    data: {
+      userId,
+      secret: await symmetricEncrypt({ key: authSecret, data: DEMO_ADMIN_TOTP_SECRET }),
+      backupCodes: await symmetricEncrypt({
+        key: authSecret,
+        data: JSON.stringify(DEMO_ADMIN_BACKUP_CODES),
+      }),
+      verified: true,
+    },
+  });
+  await db.user.update({ where: { id: userId }, data: { twoFactorEnabled: true } });
 }

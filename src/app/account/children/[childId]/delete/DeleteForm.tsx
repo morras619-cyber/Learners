@@ -21,6 +21,8 @@ export function DeleteForm({
         autoComplete="off"
         required
         maxLength={30}
+        defaultValue={state?.typed}
+        aria-invalid={state?.message ? true : undefined}
       />
       <button
         type="submit"

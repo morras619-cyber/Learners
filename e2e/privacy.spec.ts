@@ -4,7 +4,7 @@
  */
 import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
-import { freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import { freshVisitor, PASSWORD, signUpConfirmedParent, uniqueEmail } from "./helpers";
 
 test.beforeEach(({ page }) => freshVisitor(page));
 
@@ -42,6 +42,8 @@ test("a parent downloads a child's data, then deletes the child", async ({ page 
   await page.getByLabel("Type Thabo to confirm").fill("Thab");
   await page.getByRole("button", { name: "Delete Thabo for good" }).click();
   await expect(page.getByText("The name does not match. Nothing was deleted.")).toBeVisible();
+  // What the parent typed is still there to correct
+  await expect(page.getByLabel("Type Thabo to confirm")).toHaveValue("Thab");
 
   await page.getByLabel("Type Thabo to confirm").fill("Thabo");
   await page.getByRole("button", { name: "Delete Thabo for good" }).click();
@@ -75,4 +77,34 @@ test("downloads only work from our own site and for your own child", async ({ pa
   expect(await otherFamily.text()).not.toContain("Zanele");
   await page.goto(exportUrl.replace(/\/export$/, "/delete"));
   await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
+});
+
+test("a parent deletes their whole account", async ({ page }) => {
+  const email = uniqueEmail("leaving");
+  await signUpConfirmedParent(page, email);
+  await addChild(page, "Lerato");
+  await page.getByRole("link", { name: "Delete my account" }).click();
+  await expect(page.getByText(/Lerato/)).toBeVisible();
+
+  // Wrong password: nothing happens
+  await page.getByLabel("Your password").fill("not-my-password");
+  await page.getByRole("checkbox", { name: /I understand/ }).check();
+  await page.getByRole("button", { name: "Delete my account" }).click();
+  await expect(page.getByText("That password is not right. Nothing was deleted.")).toBeVisible();
+
+  await page.getByLabel("Your password").fill(PASSWORD);
+  await page.getByRole("checkbox", { name: /I understand/ }).check();
+  await page.getByRole("button", { name: "Delete my account" }).click();
+  await expect(page).toHaveURL(/notice=account_deleted/);
+  await expect(
+    page.getByText("Your account and your children's data have been deleted."),
+  ).toBeVisible();
+
+  // The account no longer exists
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+  await page.getByRole("button", { name: "Log in" }).click();
+  await expect(page.getByText("That email and password do not match")).toBeVisible();
+  await page.goto("/account");
+  await expect(page).toHaveURL(/\/login/);
 });

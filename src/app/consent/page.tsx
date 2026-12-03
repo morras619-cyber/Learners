@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { Page } from "@/components/ui";
 import { requireSignedIn } from "@/lib/session";
@@ -20,6 +21,12 @@ export default function ConsentPage() {
       <Suspense fallback={<p>Loading...</p>}>
         <Gate />
       </Suspense>
+      <p className="text-base">
+        Do not want to continue?{" "}
+        <Link href="/account/delete" className="text-red-800 underline">
+          Delete my account and my children&apos;s data
+        </Link>
+      </p>
     </Page>
   );
 }

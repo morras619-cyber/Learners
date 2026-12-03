@@ -6,6 +6,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { seedCurriculum, seedDemoAdmin } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { setAdmin } from "@/lib/admins";
+import { getConfig } from "@/lib/config";
 import { subjectsForGrade, topicForLearner, topicsForSubject } from "./browse";
 import { changeContentStatus, InvalidTransitionError, NotAuthorizedError } from "./status";
 
@@ -41,7 +42,8 @@ beforeEach(async () => {
   await db.account.deleteMany();
   await db.consentRecord.deleteMany();
   await db.user.deleteMany();
-  adminId = (await seedDemoAdmin(db, { isProduction: false })).id;
+  adminId = (await seedDemoAdmin(db, { isProduction: false, authSecret: getConfig().authSecret }))
+    .id;
 });
 afterAll(() => db.$disconnect());
 
@@ -157,6 +159,18 @@ describe("changing content status", () => {
     await db.question.update({ where: { id: q.id }, data: { status: "draft" } });
   });
 
+  it("an admin without two-step login set up cannot change status", async () => {
+    const t = await multiplication();
+    await db.user.update({ where: { id: adminId }, data: { twoFactorEnabled: false } });
+    try {
+      await expect(
+        changeContentStatus(db, adminId, { type: "topic", id: t.id, to: "in_review" }),
+      ).rejects.toBeInstanceOf(NotAuthorizedError);
+    } finally {
+      await db.user.update({ where: { id: adminId }, data: { twoFactorEnabled: true } });
+    }
+  });
+
   it("content cannot skip review (draft straight to approved)", async () => {
     const t = await multiplication();
     await expect(
@@ -204,6 +218,8 @@ describe("admin accounts", () => {
   });
 
   it("the demo admin is never created in production", async () => {
-    await expect(seedDemoAdmin(db, { isProduction: true })).rejects.toThrow(/production/);
+    await expect(seedDemoAdmin(db, { isProduction: true, authSecret: "x" })).rejects.toThrow(
+      /production/,
+    );
   });
 });

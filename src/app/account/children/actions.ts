@@ -124,7 +124,8 @@ export async function removeDeviceAction(form: FormData) {
   redirect("/account?notice=device_removed");
 }
 
-export type DeleteState = { message?: string } | undefined;
+/** `typed` is sent back so the box keeps what the parent typed after a mismatch. */
+export type DeleteState = { message?: string; typed?: string } | undefined;
 
 export async function deleteChildAction(
   childId: string,
@@ -137,7 +138,10 @@ export async function deleteChildAction(
     await deleteChild(getDb(), parent.userId, childId, field(form, "confirmName"));
   } catch (e) {
     if (e instanceof ConfirmationMismatchError) {
-      return { message: "The name does not match. Nothing was deleted." };
+      return {
+        message: "The name does not match. Nothing was deleted.",
+        typed: field(form, "confirmName").slice(0, 30),
+      };
     }
     if (e instanceof ChildNotFoundError) redirect("/account");
     throw e;

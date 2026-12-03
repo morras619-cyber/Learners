@@ -163,6 +163,9 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
       <form action={logoutAction}>
         <SecondaryButton type="submit">Log out</SecondaryButton>
       </form>
+      <Link href="/account/delete" className="min-h-12 text-base text-red-800 underline">
+        Delete my account
+      </Link>
     </>
   );
 }

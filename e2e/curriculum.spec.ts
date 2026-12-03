@@ -3,7 +3,7 @@
  * non-admins cannot open the admin area.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import { freshVisitor, signUpConfirmedParent, uniqueEmail, logInAsDemoAdmin } from "./helpers";
 
 // Next.js keeps earlier screens hidden in the page, so only look at what is visible.
 const banner = (page: Page) =>
@@ -74,7 +74,7 @@ test("subject pages need a child to be logged in", async ({ page }) => {
 });
 
 test("an admin walks a topic through review and back", async ({ page }) => {
-  await logInAs(page, "demo.admin@example.com");
+  await logInAsDemoAdmin(page);
   await page.getByRole("link", { name: /Admin area/ }).click();
   await expect(page.getByRole("heading", { name: "Admin: curriculum" })).toBeVisible();
   await page

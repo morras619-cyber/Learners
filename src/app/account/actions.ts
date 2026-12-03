@@ -40,3 +40,37 @@ export async function acceptConsentAction(
   }
   redirect("/account");
 }
+
+export type DeleteAccountState = { message?: string } | undefined;
+
+const DeleteAccountSchema = z.object({
+  password: z.string().min(1).max(128),
+  understand: z.literal("on"),
+});
+
+export async function deleteAccountAction(
+  _prev: DeleteAccountState,
+  form: FormData,
+): Promise<DeleteAccountState> {
+  await requireSignedIn();
+  const parsed = DeleteAccountSchema.safeParse({
+    password: form.get("password"),
+    understand: form.get("understand"),
+  });
+  if (!parsed.success) {
+    return { message: "Please type your password and tick the box to confirm." };
+  }
+  try {
+    // The login library checks the password, then deletes the account; our hook first
+    // deletes the children only this parent looks after (see src/lib/account-deletion.ts).
+    await getAuth().api.deleteUser({
+      body: { password: parsed.data.password },
+      headers: await headers(),
+    });
+  } catch (e) {
+    const status = (e as { statusCode?: number; status?: number | string }).statusCode;
+    if (status === 429) return { message: "Too many tries. Please wait a minute." };
+    return { message: "That password is not right. Nothing was deleted." };
+  }
+  redirect("/login?notice=account_deleted");
+}

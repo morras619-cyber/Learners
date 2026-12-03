@@ -30,5 +30,35 @@ export async function hitRateLimit(db: Db, key: string, limit: Limit, now = new 
       "lastRequest" = CASE WHEN "rate_limits"."lastRequest" <= ${windowStart} THEN ${nowMs}
                            ELSE "rate_limits"."lastRequest" END
     RETURNING "count"`;
+  await maybePruneRateLimits(db, now);
   return rows[0].count <= limit.max;
+}
+
+/**
+ * Counters older than this are deleted. The login library's counters contain IP addresses,
+ * so we keep them no longer than needed. The longest limit window is 1 hour.
+ */
+export const RATE_LIMIT_KEEP_HOURS = 24;
+const PRUNE_EVERY_MS = 10 * 60 * 1000;
+let lastPrunedAt = 0;
+
+/** Deletes counters not used for RATE_LIMIT_KEEP_HOURS. Returns how many were deleted. */
+export async function pruneOldRateLimits(db: Db, now = new Date()) {
+  const cutoff = BigInt(now.getTime() - RATE_LIMIT_KEEP_HOURS * 60 * 60 * 1000);
+  const { count } = await db.rateLimit.deleteMany({ where: { lastRequest: { lt: cutoff } } });
+  return count;
+}
+
+/**
+ * Called on ordinary traffic (log-ins, PIN tries): cleans up at most once every 10 minutes per
+ * server, so no separate scheduled job is needed. A failure here never blocks the request.
+ */
+export async function maybePruneRateLimits(db: Db, now = new Date()) {
+  if (now.getTime() - lastPrunedAt < PRUNE_EVERY_MS) return;
+  lastPrunedAt = now.getTime();
+  try {
+    await pruneOldRateLimits(db, now);
+  } catch (e) {
+    console.error("Could not clean up old rate-limit records", e);
+  }
 }

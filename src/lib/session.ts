@@ -9,13 +9,20 @@ import { getDb } from "@/db/client";
 import { getAuth } from "./auth";
 import { hasCurrentConsent } from "./consent";
 
-export type ParentSession = { userId: string; email: string; role: "parent" | "admin" };
+export type ParentSession = {
+  userId: string;
+  email: string;
+  role: "parent" | "admin";
+  twoFactorEnabled: boolean;
+};
 
 export async function getParentSession(): Promise<ParentSession | null> {
   const session = await getAuth().api.getSession({ headers: await headers() });
   if (!session) return null;
   const role = (session.user as { role?: string }).role === "admin" ? "admin" : "parent";
-  return { userId: session.user.id, email: session.user.email, role };
+  const twoFactorEnabled =
+    (session.user as { twoFactorEnabled?: boolean }).twoFactorEnabled === true;
+  return { userId: session.user.id, email: session.user.email, role, twoFactorEnabled };
 }
 
 /** Signed in, but consent not checked (used by the consent page itself). */
@@ -32,9 +39,19 @@ export async function requireParent(): Promise<ParentSession> {
   return s;
 }
 
-/** Signed in, consent current, AND an admin. Anyone else gets "not found". */
-export async function requireAdmin(): Promise<ParentSession> {
+/** An admin, whether or not two-step login is set up yet (only for the set-up page). */
+export async function requireAdminRole(): Promise<ParentSession> {
   const s = await requireParent();
   if (s.role !== "admin") notFound();
+  return s;
+}
+
+/**
+ * Signed in, consent current, an admin AND two-step login set up. Anyone else gets "not
+ * found"; an admin without two-step login is sent to set it up first.
+ */
+export async function requireAdmin(): Promise<ParentSession> {
+  const s = await requireAdminRole();
+  if (!s.twoFactorEnabled) redirect("/admin/two-step");
   return s;
 }

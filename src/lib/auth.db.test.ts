@@ -5,11 +5,22 @@
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { createAuth } from "./auth";
+import { createFamilyDevice } from "./family-device";
+import { createChild } from "./learners";
 import { getConfig } from "./config";
 import { giveAccountConsent, hasCurrentConsent, withdrawAccountConsent } from "./consent";
 import { memoryOutbox } from "./mail";
 import { PRIVACY_NOTICE_VERSION, TERMS_VERSION } from "@/legal/versions";
-import { DEMO_PARENT_EMAIL, DEMO_PARENT_PASSWORD, seedDemoFamily } from "@/db/seed";
+import { createOTP } from "@better-auth/utils/otp";
+import {
+  DEMO_ADMIN_BACKUP_CODES,
+  DEMO_ADMIN_EMAIL,
+  DEMO_ADMIN_TOTP_SECRET,
+  DEMO_PARENT_EMAIL,
+  DEMO_PARENT_PASSWORD,
+  seedDemoAdmin,
+  seedDemoFamily,
+} from "@/db/seed";
 
 const db = testDb();
 const cfg = { ...getConfig(), appUrl: "http://localhost:3000" };
@@ -271,5 +282,143 @@ describe("consent", () => {
     await withdrawAccountConsent(db, b.user.id);
     expect(await hasCurrentConsent(db, a.user.id)).toBe(true);
     expect(await hasCurrentConsent(db, b.user.id)).toBe(false);
+  });
+});
+
+describe("deleting the whole account", () => {
+  async function withChildren() {
+    const a = await signedUpAndConfirmed("leaving@example.com");
+    const own = await createChild(db, a.user.id, {
+      nickname: "Lindi",
+      gradeNumber: 4,
+      avatarKey: "lion",
+      pin: "1234",
+      consent: true,
+    });
+    const shared = await createChild(db, a.user.id, {
+      nickname: "Kabelo",
+      gradeNumber: 2,
+      avatarKey: "giraffe",
+      pin: "2468",
+      consent: true,
+    });
+    // Kabelo also has a second guardian
+    const b = await signedUpAndConfirmed("other-guardian@example.com");
+    await db.guardianLink.create({
+      data: { userId: b.user.id, learnerProfileId: shared.id, relationship: "guardian" },
+    });
+    await createFamilyDevice(db, a.user.id);
+    return { a, b, own, shared };
+  }
+
+  it("is refused without the password, or with the wrong one", async () => {
+    const { a, own } = await withChildren();
+    for (const body of [{}, { password: "" }, { password: "wrong-password-123" }]) {
+      const res = await request("/delete-user", { body, cookie: a.cookie });
+      expect(res.status).toBe(400);
+    }
+    expect(await db.user.count({ where: { id: a.user.id } })).toBe(1);
+    expect(await db.learnerProfile.count({ where: { id: own.id } })).toBe(1);
+  });
+
+  it("deletes the account, its log-ins and devices, and children only this parent looks after", async () => {
+    const { a, b, own, shared } = await withChildren();
+    const res = await request("/delete-user", { body: { password: PASSWORD }, cookie: a.cookie });
+    expect(res.status).toBe(200);
+
+    expect(await db.user.count({ where: { id: a.user.id } })).toBe(0);
+    expect(await db.session.count({ where: { userId: a.user.id } })).toBe(0);
+    expect(await db.account.count({ where: { userId: a.user.id } })).toBe(0);
+    expect(await db.familyDevice.count({ where: { userId: a.user.id } })).toBe(0);
+    expect(await db.consentRecord.count({ where: { userId: a.user.id } })).toBe(0);
+    expect(await db.learnerProfile.count({ where: { id: own.id } })).toBe(0);
+    // The child shared with another guardian stays, for that guardian
+    expect(await db.learnerProfile.count({ where: { id: shared.id } })).toBe(1);
+    expect(await db.guardianLink.findMany({ where: { learnerProfileId: shared.id } })).toEqual([
+      expect.objectContaining({ userId: b.user.id }),
+    ]);
+    // The old session cookie no longer works
+    const after = await request("/get-session", { cookie: a.cookie });
+    expect(await after.json()).toBeNull();
+    // Recorded with IDs only
+    const logs = await db.auditLog.findMany({ where: { actorUserId: a.user.id } });
+    expect(logs.map((l) => l.action)).toEqual(
+      expect.arrayContaining(["account.deleted", "learner.deleted"]),
+    );
+    expect(JSON.stringify(logs)).not.toMatch(/leaving@example\.com|Lindi/);
+  });
+
+  it("another parent's session cannot delete this account", async () => {
+    const { a, b } = await withChildren();
+    // b's own password, with b's session: only ever deletes b
+    await request("/delete-user", { body: { password: PASSWORD }, cookie: b.cookie });
+    expect(await db.user.count({ where: { id: a.user.id } })).toBe(1);
+    expect(await db.user.count({ where: { id: b.user.id } })).toBe(0);
+  });
+});
+
+describe("two-step login for admins", () => {
+  const totp = () => createOTP(DEMO_ADMIN_TOTP_SECRET).totp();
+
+  async function adminPasswordStep() {
+    await seedDemoAdmin(db, { isProduction: false, authSecret: cfg.authSecret });
+    const res = await signIn(DEMO_ADMIN_EMAIL, DEMO_PARENT_PASSWORD);
+    expect(res.status).toBe(200);
+    return { res, cookie: cookieHeader(res) };
+  }
+
+  it("the password alone gives no session: a code is needed", async () => {
+    const { res, cookie } = await adminPasswordStep();
+    expect(await res.json()).toMatchObject({ twoFactorRedirect: true });
+    const session = await request("/get-session", { cookie });
+    expect(await session.json()).toBeNull();
+  });
+
+  it("a wrong code is refused; the right code signs in", async () => {
+    const { cookie } = await adminPasswordStep();
+    const wrong = await request("/two-factor/verify-totp", { body: { code: "000000" }, cookie });
+    expect(wrong.status).toBe(401);
+    const right = await request("/two-factor/verify-totp", {
+      body: { code: await totp() },
+      cookie,
+    });
+    expect(right.status).toBe(200);
+    const session = await request("/get-session", { cookie: cookieHeader(right) });
+    expect((await session.json()).user).toMatchObject({
+      email: DEMO_ADMIN_EMAIL,
+      twoFactorEnabled: true,
+    });
+  });
+
+  it("a backup code works once", async () => {
+    const code = DEMO_ADMIN_BACKUP_CODES[0];
+    const first = await adminPasswordStep();
+    const ok = await request("/two-factor/verify-backup-code", {
+      body: { code },
+      cookie: first.cookie,
+    });
+    expect(ok.status).toBe(200);
+    const second = await adminPasswordStep();
+    const again = await request("/two-factor/verify-backup-code", {
+      body: { code },
+      cookie: second.cookie,
+    });
+    expect(again.status).toBe(401);
+  });
+
+  it("the secret and backup codes are not stored in readable form", async () => {
+    await adminPasswordStep();
+    const row = await db.twoFactor.findFirstOrThrow();
+    expect(row.secret).not.toContain(DEMO_ADMIN_TOTP_SECRET);
+    for (const c of DEMO_ADMIN_BACKUP_CODES) expect(row.backupCodes).not.toContain(c);
+  });
+
+  it("parents are not asked for a code", async () => {
+    await signUp("plain@example.com");
+    await confirmEmail("plain@example.com");
+    const res = await signIn("plain@example.com");
+    const body = await res.json();
+    expect(body.twoFactorRedirect).toBeUndefined();
+    expect(body.user.email).toBe("plain@example.com");
   });
 });

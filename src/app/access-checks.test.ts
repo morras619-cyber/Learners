@@ -10,7 +10,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const APP = path.join(__dirname);
-const CHECKS = /\b(requireParent|requireAdmin|requireChild|requireSignedIn|getParentSession)\(/;
+const CHECKS =
+  /\b(requireParent|requireAdmin|requireAdminRole|requireChild|requireSignedIn|getParentSession)\(/;
 
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {

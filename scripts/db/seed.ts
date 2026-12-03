@@ -22,7 +22,7 @@ async function main() {
       console.log("Production: demo family NOT created.");
     } else {
       await seedDemoFamily(db, { isProduction: false });
-      await seedDemoAdmin(db, { isProduction: false });
+      await seedDemoAdmin(db, { isProduction: false, authSecret: cfg.authSecret });
       await seedDemoPractice(db, { isProduction: false });
       console.log("Demo family and demo admin ready (made-up data).");
     }

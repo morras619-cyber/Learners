@@ -13,6 +13,27 @@ export function LoginForm() {
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Admins with two-step login get a second step: a code from their authenticator app.
+  const [needsCode, setNeedsCode] = useState(false);
+  const [useBackup, setUseBackup] = useState(false);
+
+  async function onCode(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setError(null);
+    const code = String(new FormData(e.currentTarget).get("code") ?? "").replace(/\s/g, "");
+    setBusy(true);
+    const { error } = useBackup
+      ? await authClient.twoFactor.verifyBackupCode({ code })
+      : await authClient.twoFactor.verifyTotp({ code });
+    setBusy(false);
+    if (error) {
+      if (error.status === 429)
+        return setError("Too many tries. Please wait a minute and try again.");
+      return setError("That code did not work. Please try the newest code from your app.");
+    }
+    router.push("/account");
+    router.refresh();
+  }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -20,7 +41,7 @@ export function LoginForm() {
     setInfo(null);
     const form = new FormData(e.currentTarget);
     setBusy(true);
-    const { error } = await authClient.signIn.email({
+    const { data, error } = await authClient.signIn.email({
       email: String(form.get("email") ?? "").trim(),
       password: String(form.get("password") ?? ""),
       callbackURL: "/account",
@@ -36,8 +57,48 @@ export function LoginForm() {
       }
       return setError("That email and password do not match. Please try again.");
     }
+    if (data && "twoFactorRedirect" in data && data.twoFactorRedirect) return setNeedsCode(true);
     router.push("/account");
     router.refresh();
+  }
+
+  if (needsCode) {
+    return (
+      <form
+        method="post"
+        onSubmit={onCode}
+        className="flex flex-col gap-5"
+        noValidate
+        key={String(useBackup)}
+      >
+        {error && <Alert kind="error">{error}</Alert>}
+        <p className="text-base">
+          {useBackup
+            ? "Type one of your saved backup codes."
+            : "Open your authenticator app and type the 6-digit code for Learners."}
+        </p>
+        <Field
+          label={useBackup ? "Backup code" : "6-digit code"}
+          id="code"
+          inputMode={useBackup ? "text" : "numeric"}
+          autoComplete="one-time-code"
+          required
+        />
+        <Button type="submit" disabled={busy}>
+          {busy ? "Checking..." : "Continue"}
+        </Button>
+        <button
+          type="button"
+          onClick={() => {
+            setError(null);
+            setUseBackup(!useBackup);
+          }}
+          className="min-h-12 text-left text-base text-blue-700 underline"
+        >
+          {useBackup ? "Use a code from my app instead" : "Lost your phone? Use a backup code"}
+        </button>
+      </form>
+    );
   }
 
   return (

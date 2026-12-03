@@ -60,8 +60,12 @@ export type StatusChange = z.infer<typeof StatusChangeSchema>;
  */
 export async function changeContentStatus(db: Db, actorUserId: string, input: StatusChange) {
   const change = StatusChangeSchema.parse(input);
-  const actor = await db.user.findUnique({ where: { id: actorUserId }, select: { role: true } });
-  if (actor?.role !== "admin") throw new NotAuthorizedError();
+  const actor = await db.user.findUnique({
+    where: { id: actorUserId },
+    select: { role: true, twoFactorEnabled: true },
+  });
+  // Admins only, and only once they have two-step login set up.
+  if (actor?.role !== "admin" || !actor.twoFactorEnabled) throw new NotAuthorizedError();
 
   const current =
     change.type === "topic"

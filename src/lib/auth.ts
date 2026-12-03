@@ -12,13 +12,16 @@ import { betterAuth, type BetterAuthOptions } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { APIError, createAuthMiddleware, getSessionFromCtx } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
+import { twoFactor } from "better-auth/plugins";
 import { z } from "zod";
 import { getDb, type Db } from "@/db/client";
 import { getConfig, type AppConfig } from "./config";
+import { removeFamilyData } from "./account-deletion";
 import { audit } from "./audit";
 import { giveAccountConsent } from "./consent";
 import { sendMail } from "./mail";
 import { hashPassword, verifyPassword } from "./password";
+import { maybePruneRateLimits } from "./rate-limit";
 
 export const PASSWORD_MIN = 10;
 export const PASSWORD_MAX = 128;
@@ -50,6 +53,14 @@ export function createAuth(db: Db, cfg: AppConfig) {
       additionalFields: {
         // Never accepted from the sign-up form: nobody can make themselves an admin.
         role: { type: "string", required: false, defaultValue: "parent", input: false },
+      },
+      // Parents can delete their whole account (always with their password, see hooks below).
+      // Children only this parent looks after are deleted first, with all their data.
+      deleteUser: {
+        enabled: true,
+        beforeDelete: async (user) => {
+          await removeFamilyData(db, user.id);
+        },
       },
     },
     session: {
@@ -112,6 +123,10 @@ export function createAuth(db: Db, cfg: AppConfig) {
         "/sign-in/email": { window: 60, max: 5 },
         "/sign-up/email": { window: 60, max: 3 },
         "/send-verification-email": { window: 60, max: 3 },
+        "/delete-user": { window: 60, max: 5 },
+        "/two-factor/verify-totp": { window: 60, max: 5 },
+        "/two-factor/verify-backup-code": { window: 60, max: 5 },
+        "/two-factor/enable": { window: 60, max: 5 },
       },
     },
     databaseHooks: {
@@ -149,6 +164,10 @@ export function createAuth(db: Db, cfg: AppConfig) {
     },
     hooks: {
       before: createAuthMiddleware(async (ctx) => {
+        // Clean up old counters on log-ins and sign-ups (not on page loads, which also pass here).
+        if (ctx.path === "/sign-in/email" || ctx.path === "/sign-up/email") {
+          await maybePruneRateLimits(db);
+        }
         if (ctx.path === "/sign-up/email") {
           if (!SignUpConsentSchema.safeParse(ctx.body).success) {
             throw new APIError("BAD_REQUEST", {
@@ -158,6 +177,16 @@ export function createAuth(db: Db, cfg: AppConfig) {
           }
           if (typeof ctx.body?.name === "string" && ctx.body.name !== "") {
             throw new APIError("BAD_REQUEST", { message: "Name is not collected." });
+          }
+        }
+        if (ctx.path === "/delete-user") {
+          // The library would also accept a request without a password; we never do.
+          const password = (ctx.body as { password?: unknown } | undefined)?.password;
+          if (typeof password !== "string" || password === "" || ctx.body?.token) {
+            throw new APIError("BAD_REQUEST", {
+              message: "Your password is needed to delete your account.",
+              code: "PASSWORD_REQUIRED",
+            });
           }
         }
         if (ctx.path === "/sign-out") {
@@ -187,7 +216,16 @@ export function createAuth(db: Db, cfg: AppConfig) {
         }
       }),
     },
-    plugins: [nextCookies()],
+    plugins: [
+      // Two-step login with an authenticator app. Required for admins (see requireAdmin);
+      // after 10 wrong codes the account is locked for 15 minutes.
+      twoFactor({
+        issuer: "Learners",
+        // The library's default keeps backup codes as plain text; we encrypt them.
+        backupCodeOptions: { storeBackupCodes: "encrypted" },
+      }),
+      nextCookies(), // must stay last
+    ],
   } satisfies BetterAuthOptions;
 
   return betterAuth(options);
