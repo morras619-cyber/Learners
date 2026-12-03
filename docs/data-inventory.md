@@ -127,6 +127,7 @@ log out; family device set up, family device removed; admin granted / removed, c
 
 ## Not personal data
 
-Everything in the `curriculum` area (topics, objectives, questions, documents) is curriculum
-content. The only personal link is the reviewer's user ID and time on topics and objectives
+Everything in the `curriculum` area (topics, objectives, questions, documents, and the official
+names in other languages: `subject_translations`, `topic_translations`, `objective_translations`)
+is curriculum content. The only personal link is the reviewer's user ID and time on topics and objectives
 (who last changed the review status). Admin pages show the reviewer's email to other admins.

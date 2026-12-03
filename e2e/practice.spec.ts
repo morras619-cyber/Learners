@@ -202,9 +202,21 @@ test("a child who learns in Afrikaans sees Afrikaans screens, questions and tuto
   await expect(visible(page, "Graad 4")).toBeVisible();
   await expect(page.getByRole("button", { name: "Teken uit" })).toBeVisible();
 
-  await page.getByRole("link", { name: /Mathematics/ }).click();
+  // Curriculum names come from the official Afrikaans CAPS; the banner is in Afrikaans too.
+  await expect(
+    visible(page, "Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie"),
+  ).toBeVisible();
+  await expect(visible(page, "Prototype - content not yet teacher-reviewed")).toHaveCount(0);
+  await page.getByRole("link", { name: /Wiskunde/ }).click();
   await expect(page.getByRole("heading", { name: "Kwartaal 1" })).toBeVisible();
-  await page.getByRole("link", { name: "WHOLE NUMBERS: MULTIPLICATION" }).first().click();
+  await page.getByRole("link", { name: "Heelgetalle: Vermenigvuldiging" }).first().click();
+  await expect(page.getByRole("heading", { name: "Heelgetalle: Vermenigvuldiging" })).toBeVisible();
+  await page.getByText("Vir grootmense").filter({ visible: true }).click();
+  await expect(visible(page, "Veelvoude van 1-syferheelgetalle tot minstens 100.")).toBeVisible();
+  // A line with no official Afrikaans wording stays English, marked as English.
+  await expect(
+    page.locator("li[lang='en-ZA']").filter({ hasText: "Multiplication of one-digit numbers" }),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Begin oefen" }).click();
 
   // The tutor opens with an example, in Afrikaans.

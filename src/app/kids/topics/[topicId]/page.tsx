@@ -10,7 +10,7 @@ import { getConfig } from "@/lib/config";
 import { hasPracticeQuestions } from "@/practice/session";
 import { KidsPage } from "../../KidsPage";
 import { startPracticeAction } from "../../practice/actions";
-import { htmlLang } from "@/i18n/languages";
+import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
 
 export const metadata: Metadata = { title: "Topic - Learners" };
@@ -24,12 +24,13 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
   const topic = await topicForLearner(getDb(), topicId, {
     gradeNumber: learner.gradeNumber,
     allowDraftContent,
+    language: toLanguage(learner.language),
   });
   if (!topic) notFound();
   const canPractise = await hasPracticeQuestions(getDb(), learner, topic.id, allowDraftContent);
   return (
     <div lang={htmlLang(learner.language)} className="contents">
-      {topic.showsDraft && <PrototypeBanner />}
+      {topic.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
       <p className="text-lg text-zinc-700">
         {topic.subject.name} · {t.term(topic.term.number)}
       </p>
@@ -52,9 +53,14 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
         </summary>
         <ul className="flex list-disc flex-col gap-1 pl-6 text-base">
           {topic.objectives.map((o) => (
-            <li key={o.id}>{o.text}</li>
+            <li key={o.id} lang={o.english ? "en-ZA" : undefined} className="whitespace-pre-line">
+              {o.text}
+            </li>
           ))}
         </ul>
+        {topic.objectives.some((o) => o.english) && t.stillEnglish && (
+          <p className="mt-2 text-sm text-zinc-700">{t.stillEnglish}</p>
+        )}
       </details>
       <Link
         href={`/kids/subjects/${topic.subject.code}`}

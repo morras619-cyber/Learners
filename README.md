@@ -179,9 +179,26 @@ something to see.
   they match, and tests check that Afrikaans questions use the same numbers and answers as
   English, contain no English words, and that every sum the tutor shows is right in both.
 - **Draft Afrikaans:** written by Claude Code and not yet checked by a fluent Afrikaans maths
-  teacher. Subject, topic and objective names still show in English: they must come from the
-  official Afrikaans ATP, which is not in the project yet. Parent screens and legal documents
-  are English only for now.
+  teacher. Parent screens and legal documents are English only for now.
+
+## Afrikaans curriculum names (Stage 11)
+
+- An Afrikaans child sees "Wiskunde", Afrikaans topic names ("Heelgetalle: Vermenigvuldiging")
+  and, under "Vir grootmense", the Afrikaans wording of each line. The yellow banner is in
+  Afrikaans too.
+- **Nothing is translated by us.** No Afrikaans 2026 Grade 4 ATP could be found online, so the
+  names are copied word for word from the official Afrikaans CAPS (KABV Wiskunde Graad 4-6,
+  `docs/sources/KABV_IF_Wiskunde_Gr4-6_2011.pdf`), each with its page number.
+- A line gets Afrikaans only where the English 2026 ATP says the same as CAPS. 54 of 77 lines
+  have official Afrikaans wording; the other 23 stay English (marked as English on the page)
+  until we have the Afrikaans 2026 ATP. Open question 24 lists what to check.
+- The names are in `data/curriculum/grade4_maths_afrikaans_names.xlsx` (built from
+  `scripts/curriculum/g4-maths-caps-afrikaans.transcription.ts`). They load as **draft**, like
+  the English. With drafts switched off (the live app), a topic shows its English name until its
+  Afrikaans name is approved too.
+- To load a corrected spreadsheet: `npm run curriculum:import-names -- <file.xlsx>`. As with the
+  English, the import refuses to change wording already in the database, and refuses any row
+  whose English does not match (so a name can never land on the wrong topic).
 
 ## Before launch (launch items)
 
@@ -236,5 +253,6 @@ that is already in the database.
 8. More fun practice (levels, pictures, animal buddy, dress-up) - **done**
 9. The tutor (visual step-by-step explanations) - **done**
 10. Afrikaans for children (per child) - **done** (Afrikaans parent screens: later)
+11. Afrikaans curriculum names from the official Afrikaans CAPS - **done**
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

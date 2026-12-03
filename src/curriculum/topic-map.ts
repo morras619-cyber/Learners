@@ -72,7 +72,7 @@ export type TopicMap = {
 export class TopicMapError extends Error {}
 
 /** Text of a cell exactly as stored (rich text joined, numbers as strings). */
-function cellText(cell: ExcelJS.Cell): string {
+export function cellText(cell: ExcelJS.Cell): string {
   const v = cell.value;
   if (v === null || v === undefined) return "";
   if (typeof v === "string") return v;
@@ -84,7 +84,7 @@ function cellText(cell: ExcelJS.Cell): string {
 }
 
 /** Rows of a sheet as objects keyed by the header row. Empty rows are skipped. */
-function rows(wb: ExcelJS.Workbook, sheetName: string, required = true) {
+export function rows(wb: ExcelJS.Workbook, sheetName: string, required = true) {
   const ws = wb.getWorksheet(sheetName);
   if (!ws) {
     if (required) throw new TopicMapError(`Sheet "${sheetName}" is missing.`);
@@ -109,7 +109,7 @@ function rows(wb: ExcelJS.Workbook, sheetName: string, required = true) {
   return out;
 }
 
-function parse<T>(schema: z.ZodType<T>, data: unknown, where: string): T {
+export function parse<T>(schema: z.ZodType<T>, data: unknown, where: string): T {
   const r = schema.safeParse(data);
   if (!r.success) {
     throw new TopicMapError(

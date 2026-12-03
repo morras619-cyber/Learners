@@ -8,9 +8,18 @@
  */
 import { z } from "zod";
 import type { Db } from "@/db/client";
+import type { Language } from "@/i18n/languages";
 import { visibleStatuses } from "./status";
 
-export type Options = { gradeNumber: number; allowDraftContent: boolean };
+export type Options = {
+  gradeNumber: number;
+  allowDraftContent: boolean;
+  /**
+   * The child's learning language. Official names in that language are shown where they
+   * exist and their status is visible; otherwise the English is shown.
+   */
+  language?: Language;
+};
 
 /** Topics a learner may see. */
 export const topicFilter = ({ gradeNumber, allowDraftContent }: Options) => ({
@@ -20,13 +29,29 @@ export const topicFilter = ({ gradeNumber, allowDraftContent }: Options) => ({
   status: { in: visibleStatuses(allowDraftContent) },
 });
 
+/** Which official names to look up: none for English (the curriculum itself is English). */
+const nameLanguage = (opts: Options) =>
+  opts.language && opts.language !== "en" ? opts.language : "none";
+
+/** Prisma filter for a topic's/objective's name in the child's language, if visible. */
+const namesIn = (opts: Options) => ({
+  where: { language: nameLanguage(opts), status: { in: visibleStatuses(opts.allowDraftContent) } },
+});
+
 /** Subjects that have at least one visible topic for this grade. */
 export async function subjectsForGrade(db: Db, opts: Options) {
-  const subjects = await db.subject.findMany({
+  const language = nameLanguage(opts);
+  const rows = await db.subject.findMany({
     where: { topics: { some: topicFilter(opts) } },
-    select: { id: true, code: true, name: true },
+    select: {
+      id: true,
+      code: true,
+      name: true,
+      names: { where: { language }, select: { name: true } },
+    },
     orderBy: { name: "asc" },
   });
+  const subjects = rows.map(({ names, ...s }) => ({ ...s, name: names[0]?.name ?? s.name }));
   const unapproved = visibleStatuses(opts.allowDraftContent).filter((s) => s !== "approved");
   const anyDraft =
     subjects.length > 0 &&
@@ -37,25 +62,41 @@ export async function subjectsForGrade(db: Db, opts: Options) {
 
 /** Visible topics of one subject for this grade, grouped by term. */
 export async function topicsForSubject(db: Db, subjectCode: string, opts: Options) {
-  const subject = await db.subject.findUnique({
+  const language = nameLanguage(opts);
+  const row = await db.subject.findUnique({
     where: { code: subjectCode },
-    select: { id: true, code: true, name: true },
+    select: {
+      id: true,
+      code: true,
+      name: true,
+      names: { where: { language }, select: { name: true } },
+    },
   });
-  if (!subject) return null;
+  if (!row) return null;
+  const subject = { id: row.id, code: row.code, name: row.names[0]?.name ?? row.name };
   const topics = await db.topic.findMany({
     where: { ...topicFilter(opts), subjectId: subject.id },
-    select: { id: true, title: true, status: true, term: { select: { number: true } } },
+    select: {
+      id: true,
+      title: true,
+      status: true,
+      term: { select: { number: true } },
+      names: { ...namesIn(opts), select: { title: true, status: true } },
+    },
     orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
   });
   if (topics.length === 0) return null;
   const terms = new Map<number, { id: string; title: string }[]>();
   for (const t of topics) {
-    terms.set(t.term.number, [...(terms.get(t.term.number) ?? []), { id: t.id, title: t.title }]);
+    const title = t.names[0]?.title ?? t.title;
+    terms.set(t.term.number, [...(terms.get(t.term.number) ?? []), { id: t.id, title }]);
   }
   return {
     subject,
     terms: [...terms.entries()].map(([number, items]) => ({ number, topics: items })),
-    showsDraft: topics.some((t) => t.status !== "approved"),
+    showsDraft: topics.some(
+      (t) => t.status !== "approved" || t.names.some((n) => n.status !== "approved"),
+    ),
   };
 }
 
@@ -63,26 +104,59 @@ export async function topicsForSubject(db: Db, subjectCode: string, opts: Option
 export async function topicForLearner(db: Db, topicId: string, opts: Options) {
   if (!z.uuid().safeParse(topicId).success) return null;
   const statuses = visibleStatuses(opts.allowDraftContent);
+  const language = nameLanguage(opts);
   const topic = await db.topic.findFirst({
     where: { id: topicId, ...topicFilter(opts) },
     select: {
       id: true,
       title: true,
       status: true,
-      subject: { select: { code: true, name: true } },
+      names: { ...namesIn(opts), select: { title: true, status: true } },
+      subject: {
+        select: { code: true, name: true, names: { where: { language }, select: { name: true } } },
+      },
       term: { select: { number: true } },
       objectives: {
         where: { status: { in: statuses } },
-        select: { id: true, concept: true, text: true, status: true },
+        select: {
+          id: true,
+          concept: true,
+          text: true,
+          status: true,
+          names: { ...namesIn(opts), select: { concept: true, text: true, status: true } },
+        },
         orderBy: { sortOrder: "asc" },
       },
     },
   });
   if (!topic) return null;
+  const title = topic.names[0];
+  const objectives = topic.objectives.map((o) => {
+    const name = o.names[0];
+    return {
+      id: o.id,
+      concept: name?.concept ?? o.concept,
+      text: name?.text ?? o.text,
+      status: o.status,
+      /** Shown in English because there is no official wording in the child's language yet. */
+      english: language !== "none" && !name,
+      nameStatus: name?.status,
+    };
+  });
   return {
-    ...topic,
+    id: topic.id,
+    title: title?.title ?? topic.title,
+    status: topic.status,
+    subject: { code: topic.subject.code, name: topic.subject.names[0]?.name ?? topic.subject.name },
+    term: topic.term,
+    objectives,
     showsDraft:
-      topic.status !== "approved" || topic.objectives.some((o) => o.status !== "approved"),
+      topic.status !== "approved" ||
+      (title !== undefined && title.status !== "approved") ||
+      objectives.some(
+        (o) =>
+          o.status !== "approved" || (o.nameStatus !== undefined && o.nameStatus !== "approved"),
+      ),
   };
 }
 

@@ -67,6 +67,9 @@ model SourceDocument {
   topicReferences TopicReference[]
   objectives      Objective[]
   priorKnowledge  PriorKnowledge[]
+  subjectNames    SubjectTranslation[]
+  topicNames      TopicTranslation[]
+  objectiveNames  ObjectiveTranslation[]
 
   @@unique([title, versionLabel])
   @@map("source_documents")
@@ -74,10 +77,11 @@ model SourceDocument {
 }
 
 model Subject {
-  id     String  @id @default(uuid()) @db.Uuid
-  code   String  @unique // "MATH"
+  id     String               @id @default(uuid()) @db.Uuid
+  code   String               @unique // "MATH"
   name   String // "Mathematics"
   topics Topic[]
+  names  SubjectTranslation[]
 
   @@map("subjects")
   @@schema("curriculum")
@@ -142,6 +146,7 @@ model Topic {
   references       TopicReference[]
   priorKnowledge   PriorKnowledge[]
   practiceSessions PracticeSession[]
+  names            TopicTranslation[]
 
   @@unique([curriculumVersionId, code])
   @@index([curriculumVersionId, gradeId, subjectId, termId, sortOrder])
@@ -194,11 +199,72 @@ model Objective {
   questions  Question[]
   attempts   Attempt[]
   mastery    Mastery[]
+  names      ObjectiveTranslation[]
 
   @@unique([curriculumVersionId, code])
   @@index([topicId, sortOrder])
   @@index([status])
   @@map("objectives")
+  @@schema("curriculum")
+}
+
+/// Official name of a subject in another language (e.g. "Wiskunde"), with its source.
+model SubjectTranslation {
+  id               String         @id @default(uuid()) @db.Uuid
+  subjectId        String         @db.Uuid
+  subject          Subject        @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  language         String // "af" (CHECK constraint in SQL)
+  name             String // exactly as printed
+  sourceDocumentId String         @db.Uuid
+  sourceDocument   SourceDocument @relation(fields: [sourceDocumentId], references: [id], onDelete: Restrict)
+  sourcePages      String
+  createdAt        DateTime       @default(now())
+
+  @@unique([subjectId, language])
+  @@map("subject_translations")
+  @@schema("curriculum")
+}
+
+/// Official name of a topic in another language, copied from an official document in that
+/// language (never translated by us). Reviewed separately from the English topic.
+model TopicTranslation {
+  id               String         @id @default(uuid()) @db.Uuid
+  topicId          String         @db.Uuid
+  topic            Topic          @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  language         String // "af" (CHECK constraint in SQL)
+  title            String // exactly as printed
+  note             String? // why this name was chosen, for the reviewer
+  sourceDocumentId String         @db.Uuid
+  sourceDocument   SourceDocument @relation(fields: [sourceDocumentId], references: [id], onDelete: Restrict)
+  sourcePages      String
+  status           ContentStatus  @default(draft)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@unique([topicId, language])
+  @@map("topic_translations")
+  @@schema("curriculum")
+}
+
+/// Official wording of an objective in another language, copied word for word from an
+/// official document in that language (never translated by us).
+model ObjectiveTranslation {
+  id               String         @id @default(uuid()) @db.Uuid
+  objectiveId      String         @db.Uuid
+  objective        Objective      @relation(fields: [objectiveId], references: [id], onDelete: Cascade)
+  language         String // "af" (CHECK constraint in SQL)
+  concept          String // the sub-heading, as printed
+  text             String // word for word; never edited by imports
+  transcriberNote  String?
+  sourceDocumentId String         @db.Uuid
+  sourceDocument   SourceDocument @relation(fields: [sourceDocumentId], references: [id], onDelete: Restrict)
+  sourcePage       Int
+  status           ContentStatus  @default(draft)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@unique([objectiveId, language])
+  @@map("objective_translations")
   @@schema("curriculum")
 }
 

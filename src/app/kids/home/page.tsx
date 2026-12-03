@@ -12,7 +12,7 @@ import { switchChildAction } from "../actions";
 import { totalXp } from "@/practice/session";
 import { KidsPage } from "../KidsPage";
 import { subjectEmoji } from "../subjects";
-import { htmlLang } from "@/i18n/languages";
+import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
 
 export const metadata: Metadata = { title: "Your subjects - Learners" };
@@ -24,10 +24,11 @@ async function ChildHome() {
   const { subjects, showsDraft } = await subjectsForGrade(getDb(), {
     gradeNumber: learner.gradeNumber,
     allowDraftContent: getConfig().allowDraftContent,
+    language: toLanguage(learner.language),
   });
   return (
     <div lang={htmlLang(learner.language)} className="contents">
-      {showsDraft && <PrototypeBanner />}
+      {showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
       <Buddy
         avatarKey={learner.avatarKey}
         hat={learner.outfitHat}

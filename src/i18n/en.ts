@@ -25,6 +25,8 @@ export const en = {
     })[d] ?? `${d}ths`,
 
   /** Child screens. */
+  /** The yellow banner on screens showing curriculum content no teacher has approved yet. */
+  prototype: "Prototype - content not yet teacher-reviewed",
   kids: {
     loading: "Loading...",
     back: "Back",
@@ -46,6 +48,8 @@ export const en = {
     startPractice: "Start practice",
     noQuestions: "No practice questions for this topic yet.",
     forGrownUps: "For grown-ups: what this topic covers",
+    /** Under the grown-ups list when some lines have no official wording in this language. */
+    stillEnglish: "",
     questionOf: (i: number, n: number) => `Question ${i} of ${n}`,
     levelOf: (l: number) => `Level ${l} of 3`,
     progress: "Progress",

@@ -80,7 +80,11 @@ ewe; afrond; plekwaardetabel; getallelyn. Are these the words Grade 4 learners a
 7k. "Tel vorentoe in 5'e", "Rond 365 af tot die naaste 10", "Watter getal pas in die
 blokkie?": natural for a 9-year-old?
 7l. The tutor's sentences and the praise ("Mooi so!", "Slim gedink!", "Sharp sharp!").
-7m. Topic names are still English: they must be taken from the official Afrikaans ATP.
+7m. Subject, topic and objective names in Afrikaans are copied from the official Afrikaans CAPS
+(KABV Wiskunde Graad 4-6, `docs/sources/KABV_IF_Wiskunde_Gr4-6_2011.pdf`). Check each row of
+`data/curriculum/grade4_maths_afrikaans_names.xlsx` against the KABV page shown. Empty rows have
+no official wording: if you have the Afrikaans 2026 ATP, fill them in from it (word for word,
+with its page). Is "Datahantering" right for the ATP's "Data cycle"?
 
 ## 3. Progress labels shown to parents (open questions 8 and 10)
 

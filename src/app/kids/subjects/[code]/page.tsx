@@ -9,7 +9,7 @@ import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { KidsPage } from "../../KidsPage";
 import { subjectEmoji } from "../../subjects";
-import { htmlLang } from "@/i18n/languages";
+import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
 
 export const metadata: Metadata = { title: "Topics - Learners" };
@@ -21,11 +21,12 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
   const data = await topicsForSubject(getDb(), code, {
     gradeNumber: learner.gradeNumber,
     allowDraftContent: getConfig().allowDraftContent,
+    language: toLanguage(learner.language),
   });
   if (!data) notFound();
   return (
     <div lang={htmlLang(learner.language)} className="contents">
-      {data.showsDraft && <PrototypeBanner />}
+      {data.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
       <h1 className="text-3xl font-bold">
         <span aria-hidden>{subjectEmoji(data.subject.code)}</span> {data.subject.name}
       </h1>

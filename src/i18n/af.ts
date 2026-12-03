@@ -26,6 +26,7 @@ export const af: Messages = {
       10: "tiendes",
     })[d] ?? `${d}des`,
 
+  prototype: "Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie",
   kids: {
     loading: "Laai tans...",
     back: "Terug",
@@ -47,7 +48,9 @@ export const af: Messages = {
     term: (n: number) => `Kwartaal ${n}`,
     startPractice: "Begin oefen",
     noQuestions: "Nog geen oefenvrae vir hierdie onderwerp nie.",
-    forGrownUps: "Vir grootmense: wat hierdie onderwerp dek (in Engels)",
+    forGrownUps: "Vir grootmense: wat hierdie onderwerp dek",
+    stillEnglish:
+      "Reëls in Engels het nog nie ’n amptelike Afrikaanse bewoording nie (uit die Engelse 2026-onderrigplan).",
     questionOf: (i: number, n: number) => `Vraag ${i} van ${n}`,
     levelOf: (l: number) => `Vlak ${l} van 3`,
     progress: "Vordering",

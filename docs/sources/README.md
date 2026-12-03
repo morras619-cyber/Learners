@@ -3,10 +3,11 @@
 Official Department of Basic Education documents used as the **only** source for curriculum
 data. Every topic and objective in the database cites one of these (document, version, page).
 
-| File                                 | Document                                                  | Version / year              | Pages         |
-| ------------------------------------ | --------------------------------------------------------- | --------------------------- | ------------- |
-| `2026_ATP_Mathematics_Grade_4.pdf`   | 2026 Annual Teaching Plan, Mathematics, Grade 4 (English) | 2026 ATP                    | 8 (Terms 1-4) |
-| `CAPS_IP_Mathematics_Gr4-6_2011.pdf` | CAPS Mathematics, Intermediate Phase, Grades 4-6          | © 2011 DBE (published 2012) | 306           |
+| File                                 | Document                                                     | Version / year              | Pages         |
+| ------------------------------------ | ------------------------------------------------------------ | --------------------------- | ------------- |
+| `2026_ATP_Mathematics_Grade_4.pdf`   | 2026 Annual Teaching Plan, Mathematics, Grade 4 (English)    | 2026 ATP                    | 8 (Terms 1-4) |
+| `CAPS_IP_Mathematics_Gr4-6_2011.pdf` | CAPS Mathematics, Intermediate Phase, Grades 4-6             | © 2011 DBE (published 2012) | 306           |
+| `KABV_IF_Wiskunde_Gr4-6_2011.pdf`    | KABV Wiskunde, Intermediêre fase, Graad 4-6 (Afrikaans CAPS) | © 2011 DBE                  | 312           |
 
 When the ATP and CAPS disagree (e.g. which term a topic is taught in), the difference is
 recorded and flagged to the founder; it is never resolved silently.

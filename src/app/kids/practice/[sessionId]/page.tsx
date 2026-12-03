@@ -13,7 +13,7 @@ import { XP_DAILY_CAP } from "@/practice/xp";
 import { KidsPage } from "../../KidsPage";
 import { startPracticeAction } from "../actions";
 import { QuestionCard } from "./QuestionCard";
-import { htmlLang } from "@/i18n/languages";
+import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor, type Messages } from "@/i18n";
 
 export const metadata: Metadata = { title: "Practice - Learners" };
@@ -34,7 +34,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
 
   return (
     <div lang={htmlLang(learner.language)} className="contents">
-      {view.showsDraft && <PrototypeBanner />}
+      {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
       {view.current ? (
         <QuestionCard
           key={view.index}
