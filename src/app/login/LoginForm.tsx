@@ -6,6 +6,8 @@ import { useState } from "react";
 import { Alert, Button, Field } from "@/components/ui";
 import { authClient } from "@/lib/auth-client";
 
+const SERVER_PROBLEM = "Something went wrong on our side. Please try again later.";
+
 export function LoginForm() {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
@@ -27,6 +29,8 @@ export function LoginForm() {
     if (error) {
       if (error.status === 429)
         return setError("Too many tries. Please wait a minute and try again.");
+      // A problem on our side (e.g. the database is down) is not the visitor's fault.
+      if (!error.status || error.status >= 500) return setError(SERVER_PROBLEM);
       if (error.code === "EMAIL_NOT_VERIFIED") {
         return setInfo("Please confirm your email first. We have sent you a new link.");
       }

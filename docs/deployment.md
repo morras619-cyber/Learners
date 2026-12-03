@@ -15,6 +15,9 @@ Hosting for **preview/test links only** while we build. No real family data goes
 - On preview links, draft curriculum content is allowed and shows the prototype banner. On
   production, drafts are off unless explicitly overridden (see `src/lib/config.ts`).
 
+- **No database is connected to the test links yet** (founder's choice, for now). Pages that
+  need stored data, such as log-in and practice, show "Something went wrong on our side". The
+  stage reports include phone screenshots instead.
 - **Sign-up on preview links does not work yet:** it needs the database (above) and an email
   service to send confirmation links. No email provider is chosen (cost decision). Until then,
   try sign-up locally with Mailpit, or log in as the made-up demo parent once a database is

@@ -5,6 +5,8 @@ import { useState } from "react";
 import { Alert, Button, Field } from "@/components/ui";
 import { authClient } from "@/lib/auth-client";
 
+const SERVER_PROBLEM = "Something went wrong on our side. Please try again later.";
+
 const MESSAGES: Record<string, string> = {
   CONSENT_REQUIRED: "Please tick both boxes to agree to the Terms and the Privacy Notice.",
   PASSWORD_TOO_SHORT: "Your password needs at least 10 characters.",
@@ -42,6 +44,8 @@ export function SignupForm() {
     if (error) {
       if (error.status === 429)
         return setError("Too many tries. Please wait a minute and try again.");
+      // A problem on our side (e.g. the database is down) is not the visitor's fault.
+      if (!error.status || error.status >= 500) return setError(SERVER_PROBLEM);
       return setError(MESSAGES[error.code ?? ""] ?? "Something went wrong. Please try again.");
     }
     setSentTo(email);
