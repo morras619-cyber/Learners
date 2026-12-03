@@ -5,7 +5,7 @@ import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { ImportConflictError, importTopicMap } from "./import";
 import { readTopicMap, TopicMapError } from "./topic-map";
-import { seedCurriculum, seedDemoFamily } from "@/db/seed";
+import { DEMO_CHILDREN, seedCurriculum, seedDemoFamily } from "@/db/seed";
 import { tmpdir } from "node:os";
 
 const FILE = "data/curriculum/grade4_maths_2026_atp_topic_map.xlsx";
@@ -152,10 +152,22 @@ describe("seed", () => {
     );
     expect(await db.grade.count()).toBe(7);
     expect(await db.user.count()).toBe(1);
-    expect(await db.learnerProfile.count()).toBe(2);
-    expect(await db.guardianLink.count()).toBe(2);
-    expect(await db.consentRecord.count({ where: { type: "child_data_processing" } })).toBe(2);
+    expect(await db.learnerProfile.count()).toBe(DEMO_CHILDREN.length);
+    expect(await db.guardianLink.count()).toBe(DEMO_CHILDREN.length);
+    expect(await db.consentRecord.count({ where: { type: "child_data_processing" } })).toBe(
+      DEMO_CHILDREN.length,
+    );
     expect(await db.account.count({ where: { providerId: "credential" } })).toBe(1);
+  });
+
+  it("adds demo children that an older demo family is missing (Anri, in Afrikaans)", async () => {
+    await seedCurriculum(db);
+    await seedDemoFamily(db, { isProduction: false });
+    await db.learnerProfile.deleteMany({ where: { nickname: "Anri" } });
+    await seedDemoFamily(db, { isProduction: false });
+    const anri = await db.learnerProfile.findFirstOrThrow({ where: { nickname: "Anri" } });
+    expect(anri.language).toBe("af");
+    expect(await db.learnerProfile.count()).toBe(DEMO_CHILDREN.length);
   });
 
   it("refuses to create the demo family in production", async () => {

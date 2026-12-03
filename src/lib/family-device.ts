@@ -119,7 +119,7 @@ export async function childrenForDevice(db: Db, deviceToken: string | undefined)
   if (!device) return null;
   return db.learnerProfile.findMany({
     where: loginableChild(device.userId),
-    select: { id: true, nickname: true, avatarKey: true },
+    select: { id: true, nickname: true, avatarKey: true, language: true },
     orderBy: { createdAt: "asc" },
   });
 }
@@ -129,7 +129,7 @@ export async function childForDevice(db: Db, deviceToken: string | undefined, ch
   if (!device || !z.uuid().safeParse(childId).success) return null;
   return db.learnerProfile.findFirst({
     where: { id: childId, ...loginableChild(device.userId) },
-    select: { id: true, nickname: true, avatarKey: true },
+    select: { id: true, nickname: true, avatarKey: true, language: true },
   });
 }
 
@@ -235,6 +235,7 @@ export async function findLearnerSession(db: Db, sessionToken: string | undefine
           gradeNumber: true,
           outfitHat: true,
           outfitBackground: true,
+          language: true,
         },
       },
     },

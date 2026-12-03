@@ -70,6 +70,18 @@ estimate. Good?
 (the ATP lists no technique for them). Please check the wording of each.
 7i. Is "units" right, or should the tutor say "ones"?
 
+### Afrikaans (open question 22) - for a fluent Afrikaans maths teacher
+
+All Afrikaans words are in `src/i18n/af.ts` (next to the English in `src/i18n/en.ts`). Log in
+as the demo child Anri (PIN 1357) to see them in use; the admin page shows the English only.
+
+7j. Maths words: eenhede, tiene, honderde, duisende; veelvoud, faktor; teller, noemer; onewe,
+ewe; afrond; plekwaardetabel; getallelyn. Are these the words Grade 4 learners are taught?
+7k. "Tel vorentoe in 5'e", "Rond 365 af tot die naaste 10", "Watter getal pas in die
+blokkie?": natural for a 9-year-old?
+7l. The tutor's sentences and the praise ("Mooi so!", "Slim gedink!", "Sharp sharp!").
+7m. Topic names are still English: they must be taken from the official Afrikaans ATP.
+
 ## 3. Progress labels shown to parents (open questions 8 and 10)
 
 8. "Strong" now also needs the child to be working at level 3 (ATP numbers). A topic is

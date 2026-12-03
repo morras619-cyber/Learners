@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LANGUAGE_NAMES, toLanguage } from "@/i18n/languages";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -70,7 +71,9 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
                 </span>
                 <span className="flex flex-col">
                   <strong className="text-lg">{c.nickname}</strong>
-                  <span className="text-sm text-zinc-700">Grade {c.gradeNumber}</span>
+                  <span className="text-sm text-zinc-700">
+                    Grade {c.gradeNumber} · {LANGUAGE_NAMES[toLanguage(c.language)]}
+                  </span>
                 </span>
                 <span className="ml-auto text-base font-semibold text-blue-700 underline">
                   Progress

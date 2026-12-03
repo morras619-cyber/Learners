@@ -12,6 +12,7 @@
  */
 import { formatNumber, randomInt, shuffle, type Rng } from "./numbers";
 import { generateQuestion, type GeneratedQuestion } from "./templates";
+import { en, type Messages } from "@/i18n/en";
 
 export const LEVELS = [1, 2, 3] as const;
 export type Level = (typeof LEVELS)[number];
@@ -120,8 +121,9 @@ export function questionAtLevel(
   params: unknown,
   level: Level,
   rng: Rng,
+  m: Messages = en,
 ): GeneratedQuestion {
-  const q = generateQuestion(templateKey, paramsForLevel(templateKey, params, level), rng);
+  const q = generateQuestion(templateKey, paramsForLevel(templateKey, params, level), rng, m);
   return level === 1 ? asTapChoices(q, rng) : q;
 }
 

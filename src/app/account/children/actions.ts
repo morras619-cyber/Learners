@@ -23,7 +23,7 @@ export type FormState =
       errors?: Record<string, string>;
       done?: boolean;
       /** What was typed (never the PIN), so a mistake does not wipe the form. */
-      values?: { nickname: string; gradeNumber: string; avatarKey: string };
+      values?: { nickname: string; gradeNumber: string; avatarKey: string; language: string };
     }
   | undefined;
 
@@ -31,6 +31,7 @@ const typedDetails = (f: FormData) => ({
   nickname: field(f, "nickname"),
   gradeNumber: field(f, "gradeNumber"),
   avatarKey: field(f, "avatarKey"),
+  language: field(f, "language"),
 });
 
 function firstErrors(error: z.ZodError): Record<string, string> {
@@ -58,16 +59,18 @@ export async function addChildAction(_prev: FormState, form: FormData): Promise<
     nickname: field(form, "nickname"),
     gradeNumber: field(form, "gradeNumber"),
     avatarKey: field(form, "avatarKey"),
+    language: field(form, "language"),
     pin: field(form, "pin"),
     pinConfirm: field(form, "pinConfirm"),
     consent: form.get("consent"),
   });
   if (!parsed.success) return { errors: firstErrors(parsed.error), values: typedDetails(form) };
-  const { nickname, gradeNumber, avatarKey, pin } = parsed.data;
+  const { nickname, gradeNumber, avatarKey, language, pin } = parsed.data;
   await createChild(getDb(), parent.userId, {
     nickname,
     gradeNumber,
     avatarKey,
+    language,
     pin,
     consent: true,
   });
@@ -84,6 +87,7 @@ export async function updateChildAction(
     nickname: field(form, "nickname"),
     gradeNumber: field(form, "gradeNumber"),
     avatarKey: field(form, "avatarKey"),
+    language: field(form, "language"),
   });
   if (!parsed.success) return { errors: firstErrors(parsed.error), values: typedDetails(form) };
   // Scoped to this parent's own children; another family's child is "not found".

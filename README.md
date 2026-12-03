@@ -168,6 +168,21 @@ something to see.
 - All tutor words are in `src/i18n/en.ts`, ready for an Afrikaans version. Admins see what
   the tutor says for each question at `/admin`.
 
+## Afrikaans (Stage 10)
+
+- Each child learns in **English or Afrikaans**, chosen by the parent when adding the child
+  (and changeable on "Edit"). The parent's account shows each child's language.
+- Everything the child sees follows that language: log-in, home, topics, questions, worked
+  steps, the tutor, results and dress-up. The "Who is learning?" screen, shown before a child
+  is chosen, says things in both languages.
+- All words live in two phrasebooks, `src/i18n/en.ts` and `src/i18n/af.ts`. TypeScript checks
+  they match, and tests check that Afrikaans questions use the same numbers and answers as
+  English, contain no English words, and that every sum the tutor shows is right in both.
+- **Draft Afrikaans:** written by Claude Code and not yet checked by a fluent Afrikaans maths
+  teacher. Subject, topic and objective names still show in English: they must come from the
+  official Afrikaans ATP, which is not in the project yet. Parent screens and legal documents
+  are English only for now.
+
 ## Before launch (launch items)
 
 - **Delete my account**: on the account page. The parent types their password and ticks a box;
@@ -192,8 +207,9 @@ it to `true` in production, the app **refuses to start** (unless the override
 
 ## Demo family (made-up, local and preview links only)
 
-Parent `demo.parent@example.com`, password `demo-password-123`, with two children: **Lindi**
-(Grade 4, lion, PIN 1234) and **Kabelo** (Grade 2, giraffe, PIN 2468). Log in as the demo
+Parent `demo.parent@example.com`, password `demo-password-123`, with three children: **Lindi**
+(Grade 4, lion, PIN 1234), **Kabelo** (Grade 2, giraffe, PIN 2468) and **Anri** (Grade 4,
+zebra, PIN 1357, learns in Afrikaans). Log in as the demo
 parent and tap "Set up this device for my children" to try child log-in. Demo admin:
 `demo.admin@example.com`, same password; it asks for a two-step code. To get codes, add
 this made-up key to an authenticator app: `NRSWC4TOMVZHGZDFNVXWCZDNNFXG2YLEMV2XA43FMNZGK5BQGAYQ` (or use a backup code: `demo1-backup`,
@@ -219,6 +235,6 @@ that is already in the database.
 7. Privacy features and hardening - **done**
 8. More fun practice (levels, pictures, animal buddy, dress-up) - **done**
 9. The tutor (visual step-by-step explanations) - **done**
-10. Afrikaans (per child; parent screens) - next
+10. Afrikaans for children (per child) - **done** (Afrikaans parent screens: later)
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

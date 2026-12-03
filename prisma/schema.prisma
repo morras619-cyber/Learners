@@ -455,6 +455,7 @@ model LearnerProfile {
   pinLockedUntil    DateTime?
   outfitHat         String? // dress-up: one of our built-in hats, unlocked with XP
   outfitBackground  String? // dress-up: one of our built-in backgrounds, unlocked with XP
+  language          String    @default("en") // "en" or "af" (CHECK): child screens, questions, tutor
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
 

@@ -27,7 +27,7 @@ async function makeChild(gradeNumber = 4, nickname = "Lindi") {
   });
 }
 
-type Served = { type: string; answer: string; choices?: string[] };
+type Served = { type: string; answer: string; choices?: string[]; prompt?: string };
 type StoredItem = Served & {
   objectiveId: string;
   questionId: string;
@@ -408,6 +408,38 @@ describe("the tutor", () => {
     ))!;
     expect(await tutorExample(db, other.id, id)).toBeNull();
     expect(await tutorExample(db, owner.id, "not-a-uuid")).toBeNull();
+  });
+});
+
+describe("practising in Afrikaans", () => {
+  it("makes the questions, worked steps and tutor in the child's language", async () => {
+    const child = await db.learnerProfile.create({
+      data: { nickname: "Anri", gradeNumber: 4, avatarKey: "zebra", pinHash: "x", language: "af" },
+    });
+    const learner = { id: child.id, gradeNumber: 4, language: "af" };
+    const id = (await startPractice(db, learner, multiplicationId, DRAFTS))!;
+    const view = (await practiceView(db, child.id, id))!;
+    const prompts = (await storedItems(id)).flatMap((it) =>
+      (it.variants ?? []).map((v) => v.prompt ?? ""),
+    );
+    // Multiplication questions are sums ("6 × 7 = □") or worded in Afrikaans.
+    for (const p of prompts) expect(p).toMatch(/= □$|Watter getal/);
+    expect(prompts.join(" ")).not.toMatch(/Which number/);
+    expect(view.current).not.toBeNull();
+
+    const r = await submitAnswer(db, child.id, {
+      sessionId: id,
+      index: 0,
+      answer: answerFor((await plan(id))[0], false),
+    });
+    if (!r.ok) throw new Error("answer failed");
+    expect(r.tutor!.map((s) => s.say).join(" ")).toMatch(
+      /Kontroleer|beteken|Slim truuk|Breek|Veelvoude|Kan /,
+    );
+    expect(r.workedStep).not.toMatch(/\b(Check|Break|Add)\b/);
+
+    const ex = (await tutorExample(db, child.id, id))!;
+    expect(ex.steps.map((s) => s.say).join(" ")).not.toMatch(/\b(Check|Break|Smart trick)\b/);
   });
 });
 

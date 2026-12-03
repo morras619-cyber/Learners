@@ -81,6 +81,7 @@ export async function familyOverview(db: Db, parentId: string, now?: Date) {
       gradeNumber: true,
       avatarKey: true,
       pinLockedUntil: true,
+      language: true,
     },
     orderBy: { createdAt: "asc" },
   });

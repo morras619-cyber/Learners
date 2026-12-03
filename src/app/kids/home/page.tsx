@@ -12,18 +12,21 @@ import { switchChildAction } from "../actions";
 import { totalXp } from "@/practice/session";
 import { KidsPage } from "../KidsPage";
 import { subjectEmoji } from "../subjects";
+import { htmlLang } from "@/i18n/languages";
+import { messagesFor } from "@/i18n";
 
 export const metadata: Metadata = { title: "Your subjects - Learners" };
 
 async function ChildHome() {
   const { learner } = await requireChild();
+  const t = messagesFor(learner.language).kids;
   const xp = await totalXp(getDb(), learner.id);
   const { subjects, showsDraft } = await subjectsForGrade(getDb(), {
     gradeNumber: learner.gradeNumber,
     allowDraftContent: getConfig().allowDraftContent,
   });
   return (
-    <>
+    <div lang={htmlLang(learner.language)} className="contents">
       {showsDraft && <PrototypeBanner />}
       <Buddy
         avatarKey={learner.avatarKey}
@@ -31,14 +34,12 @@ async function ChildHome() {
         background={learner.outfitBackground}
         size="lg"
       />
-      <h1 className="text-4xl font-bold">Hi {learner.nickname}!</h1>
+      <h1 className="text-4xl font-bold">{t.hi(learner.nickname)}</h1>
       <p className="text-xl">
-        Grade {learner.gradeNumber} · <span aria-label={`${xp} XP`}>⭐ {xp} XP</span>
+        {t.grade(learner.gradeNumber)} · <span aria-label={`${xp} XP`}>⭐ {xp} XP</span>
       </p>
       {subjects.length === 0 ? (
-        <p className="rounded-2xl bg-amber-100 p-4 text-xl">
-          Nothing to practise for your grade yet. Check again soon!
-        </p>
+        <p className="rounded-2xl bg-amber-100 p-4 text-xl">{t.nothingForGrade}</p>
       ) : (
         <ul className="flex w-full flex-col gap-3">
           {subjects.map((s) => (
@@ -57,18 +58,18 @@ async function ChildHome() {
         href="/kids/dress-up"
         className="flex min-h-16 w-full items-center justify-center gap-3 rounded-2xl border-4 border-violet-300 bg-violet-50 text-2xl font-bold"
       >
-        <span aria-hidden>👒</span> Dress up
+        <span aria-hidden>👒</span> {t.dressUp}
       </Link>
-      <SoundToggle />
+      <SoundToggle language={learner.language} />
       <form action={switchChildAction} className="w-full">
         <button
           type="submit"
           className="min-h-14 w-full rounded-2xl border-4 border-zinc-300 text-xl font-bold"
         >
-          Log out
+          {t.logOut}
         </button>
       </form>
-    </>
+    </div>
   );
 }
 

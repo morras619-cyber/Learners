@@ -4,6 +4,7 @@
  */
 import { symmetricEncrypt } from "better-auth/crypto";
 import type { Db } from "@/db/client";
+import type { Prisma } from "@/generated/prisma/client";
 import { importTopicMap } from "@/curriculum/import";
 import { readTopicMap } from "@/curriculum/topic-map";
 import { importQuestionTemplates, readTemplateFile } from "@/practice/import-templates";
@@ -21,8 +22,10 @@ export const DEMO_PARENT_PASSWORD = "demo-password-123";
 /** Made-up demo admin (same password), local and preview links only. */
 export const DEMO_ADMIN_EMAIL = "demo.admin@example.com";
 export const DEMO_CHILDREN = [
-  { nickname: "Lindi", gradeNumber: 4, avatarKey: "lion", pin: "1234" },
-  { nickname: "Kabelo", gradeNumber: 2, avatarKey: "giraffe", pin: "2468" },
+  { nickname: "Lindi", gradeNumber: 4, avatarKey: "lion", pin: "1234", language: "en" },
+  { nickname: "Kabelo", gradeNumber: 2, avatarKey: "giraffe", pin: "2468", language: "en" },
+  // Learns in Afrikaans, to try the Afrikaans screens.
+  { nickname: "Anri", gradeNumber: 4, avatarKey: "zebra", pin: "1357", language: "af" },
 ] as const;
 export const DEMO_DOCUMENT_VERSION = "demo-placeholder-not-a-real-notice";
 
@@ -58,6 +61,15 @@ export async function seedDemoFamily(db: Db, { isProduction }: { isProduction: b
       await db.user.update({ where: { id: existing.id }, data: { emailVerified: true } });
     }
     await ensureDemoPassword(db, existing.id);
+    // Demo children added in later versions (for example Anri, who learns in Afrikaans).
+    const have = await db.learnerProfile.findMany({
+      where: { guardianLinks: { some: { userId: existing.id } } },
+      select: { nickname: true },
+    });
+    for (const c of DEMO_CHILDREN) {
+      if (have.some((h) => h.nickname === c.nickname)) continue;
+      await db.$transaction((tx) => addDemoChild(tx, existing.id, c));
+    }
     return existing;
   }
 
@@ -72,27 +84,7 @@ export async function seedDemoFamily(db: Db, { isProduction }: { isProduction: b
     for (const c of accountConsents) {
       await tx.consentRecord.create({ data: { userId: parent.id, ...c } });
     }
-    for (const c of DEMO_CHILDREN) {
-      const child = await tx.learnerProfile.create({
-        data: {
-          nickname: c.nickname,
-          gradeNumber: c.gradeNumber,
-          avatarKey: c.avatarKey,
-          pinHash: await hashPin(c.pin),
-        },
-      });
-      await tx.guardianLink.create({
-        data: { userId: parent.id, learnerProfileId: child.id, relationship: "primary" },
-      });
-      await tx.consentRecord.create({
-        data: {
-          userId: parent.id,
-          learnerProfileId: child.id,
-          type: "child_data_processing",
-          documentVersion: DEMO_DOCUMENT_VERSION,
-        },
-      });
-    }
+    for (const c of DEMO_CHILDREN) await addDemoChild(tx, parent.id, c);
     await tx.auditLog.create({
       data: {
         actorType: "system",
@@ -105,6 +97,34 @@ export async function seedDemoFamily(db: Db, { isProduction }: { isProduction: b
   });
   await ensureDemoPassword(db, parent.id);
   return parent;
+}
+
+/** One made-up demo child, linked to the demo parent with a (demo) consent record. */
+async function addDemoChild(
+  tx: Prisma.TransactionClient,
+  parentId: string,
+  c: (typeof DEMO_CHILDREN)[number],
+) {
+  const child = await tx.learnerProfile.create({
+    data: {
+      nickname: c.nickname,
+      gradeNumber: c.gradeNumber,
+      avatarKey: c.avatarKey,
+      language: c.language,
+      pinHash: await hashPin(c.pin),
+    },
+  });
+  await tx.guardianLink.create({
+    data: { userId: parentId, learnerProfileId: child.id, relationship: "primary" },
+  });
+  await tx.consentRecord.create({
+    data: {
+      userId: parentId,
+      learnerProfileId: child.id,
+      type: "child_data_processing",
+      documentVersion: DEMO_DOCUMENT_VERSION,
+    },
+  });
 }
 
 /** Give the made-up demo parent a password login (stored the same way as real ones). */

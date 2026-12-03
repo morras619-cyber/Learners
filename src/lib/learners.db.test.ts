@@ -130,6 +130,38 @@ describe("adding and editing children", () => {
     expect(log.metadata).toEqual({ fields: ["nickname", "gradeNumber"] });
     expect(JSON.stringify(log)).not.toContain("Lindiwe");
   });
+
+  it("stores each child's learning language: English unless chosen, only en or af", async () => {
+    const parent = await makeParent("p@example.com");
+    const child = await createChild(db, parent.id, lindi);
+    expect((await getChild(db, parent.id, child.id)).language).toBe("en");
+
+    const anri = await createChild(db, parent.id, { ...sipho, nickname: "Anri", language: "af" });
+    expect((await getChild(db, parent.id, anri.id)).language).toBe("af");
+
+    // Leaving the language out of an edit keeps it.
+    await updateChild(db, parent.id, anri.id, {
+      nickname: "Anri",
+      gradeNumber: 4,
+      avatarKey: "lion",
+    });
+    expect((await getChild(db, parent.id, anri.id)).language).toBe("af");
+
+    await updateChild(db, parent.id, child.id, { ...lindi, language: "af" });
+    expect((await getChild(db, parent.id, child.id)).language).toBe("af");
+    const log = await db.auditLog.findFirstOrThrow({
+      where: { action: "learner.updated", targetId: child.id },
+    });
+    expect(log.metadata).toEqual({ fields: ["language"] });
+
+    await expect(
+      updateChild(db, parent.id, child.id, { ...lindi, language: "zu" as "af" }),
+    ).rejects.toThrow();
+    // The database itself refuses other values too.
+    await expect(
+      db.learnerProfile.update({ where: { id: child.id }, data: { language: "xx" } }),
+    ).rejects.toThrow();
+  });
 });
 
 describe("one family can never reach another family's children", () => {
@@ -184,6 +216,7 @@ describe("one family can never reach another family's children", () => {
       gradeNumber: 4,
       outfitHat: null,
       outfitBackground: null,
+      language: "en",
     });
   });
 });

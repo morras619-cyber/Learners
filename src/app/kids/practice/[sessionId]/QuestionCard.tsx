@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { Buddy, StarBurst, type BuddyMood } from "@/components/kids/Buddy";
 import { playLevelUp, playRight, playTryAgain } from "@/components/kids/sounds";
 import { Tutor } from "@/components/kids/Tutor";
-import { en } from "@/i18n/en";
+import { messagesFor } from "@/i18n";
 import type { AnswerResult } from "@/practice/session";
 import type { Step } from "@/practice/tutor";
 import type { Visual as VisualData } from "@/practice/visuals";
@@ -22,6 +22,8 @@ type Props = {
   visual: VisualData | null;
   level: number | null;
   buddy: { avatarKey: string; hat: string | null; background: string | null };
+  /** The child's language ("en" or "af"). */
+  language: string;
   /** Open the tutor's example straight away (first question on a new topic). */
   startWithTutor?: boolean;
 };
@@ -30,18 +32,8 @@ type Lesson = { heading: string; prompt: string; steps: Step[] };
 
 type Feedback = Extract<AnswerResult, { ok: true }>;
 
-const PRAISE = [
-  "Well done!",
-  "Super!",
-  "You got it!",
-  "Brilliant!",
-  "Sharp sharp!",
-  "Great thinking!",
-];
-const ENCOURAGE = ["Nice try!", "Almost!", "Good effort!", "Keep going!"];
-
 /** Big buttons so children don't need the phone's small keyboard. */
-function NumberPad({ onKey }: { onKey: (key: string) => void }) {
+function NumberPad({ onKey, deleteLabel }: { onKey: (key: string) => void; deleteLabel: string }) {
   const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "delete", "0"];
   return (
     <div className="grid w-full grid-cols-3 gap-2" data-testid="number-pad">
@@ -50,7 +42,7 @@ function NumberPad({ onKey }: { onKey: (key: string) => void }) {
           key={k}
           type="button"
           onClick={() => onKey(k)}
-          aria-label={k === "delete" ? "Delete" : k}
+          aria-label={k === "delete" ? deleteLabel : k}
           className={`min-h-12 rounded-2xl text-3xl font-bold active:scale-95 ${
             k === "delete" ? "bg-zinc-200" : "bg-blue-100 text-blue-950"
           }`}
@@ -65,6 +57,8 @@ function NumberPad({ onKey }: { onKey: (key: string) => void }) {
 export function QuestionCard(props: Props) {
   const { sessionId, index, total, type, prompt, choices, visual, level, buddy, startWithTutor } =
     props;
+  const m = messagesFor(props.language);
+  const t = m.kids;
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [loadingLesson, startLoadingLesson] = useTransition();
   const router = useRouter();
@@ -82,7 +76,7 @@ export function QuestionCard(props: Props) {
   function showExample() {
     startLoadingLesson(async () => {
       const ex = await tutorExampleAction(sessionId);
-      if (ex) setLesson({ heading: en.tutorUi.example, prompt: ex.prompt, steps: ex.steps });
+      if (ex) setLesson({ heading: m.tutorUi.example, prompt: ex.prompt, steps: ex.steps });
     });
   }
   const opened = useRef(false);
@@ -96,7 +90,7 @@ export function QuestionCard(props: Props) {
 
   /** After answering: the tutor works through THIS question. */
   function showOwn(f: Feedback) {
-    if (f.tutor) setLesson({ heading: en.tutorUi.yourQuestion, prompt, steps: f.tutor });
+    if (f.tutor) setLesson({ heading: m.tutorUi.yourQuestion, prompt, steps: f.tutor });
   }
 
   const mood: BuddyMood = !feedback ? "idle" : feedback.correct ? "happy" : "thinking";
@@ -118,7 +112,7 @@ export function QuestionCard(props: Props) {
         else playTryAgain();
         // After a mistake the teacher shows how to work it out, after a moment to see the answer.
         if (!r.correct && r.tutor) window.setTimeout(() => showOwn(r), 1200);
-      } else if (r.reason === "not_a_number") setMessage("Please type a number.");
+      } else if (r.reason === "not_a_number") setMessage(t.typeANumber);
       else router.refresh(); // already answered (e.g. another tap) - show the current question
     });
   }
@@ -131,11 +125,9 @@ export function QuestionCard(props: Props) {
   return (
     <div className="flex w-full flex-col items-center gap-3">
       <div className="flex w-full items-center justify-between text-lg text-zinc-700">
-        <p>
-          Question {index + 1} of {total}
-        </p>
+        <p>{t.questionOf(index + 1, total)}</p>
         {level !== null && (
-          <p role="img" aria-label={`Level ${level} of 3`} className="text-xl tracking-wider">
+          <p role="img" aria-label={t.levelOf(level)} className="text-xl tracking-wider">
             {"★".repeat(level)}
             <span className="text-zinc-300">{"★".repeat(3 - level)}</span>
           </p>
@@ -147,7 +139,7 @@ export function QuestionCard(props: Props) {
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={index}
-        aria-label="Progress"
+        aria-label={t.progress}
       >
         <div
           className="h-full bg-green-500 transition-all"
@@ -164,7 +156,7 @@ export function QuestionCard(props: Props) {
         {prompt}
       </p>
 
-      {visual && <Visual visual={visual} />}
+      {visual && <Visual visual={visual} language={props.language} />}
 
       {!feedback && (
         <button
@@ -173,7 +165,7 @@ export function QuestionCard(props: Props) {
           disabled={loadingLesson}
           className="flex min-h-12 items-center gap-2 rounded-full border-4 border-violet-300 bg-violet-50 px-4 text-xl font-bold text-violet-900 disabled:opacity-60"
         >
-          <span aria-hidden>🧑🏾‍🏫</span> {en.tutorUi.showMeHow}
+          <span aria-hidden>🧑🏾‍🏫</span> {m.tutorUi.showMeHow}
         </button>
       )}
 
@@ -186,7 +178,7 @@ export function QuestionCard(props: Props) {
           }}
         >
           <label htmlFor="answer" className="sr-only">
-            Your answer
+            {t.yourAnswer}
           </label>
           <input
             id="answer"
@@ -199,13 +191,13 @@ export function QuestionCard(props: Props) {
             placeholder="?"
             className="min-h-14 w-full rounded-2xl border-4 border-zinc-400 text-center text-4xl font-bold placeholder:text-zinc-300"
           />
-          <NumberPad onKey={pressKey} />
+          <NumberPad onKey={pressKey} deleteLabel={t.deleteKey} />
           <button
             type="submit"
             disabled={pending || typed.trim() === ""}
             className="min-h-16 rounded-2xl bg-green-600 text-2xl font-bold text-white disabled:opacity-50"
           >
-            Check
+            {t.check}
           </button>
         </form>
       )}
@@ -239,7 +231,7 @@ export function QuestionCard(props: Props) {
         <div className="flex w-full flex-col gap-4" role="status">
           {feedback.levelUp && (
             <p className="rounded-2xl bg-violet-100 p-3 text-2xl font-bold text-violet-950">
-              🚀 Level up! Bigger numbers next.
+              {t.levelUp}
             </p>
           )}
           <div
@@ -250,8 +242,8 @@ export function QuestionCard(props: Props) {
           >
             <p className="text-2xl font-bold">
               {feedback.correct
-                ? `✅ ${PRAISE[index % PRAISE.length]}`
-                : `${ENCOURAGE[index % ENCOURAGE.length]} The answer is ${feedback.correctAnswer}.`}
+                ? `✅ ${t.praise[index % t.praise.length]}`
+                : `${t.encourage[index % t.encourage.length]} ${t.theAnswerIs(feedback.correctAnswer)}`}
             </p>
             <p className="mt-2">{feedback.workedStep}</p>
           </div>
@@ -262,7 +254,7 @@ export function QuestionCard(props: Props) {
               className="flex min-h-14 items-center justify-center gap-2 rounded-2xl border-4 border-violet-300 bg-violet-50 text-xl font-bold text-violet-900"
             >
               <span aria-hidden>🧑🏾‍🏫</span>{" "}
-              {feedback.correct ? en.tutorUi.smartWay : en.tutorUi.showAgain}
+              {feedback.correct ? m.tutorUi.smartWay : m.tutorUi.showAgain}
             </button>
           )}
           <button
@@ -271,7 +263,7 @@ export function QuestionCard(props: Props) {
             onClick={() => router.refresh()}
             className="min-h-16 rounded-2xl bg-blue-700 text-2xl font-bold text-white"
           >
-            {feedback.finished ? "See my results" : "Next"}
+            {feedback.finished ? t.seeResults : t.next}
           </button>
         </div>
       )}
@@ -282,6 +274,7 @@ export function QuestionCard(props: Props) {
           prompt={lesson.prompt}
           steps={lesson.steps}
           buddy={buddy}
+          language={props.language}
           onClose={() => setLesson(null)}
         />
       )}

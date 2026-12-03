@@ -1,7 +1,10 @@
 /**
- * English words for children's screens. Afrikaans will be a second file with exactly the same
- * shape (TypeScript checks that nothing is missing), reviewed by a fluent Afrikaans teacher.
+ * English words for everything a child sees: screens, questions, worked steps and the tutor.
+ * Afrikaans (af.ts) has exactly the same shape; TypeScript checks that nothing is missing.
  * Numbers are passed in already formatted ("8 964").
+ *
+ * Curriculum names (subjects, topics, objectives) are NOT here: they come from the database,
+ * from the official ATP documents.
  */
 type S = string;
 
@@ -20,6 +23,163 @@ export const en = {
       9: "ninths",
       10: "tenths",
     })[d] ?? `${d}ths`,
+
+  /** Child screens. */
+  kids: {
+    loading: "Loading...",
+    back: "Back",
+    hi: (name: S) => `Hi ${name}!`,
+    typePin: "Type your PIN",
+    notYou: (name: S) => `Not ${name}? Go back`,
+    pinTyped: (n: number) => `${n} of 4 numbers typed`,
+    pinWrong: "Not quite. Try again.",
+    pinLocked: "Too many tries. Ask a grown-up for help, or wait 15 minutes.",
+    pinDeviceBusy: "Lots of tries on this phone. Please wait 15 minutes, or ask a grown-up.",
+    deleteKey: "Delete",
+    grade: (n: number) => `Grade ${n}`,
+    nothingForGrade: "Nothing to practise for your grade yet. Check again soon!",
+    dressUp: "Dress up",
+    logOut: "Log out",
+    soundsOn: "🔊 Sounds on",
+    soundsOff: "🔇 Sounds off",
+    term: (n: number) => `Term ${n}`,
+    startPractice: "Start practice",
+    noQuestions: "No practice questions for this topic yet.",
+    forGrownUps: "For grown-ups: what this topic covers",
+    questionOf: (i: number, n: number) => `Question ${i} of ${n}`,
+    levelOf: (l: number) => `Level ${l} of 3`,
+    progress: "Progress",
+    yourAnswer: "Your answer",
+    typeANumber: "Please type a number.",
+    check: "Check",
+    praise: [
+      "Well done!",
+      "Super!",
+      "You got it!",
+      "Brilliant!",
+      "Sharp sharp!",
+      "Great thinking!",
+    ],
+    encourage: ["Nice try!", "Almost!", "Good effort!", "Keep going!"],
+    theAnswerIs: (a: S) => `The answer is ${a}.`,
+    levelUp: "🚀 Level up! Bigger numbers next.",
+    next: "Next",
+    seeResults: "See my results",
+    youGot: (right: number, total: number) => `You got ${right} out of ${total}!`,
+    dailyCapReached: (cap: number) =>
+      `You have earned all ${cap} XP for today. You can still keep practising!`,
+    practiseAgain: "Practise again",
+    chooseAnotherTopic: "Choose another topic",
+    unlockedNew: (items: S) => `🎁 New! You unlocked: ${items}`,
+    dressUpAnimal: "Dress up your animal",
+    moreXpToUnlock: (xp: number, item: S) => `${xp} more XP to unlock the ${item.toLowerCase()}.`,
+    dressUpYour: (animal: S) => `Dress up your ${animal.toLowerCase()}`,
+    earnXp: "Earn XP by practising to unlock more!",
+    hats: "Hats",
+    backgrounds: "Backgrounds",
+    noHat: "No hat",
+    lockedUntil: (item: S, xp: number) => `${item}, locked until ${xp} XP`,
+  },
+
+  /** Names of the built-in pictures, hats and backgrounds (keys as in avatars.ts / outfits.ts). */
+  names: {
+    lion: "Lion",
+    giraffe: "Giraffe",
+    elephant: "Elephant",
+    zebra: "Zebra",
+    rhino: "Rhino",
+    hippo: "Hippo",
+    leopard: "Leopard",
+    penguin: "Penguin",
+    turtle: "Turtle",
+    owl: "Owl",
+    butterfly: "Butterfly",
+    dolphin: "Dolphin",
+    cap: "Cap",
+    bow: "Bow",
+    flower: "Flower",
+    "top-hat": "Top hat",
+    crown: "Crown",
+    star: "Star",
+    "grad-cap": "Graduation cap",
+    sky: "Sky",
+    sunshine: "Sunshine",
+    grass: "Grass",
+    sunset: "Sunset",
+    ocean: "Ocean",
+    night: "Night sky",
+    rainbow: "Rainbow",
+  } as Record<string, string>,
+
+  /** Spoken descriptions of the question pictures (for screen readers). */
+  visuals: {
+    dots: (rows: S, cols: S) => `${rows} rows of ${cols} dots`,
+    pairs: (n: S) => `${n} dots put into pairs`,
+    numberLine: (step: S) => `A number line jumping in ${step}s`,
+    roundLine: (n: S, below: S, above: S) => `${n} on a number line between ${below} and ${above}`,
+    placeValue: (numbers: S) => `A place value chart for ${numbers}`,
+    placeMarked: (place: S) => `, with the ${place} marked`,
+    and: "and",
+    columns: (a: S, plus: boolean, b: S) =>
+      `${a} ${plus ? "plus" : "minus"} ${b} written in columns`,
+    fractionBars: (d: S, a: S, b: S) =>
+      `A bar cut into ${d} equal parts, ${a} shaded blue and ${b} shaded orange`,
+    barModel: (total: S, part: S) => `A bar of ${total}, with a part of ${part} and a missing part`,
+    halfway: "halfway",
+  },
+
+  /** Question wording and the worked step shown after answering. */
+  q: {
+    countOn: (forwards: boolean, step: S, list: S) =>
+      `Count ${forwards ? "forwards" : "backwards"} in ${step}s. What number comes next?\n${list}, ___`,
+    countOnStep: (forwards: boolean, step: S, last: S, ans: S) =>
+      `Each number is ${step} ${forwards ? "more" : "less"} than the one before: ${last} ${
+        forwards ? "+" : "−"
+      } ${step} = ${ans}.`,
+    compare: (bigger: boolean) => `Which number is ${bigger ? "bigger" : "smaller"}?`,
+    compareMoreDigits: (big: S) => `${big} has more digits, so it is bigger.`,
+    compareFromLeft: (place: S, x: S, y: S, big: S) =>
+      `Compare from the left. The first digits that differ are in the ${place}: ${x} and ${y}. So ${big} is bigger.`,
+    oddOrEven: (n: S) => `Is ${n} odd or even?`,
+    odd: "Odd",
+    even: "Even",
+    oddEvenStep: (last: S, n: S, isEven: boolean) =>
+      `Look at the last digit: ${last}. Numbers ending in 0, 2, 4, 6 or 8 are even; numbers ending in 1, 3, 5, 7 or 9 are odd. So ${n} is ${
+        isEven ? "even" : "odd"
+      }.`,
+    placeValue: (d: S, n: S) => `What is the value of the digit ${d} in ${n}?`,
+    placeValueStep: (d: S, place: S, pv: S, value: S) =>
+      `The ${d} is in the ${place} place, so its value is ${d} × ${pv} = ${value}.`,
+    roundOff: (n: S, unit: S) => `Round ${n} off to the nearest ${unit}.`,
+    roundAlready: (n: S, unit: S) => `${n} is already a multiple of ${unit}, so it stays ${n}.`,
+    roundStep: (n: S, below: S, above: S, place: S, digit: S, up: boolean, ans: S) =>
+      `${n} is between ${below} and ${above}. Look at the ${place} digit: ${digit}. ${
+        up ? "5 or more, so round up" : "Less than 5, so round down"
+      } to ${ans}.`,
+    missingAddend: (a: S, total: S) => `What number goes in the box?\n${a} + □ = ${total}`,
+    missingAddendStep: (total: S, a: S, ans: S) =>
+      `${total} − ${a} = ${ans}. Check: ${a} + ${ans} = ${total}.`,
+    addZeroStep: (n: S) => `Adding 0 does not change a number, so the answer is ${n}.`,
+    addStep: (parts: S, ans: S) =>
+      `Break the numbers up by place value and add each part: ${parts} = ${ans}.`,
+    subtractStep: (a: S, b: S, ans: S) =>
+      `${a} − ${b} = ${ans}. Check with addition: ${b} + ${ans} = ${a}.`,
+    multiplyBreak: (a: S, tens: S, units: S, b: S, tb: S, ub: S, ans: S) =>
+      `Break up ${a} into ${tens} and ${units}: ${tens} × ${b} = ${tb} and ${units} × ${b} = ${ub}. Add them: ${tb} + ${ub} = ${ans}.`,
+    multiplyOneMore: (a: S, bm1: S, prod: S, ans: S) =>
+      `${a} × ${bm1} = ${prod}. Add one more ${a}: ${prod} + ${a} = ${ans}.`,
+    multiplyByOne: (a: S, ans: S) => `Any number times 1 stays the same: ${a} × 1 = ${ans}.`,
+    multipleOf: (d: S) => `Which number is a multiple of ${d}?`,
+    multipleOfStep: (ans: S, d: S, k: S) =>
+      `${ans} ÷ ${d} = ${k} with nothing left over, so ${ans} is a multiple of ${d}.`,
+    factorOf: (n: S) => `Which number is a factor of ${n}?`,
+    factorOfStep: (n: S, ans: S, k: S) =>
+      `${n} ÷ ${ans} = ${k} with nothing left over, so ${ans} is a factor of ${n}.`,
+    divideStep: (n: S, d: S, q: S) =>
+      `${n} ÷ ${d} = ${q}. Check with multiplication: ${d} × ${q} = ${n}.`,
+    fractionStep: (d: S, a: S, b: S, sum: S, ans: S) =>
+      `The denominators (bottom numbers) are the same, so keep ${d} and add the numerators (top numbers): ${a} + ${b} = ${sum}. Answer: ${ans}.`,
+  },
 
   tutor: {
     // Adding: building up and breaking down numbers, then estimation to check
@@ -54,7 +214,6 @@ export const en = {
     splitRows: (b: S, x: S, y: S) => `Break ${b} into ${x} and ${y}: easier pieces!`,
     product: (x: S, y: S, ans: S) => `${x} × ${y} = ${ans}`,
     addParts: (parts: S, total: S) => `Add the pieces: ${parts} = ${total}`,
-    answerIs: (sum: S, ans: S) => `So ${sum} = ${ans}!`,
     breakFactor: (n: S, parts: S) => `Break ${n} into ${parts}.`,
     breakBoth: (a: S, aParts: S, b: S, bParts: S) =>
       `Break ${a} into ${aParts} and ${b} into ${bParts}.`,

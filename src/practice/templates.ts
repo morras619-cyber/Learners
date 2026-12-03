@@ -9,6 +9,7 @@
 import { z } from "zod";
 import { formatNumber as f, pick, randomInt, shuffle, type Rng } from "./numbers";
 import { DOTS_LIMIT, type Visual } from "./visuals";
+import { en, type Messages } from "@/i18n/en";
 
 /**
  * The numbers behind a question, so the tutor (tutor.ts) can show how to work it out. Kept on
@@ -41,7 +42,8 @@ type Template<P extends z.ZodType> = {
   /** Plain description for admins. */
   description: string;
   params: P;
-  generate: (params: z.infer<P>, rng: Rng) => GeneratedQuestion;
+  /** `m`: the words in the child's language. Random choices never depend on the language. */
+  generate: (params: z.infer<P>, rng: Rng, m: Messages) => GeneratedQuestion;
 };
 
 const define = <P extends z.ZodType>(t: Template<P>) => t;
@@ -49,8 +51,6 @@ const define = <P extends z.ZodType>(t: Template<P>) => t;
 const range = z
   .object({ min: z.number().int().min(0), max: z.number().int().positive() })
   .refine((r) => r.min < r.max, { error: "min must be below max" });
-
-const PLACE_NAMES = ["units", "tens", "hundreds", "thousands", "ten thousands"];
 
 /** Multiple-choice options: the answer plus distinct wrong options, shuffled. */
 function choicesWith(rng: Rng, answer: string, wrong: string[], count = 4): string[] {
@@ -66,7 +66,7 @@ export const TEMPLATES = {
       steps: z.array(z.number().int().positive()).min(1),
       max: z.number().int().positive(),
     }),
-    generate: ({ steps, max }, rng) => {
+    generate: ({ steps, max }, rng, m) => {
       const step = pick(rng, steps);
       const forwards = rng() < 0.5;
       // Start on a multiple of the step, leaving room for 4 numbers within 0..max.
@@ -76,14 +76,11 @@ export const TEMPLATES = {
       const answer = seq[3];
       return {
         type: "numeric",
-        prompt: `Count ${forwards ? "forwards" : "backwards"} in ${step}s. What number comes next?\n${seq
-          .slice(0, 3)
-          .map(f)
-          .join(", ")}, ___`,
+        prompt: m.q.countOn(forwards, String(step), seq.slice(0, 3).map(f).join(", ")),
         answer,
         visual: { kind: "numberLine", numbers: [...seq.slice(0, 3), null], step, forwards },
         facts: { kind: "count-on", seq, step, forwards },
-        workedStep: `Each number is ${step} ${forwards ? "more" : "less"} than the one before: ${f(seq[2])} ${forwards ? "+" : "−"} ${step} = ${f(answer)}.`,
+        workedStep: m.q.countOnStep(forwards, String(step), f(seq[2]), f(answer)),
       };
     },
   }),
@@ -92,7 +89,7 @@ export const TEMPLATES = {
     type: "multiple_choice",
     description: "Choose the bigger or smaller of two whole numbers.",
     params: range,
-    generate: ({ min, max }, rng) => {
+    generate: ({ min, max }, rng, m) => {
       const a = randomInt(rng, min, max);
       let b = a;
       while (b === a) {
@@ -110,13 +107,16 @@ export const TEMPLATES = {
       }
       const why =
         sa.length !== sb.length
-          ? `${f(Math.max(a, b))} has more digits, so it is bigger.`
-          : `Compare from the left. The first digits that differ are in the ${PLACE_NAMES[place]}: ${
-              sa[sa.length - 1 - place]
-            } and ${sb[sb.length - 1 - place]}. So ${f(Math.max(a, b))} is bigger.`;
+          ? m.q.compareMoreDigits(f(Math.max(a, b)))
+          : m.q.compareFromLeft(
+              m.places[place],
+              sa[sa.length - 1 - place],
+              sb[sb.length - 1 - place],
+              f(Math.max(a, b)),
+            );
       return {
         type: "multiple_choice",
-        prompt: `Which number is ${bigger ? "bigger" : "smaller"}?`,
+        prompt: m.q.compare(bigger),
         choices: shuffle(rng, [f(a), f(b)]),
         answer: f(answer),
         workedStep: why,
@@ -130,21 +130,21 @@ export const TEMPLATES = {
     type: "multiple_choice",
     description: "Say whether a whole number is odd or even.",
     params: range,
-    generate: ({ min, max }, rng) => {
+    generate: ({ min, max }, rng, m) => {
       const n = randomInt(rng, min, max);
       const last = n % 10;
-      const answer = n % 2 === 0 ? "Even" : "Odd";
+      const answer = n % 2 === 0 ? m.q.even : m.q.odd;
       return {
         type: "multiple_choice",
-        prompt: `Is ${f(n)} odd or even?`,
-        choices: ["Odd", "Even"],
+        prompt: m.q.oddOrEven(f(n)),
+        choices: [m.q.odd, m.q.even],
         answer,
         visual:
           n <= 30
             ? { kind: "pairs", count: n }
             : { kind: "placeValue", numbers: [n], highlightPlace: 0 },
         facts: { kind: "odd-even", n },
-        workedStep: `Look at the last digit: ${last}. Numbers ending in 0, 2, 4, 6 or 8 are even; numbers ending in 1, 3, 5, 7 or 9 are odd. So ${f(n)} is ${answer.toLowerCase()}.`,
+        workedStep: m.q.oddEvenStep(String(last), f(n), n % 2 === 0),
       };
     },
   }),
@@ -153,7 +153,7 @@ export const TEMPLATES = {
     type: "numeric",
     description: "Give the value of one digit in a whole number.",
     params: range,
-    generate: ({ min, max }, rng) => {
+    generate: ({ min, max }, rng, m) => {
       for (;;) {
         const n = randomInt(rng, min, max);
         const s = String(n);
@@ -166,11 +166,11 @@ export const TEMPLATES = {
         const value = Number(d) * 10 ** place;
         return {
           type: "numeric",
-          prompt: `What is the value of the digit ${d} in ${f(n)}?`,
+          prompt: m.q.placeValue(d, f(n)),
           answer: value,
           visual: { kind: "placeValue", numbers: [n], highlightPlace: place },
           facts: { kind: "place-value", n, digit: Number(d), place },
-          workedStep: `The ${d} is in the ${PLACE_NAMES[place]} place, so its value is ${d} × ${f(10 ** place)} = ${f(value)}.`,
+          workedStep: m.q.placeValueStep(d, m.places[place], f(10 ** place), f(value)),
         };
       }
     },
@@ -184,26 +184,32 @@ export const TEMPLATES = {
       min: z.number().int().min(0),
       max: z.number().int().positive(),
     }),
-    generate: ({ to, min, max }, rng) => {
+    generate: ({ to, min, max }, rng, m) => {
       const unit = pick(rng, to);
       const n = randomInt(rng, min, max);
       const below = Math.floor(n / unit) * unit;
       const above = below + unit;
       const deciding = Math.floor((n % unit) / (unit / 10));
       const answer = deciding >= 5 ? above : below;
-      const place = PLACE_NAMES[Math.log10(unit) - 1];
+      const place = m.places[Math.log10(unit) - 1];
       return {
         type: "numeric",
-        prompt: `Round ${f(n)} off to the nearest ${f(unit)}.`,
+        prompt: m.q.roundOff(f(n), f(unit)),
         answer,
         visual: { kind: "roundLine", below, above, value: n },
         facts: { kind: "round-off", n, unit, below, above },
         workedStep:
           n % unit === 0
-            ? `${f(n)} is already a multiple of ${f(unit)}, so it stays ${f(n)}.`
-            : `${f(n)} is between ${f(below)} and ${f(above)}. Look at the ${place} digit: ${deciding}. ${
-                deciding >= 5 ? "5 or more, so round up" : "Less than 5, so round down"
-              } to ${f(answer)}.`,
+            ? m.q.roundAlready(f(n), f(unit))
+            : m.q.roundStep(
+                f(n),
+                f(below),
+                f(above),
+                place,
+                String(deciding),
+                deciding >= 5,
+                f(answer),
+              ),
       };
     },
   }),
@@ -212,17 +218,17 @@ export const TEMPLATES = {
     type: "numeric",
     description: "Complete an addition number sentence with a missing number.",
     params: z.object({ max: z.number().int().min(4) }),
-    generate: ({ max }, rng) => {
+    generate: ({ max }, rng, m) => {
       const total = randomInt(rng, 2, max);
       const a = randomInt(rng, 1, total - 1);
       const answer = total - a;
       return {
         type: "numeric",
-        prompt: `What number goes in the box?\n${f(a)} + □ = ${f(total)}`,
+        prompt: m.q.missingAddend(f(a), f(total)),
         answer,
         visual: { kind: "barModel", part: a, total },
         facts: { kind: "missing-addend", a, total },
-        workedStep: `${f(total)} − ${f(a)} = ${f(answer)}. Check: ${f(a)} + ${f(answer)} = ${f(total)}.`,
+        workedStep: m.q.missingAddendStep(f(total), f(a), f(answer)),
       };
     },
   }),
@@ -231,14 +237,14 @@ export const TEMPLATES = {
     type: "numeric",
     description: "Add 0 to a whole number (additive property of 0).",
     params: z.object({ max: z.number().int().positive() }),
-    generate: ({ max }, rng) => {
+    generate: ({ max }, rng, m) => {
       const n = randomInt(rng, 1, max);
       const zeroFirst = rng() < 0.5;
       return {
         type: "numeric",
         prompt: `${zeroFirst ? `0 + ${f(n)}` : `${f(n)} + 0`} = □`,
         answer: n,
-        workedStep: `Adding 0 does not change a number, so the answer is ${f(n)}.`,
+        workedStep: m.q.addZeroStep(f(n)),
         facts: { kind: "add-zero", n, zeroFirst },
       };
     },
@@ -248,7 +254,7 @@ export const TEMPLATES = {
     type: "numeric",
     description: "Add two whole numbers from the given range.",
     params: range,
-    generate: ({ min, max }, rng) => {
+    generate: ({ min, max }, rng, m) => {
       const a = randomInt(rng, min, max);
       const b = randomInt(rng, min, max);
       const answer = a + b;
@@ -263,9 +269,7 @@ export const TEMPLATES = {
         answer,
         visual: { kind: "columns", a, b, op: "+" },
         facts: { kind: "add", a, b },
-        workedStep: `Break the numbers up by place value and add each part: ${parts
-          .map(f)
-          .join(" + ")} = ${f(answer)}.`,
+        workedStep: m.q.addStep(parts.map(f).join(" + "), f(answer)),
       };
     },
   }),
@@ -274,7 +278,7 @@ export const TEMPLATES = {
     type: "numeric",
     description: "Subtract a smaller whole number from a bigger one in the given range.",
     params: range,
-    generate: ({ min, max }, rng) => {
+    generate: ({ min, max }, rng, m) => {
       let a = randomInt(rng, min, max);
       let b = randomInt(rng, min, max);
       if (a === b) a = a === max ? a : a + 1;
@@ -286,7 +290,7 @@ export const TEMPLATES = {
         answer,
         visual: { kind: "columns", a, b, op: "−" },
         facts: { kind: "subtract", a, b },
-        workedStep: `${f(a)} − ${f(b)} = ${f(answer)}. Check with addition: ${f(b)} + ${f(answer)} = ${f(a)}.`,
+        workedStep: m.q.subtractStep(f(a), f(b), f(answer)),
       };
     },
   }),
@@ -295,7 +299,7 @@ export const TEMPLATES = {
     type: "numeric",
     description: "Multiply two whole numbers from the given ranges.",
     params: z.object({ a: range, b: range }),
-    generate: ({ a: ra, b: rb }, rng) => {
+    generate: ({ a: ra, b: rb }, rng, m) => {
       const a = randomInt(rng, ra.min, ra.max);
       const b = randomInt(rng, rb.min, rb.max);
       const answer = a * b;
@@ -303,15 +307,19 @@ export const TEMPLATES = {
       if (a >= 10 && a % 10 !== 0) {
         const tens = a - (a % 10);
         const units = a % 10;
-        workedStep = `Break up ${f(a)} into ${f(tens)} and ${units}: ${f(tens)} × ${f(b)} = ${f(
-          tens * b,
-        )} and ${units} × ${f(b)} = ${f(units * b)}. Add them: ${f(tens * b)} + ${f(units * b)} = ${f(answer)}.`;
+        workedStep = m.q.multiplyBreak(
+          f(a),
+          f(tens),
+          String(units),
+          f(b),
+          f(tens * b),
+          f(units * b),
+          f(answer),
+        );
       } else if (b >= 2) {
-        workedStep = `${f(a)} × ${f(b - 1)} = ${f(a * (b - 1))}. Add one more ${f(a)}: ${f(
-          a * (b - 1),
-        )} + ${f(a)} = ${f(answer)}.`;
+        workedStep = m.q.multiplyOneMore(f(a), f(b - 1), f(a * (b - 1)), f(answer));
       } else {
-        workedStep = `Any number times 1 stays the same: ${f(a)} × 1 = ${f(answer)}.`;
+        workedStep = m.q.multiplyByOne(f(a), f(answer));
       }
       return {
         type: "numeric",
@@ -328,7 +336,7 @@ export const TEMPLATES = {
     type: "multiple_choice",
     description: "Pick the number that is a multiple of a one-digit number.",
     params: z.object({ divisor: range, max: z.number().int().positive() }),
-    generate: ({ divisor, max }, rng) => {
+    generate: ({ divisor, max }, rng, m) => {
       const d = randomInt(rng, divisor.min, divisor.max);
       const answer = d * randomInt(rng, 2, Math.floor(max / d));
       const wrong: number[] = [];
@@ -338,10 +346,10 @@ export const TEMPLATES = {
       }
       return {
         type: "multiple_choice",
-        prompt: `Which number is a multiple of ${d}?`,
+        prompt: m.q.multipleOf(String(d)),
         choices: choicesWith(rng, f(answer), wrong.map(f)),
         answer: f(answer),
-        workedStep: `${f(answer)} ÷ ${d} = ${f(answer / d)} with nothing left over, so ${f(answer)} is a multiple of ${d}.`,
+        workedStep: m.q.multipleOfStep(f(answer), String(d), f(answer / d)),
         facts: { kind: "multiple-of", d, answer },
       };
     },
@@ -351,7 +359,7 @@ export const TEMPLATES = {
     type: "multiple_choice",
     description: "Pick the number that is a factor of a whole number.",
     params: range,
-    generate: ({ min, max }, rng) => {
+    generate: ({ min, max }, rng, m) => {
       const n = randomInt(rng, min, max);
       const pool = Array.from({ length: Math.max(10, Math.min(n, 20)) }, (_, i) => i + 1);
       const factors = pool.filter((x) => n % x === 0);
@@ -360,10 +368,10 @@ export const TEMPLATES = {
       const answer = pick(rng, middle.length ? middle : factors);
       return {
         type: "multiple_choice",
-        prompt: `Which number is a factor of ${f(n)}?`,
+        prompt: m.q.factorOf(f(n)),
         choices: choicesWith(rng, f(answer), nonFactors.map(f)),
         answer: f(answer),
-        workedStep: `${f(n)} ÷ ${f(answer)} = ${f(n / answer)} with nothing left over, so ${f(answer)} is a factor of ${f(n)}.`,
+        workedStep: m.q.factorOfStep(f(n), f(answer), f(n / answer)),
         facts: { kind: "factor-of", n, answer },
       };
     },
@@ -373,7 +381,7 @@ export const TEMPLATES = {
     type: "numeric",
     description: "Divide a whole number exactly by a one-digit number (no remainder).",
     params: z.object({ dividend: range, divisor: range }),
-    generate: ({ dividend, divisor }, rng) => {
+    generate: ({ dividend, divisor }, rng, m) => {
       for (;;) {
         const d = randomInt(rng, divisor.min, divisor.max);
         const qMin = Math.ceil(dividend.min / d);
@@ -387,7 +395,7 @@ export const TEMPLATES = {
           answer: q,
           visual: n <= DOTS_LIMIT ? { kind: "dots", rows: q, cols: d } : undefined,
           facts: { kind: "divide", n, d, q },
-          workedStep: `${f(n)} ÷ ${d} = ${f(q)}. Check with multiplication: ${d} × ${f(q)} = ${f(n)}.`,
+          workedStep: m.q.divideStep(f(n), String(d), f(q)),
         };
       }
     },
@@ -397,7 +405,7 @@ export const TEMPLATES = {
     type: "multiple_choice",
     description: "Add two common fractions with the same denominator (answer less than 1).",
     params: z.object({ denominators: z.array(z.number().int().min(3)).min(1) }),
-    generate: ({ denominators }, rng) => {
+    generate: ({ denominators }, rng, m) => {
       const d = pick(rng, denominators);
       const a = randomInt(rng, 1, d - 2);
       const b = randomInt(rng, 1, d - 1 - a);
@@ -418,7 +426,7 @@ export const TEMPLATES = {
         answer,
         visual: { kind: "fractionBars", a, b, d },
         facts: { kind: "add-fractions", a, b, d },
-        workedStep: `The denominators (bottom numbers) are the same, so keep ${d} and add the numerators (top numbers): ${a} + ${b} = ${sum}. Answer: ${answer}.`,
+        workedStep: m.q.fractionStep(String(d), String(a), String(b), String(sum), answer),
       };
     },
   }),
@@ -432,11 +440,19 @@ export function isTemplateKey(key: string): key is TemplateKey {
   return key in TEMPLATES;
 }
 
-/** Make one question from a template. Throws if the settings (params) are invalid. */
-export function generateQuestion(key: string, params: unknown, rng: Rng): GeneratedQuestion {
+/**
+ * Make one question from a template, worded in the child's language (English if not given).
+ * Throws if the settings (params) are invalid.
+ */
+export function generateQuestion(
+  key: string,
+  params: unknown,
+  rng: Rng,
+  m: Messages = en,
+): GeneratedQuestion {
   if (!isTemplateKey(key)) throw new Error(`Unknown question template "${key}".`);
   const t = TEMPLATES[key] as Template<z.ZodType>;
-  return t.generate(t.params.parse(params), rng);
+  return t.generate(t.params.parse(params), rng, m);
 }
 
 export function checkTemplateParams(key: string, params: unknown) {

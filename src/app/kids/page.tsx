@@ -20,6 +20,9 @@ async function Picker() {
       <>
         <h1 className="text-3xl font-bold">Learners</h1>
         <p className="text-xl">Ask a grown-up to set up this phone for you.</p>
+        <p className="text-xl" lang="af">
+          Vra &apos;n grootmens om hierdie foon vir jou op te stel.
+        </p>
         <p className="text-base text-zinc-700">
           Parents: log in, then tap &quot;Set up this device for my children&quot; on your account
           page.
@@ -36,7 +39,11 @@ async function Picker() {
 
   return (
     <>
+      {/* Before a child is chosen we do not know their language: say it in both. */}
       <h1 className="text-3xl font-bold">Who is learning?</h1>
+      <p className="-mt-4 text-2xl font-semibold text-zinc-700" lang="af">
+        Wie leer nou?
+      </p>
       <ul className="grid w-full grid-cols-2 gap-4">
         {children.map((c) => (
           <li key={c.id}>
@@ -53,7 +60,12 @@ async function Picker() {
         ))}
       </ul>
       {children.length === 0 && (
-        <p className="text-xl">No children yet. Ask a grown-up to add you.</p>
+        <>
+          <p className="text-xl">No children yet. Ask a grown-up to add you.</p>
+          <p className="text-xl" lang="af">
+            Nog geen kinders nie. Vra &apos;n grootmens om jou by te voeg.
+          </p>
+        </>
       )}
       <Link
         href="/login"

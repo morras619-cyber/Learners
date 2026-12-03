@@ -8,12 +8,10 @@
  * Everything is drawn with plain HTML and SVG: no images or fonts to download.
  */
 import { useEffect, useRef, useState } from "react";
-import { en } from "@/i18n/en";
+import { messagesFor } from "@/i18n";
 import { formatNumber as f } from "@/practice/numbers";
 import type { Scene, Step, Token, Tone } from "@/practice/tutor";
 import { Buddy } from "./Buddy";
-
-const ui = en.tutorUi;
 
 /** Colours for the place value parts, the same on every picture. */
 const TONE_TEXT: Record<Tone, string> = {
@@ -178,7 +176,13 @@ function Groups({ scene }: { scene: Extract<Scene, { kind: "groups" }> }) {
   );
 }
 
-function Chart({ scene }: { scene: Extract<Scene, { kind: "chart" }> }) {
+function Chart({
+  scene,
+  headings,
+}: {
+  scene: Extract<Scene, { kind: "chart" }>;
+  headings: string[];
+}) {
   const places = Math.max(...scene.numbers.map((n) => String(n).length));
   const order = Array.from({ length: places }, (_, i) => places - 1 - i);
   return (
@@ -192,7 +196,7 @@ function Chart({ scene }: { scene: Extract<Scene, { kind: "chart" }> }) {
                 p === scene.highlight ? "outline-4 outline-yellow-400" : ""
               }`}
             >
-              {en.placeShort[p]}
+              {headings[p]}
             </th>
           ))}
         </tr>
@@ -274,7 +278,7 @@ function Bar({ scene }: { scene: Extract<Scene, { kind: "bar" }> }) {
   );
 }
 
-function ScenePicture({ scene }: { scene: Scene }) {
+function ScenePicture({ scene, headings }: { scene: Scene; headings: string[] }) {
   switch (scene.kind) {
     case "lines":
       return (
@@ -295,7 +299,7 @@ function ScenePicture({ scene }: { scene: Scene }) {
     case "groups":
       return <Groups scene={scene} />;
     case "chart":
-      return <Chart scene={scene} />;
+      return <Chart scene={scene} headings={headings} />;
     case "area":
       return <Area scene={scene} />;
     case "bar":
@@ -310,15 +314,19 @@ export function Tutor({
   prompt,
   steps,
   buddy,
+  language,
   onClose,
 }: {
   /** "An example" or "Your question". */
   heading: string;
+  language: string;
   prompt: string;
   steps: Step[];
   buddy: TutorBuddy;
   onClose: () => void;
 }) {
+  const m = messagesFor(language);
+  const ui = m.tutorUi;
   const [i, setI] = useState(0);
   const [round, setRound] = useState(0); // restarts the animations on "Watch again"
   const nextRef = useRef<HTMLButtonElement>(null);
@@ -384,7 +392,7 @@ export function Tutor({
           className="flex min-h-48 w-full items-center justify-center rounded-2xl bg-zinc-50 p-3"
           data-testid="tutor-scene"
         >
-          <ScenePicture scene={step.scene} />
+          <ScenePicture scene={step.scene} headings={m.placeShort} />
         </div>
 
         <div className="flex items-center justify-between">

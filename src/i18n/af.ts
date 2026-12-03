@@ -1,0 +1,284 @@
+/**
+ * Afrikaans words for everything a child sees. Same shape as en.ts (TypeScript checks it).
+ *
+ * DRAFT: written by Claude Code, NOT yet checked by a fluent Afrikaans maths teacher (open
+ * question 22, teacher checklist section 6). Maths terms follow common South African school
+ * use (eenhede, tiene, honderde; veelvoud, faktor; teller, noemer) but must be checked against
+ * the official Afrikaans ATP before real families use them.
+ */
+import type { Messages } from "./en";
+
+type S = string;
+
+export const af: Messages = {
+  places: ["eenhede", "tiene", "honderde", "duisende", "tienduisende"],
+  placeShort: ["E", "T", "H", "D", "TD"],
+  fractionNames: (d: number) =>
+    ({
+      2: "halwes",
+      3: "derdes",
+      4: "kwarte",
+      5: "vyfdes",
+      6: "sesdes",
+      7: "sewendes",
+      8: "agtstes",
+      9: "negendes",
+      10: "tiendes",
+    })[d] ?? `${d}des`,
+
+  kids: {
+    loading: "Laai tans...",
+    back: "Terug",
+    hi: (name: S) => `Hallo ${name}!`,
+    typePin: "Tik jou PIN",
+    notYou: (name: S) => `Nie ${name} nie? Gaan terug`,
+    pinTyped: (n: number) => `${n} van 4 syfers getik`,
+    pinWrong: "Nie heeltemal nie. Probeer weer.",
+    pinLocked: "Te veel probeerslae. Vra 'n grootmens om hulp, of wag 15 minute.",
+    pinDeviceBusy:
+      "Baie probeerslae op hierdie foon. Wag asseblief 15 minute, of vra 'n grootmens.",
+    deleteKey: "Vee uit",
+    grade: (n: number) => `Graad ${n}`,
+    nothingForGrade: "Nog niks om vir jou graad te oefen nie. Kyk gou weer!",
+    dressUp: "Trek aan",
+    logOut: "Teken uit",
+    soundsOn: "🔊 Klank aan",
+    soundsOff: "🔇 Klank af",
+    term: (n: number) => `Kwartaal ${n}`,
+    startPractice: "Begin oefen",
+    noQuestions: "Nog geen oefenvrae vir hierdie onderwerp nie.",
+    forGrownUps: "Vir grootmense: wat hierdie onderwerp dek (in Engels)",
+    questionOf: (i: number, n: number) => `Vraag ${i} van ${n}`,
+    levelOf: (l: number) => `Vlak ${l} van 3`,
+    progress: "Vordering",
+    yourAnswer: "Jou antwoord",
+    typeANumber: "Tik asseblief 'n getal.",
+    check: "Kontroleer",
+    praise: ["Mooi so!", "Super!", "Jy het dit!", "Briljant!", "Sharp sharp!", "Slim gedink!"],
+    encourage: ["Mooi probeer!", "Amper!", "Goeie poging!", "Hou aan!"],
+    theAnswerIs: (a: S) => `Die antwoord is ${a}.`,
+    levelUp: "🚀 Volgende vlak! Groter getalle kom.",
+    next: "Volgende",
+    seeResults: "Sien my uitslae",
+    youGot: (right: number, total: number) => `Jy het ${right} uit ${total} reg!`,
+    dailyCapReached: (cap: number) =>
+      `Jy het al ${cap} XP vir vandag verdien. Jy kan steeds aanhou oefen!`,
+    practiseAgain: "Oefen weer",
+    chooseAnotherTopic: "Kies 'n ander onderwerp",
+    unlockedNew: (items: S) => `🎁 Nuut! Jy het oopgesluit: ${items}`,
+    dressUpAnimal: "Trek jou dier aan",
+    moreXpToUnlock: (xp: number, item: S) =>
+      `Nog ${xp} XP om die ${item.toLowerCase()} oop te sluit.`,
+    dressUpYour: (animal: S) => `Trek jou ${animal.toLowerCase()} aan`,
+    earnXp: "Verdien XP deur te oefen en sluit meer oop!",
+    hats: "Hoede",
+    backgrounds: "Agtergronde",
+    noHat: "Geen hoed",
+    lockedUntil: (item: S, xp: number) => `${item}, gesluit tot ${xp} XP`,
+  },
+
+  names: {
+    lion: "Leeu",
+    giraffe: "Kameelperd",
+    elephant: "Olifant",
+    zebra: "Sebra",
+    rhino: "Renoster",
+    hippo: "Seekoei",
+    leopard: "Luiperd",
+    penguin: "Pikkewyn",
+    turtle: "Skilpad",
+    owl: "Uil",
+    butterfly: "Skoenlapper",
+    dolphin: "Dolfyn",
+    cap: "Pet",
+    bow: "Strik",
+    flower: "Blom",
+    "top-hat": "Hoë hoed",
+    crown: "Kroon",
+    star: "Ster",
+    "grad-cap": "Akademiese hoed",
+    sky: "Lug",
+    sunshine: "Sonskyn",
+    grass: "Gras",
+    sunset: "Sonsondergang",
+    ocean: "See",
+    night: "Naghemel",
+    rainbow: "Reënboog",
+  },
+
+  visuals: {
+    dots: (rows: S, cols: S) => `${rows} rye van ${cols} kolletjies`,
+    pairs: (n: S) => `${n} kolletjies in pare`,
+    numberLine: (step: S) => `'n Getallelyn wat in ${step}'e spring`,
+    roundLine: (n: S, below: S, above: S) => `${n} op 'n getallelyn tussen ${below} en ${above}`,
+    placeValue: (numbers: S) => `'n Plekwaardetabel vir ${numbers}`,
+    placeMarked: (place: S) => `, met die ${place} gemerk`,
+    and: "en",
+    columns: (a: S, plus: boolean, b: S) =>
+      `${a} ${plus ? "plus" : "minus"} ${b} in kolomme geskryf`,
+    fractionBars: (d: S, a: S, b: S) =>
+      `'n Strook in ${d} gelyke dele, ${a} blou en ${b} oranje ingekleur`,
+    barModel: (total: S, part: S) =>
+      `'n Strook van ${total}, met 'n deel van ${part} en 'n ontbrekende deel`,
+    halfway: "halfpad",
+  },
+
+  q: {
+    countOn: (forwards: boolean, step: S, list: S) =>
+      `Tel ${forwards ? "vorentoe" : "agteruit"} in ${step}'e. Watter getal kom volgende?\n${list}, ___`,
+    countOnStep: (forwards: boolean, step: S, last: S, ans: S) =>
+      `Elke getal is ${step} ${forwards ? "meer" : "minder"} as die een voor hom: ${last} ${
+        forwards ? "+" : "−"
+      } ${step} = ${ans}.`,
+    compare: (bigger: boolean) => `Watter getal is ${bigger ? "groter" : "kleiner"}?`,
+    compareMoreDigits: (big: S) => `${big} het meer syfers, dus is dit groter.`,
+    compareFromLeft: (place: S, x: S, y: S, big: S) =>
+      `Vergelyk van links af. Die eerste syfers wat verskil, is by die ${place}: ${x} en ${y}. Dus is ${big} groter.`,
+    oddOrEven: (n: S) => `Is ${n} onewe of ewe?`,
+    odd: "Onewe",
+    even: "Ewe",
+    oddEvenStep: (last: S, n: S, isEven: boolean) =>
+      `Kyk na die laaste syfer: ${last}. Getalle wat op 0, 2, 4, 6 of 8 eindig, is ewe; getalle wat op 1, 3, 5, 7 of 9 eindig, is onewe. Dus is ${n} ${
+        isEven ? "ewe" : "onewe"
+      }.`,
+    placeValue: (d: S, n: S) => `Wat is die waarde van die syfer ${d} in ${n}?`,
+    placeValueStep: (d: S, place: S, pv: S, value: S) =>
+      `Die ${d} staan by die ${place}, dus is sy waarde ${d} × ${pv} = ${value}.`,
+    roundOff: (n: S, unit: S) => `Rond ${n} af tot die naaste ${unit}.`,
+    roundAlready: (n: S, unit: S) => `${n} is reeds 'n veelvoud van ${unit}, dus bly dit ${n}.`,
+    roundStep: (n: S, below: S, above: S, place: S, digit: S, up: boolean, ans: S) =>
+      `${n} is tussen ${below} en ${above}. Kyk na die syfer by die ${place}: ${digit}. ${
+        up ? "5 of meer, dus rond op" : "Minder as 5, dus rond af"
+      } tot ${ans}.`,
+    missingAddend: (a: S, total: S) => `Watter getal pas in die blokkie?\n${a} + □ = ${total}`,
+    missingAddendStep: (total: S, a: S, ans: S) =>
+      `${total} − ${a} = ${ans}. Kontroleer: ${a} + ${ans} = ${total}.`,
+    addZeroStep: (n: S) => `As jy 0 bytel, verander die getal nie, dus is die antwoord ${n}.`,
+    addStep: (parts: S, ans: S) =>
+      `Breek die getalle op volgens plekwaarde en tel elke deel bymekaar: ${parts} = ${ans}.`,
+    subtractStep: (a: S, b: S, ans: S) =>
+      `${a} − ${b} = ${ans}. Kontroleer met optel: ${b} + ${ans} = ${a}.`,
+    multiplyBreak: (a: S, tens: S, units: S, b: S, tb: S, ub: S, ans: S) =>
+      `Breek ${a} op in ${tens} en ${units}: ${tens} × ${b} = ${tb} en ${units} × ${b} = ${ub}. Tel hulle bymekaar: ${tb} + ${ub} = ${ans}.`,
+    multiplyOneMore: (a: S, bm1: S, prod: S, ans: S) =>
+      `${a} × ${bm1} = ${prod}. Tel nog een ${a} by: ${prod} + ${a} = ${ans}.`,
+    multiplyByOne: (a: S, ans: S) => `Enige getal maal 1 bly dieselfde: ${a} × 1 = ${ans}.`,
+    multipleOf: (d: S) => `Watter getal is 'n veelvoud van ${d}?`,
+    multipleOfStep: (ans: S, d: S, k: S) =>
+      `${ans} ÷ ${d} = ${k} met niks oor nie, dus is ${ans} 'n veelvoud van ${d}.`,
+    factorOf: (n: S) => `Watter getal is 'n faktor van ${n}?`,
+    factorOfStep: (n: S, ans: S, k: S) =>
+      `${n} ÷ ${ans} = ${k} met niks oor nie, dus is ${ans} 'n faktor van ${n}.`,
+    divideStep: (n: S, d: S, q: S) =>
+      `${n} ÷ ${d} = ${q}. Kontroleer met maal: ${d} × ${q} = ${n}.`,
+    fractionStep: (d: S, a: S, b: S, sum: S, ans: S) =>
+      `Die noemers (onderste getalle) is dieselfde, dus hou ${d} en tel die tellers (boonste getalle) bymekaar: ${a} + ${b} = ${sum}. Antwoord: ${ans}.`,
+  },
+
+  tutor: {
+    addStart: (a: S, b: S) => `Kom ons werk ${a} + ${b} uit. Breek die getalle in dele op!`,
+    addBrokenUp: () => `Verdeel elke getal volgens plekwaarde.`,
+    addPlace: (place: S, x: S, y: S, sum: S) => `Tel die ${place} bymekaar: ${x} + ${y} = ${sum}`,
+    addTogether: (parts: S, total: S) => `Sit nou die dele bymekaar: ${parts} = ${total}`,
+    estimateCheck: (a: S, ra: S, b: S, rb: S, sum: S) =>
+      `Kontroleer: ${a} is omtrent ${ra}, ${b} is omtrent ${rb}. ${ra} + ${rb} = ${sum}. Naby! ✓`,
+
+    subStart: (a: S, b: S) => `${a} − ${b}: begin by ${b} en spring op tot by ${a}.`,
+    missingStart: (a: S, total: S) =>
+      `${a} + □ = ${total}: begin by ${a} en spring op tot by ${total}.`,
+    jump: (size: S, to: S) => `Spring ${size} tot by ${to}.`,
+    jumpsTotal: (sum: S, total: S) => `Tel die spronge bymekaar: ${sum} = ${total}`,
+    sameNumbers: (a: S) => `${a} min ${a} laat niks oor nie: 0.`,
+    checkAdd: (b: S, ans: S, a: S) => `Kontroleer: ${b} + ${ans} = ${a} ✓`,
+
+    rowsOf: (a: S, b: S) => `${a} × ${b} beteken ${a} rye van ${b}.`,
+    times1: (n: S) => `Maal 1 hou 'n getal dieselfde: ${n} × 1 = ${n}`,
+    times10: (n: S, ans: S) => `Maal 10: sit 'n 0 agteraan! ${n} × 10 = ${ans}`,
+    times2: (n: S, ans: S) => `Maal 2 beteken verdubbel: ${n} + ${n} = ${ans}`,
+    times9Idea: (n: S) => `Slim truuk: × 9 is × 10, min een ${n}.`,
+    times9a: (n: S, ten: S) => `${n} × 10 = ${ten}`,
+    times9b: (ten: S, n: S, ans: S) => `${ten} − ${n} = ${ans}`,
+    times5Idea: () => `Slim truuk: × 5 is die helfte van × 10.`,
+    times5a: (n: S, ten: S) => `${n} × 10 = ${ten}`,
+    times5b: (ten: S, ans: S) => `Die helfte van ${ten} is ${ans}.`,
+    times4Idea: () => `Slim truuk: × 4 is verdubbel, en dan weer verdubbel.`,
+    double: (n: S, ans: S) => `Verdubbel ${n}: ${n} + ${n} = ${ans}`,
+    splitRows: (b: S, x: S, y: S) => `Breek ${b} op in ${x} en ${y}: makliker stukke!`,
+    product: (x: S, y: S, ans: S) => `${x} × ${y} = ${ans}`,
+    addParts: (parts: S, total: S) => `Tel die stukke bymekaar: ${parts} = ${total}`,
+    breakFactor: (n: S, parts: S) => `Breek ${n} op in ${parts}.`,
+    breakBoth: (a: S, aParts: S, b: S, bParts: S) =>
+      `Breek ${a} op in ${aParts} en ${b} in ${bParts}.`,
+
+    divStart: (n: S, d: S) => `${n} ÷ ${d}: hoeveel spronge van ${d} neem jou van 0 tot by ${n}?`,
+    countIn: (d: S, list: S) => `Tel in ${d}'e: ${list}.`,
+    jumpsCount: (q: S, n: S, d: S) => `Dis ${q} spronge, dus ${n} ÷ ${d} = ${q}`,
+    divBreak: (n: S, parts: S) => `Breek ${n} op in maklike dele: ${parts}.`,
+    divPart: (x: S, d: S, q: S) => `${x} ÷ ${d} = ${q}`,
+    checkTimes: (d: S, q: S, n: S) => `Kontroleer: ${d} × ${q} = ${n} ✓`,
+
+    eachJump: (sign: S, step: S) => `Elke sprong is ${sign}${step}.`,
+    oneMoreJump: (from: S, op: S, step: S, ans: S) =>
+      `Nog een sprong: ${from} ${op} ${step} = ${ans}`,
+
+    lineUp: () => `Skryf die getalle in 'n plekwaardetabel.`,
+    moreDigits: (big: S) => `${big} het meer syfers, dus is dit groter.`,
+    samePlaces: (places: S) => `Die ${places} is dieselfde. Kyk na die volgende plek.`,
+    differentPlace: (place: S, x: S, y: S, more: S, big: S) =>
+      `${place}: ${x} en ${y}. ${more} is meer, dus is ${big} groter.`,
+    soBigger: (ans: S) => `Die groter getal is dus ${ans}.`,
+    soSmaller: (ans: S) => `Die kleiner getal is dus ${ans}.`,
+
+    pairsStart: (n: S) => `Sit ${n} kolletjies in pare.`,
+    leftOver: (n: S) => `Een kolletjie bly oor, dus is ${n} onewe.`,
+    noneLeft: (n: S) => `Geen kolletjies bly oor nie, dus is ${n} ewe.`,
+    lastDigit: () => `Groot getal? Kyk net na die laaste syfer!`,
+    lastDigitIs: (d: S, kind: S, n: S) => `${d} is ${kind}, dus is ${n} ${kind}.`,
+    odd: "onewe",
+    even: "ewe",
+
+    putInChart: (n: S) => `Sit ${n} in die plekwaardetabel.`,
+    digitIn: (digit: S, place: S) => `Die ${digit} staan in die ${place}-kolom.`,
+    worth: (digit: S, pv: S, value: S) => `${digit} × ${pv} = ${value}. Dis wat dit werd is!`,
+
+    between: (n: S, below: S, above: S) => `${n} is tussen ${below} en ${above}.`,
+    halfway: (half: S) => `Halfpad is ${half}.`,
+    roundUp: (n: S, ans: S) => `${n} is op of verby halfpad, dus rond op tot ${ans}.`,
+    roundDown: (n: S, ans: S) => `${n} is voor halfpad, dus rond af tot ${ans}.`,
+    alreadyRound: (n: S, unit: S) => `${n} is reeds 'n veelvoud van ${unit}. Dit bly ${n}.`,
+    roundTip: (place: S, digit: S) =>
+      `Kortpad: kyk na die syfer by die ${place} (${digit}). 5 of meer? Rond op. Minder? Rond af.`,
+
+    addZero: () => `0 bytel beteken jy tel niks by nie.`,
+    addZeroAns: (sum: S, n: S) => `${sum} = ${n}`,
+
+    multiplesAre: (d: S) => `Veelvoude van ${d} is die getalle waarop jy land as jy in ${d}'e tel.`,
+    isMultiple: (ans: S, d: S) => `${ans} is 'n veelvoud van ${d}!`,
+    divideNoneLeft: (n: S, d: S, k: S) => `${n} ÷ ${d} = ${k} met niks oor nie.`,
+    groupsOf: (n: S, f: S) => `Kan ${n} kolletjies in gelyke groepe van ${f} gaan?`,
+    isFactor: (k: S, f: S, n: S) =>
+      `Ja! ${k} groepe van ${f}, niks oor nie. ${f} is 'n faktor van ${n}.`,
+    factorTimes: (k: S, f: S, n: S) => `${k} × ${f} = ${n}`,
+
+    barParts: (d: S, name: S) => `Die strook het ${d} gelyke dele: ${name}.`,
+    colourA: (a: S, d: S) => `${a}/${d}: kleur ${a} dele in.`,
+    colourB: (b: S, d: S) => `${b}/${d}: kleur nog ${b} dele in.`,
+    fractionSum: (a: S, b: S, sum: S, d: S) => `${a} + ${b} = ${sum} dele. Dis dus ${sum}/${d}!`,
+    sameBottom: (d: S) => `Die onderste getal bly ${d}: die dele is ewe groot.`,
+  },
+
+  tutorUi: {
+    showMeHow: "Wys my hoe",
+    smartWay: "Sien die slim manier",
+    title: "Kom ons leer!",
+    example: "'n Voorbeeld",
+    yourQuestion: "Jou vraag",
+    next: "Volgende",
+    back: "Terug",
+    again: "Kyk weer",
+    done: "Ek is reg!",
+    close: "Maak toe",
+    showAgain: "Wys my weer",
+    stepOf: (i: number, n: number) => `Stap ${i} van ${n}`,
+  },
+};

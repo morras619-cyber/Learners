@@ -13,6 +13,8 @@ import { XP_DAILY_CAP } from "@/practice/xp";
 import { KidsPage } from "../../KidsPage";
 import { startPracticeAction } from "../actions";
 import { QuestionCard } from "./QuestionCard";
+import { htmlLang } from "@/i18n/languages";
+import { messagesFor, type Messages } from "@/i18n";
 
 export const metadata: Metadata = { title: "Practice - Learners" };
 
@@ -22,6 +24,8 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   // Only this child's own sessions; anything else is "not found".
   const view = await practiceView(getDb(), learner.id, sessionId);
   if (!view) notFound();
+  const m = messagesFor(learner.language);
+  const t = m.kids;
   const buddy = {
     avatarKey: learner.avatarKey,
     hat: learner.outfitHat,
@@ -29,7 +33,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   };
 
   return (
-    <>
+    <div lang={htmlLang(learner.language)} className="contents">
       {view.showsDraft && <PrototypeBanner />}
       {view.current ? (
         <QuestionCard
@@ -43,45 +47,51 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           visual={view.current.visual}
           level={view.current.level}
           buddy={buddy}
+          language={learner.language}
           startWithTutor={view.startWithTutor}
         />
       ) : (
         <>
           <Buddy {...buddy} mood="happy" size="lg" />
-          <h1 className="text-3xl font-bold">
-            You got {view.correctCount} out of {view.total}!
-          </h1>
+          <h1 className="text-3xl font-bold">{t.youGot(view.correctCount, view.total)}</h1>
           {view.xpEarned > 0 ? (
             <p className="text-2xl font-semibold">⭐ +{view.xpEarned} XP</p>
           ) : (
-            <p className="text-xl">
-              You have earned all {XP_DAILY_CAP} XP for today. You can still keep practising!
-            </p>
+            <p className="text-xl">{t.dailyCapReached(XP_DAILY_CAP)}</p>
           )}
-          <Unlocks learnerId={learner.id} earned={view.xpEarned} />
+          <Unlocks learnerId={learner.id} earned={view.xpEarned} m={m} />
           <form action={startPracticeAction.bind(null, view.topic.id)} className="w-full">
             <button
               type="submit"
               className="min-h-16 w-full rounded-2xl bg-blue-700 text-2xl font-bold text-white"
             >
-              Practise again
+              {t.practiseAgain}
             </button>
           </form>
           <Link
             href={`/kids/subjects/${view.topic.subject.code}`}
             className="flex min-h-14 w-full items-center justify-center rounded-2xl border-4 border-zinc-300 text-xl font-bold"
           >
-            Choose another topic
+            {t.chooseAnotherTopic}
           </Link>
-          <SoundToggle />
+          <SoundToggle language={learner.language} />
         </>
       )}
-    </>
+    </div>
   );
 }
 
 /** "New!" for anything this session's XP unlocked, or how far the next item is. */
-async function Unlocks({ learnerId, earned }: { learnerId: string; earned: number }) {
+async function Unlocks({
+  learnerId,
+  earned,
+  m,
+}: {
+  learnerId: string;
+  earned: number;
+  m: Messages;
+}) {
+  const name = (key: string) => m.names[key] ?? key;
   const xp = await totalXp(getDb(), learnerId);
   const unlocked = newlyUnlocked(xp - earned, xp);
   const next = nextUnlock(xp);
@@ -91,16 +101,14 @@ async function Unlocks({ learnerId, earned }: { learnerId: string; earned: numbe
         href="/kids/dress-up"
         className="flex min-h-16 w-full flex-col items-center justify-center rounded-2xl bg-violet-100 p-3 text-xl font-bold text-violet-950"
       >
-        <span>🎁 New! You unlocked: {unlocked.map((u) => u.label).join(", ")}</span>
-        <span className="text-lg underline">Dress up your animal</span>
+        <span>{m.kids.unlockedNew(unlocked.map((u) => name(u.key)).join(", "))}</span>
+        <span className="text-lg underline">{m.kids.dressUpAnimal}</span>
       </Link>
     );
   }
   if (!next) return null;
   return (
-    <p className="text-lg text-zinc-700">
-      {next.xp - xp} more XP to unlock the {next.label.toLowerCase()}.
-    </p>
+    <p className="text-lg text-zinc-700">{m.kids.moreXpToUnlock(next.xp - xp, name(next.key))}</p>
   );
 }
 

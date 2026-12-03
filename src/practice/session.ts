@@ -22,7 +22,8 @@ import { nextLevel, questionAtLevel, toLevel, TOP_LEVEL, LEVELS, type Level } fr
 import type { Visual } from "./visuals";
 import type { Facts } from "./templates";
 import { explain, type Step } from "./tutor";
-import { en } from "@/i18n/en";
+import { messagesFor } from "@/i18n";
+import { toLanguage, type Language } from "@/i18n/languages";
 import { awardXp, XP_SESSION_COMPLETED, XP_WEAK_TOPIC_IMPROVED } from "./xp";
 
 export const SESSION_LENGTH = 10;
@@ -62,6 +63,8 @@ type Plan = {
   level?: LevelState;
   /** The child has never practised this topic: the tutor shows an example first. */
   firstTime?: boolean;
+  /** The language the questions were made in; the tutor speaks it too. English if missing. */
+  language?: Language;
 };
 
 /** The question the child gets for this slot. */
@@ -70,7 +73,7 @@ function served(item: PlanItem): Variant {
   return item as Variant;
 }
 
-type Learner = { id: string; gradeNumber: number };
+type Learner = { id: string; gradeNumber: number; language?: string };
 
 const readPlan = (json: Prisma.JsonValue) => json as unknown as Plan;
 
@@ -112,6 +115,8 @@ export async function startPractice(
 ) {
   if (!z.uuid().safeParse(topicId).success) return null;
   const rng = opts.rng ?? Math.random;
+  const language = toLanguage(learner.language);
+  const m = messagesFor(language);
   const questions = await practiceQuestions(db, learner, topicId, opts.allowDraftContent);
   if (questions.length === 0) return null;
 
@@ -132,7 +137,7 @@ export async function startPractice(
     for (const q of shuffle(rng, questions)) {
       if (items.length === SESSION_LENGTH) break;
       const variants = LEVELS.map((level): Variant => {
-        const g = questionAtLevel(q.templateKey!, q.params, level, rng);
+        const g = questionAtLevel(q.templateKey!, q.params, level, rng, m);
         return {
           type: g.type,
           prompt: g.prompt,
@@ -164,6 +169,7 @@ export async function startPractice(
     improvedObjectiveIds: [],
     level: { level: startLevel, streak: 0 },
     firstTime: remembered.length === 0,
+    language,
   };
   const session = await db.practiceSession.create({
     data: {
@@ -386,7 +392,7 @@ export async function submitAnswer(
       correct,
       correctAnswer: item.type === "numeric" ? formatNumber(Number(item.answer)) : item.answer,
       workedStep: item.workedStep,
-      tutor: item.facts ? explain(item.facts, en).steps : null,
+      tutor: item.facts ? explain(item.facts, messagesFor(plan.language)).steps : null,
       finished,
       levelUp,
       xp,
@@ -424,8 +430,10 @@ export async function tutorExample(
 ): Promise<{ prompt: string; steps: Step[] } | null> {
   const s = await ownSession(db, learnerId, sessionId);
   if (!s || s.completedAt) return null;
-  const slot = readPlan(s.plan).items[s._count.attempts];
+  const plan = readPlan(s.plan);
+  const slot = plan.items[s._count.attempts];
   if (!slot?.variants) return null;
+  const m = messagesFor(plan.language);
   const question = await db.question.findUnique({
     where: { id: slot.questionId },
     select: { templateKey: true, params: true },
@@ -434,7 +442,7 @@ export async function tutorExample(
   const level = slot.level ?? 1;
   const current = served(slot);
   for (let tries = 0; tries < 40; tries++) {
-    const g = questionAtLevel(question.templateKey, question.params, level, rng);
+    const g = questionAtLevel(question.templateKey, question.params, level, rng, m);
     // Never explain the child's own question or reach its answer. Try first for an example
     // whose answer is not one of the child's choices either (small levels may not have one).
     const exampleAnswer = g.type === "numeric" ? String(g.answer) : g.answer;
@@ -443,7 +451,7 @@ export async function tutorExample(
       (tries < 30 && (current.choices?.includes(exampleAnswer) ?? false)) ||
       (g.prompt === current.prompt && current.type === "numeric");
     if (giveaway) continue;
-    return { prompt: g.prompt, steps: explain(g.facts, en).steps };
+    return { prompt: g.prompt, steps: explain(g.facts, m).steps };
   }
   return null;
 }

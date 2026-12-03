@@ -9,6 +9,7 @@ import { PRIVACY_NOTICE_VERSION } from "@/legal/versions";
 import { audit } from "./audit";
 import { AVATAR_KEYS } from "./avatars";
 import { hashPin, PinSchema } from "./pin";
+import { LANGUAGES, type Language } from "@/i18n/languages";
 
 export class ChildNotFoundError extends Error {
   constructor() {
@@ -35,6 +36,7 @@ export const ChildDetailsSchema = z.object({
     .min(1, { error: "Please choose a grade." })
     .max(7, { error: "Please choose a grade." }),
   avatarKey: z.enum(AVATAR_KEYS, { error: "Please choose a picture." }),
+  language: z.enum(LANGUAGES, { error: "Please choose a language." }).default("en"),
 });
 
 export const NewPinSchema = z
@@ -44,13 +46,17 @@ export const NewPinSchema = z
     path: ["pinConfirm"],
   });
 
-export type ChildDetails = z.infer<typeof ChildDetailsSchema>;
+/** A child's details; the language is English unless given. */
+export type ChildDetails = Omit<z.infer<typeof ChildDetailsSchema>, "language"> & {
+  language?: Language;
+};
 
 const childSelect = {
   id: true,
   nickname: true,
   gradeNumber: true,
   avatarKey: true,
+  language: true,
   pinLockedUntil: true,
   createdAt: true,
 } as const;
@@ -120,11 +126,12 @@ export async function createChild(
   });
 }
 
-/** Change a child's nickname, grade or picture. */
+/** Change a child's nickname, grade, picture or language. */
 export async function updateChild(db: Db, parentId: string, childId: string, input: ChildDetails) {
   const before = await getChild(db, parentId, childId);
-  const details = ChildDetailsSchema.parse(input);
-  const changed = (Object.keys(details) as (keyof ChildDetails)[]).filter(
+  // Not given: keep the child's language as it is.
+  const details = ChildDetailsSchema.parse({ language: before.language, ...input });
+  const changed = (Object.keys(details) as (keyof typeof details)[]).filter(
     (k) => details[k] !== before[k],
   );
   if (changed.length === 0) return before;

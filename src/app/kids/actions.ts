@@ -11,7 +11,9 @@ import {
 } from "@/lib/child-session";
 import { childLogin, endLearnerSession } from "@/lib/family-device";
 
-export type PinState = { message?: string; locked?: boolean } | undefined;
+/** `message` names the words to show (in the child's language, see src/i18n). */
+export type PinState =
+  { message?: "pinWrong" | "pinLocked" | "pinDeviceBusy"; locked?: boolean } | undefined;
 
 export async function pinLoginAction(
   childId: string,
@@ -26,15 +28,12 @@ export async function pinLoginAction(
   }
   if (result.reason === "not_found") redirect("/kids");
   if (result.reason === "locked") {
-    return {
-      locked: true,
-      message: "Too many tries. Ask a grown-up for help, or wait 15 minutes.",
-    };
+    return { locked: true, message: "pinLocked" };
   }
   if (result.reason === "device_busy") {
-    return { message: "Lots of tries on this phone. Please wait 15 minutes, or ask a grown-up." };
+    return { message: "pinDeviceBusy" };
   }
-  return { message: "Not quite. Try again." };
+  return { message: "pinWrong" };
 }
 
 export async function switchChildAction() {

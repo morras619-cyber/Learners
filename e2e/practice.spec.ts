@@ -11,10 +11,17 @@ test.beforeEach(({ page }) => freshVisitor(page));
 const visible = (page: Page, text: string | RegExp) =>
   page.getByText(text).filter({ visible: true });
 
-async function addChild(page: Page, nickname: string, grade: string, pin: string) {
+async function addChild(
+  page: Page,
+  nickname: string,
+  grade: string,
+  pin: string,
+  language: "English" | "Afrikaans" = "English",
+) {
   await page.goto("/account/children/new");
   await page.getByLabel("Nickname", { exact: true }).fill(nickname);
   await page.getByLabel("Grade", { exact: true }).selectOption(grade);
+  await page.getByRole("radio", { name: language }).check();
   await page.locator("label", { hasText: "Zebra" }).click();
   await page.getByLabel("PIN (4 numbers)").fill(pin);
   await page.getByLabel("Type the PIN again").fill(pin);
@@ -169,6 +176,57 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
   await page.goto(sessionUrl);
   await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
   await expect(page.getByText(/Question \d+ of 10/)).toHaveCount(0);
+});
+
+test("a child who learns in Afrikaans sees Afrikaans screens, questions and tutor", async ({
+  page,
+}) => {
+  await signUpConfirmedParent(page, uniqueEmail("afrikaans"));
+  await addChild(page, "Anri", "4", "1357", "Afrikaans");
+  // The parent sees which language each child learns in.
+  await expect(visible(page, "Grade 4 · Afrikaans")).toBeVisible();
+  await page.getByRole("button", { name: "Set up this device for my children" }).click();
+  await expect(page).toHaveURL(/\/kids$/);
+  // Before a child is chosen, the screen speaks both languages.
+  await expect(visible(page, "Wie leer nou?")).toBeVisible();
+
+  await page.getByRole("link", { name: /Anri/ }).click();
+  await expect(page.getByRole("heading", { name: "Hallo Anri!" })).toBeVisible();
+  await expect(visible(page, "Tik jou PIN")).toBeVisible();
+  for (const d of "1111") await page.getByRole("button", { name: d, exact: true }).click();
+  await expect(visible(page, "Nie heeltemal nie. Probeer weer.")).toBeVisible();
+  for (const d of "1357") await page.getByRole("button", { name: d, exact: true }).click();
+  await expect(page).toHaveURL(/\/kids\/home$/);
+  await expect(page.getByRole("heading", { name: "Hallo Anri!" })).toBeVisible();
+  await expect(page.locator("[lang='af-ZA']").first()).toBeVisible();
+  await expect(visible(page, "Graad 4")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Teken uit" })).toBeVisible();
+
+  await page.getByRole("link", { name: /Mathematics/ }).click();
+  await expect(page.getByRole("heading", { name: "Kwartaal 1" })).toBeVisible();
+  await page.getByRole("link", { name: "WHOLE NUMBERS: MULTIPLICATION" }).first().click();
+  await page.getByRole("button", { name: "Begin oefen" }).click();
+
+  // The tutor opens with an example, in Afrikaans.
+  const tutor = page.getByRole("dialog", { name: "Kom ons leer!" });
+  await expect(tutor).toBeVisible();
+  await expect(tutor).toContainText("'n Voorbeeld:");
+  await expect(tutor.getByTestId("tutor-step")).toHaveText(/^Stap 1 van \d+$/);
+  await tutor.getByRole("button", { name: "Maak toe" }).click();
+
+  await expect(visible(page, "Vraag 1 van 10")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Wys my hoe" })).toBeVisible();
+  const prompt = (await page.getByTestId("prompt").filter({ visible: true }).innerText()).trim();
+  expect(prompt).toMatch(/= □$|Watter getal/);
+  await page.getByTestId("choices").filter({ visible: true }).getByRole("button").first().click();
+  const result = page.locator("[data-result]").filter({ visible: true });
+  await expect(result).toBeVisible();
+  if ((await result.getAttribute("data-result")) === "wrong") {
+    await expect(result).toContainText("Die antwoord is");
+    await expect(tutor).toContainText("Jou vraag:");
+    await tutor.getByRole("button", { name: "Maak toe" }).click();
+  }
+  await expect(page.getByRole("button", { name: "Volgende", exact: true })).toBeVisible();
 });
 
 test("practice pages need a child to be logged in", async ({ page }) => {

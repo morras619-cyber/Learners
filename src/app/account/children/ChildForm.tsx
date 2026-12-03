@@ -4,12 +4,18 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { Alert, Button, Field } from "@/components/ui";
 import { AVATARS } from "@/lib/avatars";
+import { LANGUAGES, LANGUAGE_NAMES } from "@/i18n/languages";
 import type { FormState } from "./actions";
 
 type Props = {
   action: (prev: FormState, form: FormData) => Promise<FormState>;
   mode: "new" | "edit";
-  initial?: { nickname: string; gradeNumber: number | string; avatarKey: string };
+  initial?: {
+    nickname: string;
+    gradeNumber: number | string;
+    avatarKey: string;
+    language: string;
+  };
 };
 
 function FieldError({ message }: { message?: string }) {
@@ -68,6 +74,32 @@ export function ChildForm({ action, mode, initial }: Props) {
         </select>
         <FieldError message={e.gradeNumber} />
       </div>
+
+      <fieldset className="flex flex-col gap-2">
+        <legend className="mb-1 text-base font-semibold">Learning language</legend>
+        <p className="text-sm text-zinc-600">
+          Questions, the tutor and your child&apos;s screens use this language. You can change it
+          later.
+        </p>
+        <div className="grid grid-cols-2 gap-2">
+          {LANGUAGES.map((l) => (
+            <label
+              key={l}
+              className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-zinc-300 text-base font-semibold has-checked:border-blue-700 has-checked:bg-blue-50"
+            >
+              <input
+                type="radio"
+                name="language"
+                value={l}
+                defaultChecked={(shown?.language ?? "en") === l}
+                className="size-5"
+              />
+              {LANGUAGE_NAMES[l]}
+            </label>
+          ))}
+        </div>
+        <FieldError message={e.language} />
+      </fieldset>
 
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-1 text-base font-semibold">Picture</legend>

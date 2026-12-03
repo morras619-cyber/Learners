@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LANGUAGE_NAMES, toLanguage } from "@/i18n/languages";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -41,7 +42,9 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
         </span>
         <div>
           <h2 className="text-2xl font-bold">{child.nickname}</h2>
-          <p className="text-base text-zinc-700">Grade {child.gradeNumber}</p>
+          <p className="text-base text-zinc-700">
+            Grade {child.gradeNumber} · {LANGUAGE_NAMES[toLanguage(child.language)]}
+          </p>
         </div>
       </div>
       {locked && (

@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { af } from "@/i18n/af";
 import { en } from "@/i18n/en";
 import { LEVELS, questionAtLevel } from "./levels";
-import { seededRng } from "./numbers";
+import { formatNumber, seededRng } from "./numbers";
 import type { TEMPLATES } from "./templates";
-import { countUpJumps, explain, placeParts, type Lesson, type Scene } from "./tutor";
+import { countUpJumps, explain, placeParts, type Scene } from "./tutor";
 
 const data = JSON.parse(
   readFileSync("data/curriculum/grade4_maths_question_templates.json", "utf8"),
@@ -32,10 +33,10 @@ function evaluate(expr: string): number {
   return total;
 }
 
-/** Every "a op b = c" the tutor says. */
-function equations(lesson: Lesson) {
-  return lesson.steps.flatMap((s) =>
-    [...s.say.matchAll(EQUATION)].map((m) => ({ text: m[0], left: m[1], right: m[2] })),
+/** Every "a op b = c" in some sentences. */
+function equations(sentences: string[]) {
+  return sentences.flatMap((say) =>
+    [...say.matchAll(EQUATION)].map((m) => ({ text: m[0], left: m[1], right: m[2] })),
   );
 }
 
@@ -45,44 +46,44 @@ function sceneNumbers(scene: Scene): number[] {
   return [];
 }
 
-describe("the tutor explains every Grade 4 question at every level", () => {
+describe.each([
+  ["English", en],
+  ["Afrikaans", af],
+])("the tutor explains every Grade 4 question at every level, in %s", (_name, m) => {
   for (const q of data.questions) {
     it(`${q.objectiveCode} ${q.templateKey}: correct sums, ends with the answer (200 tries a level)`, () => {
       const rng = seededRng(11);
       for (const level of LEVELS) {
         for (let i = 0; i < 200; i++) {
-          const g = questionAtLevel(q.templateKey, q.params, level, rng);
-          const lesson = explain(g.facts, en);
+          const g = questionAtLevel(q.templateKey, q.params, level, rng, m);
+          const lesson = explain(g.facts, m);
           expect(lesson.steps.length).toBeGreaterThan(0);
           expect(lesson.steps.length).toBeLessThanOrEqual(12);
           expect(lesson.method.length).toBeGreaterThan(0);
 
-          for (const e of equations(lesson)) {
+          // Every sum in the question's worked step and in the tutor's words is right.
+          const said = [g.workedStep, ...lesson.steps.map((s) => s.say)];
+          for (const e of equations(said)) {
             expect(evaluate(e.left), `"${e.text}" in ${g.prompt}`).toBe(num(e.right));
           }
+          for (const text of [g.prompt, ...said]) {
+            expect(text).not.toMatch(/undefined|NaN|null|\[object/);
+          }
           for (const step of lesson.steps) {
-            expect(step.say).not.toMatch(/undefined|NaN|null/);
             for (const n of sceneNumbers(step.scene)) expect(Number.isFinite(n)).toBe(true);
           }
 
           // The last two steps name the answer (the final step may be a check or a tip).
-          const answer = typeof g.answer === "number" ? g.answer : g.answer;
-          const shown =
-            typeof answer === "number" ? new Intl.NumberFormat("en-ZA").format(answer) : answer;
-          const ending = lesson.steps
-            .slice(-2)
-            .map((s) => s.say + " " + JSON.stringify(s.scene))
-            .join(" ")
-            .toLowerCase()
-            .replace(/ /g, " ");
-          const expected = String(answer)
-            .toLowerCase()
-            .replace(/\u00a0/g, " ");
-          const spaced = expected.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+          const plain = (text: string) => text.toLowerCase().replace(/\u00a0/g, " ");
+          const ending = plain(
+            lesson.steps
+              .slice(-2)
+              .map((s) => s.say + " " + JSON.stringify(s.scene))
+              .join(" "),
+          );
+          const expected = plain(typeof g.answer === "number" ? formatNumber(g.answer) : g.answer);
           expect(
-            ending.includes(spaced) ||
-              ending.includes(expected) ||
-              ending.includes(shown.toLowerCase()),
+            ending.includes(expected),
             `${g.prompt} -> ${expected}\n${lesson.steps.map((s) => s.say).join("\n")}`,
           ).toBe(true);
         }

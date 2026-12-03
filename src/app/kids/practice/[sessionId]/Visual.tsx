@@ -2,32 +2,33 @@
  * Draws a question's picture (see src/practice/visuals.ts) with plain HTML and colours: no
  * images to download. Each picture has a short spoken description for screen readers.
  */
+import { messagesFor, type Messages } from "@/i18n";
 import { formatNumber as f } from "@/practice/numbers";
 import type { Visual as VisualData } from "@/practice/visuals";
 
-const PLACE_HEADINGS = ["U", "T", "H", "Th", "TTh"]; // units, tens, hundreds, thousands, ...
-const PLACE_WORDS = ["units", "tens", "hundreds", "thousands", "ten thousands"];
-
-export function describe(v: VisualData): string {
+/** A short spoken description of the picture, in the child's language. */
+export function describe(v: VisualData, m: Messages): string {
+  const t = m.visuals;
   switch (v.kind) {
     case "dots":
-      return `${v.rows} rows of ${v.cols} dots`;
+      return t.dots(String(v.rows), String(v.cols));
     case "pairs":
-      return `${v.count} dots put into pairs`;
+      return t.pairs(String(v.count));
     case "numberLine":
-      return `A number line jumping in ${v.step}s`;
+      return t.numberLine(String(v.step));
     case "roundLine":
-      return `${f(v.value)} on a number line between ${f(v.below)} and ${f(v.above)}`;
+      return t.roundLine(f(v.value), f(v.below), f(v.above));
     case "placeValue":
-      return `A place value chart for ${v.numbers.map(f).join(" and ")}${
-        v.highlightPlace === undefined ? "" : `, with the ${PLACE_WORDS[v.highlightPlace]} marked`
-      }`;
+      return (
+        t.placeValue(v.numbers.map(f).join(` ${t.and} `)) +
+        (v.highlightPlace === undefined ? "" : t.placeMarked(m.places[v.highlightPlace]))
+      );
     case "columns":
-      return `${f(v.a)} ${v.op === "+" ? "plus" : "minus"} ${f(v.b)} written in columns`;
+      return t.columns(f(v.a), v.op === "+", f(v.b));
     case "fractionBars":
-      return `A bar cut into ${v.d} equal parts, ${v.a} shaded blue and ${v.b} shaded orange`;
+      return t.fractionBars(String(v.d), String(v.a), String(v.b));
     case "barModel":
-      return `A bar of ${f(v.total)}, with a part of ${f(v.part)} and a missing part`;
+      return t.barModel(f(v.total), f(v.part));
   }
 }
 
@@ -35,7 +36,7 @@ function Dot({ className = "bg-blue-500" }: { className?: string }) {
   return <span className={`inline-block h-4 w-4 rounded-full ${className}`} />;
 }
 
-function Picture({ v }: { v: VisualData }) {
+function Picture({ v, m }: { v: VisualData; m: Messages }) {
   switch (v.kind) {
     case "dots":
       return (
@@ -111,7 +112,7 @@ function Picture({ v }: { v: VisualData }) {
           </div>
           <div className="mt-2 flex justify-between text-base font-bold">
             <span>{f(v.below)}</span>
-            <span className="text-sm font-normal text-zinc-600">halfway</span>
+            <span className="text-sm font-normal text-zinc-600">{m.visuals.halfway}</span>
             <span>{f(v.above)}</span>
           </div>
         </div>
@@ -132,7 +133,7 @@ function Picture({ v }: { v: VisualData }) {
                     p === v.highlightPlace ? "bg-yellow-200" : "bg-zinc-100"
                   }`}
                 >
-                  {PLACE_HEADINGS[p]}
+                  {m.placeShort[p]}
                 </th>
               ))}
             </tr>
@@ -233,11 +234,12 @@ function Picture({ v }: { v: VisualData }) {
   }
 }
 
-export function Visual({ visual }: { visual: VisualData }) {
+export function Visual({ visual, language }: { visual: VisualData; language: string }) {
+  const m = messagesFor(language);
   return (
-    <figure role="img" aria-label={describe(visual)} className="flex w-full justify-center">
+    <figure role="img" aria-label={describe(visual, m)} className="flex w-full justify-center">
       <div aria-hidden className="flex w-full justify-center">
-        <Picture v={visual} />
+        <Picture v={visual} m={m} />
       </div>
     </figure>
   );
