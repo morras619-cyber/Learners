@@ -1,0 +1,117 @@
+/**
+ * Children browse their grade's subjects and topics; admins review content status;
+ * non-admins cannot open the admin area.
+ */
+import { expect, test, type Page } from "@playwright/test";
+import { freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
+
+// Next.js keeps earlier screens hidden in the page, so only look at what is visible.
+const banner = (page: Page) =>
+  page.getByText("Prototype - content not yet teacher-reviewed").filter({ visible: true });
+
+test.beforeEach(({ page }) => freshVisitor(page));
+
+async function logInAs(page: Page, email: string) {
+  await page.goto("/login");
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password", { exact: true }).fill("demo-password-123");
+  await page.getByRole("button", { name: "Log in" }).click();
+  await expect(page).toHaveURL(/\/account$/);
+}
+
+async function addChild(page: Page, nickname: string, grade: string, pin: string) {
+  await page.goto("/account/children/new");
+  await page.getByLabel("Nickname", { exact: true }).fill(nickname);
+  await page.getByLabel("Grade", { exact: true }).selectOption(grade);
+  await page.locator("label", { hasText: "Zebra" }).click();
+  await page.getByLabel("PIN (4 numbers)").fill(pin);
+  await page.getByLabel("Type the PIN again").fill(pin);
+  await page.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
+  await page.getByRole("button", { name: "Add child" }).click();
+  await expect(page).toHaveURL(/notice=child_added/);
+}
+
+async function childLogsIn(page: Page, nickname: string, pin: string) {
+  await page.getByRole("link", { name: new RegExp(nickname) }).click();
+  for (const d of pin) await page.getByRole("button", { name: d, exact: true }).click();
+  await expect(page).toHaveURL(/\/kids\/home$/);
+}
+
+test("a Grade 4 child browses Mathematics topics by term, with the prototype banner", async ({
+  page,
+}) => {
+  await signUpConfirmedParent(page, uniqueEmail("browse"));
+  await addChild(page, "Thando", "4", "8642");
+  await addChild(page, "Naledi", "2", "1357");
+  await page.getByRole("button", { name: "Set up this device for my children" }).click();
+  await expect(page).toHaveURL(/\/kids$/);
+
+  await childLogsIn(page, "Thando", "8642");
+  await expect(banner(page)).toBeVisible();
+  await page.getByRole("link", { name: /Mathematics/ }).click();
+  for (const term of [1, 2, 3, 4]) {
+    await expect(page.getByRole("heading", { name: `Term ${term}` })).toBeVisible();
+  }
+  await expect(page.getByText(/ASSESSMENT/)).toHaveCount(0);
+  await page.getByRole("link", { name: "WHOLE NUMBERS: MULTIPLICATION" }).first().click();
+  await expect(page.getByRole("heading", { name: "WHOLE NUMBERS: MULTIPLICATION" })).toBeVisible();
+  await expect(banner(page)).toBeVisible();
+  await page.getByText("For grown-ups: what this topic covers").click();
+  await expect(page.getByText("Factors of two-digit whole numbers to at least 100")).toBeVisible();
+
+  // Grade 2 has no curriculum loaded yet
+  await page.goto("/kids/home");
+  await page.getByRole("button", { name: "Log out" }).click();
+  await childLogsIn(page, "Naledi", "1357");
+  await expect(page.getByText(/Nothing to practise for your grade yet/)).toBeVisible();
+  await page.goto("/kids/subjects/MATH");
+  await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
+});
+
+test("subject pages need a child to be logged in", async ({ page }) => {
+  await page.goto("/kids/subjects/MATH");
+  await expect(page).toHaveURL(/\/kids$/);
+});
+
+test("an admin walks a topic through review and back", async ({ page }) => {
+  await logInAs(page, "demo.admin@example.com");
+  await page.getByRole("link", { name: /Admin area/ }).click();
+  await expect(page.getByRole("heading", { name: "Admin: curriculum" })).toBeVisible();
+  await page
+    .getByRole("link", { name: /G4-T4-.*TIME/ })
+    .first()
+    .click();
+  await expect(page.getByText(/Cross-reference: .*4\.4 Time/)).toBeVisible();
+
+  const topicButtons = (name: string) =>
+    page.getByRole("button", { name: new RegExp(`^${name}: topic G4-T4`) });
+
+  // Bring to a known starting point, then walk the topic through the review steps
+  for (const reset of ["Back to draft", "Back to draft"]) {
+    if (await topicButtons(reset).count()) await topicButtons(reset).click();
+  }
+  await expect(topicButtons("Send for review")).toBeVisible();
+  await topicButtons("Send for review").click();
+  await expect(page.getByText(/Topic status:\s*In review/)).toBeVisible();
+  await expect(topicButtons("Approve")).toBeVisible();
+  await topicButtons("Approve").click();
+  await expect(page.getByText(/Topic status:\s*Approved/)).toBeVisible();
+  await expect(
+    page.getByText(/Last status change by demo\.admin@example\.com/).first(),
+  ).toBeVisible();
+
+  // Put it back so the run can repeat
+  await topicButtons("Send for review").click();
+  await topicButtons("Back to draft").click();
+  await expect(page.getByText(/Topic status:\s*Draft/)).toBeVisible();
+});
+
+test("a parent cannot open the admin area", async ({ page }) => {
+  await logInAs(page, "demo.parent@example.com");
+  await expect(page.getByRole("link", { name: /Admin area/ })).toHaveCount(0);
+  // The page streams, so the HTTP code is not reliable; what matters is what is shown.
+  await page.goto("/admin");
+  await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
+  await expect(page.getByText("Review progress")).toHaveCount(0);
+  await expect(page.getByText(/G4-T1-/)).toHaveCount(0);
+});

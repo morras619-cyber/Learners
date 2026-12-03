@@ -54,6 +54,25 @@ children"** turns the phone into a family device and logs the parent out. Childr
 and covers only that child. 5 wrong PINs lock the profile for 15 minutes; a parent setting a
 new PIN unlocks it. Parents can remove a device from their account page.
 
+## Curriculum browsing and review (Stage 4)
+
+Children see their own grade's subjects and topics (from the active curriculum version) on
+their home screen. Learners see **approved** content only; draft and in-review content is also
+shown while `ALLOW_DRAFT_CONTENT` is on, always with the "Prototype - content not yet
+teacher-reviewed" banner. Retired content is never shown.
+
+Admins review content at `/admin`: every topic and objective with its ATP page and CAPS
+cross-reference, moving through **draft -> in review -> approved -> retired** (approving needs a
+review step first). Each change records who and when, and goes in the audit log.
+
+Admin accounts cannot be created on the website. Promote an existing account that has
+confirmed its email:
+
+```bash
+npm run admin:grant -- person@example.com
+npm run admin:revoke -- person@example.com
+```
+
 ## Important settings
 
 `ALLOW_DRAFT_CONTENT` decides whether children can see curriculum content that no teacher has
@@ -65,7 +84,8 @@ it to `true` in production, the app **refuses to start** (unless the override
 
 Parent `demo.parent@example.com`, password `demo-password-123`, with two children: **Lindi**
 (Grade 4, lion, PIN 1234) and **Kabelo** (Grade 2, giraffe, PIN 2468). Log in as the demo
-parent and tap "Set up this device for my children" to try child log-in. The demo family is
+parent and tap "Set up this device for my children" to try child log-in. Demo admin:
+`demo.admin@example.com`, same password. The demo family is
 never created in production.
 
 ## Curriculum content
@@ -81,7 +101,7 @@ that is already in the database.
 1. Schema and seed (Prisma, curriculum import, demo family) - **done**
 2. Parent auth and consent - **done**
 3. Child profiles and child login - **done**
-4. Curriculum browsing and admin review
+4. Curriculum browsing and admin review - **done**
 5. Practice loop
 6. Parent dashboard
 7. Privacy features and hardening

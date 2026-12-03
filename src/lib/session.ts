@@ -4,7 +4,7 @@
  */
 import "server-only";
 import { headers } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getDb } from "@/db/client";
 import { getAuth } from "./auth";
 import { hasCurrentConsent } from "./consent";
@@ -29,5 +29,12 @@ export async function requireSignedIn(): Promise<ParentSession> {
 export async function requireParent(): Promise<ParentSession> {
   const s = await requireSignedIn();
   if (!(await hasCurrentConsent(getDb(), s.userId))) redirect("/consent");
+  return s;
+}
+
+/** Signed in, consent current, AND an admin. Anyone else gets "not found". */
+export async function requireAdmin(): Promise<ParentSession> {
+  const s = await requireParent();
+  if (s.role !== "admin") notFound();
   return s;
 }

@@ -24,6 +24,8 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx scripts/db/seed.ts",
+    "admin:grant": "tsx scripts/admin/set-role.ts grant",
+    "admin:revoke": "tsx scripts/admin/set-role.ts revoke",
     "db:studio": "prisma studio",
     "curriculum:import": "tsx scripts/curriculum/import.ts",
     "curriculum:build-g4-map": "tsx scripts/curriculum/build-g4-topic-map.ts",

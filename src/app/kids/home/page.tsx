@@ -1,22 +1,50 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
+import { PrototypeBanner } from "@/components/PrototypeBanner";
+import { getDb } from "@/db/client";
+import { subjectsForGrade } from "@/curriculum/browse";
 import { avatarFor } from "@/lib/avatars";
 import { requireChild } from "@/lib/child-session";
+import { getConfig } from "@/lib/config";
 import { switchChildAction } from "../actions";
 import { KidsPage } from "../KidsPage";
+import { subjectEmoji } from "../subjects";
 
 export const metadata: Metadata = { title: "Learners" };
 
 async function ChildHome() {
   const { learner } = await requireChild();
+  const { subjects, showsDraft } = await subjectsForGrade(getDb(), {
+    gradeNumber: learner.gradeNumber,
+    allowDraftContent: getConfig().allowDraftContent,
+  });
   return (
     <>
-      <span className="text-8xl" aria-hidden>
+      {showsDraft && <PrototypeBanner />}
+      <span className="text-7xl" aria-hidden>
         {avatarFor(learner.avatarKey).emoji}
       </span>
       <h1 className="text-4xl font-bold">Hi {learner.nickname}!</h1>
       <p className="text-xl">Grade {learner.gradeNumber}</p>
-      <p className="rounded-2xl bg-amber-100 p-4 text-xl">Practice is coming soon.</p>
+      {subjects.length === 0 ? (
+        <p className="rounded-2xl bg-amber-100 p-4 text-xl">
+          Nothing to practise for your grade yet. Check again soon!
+        </p>
+      ) : (
+        <ul className="flex w-full flex-col gap-3">
+          {subjects.map((s) => (
+            <li key={s.id}>
+              <Link
+                href={`/kids/subjects/${s.code}`}
+                className="flex min-h-20 items-center justify-center gap-3 rounded-2xl border-4 border-blue-300 bg-blue-50 text-2xl font-bold"
+              >
+                <span aria-hidden>{subjectEmoji(s.code)}</span> {s.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
       <form action={switchChildAction} className="w-full">
         <button
           type="submit"

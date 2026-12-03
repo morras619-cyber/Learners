@@ -21,7 +21,10 @@ export type AuditAction =
   | "learner.locked"
   | "learner.logout"
   | "device.created"
-  | "device.revoked";
+  | "device.revoked"
+  | "admin.granted"
+  | "admin.revoked"
+  | "admin.content_status_changed";
 
 export async function audit(
   db: Pick<Db, "auditLog">, // the main client or a transaction

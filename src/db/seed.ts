@@ -15,6 +15,8 @@ export const ACTIVE_VERSION = "2026 ATP";
 export const DEMO_PARENT_EMAIL = "demo.parent@example.com"; // example.com never delivers mail
 /** Made-up demo login, local and preview links only (never created in production). */
 export const DEMO_PARENT_PASSWORD = "demo-password-123";
+/** Made-up demo admin (same password), local and preview links only. */
+export const DEMO_ADMIN_EMAIL = "demo.admin@example.com";
 export const DEMO_CHILDREN = [
   { nickname: "Lindi", gradeNumber: 4, avatarKey: "lion", pin: "1234" },
   { nickname: "Kabelo", gradeNumber: 2, avatarKey: "giraffe", pin: "2468" },
@@ -111,4 +113,31 @@ async function ensureDemoPassword(db: Db, userId: string) {
       password: await hashPassword(DEMO_PARENT_PASSWORD),
     },
   });
+}
+
+/** A made-up admin for trying the admin area. Never created in production. */
+export async function seedDemoAdmin(db: Db, { isProduction }: { isProduction: boolean }) {
+  if (isProduction) throw new Error("Refusing to create the demo admin in production.");
+  let admin = await db.user.findUnique({ where: { email: DEMO_ADMIN_EMAIL } });
+  if (!admin) {
+    admin = await db.user.create({
+      data: { email: DEMO_ADMIN_EMAIL, emailVerified: true, role: "admin" },
+    });
+    for (const c of [
+      { type: "terms_of_service", documentVersion: TERMS_VERSION },
+      { type: "privacy_notice", documentVersion: PRIVACY_NOTICE_VERSION },
+    ] as const) {
+      await db.consentRecord.create({ data: { userId: admin.id, ...c } });
+    }
+    await db.auditLog.create({
+      data: {
+        actorType: "system",
+        action: "seed.demo_admin",
+        targetType: "user",
+        targetId: admin.id,
+      },
+    });
+  }
+  await ensureDemoPassword(db, admin.id);
+  return admin;
 }

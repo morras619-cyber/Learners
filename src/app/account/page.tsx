@@ -50,6 +50,11 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
       <p className="text-base">
         Signed in as <strong>{parent.email}</strong>
       </p>
+      {parent.role === "admin" && (
+        <Link href="/admin" className="text-lg font-semibold text-blue-700 underline">
+          Admin area: curriculum review
+        </Link>
+      )}
 
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-bold">Your children</h2>

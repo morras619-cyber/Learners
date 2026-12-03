@@ -76,9 +76,11 @@ free-text answers.
 Audit actions so far: sign-up, email confirmed, log in, failed log in (reason only, no email
 or password), log out, consent given, consent withdrawn; child added, child details changed
 (field names only, never the values), PIN reset, child log in, wrong PIN, profile locked, child
-log out; family device set up, family device removed.
+log out; family device set up, family device removed; admin granted / removed, content status changed
+(item code, old and new status).
 
 ## Not personal data
 
 Everything in the `curriculum` area (topics, objectives, questions, documents) is curriculum
-content. The only personal link is the reviewer's user ID on reviewed content.
+content. The only personal link is the reviewer's user ID and time on topics and objectives
+(who last changed the review status). Admin pages show the reviewer's email to other admins.
