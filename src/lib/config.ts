@@ -15,7 +15,11 @@ import { z } from "zod";
 export const PLACEHOLDER_AUTH_SECRET = "replace-me-with-a-long-random-string-at-least-32-chars";
 export const DRAFT_OVERRIDE_VAR = "ALLOW_DRAFT_CONTENT_IN_PRODUCTION_I_UNDERSTAND";
 
-export type AppEnv = "development" | "test" | "production";
+/**
+ * "preview" = a hosted test link (e.g. a Vercel preview deployment) with made-up data only.
+ * It gets production-grade security checks, but drafts are allowed (with the prototype banner).
+ */
+export type AppEnv = "development" | "test" | "preview" | "production";
 
 export type AppConfig = {
   appEnv: AppEnv;
@@ -47,7 +51,7 @@ const booleanString = z
   .transform((v) => v === "true");
 
 const envSchema = z.object({
-  APP_ENV: z.enum(["development", "test", "production"]).optional(),
+  APP_ENV: z.enum(["development", "test", "preview", "production"]).optional(),
   NODE_ENV: z.string().optional(),
   DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/, error: "must be a postgresql:// URL" }),
   APP_URL: z.url({ protocol: /^https?$/, error: "must be an http(s):// URL" }),
@@ -64,9 +68,15 @@ type Env = Record<string, string | undefined>;
 /** Pure function: turns an environment object into a checked config, or throws ConfigError. */
 export function parseConfig(env: Env): AppConfig {
   // Treat empty strings as "not set", so `FOO=` in a .env file behaves like a missing value.
-  const cleaned = Object.fromEntries(
+  const cleaned: Env = Object.fromEntries(
     Object.entries(env).filter(([, v]) => v !== undefined && v.trim() !== ""),
   );
+
+  // On Vercel, the platform tells us the deployment type and its web address.
+  if (!cleaned.APP_ENV && cleaned.VERCEL_ENV === "preview") cleaned.APP_ENV = "preview";
+  if (!cleaned.APP_ENV && cleaned.VERCEL_ENV === "production") cleaned.APP_ENV = "production";
+  const vercelHost = cleaned.VERCEL_BRANCH_URL ?? cleaned.VERCEL_URL;
+  if (!cleaned.APP_URL && vercelHost) cleaned.APP_URL = `https://${vercelHost}`;
 
   const result = envSchema.safeParse(cleaned);
   if (!result.success) {
@@ -86,20 +96,23 @@ export function parseConfig(env: Env): AppConfig {
   const allowDraftContent = e.ALLOW_DRAFT_CONTENT ?? !isProduction;
 
   const problems: string[] = [];
-  if (isProduction) {
-    if (allowDraftContent && e[DRAFT_OVERRIDE_VAR] !== "yes") {
-      problems.push(
-        `ALLOW_DRAFT_CONTENT is true in production. Learners would see content that no teacher has approved. ` +
-          `Set it to false, or, if you really mean it, also set ${DRAFT_OVERRIDE_VAR}=yes.`,
-      );
-    }
+  const isHosted = isProduction || appEnv === "preview";
+  if (isHosted) {
     if (e.AUTH_SECRET === PLACEHOLDER_AUTH_SECRET) {
       problems.push(
         "AUTH_SECRET is still the example value from .env.example. Generate a real one.",
       );
     }
     if (!e.APP_URL.startsWith("https://")) {
-      problems.push("APP_URL must use https:// in production.");
+      problems.push(`APP_URL must use https:// in ${appEnv}.`);
+    }
+  }
+  if (isProduction) {
+    if (allowDraftContent && e[DRAFT_OVERRIDE_VAR] !== "yes") {
+      problems.push(
+        `ALLOW_DRAFT_CONTENT is true in production. Learners would see content that no teacher has approved. ` +
+          `Set it to false, or, if you really mean it, also set ${DRAFT_OVERRIDE_VAR}=yes.`,
+      );
     }
   }
   if (problems.length > 0) throw new ConfigError(problems);

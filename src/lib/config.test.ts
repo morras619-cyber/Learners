@@ -94,3 +94,38 @@ describe("parseConfig: required values", () => {
     expect(cfg.appUrl).toBe("http://localhost:3000");
   });
 });
+
+describe("parseConfig: hosted preview links (Vercel)", () => {
+  const vercelPreview = {
+    DATABASE_URL: base.DATABASE_URL,
+    AUTH_SECRET: REAL_SECRET,
+    NODE_ENV: "production",
+    VERCEL_ENV: "preview",
+    VERCEL_URL: "learners-abc123.vercel.app",
+    VERCEL_BRANCH_URL: "learners-git-branch.vercel.app",
+  };
+
+  it("detects a Vercel preview, allows drafts, and uses the stable branch URL", () => {
+    const cfg = parseConfig(vercelPreview);
+    expect(cfg.appEnv).toBe("preview");
+    expect(cfg.isProduction).toBe(false);
+    expect(cfg.allowDraftContent).toBe(true);
+    expect(cfg.appUrl).toBe("https://learners-git-branch.vercel.app");
+  });
+
+  it("still rejects the example AUTH_SECRET on a preview link", () => {
+    expect(() => parseConfig({ ...vercelPreview, AUTH_SECRET: PLACEHOLDER_AUTH_SECRET })).toThrow(
+      /AUTH_SECRET/,
+    );
+  });
+
+  it("treats VERCEL_ENV=production as production (drafts off by default)", () => {
+    const cfg = parseConfig({ ...vercelPreview, VERCEL_ENV: "production" });
+    expect(cfg.isProduction).toBe(true);
+    expect(cfg.allowDraftContent).toBe(false);
+  });
+
+  it("lets an explicit APP_ENV win over VERCEL_ENV", () => {
+    expect(parseConfig({ ...vercelPreview, APP_ENV: "production" }).isProduction).toBe(true);
+  });
+});
