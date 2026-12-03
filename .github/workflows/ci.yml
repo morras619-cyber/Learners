@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: learners
+          POSTGRES_PASSWORD: learners_dev_password
+          POSTGRES_DB: learners_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U learners" --health-interval 2s --health-retries 30
+    env:
+      APP_ENV: test
+      DATABASE_URL: postgresql://learners:learners_dev_password@localhost:5432/learners_test
+      TEST_DATABASE_URL: postgresql://learners:learners_dev_password@localhost:5432/learners_test
+      APP_URL: http://localhost:3100
+      AUTH_SECRET: ci-only-secret-not-used-anywhere-else-0123456789
+      ALLOW_DRAFT_CONTENT: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run ci

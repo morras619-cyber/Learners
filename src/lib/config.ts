@@ -1,0 +1,124 @@
+/**
+ * App configuration, read from environment variables and checked with Zod.
+ *
+ * Every part of the app must read settings through `getConfig()`, never from
+ * `process.env` directly, so the safety rules below are applied everywhere.
+ *
+ * Safety rules enforced here:
+ *  - ALLOW_DRAFT_CONTENT defaults to false in production (true elsewhere).
+ *  - In production, ALLOW_DRAFT_CONTENT=true makes the app refuse to start,
+ *    unless ALLOW_DRAFT_CONTENT_IN_PRODUCTION_I_UNDERSTAND=yes is also set.
+ *  - In production, the example AUTH_SECRET and non-https APP_URL are rejected.
+ */
+import { z } from "zod";
+
+export const PLACEHOLDER_AUTH_SECRET = "replace-me-with-a-long-random-string-at-least-32-chars";
+export const DRAFT_OVERRIDE_VAR = "ALLOW_DRAFT_CONTENT_IN_PRODUCTION_I_UNDERSTAND";
+
+export type AppEnv = "development" | "test" | "production";
+
+export type AppConfig = {
+  appEnv: AppEnv;
+  isProduction: boolean;
+  databaseUrl: string;
+  appUrl: string;
+  authSecret: string;
+  smtp: { host: string; port: number; from: string };
+  /** May learners see curriculum content that is not yet teacher-approved? */
+  allowDraftContent: boolean;
+};
+
+export class ConfigError extends Error {
+  constructor(problems: string[]) {
+    super(
+      "The app cannot start because its configuration is invalid:\n" +
+        problems.map((p) => `  - ${p}`).join("\n"),
+    );
+    this.name = "ConfigError";
+  }
+}
+
+/** Accepts exactly "true" or "false" (any case, surrounding spaces ignored). */
+const booleanString = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .pipe(z.enum(["true", "false"], { error: 'must be "true" or "false"' }))
+  .transform((v) => v === "true");
+
+const envSchema = z.object({
+  APP_ENV: z.enum(["development", "test", "production"]).optional(),
+  NODE_ENV: z.string().optional(),
+  DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/, error: "must be a postgresql:// URL" }),
+  APP_URL: z.url({ protocol: /^https?$/, error: "must be an http(s):// URL" }),
+  AUTH_SECRET: z.string().min(32, { error: "must be at least 32 characters" }),
+  SMTP_HOST: z.string().min(1).default("localhost"),
+  SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(1025),
+  MAIL_FROM: z.string().min(1).default("Learners <no-reply@localhost>"),
+  ALLOW_DRAFT_CONTENT: booleanString.optional(),
+  [DRAFT_OVERRIDE_VAR]: z.string().optional(),
+});
+
+type Env = Record<string, string | undefined>;
+
+/** Pure function: turns an environment object into a checked config, or throws ConfigError. */
+export function parseConfig(env: Env): AppConfig {
+  // Treat empty strings as "not set", so `FOO=` in a .env file behaves like a missing value.
+  const cleaned = Object.fromEntries(
+    Object.entries(env).filter(([, v]) => v !== undefined && v.trim() !== ""),
+  );
+
+  const result = envSchema.safeParse(cleaned);
+  if (!result.success) {
+    throw new ConfigError(
+      result.error.issues.map((i) => `${i.path.join(".") || "(env)"}: ${i.message}`),
+    );
+  }
+  const e = result.data;
+
+  // If APP_ENV is not given, fall back to NODE_ENV. A server started with
+  // `next start` has NODE_ENV=production, so a forgotten APP_ENV fails safe.
+  const appEnv: AppEnv =
+    e.APP_ENV ??
+    (e.NODE_ENV === "production" ? "production" : e.NODE_ENV === "test" ? "test" : "development");
+  const isProduction = appEnv === "production";
+
+  const allowDraftContent = e.ALLOW_DRAFT_CONTENT ?? !isProduction;
+
+  const problems: string[] = [];
+  if (isProduction) {
+    if (allowDraftContent && e[DRAFT_OVERRIDE_VAR] !== "yes") {
+      problems.push(
+        `ALLOW_DRAFT_CONTENT is true in production. Learners would see content that no teacher has approved. ` +
+          `Set it to false, or, if you really mean it, also set ${DRAFT_OVERRIDE_VAR}=yes.`,
+      );
+    }
+    if (e.AUTH_SECRET === PLACEHOLDER_AUTH_SECRET) {
+      problems.push(
+        "AUTH_SECRET is still the example value from .env.example. Generate a real one.",
+      );
+    }
+    if (!e.APP_URL.startsWith("https://")) {
+      problems.push("APP_URL must use https:// in production.");
+    }
+  }
+  if (problems.length > 0) throw new ConfigError(problems);
+
+  return {
+    appEnv,
+    isProduction,
+    databaseUrl: e.DATABASE_URL,
+    appUrl: e.APP_URL.replace(/\/+$/, ""),
+    authSecret: e.AUTH_SECRET,
+    smtp: { host: e.SMTP_HOST, port: e.SMTP_PORT, from: e.MAIL_FROM },
+    allowDraftContent,
+  };
+}
+
+let cached: AppConfig | undefined;
+
+/** The app's config, checked once and then reused. */
+export function getConfig(): AppConfig {
+  cached ??= parseConfig(process.env);
+  return cached;
+}

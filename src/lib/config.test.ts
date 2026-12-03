@@ -1,0 +1,96 @@
+import { describe, expect, it } from "vitest";
+import { ConfigError, DRAFT_OVERRIDE_VAR, PLACEHOLDER_AUTH_SECRET, parseConfig } from "./config";
+
+const REAL_SECRET = "a-real-random-secret-that-is-definitely-long-enough-123";
+
+const base = {
+  DATABASE_URL: "postgresql://u:p@localhost:5432/db",
+  APP_URL: "http://localhost:3000",
+  AUTH_SECRET: REAL_SECRET,
+};
+const prod = { ...base, APP_ENV: "production", APP_URL: "https://learners.example" };
+
+describe("parseConfig: ALLOW_DRAFT_CONTENT", () => {
+  it("defaults to true in development", () => {
+    expect(parseConfig({ ...base, APP_ENV: "development" }).allowDraftContent).toBe(true);
+  });
+
+  it("defaults to false in production", () => {
+    expect(parseConfig(prod).allowDraftContent).toBe(false);
+  });
+
+  it("treats an empty value as not set (so production stays false)", () => {
+    expect(parseConfig({ ...prod, ALLOW_DRAFT_CONTENT: "" }).allowDraftContent).toBe(false);
+  });
+
+  it("refuses to start in production when set to true", () => {
+    expect(() => parseConfig({ ...prod, ALLOW_DRAFT_CONTENT: "true" })).toThrow(ConfigError);
+    expect(() => parseConfig({ ...prod, ALLOW_DRAFT_CONTENT: "TRUE" })).toThrow(/teacher/);
+  });
+
+  it("allows true in production only with the explicit override", () => {
+    expect(() =>
+      parseConfig({ ...prod, ALLOW_DRAFT_CONTENT: "true", [DRAFT_OVERRIDE_VAR]: "1" }),
+    ).toThrow(ConfigError);
+    const cfg = parseConfig({ ...prod, ALLOW_DRAFT_CONTENT: "true", [DRAFT_OVERRIDE_VAR]: "yes" });
+    expect(cfg.allowDraftContent).toBe(true);
+  });
+
+  it("rejects values other than true/false instead of guessing", () => {
+    expect(() => parseConfig({ ...base, ALLOW_DRAFT_CONTENT: "yes" })).toThrow(ConfigError);
+    expect(() => parseConfig({ ...base, ALLOW_DRAFT_CONTENT: "1" })).toThrow(ConfigError);
+  });
+
+  it("can be switched off in development", () => {
+    expect(parseConfig({ ...base, ALLOW_DRAFT_CONTENT: "false" }).allowDraftContent).toBe(false);
+  });
+});
+
+describe("parseConfig: which environment are we in", () => {
+  it("treats a missing APP_ENV with NODE_ENV=production as production (fails safe)", () => {
+    const cfg = parseConfig({ ...base, APP_URL: "https://x.example", NODE_ENV: "production" });
+    expect(cfg.isProduction).toBe(true);
+    expect(cfg.allowDraftContent).toBe(false);
+  });
+
+  it("lets APP_ENV=development win over NODE_ENV=production (local `next start`)", () => {
+    const cfg = parseConfig({ ...base, APP_ENV: "development", NODE_ENV: "production" });
+    expect(cfg.isProduction).toBe(false);
+  });
+});
+
+describe("parseConfig: other production checks", () => {
+  it("rejects the example AUTH_SECRET in production", () => {
+    expect(() => parseConfig({ ...prod, AUTH_SECRET: PLACEHOLDER_AUTH_SECRET })).toThrow(
+      /AUTH_SECRET/,
+    );
+  });
+
+  it("requires https APP_URL in production", () => {
+    expect(() => parseConfig({ ...prod, APP_URL: "http://learners.example" })).toThrow(/https/);
+  });
+});
+
+describe("parseConfig: required values", () => {
+  it("reports missing DATABASE_URL and short AUTH_SECRET", () => {
+    let message = "";
+    try {
+      parseConfig({ APP_URL: "http://localhost:3000", AUTH_SECRET: "short" });
+    } catch (e) {
+      message = (e as Error).message;
+    }
+    expect(message).toMatch(/DATABASE_URL/);
+    expect(message).toMatch(/AUTH_SECRET/);
+  });
+
+  it("rejects a non-postgres DATABASE_URL", () => {
+    expect(() => parseConfig({ ...base, DATABASE_URL: "mysql://x@y/z" })).toThrow(/DATABASE_URL/);
+  });
+
+  it("parses SMTP settings with defaults and strips trailing slash from APP_URL", () => {
+    const cfg = parseConfig({ ...base, APP_URL: "http://localhost:3000/", SMTP_PORT: "2525" });
+    expect(cfg.smtp.port).toBe(2525);
+    expect(cfg.smtp.host).toBe("localhost");
+    expect(cfg.appUrl).toBe("http://localhost:3000");
+  });
+});

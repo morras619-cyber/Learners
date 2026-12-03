@@ -1,0 +1,29 @@
+import { defineConfig, devices } from "@playwright/test";
+
+// End-to-end tests run against a real production build on port 3100.
+// If your machine already has a Chromium you want to use, set PW_CHROMIUM_PATH;
+// otherwise run `npx playwright install chromium` once.
+const executablePath = process.env.PW_CHROMIUM_PATH || undefined;
+
+export default defineConfig({
+  testDir: "./e2e",
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? "github" : "list",
+  use: {
+    baseURL: "http://localhost:3100",
+    trace: "off",
+    launchOptions: { executablePath },
+  },
+  projects: [
+    // Mobile-first: the main project is a small phone screen.
+    { name: "mobile", use: { ...devices["Pixel 7"], launchOptions: { executablePath } } },
+  ],
+  webServer: {
+    command: "npm run start -- -p 3100",
+    url: "http://localhost:3100/api/health",
+    reuseExistingServer: !process.env.CI,
+    timeout: 120_000,
+  },
+});
