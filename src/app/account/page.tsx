@@ -24,6 +24,7 @@ const CONSENT_NAMES: Record<string, string> = {
 const NOTICES: Record<string, string> = {
   child_added: "Child added.",
   child_updated: "Changes saved.",
+  child_deleted: "The child's profile and all their data have been deleted.",
   device_removed: "Device removed. Children can no longer log in on it.",
 };
 
@@ -155,7 +156,7 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
         </form>
         <p className="text-sm text-zinc-600">
           You will not be able to use Learners, and your children will not be able to log in, until
-          you agree again. Deleting your data is added in a later build stage.
+          you agree again. To delete a child&apos;s data, open their Progress page.
         </p>
       </section>
 

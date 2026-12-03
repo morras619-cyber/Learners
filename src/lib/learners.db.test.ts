@@ -322,3 +322,36 @@ describe("children's PIN log-in", () => {
     });
   });
 });
+
+describe("PIN tries per device", () => {
+  it("a device can try at most 20 PINs in 15 minutes, across all children", async () => {
+    const parent = await makeParent("busy@example.com");
+    const kids = [];
+    for (const [i, name] of ["Ayanda", "Bongi", "Chloe", "Dineo", "Elam"].entries()) {
+      kids.push(await createChild(db, parent.id, { ...lindi, nickname: name, pin: `${1000 + i}` }));
+    }
+    const { token } = await createFamilyDevice(db, parent.id);
+    const t0 = new Date("2026-12-03T08:00:00Z");
+    const reasons: string[] = [];
+    // 4 wrong tries on each of 5 children = 20 tries, none of them locks a child
+    for (const k of kids) {
+      for (let i = 0; i < 4; i++) {
+        const r = await childLogin(db, token, k.id, "9999", t0);
+        reasons.push(r.ok ? "ok" : r.reason);
+      }
+    }
+    expect(reasons.every((r) => r === "wrong_pin")).toBe(true);
+    // The 21st try is refused, even with the right PIN
+    const blocked = await childLogin(db, token, kids[0].id, "1000", t0);
+    expect(blocked).toEqual({ ok: false, reason: "device_busy" });
+    // 15 minutes later it works again
+    const later = await childLogin(
+      db,
+      token,
+      kids[0].id,
+      "1000",
+      new Date(t0.getTime() + 16 * 60_000),
+    );
+    expect(later.ok).toBe(true);
+  });
+});

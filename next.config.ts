@@ -1,14 +1,41 @@
 import type { NextConfig } from "next";
 
-// Baseline security headers for every response. A strict Content-Security-Policy
-// is added in Stage 7 (hardening), once we know every resource the app loads.
+// Security headers for every response.
+//
+// Content-Security-Policy: the browser may only load scripts, styles, images, fonts and data
+// from our own site. Nothing from third parties (no trackers, analytics, external fonts or
+// scripts) can run, even by mistake. Inline scripts are allowed because Next.js needs them
+// for partial prerendering; the stricter "nonce" approach does not work with it (see
+// node_modules/next/dist/docs/app/guides/content-security-policy.md). In development React
+// also needs 'unsafe-eval' for error overlays; production does not.
+const isDev = process.env.NODE_ENV === "development";
+
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "manifest-src 'self'",
+  "worker-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ");
+
 const securityHeaders = [
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
+  // Browsers that have visited over https keep using https for a year.
+  { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
   },
 ];
 

@@ -20,6 +20,8 @@ export type AuditAction =
   | "learner.login_failed"
   | "learner.locked"
   | "learner.logout"
+  | "learner.data_exported"
+  | "learner.deleted"
   | "device.created"
   | "device.revoked"
   | "admin.granted"

@@ -12,7 +12,7 @@ import { totalXp } from "@/practice/session";
 import { KidsPage } from "../KidsPage";
 import { subjectEmoji } from "../subjects";
 
-export const metadata: Metadata = { title: "Learners" };
+export const metadata: Metadata = { title: "Your subjects - Learners" };
 
 async function ChildHome() {
   const { learner } = await requireChild();

@@ -43,7 +43,7 @@ test("a parent sees each child's week, progress, suggestions and activity", asyn
   ).toBeVisible();
   await expect(page.getByRole("heading", { name: "Recent activity" })).toBeVisible();
   await expect(visible(page, /\d+ of 10 right/).first()).toBeVisible();
-  await expect(visible(page, /Stopped after \d+ question/)).toBeVisible();
+  await expect(visible(page, /Stopped after \d+ question/).first()).toBeVisible();
   await expect(visible(page, /\d+%/)).toHaveCount(0);
 
   // Edit and PIN are one tap away

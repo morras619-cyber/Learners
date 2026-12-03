@@ -1,0 +1,149 @@
+/**
+ * A parent's rights over their child's data (POPIA): download everything we hold about the
+ * child, and delete the child's profile.
+ *
+ * Both only work for the parent's OWN children (ChildNotFoundError otherwise) and are written
+ * to the audit log.
+ *
+ * Deleting really removes the child: profile, practice sessions, answers, progress, XP and
+ * log-in sessions are deleted from the database (not just hidden). Two things remain, both
+ * without anything that identifies the child:
+ *   - the parent's consent record for that child, marked withdrawn and no longer linked to
+ *     the child (proof that consent was given; how long to keep it is a lawyer question);
+ *   - audit log entries, which only ever hold random IDs, never names.
+ */
+import { z } from "zod";
+import type { Db } from "@/db/client";
+import { audit } from "./audit";
+import { ChildNotFoundError, getChild } from "./learners";
+
+export const EXPORT_FORMAT_VERSION = 1;
+
+export async function exportChildData(db: Db, parentId: string, childId: string, now = new Date()) {
+  const child = await getChild(db, parentId, childId);
+  const id = child.id;
+  const [profile, consents, sessions, mastery, xp, logins, events] = await Promise.all([
+    db.learnerProfile.findUniqueOrThrow({
+      where: { id },
+      select: {
+        nickname: true,
+        gradeNumber: true,
+        avatarKey: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+    }),
+    db.consentRecord.findMany({
+      where: { learnerProfileId: id },
+      select: { type: true, documentVersion: true, givenAt: true, withdrawnAt: true },
+      orderBy: { givenAt: "asc" },
+    }),
+    db.practiceSession.findMany({
+      where: { learnerProfileId: id },
+      orderBy: { startedAt: "asc" },
+      select: {
+        startedAt: true,
+        completedAt: true,
+        questionCount: true,
+        correctCount: true,
+        topic: { select: { code: true, title: true } },
+        attempts: {
+          orderBy: { questionIndex: "asc" },
+          select: {
+            questionIndex: true,
+            shown: true,
+            answerGiven: true,
+            isCorrect: true,
+            timeTakenMs: true,
+            answeredAt: true,
+          },
+        },
+      },
+    }),
+    db.mastery.findMany({
+      where: { learnerProfileId: id },
+      select: {
+        objective: { select: { code: true, text: true } },
+        attemptsCount: true,
+        correctCount: true,
+        sessionsCount: true,
+        level: true,
+        needsPractice: true,
+        lastPractisedAt: true,
+      },
+    }),
+    db.xpLedger.findMany({
+      where: { learnerProfileId: id },
+      orderBy: { createdAt: "asc" },
+      select: { amount: true, reason: true, createdAt: true },
+    }),
+    db.learnerSession.findMany({
+      where: { learnerProfileId: id },
+      orderBy: { createdAt: "asc" },
+      select: { createdAt: true, expiresAt: true, revokedAt: true },
+    }),
+    db.auditLog.findMany({
+      where: { targetType: "learner", targetId: id },
+      orderBy: { createdAt: "asc" },
+      select: { action: true, createdAt: true },
+    }),
+  ]);
+  await audit(db, {
+    action: "learner.data_exported",
+    actorType: "parent",
+    actorUserId: parentId,
+    targetType: "learner",
+    targetId: id,
+  });
+  return {
+    about:
+      "Everything Learners stores about this child. The PIN is only stored in a scrambled form " +
+      "that cannot be turned back into the PIN, so it is not included.",
+    formatVersion: EXPORT_FORMAT_VERSION,
+    exportedAt: now.toISOString(),
+    profile,
+    consents,
+    practiceSessions: sessions,
+    progress: mastery,
+    xp,
+    logIns: logins,
+    events,
+  };
+}
+
+/** The child's nickname typed again, so nobody deletes a child by mistake. */
+export const DeleteConfirmationSchema = z.string().trim().min(1).max(30);
+
+export class ConfirmationMismatchError extends Error {
+  constructor() {
+    super("The name typed does not match.");
+  }
+}
+
+export async function deleteChild(db: Db, parentId: string, childId: string, typedName: string) {
+  const child = await getChild(db, parentId, childId);
+  const typed = DeleteConfirmationSchema.safeParse(typedName);
+  if (!typed.success || typed.data.toLowerCase() !== child.nickname.toLowerCase()) {
+    throw new ConfirmationMismatchError();
+  }
+  await db.$transaction(async (tx) => {
+    // Consent for this child ends now; the record stays as proof, unlinked from the child.
+    await tx.consentRecord.updateMany({
+      where: { learnerProfileId: child.id, withdrawnAt: null },
+      data: { withdrawnAt: new Date() },
+    });
+    // Removes the profile and, through the database's cascade rules, all practice sessions,
+    // answers, progress, XP, guardian links and log-in sessions.
+    const { count } = await tx.learnerProfile.deleteMany({
+      where: { id: child.id, guardianLinks: { some: { userId: parentId } } },
+    });
+    if (count !== 1) throw new ChildNotFoundError();
+    await audit(tx, {
+      action: "learner.deleted",
+      actorType: "parent",
+      actorUserId: parentId,
+      targetType: "learner",
+      targetId: child.id,
+    });
+  });
+}

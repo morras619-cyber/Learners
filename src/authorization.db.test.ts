@@ -1,0 +1,216 @@
+/**
+ * AUTHORIZATION SUITE: one family's data can never be read or changed by another family, a
+ * child, or a signed-out visitor. Each test is an attack by the "nosy" family on the
+ * "owner" family, and checks that the attack fails AND that nothing changed.
+ *
+ * Every function here is the same one the pages and server actions call, so a page cannot
+ * show or change more than these allow.
+ */
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { changeContentStatus, NotAuthorizedError } from "@/curriculum/status";
+import { childProgress, familyOverview, weeklySummary } from "@/dashboard/dashboard";
+import { seedCurriculum } from "@/db/seed";
+import { resetDb, testDb } from "@/db/test-helpers";
+import { deleteChild, exportChildData } from "@/lib/child-data";
+import { giveAccountConsent, withdrawAccountConsent } from "@/lib/consent";
+import {
+  childForDevice,
+  childLogin,
+  childrenForDevice,
+  createFamilyDevice,
+  findLearnerSession,
+  listDevices,
+  revokeDevice,
+} from "@/lib/family-device";
+import {
+  ChildNotFoundError,
+  createChild,
+  getChild,
+  listChildren,
+  resetChildPin,
+  updateChild,
+} from "@/lib/learners";
+import { verifyPin } from "@/lib/pin";
+import { seededRng } from "@/practice/numbers";
+import { practiceView, startPractice, submitAnswer, totalXp } from "@/practice/session";
+
+const db = testDb();
+
+type Family = Awaited<ReturnType<typeof makeFamily>>;
+let owner: Family;
+let nosy: Family;
+
+async function makeFamily(email: string, nickname: string) {
+  const parent = await db.user.create({ data: { email, emailVerified: true } });
+  await giveAccountConsent(db, parent.id);
+  const child = await createChild(db, parent.id, {
+    nickname,
+    gradeNumber: 4,
+    avatarKey: "lion",
+    pin: "1234",
+    consent: true,
+  });
+  const { token: deviceToken, device } = await createFamilyDevice(db, parent.id);
+  const login = await childLogin(db, deviceToken, child.id, "1234");
+  if (!login.ok) throw new Error("login failed");
+  const topic = await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } });
+  const sessionId = (await startPractice(db, { id: child.id, gradeNumber: 4 }, topic.id, {
+    allowDraftContent: true,
+    rng: seededRng(1),
+  }))!;
+  await submitAnswer(db, child.id, { sessionId, index: 0, answer: "0" });
+  return {
+    parentId: parent.id,
+    childId: child.id,
+    deviceId: device.id,
+    deviceToken,
+    childToken: login.sessionToken,
+    sessionId,
+  };
+}
+
+/** Everything about the owner's child, to check an attack changed nothing. */
+async function snapshot() {
+  const child = await db.learnerProfile.findUniqueOrThrow({ where: { id: owner.childId } });
+  return {
+    child,
+    attempts: await db.attempt.count({ where: { learnerProfileId: owner.childId } }),
+    devices: await db.familyDevice.findMany({ where: { userId: owner.parentId } }),
+  };
+}
+
+beforeAll(async () => {
+  await resetDb(db);
+  await seedCurriculum(db);
+});
+beforeEach(async () => {
+  await db.user.deleteMany();
+  await db.learnerProfile.deleteMany();
+  await db.rateLimit.deleteMany();
+  owner = await makeFamily("owner@example.com", "Lindi");
+  nosy = await makeFamily("nosy@example.com", "Sipho");
+});
+afterAll(() => db.$disconnect());
+
+describe("another parent cannot READ the owner's child", () => {
+  it("profile", async () => {
+    await expect(getChild(db, nosy.parentId, owner.childId)).rejects.toBeInstanceOf(
+      ChildNotFoundError,
+    );
+  });
+  it("progress page", async () => {
+    await expect(childProgress(db, nosy.parentId, owner.childId)).rejects.toBeInstanceOf(
+      ChildNotFoundError,
+    );
+  });
+  it("data download", async () => {
+    await expect(exportChildData(db, nosy.parentId, owner.childId)).rejects.toBeInstanceOf(
+      ChildNotFoundError,
+    );
+  });
+  it("lists: children, overview, weekly summary, devices", async () => {
+    const names = (xs: { nickname: string }[]) => xs.map((x) => x.nickname);
+    expect(names(await listChildren(db, nosy.parentId))).toEqual(["Sipho"]);
+    expect(names(await familyOverview(db, nosy.parentId))).toEqual(["Sipho"]);
+    expect(names((await weeklySummary(db, nosy.parentId, new Date())).children)).toEqual(["Sipho"]);
+    const devices = await listDevices(db, nosy.parentId);
+    expect(devices.map((d) => d.id)).toEqual([nosy.deviceId]);
+  });
+});
+
+describe("another parent cannot CHANGE the owner's child", () => {
+  it("edit details", async () => {
+    const before = await snapshot();
+    await expect(
+      updateChild(db, nosy.parentId, owner.childId, {
+        nickname: "Hacked",
+        gradeNumber: 7,
+        avatarKey: "owl",
+      }),
+    ).rejects.toBeInstanceOf(ChildNotFoundError);
+    expect(await snapshot()).toEqual(before);
+  });
+  it("reset the PIN", async () => {
+    await expect(resetChildPin(db, nosy.parentId, owner.childId, "0000")).rejects.toBeInstanceOf(
+      ChildNotFoundError,
+    );
+    const child = await db.learnerProfile.findUniqueOrThrow({ where: { id: owner.childId } });
+    expect(await verifyPin(child.pinHash, "1234")).toBe(true);
+  });
+  it("delete the child", async () => {
+    const before = await snapshot();
+    await expect(deleteChild(db, nosy.parentId, owner.childId, "Lindi")).rejects.toBeInstanceOf(
+      ChildNotFoundError,
+    );
+    expect(await snapshot()).toEqual(before);
+  });
+  it("remove the owner's family device", async () => {
+    expect(await revokeDevice(db, nosy.parentId, owner.deviceId)).toBe(false);
+    expect(await findLearnerSession(db, owner.childToken)).not.toBeNull();
+  });
+});
+
+describe("another family's DEVICE cannot be used for the owner's child", () => {
+  it("does not list the child", async () => {
+    const kids = await childrenForDevice(db, nosy.deviceToken);
+    expect(kids!.map((k) => k.nickname)).toEqual(["Sipho"]);
+    expect(await childForDevice(db, nosy.deviceToken, owner.childId)).toBeNull();
+  });
+  it("cannot log in as the child, even with the right PIN", async () => {
+    expect(await childLogin(db, nosy.deviceToken, owner.childId, "1234")).toEqual({
+      ok: false,
+      reason: "not_found",
+    });
+  });
+});
+
+describe("another CHILD cannot see or answer the owner's child's practice", () => {
+  it("practice screen", async () => {
+    expect(await practiceView(db, nosy.childId, owner.sessionId)).toBeNull();
+  });
+  it("answering", async () => {
+    const before = await snapshot();
+    const r = await submitAnswer(db, nosy.childId, {
+      sessionId: owner.sessionId,
+      index: 1,
+      answer: "1",
+    });
+    expect(r).toEqual({ ok: false, reason: "not_found" });
+    expect(await snapshot()).toEqual(before);
+  });
+  it("XP is counted per child only", async () => {
+    expect(await totalXp(db, nosy.childId)).toBe(0);
+  });
+});
+
+describe("only admins change curriculum status", () => {
+  it("a parent is refused", async () => {
+    const topic = await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } });
+    await expect(
+      changeContentStatus(db, nosy.parentId, { type: "topic", id: topic.id, to: "in_review" }),
+    ).rejects.toBeInstanceOf(NotAuthorizedError);
+    expect((await db.topic.findUniqueOrThrow({ where: { id: topic.id } })).status).toBe("draft");
+  });
+});
+
+describe("access ends when it should", () => {
+  it("withdrawing consent stops the family's devices and child log-ins", async () => {
+    await withdrawAccountConsent(db, owner.parentId);
+    expect(await childrenForDevice(db, owner.deviceToken)).toBeNull();
+    expect(await findLearnerSession(db, owner.childToken)).toBeNull();
+    expect(await childLogin(db, owner.deviceToken, owner.childId, "1234")).toMatchObject({
+      ok: false,
+    });
+  });
+  it("deleting a child ends the child's log-in at once", async () => {
+    await deleteChild(db, owner.parentId, owner.childId, "Lindi");
+    expect(await findLearnerSession(db, owner.childToken)).toBeNull();
+    expect(await practiceView(db, owner.childId, owner.sessionId)).toBeNull();
+  });
+  it("made-up or broken IDs are simply 'not found'", async () => {
+    for (const id of ["", "x", "00000000-0000-0000-0000-000000000000", "' OR 1=1 --"]) {
+      await expect(getChild(db, owner.parentId, id)).rejects.toBeInstanceOf(ChildNotFoundError);
+      expect(await practiceView(db, owner.childId, id)).toBeNull();
+    }
+  });
+});

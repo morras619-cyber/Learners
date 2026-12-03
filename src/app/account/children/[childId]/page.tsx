@@ -159,9 +159,27 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
       >
         Edit profile or change PIN
       </Link>
-      <p className="text-sm text-zinc-600">
-        Downloading or deleting {child.nickname}&apos;s data is added in the next build stage.
-      </p>
+      <section className="flex flex-col gap-2">
+        <h2 className="text-xl font-bold">{child.nickname}&apos;s data</h2>
+        <form method="post" action={`/account/children/${child.id}/export`}>
+          <button
+            type="submit"
+            className="min-h-12 w-full rounded-lg border-2 border-zinc-400 px-4 text-lg font-semibold"
+          >
+            Download {child.nickname}&apos;s data
+          </button>
+        </form>
+        <p className="text-sm text-zinc-700">
+          A file with everything Learners stores about {child.nickname} (a JSON file, readable in
+          any text editor).
+        </p>
+        <Link
+          href={`/account/children/${child.id}/delete`}
+          className="flex min-h-12 items-center justify-center rounded-lg border-2 border-red-700 px-4 text-lg font-semibold text-red-800"
+        >
+          Delete {child.nickname}&apos;s profile
+        </Link>
+      </section>
     </>
   );
 }

@@ -116,6 +116,25 @@ the same data, ready for a weekly email once an email service is chosen; nothing
 stored for it. Locally, the demo child Lindi has made-up practice history so there is
 something to see.
 
+## Privacy and security (Stage 7)
+
+- **Download a child's data**: on the child's Progress page, "Download <name>'s data" gives a
+  JSON file with everything stored about that child.
+- **Delete a child**: "Delete <name>'s profile", then type the child's name to confirm. The
+  profile and all practice, progress, XP and log-ins are removed from the database.
+- **Security headers** on every page (`next.config.ts`): the browser may only load scripts,
+  styles, images and data from our own site, pages cannot be shown inside other sites, and
+  https is enforced once visited.
+- **Rate limits**: parent log-in and sign-up (login library), 5 wrong PINs lock a child for 15
+  minutes, at most 20 PIN tries per family device per 15 minutes, 10 data downloads per parent
+  per hour.
+- **Authorization tests**: `src/authorization.db.test.ts` attacks one family's data from
+  another family, child and device; `src/app/access-checks.test.ts` fails if any server
+  action or private page forgets to check who is signed in.
+- **Accessibility**: `e2e/accessibility.spec.ts` runs the axe checker (WCAG 2.1 AA) on every
+  kind of screen and checks children's buttons are at least 48px tall.
+- **Lighthouse** (mobile): results and how to re-run are in `docs/lighthouse.md`.
+
 ## Important settings
 
 `ALLOW_DRAFT_CONTENT` decides whether children can see curriculum content that no teacher has
@@ -147,6 +166,6 @@ that is already in the database.
 4. Curriculum browsing and admin review - **done**
 5. Practice loop - **done**
 6. Parent dashboard - **done**
-7. Privacy features and hardening
+7. Privacy features and hardening - **done**
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

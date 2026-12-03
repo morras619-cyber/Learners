@@ -24,7 +24,10 @@ async function Picker() {
           Parents: log in, then tap &quot;Set up this device for my children&quot; on your account
           page.
         </p>
-        <Link href="/login" className="text-lg text-blue-700 underline">
+        <Link
+          href="/login"
+          className="inline-flex min-h-12 items-center text-lg text-blue-700 underline"
+        >
           Parent log in
         </Link>
       </>
@@ -52,7 +55,10 @@ async function Picker() {
       {children.length === 0 && (
         <p className="text-xl">No children yet. Ask a grown-up to add you.</p>
       )}
-      <Link href="/login" className="mt-6 text-base text-zinc-600 underline">
+      <Link
+        href="/login"
+        className="mt-6 inline-flex min-h-12 items-center text-base text-zinc-600 underline"
+      >
         Grown-ups: parent log in
       </Link>
     </>

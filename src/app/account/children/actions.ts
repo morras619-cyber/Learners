@@ -5,10 +5,12 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getDb } from "@/db/client";
 import { getAuth } from "@/lib/auth";
+import { ConfirmationMismatchError, deleteChild } from "@/lib/child-data";
 import { setDeviceCookie } from "@/lib/child-session";
 import { createFamilyDevice, revokeDevice } from "@/lib/family-device";
 import {
   ChildDetailsSchema,
+  ChildNotFoundError,
   createChild,
   NewPinSchema,
   resetChildPin,
@@ -120,4 +122,25 @@ export async function removeDeviceAction(form: FormData) {
   const parent = await requireParent();
   await revokeDevice(getDb(), parent.userId, field(form, "deviceId"));
   redirect("/account?notice=device_removed");
+}
+
+export type DeleteState = { message?: string } | undefined;
+
+export async function deleteChildAction(
+  childId: string,
+  _prev: DeleteState,
+  form: FormData,
+): Promise<DeleteState> {
+  const parent = await requireParent();
+  try {
+    // Scoped to this parent's own children; checks the typed name matches.
+    await deleteChild(getDb(), parent.userId, childId, field(form, "confirmName"));
+  } catch (e) {
+    if (e instanceof ConfirmationMismatchError) {
+      return { message: "The name does not match. Nothing was deleted." };
+    }
+    if (e instanceof ChildNotFoundError) redirect("/account");
+    throw e;
+  }
+  redirect("/account?notice=child_deleted");
 }

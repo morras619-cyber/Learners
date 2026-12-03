@@ -31,6 +31,9 @@ export async function pinLoginAction(
       message: "Too many tries. Ask a grown-up for help, or wait 15 minutes.",
     };
   }
+  if (result.reason === "device_busy") {
+    return { message: "Lots of tries on this phone. Please wait 15 minutes, or ask a grown-up." };
+  }
   return { message: "Not quite. Try again." };
 }
 

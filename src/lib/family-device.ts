@@ -9,6 +9,7 @@
  *     theirs and type their 4-digit PIN.
  *  3. A correct PIN starts a short child session (2 hours) for that one child only.
  *  4. 5 wrong PINs lock the profile for 15 minutes. A parent can reset the PIN, which unlocks it.
+ *     A device can also try at most 20 PINs in 15 minutes, across all its children.
  *
  * Tokens come from Node's built-in secure random generator; PINs are checked with argon2.
  * No device name, model, IP address or browser details are stored.
@@ -17,6 +18,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { audit } from "./audit";
+import { hitRateLimit, LIMITS } from "./rate-limit";
 import { hasCurrentConsent } from "./consent";
 import { verifyPin } from "./pin";
 
@@ -135,6 +137,7 @@ export type ChildLoginResult =
   | { ok: true; sessionToken: string; expiresAt: Date }
   | { ok: false; reason: "not_found" }
   | { ok: false; reason: "locked"; until: Date }
+  | { ok: false; reason: "device_busy" }
   | { ok: false; reason: "wrong_pin"; triesLeft: number };
 
 export async function childLogin(
@@ -150,6 +153,11 @@ export async function childLogin(
     where: { id: childId, ...loginableChild(device.userId) },
   });
   if (!child) return { ok: false, reason: "not_found" };
+  // A cap on PIN tries for the whole device, across all its children (on top of the
+  // per-child lock below), so nobody can work through every profile.
+  if (!(await hitRateLimit(db, `pin:${device.id}`, LIMITS.pinPerDevice, now))) {
+    return { ok: false, reason: "device_busy" };
+  }
 
   if (child.pinLockedUntil && child.pinLockedUntil > now) {
     return { ok: false, reason: "locked", until: child.pinLockedUntil };
