@@ -10,7 +10,7 @@ Hosting for **preview/test links only** while we build. No real family data goes
 - **Database:** Neon (free plan) through Vercel's Storage tab, which sets `DATABASE_URL`
   (pooled, used by the app) and `DATABASE_URL_UNPOOLED` (direct, used for migrations).
 - **Environment variables set in Vercel:** `AUTH_SECRET` (random, private) plus the Neon ones.
-- **Each deploy** runs `vercel-build`: create/update tables (migrations), load the curriculum
+- **Each deploy** runs `vercel-build` (skips the database steps until a real database is connected): create/update tables (migrations), load the curriculum
   (safe to repeat), add the demo family (not in production), then build the app. The app works out `APP_ENV` and `APP_URL` from Vercel itself.
 - On preview links, draft curriculum content is allowed and shows the prototype banner. On
   production, drafts are off unless explicitly overridden (see `src/lib/config.ts`).
