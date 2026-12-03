@@ -10,5 +10,7 @@ try {
 export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: { path: "prisma/migrations" },
-  datasource: { url: process.env.DATABASE_URL ?? "" },
+  // Migrations need a direct (non-pooled) connection. Hosted Postgres such as Neon provides
+  // one as DATABASE_URL_UNPOOLED; locally DATABASE_URL is already direct.
+  datasource: { url: process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL || "" },
 });

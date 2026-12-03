@@ -1,13 +1,35 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
+const alias = { "@": fileURLToPath(new URL("./src", import.meta.url)) };
+
 export default defineConfig({
-  resolve: {
-    alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
-  },
+  resolve: { alias },
   test: {
-    include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
-    environment: "node",
-    coverage: { provider: "v8", include: ["src/lib/**"] },
+    coverage: { provider: "v8", include: ["src/lib/**", "src/curriculum/**", "src/db/**"] },
+    projects: [
+      {
+        resolve: { alias },
+        test: {
+          name: "unit",
+          include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
+          exclude: ["**/*.db.test.ts", "**/node_modules/**"],
+          environment: "node",
+        },
+      },
+      {
+        // Tests that use a real Postgres database (TEST_DATABASE_URL), run one file at a time.
+        resolve: { alias },
+        test: {
+          name: "db",
+          include: ["src/**/*.db.test.ts"],
+          environment: "node",
+          globalSetup: ["src/db/test-global-setup.ts"],
+          fileParallelism: false,
+          testTimeout: 30_000,
+          hookTimeout: 60_000,
+        },
+      },
+    ],
   },
 });

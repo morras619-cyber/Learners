@@ -926,7 +926,10 @@ export const TOPICS: TopicRow[] = [
 ];
 
 /** Things a teacher (or the founder) must decide. Found while transcribing; not resolved. */
-export const FLAGS: { area: string; issue: string; where: string }[] = [
+const FOUNDER_ATP_TERMS = "Founder, 3 Dec 2026: follow the 2026 ATP term placement.";
+const FOUNDER_LEAVE_OUT = "Founder, 3 Dec 2026: leave out for now; a teacher may revisit.";
+
+export const FLAGS: { area: string; issue: string; where: string; decision?: string }[] = [
   // Term placement: CAPS 2011 vs 2026 ATP
   ...(
     [
@@ -942,12 +945,14 @@ export const FLAGS: { area: string; issue: string; where: string }[] = [
     area: "Term placement",
     issue: `${topic}: CAPS 2011 places it in ${caps}; the 2026 ATP teaches it in ${atp}. The app follows the ATP's term unless you decide otherwise.`,
     where: `CAPS p.34 (time allocation) and CAPS ${ref}`,
+    decision: FOUNDER_ATP_TERMS,
   })),
   {
     area: "Term placement",
     issue:
       "CAPS spreads several topics over more than one term (e.g. common fractions in Terms 2, 3 and 4; whole-number addition and subtraction in all four terms). The 2026 ATP teaches each mainly once. The app shows each topic in its ATP term only.",
     where: "CAPS p.34",
+    decision: FOUNDER_ATP_TERMS,
   },
   // Missing from ATP
   {
@@ -955,12 +960,14 @@ export const FLAGS: { area: string; issue: string; where: string }[] = [
     issue:
       "Viewing objects (CAPS 3.5: match different views of everyday objects; identify everyday objects from different views) is in CAPS Grade 4 Term 3 but does not appear in the 2026 ATP.",
     where: "CAPS p.23, p.34",
+    decision: FOUNDER_LEAVE_OUT,
   },
   {
     area: "Missing from 2026 ATP",
     issue:
       "Position and movement (CAPS 3.6: locate objects on a grid / map with alpha-numeric grid references) is in CAPS Grade 4 Term 4 but does not appear in the 2026 ATP.",
     where: "CAPS p.24, p.34",
+    decision: FOUNDER_LEAVE_OUT,
   },
   {
     area: "Missing from 2026 ATP",

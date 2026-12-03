@@ -14,6 +14,8 @@ Parents sign up and monitor; children practise. **Early prototype: not for real 
 npm install                      # download the project's libraries
 cp .env.example .env             # local settings (safe defaults for your computer)
 npm run db:up                    # start Postgres and the mail catcher in Docker
+npm run db:migrate               # create the database tables
+npm run db:seed                  # load grades, the Grade 4 topic map and the demo family
 npx playwright install chromium  # browser used by the end-to-end tests (once)
 ```
 
@@ -42,10 +44,23 @@ approved. It is `true` on your computer and `false` by default in production. If
 it to `true` in production, the app **refuses to start** (unless the override
 `ALLOW_DRAFT_CONTENT_IN_PRODUCTION_I_UNDERSTAND=yes` is also set).
 
+## Demo family (made-up, local and preview links only)
+
+Parent `demo.parent@example.com` with two children: **Lindi** (Grade 4, lion, PIN 1234) and
+**Kabelo** (Grade 2, giraffe, PIN 2468). Sign-in arrives in Stages 2-3. The demo family is
+never created in production.
+
+## Curriculum content
+
+`data/curriculum/grade4_maths_2026_atp_topic_map.xlsx` is the Grade 4 Mathematics topic map,
+copied word for word from the 2026 ATP (`docs/sources/`). It is **draft** until a teacher has
+checked it. Corrections go into the spreadsheet; the import refuses to silently change wording
+that is already in the database.
+
 ## Build stages
 
 0. Scaffold - **done**
-1. Schema and seed (Prisma, curriculum import, demo family)
+1. Schema and seed (Prisma, curriculum import, demo family) - **done**
 2. Parent auth and consent
 3. Child profiles and child login
 4. Curriculum browsing and admin review

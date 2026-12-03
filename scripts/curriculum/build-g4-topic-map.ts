@@ -58,14 +58,35 @@ export async function buildWorkbook() {
     "'Prerequisites' (links between objectives) is intentionally EMPTY: neither document",
     "states them, and the founder decided they must come from a teacher, not be guessed.",
     "",
-    "'Flags' lists differences between CAPS 2011 and the 2026 ATP, and printing problems,",
-    "for a teacher to decide. Nothing in 'Flags' has been resolved.",
+    "'Flags' lists differences between CAPS 2011 and the 2026 ATP, and printing problems.",
+    "The founder has decided the term-placement flags (follow the ATP) and the two missing",
+    "topics (leave out for now). The rest are for a teacher to decide.",
     "",
     "Everything here will be imported with status 'draft'.",
   ];
   lines.forEach((l) => readme.addRow([l]));
   readme.getColumn(1).width = 100;
   readme.getRow(1).font = { bold: true, size: 14 };
+
+  // Source (machine-readable; the importer reads this sheet)
+  const source = wb.addWorksheet("Source");
+  source.addRow(["Key", "Value"]);
+  const sourceRows: [string, string | number][] = [
+    ["curriculum_version", SOURCE.curriculumVersion],
+    ["subject_code", "MATH"],
+    ["subject_name", SOURCE.subject],
+    ["grade", SOURCE.grade],
+    ["main_document_title", SOURCE.documentName],
+    ["main_document_version", SOURCE.curriculumVersion],
+    ["main_document_year", 2026],
+    ["main_document_file", SOURCE.documentFile],
+    ["reference_document_title", SOURCE.capsDocumentName],
+    ["reference_document_version", "CAPS 2011"],
+    ["reference_document_year", 2011],
+    ["reference_document_file", SOURCE.capsDocumentFile],
+  ];
+  sourceRows.forEach((r) => source.addRow(r));
+  styleSheet(source, [28, 100]);
 
   // Topics
   const topics = wb.addWorksheet("Topics");
@@ -174,7 +195,7 @@ export async function buildWorkbook() {
   // Flags
   const flags = wb.addWorksheet("Flags");
   flags.addRow(["#", "Area", "Issue", "Where to look", "Decision (teacher/founder)"]);
-  FLAGS.forEach((f, i) => flags.addRow([i + 1, f.area, f.issue, f.where, ""]));
+  FLAGS.forEach((f, i) => flags.addRow([i + 1, f.area, f.issue, f.where, f.decision ?? ""]));
   styleSheet(flags, [5, 24, 80, 26, 40]);
 
   return wb;
