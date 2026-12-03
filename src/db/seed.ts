@@ -6,11 +6,15 @@ import type { Db } from "@/db/client";
 import { importTopicMap } from "@/curriculum/import";
 import { readTopicMap } from "@/curriculum/topic-map";
 import { hashPin } from "@/lib/pin";
+import { hashPassword } from "@/lib/password";
+import { PRIVACY_NOTICE_VERSION, TERMS_VERSION } from "@/legal/versions";
 
 export const TOPIC_MAPS = ["data/curriculum/grade4_maths_2026_atp_topic_map.xlsx"];
 export const ACTIVE_VERSION = "2026 ATP";
 
 export const DEMO_PARENT_EMAIL = "demo.parent@example.com"; // example.com never delivers mail
+/** Made-up demo login, local and preview links only (never created in production). */
+export const DEMO_PARENT_PASSWORD = "demo-password-123";
 export const DEMO_CHILDREN = [
   { nickname: "Lindi", gradeNumber: 4, avatarKey: "lion", pin: "1234" },
   { nickname: "Kabelo", gradeNumber: 2, avatarKey: "giraffe", pin: "2468" },
@@ -40,16 +44,25 @@ export async function seedCurriculum(db: Db) {
 export async function seedDemoFamily(db: Db, { isProduction }: { isProduction: boolean }) {
   if (isProduction) throw new Error("Refusing to create the demo family in production.");
   const existing = await db.user.findUnique({ where: { email: DEMO_PARENT_EMAIL } });
-  if (existing) return existing;
+  if (existing) {
+    // Older local databases created the demo parent before email confirmation existed.
+    if (!existing.emailVerified) {
+      await db.user.update({ where: { id: existing.id }, data: { emailVerified: true } });
+    }
+    await ensureDemoPassword(db, existing.id);
+    return existing;
+  }
 
-  return db.$transaction(async (tx) => {
+  const parent = await db.$transaction(async (tx) => {
     const parent = await tx.user.create({
-      data: { email: DEMO_PARENT_EMAIL, emailVerifiedAt: new Date(), role: "parent" },
+      data: { email: DEMO_PARENT_EMAIL, emailVerified: true, role: "parent" },
     });
-    for (const type of ["terms_of_service", "privacy_notice"] as const) {
-      await tx.consentRecord.create({
-        data: { userId: parent.id, type, documentVersion: DEMO_DOCUMENT_VERSION },
-      });
+    const accountConsents = [
+      { type: "terms_of_service", documentVersion: TERMS_VERSION },
+      { type: "privacy_notice", documentVersion: PRIVACY_NOTICE_VERSION },
+    ] as const;
+    for (const c of accountConsents) {
+      await tx.consentRecord.create({ data: { userId: parent.id, ...c } });
     }
     for (const c of DEMO_CHILDREN) {
       const child = await tx.learnerProfile.create({
@@ -81,5 +94,21 @@ export async function seedDemoFamily(db: Db, { isProduction }: { isProduction: b
       },
     });
     return parent;
+  });
+  await ensureDemoPassword(db, parent.id);
+  return parent;
+}
+
+/** Give the made-up demo parent a password login (stored the same way as real ones). */
+async function ensureDemoPassword(db: Db, userId: string) {
+  const has = await db.account.findFirst({ where: { userId, providerId: "credential" } });
+  if (has) return;
+  await db.account.create({
+    data: {
+      userId,
+      accountId: userId,
+      providerId: "credential",
+      password: await hashPassword(DEMO_PARENT_PASSWORD),
+    },
   });
 }

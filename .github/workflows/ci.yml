@@ -17,6 +17,10 @@ jobs:
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U learners" --health-interval 2s --health-retries 30
+      # Catches emails in CI so the end-to-end test can open the confirmation link.
+      mailpit:
+        image: axllent/mailpit
+        ports: ["1025:1025", "8025:8025"]
     env:
       APP_ENV: test
       DATABASE_URL: postgresql://learners:learners_dev_password@localhost:5432/learners_test
@@ -24,6 +28,8 @@ jobs:
       APP_URL: http://localhost:3100
       AUTH_SECRET: ci-only-secret-not-used-anywhere-else-0123456789
       ALLOW_DRAFT_CONTENT: "true"
+      SMTP_HOST: localhost
+      SMTP_PORT: "1025"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

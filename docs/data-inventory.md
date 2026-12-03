@@ -5,14 +5,25 @@ Retention periods are **not decided** and need a POPIA-experienced lawyer (open 
 
 ## Parent / admin (`app.users`)
 
-| Field                 | Why we need it                                              |
-| --------------------- | ----------------------------------------------------------- |
-| email                 | Sign-in, email verification, account notices                |
-| emailVerifiedAt       | Proves the parent controls the address (needed for consent) |
-| role                  | parent or admin, to decide what they may do                 |
-| createdAt / updatedAt | Account history, support                                    |
+| Field                 | Why we need it                                                                  |
+| --------------------- | ------------------------------------------------------------------------------- |
+| email                 | Sign-in, email verification, account notices                                    |
+| emailVerified         | Proves the parent controls the address (needed for consent)                     |
+| role                  | parent or admin, to decide what they may do                                     |
+| createdAt / updatedAt | Account history, support                                                        |
+| name, image           | **Always empty.** Required by the login library; the database refuses any value |
 
-Passwords are handled by the login library (Stage 2) and stored only as a one-way hash.
+## Sign-in records (managed by the login library, Better Auth)
+
+| Table         | Field(s)                                                       | Why                                                                                                                                   |
+| ------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| accounts      | user, password (argon2 one-way hash only), timestamps          | Checking the password at log in                                                                                                       |
+| sessions      | user, random token, expiry (7 days), timestamps                | Keeping the parent logged in. IP address and browser are **never** stored (database refuses them)                                     |
+| verifications | email-confirmation token data, expiry (1 hour)                 | Confirming the parent's email address                                                                                                 |
+| rate_limits   | key = visitor IP address + page path, count, last request time | Slowing down password guessing. **Contains IP addresses**; old rows are not yet cleaned up automatically (retention: open question 2) |
+
+Emails sent: email confirmation, and a notice to an existing account holder if someone tries to
+sign up with their address. Locally these go to Mailpit; no real email provider is chosen yet.
 
 ## Child (`app.learner_profiles`)
 
@@ -48,6 +59,9 @@ free-text answers.
 | Table     | Field(s)                                                      | Why                                   |
 | --------- | ------------------------------------------------------------- | ------------------------------------- |
 | audit_log | actor ID, action, target ID, small non-personal details, time | Security and accountability; IDs only |
+
+Audit actions so far: sign-up, email confirmed, log in, failed log in (reason only, no email
+or password), log out, consent given, consent withdrawn.
 
 ## Not personal data
 

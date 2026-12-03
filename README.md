@@ -37,6 +37,14 @@ npx playwright install chromium  # browser used by the end-to-end tests (once)
 
 Caught emails (e.g. verification links) appear at http://localhost:8025.
 
+## Parent accounts (Stage 2)
+
+Parents sign up at `/signup` with email + password and must tick both agreement boxes. They get
+a confirmation email; locally, open Mailpit at http://localhost:8025 to read it. After
+confirming they land on `/account`, where they can see what they agreed to, withdraw consent,
+and log out. Login is handled by the Better Auth library (argon2 password hashing, HttpOnly
+cookies, same-site checks, rate limits); see `src/lib/auth.ts`.
+
 ## Important settings
 
 `ALLOW_DRAFT_CONTENT` decides whether children can see curriculum content that no teacher has
@@ -46,8 +54,9 @@ it to `true` in production, the app **refuses to start** (unless the override
 
 ## Demo family (made-up, local and preview links only)
 
-Parent `demo.parent@example.com` with two children: **Lindi** (Grade 4, lion, PIN 1234) and
-**Kabelo** (Grade 2, giraffe, PIN 2468). Sign-in arrives in Stages 2-3. The demo family is
+Parent `demo.parent@example.com`, password `demo-password-123`, with two children: **Lindi**
+(Grade 4, lion, PIN 1234) and **Kabelo** (Grade 2, giraffe, PIN 2468). Child login arrives in
+Stage 3. The demo family is
 never created in production.
 
 ## Curriculum content
@@ -61,7 +70,7 @@ that is already in the database.
 
 0. Scaffold - **done**
 1. Schema and seed (Prisma, curriculum import, demo family) - **done**
-2. Parent auth and consent
+2. Parent auth and consent - **done**
 3. Child profiles and child login
 4. Curriculum browsing and admin review
 5. Practice loop

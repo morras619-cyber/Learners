@@ -305,14 +305,21 @@ enum UserRole {
 }
 
 /// Adults who sign in: parents/guardians and admins. Children are NOT users.
+/// Field names follow the login library (Better Auth).
 model User {
-  id              String    @id @default(uuid()) @db.Uuid
-  email           String    @unique // stored lower-case
-  emailVerifiedAt DateTime?
-  role            UserRole  @default(parent)
-  createdAt       DateTime  @default(now())
-  updatedAt       DateTime  @updatedAt
+  id            String   @id @default(uuid()) @db.Uuid
+  email         String   @unique // stored lower-case
+  emailVerified Boolean  @default(false)
+  /// Required by the login library; we do NOT collect parent names, so this stays empty.
+  name          String   @default("")
+  /// Required by the login library; unused (no profile pictures).
+  image         String?
+  role          UserRole @default(parent)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
+  sessions           Session[]
+  accounts           Account[]
   guardianLinks      GuardianLink[]
   consentRecords     ConsentRecord[]
   reviewedTopics     Topic[]                 @relation("TopicReviewer")
@@ -321,6 +328,74 @@ model User {
   prerequisitesAdded ObjectivePrerequisite[]
 
   @@map("users")
+  @@schema("app")
+}
+
+// ─────────────── Login library tables (Better Auth) ───────────────
+
+/// A signed-in browser. The cookie holds a random token; we do not store IP address or
+/// browser details (they are removed before saving).
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@map("sessions")
+  @@schema("app")
+}
+
+/// Sign-in method. For email + password this row holds the one-way password hash (argon2).
+model Account {
+  id                    String    @id @default(uuid()) @db.Uuid
+  userId                String    @db.Uuid
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accountId             String
+  providerId            String
+  password              String?
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("accounts")
+  @@schema("app")
+}
+
+/// Short-lived tokens, e.g. email verification links. Deleted once used or expired.
+model Verification {
+  id         String   @id @default(uuid()) @db.Uuid
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verifications")
+  @@schema("app")
+}
+
+/// Counters that slow down password and PIN guessing. Keys contain the requester's IP address
+/// and are only kept for the length of the limit window.
+model RateLimit {
+  id          String @id @default(uuid()) @db.Uuid
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+
+  @@map("rate_limits")
   @@schema("app")
 }
 

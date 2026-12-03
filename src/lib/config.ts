@@ -27,7 +27,9 @@ export type AppConfig = {
   databaseUrl: string;
   appUrl: string;
   authSecret: string;
-  smtp: { host: string; port: number; from: string };
+  smtp: { host: string; port: number; from: string; user?: string; pass?: string; secure: boolean };
+  /** "smtp" sends real email (Mailpit locally); "memory" keeps emails in memory for tests. */
+  mailTransport: "smtp" | "memory";
   /** May learners see curriculum content that is not yet teacher-approved? */
   allowDraftContent: boolean;
 };
@@ -59,6 +61,10 @@ const envSchema = z.object({
   SMTP_HOST: z.string().min(1).default("localhost"),
   SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(1025),
   MAIL_FROM: z.string().min(1).default("Learners <no-reply@localhost>"),
+  SMTP_USER: z.string().optional(),
+  SMTP_PASS: z.string().optional(),
+  SMTP_SECURE: booleanString.optional(),
+  MAIL_TRANSPORT: z.enum(["smtp", "memory"]).optional(),
   ALLOW_DRAFT_CONTENT: booleanString.optional(),
   [DRAFT_OVERRIDE_VAR]: z.string().optional(),
 });
@@ -115,6 +121,9 @@ export function parseConfig(env: Env): AppConfig {
       );
     }
   }
+  if (isProduction && e.MAIL_TRANSPORT === "memory") {
+    problems.push("MAIL_TRANSPORT=memory is only for tests; production must send real email.");
+  }
   if (problems.length > 0) throw new ConfigError(problems);
 
   return {
@@ -123,12 +132,25 @@ export function parseConfig(env: Env): AppConfig {
     databaseUrl: e.DATABASE_URL,
     appUrl: e.APP_URL.replace(/\/+$/, ""),
     authSecret: e.AUTH_SECRET,
-    smtp: { host: e.SMTP_HOST, port: e.SMTP_PORT, from: e.MAIL_FROM },
+    smtp: {
+      host: e.SMTP_HOST,
+      port: e.SMTP_PORT,
+      from: e.MAIL_FROM,
+      user: e.SMTP_USER,
+      pass: e.SMTP_PASS,
+      secure: e.SMTP_SECURE ?? false,
+    },
+    mailTransport: e.MAIL_TRANSPORT ?? "smtp",
     allowDraftContent,
   };
 }
 
 let cached: AppConfig | undefined;
+
+/** For tests only: forget the cached config so the next getConfig() re-reads process.env. */
+export function resetConfigForTests() {
+  cached = undefined;
+}
 
 /** The app's config, checked once and then reused. */
 export function getConfig(): AppConfig {

@@ -155,6 +155,7 @@ describe("seed", () => {
     expect(await db.learnerProfile.count()).toBe(2);
     expect(await db.guardianLink.count()).toBe(2);
     expect(await db.consentRecord.count({ where: { type: "child_data_processing" } })).toBe(2);
+    expect(await db.account.count({ where: { providerId: "credential" } })).toBe(1);
   });
 
   it("refuses to create the demo family in production", async () => {

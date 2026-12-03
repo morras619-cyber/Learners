@@ -1,0 +1,62 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { Alert, Button, Field } from "@/components/ui";
+import { authClient } from "@/lib/auth-client";
+
+export function LoginForm() {
+  const router = useRouter();
+  const [error, setError] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setError(null);
+    setInfo(null);
+    const form = new FormData(e.currentTarget);
+    setBusy(true);
+    const { error } = await authClient.signIn.email({
+      email: String(form.get("email") ?? "").trim(),
+      password: String(form.get("password") ?? ""),
+      callbackURL: "/account",
+    });
+    setBusy(false);
+    if (error) {
+      if (error.status === 429)
+        return setError("Too many tries. Please wait a minute and try again.");
+      if (error.code === "EMAIL_NOT_VERIFIED") {
+        return setInfo("Please confirm your email first. We have sent you a new link.");
+      }
+      return setError("That email and password do not match. Please try again.");
+    }
+    router.push("/account");
+    router.refresh();
+  }
+
+  return (
+    <form method="post" onSubmit={onSubmit} className="flex flex-col gap-5" noValidate>
+      {error && <Alert kind="error">{error}</Alert>}
+      {info && <Alert kind="info">{info}</Alert>}
+      <Field label="Email" id="email" type="email" autoComplete="email" required />
+      <Field
+        label="Password"
+        id="password"
+        type="password"
+        autoComplete="current-password"
+        required
+      />
+      <Button type="submit" disabled={busy}>
+        {busy ? "Logging in..." : "Log in"}
+      </Button>
+      <p className="text-base">
+        New here?{" "}
+        <Link href="/signup" className="text-blue-700 underline">
+          Create a parent account
+        </Link>
+      </p>
+    </form>
+  );
+}

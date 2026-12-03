@@ -25,5 +25,7 @@ export default defineConfig({
     url: "http://localhost:3100/api/health",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    // The app must know its own address so its "same site only" check accepts the browser.
+    env: { APP_URL: "http://localhost:3100" },
   },
 });

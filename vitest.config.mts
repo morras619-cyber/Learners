@@ -25,6 +25,8 @@ export default defineConfig({
           include: ["src/**/*.db.test.ts"],
           environment: "node",
           globalSetup: ["src/db/test-global-setup.ts"],
+          // Emails are kept in memory in tests instead of being sent.
+          env: { MAIL_TRANSPORT: "memory" },
           fileParallelism: false,
           testTimeout: 30_000,
           hookTimeout: 60_000,

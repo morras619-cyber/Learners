@@ -15,7 +15,17 @@ Hosting for **preview/test links only** while we build. No real family data goes
 - On preview links, draft curriculum content is allowed and shows the prototype banner. On
   production, drafts are off unless explicitly overridden (see `src/lib/config.ts`).
 
+- **Sign-up on preview links does not work yet:** it needs the database (above) and an email
+  service to send confirmation links. No email provider is chosen (cost decision). Until then,
+  try sign-up locally with Mailpit, or log in as the made-up demo parent once a database is
+  connected.
+
 ## Before real users (decisions for the founder)
+
+- **Visitor addresses for rate limits:** log-in limits are counted per visitor IP, read from
+  the `x-forwarded-for` header. Vercel sets this header itself, so it can be trusted there. On
+  any other host (e.g. South African hosting), the server must sit behind a proxy that
+  overwrites that header, or the limits can be dodged. Check this when moving hosts.
 
 - Vercel Hobby does not allow commercial use: a paid plan (about US$20/month) or another host
   is needed before charging subscriptions.

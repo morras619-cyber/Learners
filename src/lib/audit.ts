@@ -1,0 +1,38 @@
+/**
+ * The audit log: a permanent record of sensitive events. IDs only - never names, emails,
+ * passwords, PINs or answers.
+ */
+import type { Db } from "@/db/client";
+import type { Prisma } from "@/generated/prisma/client";
+
+export type AuditAction =
+  | "auth.signup"
+  | "auth.email_verified"
+  | "auth.login"
+  | "auth.login_failed"
+  | "auth.logout"
+  | "consent.given"
+  | "consent.withdrawn";
+
+export async function audit(
+  db: Db,
+  entry: {
+    action: AuditAction;
+    actorType: "parent" | "admin" | "learner" | "system" | "anonymous";
+    actorUserId?: string | null;
+    targetType?: string;
+    targetId?: string | null;
+    metadata?: Prisma.InputJsonValue;
+  },
+) {
+  await db.auditLog.create({
+    data: {
+      action: entry.action,
+      actorType: entry.actorType,
+      actorUserId: entry.actorUserId ?? null,
+      targetType: entry.targetType,
+      targetId: entry.targetId ?? null,
+      metadata: entry.metadata,
+    },
+  });
+}

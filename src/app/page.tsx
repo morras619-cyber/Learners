@@ -1,10 +1,31 @@
+import Link from "next/link";
+
+const linkButton =
+  "flex min-h-12 items-center justify-center rounded-lg px-4 text-lg font-semibold";
+
 export default function Home() {
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-6 p-6 text-center">
       <h1 className="text-4xl font-bold">Learners</h1>
       <p className="text-lg">
-        CAPS-aligned practice for Grades 1-7. This is an early build: sign-up and practice are not
-        available yet.
+        CAPS-aligned practice for Grades 1-7. This is an early build: practice is not available yet.
+      </p>
+      <div className="flex w-full flex-col gap-3">
+        <Link href="/signup" className={`${linkButton} bg-blue-700 text-white`}>
+          Parent sign up
+        </Link>
+        <Link href="/login" className={`${linkButton} border-2 border-zinc-400`}>
+          Parent log in
+        </Link>
+      </div>
+      <p className="text-sm">
+        <Link href="/privacy" className="underline">
+          Privacy Notice
+        </Link>{" "}
+        ·{" "}
+        <Link href="/terms" className="underline">
+          Terms
+        </Link>
       </p>
     </main>
   );

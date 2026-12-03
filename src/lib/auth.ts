@@ -1,0 +1,203 @@
+/**
+ * Parent sign-in, built on Better Auth (a well-established library). We do not write our own
+ * password hashing or session handling.
+ *
+ * - Email + password; the email must be verified before the parent can sign in.
+ * - Passwords hashed with argon2. Sessions in HttpOnly, SameSite=Lax cookies (Secure on https).
+ * - Requests are checked for the app's own origin (CSRF protection) and rate-limited.
+ * - Sign-up requires agreeing to the current Terms and Privacy Notice; consent is recorded.
+ * - Sensitive events are written to the audit log.
+ */
+import { betterAuth, type BetterAuthOptions } from "better-auth";
+import { prismaAdapter } from "better-auth/adapters/prisma";
+import { APIError, createAuthMiddleware, getSessionFromCtx } from "better-auth/api";
+import { nextCookies } from "better-auth/next-js";
+import { z } from "zod";
+import { getDb, type Db } from "@/db/client";
+import { getConfig, type AppConfig } from "./config";
+import { audit } from "./audit";
+import { giveAccountConsent } from "./consent";
+import { sendMail } from "./mail";
+import { hashPassword, verifyPassword } from "./password";
+
+export const PASSWORD_MIN = 10;
+export const PASSWORD_MAX = 128;
+
+/** Extra fields the sign-up form must send. */
+export const SignUpConsentSchema = z.object({
+  acceptTerms: z.literal(true),
+  acceptPrivacy: z.literal(true),
+});
+
+export function createAuth(db: Db, cfg: AppConfig) {
+  const options = {
+    appName: "Learners",
+    baseURL: cfg.appUrl,
+    secret: cfg.authSecret,
+    trustedOrigins: [cfg.appUrl],
+    database: prismaAdapter(db, { provider: "postgresql" }),
+    telemetry: { enabled: false },
+    advanced: {
+      database: { generateId: "uuid" },
+      cookiePrefix: "learners",
+      useSecureCookies: cfg.appUrl.startsWith("https://"),
+      // Always check that requests come from our own site (CSRF protection). The library turns
+      // this off under test runners by default; we keep it on so tests check the real thing.
+      disableOriginCheck: false,
+      disableCSRFCheck: false,
+    },
+    user: {
+      additionalFields: {
+        // Never accepted from the sign-up form: nobody can make themselves an admin.
+        role: { type: "string", required: false, defaultValue: "parent", input: false },
+      },
+    },
+    session: {
+      expiresIn: 60 * 60 * 24 * 7, // 7 days
+      updateAge: 60 * 60 * 24, // refreshed at most once a day
+    },
+    emailAndPassword: {
+      enabled: true,
+      requireEmailVerification: true,
+      autoSignIn: false,
+      minPasswordLength: PASSWORD_MIN,
+      maxPasswordLength: PASSWORD_MAX,
+      password: { hash: hashPassword, verify: verifyPassword },
+      revokeSessionsOnPasswordReset: true,
+      // Someone tried to register with an email that already has an account. The page shows
+      // the same "check your email" message either way, so it does not reveal who has an
+      // account; the real owner is told instead.
+      onExistingUserSignUp: async ({ user }) => {
+        await sendMail({
+          to: user.email,
+          subject: "Someone tried to create a Learners account with your email",
+          text:
+            "Someone (maybe you) tried to create a new Learners account with this email address.\n\n" +
+            "You already have an account, so nothing was changed. You can log in as usual.\n" +
+            "If this was not you, you can ignore this email.",
+        });
+      },
+    },
+    emailVerification: {
+      sendOnSignUp: true,
+      sendOnSignIn: true,
+      autoSignInAfterVerification: true,
+      expiresIn: 60 * 60, // 1 hour
+      sendVerificationEmail: async ({ user, url }) => {
+        await sendMail({
+          to: user.email,
+          subject: "Confirm your email for Learners",
+          text:
+            "Welcome to Learners.\n\nPlease confirm your email address by opening this link " +
+            `(it works for 1 hour):\n\n${url}\n\nIf you did not sign up, you can ignore this email.`,
+        });
+      },
+      afterEmailVerification: async (user) => {
+        await audit(db, {
+          action: "auth.email_verified",
+          actorType: "parent",
+          actorUserId: user.id,
+          targetType: "user",
+          targetId: user.id,
+        });
+      },
+    },
+    rateLimit: {
+      enabled: true,
+      storage: "database",
+      modelName: "rateLimit",
+      window: 60,
+      max: 60,
+      customRules: {
+        "/sign-in/email": { window: 60, max: 5 },
+        "/sign-up/email": { window: 60, max: 3 },
+        "/send-verification-email": { window: 60, max: 3 },
+      },
+    },
+    databaseHooks: {
+      user: {
+        create: {
+          // Data minimisation: we never store a name or picture for parents.
+          before: async (user) => ({ data: { ...user, name: "", image: null } }),
+          after: async (user) => {
+            await audit(db, {
+              action: "auth.signup",
+              actorType: "parent",
+              actorUserId: user.id,
+              targetType: "user",
+              targetId: user.id,
+            });
+            await giveAccountConsent(db, user.id);
+          },
+        },
+      },
+      session: {
+        create: {
+          // Data minimisation: do not keep IP address or browser details with the session.
+          before: async (session) => ({ data: { ...session, ipAddress: null, userAgent: null } }),
+          after: async (session) => {
+            await audit(db, {
+              action: "auth.login",
+              actorType: "parent",
+              actorUserId: session.userId,
+              targetType: "session",
+              targetId: session.id,
+            });
+          },
+        },
+      },
+    },
+    hooks: {
+      before: createAuthMiddleware(async (ctx) => {
+        if (ctx.path === "/sign-up/email") {
+          if (!SignUpConsentSchema.safeParse(ctx.body).success) {
+            throw new APIError("BAD_REQUEST", {
+              message: "You need to agree to the Terms and the Privacy Notice.",
+              code: "CONSENT_REQUIRED",
+            });
+          }
+          if (typeof ctx.body?.name === "string" && ctx.body.name !== "") {
+            throw new APIError("BAD_REQUEST", { message: "Name is not collected." });
+          }
+        }
+        if (ctx.path === "/sign-out") {
+          // Record who is logging out before the session is removed.
+          const session = await getSessionFromCtx(ctx).catch(() => null);
+          if (session) {
+            await audit(db, {
+              action: "auth.logout",
+              actorType: "parent",
+              actorUserId: session.user.id,
+              targetType: "session",
+              targetId: session.session.id,
+            });
+          }
+        }
+      }),
+      after: createAuthMiddleware(async (ctx) => {
+        if (ctx.path === "/sign-in/email") {
+          const returned = ctx.context.returned;
+          if (returned instanceof APIError) {
+            await audit(db, {
+              action: "auth.login_failed",
+              actorType: "anonymous",
+              metadata: { reason: String(returned.body?.code ?? returned.status) },
+            });
+          }
+        }
+      }),
+    },
+    plugins: [nextCookies()],
+  } satisfies BetterAuthOptions;
+
+  return betterAuth(options);
+}
+
+export type Auth = ReturnType<typeof createAuth>;
+
+const globalForAuth = globalThis as unknown as { learnersAuth?: Auth };
+
+export function getAuth(): Auth {
+  globalForAuth.learnersAuth ??= createAuth(getDb(), getConfig());
+  return globalForAuth.learnersAuth;
+}
