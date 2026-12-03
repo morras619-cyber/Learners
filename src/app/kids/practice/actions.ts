@@ -5,7 +5,7 @@ import { z } from "zod";
 import { getDb } from "@/db/client";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
-import { startPractice, submitAnswer, type AnswerResult } from "@/practice/session";
+import { startPractice, submitAnswer, tutorExample, type AnswerResult } from "@/practice/session";
 
 export async function startPracticeAction(topicId: string) {
   const { learner } = await requireChild();
@@ -29,4 +29,12 @@ export async function answerAction(input: z.infer<typeof AnswerInput>): Promise<
   if (!parsed.success) return { ok: false, reason: "not_found" };
   // submitAnswer checks the session belongs to THIS child.
   return submitAnswer(getDb(), learner.id, parsed.data);
+}
+
+/** "Show me how": a worked example like the current question (never the question itself). */
+export async function tutorExampleAction(sessionId: string) {
+  const { learner } = await requireChild();
+  if (typeof sessionId !== "string" || sessionId.length > 64) return null;
+  // tutorExample checks the session belongs to THIS child.
+  return tutorExample(getDb(), learner.id, sessionId);
 }

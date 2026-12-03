@@ -20,6 +20,9 @@ import { computeMastery, RECENT_WINDOW } from "./mastery";
 import { formatNumber, parseWholeNumber, shuffle, type Rng } from "./numbers";
 import { nextLevel, questionAtLevel, toLevel, TOP_LEVEL, LEVELS, type Level } from "./levels";
 import type { Visual } from "./visuals";
+import type { Facts } from "./templates";
+import { explain, type Step } from "./tutor";
+import { en } from "@/i18n/en";
 import { awardXp, XP_SESSION_COMPLETED, XP_WEAK_TOPIC_IMPROVED } from "./xp";
 
 export const SESSION_LENGTH = 10;
@@ -32,6 +35,8 @@ type Variant = {
   answer: string; // the number as digits, or the right choice
   workedStep: string;
   visual?: Visual;
+  /** The numbers behind the question, for the tutor. Server only, like the answer. */
+  facts?: Facts;
 };
 
 /**
@@ -55,6 +60,8 @@ type Plan = {
   improvedObjectiveIds: string[];
   /** The child's current level during this session. */
   level?: LevelState;
+  /** The child has never practised this topic: the tutor shows an example first. */
+  firstTime?: boolean;
 };
 
 /** The question the child gets for this slot. */
@@ -133,6 +140,7 @@ export async function startPractice(
           answer: g.type === "numeric" ? String(g.answer) : g.answer,
           workedStep: g.workedStep,
           visual: g.visual,
+          facts: g.facts,
         };
       });
       items.push({
@@ -155,6 +163,7 @@ export async function startPractice(
     showsDraft,
     improvedObjectiveIds: [],
     level: { level: startLevel, streak: 0 },
+    firstTime: remembered.length === 0,
   };
   const session = await db.practiceSession.create({
     data: {
@@ -196,6 +205,8 @@ export async function practiceView(db: Db, learnerId: string, sessionId: string)
     completed: !!s.completedAt,
     correctCount: s.correctCount,
     xpEarned: s.xpEntries.reduce((n, x) => n + x.amount, 0),
+    /** Open the tutor's example straight away (first question on a new topic). */
+    startWithTutor: index === 0 && !!plan.firstTime && !!item?.facts,
     current: item
       ? {
           type: item.type,
@@ -214,6 +225,8 @@ export type AnswerResult =
       correct: boolean;
       correctAnswer: string;
       workedStep: string;
+      /** The tutor's step-by-step explanation of THIS question (shown after answering). */
+      tutor: Step[] | null;
       finished: boolean;
       /** The child moved up a level on this objective (time to celebrate). */
       levelUp: boolean;
@@ -373,6 +386,7 @@ export async function submitAnswer(
       correct,
       correctAnswer: item.type === "numeric" ? formatNumber(Number(item.answer)) : item.answer,
       workedStep: item.workedStep,
+      tutor: item.facts ? explain(item.facts, en).steps : null,
       finished,
       levelUp,
       xp,
@@ -396,6 +410,42 @@ export async function scriptedAnswer(db: Db, sessionId: string, index: number, r
   if (item.type === "numeric") return right ? item.answer : String(Number(item.answer) + 1);
   const k = item.choices!.indexOf(item.answer);
   return String(right ? k : (k + 1) % item.choices!.length);
+}
+
+/**
+ * "Show me how" before answering: the tutor works through a SIMILAR question with different
+ * numbers (same kind, same level), so the child's own answer is not given away.
+ */
+export async function tutorExample(
+  db: Db,
+  learnerId: string,
+  sessionId: string,
+  rng: Rng = Math.random,
+): Promise<{ prompt: string; steps: Step[] } | null> {
+  const s = await ownSession(db, learnerId, sessionId);
+  if (!s || s.completedAt) return null;
+  const slot = readPlan(s.plan).items[s._count.attempts];
+  if (!slot?.variants) return null;
+  const question = await db.question.findUnique({
+    where: { id: slot.questionId },
+    select: { templateKey: true, params: true },
+  });
+  if (!question?.templateKey) return null;
+  const level = slot.level ?? 1;
+  const current = served(slot);
+  for (let tries = 0; tries < 40; tries++) {
+    const g = questionAtLevel(question.templateKey, question.params, level, rng);
+    // Never explain the child's own question or reach its answer. Try first for an example
+    // whose answer is not one of the child's choices either (small levels may not have one).
+    const exampleAnswer = g.type === "numeric" ? String(g.answer) : g.answer;
+    const giveaway =
+      exampleAnswer === current.answer ||
+      (tries < 30 && (current.choices?.includes(exampleAnswer) ?? false)) ||
+      (g.prompt === current.prompt && current.type === "numeric");
+    if (giveaway) continue;
+    return { prompt: g.prompt, steps: explain(g.facts, en).steps };
+  }
+  return null;
 }
 
 export async function totalXp(db: Db, learnerId: string) {

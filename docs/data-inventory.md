@@ -73,7 +73,8 @@ free-text answers.
 Notes:
 
 - `practice_sessions.plan` holds the 10 questions made for that session (the question text,
-  choices, correct answer and worked step). It is generated from templates and contains no
+  choices, correct answer, worked step and the numbers the tutor uses to explain it). It is
+  generated from templates and contains no
   personal information; it is kept so answers can be marked on the server and shown to the
   parent later. The correct answers are never sent to the child's browser before they answer.
 - `attempts.answerGiven` is a number or the choice tapped. Children cannot type free text

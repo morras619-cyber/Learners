@@ -151,6 +151,23 @@ something to see.
 - **Dress-up**: XP unlocks hats and backgrounds at milestones (`src/lib/outfits.ts`). Nothing
   is spent, so nothing can be lost.
 
+## The tutor (Stage 9)
+
+- A teacher character (🧑🏾‍🏫) explains, one small step at a time, mostly with pictures:
+  number lines with jumps, dots, place value charts, area models and fraction bars. The
+  child's animal watches and cheers at the end. No voice yet; the child taps "Next".
+- **"Show me how"** (before answering) works through a similar question with different
+  numbers, so the child's answer is not given away. **After a mistake** the teacher walks
+  through the child's own question; after a right answer, "See the smart way".
+- The first time a child practises a topic, the tutor opens with an example.
+- The methods are the ATP's calculation techniques (breaking numbers up, number lines,
+  doubling and halving, rounding and compensating, inverse operations to check,
+  estimation). Explanations for ideas the ATP gives no technique for are marked
+  "our explanation" for a teacher to review. Every number is worked out by code, and a test
+  checks every sum the tutor shows (`src/practice/tutor.ts`, `tutor.test.ts`).
+- All tutor words are in `src/i18n/en.ts`, ready for an Afrikaans version. Admins see what
+  the tutor says for each question at `/admin`.
+
 ## Before launch (launch items)
 
 - **Delete my account**: on the account page. The parent types their password and ticks a box;
@@ -201,5 +218,7 @@ that is already in the database.
 6. Parent dashboard - **done**
 7. Privacy features and hardening - **done**
 8. More fun practice (levels, pictures, animal buddy, dress-up) - **done**
+9. The tutor (visual step-by-step explanations) - **done**
+10. Afrikaans (per child; parent screens) - next
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

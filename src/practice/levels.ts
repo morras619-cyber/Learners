@@ -110,6 +110,7 @@ export function asTapChoices(q: GeneratedQuestion, rng: Rng): GeneratedQuestion 
     answer: formatNumber(a),
     workedStep: q.workedStep,
     visual: q.visual,
+    facts: q.facts,
   };
 }
 

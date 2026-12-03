@@ -4,9 +4,12 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Buddy, StarBurst, type BuddyMood } from "@/components/kids/Buddy";
 import { playLevelUp, playRight, playTryAgain } from "@/components/kids/sounds";
+import { Tutor } from "@/components/kids/Tutor";
+import { en } from "@/i18n/en";
 import type { AnswerResult } from "@/practice/session";
+import type { Step } from "@/practice/tutor";
 import type { Visual as VisualData } from "@/practice/visuals";
-import { answerAction } from "../actions";
+import { answerAction, tutorExampleAction } from "../actions";
 import { Visual } from "./Visual";
 
 type Props = {
@@ -19,7 +22,11 @@ type Props = {
   visual: VisualData | null;
   level: number | null;
   buddy: { avatarKey: string; hat: string | null; background: string | null };
+  /** Open the tutor's example straight away (first question on a new topic). */
+  startWithTutor?: boolean;
 };
+
+type Lesson = { heading: string; prompt: string; steps: Step[] };
 
 type Feedback = Extract<AnswerResult, { ok: true }>;
 
@@ -56,7 +63,10 @@ function NumberPad({ onKey }: { onKey: (key: string) => void }) {
 }
 
 export function QuestionCard(props: Props) {
-  const { sessionId, index, total, type, prompt, choices, visual, level, buddy } = props;
+  const { sessionId, index, total, type, prompt, choices, visual, level, buddy, startWithTutor } =
+    props;
+  const [lesson, setLesson] = useState<Lesson | null>(null);
+  const [loadingLesson, startLoadingLesson] = useTransition();
   const router = useRouter();
   const [typed, setTyped] = useState("");
   const [message, setMessage] = useState<string | null>(null);
@@ -67,6 +77,27 @@ export function QuestionCard(props: Props) {
   useEffect(() => {
     shownAt.current = performance.now();
   }, []);
+
+  /** "Show me how": the tutor works through a similar example (not this question). */
+  function showExample() {
+    startLoadingLesson(async () => {
+      const ex = await tutorExampleAction(sessionId);
+      if (ex) setLesson({ heading: en.tutorUi.example, prompt: ex.prompt, steps: ex.steps });
+    });
+  }
+  const opened = useRef(false);
+  useEffect(() => {
+    if (startWithTutor && !opened.current) {
+      opened.current = true;
+      showExample();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only once, when the question appears
+  }, [startWithTutor]);
+
+  /** After answering: the tutor works through THIS question. */
+  function showOwn(f: Feedback) {
+    if (f.tutor) setLesson({ heading: en.tutorUi.yourQuestion, prompt, steps: f.tutor });
+  }
 
   const mood: BuddyMood = !feedback ? "idle" : feedback.correct ? "happy" : "thinking";
 
@@ -85,6 +116,8 @@ export function QuestionCard(props: Props) {
         if (r.levelUp) playLevelUp();
         else if (r.correct) playRight();
         else playTryAgain();
+        // After a mistake the teacher shows how to work it out, after a moment to see the answer.
+        if (!r.correct && r.tutor) window.setTimeout(() => showOwn(r), 1200);
       } else if (r.reason === "not_a_number") setMessage("Please type a number.");
       else router.refresh(); // already answered (e.g. another tap) - show the current question
     });
@@ -132,6 +165,17 @@ export function QuestionCard(props: Props) {
       </p>
 
       {visual && <Visual visual={visual} />}
+
+      {!feedback && (
+        <button
+          type="button"
+          onClick={showExample}
+          disabled={loadingLesson}
+          className="flex min-h-12 items-center gap-2 rounded-full border-4 border-violet-300 bg-violet-50 px-4 text-xl font-bold text-violet-900 disabled:opacity-60"
+        >
+          <span aria-hidden>🧑🏾‍🏫</span> {en.tutorUi.showMeHow}
+        </button>
+      )}
 
       {!feedback && type === "numeric" && (
         <form
@@ -211,15 +255,35 @@ export function QuestionCard(props: Props) {
             </p>
             <p className="mt-2">{feedback.workedStep}</p>
           </div>
+          {feedback.tutor && (
+            <button
+              type="button"
+              onClick={() => showOwn(feedback)}
+              className="flex min-h-14 items-center justify-center gap-2 rounded-2xl border-4 border-violet-300 bg-violet-50 text-xl font-bold text-violet-900"
+            >
+              <span aria-hidden>🧑🏾‍🏫</span>{" "}
+              {feedback.correct ? en.tutorUi.smartWay : en.tutorUi.showAgain}
+            </button>
+          )}
           <button
             type="button"
-            autoFocus
+            autoFocus={!lesson}
             onClick={() => router.refresh()}
             className="min-h-16 rounded-2xl bg-blue-700 text-2xl font-bold text-white"
           >
             {feedback.finished ? "See my results" : "Next"}
           </button>
         </div>
+      )}
+
+      {lesson && (
+        <Tutor
+          heading={lesson.heading}
+          prompt={lesson.prompt}
+          steps={lesson.steps}
+          buddy={buddy}
+          onClose={() => setLesson(null)}
+        />
       )}
     </div>
   );

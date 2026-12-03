@@ -2,6 +2,8 @@ import type { ContentStatus, Prisma } from "@/generated/prisma/client";
 import { seededRng } from "@/practice/numbers";
 import { LEVELS, paramsForLevel, questionAtLevel } from "@/practice/levels";
 import { TEMPLATES, isTemplateKey } from "@/practice/templates";
+import { explain } from "@/practice/tutor";
+import { en } from "@/i18n/en";
 import { StatusBadge } from "../../StatusBadge";
 import { StatusButtons } from "../../StatusButtons";
 
@@ -70,6 +72,7 @@ export function QuestionReview({
           ))}
         </ol>
       </details>
+      {examples.length > 0 && <TutorReview q={examples[examples.length - 1].q} />}
       <StatusButtons
         type="question"
         id={question.id}
@@ -77,5 +80,27 @@ export function QuestionReview({
         label={`question ${key} for ${objectiveCode}`}
       />
     </div>
+  );
+}
+
+/** What the tutor tells a child about the level 3 example, for a teacher to check. */
+function TutorReview({ q }: { q: ReturnType<typeof questionAtLevel> }) {
+  const lesson = explain(q.facts, en);
+  return (
+    <details>
+      <summary className="min-h-12 cursor-pointer py-3 font-semibold">
+        What the tutor shows for the level 3 example
+      </summary>
+      <p>
+        <strong>Method:</strong> {lesson.method}
+      </p>
+      <ol className="list-decimal pl-6">
+        {lesson.steps.map((s, i) => (
+          <li key={i}>
+            {s.say} <span className="text-zinc-600">(picture: {s.scene.kind})</span>
+          </li>
+        ))}
+      </ol>
+    </details>
   );
 }

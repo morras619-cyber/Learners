@@ -54,6 +54,22 @@ at level 2 where the ATP asks for 4-digit; the lower part of the range for small
 7d. Pictures: dots for small multiplication and division let children count the answer. Is
 that the right help, or should dots only appear after a wrong answer?
 
+### The tutor (open question 21)
+
+The admin page shows, for each question, the method the tutor uses and every step it says.
+
+7e. Times tables use these tips, in this order: × 1, × 10, × 2 (double), × 9 (× 10 then take
+one away), × 5 (half of × 10), × 4 (double double); otherwise break the number up (for
+example 7 × 8 as 7 × 5 + 7 × 3). Right tips, right order for Grade 4?
+7f. Subtraction is shown by counting up on a number line from the smaller number (to the next
+ten, hundred, thousand, then the rest), then checked by adding. Is this the method your
+learners are taught, or should column subtraction be shown?
+7g. Adding breaks both numbers into place value parts, adds each place, then checks with an
+estimate. Good?
+7h. Rounding, comparing, odd and even, place value and fractions use our own explanations
+(the ATP lists no technique for them). Please check the wording of each.
+7i. Is "units" right, or should the tutor say "ones"?
+
 ## 3. Progress labels shown to parents (open questions 8 and 10)
 
 8. "Strong" now also needs the child to be working at level 3 (ATP numbers). A topic is

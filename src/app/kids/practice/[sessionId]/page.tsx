@@ -43,6 +43,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           visual={view.current.visual}
           level={view.current.level}
           buddy={buddy}
+          startWithTutor={view.startWithTutor}
         />
       ) : (
         <>

@@ -109,6 +109,13 @@ test("children's pages", async ({ page }) => {
   await check(page, "topic");
   await bigTargets(page, "topic");
   await page.getByRole("button", { name: "Start practice" }).click();
+  // A first practice on a topic opens with the tutor's example.
+  const tutor = page.getByRole("dialog", { name: "Let's learn!" });
+  await expect(tutor).toBeVisible();
+  await check(page, "tutor");
+  await bigTargets(page, "tutor");
+  await tutor.getByRole("button", { name: "Close" }).click();
+  await expect(tutor).toBeHidden();
   await expect(page.getByText("Question 1 of 10").filter({ visible: true })).toBeVisible();
   await check(page, "question");
   await bigTargets(page, "question");
@@ -120,6 +127,10 @@ test("children's pages", async ({ page }) => {
     await page.getByTestId("choices").filter({ visible: true }).getByRole("button").first().click();
   }
   await expect(page.getByRole("status").filter({ visible: true })).toBeVisible();
+  // After a wrong answer the tutor opens by itself a moment later: close it to check feedback.
+  await page.waitForTimeout(1500);
+  if (await tutor.isVisible()) await tutor.getByRole("button", { name: "Close" }).click();
+  await expect(tutor).toBeHidden();
   await check(page, "feedback");
   await bigTargets(page, "feedback");
 

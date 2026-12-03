@@ -10,16 +10,31 @@ import { z } from "zod";
 import { formatNumber as f, pick, randomInt, shuffle, type Rng } from "./numbers";
 import { DOTS_LIMIT, type Visual } from "./visuals";
 
+/**
+ * The numbers behind a question, so the tutor (tutor.ts) can show how to work it out. Kept on
+ * the server with the answer; never sent to the child's screen before they answer.
+ */
+export type Facts =
+  | { kind: "count-on"; seq: number[]; step: number; forwards: boolean }
+  | { kind: "compare-numbers"; a: number; b: number; bigger: boolean }
+  | { kind: "odd-even"; n: number }
+  | { kind: "place-value"; n: number; digit: number; place: number }
+  | { kind: "round-off"; n: number; unit: number; below: number; above: number }
+  | { kind: "missing-addend"; a: number; total: number }
+  | { kind: "add-zero"; n: number; zeroFirst: boolean }
+  | { kind: "add"; a: number; b: number }
+  | { kind: "subtract"; a: number; b: number }
+  | { kind: "multiply"; a: number; b: number }
+  | { kind: "multiple-of"; d: number; answer: number }
+  | { kind: "factor-of"; n: number; answer: number }
+  | { kind: "divide"; n: number; d: number; q: number }
+  | { kind: "add-fractions"; a: number; b: number; d: number };
+
+type Common = { prompt: string; workedStep: string; visual?: Visual; facts: Facts };
+
 export type GeneratedQuestion =
-  | { type: "numeric"; prompt: string; answer: number; workedStep: string; visual?: Visual }
-  | {
-      type: "multiple_choice";
-      prompt: string;
-      choices: string[];
-      answer: string; // one of choices
-      workedStep: string;
-      visual?: Visual;
-    };
+  | ({ type: "numeric"; answer: number } & Common)
+  | ({ type: "multiple_choice"; choices: string[]; answer: string /* one of choices */ } & Common);
 
 type Template<P extends z.ZodType> = {
   type: "numeric" | "multiple_choice";
@@ -67,6 +82,7 @@ export const TEMPLATES = {
           .join(", ")}, ___`,
         answer,
         visual: { kind: "numberLine", numbers: [...seq.slice(0, 3), null], step, forwards },
+        facts: { kind: "count-on", seq, step, forwards },
         workedStep: `Each number is ${step} ${forwards ? "more" : "less"} than the one before: ${f(seq[2])} ${forwards ? "+" : "−"} ${step} = ${f(answer)}.`,
       };
     },
@@ -105,6 +121,7 @@ export const TEMPLATES = {
         answer: f(answer),
         workedStep: why,
         visual: { kind: "placeValue", numbers: [a, b] },
+        facts: { kind: "compare-numbers", a, b, bigger },
       };
     },
   }),
@@ -126,6 +143,7 @@ export const TEMPLATES = {
           n <= 30
             ? { kind: "pairs", count: n }
             : { kind: "placeValue", numbers: [n], highlightPlace: 0 },
+        facts: { kind: "odd-even", n },
         workedStep: `Look at the last digit: ${last}. Numbers ending in 0, 2, 4, 6 or 8 are even; numbers ending in 1, 3, 5, 7 or 9 are odd. So ${f(n)} is ${answer.toLowerCase()}.`,
       };
     },
@@ -151,6 +169,7 @@ export const TEMPLATES = {
           prompt: `What is the value of the digit ${d} in ${f(n)}?`,
           answer: value,
           visual: { kind: "placeValue", numbers: [n], highlightPlace: place },
+          facts: { kind: "place-value", n, digit: Number(d), place },
           workedStep: `The ${d} is in the ${PLACE_NAMES[place]} place, so its value is ${d} × ${f(10 ** place)} = ${f(value)}.`,
         };
       }
@@ -178,6 +197,7 @@ export const TEMPLATES = {
         prompt: `Round ${f(n)} off to the nearest ${f(unit)}.`,
         answer,
         visual: { kind: "roundLine", below, above, value: n },
+        facts: { kind: "round-off", n, unit, below, above },
         workedStep:
           n % unit === 0
             ? `${f(n)} is already a multiple of ${f(unit)}, so it stays ${f(n)}.`
@@ -201,6 +221,7 @@ export const TEMPLATES = {
         prompt: `What number goes in the box?\n${f(a)} + □ = ${f(total)}`,
         answer,
         visual: { kind: "barModel", part: a, total },
+        facts: { kind: "missing-addend", a, total },
         workedStep: `${f(total)} − ${f(a)} = ${f(answer)}. Check: ${f(a)} + ${f(answer)} = ${f(total)}.`,
       };
     },
@@ -218,6 +239,7 @@ export const TEMPLATES = {
         prompt: `${zeroFirst ? `0 + ${f(n)}` : `${f(n)} + 0`} = □`,
         answer: n,
         workedStep: `Adding 0 does not change a number, so the answer is ${f(n)}.`,
+        facts: { kind: "add-zero", n, zeroFirst },
       };
     },
   }),
@@ -240,6 +262,7 @@ export const TEMPLATES = {
         prompt: `${f(a)} + ${f(b)} = □`,
         answer,
         visual: { kind: "columns", a, b, op: "+" },
+        facts: { kind: "add", a, b },
         workedStep: `Break the numbers up by place value and add each part: ${parts
           .map(f)
           .join(" + ")} = ${f(answer)}.`,
@@ -262,6 +285,7 @@ export const TEMPLATES = {
         prompt: `${f(a)} − ${f(b)} = □`,
         answer,
         visual: { kind: "columns", a, b, op: "−" },
+        facts: { kind: "subtract", a, b },
         workedStep: `${f(a)} − ${f(b)} = ${f(answer)}. Check with addition: ${f(b)} + ${f(answer)} = ${f(a)}.`,
       };
     },
@@ -295,6 +319,7 @@ export const TEMPLATES = {
         answer,
         workedStep,
         visual: answer <= DOTS_LIMIT ? { kind: "dots", rows: a, cols: b } : undefined,
+        facts: { kind: "multiply", a, b },
       };
     },
   }),
@@ -317,6 +342,7 @@ export const TEMPLATES = {
         choices: choicesWith(rng, f(answer), wrong.map(f)),
         answer: f(answer),
         workedStep: `${f(answer)} ÷ ${d} = ${f(answer / d)} with nothing left over, so ${f(answer)} is a multiple of ${d}.`,
+        facts: { kind: "multiple-of", d, answer },
       };
     },
   }),
@@ -338,6 +364,7 @@ export const TEMPLATES = {
         choices: choicesWith(rng, f(answer), nonFactors.map(f)),
         answer: f(answer),
         workedStep: `${f(n)} ÷ ${f(answer)} = ${f(n / answer)} with nothing left over, so ${f(answer)} is a factor of ${f(n)}.`,
+        facts: { kind: "factor-of", n, answer },
       };
     },
   }),
@@ -359,6 +386,7 @@ export const TEMPLATES = {
           prompt: `${f(n)} ÷ ${d} = □`,
           answer: q,
           visual: n <= DOTS_LIMIT ? { kind: "dots", rows: q, cols: d } : undefined,
+          facts: { kind: "divide", n, d, q },
           workedStep: `${f(n)} ÷ ${d} = ${f(q)}. Check with multiplication: ${d} × ${f(q)} = ${f(n)}.`,
         };
       }
@@ -389,6 +417,7 @@ export const TEMPLATES = {
         choices: choicesWith(rng, answer, wrong),
         answer,
         visual: { kind: "fractionBars", a, b, d },
+        facts: { kind: "add-fractions", a, b, d },
         workedStep: `The denominators (bottom numbers) are the same, so keep ${d} and add the numerators (top numbers): ${a} + ${b} = ${sum}. Answer: ${answer}.`,
       };
     },

@@ -72,8 +72,31 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
     page.getByText("Prototype - content not yet teacher-reviewed").filter({ visible: true }),
   ).toBeVisible();
 
+  // First time on this topic: the teacher opens with a worked example, step by step.
+  const tutor = page.getByRole("dialog", { name: "Let's learn!" });
+  await expect(tutor).toBeVisible();
+  await expect(tutor).toContainText("An example:");
+  await expect(tutor.getByTestId("tutor-step")).toHaveText(/^Step 1 of \d+$/);
+  const firstSay = await tutor.getByTestId("tutor-says").innerText();
+  await tutor.getByRole("button", { name: /Next/ }).click();
+  await expect(tutor.getByTestId("tutor-step")).toHaveText(/^Step 2 of \d+$/);
+  await expect(tutor.getByTestId("tutor-says")).not.toHaveText(firstSay);
+  while (!(await tutor.getByRole("button", { name: "I'm ready!" }).isVisible())) {
+    await tutor.getByRole("button", { name: /Next/ }).click();
+  }
+  await tutor.getByRole("button", { name: "I'm ready!" }).click();
+  await expect(tutor).toBeHidden();
+
   // A new child starts on level 1: answers are tapped, not typed.
   await expect(page.getByLabel("Level 1 of 3").filter({ visible: true })).toBeVisible();
+
+  // "Show me how" explains a similar question with different numbers (checked in session.db.test).
+  await page.getByRole("button", { name: "Show me how" }).click();
+  await expect(tutor).toBeVisible();
+  await expect(tutor).toContainText("An example:");
+  await tutor.getByRole("button", { name: "Close" }).click();
+  await expect(tutor).toBeHidden();
+
   let checkedNotANumber = false;
   let typedAnswers = 0;
   for (let i = 0; i < 10; i++) {
@@ -101,7 +124,19 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
     }
     const result = page.locator("[data-result]").filter({ visible: true });
     await expect(result).toHaveAttribute("data-result", i === 0 ? "wrong" : "right");
-    if (i === 0) await expect(result).toContainText("The answer is");
+    if (i === 0) {
+      await expect(result).toContainText("The answer is");
+      // After a mistake the teacher walks through the child's own question.
+      await expect(tutor).toBeVisible();
+      await expect(tutor).toContainText(`Your question: ${prompt}`);
+      await page.keyboard.press("Escape");
+      await expect(tutor).toBeHidden();
+    }
+    if (i === 1) {
+      await page.getByRole("button", { name: "See the smart way" }).click();
+      await expect(tutor).toContainText("Your question:");
+      await tutor.getByRole("button", { name: "Close" }).click();
+    }
     await page
       .getByRole("button", { name: i === 9 ? "See my results" : "Next" })
       .filter({ visible: true })

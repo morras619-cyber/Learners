@@ -5,7 +5,14 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { seededRng } from "./numbers";
-import { practiceView, SESSION_LENGTH, startPractice, submitAnswer, totalXp } from "./session";
+import {
+  practiceView,
+  SESSION_LENGTH,
+  startPractice,
+  submitAnswer,
+  totalXp,
+  tutorExample,
+} from "./session";
 import { XP_DAILY_CAP, XP_SESSION_COMPLETED } from "./xp";
 
 const db = testDb();
@@ -337,6 +344,70 @@ describe("difficulty levels: start small, climb", () => {
     for (let k = 0; k < 2; k++) await playSession(child.id, topicId, () => true);
     m = await db.mastery.findFirstOrThrow({ where: { learnerProfileId: child.id } });
     expect(m).toMatchObject({ difficultyLevel: 3, level: "strong" });
+  });
+});
+
+describe("the tutor", () => {
+  it("opens with an example the first time a child practises a topic, not after", async () => {
+    const child = await makeChild();
+    const learner = { id: child.id, gradeNumber: 4 };
+    const first = (await startPractice(db, learner, multiplicationId, DRAFTS))!;
+    expect((await practiceView(db, child.id, first))!.startWithTutor).toBe(true);
+    await submitAnswer(db, child.id, {
+      sessionId: first,
+      index: 0,
+      answer: answerFor((await plan(first))[0], true),
+    });
+    expect((await practiceView(db, child.id, first))!.startWithTutor).toBe(false);
+    const second = (await startPractice(db, learner, multiplicationId, DRAFTS))!;
+    expect((await practiceView(db, child.id, second))!.startWithTutor).toBe(false);
+  });
+
+  it("explains the child's own question after they answer", async () => {
+    const child = await makeChild();
+    const id = (await startPractice(
+      db,
+      { id: child.id, gradeNumber: 4 },
+      multiplicationId,
+      DRAFTS,
+    ))!;
+    const r = await submitAnswer(db, child.id, {
+      sessionId: id,
+      index: 0,
+      answer: answerFor((await plan(id))[0], false),
+    });
+    expect(r.ok && r.tutor && r.tutor.length).toBeGreaterThan(0);
+  });
+
+  it("'Show me how' explains a different question at the same level", async () => {
+    const child = await makeChild();
+    const id = (await startPractice(
+      db,
+      { id: child.id, gradeNumber: 4 },
+      multiplicationId,
+      DRAFTS,
+    ))!;
+    const current = (await plan(id))[0];
+    const rng = seededRng(5);
+    for (let i = 0; i < 30; i++) {
+      const ex = (await tutorExample(db, child.id, id, rng))!;
+      expect(ex.steps.length).toBeGreaterThan(0);
+      if (current.type === "numeric")
+        expect(ex.prompt).not.toBe((current as { prompt?: string }).prompt);
+    }
+  });
+
+  it("another child cannot get an example from someone else's session", async () => {
+    const owner = await makeChild(4, "Lindi");
+    const other = await makeChild(4, "Kabelo");
+    const id = (await startPractice(
+      db,
+      { id: owner.id, gradeNumber: 4 },
+      multiplicationId,
+      DRAFTS,
+    ))!;
+    expect(await tutorExample(db, other.id, id)).toBeNull();
+    expect(await tutorExample(db, owner.id, "not-a-uuid")).toBeNull();
   });
 });
 
