@@ -59,6 +59,13 @@ an API; this Next.js version differs from older ones (e.g. `proxy.ts` replaces m
 - Rewards: XP only, small daily cap, cosmetic only. No purchasable currency, loot boxes, or
   loss-based streaks.
 
+## South Africa first
+
+- Real users are South African. Before any real family data exists, the live app and database
+  must run on South African hosting. Until then only made-up data may be used on hosted links.
+- Keep the code portable: plain PostgreSQL and standard Next.js, no provider-only features.
+- Keep pages light: many families pay for mobile data.
+
 ## Flag, don't decide
 
 Uncertain CAPS wording or pacing; anything needing a lawyer (consent, retention, children's
