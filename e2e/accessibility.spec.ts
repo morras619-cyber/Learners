@@ -117,11 +117,16 @@ test("children's pages", async ({ page }) => {
     await box.fill("1");
     await page.getByRole("button", { name: "Check" }).click();
   } else {
-    await page.locator("div.grid button").filter({ visible: true }).first().click();
+    await page.getByTestId("choices").filter({ visible: true }).getByRole("button").first().click();
   }
   await expect(page.getByRole("status").filter({ visible: true })).toBeVisible();
   await check(page, "feedback");
   await bigTargets(page, "feedback");
+
+  await page.goto("/kids/dress-up");
+  await expect(page.getByRole("heading", { name: /Dress up your/ })).toBeVisible();
+  await check(page, "dress-up");
+  await bigTargets(page, "dress-up");
 });
 
 test("admin pages", async ({ page }) => {

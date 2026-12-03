@@ -58,4 +58,10 @@ describe("mastery is cautious", () => {
       "getting_started",
     );
   });
+
+  it("is never 'Strong' while the child is on an easier level", () => {
+    const input = { attempts: 10, sessions: 2, recent: Array(10).fill(true) };
+    expect(computeMastery(input).level).toBe("strong");
+    expect(computeMastery({ ...input, atTopLevel: false }).level).toBe("building_confidence");
+  });
 });

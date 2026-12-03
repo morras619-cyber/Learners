@@ -3,6 +3,10 @@
  *
  * - The questions (and their correct answers) are generated when the session starts and kept
  *   on the server. The child's device only ever receives the question, never the answer.
+ * - Each question is made at all 3 difficulty levels; the child gets the one for their current
+ *   level, which goes up after 2 right in a row and down after a mistake (see levels.ts). The
+ *   session starts at the lowest level the child has reached on the topic's objectives, and
+ *   each objective remembers the level it was last answered at.
  * - Each question can be answered once, in order.
  * - Every answer is stored, mastery is updated, and XP is given when the session is finished.
  * - Every function checks that the session belongs to the signed-in child.
@@ -14,23 +18,50 @@ import { visibleStatuses } from "@/curriculum/status";
 import { Prisma } from "@/generated/prisma/client";
 import { computeMastery, RECENT_WINDOW } from "./mastery";
 import { formatNumber, parseWholeNumber, shuffle, type Rng } from "./numbers";
-import { generateQuestion } from "./templates";
+import { nextLevel, questionAtLevel, toLevel, TOP_LEVEL, LEVELS, type Level } from "./levels";
+import type { Visual } from "./visuals";
 import { awardXp, XP_SESSION_COMPLETED, XP_WEAK_TOPIC_IMPROVED } from "./xp";
 
 export const SESSION_LENGTH = 10;
 
-type PlanItem = {
-  questionId: string;
-  objectiveId: string;
-  templateKey: string;
+/** One question as the child sees it, plus its answer (kept on the server). */
+type Variant = {
   type: "numeric" | "multiple_choice";
   prompt: string;
   choices?: string[];
   answer: string; // the number as digits, or the right choice
   workedStep: string;
+  visual?: Visual;
 };
 
-type Plan = { items: PlanItem[]; showsDraft: boolean; improvedObjectiveIds: string[] };
+/**
+ * One question slot. Newer sessions keep the question at every level (`variants`) and the
+ * level served (`level`, set when the question comes up). Sessions started before levels
+ * existed keep a single question in the item itself.
+ */
+type PlanItem = {
+  questionId: string;
+  objectiveId: string;
+  templateKey: string;
+  variants?: Variant[];
+  level?: Level;
+} & Partial<Variant>;
+
+type LevelState = { level: Level; streak: number };
+
+type Plan = {
+  items: PlanItem[];
+  showsDraft: boolean;
+  improvedObjectiveIds: string[];
+  /** The child's current level during this session. */
+  level?: LevelState;
+};
+
+/** The question the child gets for this slot. */
+function served(item: PlanItem): Variant {
+  if (item.variants) return item.variants[(item.level ?? 1) - 1];
+  return item as Variant;
+}
 
 type Learner = { id: string; gradeNumber: number };
 
@@ -77,31 +108,54 @@ export async function startPractice(
   const questions = await practiceQuestions(db, learner, topicId, opts.allowDraftContent);
   if (questions.length === 0) return null;
 
+  // Where this child is on each objective (new objectives start at level 1).
+  const remembered = await db.mastery.findMany({
+    where: {
+      learnerProfileId: learner.id,
+      objectiveId: { in: questions.map((q) => q.objectiveId) },
+    },
+    select: { objectiveId: true, difficultyLevel: true },
+  });
+  const reached = new Map(remembered.map((m) => [m.objectiveId, toLevel(m.difficultyLevel)]));
+  const startLevel = Math.min(...questions.map((q) => reached.get(q.objectiveId) ?? 1)) as Level;
+
   // Spread the 10 questions evenly over the available templates, in a random order.
   const items: PlanItem[] = [];
   while (items.length < SESSION_LENGTH) {
     for (const q of shuffle(rng, questions)) {
       if (items.length === SESSION_LENGTH) break;
-      const g = generateQuestion(q.templateKey!, q.params, rng);
+      const variants = LEVELS.map((level): Variant => {
+        const g = questionAtLevel(q.templateKey!, q.params, level, rng);
+        return {
+          type: g.type,
+          prompt: g.prompt,
+          choices: g.type === "multiple_choice" ? g.choices : undefined,
+          answer: g.type === "numeric" ? String(g.answer) : g.answer,
+          workedStep: g.workedStep,
+          visual: g.visual,
+        };
+      });
       items.push({
         questionId: q.id,
         objectiveId: q.objectiveId,
         templateKey: q.templateKey!,
-        type: g.type,
-        prompt: g.prompt,
-        choices: g.type === "multiple_choice" ? g.choices : undefined,
-        answer: g.type === "numeric" ? String(g.answer) : g.answer,
-        workedStep: g.workedStep,
+        variants,
       });
     }
   }
+  items[0].level = startLevel;
   const showsDraft = questions.some(
     (q) =>
       q.status !== "approved" ||
       q.objective.status !== "approved" ||
       q.objective.topic.status !== "approved",
   );
-  const plan: Plan = { items, showsDraft, improvedObjectiveIds: [] };
+  const plan: Plan = {
+    items,
+    showsDraft,
+    improvedObjectiveIds: [],
+    level: { level: startLevel, streak: 0 },
+  };
   const session = await db.practiceSession.create({
     data: {
       learnerProfileId: learner.id,
@@ -131,7 +185,8 @@ export async function practiceView(db: Db, learnerId: string, sessionId: string)
   if (!s) return null;
   const plan = readPlan(s.plan);
   const index = s._count.attempts;
-  const item = s.completedAt ? undefined : plan.items[index];
+  const slot = s.completedAt ? undefined : plan.items[index];
+  const item = slot && served(slot);
   return {
     sessionId: s.id,
     topic: s.topic,
@@ -141,7 +196,15 @@ export async function practiceView(db: Db, learnerId: string, sessionId: string)
     completed: !!s.completedAt,
     correctCount: s.correctCount,
     xpEarned: s.xpEntries.reduce((n, x) => n + x.amount, 0),
-    current: item ? { type: item.type, prompt: item.prompt, choices: item.choices } : null,
+    current: item
+      ? {
+          type: item.type,
+          prompt: item.prompt,
+          choices: item.choices,
+          visual: item.visual ?? null,
+          level: slot?.variants ? (slot.level ?? 1) : null,
+        }
+      : null,
   };
 }
 
@@ -152,6 +215,8 @@ export type AnswerResult =
       correctAnswer: string;
       workedStep: string;
       finished: boolean;
+      /** The child moved up a level on this objective (time to celebrate). */
+      levelUp: boolean;
       xp?: { earned: number; reachedDailyCap: boolean };
     }
   | { ok: false; reason: "not_found" | "already_answered" | "not_a_number" | "bad_choice" };
@@ -168,7 +233,8 @@ export async function submitAnswer(
   if (input.index !== s._count.attempts || input.index >= plan.items.length) {
     return { ok: false, reason: "already_answered" };
   }
-  const item = plan.items[input.index];
+  const slot = plan.items[input.index];
+  const item = served(slot);
 
   let answerGiven: string;
   let correct: boolean;
@@ -185,6 +251,19 @@ export async function submitAnswer(
     correct = choice === item.answer;
   }
   const finished = input.index === plan.items.length - 1;
+
+  // Move the level up or down, and set the level of the next question.
+  const answeredAt: Level = slot.variants ? (slot.level ?? 1) : TOP_LEVEL;
+  let levelNow: Level = answeredAt;
+  let levelUp = false;
+  if (plan.level && slot.variants) {
+    plan.level = nextLevel(plan.level, correct);
+    levelUp = plan.level.level > answeredAt;
+    levelNow = plan.level.level;
+    const next = plan.items[input.index + 1];
+    if (next) next.level = plan.level.level;
+  }
+
   const timeTakenMs =
     input.timeTakenMs === undefined
       ? null
@@ -197,14 +276,15 @@ export async function submitAnswer(
           practiceSessionId: s.id,
           questionIndex: input.index,
           learnerProfileId: learnerId,
-          objectiveId: item.objectiveId,
-          questionId: item.questionId,
+          objectiveId: slot.objectiveId,
+          questionId: slot.questionId,
           shown: {
             prompt: item.prompt,
             choices: item.choices ?? null,
             correctAnswer: item.answer,
             workedStep: item.workedStep,
-            templateKey: item.templateKey,
+            templateKey: slot.templateKey,
+            level: answeredAt,
           },
           answerGiven,
           isCorrect: correct,
@@ -215,13 +295,13 @@ export async function submitAnswer(
 
       // Mastery for this objective, from all of this child's answers on it.
       const [attempts, sessions, recent, before] = await Promise.all([
-        tx.attempt.count({ where: { learnerProfileId: learnerId, objectiveId: item.objectiveId } }),
+        tx.attempt.count({ where: { learnerProfileId: learnerId, objectiveId: slot.objectiveId } }),
         tx.attempt.groupBy({
           by: ["practiceSessionId"],
-          where: { learnerProfileId: learnerId, objectiveId: item.objectiveId },
+          where: { learnerProfileId: learnerId, objectiveId: slot.objectiveId },
         }),
         tx.attempt.findMany({
-          where: { learnerProfileId: learnerId, objectiveId: item.objectiveId },
+          where: { learnerProfileId: learnerId, objectiveId: slot.objectiveId },
           orderBy: [{ answeredAt: "desc" }, { questionIndex: "desc" }],
           take: RECENT_WINDOW,
           select: { isCorrect: true },
@@ -230,18 +310,20 @@ export async function submitAnswer(
           where: {
             learnerProfileId_objectiveId: {
               learnerProfileId: learnerId,
-              objectiveId: item.objectiveId,
+              objectiveId: slot.objectiveId,
             },
           },
         }),
       ]);
       const correctTotal = await tx.attempt.count({
-        where: { learnerProfileId: learnerId, objectiveId: item.objectiveId, isCorrect: true },
+        where: { learnerProfileId: learnerId, objectiveId: slot.objectiveId, isCorrect: true },
       });
       const m = computeMastery({
         attempts,
         sessions: sessions.length,
         recent: recent.map((r) => r.isCorrect).reverse(),
+        // "Strong" only counts at the ATP's own numbers, not on the easier levels.
+        atTopLevel: answeredAt === TOP_LEVEL || levelNow === TOP_LEVEL,
       });
       const data = {
         attemptsCount: attempts,
@@ -250,19 +332,20 @@ export async function submitAnswer(
         level: m.level,
         needsPractice: m.needsPractice,
         lastPractisedAt: now,
+        ...(slot.variants && { difficultyLevel: levelNow }),
       };
       await tx.mastery.upsert({
         where: {
           learnerProfileId_objectiveId: {
             learnerProfileId: learnerId,
-            objectiveId: item.objectiveId,
+            objectiveId: slot.objectiveId,
           },
         },
-        create: { learnerProfileId: learnerId, objectiveId: item.objectiveId, ...data },
+        create: { learnerProfileId: learnerId, objectiveId: slot.objectiveId, ...data },
         update: data,
       });
       if (before?.needsPractice && !m.needsPractice) {
-        plan.improvedObjectiveIds = [...new Set([...plan.improvedObjectiveIds, item.objectiveId])];
+        plan.improvedObjectiveIds = [...new Set([...plan.improvedObjectiveIds, slot.objectiveId])];
       }
 
       await tx.practiceSession.update({
@@ -291,6 +374,7 @@ export async function submitAnswer(
       correctAnswer: item.type === "numeric" ? formatNumber(Number(item.answer)) : item.answer,
       workedStep: item.workedStep,
       finished,
+      levelUp,
       xp,
     };
   } catch (e) {
@@ -300,6 +384,18 @@ export async function submitAnswer(
     }
     throw e;
   }
+}
+
+/**
+ * The answer a child would give for the current question, right or wrong. Only for the
+ * made-up demo history and for tests: it reads the answer key, so never send it to a screen.
+ */
+export async function scriptedAnswer(db: Db, sessionId: string, index: number, right: boolean) {
+  const s = await db.practiceSession.findUniqueOrThrow({ where: { id: sessionId } });
+  const item = served(readPlan(s.plan).items[index]);
+  if (item.type === "numeric") return right ? item.answer : String(Number(item.answer) + 1);
+  const k = item.choices!.indexOf(item.answer);
+  return String(right ? k : (k + 1) % item.choices!.length);
 }
 
 export async function totalXp(db: Db, learnerId: string) {

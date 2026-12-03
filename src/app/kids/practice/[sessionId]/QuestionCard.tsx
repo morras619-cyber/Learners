@@ -2,8 +2,12 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
+import { Buddy, StarBurst, type BuddyMood } from "@/components/kids/Buddy";
+import { playLevelUp, playRight, playTryAgain } from "@/components/kids/sounds";
 import type { AnswerResult } from "@/practice/session";
+import type { Visual as VisualData } from "@/practice/visuals";
 import { answerAction } from "../actions";
+import { Visual } from "./Visual";
 
 type Props = {
   sessionId: string;
@@ -12,11 +16,47 @@ type Props = {
   type: "numeric" | "multiple_choice";
   prompt: string;
   choices?: string[];
+  visual: VisualData | null;
+  level: number | null;
+  buddy: { avatarKey: string; hat: string | null; background: string | null };
 };
 
 type Feedback = Extract<AnswerResult, { ok: true }>;
 
-export function QuestionCard({ sessionId, index, total, type, prompt, choices }: Props) {
+const PRAISE = [
+  "Well done!",
+  "Super!",
+  "You got it!",
+  "Brilliant!",
+  "Sharp sharp!",
+  "Great thinking!",
+];
+const ENCOURAGE = ["Nice try!", "Almost!", "Good effort!", "Keep going!"];
+
+/** Big buttons so children don't need the phone's small keyboard. */
+function NumberPad({ onKey }: { onKey: (key: string) => void }) {
+  const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "delete", "0"];
+  return (
+    <div className="grid w-full grid-cols-3 gap-2" data-testid="number-pad">
+      {keys.map((k) => (
+        <button
+          key={k}
+          type="button"
+          onClick={() => onKey(k)}
+          aria-label={k === "delete" ? "Delete" : k}
+          className={`min-h-12 rounded-2xl text-3xl font-bold active:scale-95 ${
+            k === "delete" ? "bg-zinc-200" : "bg-blue-100 text-blue-950"
+          }`}
+        >
+          {k === "delete" ? "⌫" : k}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function QuestionCard(props: Props) {
+  const { sessionId, index, total, type, prompt, choices, visual, level, buddy } = props;
   const router = useRouter();
   const [typed, setTyped] = useState("");
   const [message, setMessage] = useState<string | null>(null);
@@ -28,6 +68,8 @@ export function QuestionCard({ sessionId, index, total, type, prompt, choices }:
     shownAt.current = performance.now();
   }, []);
 
+  const mood: BuddyMood = !feedback ? "idle" : feedback.correct ? "happy" : "thinking";
+
   function send(answer: string) {
     if (pending || feedback) return;
     setMessage(null);
@@ -38,17 +80,34 @@ export function QuestionCard({ sessionId, index, total, type, prompt, choices }:
         answer,
         timeTakenMs: shownAt.current === null ? undefined : performance.now() - shownAt.current,
       });
-      if (r.ok) setFeedback(r);
-      else if (r.reason === "not_a_number") setMessage("Please type a number.");
+      if (r.ok) {
+        setFeedback(r);
+        if (r.levelUp) playLevelUp();
+        else if (r.correct) playRight();
+        else playTryAgain();
+      } else if (r.reason === "not_a_number") setMessage("Please type a number.");
       else router.refresh(); // already answered (e.g. another tap) - show the current question
     });
   }
 
+  function pressKey(key: string) {
+    setMessage(null);
+    setTyped((t) => (key === "delete" ? t.slice(0, -1) : t.length < 7 ? t + key : t));
+  }
+
   return (
-    <div className="flex w-full flex-col items-center gap-5">
-      <p className="text-lg text-zinc-700">
-        Question {index + 1} of {total}
-      </p>
+    <div className="flex w-full flex-col items-center gap-3">
+      <div className="flex w-full items-center justify-between text-lg text-zinc-700">
+        <p>
+          Question {index + 1} of {total}
+        </p>
+        {level !== null && (
+          <p role="img" aria-label={`Level ${level} of 3`} className="text-xl tracking-wider">
+            {"★".repeat(level)}
+            <span className="text-zinc-300">{"★".repeat(3 - level)}</span>
+          </p>
+        )}
+      </div>
       <div
         className="h-3 w-full overflow-hidden rounded-full bg-zinc-200"
         role="progressbar"
@@ -57,10 +116,22 @@ export function QuestionCard({ sessionId, index, total, type, prompt, choices }:
         aria-valuenow={index}
         aria-label="Progress"
       >
-        <div className="h-full bg-blue-600" style={{ width: `${(index / total) * 100}%` }} />
+        <div
+          className="h-full bg-green-500 transition-all"
+          style={{ width: `${((index + (feedback ? 1 : 0)) / total) * 100}%` }}
+        />
       </div>
 
-      <p className="text-3xl font-bold whitespace-pre-line">{prompt}</p>
+      <div className="relative">
+        <Buddy {...buddy} mood={mood} size="sm" />
+        {feedback?.correct && <StarBurst />}
+      </div>
+
+      <p className="text-3xl font-bold whitespace-pre-line" data-testid="prompt">
+        {prompt}
+      </p>
+
+      {visual && <Visual visual={visual} />}
 
       {!feedback && type === "numeric" && (
         <form
@@ -77,16 +148,18 @@ export function QuestionCard({ sessionId, index, total, type, prompt, choices }:
             id="answer"
             value={typed}
             onChange={(e) => setTyped(e.target.value)}
-            inputMode="numeric"
+            inputMode="none"
             autoComplete="off"
             maxLength={12}
             autoFocus
-            className="min-h-16 w-full rounded-2xl border-4 border-zinc-400 text-center text-3xl font-bold"
+            placeholder="?"
+            className="min-h-14 w-full rounded-2xl border-4 border-zinc-400 text-center text-4xl font-bold placeholder:text-zinc-300"
           />
+          <NumberPad onKey={pressKey} />
           <button
             type="submit"
             disabled={pending || typed.trim() === ""}
-            className="min-h-16 rounded-2xl bg-blue-700 text-2xl font-bold text-white disabled:opacity-50"
+            className="min-h-16 rounded-2xl bg-green-600 text-2xl font-bold text-white disabled:opacity-50"
           >
             Check
           </button>
@@ -94,14 +167,17 @@ export function QuestionCard({ sessionId, index, total, type, prompt, choices }:
       )}
 
       {!feedback && type === "multiple_choice" && (
-        <div className="grid w-full grid-cols-2 gap-3">
+        <div
+          className={`grid w-full gap-3 ${choices?.length === 3 ? "grid-cols-1" : "grid-cols-2"}`}
+          data-testid="choices"
+        >
           {choices?.map((c, i) => (
             <button
               key={c}
               type="button"
               disabled={pending}
               onClick={() => send(String(i))}
-              className="min-h-20 rounded-2xl border-4 border-blue-300 bg-blue-50 text-2xl font-bold disabled:opacity-50"
+              className="min-h-16 rounded-2xl border-4 border-blue-300 bg-blue-50 text-3xl font-bold active:scale-95 disabled:opacity-50"
             >
               {c}
             </button>
@@ -117,15 +193,21 @@ export function QuestionCard({ sessionId, index, total, type, prompt, choices }:
 
       {feedback && (
         <div className="flex w-full flex-col gap-4" role="status">
+          {feedback.levelUp && (
+            <p className="rounded-2xl bg-violet-100 p-3 text-2xl font-bold text-violet-950">
+              🚀 Level up! Bigger numbers next.
+            </p>
+          )}
           <div
+            data-result={feedback.correct ? "right" : "wrong"}
             className={`rounded-2xl p-4 text-left text-xl ${
               feedback.correct ? "bg-green-100 text-green-950" : "bg-amber-100 text-amber-950"
             }`}
           >
             <p className="text-2xl font-bold">
               {feedback.correct
-                ? "✅ Well done!"
-                : `Not quite. The answer is ${feedback.correctAnswer}.`}
+                ? `✅ ${PRAISE[index % PRAISE.length]}`
+                : `${ENCOURAGE[index % ENCOURAGE.length]} The answer is ${feedback.correctAnswer}.`}
             </p>
             <p className="mt-2">{feedback.workedStep}</p>
           </div>

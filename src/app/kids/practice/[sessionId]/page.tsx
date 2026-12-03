@@ -5,7 +5,10 @@ import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { getDb } from "@/db/client";
 import { requireChild } from "@/lib/child-session";
-import { practiceView } from "@/practice/session";
+import { Buddy } from "@/components/kids/Buddy";
+import { SoundToggle } from "@/components/kids/SoundToggle";
+import { newlyUnlocked, nextUnlock } from "@/lib/outfits";
+import { practiceView, totalXp } from "@/practice/session";
 import { XP_DAILY_CAP } from "@/practice/xp";
 import { KidsPage } from "../../KidsPage";
 import { startPracticeAction } from "../actions";
@@ -19,6 +22,11 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   // Only this child's own sessions; anything else is "not found".
   const view = await practiceView(getDb(), learner.id, sessionId);
   if (!view) notFound();
+  const buddy = {
+    avatarKey: learner.avatarKey,
+    hat: learner.outfitHat,
+    background: learner.outfitBackground,
+  };
 
   return (
     <>
@@ -32,12 +40,13 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           type={view.current.type}
           prompt={view.current.prompt}
           choices={view.current.choices}
+          visual={view.current.visual}
+          level={view.current.level}
+          buddy={buddy}
         />
       ) : (
         <>
-          <p className="text-6xl" aria-hidden>
-            🎉
-          </p>
+          <Buddy {...buddy} mood="happy" size="lg" />
           <h1 className="text-3xl font-bold">
             You got {view.correctCount} out of {view.total}!
           </h1>
@@ -48,6 +57,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
               You have earned all {XP_DAILY_CAP} XP for today. You can still keep practising!
             </p>
           )}
+          <Unlocks learnerId={learner.id} earned={view.xpEarned} />
           <form action={startPracticeAction.bind(null, view.topic.id)} className="w-full">
             <button
               type="submit"
@@ -62,9 +72,34 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           >
             Choose another topic
           </Link>
+          <SoundToggle />
         </>
       )}
     </>
+  );
+}
+
+/** "New!" for anything this session's XP unlocked, or how far the next item is. */
+async function Unlocks({ learnerId, earned }: { learnerId: string; earned: number }) {
+  const xp = await totalXp(getDb(), learnerId);
+  const unlocked = newlyUnlocked(xp - earned, xp);
+  const next = nextUnlock(xp);
+  if (unlocked.length > 0) {
+    return (
+      <Link
+        href="/kids/dress-up"
+        className="flex min-h-16 w-full flex-col items-center justify-center rounded-2xl bg-violet-100 p-3 text-xl font-bold text-violet-950"
+      >
+        <span>🎁 New! You unlocked: {unlocked.map((u) => u.label).join(", ")}</span>
+        <span className="text-lg underline">Dress up your animal</span>
+      </Link>
+    );
+  }
+  if (!next) return null;
+  return (
+    <p className="text-lg text-zinc-700">
+      {next.xp - xp} more XP to unlock the {next.label.toLowerCase()}.
+    </p>
   );
 }
 

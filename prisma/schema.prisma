@@ -453,6 +453,8 @@ model LearnerProfile {
   pinHash           String // hashed by a vetted library (argon2), never stored plain
   pinFailedAttempts Int       @default(0)
   pinLockedUntil    DateTime?
+  outfitHat         String? // dress-up: one of our built-in hats, unlocked with XP
+  outfitBackground  String? // dress-up: one of our built-in backgrounds, unlocked with XP
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
 
@@ -599,6 +601,7 @@ model Mastery {
   sessionsCount    Int            @default(0)
   level            MasteryLevel   @default(not_started)
   needsPractice    Boolean        @default(false) // the "weak topic" flag
+  difficultyLevel  Int            @default(1) // 1-3, "start small, climb"; 3 = ATP numbers (CHECK)
   lastPractisedAt  DateTime?
   updatedAt        DateTime       @updatedAt
 

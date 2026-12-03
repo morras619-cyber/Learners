@@ -29,13 +29,14 @@ sign up with their address. Locally these go to Mailpit; no real email provider 
 
 ## Child (`app.learner_profiles`)
 
-| Field                              | Why we need it                                                                 |
-| ---------------------------------- | ------------------------------------------------------------------------------ |
-| nickname                           | So the child recognises their profile and the parent can tell children apart   |
-| gradeNumber                        | To show the right curriculum                                                   |
-| avatarKey                          | Lets young children pick their profile without reading; built-in pictures only |
-| pinHash                            | Stops siblings using each other's profile; stored only as a one-way hash       |
-| pinFailedAttempts / pinLockedUntil | Protection against PIN guessing                                                |
+| Field                              | Why we need it                                                                                                                               |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| nickname                           | So the child recognises their profile and the parent can tell children apart                                                                 |
+| gradeNumber                        | To show the right curriculum                                                                                                                 |
+| avatarKey                          | Lets young children pick their profile without reading; built-in pictures only                                                               |
+| pinHash                            | Stops siblings using each other's profile; stored only as a one-way hash                                                                     |
+| pinFailedAttempts / pinLockedUntil | Protection against PIN guessing                                                                                                              |
+| outfitHat / outfitBackground       | Dress-up: the hat and background the child chose for their animal (built-in keys only, unlocked with XP; the database refuses anything else) |
 
 Nicknames may contain letters, spaces, `-` and `'` only, so numbers (phone, ID) and email
 addresses cannot be typed in.
@@ -62,12 +63,12 @@ free-text answers.
 
 ## Learning activity
 
-| Table             | Field(s)                                                                   | Why                                         |
-| ----------------- | -------------------------------------------------------------------------- | ------------------------------------------- |
-| practice_sessions | topic, start/finish time, counts, the session's list of questions (`plan`) | Parent dashboard, progress; marking answers |
-| attempts          | question number, answer given (numbers/choice only), correct?, time taken  | Feedback, mastery, parent dashboard         |
-| mastery           | counts, level, needs-practice flag                                         | Progress labels and suggestions             |
-| xp_ledger         | points, reason, time                                                       | Rewards                                     |
+| Table             | Field(s)                                                                   | Why                                                                              |
+| ----------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| practice_sessions | topic, start/finish time, counts, the session's list of questions (`plan`) | Parent dashboard, progress; marking answers                                      |
+| attempts          | question number, answer given (numbers/choice only), correct?, time taken  | Feedback, mastery, parent dashboard                                              |
+| mastery           | counts, level, needs-practice flag, difficulty level (1-3)                 | Progress labels and suggestions; where to start next time ("start small, climb") |
+| xp_ledger         | points, reason, time                                                       | Rewards                                                                          |
 
 Notes:
 
@@ -83,6 +84,10 @@ Notes:
 - The parent dashboard and the weekly summary only **read** this data; they add no new
   fields or tables. The weekly summary is worked out when needed (nickname, number of sessions,
   minutes, topic titles) and is not stored.
+- Each stored answer (`attempts.shown`) also records the difficulty level (1-3) the question
+  was asked at.
+- **Sounds on/off** for children's screens is remembered only on the phone itself (browser
+  storage, key `learners.sounds`). It is not sent to us.
 - Practice is not written to the audit log (it is ordinary learning activity, not a sensitive
   event).
 

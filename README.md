@@ -135,6 +135,22 @@ something to see.
   kind of screen and checks children's buttons are at least 48px tall.
 - **Lighthouse** (mobile): results and how to re-run are in `docs/lighthouse.md`.
 
+## More fun practice (Stage 8)
+
+- **Start small, climb**: every question type has 3 levels. Level 3 uses exactly the ATP
+  numbers; levels 1 and 2 use smaller numbers (for example 2-digit, then 3-digit, then 4-digit
+  sums). Two right in a row moves up a level, a mistake moves down one; each objective
+  remembers its level for next time. "Strong" is only shown at level 3. See
+  `src/practice/levels.ts`; admins see an example at each level at `/admin`.
+- **Pictures and tapping**: dots, number lines, place-value charts, sums in columns, fraction
+  bars and bar models, drawn by the app (no downloads). At level 1 children tap one of 3
+  answers; otherwise a big on-screen number pad.
+- **The animal comes alive**: it bobs, jumps with stars for right answers and tilts its head
+  after a mistake, with varied praise and a "Level up!" moment. Optional sounds (off by
+  default). Phones set to reduce motion see no animation.
+- **Dress-up**: XP unlocks hats and backgrounds at milestones (`src/lib/outfits.ts`). Nothing
+  is spent, so nothing can be lost.
+
 ## Before launch (launch items)
 
 - **Delete my account**: on the account page. The parent types their password and ticks a box;
@@ -184,5 +200,6 @@ that is already in the database.
 5. Practice loop - **done**
 6. Parent dashboard - **done**
 7. Privacy features and hardening - **done**
+8. More fun practice (levels, pictures, animal buddy, dress-up) - **done**
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

@@ -6,6 +6,8 @@
  *    can never cause it.
  *  - "Strong" needs at least 8 answers over at least 2 sessions, with 80%+ of recent answers
  *    right.
+ *  - "Strong" also needs the child to be working at the ATP's own numbers (difficulty level 3),
+ *    so doing well on the easier levels alone shows "Building confidence".
  *  - Only the most recent 10 answers count towards "recent", so a child who improves sees it.
  *
  * Labels for parents: Getting started / Building confidence / Strong. Children never see
@@ -21,6 +23,8 @@ export type MasteryInput = {
   sessions: number;
   /** Results of the most recent answers, newest last (at most RECENT_WINDOW are used). */
   recent: boolean[];
+  /** Is the child working at the ATP's own numbers (level 3)? "Strong" needs this. */
+  atTopLevel?: boolean;
 };
 
 export type MasteryResult = {
@@ -28,7 +32,12 @@ export type MasteryResult = {
   needsPractice: boolean;
 };
 
-export function computeMastery({ attempts, sessions, recent }: MasteryInput): MasteryResult {
+export function computeMastery({
+  attempts,
+  sessions,
+  recent,
+  atTopLevel = true,
+}: MasteryInput): MasteryResult {
   if (attempts === 0) return { level: "not_started", needsPractice: false };
   const window = recent.slice(-RECENT_WINDOW);
   const accuracy = window.filter(Boolean).length / window.length;
@@ -38,6 +47,7 @@ export function computeMastery({ attempts, sessions, recent }: MasteryInput): Ma
 
   let level: MasteryResult["level"] = "getting_started";
   if (
+    atTopLevel &&
     attempts >= STRONG.minAttempts &&
     sessions >= STRONG.minSessions &&
     accuracy >= STRONG.atLeastAccuracy

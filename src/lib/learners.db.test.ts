@@ -182,6 +182,8 @@ describe("one family can never reach another family's children", () => {
       nickname: "Lindi",
       avatarKey: "lion",
       gradeNumber: 4,
+      outfitHat: null,
+      outfitBackground: null,
     });
   });
 });

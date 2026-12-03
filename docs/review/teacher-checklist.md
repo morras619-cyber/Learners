@@ -42,9 +42,22 @@ arithmetic is always right. What needs a teacher is whether each template fits i
 7. Fractions are written as "3/8" for now. Acceptable for Grade 4, or must they be drawn as
    stacked fractions first?
 
+### Difficulty levels ("start small, climb")
+
+Every question type now has 3 levels. Level 3 uses the ATP numbers above; levels 1 and 2 are
+our choice (open question 19). The admin page shows an example at each level.
+
+7a. Are the smaller starting numbers sensible (usually 2-digit numbers at level 1 and 3-digit
+at level 2 where the ATP asks for 4-digit; the lower part of the range for small ranges)?
+7b. Two right in a row moves up a level; one mistake moves down. Too quick or too slow?
+7c. At level 1 children tap one of 3 answers instead of typing. Good for a start?
+7d. Pictures: dots for small multiplication and division let children count the answer. Is
+that the right help, or should dots only appear after a wrong answer?
+
 ## 3. Progress labels shown to parents (open questions 8 and 10)
 
-8. A topic is suggested to the parent for more practice after at least 6 answers over 2 or
+8. "Strong" now also needs the child to be working at level 3 (ATP numbers). A topic is
+   suggested to the parent for more practice after at least 6 answers over 2 or
    more sessions with under 50% right in the last 10 answers. "Strong" needs at least 8
    answers, 2 or more sessions and 80% or more. Are these sensible? (A child is never flagged
    from a single session.)

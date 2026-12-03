@@ -20,9 +20,35 @@ async function makeChild(gradeNumber = 4, nickname = "Lindi") {
   });
 }
 
-async function plan(sessionId: string) {
+type Served = { type: string; answer: string; choices?: string[] };
+type StoredItem = Served & {
+  objectiveId: string;
+  questionId: string;
+  level?: number;
+  variants?: Served[];
+};
+
+async function storedItems(sessionId: string) {
   const s = await db.practiceSession.findUniqueOrThrow({ where: { id: sessionId } });
-  return (s.plan as { items: { type: string; answer: string; choices?: string[] }[] }).items;
+  return (s.plan as { items: StoredItem[] }).items;
+}
+
+/** The questions as the child gets them, at the level set so far (level 1 if not reached). */
+async function plan(sessionId: string): Promise<(Served & StoredItem)[]> {
+  return (await storedItems(sessionId)).map((it) => ({
+    ...it,
+    ...(it.variants ? it.variants[(it.level ?? 1) - 1] : {}),
+  }));
+}
+
+/** Put a child straight onto a level for every objective in a topic. */
+async function setLevel(learnerId: string, topicId: string, level: number) {
+  const objectives = await db.objective.findMany({ where: { topicId } });
+  for (const o of objectives) {
+    await db.mastery.create({
+      data: { learnerProfileId: learnerId, objectiveId: o.id, difficultyLevel: level },
+    });
+  }
 }
 
 /** The answer a child would type/tap: right or wrong. */
@@ -40,13 +66,13 @@ async function playSession(
   now = new Date(),
 ) {
   const id = (await startPractice(db, { id: learnerId, gradeNumber: 4 }, topicId, DRAFTS))!;
-  const items = await plan(id);
   let last;
-  for (let i = 0; i < items.length; i++) {
+  for (let i = 0; i < SESSION_LENGTH; i++) {
+    const item = (await plan(id))[i]; // read again: the level can change after each answer
     last = await submitAnswer(
       db,
       learnerId,
-      { sessionId: id, index: i, answer: answerFor(items[i], right(i)) },
+      { sessionId: id, index: i, answer: answerFor(item, right(i)) },
       now,
     );
     expect(last.ok).toBe(true);
@@ -92,7 +118,13 @@ describe("starting practice", () => {
     const child = await makeChild();
     const id = await startPractice(db, { id: child.id, gradeNumber: 4 }, multiplicationId, DRAFTS);
     const view = await practiceView(db, child.id, id!);
-    expect(Object.keys(view!.current!).sort()).toEqual(["choices", "prompt", "type"]);
+    expect(Object.keys(view!.current!).sort()).toEqual([
+      "choices",
+      "level",
+      "prompt",
+      "type",
+      "visual",
+    ]);
     expect(JSON.stringify(view)).not.toContain('"answer"');
     expect(JSON.stringify(view)).not.toContain("workedStep");
   });
@@ -133,6 +165,7 @@ describe("starting practice", () => {
 describe("answering", () => {
   it("marks answers on the server, stores every attempt, and accepts spaces in numbers", async () => {
     const child = await makeChild();
+    await setLevel(child.id, multiplicationId, 3); // typed answers (level 1 is tap-only)
     const id = (await startPractice(
       db,
       { id: child.id, gradeNumber: 4 },
@@ -210,20 +243,23 @@ describe("answering", () => {
 
   it("something that is not a number is not marked (the child can try again)", async () => {
     const child = await makeChild();
+    await setLevel(child.id, multiplicationId, 3);
     const id = (await startPractice(
       db,
       { id: child.id, gradeNumber: 4 },
       multiplicationId,
       DRAFTS,
     ))!;
-    const items = await plan(id);
-    const numericIndex = items.findIndex((i) => i.type === "numeric");
-    for (let i = 0; i < numericIndex; i++) {
+    // Answer (rightly) until a typed-number question comes up.
+    let numericIndex = 0;
+    while ((await plan(id))[numericIndex].type !== "numeric") {
+      const item = (await plan(id))[numericIndex];
       await submitAnswer(db, child.id, {
         sessionId: id,
-        index: i,
-        answer: answerFor(items[i], true),
+        index: numericIndex,
+        answer: answerFor(item, true),
       });
+      numericIndex++;
     }
     expect(
       await submitAnswer(db, child.id, { sessionId: id, index: numericIndex, answer: "twelve" }),
@@ -240,6 +276,67 @@ describe("answering", () => {
     expect(
       await submitAnswer(db, b.id, { sessionId: id, index: 0, answer: answerFor(items[0], true) }),
     ).toEqual({ ok: false, reason: "not_found" });
+  });
+});
+
+describe("difficulty levels: start small, climb", () => {
+  async function fractionsTopic() {
+    // One objective only, so every answer moves the same level.
+    return (await db.topic.findFirstOrThrow({ where: { title: "COMMON FRACTIONS" } })).id;
+  }
+
+  it("a new child starts at level 1, where answers are tapped, not typed", async () => {
+    const child = await makeChild();
+    const id = (await startPractice(
+      db,
+      { id: child.id, gradeNumber: 4 },
+      multiplicationId,
+      DRAFTS,
+    ))!;
+    const view = await practiceView(db, child.id, id);
+    expect(view!.current).toMatchObject({ level: 1, type: "multiple_choice" });
+  });
+
+  it("2 right in a row climbs a level; a mistake steps down", async () => {
+    const child = await makeChild();
+    const topicId = await fractionsTopic();
+    const id = (await startPractice(db, { id: child.id, gradeNumber: 4 }, topicId, DRAFTS))!;
+    const answer = async (i: number, right: boolean) =>
+      submitAnswer(db, child.id, {
+        sessionId: id,
+        index: i,
+        answer: answerFor((await plan(id))[i], right),
+      });
+
+    expect(await answer(0, true)).toMatchObject({ levelUp: false });
+    expect(await answer(1, true)).toMatchObject({ levelUp: true });
+    expect((await practiceView(db, child.id, id))!.current!.level).toBe(2);
+    await answer(2, false);
+    expect((await practiceView(db, child.id, id))!.current!.level).toBe(1);
+  });
+
+  it("the level is remembered for the next session", async () => {
+    const child = await makeChild();
+    const topicId = await fractionsTopic();
+    await playSession(child.id, topicId, () => true);
+    const m = await db.mastery.findFirstOrThrow({ where: { learnerProfileId: child.id } });
+    expect(m.difficultyLevel).toBe(3);
+    const id = (await startPractice(db, { id: child.id, gradeNumber: 4 }, topicId, DRAFTS))!;
+    expect((await practiceView(db, child.id, id))!.current!.level).toBe(3);
+  });
+
+  it("doing well on easy levels alone never shows 'Strong'", async () => {
+    const child = await makeChild();
+    const topicId = await fractionsTopic();
+    // Right, wrong, right, wrong...: never 2 in a row, so the child stays on level 1.
+    for (let k = 0; k < 2; k++) await playSession(child.id, topicId, (i) => i % 2 === 0);
+    let m = await db.mastery.findFirstOrThrow({ where: { learnerProfileId: child.id } });
+    expect(m.difficultyLevel).toBe(1);
+    expect(m.level).not.toBe("strong");
+
+    for (let k = 0; k < 2; k++) await playSession(child.id, topicId, () => true);
+    m = await db.mastery.findFirstOrThrow({ where: { learnerProfileId: child.id } });
+    expect(m).toMatchObject({ difficultyLevel: 3, level: "strong" });
   });
 });
 

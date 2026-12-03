@@ -227,7 +227,16 @@ export async function findLearnerSession(db: Db, sessionToken: string | undefine
     where: { tokenHash: hashToken(sessionToken) },
     include: {
       familyDevice: { select: { revokedAt: true } },
-      learnerProfile: { select: { id: true, nickname: true, avatarKey: true, gradeNumber: true } },
+      learnerProfile: {
+        select: {
+          id: true,
+          nickname: true,
+          avatarKey: true,
+          gradeNumber: true,
+          outfitHat: true,
+          outfitBackground: true,
+        },
+      },
     },
   });
   if (!session || session.revokedAt || session.familyDevice.revokedAt) return null;

@@ -72,12 +72,18 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
     page.getByText("Prototype - content not yet teacher-reviewed").filter({ visible: true }),
   ).toBeVisible();
 
+  // A new child starts on level 1: answers are tapped, not typed.
+  await expect(page.getByLabel("Level 1 of 3").filter({ visible: true })).toBeVisible();
+  let checkedNotANumber = false;
+  let typedAnswers = 0;
   for (let i = 0; i < 10; i++) {
     await expect(visible(page, `Question ${i + 1} of 10`)).toBeVisible();
-    const prompt = (await page.locator("p.text-3xl").filter({ visible: true }).innerText()).trim();
+    const prompt = (await page.getByTestId("prompt").filter({ visible: true }).innerText()).trim();
     const box = page.getByLabel("Your answer");
     if (await box.count()) {
-      if (i === 0) {
+      typedAnswers++;
+      if (!checkedNotANumber) {
+        checkedNotANumber = true;
         // Not a number: the child is asked again, nothing is marked
         await box.fill("abc");
         await page.getByRole("button", { name: "Check" }).click();
@@ -87,25 +93,40 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
       await box.fill(i === 0 ? "1234567" : solve(prompt, []));
       await page.getByRole("button", { name: "Check" }).click();
     } else {
-      const buttons = page.locator("div.grid button").filter({ visible: true });
+      const buttons = page.getByTestId("choices").filter({ visible: true }).getByRole("button");
       const choices = (await buttons.allInnerTexts()).map((t) => t.trim());
       const right = solve(prompt, choices);
       const pick = i === 0 ? choices.find((c) => c !== right)! : right;
       await buttons.filter({ hasText: new RegExp(`^${pick}$`) }).click();
     }
-    if (i === 0) await expect(visible(page, /^Not quite\. The answer is/)).toBeVisible();
-    else await expect(visible(page, "✅ Well done!")).toBeVisible();
+    const result = page.locator("[data-result]").filter({ visible: true });
+    await expect(result).toHaveAttribute("data-result", i === 0 ? "wrong" : "right");
+    if (i === 0) await expect(result).toContainText("The answer is");
     await page
       .getByRole("button", { name: i === 9 ? "See my results" : "Next" })
       .filter({ visible: true })
       .click();
   }
 
+  // Right answers in a row climbed to bigger numbers, typed on the number pad.
+  expect(typedAnswers).toBeGreaterThan(0);
   await expect(page.getByRole("heading", { name: "You got 9 out of 10!" })).toBeVisible();
   await expect(visible(page, /^⭐ \+\d+ XP$/)).toBeVisible();
 
+  await expect(visible(page, "10 more XP to unlock the cap.")).toBeVisible();
+
   await page.goto("/kids/home");
   await expect(visible(page, /⭐ [1-9]\d* XP/)).toBeVisible();
+
+  // Dress-up: items unlock with XP; locked ones cannot be chosen
+  await page.getByRole("link", { name: "Dress up" }).click();
+  await expect(page.getByRole("button", { name: "Cap, locked until 20 XP" })).toBeDisabled();
+  await page.getByRole("button", { name: "Sunshine" }).click();
+  await expect(page.getByRole("button", { name: "Sunshine" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await page.getByRole("link", { name: "Back" }).click();
 
   // Another child on the same device cannot open Sipho's session
   await page.getByRole("button", { name: "Log out" }).click();

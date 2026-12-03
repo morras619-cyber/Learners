@@ -9,7 +9,7 @@ import { resetDb, testDb } from "@/db/test-helpers";
 import { giveAccountConsent } from "@/lib/consent";
 import { ChildNotFoundError, createChild } from "@/lib/learners";
 import { seededRng } from "@/practice/numbers";
-import { startPractice, submitAnswer } from "@/practice/session";
+import { scriptedAnswer, startPractice, submitAnswer } from "@/practice/session";
 import { childProgress, familyOverview, weeklySummary } from "./dashboard";
 
 const db = testDb();
@@ -47,18 +47,10 @@ async function play(
     rng,
     now: at,
   }))!;
-  const s = await db.practiceSession.findUniqueOrThrow({ where: { id } });
-  const items = (s.plan as { items: { type: string; answer: string; choices?: string[] }[] }).items;
   let t = at.getTime();
   for (let i = 0; i < answered; i++) {
     const ok = i < Math.round(right * 10);
-    const it = items[i];
-    const answer =
-      it.type === "numeric"
-        ? ok
-          ? it.answer
-          : String(Number(it.answer) + 1)
-        : String((it.choices!.indexOf(it.answer) + (ok ? 0 : 1)) % it.choices!.length);
+    const answer = await scriptedAnswer(db, id, i, ok);
     t += msPerAnswer;
     await submitAnswer(
       db,

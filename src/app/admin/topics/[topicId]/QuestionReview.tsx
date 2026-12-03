@@ -1,6 +1,7 @@
 import type { ContentStatus, Prisma } from "@/generated/prisma/client";
 import { seededRng } from "@/practice/numbers";
-import { generateQuestion, TEMPLATES, isTemplateKey } from "@/practice/templates";
+import { LEVELS, paramsForLevel, questionAtLevel } from "@/practice/levels";
+import { TEMPLATES, isTemplateKey } from "@/practice/templates";
 import { StatusBadge } from "../../StatusBadge";
 import { StatusButtons } from "../../StatusButtons";
 
@@ -11,7 +12,16 @@ type Question = {
   status: ContentStatus;
 };
 
-/** A question template with three example questions, so a reviewer sees what children get. */
+const LEVEL_NAMES = {
+  1: "Level 1 (easiest: children tap one of 3 answers)",
+  2: "Level 2",
+  3: "Level 3 (the ATP settings above)",
+};
+
+/**
+ * A question template with an example question at each difficulty level, so a reviewer sees
+ * what children get. Levels 1 and 2 are worked out by the code (src/practice/levels.ts).
+ */
 export function QuestionReview({
   question,
   objectiveCode,
@@ -23,7 +33,11 @@ export function QuestionReview({
   const params = (question.params ?? {}) as Record<string, unknown>;
   const { basis, ...settings } = params;
   const examples = isTemplateKey(key)
-    ? [1, 2, 3].map((seed) => generateQuestion(key, params, seededRng(seed)))
+    ? LEVELS.map((level) => ({
+        level,
+        settings: paramsForLevel(key, settings, level),
+        q: questionAtLevel(key, settings, level, seededRng(level)),
+      }))
     : [];
   return (
     <div
@@ -38,11 +52,14 @@ export function QuestionReview({
       {typeof basis === "string" && <p className="text-zinc-700">Basis: {basis}</p>}
       <details>
         <summary className="min-h-12 cursor-pointer py-3 font-semibold">
-          3 example questions (answers worked out by the code)
+          An example at each level (answers worked out by the code)
         </summary>
-        <ol className="flex list-decimal flex-col gap-2 pl-6">
-          {examples.map((q, i) => (
-            <li key={i} className="whitespace-pre-line">
+        <ol className="flex flex-col gap-3">
+          {examples.map(({ level, settings: s, q }) => (
+            <li key={level} className="whitespace-pre-line">
+              <strong>{LEVEL_NAMES[level]}</strong>
+              {level < 3 && <span className="text-zinc-600"> - settings: {JSON.stringify(s)}</span>}
+              <br />
               {q.prompt}
               {q.type === "multiple_choice" && <> ({q.choices.join(" / ")})</>}
               <br />

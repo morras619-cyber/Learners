@@ -8,7 +8,7 @@
  */
 import type { Db } from "@/db/client";
 import { seededRng } from "@/practice/numbers";
-import { startPractice, submitAnswer } from "@/practice/session";
+import { scriptedAnswer, startPractice, submitAnswer } from "@/practice/session";
 
 const HOUR = 3600_000;
 const DAY = 24 * HOUR;
@@ -55,18 +55,9 @@ export async function seedDemoPractice(
     if (daysAgo > 0) at = new Date(Math.floor(at.getTime() / DAY) * DAY + 13 * HOUR);
     const id = await startPractice(db, lindi, topic.id, { allowDraftContent: true, rng, now: at });
     if (!id) continue;
-    const s = await db.practiceSession.findUniqueOrThrow({ where: { id } });
-    const items = (s.plan as { items: { type: string; answer: string; choices?: string[] }[] })
-      .items;
     for (let i = 0; i < answered; i++) {
-      const item = items[i];
       const right = rng() < rightShare;
-      let answer: string;
-      if (item.type === "numeric") answer = right ? item.answer : String(Number(item.answer) + 1);
-      else {
-        const k = item.choices!.indexOf(item.answer);
-        answer = String(right ? k : (k + 1) % item.choices!.length);
-      }
+      const answer = await scriptedAnswer(db, id, i, right);
       const timeTakenMs = 8_000 + Math.floor(rng() * 35_000);
       at = new Date(at.getTime() + timeTakenMs);
       await submitAnswer(db, lindi.id, { sessionId: id, index: i, answer, timeTakenMs }, at);

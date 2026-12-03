@@ -4,7 +4,8 @@ import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { getDb } from "@/db/client";
 import { subjectsForGrade } from "@/curriculum/browse";
-import { avatarFor } from "@/lib/avatars";
+import { Buddy } from "@/components/kids/Buddy";
+import { SoundToggle } from "@/components/kids/SoundToggle";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { switchChildAction } from "../actions";
@@ -24,9 +25,12 @@ async function ChildHome() {
   return (
     <>
       {showsDraft && <PrototypeBanner />}
-      <span className="text-7xl" aria-hidden>
-        {avatarFor(learner.avatarKey).emoji}
-      </span>
+      <Buddy
+        avatarKey={learner.avatarKey}
+        hat={learner.outfitHat}
+        background={learner.outfitBackground}
+        size="lg"
+      />
       <h1 className="text-4xl font-bold">Hi {learner.nickname}!</h1>
       <p className="text-xl">
         Grade {learner.gradeNumber} · <span aria-label={`${xp} XP`}>⭐ {xp} XP</span>
@@ -49,6 +53,13 @@ async function ChildHome() {
           ))}
         </ul>
       )}
+      <Link
+        href="/kids/dress-up"
+        className="flex min-h-16 w-full items-center justify-center gap-3 rounded-2xl border-4 border-violet-300 bg-violet-50 text-2xl font-bold"
+      >
+        <span aria-hidden>👒</span> Dress up
+      </Link>
+      <SoundToggle />
       <form action={switchChildAction} className="w-full">
         <button
           type="submit"
