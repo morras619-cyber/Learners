@@ -15,13 +15,14 @@ Hosting for **preview/test links only** while we build. No real family data goes
 - On preview links, draft curriculum content is allowed and shows the prototype banner. On
   production, drafts are off unless explicitly overridden (see `src/lib/config.ts`).
 
-- **No database is connected to the test links yet** (founder's choice, for now). Pages that
-  need stored data, such as log-in and practice, show "Something went wrong on our side". The
-  stage reports include phone screenshots instead.
-- **Sign-up on preview links does not work yet:** it needs the database (above) and an email
-  service to send confirmation links. No email provider is chosen (cost decision). Until then,
-  try sign-up locally with Mailpit, or log in as the made-up demo parent once a database is
-  connected.
+- **Database on the test links:** a free Neon database (Vercel Marketplace, "Create New Neon
+  Account", connected to the **Preview** environment only, prefix `DATABASE`, so the app gets
+  `DATABASE_URL` and `DATABASE_URL_UNPOOLED`). It is outside South Africa, so **only made-up
+  data** may be typed in. The demo parent, demo children and demo admin are added on every
+  build (see README "Demo family").
+- **Sign-up on preview links does not work yet:** it needs an email service to send
+  confirmation links. No email provider is chosen (cost decision). Use the demo accounts, or
+  try sign-up locally with Mailpit.
 
 ## Before real users (decisions for the founder)
 
