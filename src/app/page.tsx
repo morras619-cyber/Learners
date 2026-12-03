@@ -17,6 +17,9 @@ export default function Home() {
         <Link href="/login" className={`${linkButton} border-2 border-zinc-400`}>
           Parent log in
         </Link>
+        <Link href="/kids" className={`${linkButton} border-2 border-zinc-400`}>
+          Children: start here
+        </Link>
       </div>
       <p className="text-sm">
         <Link href="/privacy" className="underline">

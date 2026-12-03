@@ -1,0 +1,244 @@
+/**
+ * Family devices and children's PIN log-in.
+ *
+ * How it works:
+ *  1. A signed-in parent taps "Set up this device for my children". The browser gets a long,
+ *     random device token in an HttpOnly cookie. We store only a SHA-256 hash of it, so a
+ *     leaked database cannot be used to log in.
+ *  2. On that device, children see ONLY that parent's children (nickname + picture), pick
+ *     theirs and type their 4-digit PIN.
+ *  3. A correct PIN starts a short child session (2 hours) for that one child only.
+ *  4. 5 wrong PINs lock the profile for 15 minutes. A parent can reset the PIN, which unlocks it.
+ *
+ * Tokens come from Node's built-in secure random generator; PINs are checked with argon2.
+ * No device name, model, IP address or browser details are stored.
+ */
+import { createHash, randomBytes } from "node:crypto";
+import { z } from "zod";
+import type { Db } from "@/db/client";
+import { audit } from "./audit";
+import { hasCurrentConsent } from "./consent";
+import { verifyPin } from "./pin";
+
+export const CHILD_SESSION_MINUTES = 120;
+export const MAX_PIN_TRIES = 5;
+export const LOCK_MINUTES = 15;
+export const DEVICE_COOKIE_DAYS = 180;
+
+const newToken = () => randomBytes(32).toString("base64url");
+const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
+
+// ─── Devices (parent side) ───
+
+export async function createFamilyDevice(db: Db, parentId: string) {
+  const token = newToken();
+  const device = await db.familyDevice.create({
+    data: { userId: parentId, tokenHash: hashToken(token) },
+  });
+  await audit(db, {
+    action: "device.created",
+    actorType: "parent",
+    actorUserId: parentId,
+    targetType: "family_device",
+    targetId: device.id,
+  });
+  return { token, device };
+}
+
+export async function listDevices(db: Db, parentId: string) {
+  return db.familyDevice.findMany({
+    where: { userId: parentId, revokedAt: null },
+    select: { id: true, createdAt: true, lastUsedAt: true },
+    orderBy: { createdAt: "asc" },
+  });
+}
+
+/** Stop a device working for children. Only the parent who owns it can do this. */
+export async function revokeDevice(db: Db, parentId: string, deviceId: string) {
+  if (!z.uuid().safeParse(deviceId).success) return false;
+  const now = new Date();
+  const { count } = await db.familyDevice.updateMany({
+    where: { id: deviceId, userId: parentId, revokedAt: null },
+    data: { revokedAt: now },
+  });
+  if (count === 0) return false;
+  await db.learnerSession.updateMany({
+    where: { familyDeviceId: deviceId, revokedAt: null },
+    data: { revokedAt: now },
+  });
+  await audit(db, {
+    action: "device.revoked",
+    actorType: "parent",
+    actorUserId: parentId,
+    targetType: "family_device",
+    targetId: deviceId,
+  });
+  return true;
+}
+
+/** Stop ALL of a parent's devices and child sessions (e.g. when consent is withdrawn). */
+export async function revokeAllDevices(
+  db: Pick<Db, "familyDevice" | "learnerSession">,
+  parentId: string,
+) {
+  const now = new Date();
+  await db.learnerSession.updateMany({
+    where: { familyDevice: { userId: parentId }, revokedAt: null },
+    data: { revokedAt: now },
+  });
+  await db.familyDevice.updateMany({
+    where: { userId: parentId, revokedAt: null },
+    data: { revokedAt: now },
+  });
+}
+
+// ─── On the device (child side) ───
+
+/** The active device for this token, if its parent still has current consent. */
+export async function findDevice(db: Db, token: string | undefined) {
+  if (!token) return null;
+  const device = await db.familyDevice.findUnique({ where: { tokenHash: hashToken(token) } });
+  if (!device || device.revokedAt) return null;
+  if (!(await hasCurrentConsent(db, device.userId))) return null;
+  return device;
+}
+
+/** Children who may log in on this device: linked to its parent, with consent not withdrawn. */
+const loginableChild = (parentId: string) => ({
+  guardianLinks: { some: { userId: parentId } },
+  consentRecords: {
+    some: { type: "child_data_processing" as const, withdrawnAt: null, userId: parentId },
+  },
+});
+
+/** What the "Who is learning?" screen shows: nickname and picture only. */
+export async function childrenForDevice(db: Db, deviceToken: string | undefined) {
+  const device = await findDevice(db, deviceToken);
+  if (!device) return null;
+  return db.learnerProfile.findMany({
+    where: loginableChild(device.userId),
+    select: { id: true, nickname: true, avatarKey: true },
+    orderBy: { createdAt: "asc" },
+  });
+}
+
+export async function childForDevice(db: Db, deviceToken: string | undefined, childId: string) {
+  const device = await findDevice(db, deviceToken);
+  if (!device || !z.uuid().safeParse(childId).success) return null;
+  return db.learnerProfile.findFirst({
+    where: { id: childId, ...loginableChild(device.userId) },
+    select: { id: true, nickname: true, avatarKey: true },
+  });
+}
+
+export type ChildLoginResult =
+  | { ok: true; sessionToken: string; expiresAt: Date }
+  | { ok: false; reason: "not_found" }
+  | { ok: false; reason: "locked"; until: Date }
+  | { ok: false; reason: "wrong_pin"; triesLeft: number };
+
+export async function childLogin(
+  db: Db,
+  deviceToken: string | undefined,
+  childId: string,
+  pin: string,
+  now = new Date(),
+): Promise<ChildLoginResult> {
+  const device = await findDevice(db, deviceToken);
+  if (!device || !z.uuid().safeParse(childId).success) return { ok: false, reason: "not_found" };
+  const child = await db.learnerProfile.findFirst({
+    where: { id: childId, ...loginableChild(device.userId) },
+  });
+  if (!child) return { ok: false, reason: "not_found" };
+
+  if (child.pinLockedUntil && child.pinLockedUntil > now) {
+    return { ok: false, reason: "locked", until: child.pinLockedUntil };
+  }
+
+  if (!(await verifyPin(child.pinHash, pin))) {
+    const updated = await db.learnerProfile.update({
+      where: { id: child.id },
+      data: { pinFailedAttempts: { increment: 1 } },
+    });
+    await audit(db, {
+      action: "learner.login_failed",
+      actorType: "anonymous",
+      targetType: "learner",
+      targetId: child.id,
+    });
+    if (updated.pinFailedAttempts >= MAX_PIN_TRIES) {
+      const until = new Date(now.getTime() + LOCK_MINUTES * 60_000);
+      await db.learnerProfile.update({
+        where: { id: child.id },
+        data: { pinFailedAttempts: 0, pinLockedUntil: until },
+      });
+      await audit(db, {
+        action: "learner.locked",
+        actorType: "system",
+        targetType: "learner",
+        targetId: child.id,
+        metadata: { minutes: LOCK_MINUTES },
+      });
+      return { ok: false, reason: "locked", until };
+    }
+    return { ok: false, reason: "wrong_pin", triesLeft: MAX_PIN_TRIES - updated.pinFailedAttempts };
+  }
+
+  const sessionToken = newToken();
+  const expiresAt = new Date(now.getTime() + CHILD_SESSION_MINUTES * 60_000);
+  await db.$transaction([
+    db.learnerProfile.update({
+      where: { id: child.id },
+      data: { pinFailedAttempts: 0, pinLockedUntil: null },
+    }),
+    db.familyDevice.update({ where: { id: device.id }, data: { lastUsedAt: now } }),
+    db.learnerSession.create({
+      data: {
+        learnerProfileId: child.id,
+        familyDeviceId: device.id,
+        tokenHash: hashToken(sessionToken),
+        createdAt: now,
+        expiresAt,
+      },
+    }),
+  ]);
+  await audit(db, {
+    action: "learner.login",
+    actorType: "learner",
+    targetType: "learner",
+    targetId: child.id,
+    metadata: { device: device.id },
+  });
+  return { ok: true, sessionToken, expiresAt };
+}
+
+/** The child signed in with this session token, if it is still valid. */
+export async function findLearnerSession(db: Db, sessionToken: string | undefined, now?: Date) {
+  if (!sessionToken) return null;
+  const session = await db.learnerSession.findUnique({
+    where: { tokenHash: hashToken(sessionToken) },
+    include: {
+      familyDevice: { select: { revokedAt: true } },
+      learnerProfile: { select: { id: true, nickname: true, avatarKey: true, gradeNumber: true } },
+    },
+  });
+  if (!session || session.revokedAt || session.familyDevice.revokedAt) return null;
+  // The clock is read only after the database lookup (Next.js prefetching requires this).
+  if (session.expiresAt <= (now ?? new Date())) return null;
+  return { sessionId: session.id, expiresAt: session.expiresAt, learner: session.learnerProfile };
+}
+
+export async function endLearnerSession(db: Db, sessionToken: string | undefined) {
+  const session = await findLearnerSession(db, sessionToken);
+  if (!session) return;
+  await db.learnerSession.update({
+    where: { id: session.sessionId },
+    data: { revokedAt: new Date() },
+  });
+  await audit(db, {
+    action: "learner.logout",
+    actorType: "learner",
+    targetType: "learner",
+    targetId: session.learner.id,
+  });
+}

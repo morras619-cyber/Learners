@@ -1,0 +1,51 @@
+import { expect, type Page } from "@playwright/test";
+
+export const MAILPIT = process.env.MAILPIT_URL ?? "http://localhost:8025";
+export const PASSWORD = "a-good-long-password";
+
+/** Each test acts as its own made-up visitor so rate limits don't carry over between runs. */
+export async function freshVisitor(page: Page) {
+  const n = () => Math.floor(Math.random() * 250) + 1;
+  await page.setExtraHTTPHeaders({ "x-forwarded-for": `198.51.${n()}.${n()}` });
+}
+
+export const uniqueEmail = (tag: string) =>
+  `${tag}-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.com`;
+
+/** Wait for an email to this address and return the first link in it. */
+export async function linkFromEmail(page: Page, to: string): Promise<string> {
+  for (let i = 0; i < 40; i++) {
+    const res = await page.request.get(
+      `${MAILPIT}/api/v1/search?query=${encodeURIComponent(`to:"${to}"`)}`,
+    );
+    const { messages } = await res.json();
+    if (messages?.length) {
+      const msg = await (
+        await page.request.get(`${MAILPIT}/api/v1/message/${messages[0].ID}`)
+      ).json();
+      return (msg.Text as string).match(/http\S+/)![0];
+    }
+    await page.waitForTimeout(250);
+  }
+  throw new Error(`No email arrived for ${to}`);
+}
+
+/** Sign up through the website, confirm by email, and end on the account page. */
+export async function signUpConfirmedParent(page: Page, email: string) {
+  await page.goto("/signup");
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+  await page.getByRole("checkbox", { name: /terms/i }).check();
+  await page.getByRole("checkbox", { name: /privacy notice/i }).check();
+  await page.getByRole("button", { name: /create account/i }).click();
+  await expect(page.getByText(/check your email/i)).toBeVisible();
+  await page.goto(await linkFromEmail(page, email));
+  await expect(page).toHaveURL(/\/account$/);
+}
+
+export async function logIn(page: Page, email: string) {
+  await page.goto("/login");
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+  await page.getByRole("button", { name: "Log in" }).click();
+}

@@ -2,38 +2,13 @@
  * A parent signs up, confirms their email (read from Mailpit, the local mail catcher),
  * sees their account, logs out, logs back in, and withdraws consent.
  */
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { freshVisitor, linkFromEmail, PASSWORD, uniqueEmail } from "./helpers";
 
-const MAILPIT = process.env.MAILPIT_URL ?? "http://localhost:8025";
-const PASSWORD = "a-good-long-password";
-
-// Sign-up and log-in are rate-limited per visitor. Give each test its own made-up visitor
-// address (from a range reserved for documentation) so re-running tests doesn't hit the limit.
-test.beforeEach(async ({ page }) => {
-  const n = () => Math.floor(Math.random() * 250) + 1;
-  await page.setExtraHTTPHeaders({ "x-forwarded-for": `198.51.${n()}.${n()}` });
-});
-
-/** Wait for an email to this address and return the first link in it. */
-async function linkFromEmail(page: Page, to: string): Promise<string> {
-  for (let i = 0; i < 40; i++) {
-    const res = await page.request.get(
-      `${MAILPIT}/api/v1/search?query=${encodeURIComponent(`to:"${to}"`)}`,
-    );
-    const { messages } = await res.json();
-    if (messages?.length) {
-      const msg = await (
-        await page.request.get(`${MAILPIT}/api/v1/message/${messages[0].ID}`)
-      ).json();
-      return (msg.Text as string).match(/http\S+/)![0];
-    }
-    await page.waitForTimeout(250);
-  }
-  throw new Error(`No email arrived for ${to}`);
-}
+test.beforeEach(({ page }) => freshVisitor(page));
 
 test("parent sign up, confirm email, log out, log in, withdraw consent", async ({ page }) => {
-  const email = `e2e-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.com`;
+  const email = uniqueEmail("e2e");
 
   await page.goto("/");
   await page.getByRole("link", { name: "Parent sign up" }).click();

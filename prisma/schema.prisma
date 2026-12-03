@@ -326,6 +326,7 @@ model User {
   reviewedObjectives Objective[]             @relation("ObjectiveReviewer")
   reviewedQuestions  Question[]              @relation("QuestionReviewer")
   prerequisitesAdded ObjectivePrerequisite[]
+  familyDevices      FamilyDevice[]
 
   @@map("users")
   @@schema("app")
@@ -440,8 +441,45 @@ model LearnerProfile {
   attempts         Attempt[]
   mastery          Mastery[]
   xpEntries        XpLedger[]
+  learnerSessions  LearnerSession[]
 
   @@map("learner_profiles")
+  @@schema("app")
+}
+
+/// A phone/tablet a parent has set up so their children can log in with a PIN.
+/// The browser keeps a random token in an HttpOnly cookie; we store only its SHA-256 hash.
+/// No device name, model, IP address or browser details are stored.
+model FamilyDevice {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @db.Uuid // the parent who set it up; children shown = that parent's children
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash  String    @unique
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+  revokedAt  DateTime?
+
+  learnerSessions LearnerSession[]
+
+  @@index([userId])
+  @@map("family_devices")
+  @@schema("app")
+}
+
+/// A child's short-lived log-in on a family device. Grants access to that one child only.
+model LearnerSession {
+  id               String         @id @default(uuid()) @db.Uuid
+  learnerProfileId String         @db.Uuid
+  learnerProfile   LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  familyDeviceId   String         @db.Uuid
+  familyDevice     FamilyDevice   @relation(fields: [familyDeviceId], references: [id], onDelete: Cascade)
+  tokenHash        String         @unique
+  createdAt        DateTime       @default(now())
+  expiresAt        DateTime
+  revokedAt        DateTime?
+
+  @@index([learnerProfileId])
+  @@map("learner_sessions")
   @@schema("app")
 }
 

@@ -1,0 +1,164 @@
+/**
+ * Child profiles, as seen by a parent. EVERY function here takes the signed-in parent's ID
+ * and only touches children linked to that parent (guardian_links). A child that belongs to
+ * another family is reported as "not found", exactly like a child that does not exist.
+ */
+import { z } from "zod";
+import type { Db } from "@/db/client";
+import { PRIVACY_NOTICE_VERSION } from "@/legal/versions";
+import { audit } from "./audit";
+import { AVATAR_KEYS } from "./avatars";
+import { hashPin, PinSchema } from "./pin";
+
+export class ChildNotFoundError extends Error {
+  constructor() {
+    super("Child not found.");
+    this.name = "ChildNotFoundError";
+  }
+}
+
+/** Nickname: letters, spaces, hyphens and apostrophes only (so no emails, phone or ID numbers). */
+export const NicknameSchema = z
+  .string()
+  .trim()
+  .min(1, { error: "Please enter a nickname." })
+  .max(30, { error: "Nicknames can have at most 30 letters." })
+  .regex(/^[\p{L}\p{M}][\p{L}\p{M}' -]*$/u, {
+    error: "Use letters only (spaces, - and ' are fine). No numbers or symbols.",
+  });
+
+export const ChildDetailsSchema = z.object({
+  nickname: NicknameSchema,
+  gradeNumber: z.coerce
+    .number({ error: "Please choose a grade." })
+    .int()
+    .min(1, { error: "Please choose a grade." })
+    .max(7, { error: "Please choose a grade." }),
+  avatarKey: z.enum(AVATAR_KEYS, { error: "Please choose a picture." }),
+});
+
+export const NewPinSchema = z
+  .object({ pin: PinSchema, pinConfirm: z.string() })
+  .refine((v) => v.pin === v.pinConfirm, {
+    error: "The two PINs are different.",
+    path: ["pinConfirm"],
+  });
+
+export type ChildDetails = z.infer<typeof ChildDetailsSchema>;
+
+const childSelect = {
+  id: true,
+  nickname: true,
+  gradeNumber: true,
+  avatarKey: true,
+  pinLockedUntil: true,
+  createdAt: true,
+} as const;
+
+/** The parent's children, oldest profile first. */
+export async function listChildren(db: Db, parentId: string) {
+  return db.learnerProfile.findMany({
+    where: { guardianLinks: { some: { userId: parentId } } },
+    select: childSelect,
+    orderBy: { createdAt: "asc" },
+  });
+}
+
+/** One of the parent's children, or ChildNotFoundError. */
+export async function getChild(db: Db, parentId: string, childId: string) {
+  if (!z.uuid().safeParse(childId).success) throw new ChildNotFoundError();
+  const child = await db.learnerProfile.findFirst({
+    where: { id: childId, guardianLinks: { some: { userId: parentId } } },
+    select: childSelect,
+  });
+  if (!child) throw new ChildNotFoundError();
+  return child;
+}
+
+/**
+ * Add a child. The parent must consent to us processing this child's data; the consent is
+ * recorded against the current Privacy Notice version.
+ */
+export async function createChild(
+  db: Db,
+  parentId: string,
+  input: ChildDetails & { pin: string; consent: true },
+) {
+  const details = ChildDetailsSchema.parse(input);
+  const pinHash = await hashPin(input.pin);
+  if (input.consent !== true) throw new Error("Consent is required to add a child.");
+
+  return db.$transaction(async (tx) => {
+    const child = await tx.learnerProfile.create({ data: { ...details, pinHash } });
+    await tx.guardianLink.create({
+      data: { userId: parentId, learnerProfileId: child.id, relationship: "primary" },
+    });
+    const consent = await tx.consentRecord.create({
+      data: {
+        userId: parentId,
+        learnerProfileId: child.id,
+        type: "child_data_processing",
+        documentVersion: PRIVACY_NOTICE_VERSION,
+      },
+    });
+    await audit(tx, {
+      action: "learner.created",
+      actorType: "parent",
+      actorUserId: parentId,
+      targetType: "learner",
+      targetId: child.id,
+    });
+    await audit(tx, {
+      action: "consent.given",
+      actorType: "parent",
+      actorUserId: parentId,
+      targetType: "consent_record",
+      targetId: consent.id,
+      metadata: { type: "child_data_processing", documentVersion: PRIVACY_NOTICE_VERSION },
+    });
+    return child;
+  });
+}
+
+/** Change a child's nickname, grade or picture. */
+export async function updateChild(db: Db, parentId: string, childId: string, input: ChildDetails) {
+  const before = await getChild(db, parentId, childId);
+  const details = ChildDetailsSchema.parse(input);
+  const changed = (Object.keys(details) as (keyof ChildDetails)[]).filter(
+    (k) => details[k] !== before[k],
+  );
+  if (changed.length === 0) return before;
+  await db.learnerProfile.update({ where: { id: before.id }, data: details });
+  await audit(db, {
+    action: "learner.updated",
+    actorType: "parent",
+    actorUserId: parentId,
+    targetType: "learner",
+    targetId: before.id,
+    metadata: { fields: changed }, // which fields changed, never their values
+  });
+  return getChild(db, parentId, childId);
+}
+
+/** Set a new PIN. Also unlocks the profile and logs the child out everywhere. */
+export async function resetChildPin(db: Db, parentId: string, childId: string, pin: string) {
+  const child = await getChild(db, parentId, childId);
+  const pinHash = await hashPin(pin);
+  await db.$transaction([
+    db.learnerProfile.update({
+      where: { id: child.id },
+      data: { pinHash, pinFailedAttempts: 0, pinLockedUntil: null },
+    }),
+    db.learnerSession.updateMany({
+      where: { learnerProfileId: child.id, revokedAt: null },
+      data: { revokedAt: new Date() },
+    }),
+  ]);
+  await audit(db, {
+    action: "learner.pin_reset",
+    actorType: "parent",
+    actorUserId: parentId,
+    targetType: "learner",
+    targetId: child.id,
+  });
+}

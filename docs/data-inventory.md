@@ -35,6 +35,19 @@ sign up with their address. Locally these go to Mailpit; no real email provider 
 | pinHash                            | Stops siblings using each other's profile; stored only as a one-way hash       |
 | pinFailedAttempts / pinLockedUntil | Protection against PIN guessing                                                |
 
+Nicknames may contain letters, spaces, `-` and `'` only, so numbers (phone, ID) and email
+addresses cannot be typed in.
+
+## Family devices and children's log-ins
+
+| Table            | Field(s)                                                                    | Why                                                                                                                           |
+| ---------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| family_devices   | parent, hash of the device token, set-up / last-used / removed time         | Lets children log in with a PIN only on devices their parent set up. No device name, model, IP or browser stored              |
+| learner_sessions | child, device, hash of the session token, start / expiry (2 h) / ended time | Keeps a child logged in for a short time; gives access to that one child only. Database refuses sessions longer than 12 hours |
+
+Cookies: `learners.family_device` (random token, 180 days, HttpOnly) and
+`learners.child_session` (random token, 2 hours, HttpOnly). Neither contains personal data.
+
 **Not collected:** surname, photo, date of birth, ID number, address, school, phone, email,
 free-text answers.
 
@@ -61,7 +74,9 @@ free-text answers.
 | audit_log | actor ID, action, target ID, small non-personal details, time | Security and accountability; IDs only |
 
 Audit actions so far: sign-up, email confirmed, log in, failed log in (reason only, no email
-or password), log out, consent given, consent withdrawn.
+or password), log out, consent given, consent withdrawn; child added, child details changed
+(field names only, never the values), PIN reset, child log in, wrong PIN, profile locked, child
+log out; family device set up, family device removed.
 
 ## Not personal data
 

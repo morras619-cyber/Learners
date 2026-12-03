@@ -1,0 +1,123 @@
+"use server";
+
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { getDb } from "@/db/client";
+import { getAuth } from "@/lib/auth";
+import { setDeviceCookie } from "@/lib/child-session";
+import { createFamilyDevice, revokeDevice } from "@/lib/family-device";
+import {
+  ChildDetailsSchema,
+  createChild,
+  NewPinSchema,
+  resetChildPin,
+  updateChild,
+} from "@/lib/learners";
+import { requireParent } from "@/lib/session";
+
+export type FormState =
+  | {
+      errors?: Record<string, string>;
+      done?: boolean;
+      /** What was typed (never the PIN), so a mistake does not wipe the form. */
+      values?: { nickname: string; gradeNumber: string; avatarKey: string };
+    }
+  | undefined;
+
+const typedDetails = (f: FormData) => ({
+  nickname: field(f, "nickname"),
+  gradeNumber: field(f, "gradeNumber"),
+  avatarKey: field(f, "avatarKey"),
+});
+
+function firstErrors(error: z.ZodError): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const issue of error.issues) {
+    const key = String(issue.path[0] ?? "form");
+    out[key] ??= issue.message;
+  }
+  return out;
+}
+
+const field = (f: FormData, name: string) => String(f.get(name) ?? "");
+
+const NewChildForm = ChildDetailsSchema.and(NewPinSchema).and(
+  z.object({
+    consent: z.literal("on", {
+      error: "Please tick the box to agree to us storing your child's learning data.",
+    }),
+  }),
+);
+
+export async function addChildAction(_prev: FormState, form: FormData): Promise<FormState> {
+  const parent = await requireParent();
+  const parsed = NewChildForm.safeParse({
+    nickname: field(form, "nickname"),
+    gradeNumber: field(form, "gradeNumber"),
+    avatarKey: field(form, "avatarKey"),
+    pin: field(form, "pin"),
+    pinConfirm: field(form, "pinConfirm"),
+    consent: form.get("consent"),
+  });
+  if (!parsed.success) return { errors: firstErrors(parsed.error), values: typedDetails(form) };
+  const { nickname, gradeNumber, avatarKey, pin } = parsed.data;
+  await createChild(getDb(), parent.userId, {
+    nickname,
+    gradeNumber,
+    avatarKey,
+    pin,
+    consent: true,
+  });
+  redirect("/account?notice=child_added");
+}
+
+export async function updateChildAction(
+  childId: string,
+  _prev: FormState,
+  form: FormData,
+): Promise<FormState> {
+  const parent = await requireParent();
+  const parsed = ChildDetailsSchema.safeParse({
+    nickname: field(form, "nickname"),
+    gradeNumber: field(form, "gradeNumber"),
+    avatarKey: field(form, "avatarKey"),
+  });
+  if (!parsed.success) return { errors: firstErrors(parsed.error), values: typedDetails(form) };
+  // Scoped to this parent's own children; another family's child is "not found".
+  await updateChild(getDb(), parent.userId, childId, parsed.data);
+  redirect("/account?notice=child_updated");
+}
+
+export async function resetPinAction(
+  childId: string,
+  _prev: FormState,
+  form: FormData,
+): Promise<FormState> {
+  const parent = await requireParent();
+  const parsed = NewPinSchema.safeParse({
+    pin: field(form, "pin"),
+    pinConfirm: field(form, "pinConfirm"),
+  });
+  if (!parsed.success) return { errors: firstErrors(parsed.error) };
+  await resetChildPin(getDb(), parent.userId, childId, parsed.data.pin);
+  return { done: true };
+}
+
+/**
+ * Turn this browser into a family device: children can then log in here with their PIN.
+ * The parent is logged out, so a child cannot reach the parent's account on this device.
+ */
+export async function setUpDeviceAction() {
+  const parent = await requireParent();
+  const { token } = await createFamilyDevice(getDb(), parent.userId);
+  await setDeviceCookie(token);
+  await getAuth().api.signOut({ headers: await headers() });
+  redirect("/kids");
+}
+
+export async function removeDeviceAction(form: FormData) {
+  const parent = await requireParent();
+  await revokeDevice(getDb(), parent.userId, field(form, "deviceId"));
+  redirect("/account?notice=device_removed");
+}

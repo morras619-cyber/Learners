@@ -45,6 +45,15 @@ confirming they land on `/account`, where they can see what they agreed to, with
 and log out. Login is handled by the Better Auth library (argon2 password hashing, HttpOnly
 cookies, same-site checks, rate limits); see `src/lib/auth.ts`.
 
+## Children (Stage 3)
+
+On `/account` a parent adds a child (nickname, grade, picture, 4-digit PIN, and ticks consent
+for that child's data), edits details, and can set a new PIN. **"Set up this device for my
+children"** turns the phone into a family device and logs the parent out. Children then open
+`/kids`, tap their picture and type their PIN on a big keypad. A child's log-in lasts 2 hours
+and covers only that child. 5 wrong PINs lock the profile for 15 minutes; a parent setting a
+new PIN unlocks it. Parents can remove a device from their account page.
+
 ## Important settings
 
 `ALLOW_DRAFT_CONTENT` decides whether children can see curriculum content that no teacher has
@@ -55,8 +64,8 @@ it to `true` in production, the app **refuses to start** (unless the override
 ## Demo family (made-up, local and preview links only)
 
 Parent `demo.parent@example.com`, password `demo-password-123`, with two children: **Lindi**
-(Grade 4, lion, PIN 1234) and **Kabelo** (Grade 2, giraffe, PIN 2468). Child login arrives in
-Stage 3. The demo family is
+(Grade 4, lion, PIN 1234) and **Kabelo** (Grade 2, giraffe, PIN 2468). Log in as the demo
+parent and tap "Set up this device for my children" to try child log-in. The demo family is
 never created in production.
 
 ## Curriculum content
@@ -71,7 +80,7 @@ that is already in the database.
 0. Scaffold - **done**
 1. Schema and seed (Prisma, curriculum import, demo family) - **done**
 2. Parent auth and consent - **done**
-3. Child profiles and child login
+3. Child profiles and child login - **done**
 4. Curriculum browsing and admin review
 5. Practice loop
 6. Parent dashboard

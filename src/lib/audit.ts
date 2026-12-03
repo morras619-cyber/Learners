@@ -12,10 +12,19 @@ export type AuditAction =
   | "auth.login_failed"
   | "auth.logout"
   | "consent.given"
-  | "consent.withdrawn";
+  | "consent.withdrawn"
+  | "learner.created"
+  | "learner.updated"
+  | "learner.pin_reset"
+  | "learner.login"
+  | "learner.login_failed"
+  | "learner.locked"
+  | "learner.logout"
+  | "device.created"
+  | "device.revoked";
 
 export async function audit(
-  db: Db,
+  db: Pick<Db, "auditLog">, // the main client or a transaction
   entry: {
     action: AuditAction;
     actorType: "parent" | "admin" | "learner" | "system" | "anonymous";

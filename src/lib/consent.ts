@@ -5,6 +5,7 @@
 import type { Db } from "@/db/client";
 import { PRIVACY_NOTICE_VERSION, TERMS_VERSION } from "@/legal/versions";
 import { audit } from "./audit";
+import { revokeAllDevices } from "./family-device";
 
 const ACCOUNT_CONSENTS = [
   { type: "terms_of_service", version: TERMS_VERSION },
@@ -53,6 +54,8 @@ export async function withdrawAccountConsent(db: Db, userId: string) {
       metadata: { type: r.type, documentVersion: r.documentVersion },
     });
   }
+  // Without the parent's consent, their children can no longer log in on any device.
+  await revokeAllDevices(db, userId);
 }
 
 export async function listAccountConsents(db: Db, userId: string) {

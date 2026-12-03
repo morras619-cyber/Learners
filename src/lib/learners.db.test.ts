@@ -1,0 +1,324 @@
+/**
+ * Child profiles, family devices and children's PIN log-in, against the test database.
+ * Includes attempts by one family to see or change another family's children.
+ */
+import { afterAll, beforeEach, describe, expect, it } from "vitest";
+import { resetDb, testDb } from "@/db/test-helpers";
+import { PRIVACY_NOTICE_VERSION } from "@/legal/versions";
+import { giveAccountConsent, withdrawAccountConsent } from "./consent";
+import {
+  childForDevice,
+  childLogin,
+  childrenForDevice,
+  createFamilyDevice,
+  endLearnerSession,
+  findLearnerSession,
+  listDevices,
+  LOCK_MINUTES,
+  revokeDevice,
+} from "./family-device";
+import {
+  ChildNotFoundError,
+  createChild,
+  getChild,
+  listChildren,
+  NicknameSchema,
+  resetChildPin,
+  updateChild,
+} from "./learners";
+
+const db = testDb();
+
+async function makeParent(email: string) {
+  const user = await db.user.create({ data: { email, emailVerified: true } });
+  await giveAccountConsent(db, user.id);
+  return user;
+}
+
+const lindi = {
+  nickname: "Lindi",
+  gradeNumber: 4,
+  avatarKey: "lion" as const,
+  pin: "1234",
+  consent: true as const,
+};
+const sipho = {
+  nickname: "Sipho",
+  gradeNumber: 6,
+  avatarKey: "zebra" as const,
+  pin: "9876",
+  consent: true as const,
+};
+
+async function twoFamilies() {
+  const a = await makeParent("a@example.com");
+  const b = await makeParent("b@example.com");
+  const childA = await createChild(db, a.id, lindi);
+  const childB = await createChild(db, b.id, sipho);
+  return { a, b, childA, childB };
+}
+
+beforeEach(() => resetDb(db));
+afterAll(() => db.$disconnect());
+
+describe("adding and editing children", () => {
+  it("stores only nickname, grade, picture and a hashed PIN, with consent and audit", async () => {
+    const parent = await makeParent("p@example.com");
+    const child = await createChild(db, parent.id, lindi);
+
+    const row = await db.learnerProfile.findUniqueOrThrow({ where: { id: child.id } });
+    expect(row.nickname).toBe("Lindi");
+    expect(row.pinHash).toMatch(/^\$argon2id\$/);
+    expect(row.pinHash).not.toContain("1234");
+
+    const consent = await db.consentRecord.findFirstOrThrow({
+      where: { learnerProfileId: child.id },
+    });
+    expect(consent).toMatchObject({
+      userId: parent.id,
+      type: "child_data_processing",
+      documentVersion: PRIVACY_NOTICE_VERSION,
+      withdrawnAt: null,
+    });
+    const actions = (await db.auditLog.findMany({ where: { actorUserId: parent.id } })).map(
+      (a) => a.action,
+    );
+    expect(actions).toEqual(expect.arrayContaining(["learner.created", "consent.given"]));
+  });
+
+  it("refuses nicknames that look like emails, phone numbers or ID numbers", () => {
+    for (const bad of [
+      "",
+      "   ",
+      "lindi@example.com",
+      "0821234567",
+      "Lindi 2",
+      "A".repeat(31),
+      "<b>x</b>",
+    ]) {
+      expect(NicknameSchema.safeParse(bad).success, bad).toBe(false);
+    }
+    for (const ok of ["Lindi", "Thabo-Junior", "Zoë", "N'wa", "Mpho K"]) {
+      expect(NicknameSchema.safeParse(ok).success, ok).toBe(true);
+    }
+  });
+
+  it("refuses unknown pictures, grades outside 1-7 and PINs that are not 4 digits", async () => {
+    const parent = await makeParent("p@example.com");
+    await expect(
+      createChild(db, parent.id, { ...lindi, avatarKey: "dragon" as never }),
+    ).rejects.toThrow();
+    await expect(createChild(db, parent.id, { ...lindi, gradeNumber: 8 })).rejects.toThrow();
+    await expect(createChild(db, parent.id, { ...lindi, pin: "12a4" })).rejects.toThrow();
+    await expect(createChild(db, parent.id, { ...lindi, pin: "12345" })).rejects.toThrow();
+    expect(await db.learnerProfile.count()).toBe(0);
+  });
+
+  it("updates details and records which fields changed (not their values)", async () => {
+    const parent = await makeParent("p@example.com");
+    const child = await createChild(db, parent.id, lindi);
+    await updateChild(db, parent.id, child.id, {
+      nickname: "Lindiwe",
+      gradeNumber: 5,
+      avatarKey: "lion",
+    });
+    expect(await getChild(db, parent.id, child.id)).toMatchObject({
+      nickname: "Lindiwe",
+      gradeNumber: 5,
+    });
+    const log = await db.auditLog.findFirstOrThrow({ where: { action: "learner.updated" } });
+    expect(log.metadata).toEqual({ fields: ["nickname", "gradeNumber"] });
+    expect(JSON.stringify(log)).not.toContain("Lindiwe");
+  });
+});
+
+describe("one family can never reach another family's children", () => {
+  it("lists only the parent's own children", async () => {
+    const { a, b, childA, childB } = await twoFamilies();
+    expect((await listChildren(db, a.id)).map((c) => c.id)).toEqual([childA.id]);
+    expect((await listChildren(db, b.id)).map((c) => c.id)).toEqual([childB.id]);
+  });
+
+  it("cannot read, edit or reset the PIN of another family's child", async () => {
+    const { a, childB } = await twoFamilies();
+    await expect(getChild(db, a.id, childB.id)).rejects.toBeInstanceOf(ChildNotFoundError);
+    await expect(
+      updateChild(db, a.id, childB.id, { nickname: "Hacked", gradeNumber: 1, avatarKey: "owl" }),
+    ).rejects.toBeInstanceOf(ChildNotFoundError);
+    await expect(resetChildPin(db, a.id, childB.id, "0000")).rejects.toBeInstanceOf(
+      ChildNotFoundError,
+    );
+    const untouched = await db.learnerProfile.findUniqueOrThrow({ where: { id: childB.id } });
+    expect(untouched.nickname).toBe("Sipho");
+  });
+
+  it("a family device shows only its own family, and cannot log in another family's child", async () => {
+    const { a, childA, childB } = await twoFamilies();
+    const { token } = await createFamilyDevice(db, a.id);
+    expect((await childrenForDevice(db, token))!.map((c) => c.id)).toEqual([childA.id]);
+    expect(await childForDevice(db, token, childB.id)).toBeNull();
+    // Even with the other child's correct PIN
+    expect(await childLogin(db, token, childB.id, "9876")).toEqual({
+      ok: false,
+      reason: "not_found",
+    });
+  });
+
+  it("a parent cannot remove another family's device", async () => {
+    const { a, b } = await twoFamilies();
+    const { device } = await createFamilyDevice(db, b.id);
+    expect(await revokeDevice(db, a.id, device.id)).toBe(false);
+    expect(await listDevices(db, b.id)).toHaveLength(1);
+  });
+
+  it("a child session only ever gives access to that one child", async () => {
+    const { a, childA } = await twoFamilies();
+    const { token } = await createFamilyDevice(db, a.id);
+    const login = await childLogin(db, token, childA.id, "1234");
+    if (!login.ok) throw new Error("login failed");
+    const session = await findLearnerSession(db, login.sessionToken);
+    expect(session!.learner).toEqual({
+      id: childA.id,
+      nickname: "Lindi",
+      avatarKey: "lion",
+      gradeNumber: 4,
+    });
+  });
+});
+
+describe("children's PIN log-in", () => {
+  async function familyWithDevice() {
+    const parent = await makeParent("p@example.com");
+    const child = await createChild(db, parent.id, lindi);
+    const { token, device } = await createFamilyDevice(db, parent.id);
+    return { parent, child, token, device };
+  }
+
+  it("needs a set-up family device", async () => {
+    const { child } = await familyWithDevice();
+    expect(await childrenForDevice(db, undefined)).toBeNull();
+    expect(await childrenForDevice(db, "made-up-token")).toBeNull();
+    expect(await childLogin(db, "made-up-token", child.id, "1234")).toEqual({
+      ok: false,
+      reason: "not_found",
+    });
+  });
+
+  it("stores only a hash of the device and session tokens", async () => {
+    const { child, token } = await familyWithDevice();
+    const login = await childLogin(db, token, child.id, "1234");
+    if (!login.ok) throw new Error("login failed");
+    const device = await db.familyDevice.findFirstOrThrow();
+    const session = await db.learnerSession.findFirstOrThrow();
+    expect(device.tokenHash).not.toBe(token);
+    expect(session.tokenHash).not.toBe(login.sessionToken);
+    expect(device.tokenHash).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  it("the right PIN starts a 2-hour session that then expires", async () => {
+    const { child, token } = await familyWithDevice();
+    const now = new Date();
+    const login = await childLogin(db, token, child.id, "1234", now);
+    expect(login.ok).toBe(true);
+    if (!login.ok) return;
+    expect(login.expiresAt.getTime() - now.getTime()).toBe(120 * 60_000);
+    expect(await findLearnerSession(db, login.sessionToken)).not.toBeNull();
+    const later = new Date(now.getTime() + 121 * 60_000);
+    expect(await findLearnerSession(db, login.sessionToken, later)).toBeNull();
+    expect(await db.auditLog.count({ where: { action: "learner.login" } })).toBe(1);
+  });
+
+  it("the database refuses a child session longer than 12 hours", async () => {
+    const { child, device } = await familyWithDevice();
+    const now = new Date();
+    await expect(
+      db.learnerSession.create({
+        data: {
+          learnerProfileId: child.id,
+          familyDeviceId: device.id,
+          tokenHash: "x",
+          createdAt: now,
+          expiresAt: new Date(now.getTime() + 13 * 3600_000),
+        },
+      }),
+    ).rejects.toThrow();
+  });
+
+  it("5 wrong PINs lock the profile for 15 minutes, even for the right PIN", async () => {
+    const { child, token } = await familyWithDevice();
+    const now = new Date();
+    const results = [];
+    for (const pin of ["0000", "1111", "2222", "3333"]) {
+      results.push(await childLogin(db, token, child.id, pin, now));
+    }
+    expect(
+      results.map((r) => (r.ok ? "ok" : r.reason === "wrong_pin" ? r.triesLeft : r.reason)),
+    ).toEqual([4, 3, 2, 1]);
+    const fifth = await childLogin(db, token, child.id, "4444", now);
+    expect(fifth).toMatchObject({ ok: false, reason: "locked" });
+
+    expect(await childLogin(db, token, child.id, "1234", now)).toMatchObject({
+      ok: false,
+      reason: "locked",
+    });
+    const afterLock = new Date(now.getTime() + (LOCK_MINUTES + 1) * 60_000);
+    expect((await childLogin(db, token, child.id, "1234", afterLock)).ok).toBe(true);
+    expect(await db.auditLog.count({ where: { action: "learner.login_failed" } })).toBe(5);
+    expect(await db.auditLog.count({ where: { action: "learner.locked" } })).toBe(1);
+  });
+
+  it("a parent's PIN reset unlocks the profile and logs the child out", async () => {
+    const { parent, child, token } = await familyWithDevice();
+    const login = await childLogin(db, token, child.id, "1234");
+    if (!login.ok) throw new Error("login failed");
+    for (let i = 0; i < 5; i++) await childLogin(db, token, child.id, "0000");
+    expect((await getChild(db, parent.id, child.id)).pinLockedUntil).not.toBeNull();
+
+    await resetChildPin(db, parent.id, child.id, "5678");
+    expect((await getChild(db, parent.id, child.id)).pinLockedUntil).toBeNull();
+    expect(await findLearnerSession(db, login.sessionToken)).toBeNull();
+    expect((await childLogin(db, token, child.id, "1234")).ok).toBe(false);
+    expect((await childLogin(db, token, child.id, "5678")).ok).toBe(true);
+    expect(await db.auditLog.count({ where: { action: "learner.pin_reset" } })).toBe(1);
+  });
+
+  it("switching child ends the session", async () => {
+    const { child, token } = await familyWithDevice();
+    const login = await childLogin(db, token, child.id, "1234");
+    if (!login.ok) throw new Error("login failed");
+    await endLearnerSession(db, login.sessionToken);
+    expect(await findLearnerSession(db, login.sessionToken)).toBeNull();
+  });
+
+  it("removing a device stops it working and ends sessions on it", async () => {
+    const { parent, child, token, device } = await familyWithDevice();
+    const login = await childLogin(db, token, child.id, "1234");
+    if (!login.ok) throw new Error("login failed");
+    expect(await revokeDevice(db, parent.id, device.id)).toBe(true);
+    expect(await childrenForDevice(db, token)).toBeNull();
+    expect(await findLearnerSession(db, login.sessionToken)).toBeNull();
+  });
+
+  it("when the parent withdraws consent, children can no longer log in", async () => {
+    const { parent, child, token } = await familyWithDevice();
+    const login = await childLogin(db, token, child.id, "1234");
+    if (!login.ok) throw new Error("login failed");
+    await withdrawAccountConsent(db, parent.id);
+    expect(await findLearnerSession(db, login.sessionToken)).toBeNull();
+    expect(await childrenForDevice(db, token)).toBeNull();
+    expect((await childLogin(db, token, child.id, "1234")).ok).toBe(false);
+  });
+
+  it("a child whose data consent was withdrawn is not offered for log-in", async () => {
+    const { child, token } = await familyWithDevice();
+    await db.consentRecord.updateMany({
+      where: { learnerProfileId: child.id },
+      data: { withdrawnAt: new Date() },
+    });
+    expect(await childrenForDevice(db, token)).toEqual([]);
+    expect(await childLogin(db, token, child.id, "1234")).toEqual({
+      ok: false,
+      reason: "not_found",
+    });
+  });
+});

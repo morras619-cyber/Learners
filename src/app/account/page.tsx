@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { Page, SecondaryButton } from "@/components/ui";
+import { Alert, Page, SecondaryButton } from "@/components/ui";
 import { getDb } from "@/db/client";
+import { avatarFor } from "@/lib/avatars";
 import { listAccountConsents } from "@/lib/consent";
+import { listDevices } from "@/lib/family-device";
+import { listChildren } from "@/lib/learners";
 import { requireParent } from "@/lib/session";
 import { logoutAction, withdrawConsentAction } from "./actions";
+import { removeDeviceAction, setUpDeviceAction } from "./children/actions";
 
 export const metadata: Metadata = { title: "Your account - Learners" };
 
@@ -15,24 +20,105 @@ const CONSENT_NAMES: Record<string, string> = {
   child_data_processing: "Child's data",
 };
 
+const NOTICES: Record<string, string> = {
+  child_added: "Child added.",
+  child_updated: "Changes saved.",
+  device_removed: "Device removed. Children can no longer log in on it.",
+};
+
 const formatDate = (d: Date) =>
   d.toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" });
 
-async function AccountPanel({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+type Search = { error?: string; notice?: string };
+
+async function AccountPanel({ searchParams }: { searchParams: Promise<Search> }) {
+  const { error, notice } = await searchParams;
   // A failed email-confirmation link lands here with ?error=...
-  if ((await searchParams).error) redirect("/login?notice=verify_error");
+  if (error) redirect("/login?notice=verify_error");
   const parent = await requireParent();
-  const consents = await listAccountConsents(getDb(), parent.userId);
+  const db = getDb();
+  const [children, devices, consents] = await Promise.all([
+    listChildren(db, parent.userId),
+    listDevices(db, parent.userId),
+    listAccountConsents(db, parent.userId),
+  ]);
+  const now = new Date();
 
   return (
     <>
+      {notice && NOTICES[notice] && <Alert kind="info">{NOTICES[notice]}</Alert>}
       <p className="text-base">
         Signed in as <strong>{parent.email}</strong>
       </p>
 
-      <section className="flex flex-col gap-2">
+      <section className="flex flex-col gap-3">
         <h2 className="text-xl font-bold">Your children</h2>
-        <p className="text-base text-zinc-700">Adding children comes in the next build stage.</p>
+        {children.length === 0 && <p className="text-base text-zinc-700">No children added yet.</p>}
+        <ul className="flex flex-col gap-2">
+          {children.map((c) => (
+            <li key={c.id}>
+              <Link
+                href={`/account/children/${c.id}`}
+                className="flex min-h-16 items-center gap-3 rounded-lg border-2 border-zinc-300 p-3 hover:bg-zinc-50"
+              >
+                <span className="text-4xl" aria-hidden>
+                  {avatarFor(c.avatarKey).emoji}
+                </span>
+                <span className="flex flex-col">
+                  <strong className="text-lg">{c.nickname}</strong>
+                  <span className="text-sm text-zinc-700">
+                    Grade {c.gradeNumber}
+                    {c.pinLockedUntil &&
+                      c.pinLockedUntil > now &&
+                      " - locked (too many wrong PINs)"}
+                  </span>
+                </span>
+                <span className="ml-auto text-sm text-blue-700 underline">Edit</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link
+          href="/account/children/new"
+          className="flex min-h-12 items-center justify-center rounded-lg bg-blue-700 px-4 text-lg font-semibold text-white"
+        >
+          Add a child
+        </Link>
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-xl font-bold">Family devices</h2>
+        <p className="text-base">
+          Children log in on a phone or tablet you have set up. They tap their picture and type
+          their PIN. Setting up logs you out on this device, so your child cannot open your account.
+        </p>
+        {children.length > 0 && (
+          <form action={setUpDeviceAction}>
+            <SecondaryButton type="submit">Set up this device for my children</SecondaryButton>
+          </form>
+        )}
+        {devices.length > 0 && (
+          <ul className="flex flex-col gap-2">
+            {devices.map((d) => (
+              <li
+                key={d.id}
+                className="flex items-center gap-3 rounded-lg border border-zinc-300 p-3 text-base"
+              >
+                <span>
+                  Set up {formatDate(d.createdAt)}
+                  <br />
+                  <span className="text-sm text-zinc-600">
+                    {d.lastUsedAt ? `Last used ${formatDate(d.lastUsedAt)}` : "Not used yet"}
+                  </span>
+                </span>
+                <form action={removeDeviceAction} className="ml-auto">
+                  <input type="hidden" name="deviceId" value={d.id} />
+                  <SecondaryButton type="submit">Remove</SecondaryButton>
+                </form>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <section className="flex flex-col gap-2">
@@ -50,8 +136,8 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<{ error?: 
           <SecondaryButton type="submit">Withdraw my consent and log out</SecondaryButton>
         </form>
         <p className="text-sm text-zinc-600">
-          You will not be able to use Learners until you agree again. Deleting your data is added in
-          a later build stage.
+          You will not be able to use Learners, and your children will not be able to log in, until
+          you agree again. Deleting your data is added in a later build stage.
         </p>
       </section>
 
@@ -66,7 +152,7 @@ export default function AccountPage({ searchParams }: PageProps<"/account">) {
   return (
     <Page title="Your account">
       <Suspense fallback={<p className="text-base">Loading...</p>}>
-        <AccountPanel searchParams={searchParams as Promise<{ error?: string }>} />
+        <AccountPanel searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </Page>
   );
