@@ -3,13 +3,19 @@
  * data: data/curriculum/grade{1..7}_maths_question_templates.json.
  */
 import { ALGEBRA_TEMPLATES } from "./algebra";
+import { DATA_TEMPLATES } from "./data";
 import { FRACTION_TEMPLATES } from "./fractions";
+import { MEASUREMENT_TEMPLATES } from "./measurement";
 import { NUMBER_TEMPLATES } from "./number";
 import { PATTERN_TEMPLATES } from "./patterns";
+import { SHAPE_TEMPLATES } from "./shapes";
 
 export const MORE_TEMPLATES = {
   ...NUMBER_TEMPLATES,
   ...PATTERN_TEMPLATES,
   ...FRACTION_TEMPLATES,
   ...ALGEBRA_TEMPLATES,
+  ...MEASUREMENT_TEMPLATES,
+  ...SHAPE_TEMPLATES,
+  ...DATA_TEMPLATES,
 } as const;

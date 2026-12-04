@@ -13,6 +13,7 @@
 import { formatNumber, randomInt, shuffle, type Rng } from "./numbers";
 import { generateQuestion, isTemplateKey, TEMPLATES, type GeneratedQuestion } from "./templates";
 import type { Template } from "./template-kit";
+import { MORE_TEMPLATES } from "./maths";
 import type { z } from "zod";
 import { en, type Messages } from "@/i18n/en";
 
@@ -63,6 +64,8 @@ export function paramsForLevel(templateKey: string, params: unknown, level: Leve
   if (isTemplateKey(templateKey)) {
     const t = TEMPLATES[templateKey] as Template<z.ZodType>;
     if (t.easier) return t.easier(t.params.parse(params), level);
+    // Stage 23 templates with nothing to shrink (naming shapes, reading clocks...) stay as they are.
+    if (templateKey in MORE_TEMPLATES) return params;
   }
   switch (templateKey) {
     case "count-on": {

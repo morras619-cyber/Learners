@@ -9,6 +9,10 @@ type S = string;
 type Law = "commutative" | "associative" | "distributive" | "zero" | "one";
 type Op = "+" | "−" | "×" | "÷";
 type Pattern = "squares" | "triangles" | "dotSquares";
+type Stat = "mode" | "median" | "mean" | "range";
+type Measure = "length" | "mass" | "capacity";
+type AngleKind = "triangle" | "straight" | "point";
+type Part = "faces" | "edges" | "vertices";
 
 const ONES = [
   "zero",
@@ -312,6 +316,365 @@ export const mathsEn = {
   substitute: (x: S, expr: S) => `If x = ${x}, what is ${expr}?`,
   putIn: (x: S) => `Put ${x} in place of x.`,
   substituteStep: (work: S, ans: S) => `${work} = ${ans}.`,
+  // ---- Measurement ----
+  whatTime: "What time does the clock show?",
+  shortHand: "The short hand shows the hour.",
+  longHand: "The long hand shows the minutes.",
+  clockWords: (h: number, min: number): S => {
+    const name = (x: number) => englishNumberName(((x - 1 + 12) % 12) + 1);
+    if (min === 0) return `${name(h)} o'clock`;
+    if (min === 30) return `half past ${name(h)}`;
+    if (min === 15) return `quarter past ${name(h)}`;
+    if (min === 45) return `quarter to ${name(h + 1)}`;
+    return `${h}:${String(min).padStart(2, "0")}`;
+  },
+  clockStep: (h: S, min: S, ans: S) =>
+    `The hour hand is at ${h} and the minutes are ${min}: ${ans}.`,
+  ampm: (t: S, am: boolean) => `${t} ${am ? "a.m." : "p.m."}`,
+  to24: (t: S) => `Write ${t} in 24-hour time.`,
+  to12: (t: S) => `Write ${t} as a.m. or p.m. time.`,
+  after12: "After 12 noon, add 12 to the hours (1 p.m. is 13:00).",
+  time24Step: (am: boolean, t24: S, t12: S) =>
+    am
+      ? `Morning times keep their hours: ${t12} is ${t24}.`
+      : `Add 12 to the afternoon hours: ${t12} is ${t24}.`,
+  howLong: (a: S, b: S) => `A lesson starts at ${a} and ends at ${b}. How many minutes long is it?`,
+  countOnTime: "Count on from the start time to the end time.",
+  intervalStep: (a: S, b: S, n: S) => `From ${a} to ${b} is ${n} minutes.`,
+  timeUnit: (u: S): S => u,
+  howManyIn: (small: S, k: S, big: S) => `How many ${small} are in ${k} ${big}?`,
+  unitStep: (one: S, equals: S, work: S) => `${one} = ${equals}, so ${work}.`,
+  days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+  months: [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ],
+  dayAfter: (d: S) => `Which day comes after ${d}?`,
+  dayBefore: (d: S) => `Which day comes before ${d}?`,
+  daysLater: (k: S, d: S) => `Today is ${d}. Which day will it be in ${k} days?`,
+  monthAfter: (mo: S) => `Which month comes after ${mo}?`,
+  monthBefore: (mo: S) => `Which month comes before ${mo}?`,
+  inOrder: (list: S) => `In order: ${list}.`,
+  convertTo: (amount: S, unit: S) => `Write ${amount} in ${unit}.`,
+  whichLongest: "Which one is the longest?",
+  whichShortest: "Which one is the shortest?",
+  sameStart: "They all start at the same line. Look where each one ends.",
+  barStep: (longest: boolean, ans: S) =>
+    `${ans} goes ${longest ? "furthest" : "the least far"}, so ${ans} is the ${longest ? "longest" : "shortest"}.`,
+  measureStory: (kind: Measure, op: Op, x: S, y: S, u: S): S =>
+    ({
+      length: {
+        "+": `A ribbon is ${x} ${u} long. Another ribbon is ${y} ${u} long. How long are they together, in ${u}?`,
+        "−": `A rope is ${x} ${u} long. ${y} ${u} is cut off. How much rope is left, in ${u}?`,
+        "×": `${x} planks are each ${y} ${u} long. How long are they altogether, in ${u}?`,
+        "÷": `A rope of ${x} ${u} is cut into ${y} equal pieces. How long is each piece, in ${u}?`,
+      },
+      mass: {
+        "+": `A bag of rice has a mass of ${x} ${u}. A bag of sugar has a mass of ${y} ${u}. What is their total mass, in ${u}?`,
+        "−": `A box of apples has a mass of ${x} ${u}. ${y} ${u} of apples are taken out. What mass is left, in ${u}?`,
+        "×": `${x} bags each have a mass of ${y} ${u}. What is their total mass, in ${u}?`,
+        "÷": `${x} ${u} of flour is shared equally into ${y} bags. What is the mass of each bag, in ${u}?`,
+      },
+      capacity: {
+        "+": `A jug has ${x} ${u} of water. ${y} ${u} more is poured in. How much water is in the jug now, in ${u}?`,
+        "−": `A bottle has ${x} ${u} of juice. ${y} ${u} is poured out. How much juice is left, in ${u}?`,
+        "×": `${x} bottles each hold ${y} ${u}. How much do they hold altogether, in ${u}?`,
+        "÷": `${x} ${u} of milk is poured equally into ${y} glasses. How much is in each glass, in ${u}?`,
+      },
+    })[kind][op],
+  shopThings: ["a pen", "a ruler", "an apple", "a book", "a juice", "a pie"],
+  totalCost: (a: S, pa: S, b: S, pb: S) =>
+    `You buy ${a} for R${pa} and ${b} for R${pb}. How many rand do you pay altogether?`,
+  change: (a: S, pa: S, b: S, pb: S, paid: S) =>
+    `You buy ${a} for R${pa} and ${b} for R${pb}. You pay with R${paid}. How many rand change do you get?`,
+  addPrices: "Add up the prices.",
+  changeStep: (cost: S, paid: S, ch: S) => `R${paid} − R${cost} = R${ch} change.`,
+  perimeterOf: (u: S) => `What is the perimeter of the shape, in ${u}?`,
+  perimeterMeaning: "The perimeter is the distance all the way around the shape.",
+  perimeterStep: (work: S) => `Add all the sides: ${work}.`,
+  areaSquares: "How many squares are coloured in? (That is the area in square units.)",
+  countRows: "Count the coloured squares row by row.",
+  rowsTimes: (rows: S, cols: S) => `There are ${rows} rows of ${cols} squares.`,
+  areaCountStep: (n: S) => `The area is ${n} square units.`,
+  rectangleArea: (square: boolean, l: S, b: S) =>
+    square
+      ? `A square has sides of ${l} cm. What is its area in cm²?`
+      : `A rectangle is ${l} cm long and ${b} cm wide. What is its area in cm²?`,
+  triangleArea: (b: S, h: S) =>
+    `A triangle has a base of ${b} cm and a height of ${h} cm. What is its area in cm²?`,
+  rectangleRule: "Area of a rectangle = length × breadth.",
+  triangleRule: "Area of a triangle = ½ × base × height.",
+  areaStep: (work: S) => `${work}.`,
+  volumeCubes: "How many cubes make up this box? (That is its volume in cubic units.)",
+  volumeBox: (l: S, w: S, h: S) =>
+    `A box is ${l} cm long, ${w} cm wide and ${h} cm high. What is its volume in cm³?`,
+  volumeRule: "Volume = length × breadth × height.",
+  volumeStep: (work: S) => `${work}.`,
+  surfaceArea: (l: S, w: S, h: S) =>
+    `A box is ${l} cm long, ${w} cm wide and ${h} cm high. What is its surface area in cm²?`,
+  sixFaces: "A box has 6 faces, in 3 matching pairs. Add the areas of all 6.",
+
+  // ---- Shape and space ----
+  whatShape: "What is the name of this shape?",
+  countSides: "Count the straight sides.",
+  shapeStep: (name: S, sides: S) => `This is a ${name}. It has ${sides} straight sides.`,
+  howManySides: "How many straight sides does this shape have?",
+  howManyCorners: "How many corners does this shape have?",
+  linesOfSymmetry: "How many lines of symmetry does this shape have?",
+  foldIdea: "A line of symmetry folds the shape into two matching halves.",
+  symmetryStep: (name: S, n: S) => `A ${name} like this one has ${n} line(s) of symmetry.`,
+  shapeName: {
+    triangle: "triangle",
+    square: "square",
+    rectangle: "rectangle",
+    pentagon: "pentagon",
+    hexagon: "hexagon",
+    heptagon: "heptagon",
+    octagon: "octagon",
+    circle: "circle",
+    parallelogram: "parallelogram",
+    rhombus: "rhombus",
+    kite: "kite",
+    trapezium: "trapezium",
+    irregularQuadrilateral: "quadrilateral",
+    irregularPentagon: "pentagon",
+    irregularHexagon: "hexagon",
+    equilateralTriangle: "equilateral triangle",
+    isoscelesTriangle: "isosceles triangle",
+    scaleneTriangle: "scalene triangle",
+    rightTriangle: "right-angled triangle",
+  } as Record<string, S>,
+  whatSolid: "What is the name of this 3-D object?",
+  solidName: {
+    cube: "cube",
+    rectangularPrism: "rectangular prism",
+    triangularPrism: "triangular prism",
+    cylinder: "cylinder",
+    cone: "cone",
+    sphere: "sphere",
+    squarePyramid: "square-based pyramid",
+    tetrahedron: "triangular-based pyramid",
+  } as Record<string, S>,
+  solidHint: {
+    cube: "6 square faces, all the same",
+    rectangularPrism: "6 rectangular faces",
+    triangularPrism: "2 triangles joined by 3 rectangles",
+    cylinder: "2 flat circles and a curved surface",
+    cone: "1 flat circle and a point",
+    sphere: "round all over, like a ball",
+    squarePyramid: "a square base and 4 triangles meeting at a point",
+    tetrahedron: "4 triangles",
+  } as Record<string, S>,
+  solidStep: (name: S, hint: S) => `A ${name} has ${hint}.`,
+  howManyParts: (what: Part, name: S) => `How many ${what} does a ${name} have?`,
+  partMeaning: (what: Part): S =>
+    ({
+      faces: "Faces are the flat surfaces.",
+      edges: "Edges are where two faces meet.",
+      vertices: "Vertices are the corners, where edges meet.",
+    })[what],
+  solidCountStep: (name: S, fc: S, e: S, v: S) =>
+    `A ${name} has ${fc} faces, ${e} edges and ${v} vertices.`,
+  whatAngle: "What kind of angle is this?",
+  whatAngleDegrees: (d: S) => `What kind of angle is ${d}°?`,
+  compareRightAngle: "Compare it with a right angle (a square corner, 90°).",
+  angleName: {
+    acute: "acute angle",
+    right: "right angle",
+    obtuse: "obtuse angle",
+    straight: "straight angle",
+    reflex: "reflex angle",
+    revolution: "revolution",
+  } as Record<string, S>,
+  angleRule: {
+    acute: "smaller than 90°",
+    right: "exactly 90°",
+    obtuse: "between 90° and 180°",
+    straight: "exactly 180°",
+    reflex: "between 180° and 360°",
+    revolution: "a full turn, 360°",
+  } as Record<string, S>,
+  angleStep: (name: S, rule: S) => `An ${name} is ${rule}.`.replace(/^An ([^aeiou])/, "A $1"),
+  triangleSides: (sides: S) => `A triangle has sides of ${sides}. What kind of triangle is it?`,
+  triangleSideRule: [
+    "All three sides are equal: equilateral.",
+    "Two sides are equal: isosceles.",
+    "No sides are equal: scalene.",
+  ],
+  triangleAngles: (angles: S) => `A triangle has angles of ${angles}. What kind of triangle is it?`,
+  triangleByAngle: {
+    acute: "acute-angled triangle",
+    right: "right-angled triangle",
+    obtuse: "obtuse-angled triangle",
+  } as Record<string, S>,
+  triangleAngleRule: {
+    acute: "All three angles are smaller than 90°: acute-angled.",
+    right: "One angle is exactly 90°: right-angled.",
+    obtuse: "One angle is bigger than 90°: obtuse-angled.",
+  } as Record<string, S>,
+  biggestAngle: (a: S) => `Look at the biggest angle: ${a}.`,
+  and: " and ",
+  unknownAngle: (kind: AngleKind, known: S): S =>
+    ({
+      triangle: `Two angles of a triangle are ${known}. What is the third angle, in degrees?`,
+      straight: `Two angles lie next to each other on a straight line. One is ${known}. What is the other, in degrees?`,
+      point: `Three angles meet around a point. Two of them are ${known}. What is the third, in degrees?`,
+    })[kind],
+  angleSum: (kind: AngleKind): S =>
+    ({
+      triangle: "The angles of a triangle add up to 180°.",
+      straight: "Angles on a straight line add up to 180°.",
+      point: "Angles around a point add up to 360°.",
+    })[kind],
+  angleSumStep: (work: S) => `${work}.`,
+  whatCirclePart: "What is the marked part of the circle called?",
+  circlePart: {
+    centre: "centre",
+    radius: "radius",
+    diameter: "diameter",
+    circumference: "circumference",
+    chord: "chord",
+  } as Record<string, S>,
+  circlePartRule: {
+    centre: "The centre is the point in the middle.",
+    radius: "The radius goes from the centre to the edge.",
+    diameter: "The diameter goes right across, through the centre.",
+    circumference: "The circumference is the distance around the circle.",
+    chord: "A chord joins two points on the edge, but not through the centre.",
+  } as Record<string, S>,
+  whatLines: "What are these called?",
+  lineName: {
+    parallel: "parallel lines",
+    perpendicular: "perpendicular lines",
+    segment: "line segment",
+    ray: "ray",
+    line: "line",
+  } as Record<string, S>,
+  lineRule: {
+    parallel: "Parallel lines are always the same distance apart and never meet.",
+    perpendicular: "Perpendicular lines meet at a right angle.",
+    segment: "A line segment has two end points.",
+    ray: "A ray has one end point and goes on forever the other way.",
+    line: "A line goes on forever both ways.",
+  } as Record<string, S>,
+  whichMove: "How did the shape move?",
+  moveName: {
+    translation: "slide (translation)",
+    reflection: "flip (reflection)",
+    rotation: "turn (rotation)",
+  } as Record<string, S>,
+  moveRule: {
+    translation: "It slid along without turning or flipping: a translation.",
+    reflection: "It flipped over a line, like a mirror image: a reflection.",
+    rotation: "It turned around a point: a rotation.",
+  } as Record<string, S>,
+  enlargeBy: (l: S, b: S, k: S) =>
+    `A rectangle is ${l} cm by ${b} cm. It is enlarged by a scale factor of ${k}. How long is the ${l} cm side now, in cm?`,
+  reduceBy: (l: S, b: S, k: S) =>
+    `A rectangle is ${l} cm by ${b} cm. It is reduced by a scale factor of ${k}. How long is the ${l} cm side now, in cm?`,
+  scaleIdea: "Every side is multiplied (or divided) by the scale factor.",
+  scaleStep: (work: S) => `${work}.`,
+  thingEmoji: {
+    apple: "🍎",
+    star: "⭐",
+    fish: "🐟",
+    ball: "⚽",
+    flower: "🌸",
+    car: "🚗",
+    bird: "🐦",
+    orange: "🍊",
+  } as Record<string, S>,
+  justLeftOf: (t: S) => `Which picture is just to the left of ${t}?`,
+  justRightOf: (t: S) => `Which picture is just to the right of ${t}?`,
+  findIt: (t: S) => `Find ${t} in the row.`,
+  positionStep: (t: S, left: boolean, ans: S) =>
+    `Just to the ${left ? "left" : "right"} of ${t} is ${ans}.`,
+
+  // ---- Data handling ----
+  fruits: ["Apples", "Bananas", "Oranges", "Grapes", "Pears", "Mangoes"],
+  colours: ["red", "blue", "green", "yellow", "purple"],
+  sports: ["Soccer", "Netball", "Cricket", "Rugby", "Swimming"],
+  favouriteFruit: "Children chose their favourite fruit.",
+  favouriteColour: "Children chose their favourite colour.",
+  graphValue: (label: S) => `How many chose ${label}?`,
+  graphDifference: (a: S, b: S) => `How many more chose ${a} than ${b}?`,
+  graphTotal: "How many children are there altogether?",
+  readBars: "Read the number at the top of each bar.",
+  graphStep: (work: S) => `${work}.`,
+  pictoKey: (t: S, per: S) => `Each ${t} stands for ${per}.`,
+  countTally: "Count the tally marks in fives: each bundle of 5 has a line across it.",
+  pieQuestion: (total: S, label: S) =>
+    `${total} learners chose their favourite sport. How many chose ${label}?`,
+  pieParts: (n: S) => `The circle is cut into ${n} equal parts.`,
+  pieStep: (fr: S, work: S) => `${fr} of the learners: ${work}.`,
+  statQuestion: (stat: Stat, list: S): S =>
+    ({
+      mode: `What is the mode of these numbers?
+${list}`,
+      median: `What is the median of these numbers?
+${list}`,
+      mean: `What is the mean (average) of these numbers?
+${list}`,
+      range: `What is the range of these numbers?
+${list}`,
+    })[stat],
+  statRule: {
+    mode: "The mode is the number that appears most often.",
+    median: "Put the numbers in order. The median is the middle one.",
+    mean: "Add all the numbers, then divide by how many there are.",
+    range: "Range = biggest number − smallest number.",
+  } as Record<Stat, S>,
+  statStep: (stat: Stat, work: S, ans: S) => `${work}. The ${stat} is ${ans}.`,
+  bagQuestion: (bag: S, most: boolean) =>
+    `A bag has ${bag} counters. You take one without looking. Which colour are you ${most ? "most" : "least"} likely to get?`,
+  chanceIdea: "The more counters of a colour, the more likely you are to get it.",
+  chanceStep: (most: boolean, ans: S) => `There are ${most ? "most" : "fewest"} ${ans} counters.`,
+  coin: "a coin",
+  dice: "a dice",
+  spinner: (n: S) => `a spinner with ${n} equal parts`,
+  outcomesOne: (a: S) => `How many different outcomes are possible when you use ${a}?`,
+  outcomesTwo: (a: S, b: S) => `You use ${a} and ${b}. How many different outcomes are possible?`,
+  listOutcomes: "List every result that can happen.",
+  everyPair: "Each result of the first can go with each result of the second.",
+  outcomesStep: (work: S) => `${work}.`,
+  /** Spoken descriptions of the pictures (screen readers). */
+  pic: {
+    objects: (n: S) => `${n} pictures to count`,
+    bundles: (h: S, t: S, o: S) =>
+      `${h} big bundles of 100 sticks, ${t} bundles of 10 sticks and ${o} loose sticks`,
+    row: (n: S, marked: S | null) =>
+      `A row of ${n} pictures${marked ? `; the ${marked} one is circled` : ""}`,
+    bars: (labels: S) => `Bars of different lengths, labelled ${labels}`,
+    clock: "A clock face with an hour hand and a minute hand",
+    shape: (labels: S | null) => `A flat shape${labels ? ` with sides of ${labels}` : ""}`,
+    solid: "A drawing of a 3-D object",
+    angle: "An angle between two arms",
+    lines: "A drawing of lines",
+    circle: "A circle with one part marked in red",
+    transform: "A blue shape and a yellow shape: where the blue shape moved to",
+    grid: (w: S, h: S) =>
+      `A grid ${w} squares wide and ${h} squares high, with some squares coloured`,
+    stickPattern: (stages: S) => `A pattern of sticks or dots: stages ${stages}`,
+    flow: (input: S, ops: S, output: S) => `A flow diagram: ${input}, then ${ops}, gives ${output}`,
+    table: (cols: S) => `A table of inputs and outputs: ${cols}`,
+    barGraph: (bars: S) => `A bar graph: ${bars}`,
+    pictograph: (per: S, rows: S) =>
+      `A pictograph where each picture stands for ${per}: ${rows} pictures`,
+    tally: (rows: S) => `A tally table: ${rows}`,
+    pie: (slices: S, total: S) => `A pie chart in ${total} equal parts: ${slices} parts`,
+    cubes: "A box built from small cubes",
+    cuboid: (l: S, w: S, h: S) => `A box ${l} cm long, ${w} cm wide and ${h} cm high`,
+  },
 };
 
 export type MathsMessages = typeof mathsEn;

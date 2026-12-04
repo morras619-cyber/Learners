@@ -166,6 +166,156 @@ const SAMPLES: Record<Key, unknown[]> = {
     { max: 5, squares: false },
     { max: 20, squares: true },
   ],
+  "read-clock": [
+    { kinds: ["hour", "half"] },
+    { kinds: ["hour", "half", "quarter", "five", "minute"] },
+  ],
+  "time-24h": [
+    { to24: true, from24: false },
+    { to24: true, from24: true },
+  ],
+  "time-interval": [
+    { maxMinutes: 60, step: 15 },
+    { maxMinutes: 600, step: 1 },
+  ],
+  "time-units": [
+    { pairs: ["week-day"], maxCount: 3 },
+    { pairs: ["min-s", "h-min", "day-h", "week-day", "year-month"], maxCount: 20 },
+  ],
+  calendar: [
+    { asks: ["dayAfter", "dayBefore"] },
+    { asks: ["dayAfter", "dayBefore", "daysLater", "monthAfter", "monthBefore"] },
+  ],
+  "convert-units": [
+    { pairs: ["m-cm"], maxBig: 5, bothWays: false },
+    { pairs: ["cm-mm", "m-cm", "km-m", "kg-g", "l-ml"], maxBig: 1000, bothWays: true },
+  ],
+  "convert-decimal-units": [
+    { pairs: ["kg-g"], maxBig: 9 },
+    { pairs: ["cm-mm", "m-cm", "km-m", "kg-g", "l-ml"], maxBig: 100 },
+  ],
+  "longest-shortest": [{ count: 2 }, { count: 5 }],
+  "measure-story": [
+    { kinds: ["length"], ops: ["+", "−"], max: 20 },
+    { kinds: ["length", "mass", "capacity"], ops: ["+", "−", "×", "÷"], max: 1000 },
+  ],
+  money: [
+    { max: 20, change: false },
+    { max: 1000, change: true },
+  ],
+  perimeter: [
+    { shapes: ["square", "rectangle"], max: 10 },
+    { shapes: ["square", "rectangle", "triangle", "pentagon", "hexagon"], max: 1000 },
+  ],
+  "area-count": [{ maxSide: 4 }, { maxSide: 10 }],
+  "area-formula": [
+    { shapes: ["square", "rectangle"], max: 10 },
+    { shapes: ["square", "rectangle", "triangle"], max: 100 },
+  ],
+  volume: [
+    { max: 4, cubes: true },
+    { max: 50, cubes: false },
+  ],
+  "surface-area": [{ max: 5 }, { max: 30 }],
+  "name-shape": [
+    { shapes: ["triangle", "square", "circle", "rectangle"] },
+    {
+      shapes: [
+        "parallelogram",
+        "rhombus",
+        "kite",
+        "trapezium",
+        "pentagon",
+        "hexagon",
+        "heptagon",
+        "octagon",
+      ],
+    },
+  ],
+  "count-sides": [
+    { shapes: ["triangle", "square", "circle"], ask: ["sides"] },
+    { shapes: ["pentagon", "hexagon", "octagon", "kite"], ask: ["sides", "corners"] },
+  ],
+  symmetry: [
+    { shapes: ["square", "rectangle"] },
+    {
+      shapes: [
+        "square",
+        "rectangle",
+        "kite",
+        "rhombus",
+        "parallelogram",
+        "equilateralTriangle",
+        "isoscelesTriangle",
+        "scaleneTriangle",
+        "hexagon",
+      ],
+    },
+  ],
+  "name-solid": [
+    { solids: ["cube", "sphere", "cylinder"] },
+    {
+      solids: [
+        "cube",
+        "rectangularPrism",
+        "triangularPrism",
+        "cylinder",
+        "cone",
+        "sphere",
+        "squarePyramid",
+        "tetrahedron",
+      ],
+    },
+  ],
+  "solid-properties": [
+    { solids: ["cube", "rectangularPrism"], ask: ["faces"] },
+    {
+      solids: ["cube", "triangularPrism", "squarePyramid", "tetrahedron", "sphere"],
+      ask: ["faces", "edges", "vertices"],
+    },
+  ],
+  "angle-type": [
+    { kinds: ["acute", "right", "obtuse"], showDegrees: false },
+    { kinds: ["acute", "right", "obtuse", "straight", "reflex", "revolution"], showDegrees: true },
+  ],
+  "triangle-type": [{ by: ["sides"] }, { by: ["sides", "angles"] }],
+  "unknown-angle": [{ kinds: ["straight"] }, { kinds: ["triangle", "straight", "point"] }],
+  "circle-part": [
+    { parts: ["centre", "radius", "diameter"] },
+    { parts: ["centre", "radius", "diameter", "circumference", "chord"] },
+  ],
+  "name-lines": [
+    { lines: ["parallel", "perpendicular"] },
+    { lines: ["parallel", "perpendicular", "segment", "ray", "line"] },
+  ],
+  transformation: [{}],
+  enlargement: [
+    { factors: [2], reduce: false },
+    { factors: [2, 3, 4, 5], reduce: true },
+  ],
+  position: [{ count: 3 }, { count: 6 }],
+  "read-bar-graph": [
+    { asks: ["value"], max: 10, bars: 3 },
+    { asks: ["value", "difference", "total"], max: 1000, bars: 6 },
+  ],
+  "read-pictograph": [
+    { asks: ["value"], per: [1], rows: 3 },
+    { asks: ["value", "difference", "total"], per: [2, 5, 10], rows: 5 },
+  ],
+  tally: [
+    { asks: ["value"], max: 10, rows: 3 },
+    { asks: ["value", "difference", "total"], max: 40, rows: 5 },
+  ],
+  "pie-chart": [
+    { parts: [2, 4], maxTotal: 40 },
+    { parts: [2, 3, 4, 5, 6, 8, 10], maxTotal: 1000 },
+  ],
+  "data-summary": [
+    { stats: ["mode"], max: 10, count: 5 },
+    { stats: ["mode", "median", "mean", "range"], max: 100, count: 9 },
+  ],
+  chance: [{ colours: 2 }, { colours: 4 }],
+  outcomes: [{ combined: false }, { combined: true }],
 };
 
 const BROKEN = /undefined|NaN|Infinity|null|\[object/;

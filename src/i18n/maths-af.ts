@@ -81,6 +81,9 @@ function afrikaansOrdinal(n: number): string {
   return `${n}${n === 1 || n === 8 || n >= 20 ? "ste" : "de"}`;
 }
 
+/** Afrikaans capitalises the word after a sentence-opening 'n ("'n Vlieër"). */
+const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
+
 export const mathsAf: MathsMessages = {
   names: ["Sipho", "Lerato", "Ayesha", "Johan", "Thandi", "Pieter", "Zanele", "Kagiso"],
   storyThings: ["lekkers", "albasters", "plakkers", "lemoene", "potlode", "krale"],
@@ -315,4 +318,369 @@ export const mathsAf: MathsMessages = {
   substitute: (x: S, expr: S) => `As x = ${x}, wat is ${expr}?`,
   putIn: (x: S) => `Sit ${x} in die plek van x.`,
   substituteStep: (work: S, ans: S) => `${work} = ${ans}.`,
+  whatTime: "Hoe laat wys die horlosie?",
+  shortHand: "Die kort wyser wys die uur.",
+  longHand: "Die lang wyser wys die minute.",
+  clockWords: (h: number, min: number): S => {
+    const name = (x: number) => afrikaansNumberName(((x - 1 + 12) % 12) + 1);
+    if (min === 0) return `${name(h)}-uur`;
+    if (min === 30) return `half${name(h + 1)}`;
+    if (min === 15) return `kwart oor ${name(h)}`;
+    if (min === 45) return `kwart voor ${name(h + 1)}`;
+    return `${h}:${String(min).padStart(2, "0")}`;
+  },
+  clockStep: (h: S, min: S, ans: S) => `Die uurwyser is by ${h} en die minute is ${min}: ${ans}.`,
+  ampm: (t: S, am: boolean) => `${t} ${am ? "vm." : "nm."}`,
+  to24: (t: S) => `Skryf ${t} in 24-uurtyd.`,
+  to12: (t: S) => `Skryf ${t} as vm.- of nm.-tyd.`,
+  after12: "Na 12-uur middag, tel 12 by die ure (1 nm. is 13:00).",
+  time24Step: (am: boolean, t24: S, t12: S) =>
+    am
+      ? `Oggendtye hou hulle ure: ${t12} is ${t24}.`
+      : `Tel 12 by die middagure: ${t12} is ${t24}.`,
+  howLong: (a: S, b: S) => `'n Les begin om ${a} en eindig om ${b}. Hoeveel minute lank is dit?`,
+  countOnTime: "Tel aan van die begintyd tot die eindtyd.",
+  intervalStep: (a: S, b: S, n: S) => `Van ${a} tot ${b} is ${n} minute.`,
+  timeUnit: (u: S): S =>
+    ({
+      seconds: "sekondes",
+      minutes: "minute",
+      hours: "ure",
+      days: "dae",
+      weeks: "weke",
+      months: "maande",
+      years: "jaar",
+    })[u] ?? u,
+  howManyIn: (small: S, k: S, big: S) => `Hoeveel ${small} is in ${k} ${big}?`,
+  unitStep: (one: S, equals: S, work: S) => `${one} = ${equals}, dus ${work}.`,
+  days: ["Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrydag", "Saterdag", "Sondag"],
+  months: [
+    "Januarie",
+    "Februarie",
+    "Maart",
+    "April",
+    "Mei",
+    "Junie",
+    "Julie",
+    "Augustus",
+    "September",
+    "Oktober",
+    "November",
+    "Desember",
+  ],
+  dayAfter: (d: S) => `Watter dag kom na ${d}?`,
+  dayBefore: (d: S) => `Watter dag kom voor ${d}?`,
+  daysLater: (k: S, d: S) => `Vandag is dit ${d}. Watter dag sal dit oor ${k} dae wees?`,
+  monthAfter: (mo: S) => `Watter maand kom na ${mo}?`,
+  monthBefore: (mo: S) => `Watter maand kom voor ${mo}?`,
+  inOrder: (list: S) => `In volgorde: ${list}.`,
+  convertTo: (amount: S, unit: S) => `Skryf ${amount} in ${unit}.`,
+  whichLongest: "Watter een is die langste?",
+  whichShortest: "Watter een is die kortste?",
+  sameStart: "Hulle begin almal by dieselfde lyn. Kyk waar elkeen eindig.",
+  barStep: (longest: boolean, ans: S) =>
+    `${ans} gaan ${longest ? "die verste" : "die minste ver"}, dus is ${ans} die ${longest ? "langste" : "kortste"}.`,
+  measureStory: (kind, op, x: S, y: S, u: S): S =>
+    ({
+      length: {
+        "+": `'n Lint is ${x} ${u} lank. Nog 'n lint is ${y} ${u} lank. Hoe lank is hulle saam, in ${u}?`,
+        "−": `'n Tou is ${x} ${u} lank. ${y} ${u} word afgesny. Hoeveel tou bly oor, in ${u}?`,
+        "×": `${x} planke is elk ${y} ${u} lank. Hoe lank is hulle altesaam, in ${u}?`,
+        "÷": `'n Tou van ${x} ${u} word in ${y} gelyke stukke gesny. Hoe lank is elke stuk, in ${u}?`,
+      },
+      mass: {
+        "+": `'n Sak rys het 'n massa van ${x} ${u}. 'n Sak suiker het 'n massa van ${y} ${u}. Wat is hulle totale massa, in ${u}?`,
+        "−": `'n Kis appels het 'n massa van ${x} ${u}. ${y} ${u} appels word uitgehaal. Watter massa bly oor, in ${u}?`,
+        "×": `${x} sakke het elk 'n massa van ${y} ${u}. Wat is hulle totale massa, in ${u}?`,
+        "÷": `${x} ${u} meel word gelykop in ${y} sakke verdeel. Wat is die massa van elke sak, in ${u}?`,
+      },
+      capacity: {
+        "+": `'n Beker het ${x} ${u} water. Nog ${y} ${u} word ingegooi. Hoeveel water is nou in die beker, in ${u}?`,
+        "−": `'n Bottel het ${x} ${u} sap. ${y} ${u} word uitgegooi. Hoeveel sap bly oor, in ${u}?`,
+        "×": `${x} bottels hou elk ${y} ${u}. Hoeveel hou hulle altesaam, in ${u}?`,
+        "÷": `${x} ${u} melk word gelykop in ${y} glase gegooi. Hoeveel is in elke glas, in ${u}?`,
+      },
+    })[kind][op],
+  shopThings: ["'n pen", "'n liniaal", "'n appel", "'n boek", "'n sappie", "'n pastei"],
+  totalCost: (a: S, pa: S, b: S, pb: S) =>
+    `Jy koop ${a} vir R${pa} en ${b} vir R${pb}. Hoeveel rand betaal jy altesaam?`,
+  change: (a: S, pa: S, b: S, pb: S, paid: S) =>
+    `Jy koop ${a} vir R${pa} en ${b} vir R${pb}. Jy betaal met R${paid}. Hoeveel rand kleingeld kry jy?`,
+  addPrices: "Tel die pryse bymekaar.",
+  changeStep: (cost: S, paid: S, ch: S) => `R${paid} − R${cost} = R${ch} kleingeld.`,
+  perimeterOf: (u: S) => `Wat is die omtrek van die vorm, in ${u}?`,
+  perimeterMeaning: "Die omtrek is die afstand heeltemal om die vorm.",
+  perimeterStep: (work: S) => `Tel al die sye bymekaar: ${work}.`,
+  areaSquares: "Hoeveel blokkies is ingekleur? (Dit is die oppervlakte in vierkante eenhede.)",
+  countRows: "Tel die ingekleurde blokkies ry vir ry.",
+  rowsTimes: (rows: S, cols: S) => `Daar is ${rows} rye van ${cols} blokkies.`,
+  areaCountStep: (n: S) => `Die oppervlakte is ${n} vierkante eenhede.`,
+  rectangleArea: (square: boolean, l: S, b: S) =>
+    square
+      ? `'n Vierkant het sye van ${l} cm. Wat is sy oppervlakte in cm²?`
+      : `'n Reghoek is ${l} cm lank en ${b} cm breed. Wat is sy oppervlakte in cm²?`,
+  triangleArea: (b: S, h: S) =>
+    `'n Driehoek het 'n basis van ${b} cm en 'n hoogte van ${h} cm. Wat is sy oppervlakte in cm²?`,
+  rectangleRule: "Oppervlakte van 'n reghoek = lengte × breedte.",
+  triangleRule: "Oppervlakte van 'n driehoek = ½ × basis × hoogte.",
+  areaStep: (work: S) => `${work}.`,
+  volumeCubes: "Hoeveel blokkies maak hierdie boks? (Dit is sy volume in kubieke eenhede.)",
+  volumeBox: (l: S, w: S, h: S) =>
+    `'n Boks is ${l} cm lank, ${w} cm breed en ${h} cm hoog. Wat is sy volume in cm³?`,
+  volumeRule: "Volume = lengte × breedte × hoogte.",
+  volumeStep: (work: S) => `${work}.`,
+  surfaceArea: (l: S, w: S, h: S) =>
+    `'n Boks is ${l} cm lank, ${w} cm breed en ${h} cm hoog. Wat is sy buiteoppervlakte in cm²?`,
+  sixFaces:
+    "'n Boks het 6 vlakke, in 3 pare wat ooreenstem. Tel die oppervlaktes van al 6 bymekaar.",
+
+  whatShape: "Wat is die naam van hierdie vorm?",
+  countSides: "Tel die reguit sye.",
+  shapeStep: (name: S, sides: S) => `Dit is 'n ${name}. Dit het ${sides} reguit sye.`,
+  howManySides: "Hoeveel reguit sye het hierdie vorm?",
+  howManyCorners: "Hoeveel hoeke het hierdie vorm?",
+  linesOfSymmetry: "Hoeveel simmetrielyne het hierdie vorm?",
+  foldIdea: "'n Simmetrielyn vou die vorm in twee helftes wat presies ooreenstem.",
+  symmetryStep: (name: S, n: S) => `'n ${cap(name)} soos hierdie een het ${n} simmetrielyn(e).`,
+  shapeName: {
+    triangle: "driehoek",
+    square: "vierkant",
+    rectangle: "reghoek",
+    pentagon: "vyfhoek",
+    hexagon: "seshoek",
+    heptagon: "sewehoek",
+    octagon: "agthoek",
+    circle: "sirkel",
+    parallelogram: "parallelogram",
+    rhombus: "rombus",
+    kite: "vlieër",
+    trapezium: "trapesium",
+    irregularQuadrilateral: "vierhoek",
+    irregularPentagon: "vyfhoek",
+    irregularHexagon: "seshoek",
+    equilateralTriangle: "gelyksydige driehoek",
+    isoscelesTriangle: "gelykbenige driehoek",
+    scaleneTriangle: "ongelyksydige driehoek",
+    rightTriangle: "reghoekige driehoek",
+  },
+  whatSolid: "Wat is die naam van hierdie 3D-voorwerp?",
+  solidName: {
+    cube: "kubus",
+    rectangularPrism: "reghoekige prisma",
+    triangularPrism: "driehoekige prisma",
+    cylinder: "silinder",
+    cone: "keël",
+    sphere: "sfeer",
+    squarePyramid: "vierkantige piramide",
+    tetrahedron: "driehoekige piramide",
+  },
+  solidHint: {
+    cube: "6 vierkantige vlakke, almal dieselfde",
+    rectangularPrism: "6 reghoekige vlakke",
+    triangularPrism: "2 driehoeke wat deur 3 reghoeke verbind word",
+    cylinder: "2 plat sirkels en 'n geboë oppervlak",
+    cone: "1 plat sirkel en 'n punt",
+    sphere: "oral rond, soos 'n bal",
+    squarePyramid: "'n vierkantige basis en 4 driehoeke wat by 'n punt bymekaarkom",
+    tetrahedron: "4 driehoeke",
+  },
+  solidStep: (name: S, hint: S) => `'n ${cap(name)} het ${hint}.`,
+  howManyParts: (what, name: S) =>
+    `Hoeveel ${{ faces: "vlakke", edges: "rande", vertices: "hoekpunte" }[what]} het 'n ${name}?`,
+  partMeaning: (what): S =>
+    ({
+      faces: "Vlakke is die plat oppervlakke.",
+      edges: "Rande is waar twee vlakke bymekaarkom.",
+      vertices: "Hoekpunte is die hoeke, waar rande bymekaarkom.",
+    })[what],
+  solidCountStep: (name: S, fc: S, e: S, v: S) =>
+    `'n ${cap(name)} het ${fc} vlakke, ${e} rande en ${v} hoekpunte.`,
+  whatAngle: "Watter soort hoek is dit?",
+  whatAngleDegrees: (d: S) => `Watter soort hoek is ${d}°?`,
+  compareRightAngle: "Vergelyk dit met 'n regte hoek ('n vierkantige hoek, 90°).",
+  angleName: {
+    acute: "skerp hoek",
+    right: "regte hoek",
+    obtuse: "stomp hoek",
+    straight: "gestrekte hoek",
+    reflex: "inspringende hoek",
+    revolution: "omwenteling",
+  },
+  angleRule: {
+    acute: "kleiner as 90°",
+    right: "presies 90°",
+    obtuse: "tussen 90° en 180°",
+    straight: "presies 180°",
+    reflex: "tussen 180° en 360°",
+    revolution: "'n volle draai, 360°",
+  },
+  angleStep: (name: S, rule: S) => `'n ${cap(name)} is ${rule}.`,
+  triangleSides: (sides: S) => `'n Driehoek het sye van ${sides}. Watter soort driehoek is dit?`,
+  triangleSideRule: [
+    "Al drie sye is ewe lank: gelyksydig.",
+    "Twee sye is ewe lank: gelykbenig.",
+    "Geen sye is ewe lank nie: ongelyksydig.",
+  ],
+  triangleAngles: (angles: S) =>
+    `'n Driehoek het hoeke van ${angles}. Watter soort driehoek is dit?`,
+  triangleByAngle: {
+    acute: "skerphoekige driehoek",
+    right: "reghoekige driehoek",
+    obtuse: "stomphoekige driehoek",
+  },
+  triangleAngleRule: {
+    acute: "Al drie hoeke is kleiner as 90°: skerphoekig.",
+    right: "Een hoek is presies 90°: reghoekig.",
+    obtuse: "Een hoek is groter as 90°: stomphoekig.",
+  },
+  biggestAngle: (a: S) => `Kyk na die grootste hoek: ${a}.`,
+  and: " en ",
+  unknownAngle: (kind, known: S): S =>
+    ({
+      triangle: `Twee hoeke van 'n driehoek is ${known}. Wat is die derde hoek, in grade?`,
+      straight: `Twee hoeke lê langs mekaar op 'n reguit lyn. Een is ${known}. Wat is die ander een, in grade?`,
+      point: `Drie hoeke kom om 'n punt bymekaar. Twee van hulle is ${known}. Wat is die derde een, in grade?`,
+    })[kind],
+  angleSum: (kind): S =>
+    ({
+      triangle: "Die hoeke van 'n driehoek tel op tot 180°.",
+      straight: "Hoeke op 'n reguit lyn tel op tot 180°.",
+      point: "Hoeke om 'n punt tel op tot 360°.",
+    })[kind],
+  angleSumStep: (work: S) => `${work}.`,
+  whatCirclePart: "Wat word die gemerkte deel van die sirkel genoem?",
+  circlePart: {
+    centre: "middelpunt",
+    radius: "radius",
+    diameter: "middellyn",
+    circumference: "omtrek",
+    chord: "koord",
+  },
+  circlePartRule: {
+    centre: "Die middelpunt is die punt in die middel.",
+    radius: "Die radius gaan van die middelpunt tot by die rand.",
+    diameter: "Die middellyn gaan reg oor, deur die middelpunt.",
+    circumference: "Die omtrek is die afstand om die sirkel.",
+    chord: "'n Koord verbind twee punte op die rand, maar nie deur die middelpunt nie.",
+  },
+  whatLines: "Wat word hierdie genoem?",
+  lineName: {
+    parallel: "ewewydige lyne",
+    perpendicular: "loodregte lyne",
+    segment: "lynstuk",
+    ray: "straal",
+    line: "lyn",
+  },
+  lineRule: {
+    parallel: "Ewewydige lyne is altyd ewe ver van mekaar af en ontmoet nooit.",
+    perpendicular: "Loodregte lyne ontmoet teen 'n regte hoek.",
+    segment: "'n Lynstuk het twee eindpunte.",
+    ray: "'n Straal het een eindpunt en gaan vir altyd aan in die ander rigting.",
+    line: "'n Lyn gaan vir altyd aan in albei rigtings.",
+  },
+  whichMove: "Hoe het die vorm beweeg?",
+  moveName: {
+    translation: "skuif (translasie)",
+    reflection: "spieël (refleksie)",
+    rotation: "draai (rotasie)",
+  },
+  moveRule: {
+    translation: "Dit het langs geskuif sonder om te draai of om te slaan: 'n translasie.",
+    reflection: "Dit het oor 'n lyn omgeslaan, soos 'n spieëlbeeld: 'n refleksie.",
+    rotation: "Dit het om 'n punt gedraai: 'n rotasie.",
+  },
+  enlargeBy: (l: S, b: S, k: S) =>
+    `'n Reghoek is ${l} cm by ${b} cm. Dit word met 'n skaalfaktor van ${k} vergroot. Hoe lank is die ${l} cm-sy nou, in cm?`,
+  reduceBy: (l: S, b: S, k: S) =>
+    `'n Reghoek is ${l} cm by ${b} cm. Dit word met 'n skaalfaktor van ${k} verklein. Hoe lank is die ${l} cm-sy nou, in cm?`,
+  scaleIdea: "Elke sy word met die skaalfaktor gemaal (of daardeur gedeel).",
+  scaleStep: (work: S) => `${work}.`,
+  thingEmoji: {
+    apple: "🍎",
+    star: "⭐",
+    fish: "🐟",
+    ball: "⚽",
+    flower: "🌸",
+    car: "🚗",
+    bird: "🐦",
+    orange: "🍊",
+  },
+  justLeftOf: (t: S) => `Watter prentjie is net links van ${t}?`,
+  justRightOf: (t: S) => `Watter prentjie is net regs van ${t}?`,
+  findIt: (t: S) => `Kry ${t} in die ry.`,
+  positionStep: (t: S, left: boolean, ans: S) =>
+    `Net ${left ? "links" : "regs"} van ${t} is ${ans}.`,
+
+  fruits: ["Appels", "Piesangs", "Lemoene", "Druiwe", "Pere", "Mango's"],
+  colours: ["rooi", "blou", "groen", "geel", "pers"],
+  sports: ["Sokker", "Netbal", "Krieket", "Rugby", "Swem"],
+  favouriteFruit: "Kinders het hulle gunstelingvrugte gekies.",
+  favouriteColour: "Kinders het hulle gunstelingkleur gekies.",
+  graphValue: (label: S) => `Hoeveel het ${label} gekies?`,
+  graphDifference: (a: S, b: S) => `Hoeveel meer het ${a} as ${b} gekies?`,
+  graphTotal: "Hoeveel kinders is daar altesaam?",
+  readBars: "Lees die getal bo-aan elke staaf.",
+  graphStep: (work: S) => `${work}.`,
+  pictoKey: (t: S, per: S) => `Elke ${t} staan vir ${per}.`,
+  countTally: "Tel die tellingmerke in vywe: elke bondel van 5 het 'n streep dwarsoor.",
+  pieQuestion: (total: S, label: S) =>
+    `${total} leerders het hulle gunstelingsport gekies. Hoeveel het ${label} gekies?`,
+  pieParts: (n: S) => `Die sirkel is in ${n} gelyke dele gesny.`,
+  pieStep: (fr: S, work: S) => `${fr} van die leerders: ${work}.`,
+  statQuestion: (stat, list: S): S =>
+    ({
+      mode: `Wat is die modus van hierdie getalle?\n${list}`,
+      median: `Wat is die mediaan van hierdie getalle?\n${list}`,
+      mean: `Wat is die gemiddeld van hierdie getalle?\n${list}`,
+      range: `Wat is die omvang van hierdie getalle?\n${list}`,
+    })[stat],
+  statRule: {
+    mode: "Die modus is die getal wat die meeste voorkom.",
+    median: "Sit die getalle in volgorde. Die mediaan is die middelste een.",
+    mean: "Tel al die getalle bymekaar en deel dan deur hoeveel daar is.",
+    range: "Omvang = grootste getal − kleinste getal.",
+  },
+  statStep: (stat, work: S, ans: S) =>
+    `${work}. Die ${{ mode: "modus", median: "mediaan", mean: "gemiddeld", range: "omvang" }[stat]} is ${ans}.`,
+  bagQuestion: (bag: S, most: boolean) =>
+    `'n Sak het ${bag} tellers. Jy haal een uit sonder om te kyk. Watter kleur is jy ${most ? "die waarskynlikste" : "die onwaarskynlikste"} om te kry?`,
+  chanceIdea: "Hoe meer tellers van 'n kleur, hoe meer waarskynlik kry jy dit.",
+  chanceStep: (most: boolean, ans: S) =>
+    `Daar is ${most ? "die meeste" : "die minste"} ${ans} tellers.`,
+  coin: "'n muntstuk",
+  dice: "'n dobbelsteen",
+  spinner: (n: S) => `'n tolletjie met ${n} gelyke dele`,
+  outcomesOne: (a: S) => `Hoeveel verskillende uitkomste is moontlik as jy ${a} gebruik?`,
+  outcomesTwo: (a: S, b: S) =>
+    `Jy gebruik ${a} en ${b}. Hoeveel verskillende uitkomste is moontlik?`,
+  listOutcomes: "Lys elke uitslag wat kan gebeur.",
+  everyPair: "Elke uitslag van die eerste kan saamgaan met elke uitslag van die tweede.",
+  outcomesStep: (work: S) => `${work}.`,
+  pic: {
+    objects: (n: S) => `${n} prentjies om te tel`,
+    bundles: (h: S, t: S, o: S) =>
+      `${h} groot bondels van 100 stokkies, ${t} bondels van 10 stokkies en ${o} los stokkies`,
+    row: (n: S, marked: S | null) =>
+      `'n Ry van ${n} prentjies${marked ? `; die ${marked} een is omkring` : ""}`,
+    bars: (labels: S) => `Stawe van verskillende lengtes, gemerk ${labels}`,
+    clock: "'n Horlosie met 'n uurwyser en 'n minuutwyser",
+    shape: (labels: S | null) => `'n Plat vorm${labels ? ` met sye van ${labels}` : ""}`,
+    solid: "'n Tekening van 'n 3D-voorwerp",
+    angle: "'n Hoek tussen twee bene",
+    lines: "'n Tekening van lyne",
+    circle: "'n Sirkel met een deel in rooi gemerk",
+    transform: "'n Blou vorm en 'n geel vorm: waarheen die blou vorm beweeg het",
+    grid: (w: S, h: S) =>
+      `'n Rooster ${w} blokkies breed en ${h} blokkies hoog, met sommige blokkies ingekleur`,
+    stickPattern: (stages: S) => `'n Patroon van stokkies of kolle: stappe ${stages}`,
+    flow: (input: S, ops: S, output: S) => `'n Vloeidiagram: ${input}, dan ${ops}, gee ${output}`,
+    table: (cols: S) => `'n Tabel van invoere en uitvoere: ${cols}`,
+    barGraph: (bars: S) => `'n Staafgrafiek: ${bars}`,
+    pictograph: (per: S, rows: S) =>
+      `'n Piktogram waar elke prentjie vir ${per} staan: ${rows} prentjies`,
+    tally: (rows: S) => `'n Tellingtabel: ${rows}`,
+    pie: (slices: S, total: S) => `'n Sirkelgrafiek in ${total} gelyke dele: ${slices} dele`,
+    cubes: "'n Boks gebou van klein blokkies",
+    cuboid: (l: S, w: S, h: S) => `'n Boks ${l} cm lank, ${w} cm breed en ${h} cm hoog`,
+  },
 };
