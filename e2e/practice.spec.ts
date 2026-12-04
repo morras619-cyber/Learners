@@ -125,7 +125,9 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
     } else {
       const buttons = page.getByTestId("choices").filter({ visible: true }).getByRole("button");
       const choices = (await buttons.allInnerTexts()).map((t) => t.trim());
-      const right = solve(prompt, choices);
+      // Choices show "1 160" (South African spacing); compare them as numbers.
+      const solved = solve(prompt, choices);
+      const right = choices.find((c) => num(c) === num(solved))!;
       const pick = i === 0 ? choices.find((c) => c !== right)! : right;
       await buttons.filter({ hasText: new RegExp(`^${pick}$`) }).click();
     }
