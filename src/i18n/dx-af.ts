@@ -121,6 +121,10 @@ export const dxAf: DxMessages = {
     topBox: "boonste getal",
     bottomBox: "onderste getal",
     typeAFraction: "Vul die boonste en onderste getalle in.",
+    fractionHelp: "Boonste getal eerste. Tik ⬇ vir die onderste getal.",
+    nextBox: "Volgende blokkie",
+    addWhole: "+ heelgetal",
+    removeWhole: "Verwyder",
     backToTopic: "Terug",
   },
 };

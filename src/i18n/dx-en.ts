@@ -123,6 +123,10 @@ export const dxEn = {
     topBox: "top number",
     bottomBox: "bottom number",
     typeAFraction: "Fill in the top and bottom numbers.",
+    fractionHelp: "Top number first. Tap ⬇ for the bottom number.",
+    nextBox: "Next box",
+    addWhole: "+ whole number",
+    removeWhole: "Remove",
     backToTopic: "Back",
   },
 };

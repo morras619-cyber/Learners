@@ -39,9 +39,9 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
   return (
     <div lang={htmlLang(learner.language)} className="contents">
       {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
-      <h1 className="w-full text-xl font-bold text-teal-900">
+      <h1 className="w-full text-lg leading-snug font-bold text-teal-900">
         {heading}
-        {view.skillName && <span className="block text-lg font-semibold">{view.skillName}</span>}
+        {view.skillName && <span className="font-semibold"> · {view.skillName}</span>}
       </h1>
       {view.current ? (
         <DxCard
@@ -51,7 +51,6 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
           index={view.index}
           total={view.total}
           question={view.current}
-          buddy={buddy}
           language={learner.language}
         />
       ) : (
@@ -74,7 +73,7 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
 
 export default function CheckupPage({ params }: PageProps<"/kids/checkup/[sessionId]">) {
   return (
-    <KidsPage>
+    <KidsPage compact>
       <Suspense fallback={<p className="text-xl">Loading...</p>}>
         <Checkup params={params} />
       </Suspense>
