@@ -47,9 +47,11 @@ async function ChildHome() {
             <li key={s.id}>
               <Link
                 href={`/kids/subjects/${s.code}`}
-                className="flex min-h-20 items-center justify-center gap-3 rounded-2xl border-4 border-blue-300 bg-blue-50 text-2xl font-bold"
+                className="flex min-h-20 items-center justify-center gap-3 rounded-2xl border-4 border-blue-300 bg-blue-50 px-4 py-2 text-2xl font-bold"
               >
-                <span aria-hidden>{subjectEmoji(s.code)}</span> {s.name}
+                <span aria-hidden>{subjectEmoji(s.code)}</span>
+                {/* Long names wrap as one centred block next to the picture */}
+                <span className="text-center">{s.name}</span>
               </Link>
             </li>
           ))}

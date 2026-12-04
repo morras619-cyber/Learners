@@ -28,6 +28,13 @@ export const TOPIC_MAPS = [
   "data/curriculum/grade5_nst_2026_atp_topic_map.xlsx",
   "data/curriculum/grade6_nst_2026_atp_topic_map.xlsx",
   "data/curriculum/grade7_ns_2026_atp_topic_map.xlsx",
+  // Social Sciences: no 2026 plan published, so the 2023/24 ATP (labelled on every topic).
+  // Geography and History are loaded as two subjects.
+  ...[4, 5, 6, 7].flatMap((g) =>
+    ["geography", "history"].map(
+      (part) => `data/curriculum/grade${g}_ss_${part}_2023-24_atp_topic_map.xlsx`,
+    ),
+  ),
 ];
 /** Official names in other languages (loaded after the topic maps they belong to). */
 export const NAME_FILES = ["data/curriculum/grade4_maths_afrikaans_names.xlsx"];

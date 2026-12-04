@@ -53,6 +53,13 @@ Then the admin area lists every Grade 4 topic and its practice questions.
    with sub-points ("– ") kept with it. Please also check each Flags sheet (6-8 items), and say
    whether Grade 7 human reproduction objectives should be shown to children or only to parents.
 
+7. **Social Sciences Grades 4-7** (open question 29), for a Social Sciences teacher: the same
+   checks for `data/curriculum/grade{4,5,6,7}_ss_{geography,history}_2023-24_atp_topic_map.xlsx`
+   (2023/24 plans). Each week's "Content and concepts" cell is one objective, with its week(s)
+   and headings as the concept: please check the line breaks inside cells (the PDF is not always
+   clear), whether Week 1 introductions should be shown to children, and each Flags sheet (7-10
+   items). Is the 2023/24 plan what schools use in 2026?
+
 ## 2. Practice questions (open question 7)
 
 Questions come from templates: the computer makes the numbers and works out the answer, so the

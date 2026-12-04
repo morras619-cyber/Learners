@@ -3,21 +3,25 @@
 Official Department of Basic Education documents used as the **only** source for curriculum
 data. Every topic and objective in the database cites one of these (document, version, page).
 
-| File                                                   | Document                                                                     | Version / year              | Pages          |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------- | --------------------------- | -------------- |
-| `2023-24_ATP_Mathematics_Grade_1.pdf`                  | 2023/24 Annual Teaching Plans: Mathematics: Grade 1 (no 2026 plan published) | 2023/24 ATP                 | 12 (Terms 1-4) |
-| `2023-24_ATP_Mathematics_Grade_2.pdf`                  | 2023/24 Annual Teaching Plans: Mathematics: Grade 2 (no 2026 plan published) | 2023/24 ATP                 | 12 (Terms 1-4) |
-| `2023-24_ATP_Mathematics_Grade_3.pdf`                  | 2023/24 Annual Teaching Plans: Mathematics: Grade 3 (no 2026 plan published) | 2023/24 ATP                 | 12 (Terms 1-4) |
-| `2026_ATP_Mathematics_Grade_4.pdf`                     | 2026 Annual Teaching Plan, Mathematics, Grade 4 (English)                    | 2026 ATP                    | 8 (Terms 1-4)  |
-| `2026_ATP_Mathematics_Grade_5.pdf`                     | 2026 Annual Teaching Plans: English Mathematics: Grade 5                     | 2026 ATP                    | 9 (Terms 1-4)  |
-| `2023-24_ATP_Mathematics_Grade_6.pdf`                  | 2023/24 Annual Teaching Plans: Mathematics: Grade 6 (no 2026 plan published) | 2023/24 ATP                 | 5 (Terms 1-4)  |
-| `2023-24_ATP_Mathematics_Grade_7.pdf`                  | 2023/24 Annual Teaching Plans: Mathematics: Grade 7 (no 2026 plan published) | 2023/24 ATP                 | 5 (Terms 1-4)  |
-| `2026_ATP_Natural_Sciences_and_Technology_Grade_4.pdf` | 2026 Annual Teaching Plan: Natural Sciences and Technology: Grade 4          | 2026 ATP                    | 5 (4 strands)  |
-| `2026_ATP_Natural_Sciences_and_Technology_Grade_5.pdf` | 2026 Annual Teaching Plan: Natural Sciences and Technology: Grade 5          | 2026 ATP                    | 7 (4 strands)  |
-| `2026_ATP_Natural_Sciences_and_Technology_Grade_6.pdf` | 2026 Annual Teaching Plan: Natural Sciences and Technology: Grade 6          | 2026 ATP                    | 6 (4 strands)  |
-| `2026_ATP_Natural_Sciences_Grade_7.pdf`                | 2026 Annual Teaching Plan: Natural Sciences: Grade 7                         | 2026 ATP                    | 10 (4 strands) |
-| `CAPS_IP_Mathematics_Gr4-6_2011.pdf`                   | CAPS Mathematics, Intermediate Phase, Grades 4-6                             | © 2011 DBE (published 2012) | 306            |
-| `KABV_IF_Wiskunde_Gr4-6_2011.pdf`                      | KABV Wiskunde, Intermediêre fase, Graad 4-6 (Afrikaans CAPS)                 | © 2011 DBE                  | 312            |
+| File                                                   | Document                                                                                                            | Version / year              | Pages          |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | --------------------------- | -------------- |
+| `2023-24_ATP_Mathematics_Grade_1.pdf`                  | 2023/24 Annual Teaching Plans: Mathematics: Grade 1 (no 2026 plan published)                                        | 2023/24 ATP                 | 12 (Terms 1-4) |
+| `2023-24_ATP_Mathematics_Grade_2.pdf`                  | 2023/24 Annual Teaching Plans: Mathematics: Grade 2 (no 2026 plan published)                                        | 2023/24 ATP                 | 12 (Terms 1-4) |
+| `2023-24_ATP_Mathematics_Grade_3.pdf`                  | 2023/24 Annual Teaching Plans: Mathematics: Grade 3 (no 2026 plan published)                                        | 2023/24 ATP                 | 12 (Terms 1-4) |
+| `2026_ATP_Mathematics_Grade_4.pdf`                     | 2026 Annual Teaching Plan, Mathematics, Grade 4 (English)                                                           | 2026 ATP                    | 8 (Terms 1-4)  |
+| `2026_ATP_Mathematics_Grade_5.pdf`                     | 2026 Annual Teaching Plans: English Mathematics: Grade 5                                                            | 2026 ATP                    | 9 (Terms 1-4)  |
+| `2023-24_ATP_Mathematics_Grade_6.pdf`                  | 2023/24 Annual Teaching Plans: Mathematics: Grade 6 (no 2026 plan published)                                        | 2023/24 ATP                 | 5 (Terms 1-4)  |
+| `2023-24_ATP_Mathematics_Grade_7.pdf`                  | 2023/24 Annual Teaching Plans: Mathematics: Grade 7 (no 2026 plan published)                                        | 2023/24 ATP                 | 5 (Terms 1-4)  |
+| `2026_ATP_Natural_Sciences_and_Technology_Grade_4.pdf` | 2026 Annual Teaching Plan: Natural Sciences and Technology: Grade 4                                                 | 2026 ATP                    | 5 (4 strands)  |
+| `2026_ATP_Natural_Sciences_and_Technology_Grade_5.pdf` | 2026 Annual Teaching Plan: Natural Sciences and Technology: Grade 5                                                 | 2026 ATP                    | 7 (4 strands)  |
+| `2026_ATP_Natural_Sciences_and_Technology_Grade_6.pdf` | 2026 Annual Teaching Plan: Natural Sciences and Technology: Grade 6                                                 | 2026 ATP                    | 6 (4 strands)  |
+| `2026_ATP_Natural_Sciences_Grade_7.pdf`                | 2026 Annual Teaching Plan: Natural Sciences: Grade 7                                                                | 2026 ATP                    | 10 (4 strands) |
+| `2023-24_ATP_Social_Sciences_Grade_4.pdf`              | 2023/24 Annual Teaching Plans: Social Sciences (Geography pp.1-4, History pp.5-8): Grade 4 (no 2026 plan published) | 2023/24 ATP                 | 8 (Terms 1-4)  |
+| `2023-24_ATP_Social_Sciences_Grade_5.pdf`              | 2023/24 Annual Teaching Plans: Social Sciences (Geography pp.1-4, History pp.5-8): Grade 5 (no 2026 plan published) | 2023/24 ATP                 | 8 (Terms 1-4)  |
+| `2023-24_ATP_Social_Sciences_Grade_6.pdf`              | 2023/24 Annual Teaching Plans: Social Sciences (Geography pp.1-4, History pp.5-8): Grade 6 (no 2026 plan published) | 2023/24 ATP                 | 8 (Terms 1-4)  |
+| `2023-24_ATP_Social_Sciences_Grade_7.pdf`              | 2023/24 Annual Teaching Plans: Social Sciences (Geography pp.1-4, History pp.5-8): Grade 7 (no 2026 plan published) | 2023/24 ATP                 | 8 (Terms 1-4)  |
+| `CAPS_IP_Mathematics_Gr4-6_2011.pdf`                   | CAPS Mathematics, Intermediate Phase, Grades 4-6                                                                    | © 2011 DBE (published 2012) | 306            |
+| `KABV_IF_Wiskunde_Gr4-6_2011.pdf`                      | KABV Wiskunde, Intermediêre fase, Graad 4-6 (Afrikaans CAPS)                                                        | © 2011 DBE                  | 312            |
 
 Grades 1-3 were downloaded in December 2026 from
 https://www.education.gov.za/Curriculum/NationalCurriculumStatementsGradesR-12/2023ATPsFP.aspx
@@ -30,6 +34,9 @@ https://www.education.gov.za/Curriculum/NationalCurriculumStatementsGradesR-12/2
 Natural Sciences and Technology (Grades 4-6) and Natural Sciences (Grade 7) were downloaded in
 December 2026 from the same Intermediate and Senior Phase pages (files listed as "Natural
 Science(s) and Technology (2026)" and "Natural Science (2026)").
+
+Social Sciences Grades 4-7 were downloaded in December 2026 from the same Intermediate and Senior
+Phase pages (listed as "Social Sciences"; the files are the 2023/24 plans).
 
 When the ATP and CAPS disagree (e.g. which term a topic is taught in), the difference is
 recorded and flagged to the founder; it is never resolved silently.

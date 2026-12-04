@@ -93,7 +93,7 @@ test("a Grade 4 child browses Mathematics and Natural Sciences topics by term, w
   await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
 });
 
-test("a Grade 6 child sees Grade 6 topics from the 2023/24 plan, without practice questions yet", async ({
+test("a Grade 6 child sees Grade 6 Mathematics and History topics from the 2023/24 plans, without practice questions yet", async ({
   page,
 }) => {
   await signUpConfirmedParent(page, uniqueEmail("grade6"));
@@ -116,6 +116,20 @@ test("a Grade 6 child sees Grade 6 topics from the 2023/24 plan, without practic
   await page.getByText("For grown-ups: what this topic covers").click();
   await expect(page.getByText("Multiply decimal fractions by 10 and 100")).toBeVisible();
   await expect(page.getByText("No practice questions for this topic yet.")).toBeVisible();
+
+  // Social Sciences (History), 2023/24 plan: one CAPS topic per term
+  await page.goto("/kids/home");
+  await page.getByRole("link", { name: /Social Sciences \(History\)/ }).click();
+  await expect(page.getByRole("heading", { name: "Term 4" })).toBeVisible();
+  await expect(page.getByText(/Revision and consolidation|SBA/)).toHaveCount(0);
+  await page
+    .getByRole("link", { name: "An African kingdom long ago in southern Africa: Mapungubwe" })
+    .click();
+  await expect(banner(page)).toBeVisible();
+  await page.getByText("For grown-ups: what this topic covers").click();
+  await expect(
+    page.getByText("Settlements in the Limpopo Valley before Mapungubwe: K2 and Schroda"),
+  ).toBeVisible();
 });
 
 test("subject pages need a child to be logged in", async ({ page }) => {

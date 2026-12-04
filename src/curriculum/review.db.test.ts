@@ -60,6 +60,8 @@ describe("what learners see", () => {
     expect(home.subjects.map((s) => s.name)).toEqual([
       "Mathematics",
       "Natural Sciences and Technology",
+      "Social Sciences (Geography)",
+      "Social Sciences (History)",
     ]);
     expect(home.showsDraft).toBe(true);
     const topics = await topicsForSubject(db, "MATH", G4_DRAFTS);

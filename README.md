@@ -274,6 +274,30 @@ something to see.
 - Demo children **Lindi** and **Anri** (Grade 4) and **Thabo** (Grade 6) now also see Natural
   Sciences and Technology.
 
+## Social Sciences Grades 4-7 (Stage 15)
+
+- Children in Grades 4-7 now also see **Social Sciences (Geography)** and **Social Sciences
+  (History)**, as two subjects (the plan prints them as separate pages; flagged in case you want
+  one subject). Each term has one CAPS topic per part, with "For grown-ups" copied word for word.
+  Everything is **draft** (yellow banner; the live app shows none of it until a teacher approves).
+- **Which plan:** the **2023/24** ATP for all four grades. The DBE has not published a 2026
+  Social Sciences plan. Every topic cites the 2023/24 document, and each Flags sheet says so.
+- These plans are laid out **per week**, like Mathematics Grades 1-3. Each week's "Content and
+  concepts" cell is one objective; its concept lists the week(s) and the headings printed above
+  it (for example "Week 2: People and places"). A cell printed the same in two weeks is stored
+  once. Revision weeks, project submission and formal assessment are rows of their own, not
+  topics. Skills, resources, informal assessment and mark breakdowns are kept in a "Weekly notes
+  (not imported)" sheet for reviewers only.
+- How it was copied: a script read every grid cell with the headings above it and the weeks
+  below it, pages were checked by hand against page images, a script checked that every line
+  appears in the PDF, and another that no grid cell was left out. The PDF does not always show
+  where one point ends inside a cell, so line breaks were judged (the words are exactly as
+  printed). One cell with spaced-out letters was typed by hand ("The contribution of:").
+- Spreadsheets: `data/curriculum/grade{4,5,6,7}_ss_{geography,history}_2023-24_atp_topic_map.xlsx`
+  (built with `npm run curriculum:build-ss-maps` from `scripts/curriculum/ss-*.transcription.ts`).
+  Each has 7-10 flags, including possible slips in the plans.
+- **Not yet:** practice questions, Afrikaans names and a CAPS cross-check.
+
 ## Before launch (launch items)
 
 - **Delete my account**: on the account page. The parent types their password and ticks a box;
@@ -311,8 +335,8 @@ family is never created in production.
 
 `data/curriculum/grade4_maths_2026_atp_topic_map.xlsx` is the Grade 4 Mathematics topic map,
 copied word for word from the 2026 ATP (`docs/sources/`). It is **draft** until a teacher has
-checked it. Grades 5, 6 and 7 (Stage 12), Grades 1, 2 and 3 (Stage 13) and Natural Sciences
-(Stage 14) have their own spreadsheets in the same format.
+checked it. Grades 5, 6 and 7 (Stage 12), Grades 1, 2 and 3 (Stage 13), Natural Sciences
+(Stage 14) and Social Sciences (Stage 15) have their own spreadsheets in the same format.
 Corrections go into the spreadsheet; the import refuses to silently change wording
 that is already in the database.
 
@@ -333,7 +357,8 @@ that is already in the database.
 12. Mathematics Grades 5-7 topic maps from the official ATPs - **done**
 13. Mathematics Grades 1-3 topic maps from the official ATPs - **done**
 14. Natural Sciences and Technology Grades 4-6 and Natural Sciences Grade 7 - **done**
-15. Next (agreed order): Social Sciences Grades 4-7; then Life Skills Grades 1-6; then English
-    and Afrikaans; then the Grade 7 extra subjects
+15. Social Sciences (Geography and History) Grades 4-7 - **done**
+16. Next (agreed order): Life Skills Grades 1-6; then English and Afrikaans; then the Grade 7
+    extra subjects
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

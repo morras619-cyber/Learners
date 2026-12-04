@@ -4,13 +4,14 @@ import { seedCurriculum, TOPIC_MAPS } from "@/db/seed";
 import { MAPS as FOUNDATION } from "../../scripts/curriculum/build-g1-g3-topic-maps";
 import { MAPS as LATER } from "../../scripts/curriculum/build-g5-g7-topic-maps";
 import { MAPS as SCIENCE } from "../../scripts/curriculum/build-ns-topic-maps";
+import { MAPS as SOCIAL } from "../../scripts/curriculum/build-ss-topic-maps";
 import { subjectsForGrade, topicForLearner, topicsForSubject } from "./browse";
 import { importTopicMap } from "./import";
 import { readTopicMap } from "./topic-map";
 
 const db = testDb();
 /** Every topic map built from a checked transcription (Grade 4 Mathematics has its own tests). */
-const MAPS = [...FOUNDATION, ...LATER, ...SCIENCE];
+const MAPS = [...FOUNDATION, ...LATER, ...SCIENCE, ...SOCIAL];
 
 beforeAll(async () => {
   await resetDb(db);
@@ -112,7 +113,9 @@ describe("older plans are clearly labelled", () => {
       expect(t.sourceDocument.year).toBe(2023);
     }
     const flags = await db.curriculumFlag.findMany({ where: { area: "Older edition in use" } });
-    expect(flags).toHaveLength(5);
+    // 5 Mathematics maps (Grades 1, 2, 3, 6, 7) + Social Sciences Grades 4-7 (Geography and
+    // History share one plan per grade, and an identical flag is stored once)
+    expect(flags).toHaveLength(5 + 4);
   });
 
   it("Grade 1-3 weekly notes stay in the spreadsheet only (no prior-knowledge rows imported)", async () => {
@@ -150,11 +153,11 @@ describe("Natural Sciences and Technology (Grades 4-6) and Natural Sciences (Gra
     expect(docs.map((d) => d.sourceDocument.versionLabel)).toEqual(Array(4).fill("2026 ATP"));
   });
 
-  it("a Grade 4 child sees both Mathematics and Natural Sciences and Technology; Grade 7 sees Natural Sciences", async () => {
+  it("Grade 4 adds Natural Sciences and Technology; Grade 7 has Natural Sciences instead", async () => {
     const g4 = await subjectsForGrade(db, { gradeNumber: 4, allowDraftContent: true });
-    expect(g4.subjects.map((s) => s.code).sort()).toEqual(["MATH", "NST"]);
+    expect(g4.subjects.map((s) => s.code).sort()).toEqual(["MATH", "NST", "SSG", "SSH"]);
     const g7 = await subjectsForGrade(db, { gradeNumber: 7, allowDraftContent: true });
-    expect(g7.subjects.map((s) => s.code).sort()).toEqual(["MATH", "NS"]);
+    expect(g7.subjects.map((s) => s.code).sort()).toEqual(["MATH", "NS", "SSG", "SSH"]);
     const g2 = await subjectsForGrade(db, { gradeNumber: 2, allowDraftContent: true });
     expect(g2.subjects.map((s) => s.code)).toEqual(["MATH"]);
   });
@@ -168,5 +171,53 @@ describe("Natural Sciences and Technology (Grades 4-6) and Natural Sciences (Gra
       [4, 5],
     ]);
     expect(list!.terms[0].topics[0].title).toBe("Living and non-living things");
+  });
+});
+
+describe("Social Sciences (Grades 4-7)", () => {
+  it("Geography and History are two subjects, both from the 2023/24 ATP, one CAPS topic per term", async () => {
+    const subjects = await db.subject.findMany({ where: { code: { in: ["SSG", "SSH"] } } });
+    expect(subjects.map((s) => [s.code, s.name]).sort()).toEqual([
+      ["SSG", "Social Sciences (Geography)"],
+      ["SSH", "Social Sciences (History)"],
+    ]);
+    for (const grade of [4, 5, 6, 7]) {
+      for (const code of ["SSG", "SSH"]) {
+        const list = await topicsForSubject(db, code, {
+          gradeNumber: grade,
+          allowDraftContent: true,
+        });
+        expect(list!.terms.map((t) => [t.number, t.topics.length])).toEqual([
+          [1, 1],
+          [2, 1],
+          [3, 1],
+          [4, 1],
+        ]);
+      }
+    }
+    const docs = await db.topic.findMany({
+      where: { subject: { code: { in: ["SSG", "SSH"] } } },
+      select: { sourceDocument: { select: { versionLabel: true, fileRef: true } } },
+      distinct: ["sourceDocumentId"],
+    });
+    expect(docs).toHaveLength(8);
+    expect(docs.every((d) => d.sourceDocument.versionLabel === "2023/24 ATP")).toBe(true);
+  });
+
+  it("week cells keep their weeks and headings; Grade 4 History Term 1 matches the plan", async () => {
+    const t = await db.topic.findFirstOrThrow({
+      where: { code: "SSH-G4-T1-01" },
+      include: { objectives: { orderBy: { sortOrder: "asc" } } },
+    });
+    expect(t.title).toBe("Local history");
+    expect(t.note).toBe(
+      "Focus: finding out about the past and applying this knowledge to local history",
+    );
+    expect(t.objectives[1]).toMatchObject({
+      concept:
+        "Week 2: How we find out about the history of a local area > Finding a variety of kinds of information about the history of a local area",
+      text: "Information from pictures",
+      sourcePage: 5,
+    });
   });
 });
