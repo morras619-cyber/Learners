@@ -22,6 +22,7 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
     gradeNumber: learner.gradeNumber,
     allowDraftContent: getConfig().allowDraftContent,
     language: toLanguage(learner.language),
+    homeLanguage: toLanguage(learner.homeLanguage),
   });
   if (!data) notFound();
   return (

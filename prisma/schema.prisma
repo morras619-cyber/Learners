@@ -522,6 +522,7 @@ model LearnerProfile {
   outfitHat         String? // dress-up: one of our built-in hats, unlocked with XP
   outfitBackground  String? // dress-up: one of our built-in backgrounds, unlocked with XP
   language          String    @default("en") // "en" or "af" (CHECK): child screens, questions, tutor
+  homeLanguage      String    @default("en") // "en" or "af" (CHECK): Home Language subject; the other is First Additional Language
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
 

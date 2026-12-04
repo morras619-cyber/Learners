@@ -162,6 +162,42 @@ describe("adding and editing children", () => {
       db.learnerProfile.update({ where: { id: child.id }, data: { language: "xx" } }),
     ).rejects.toThrow();
   });
+
+  it("stores each child's Home Language subject: the learning language unless chosen", async () => {
+    const parent = await makeParent("p@example.com");
+    const child = await createChild(db, parent.id, lindi);
+    expect((await getChild(db, parent.id, child.id)).homeLanguage).toBe("en");
+    const anri = await createChild(db, parent.id, { ...sipho, nickname: "Anri", language: "af" });
+    expect((await getChild(db, parent.id, anri.id)).homeLanguage).toBe("af");
+    // An English-speaking child who takes Afrikaans as Home Language at school.
+    const pieter = await createChild(db, parent.id, {
+      ...sipho,
+      nickname: "Pieter",
+      homeLanguage: "af",
+    });
+    expect(await getChild(db, parent.id, pieter.id)).toMatchObject({
+      language: "en",
+      homeLanguage: "af",
+    });
+
+    // Leaving it out of an edit keeps it, even when the learning language changes.
+    await updateChild(db, parent.id, pieter.id, { ...sipho, nickname: "Pieter", language: "af" });
+    expect((await getChild(db, parent.id, pieter.id)).homeLanguage).toBe("af");
+
+    await updateChild(db, parent.id, child.id, { ...lindi, homeLanguage: "af" });
+    expect((await getChild(db, parent.id, child.id)).homeLanguage).toBe("af");
+    const log = await db.auditLog.findFirstOrThrow({
+      where: { action: "learner.updated", targetId: child.id },
+    });
+    expect(log.metadata).toEqual({ fields: ["homeLanguage"] });
+
+    await expect(
+      updateChild(db, parent.id, child.id, { ...lindi, homeLanguage: "zu" as "af" }),
+    ).rejects.toThrow();
+    await expect(
+      db.learnerProfile.update({ where: { id: child.id }, data: { homeLanguage: "xx" } }),
+    ).rejects.toThrow();
+  });
 });
 
 describe("one family can never reach another family's children", () => {
@@ -217,6 +253,7 @@ describe("one family can never reach another family's children", () => {
       outfitHat: null,
       outfitBackground: null,
       language: "en",
+      homeLanguage: "en",
     });
   });
 });

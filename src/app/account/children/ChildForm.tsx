@@ -15,6 +15,7 @@ type Props = {
     gradeNumber: number | string;
     avatarKey: string;
     language: string;
+    homeLanguage: string;
   };
 };
 
@@ -99,6 +100,36 @@ export function ChildForm({ action, mode, initial }: Props) {
           ))}
         </div>
         <FieldError message={e.language} />
+      </fieldset>
+
+      <fieldset className="flex flex-col gap-2">
+        <legend className="mb-1 text-base font-semibold">Language subjects</legend>
+        <p className="text-sm text-zinc-600">
+          At school your child takes one Home Language and one First Additional Language. Your child
+          only sees these two language subjects.
+        </p>
+        <div className="flex flex-col gap-2">
+          {LANGUAGES.map((l) => (
+            <label
+              key={l}
+              className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border-2 border-zinc-300 px-3 py-2 text-base has-checked:border-blue-700 has-checked:bg-blue-50"
+            >
+              <input
+                type="radio"
+                name="homeLanguage"
+                value={l}
+                defaultChecked={(shown?.homeLanguage ?? shown?.language ?? "en") === l}
+                className="size-5 shrink-0"
+              />
+              <span>
+                <span className="font-semibold">{LANGUAGE_NAMES[l]} Home Language</span>
+                <br />
+                {LANGUAGE_NAMES[l === "en" ? "af" : "en"]} First Additional Language
+              </span>
+            </label>
+          ))}
+        </div>
+        <FieldError message={e.homeLanguage} />
       </fieldset>
 
       <fieldset className="flex flex-col gap-2">

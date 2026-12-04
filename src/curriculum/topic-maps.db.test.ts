@@ -353,6 +353,25 @@ describe("English and Afrikaans (Grades 4-7)", () => {
     expect(g3.subjects.map((s) => s.code)).toEqual(["LS", "MATH"]);
   });
 
+  it("a child sees only their own Home Language and First Additional Language", async () => {
+    const codes = async (homeLanguage?: "en" | "af") =>
+      (
+        await subjectsForGrade(db, { gradeNumber: 6, allowDraftContent: true, homeLanguage })
+      ).subjects
+        .map((s) => s.code)
+        .filter((c) => LANGUAGE_CODES.includes(c))
+        .sort();
+    expect(await codes("en")).toEqual(["AFRFAL", "ENGHL"]);
+    expect(await codes("af")).toEqual(["AFRHL", "ENGFAL"]);
+    expect(await codes()).toEqual(LANGUAGE_CODES);
+    // A subject the child does not take cannot be opened by typing its address either.
+    const opts = { gradeNumber: 6, allowDraftContent: true, homeLanguage: "en" as const };
+    expect(await topicsForSubject(db, "ENGFAL", opts)).toBeNull();
+    const hidden = await db.topic.findFirstOrThrow({ where: { code: "AFRHL-G6-T1-01" } });
+    expect(await topicForLearner(db, hidden.id, opts)).toBeNull();
+    expect(await topicsForSubject(db, "ENGHL", opts)).not.toBeNull();
+  });
+
   it("each term lists the four skill columns as printed; assessment rows are not listed", async () => {
     const list = await topicsForSubject(db, "ENGHL", { gradeNumber: 4, allowDraftContent: true });
     expect(list!.terms.map((t) => t.number)).toEqual([1, 2, 3, 4]);

@@ -966,9 +966,9 @@ export const FLAGS: Flag[] = [
   {
     area: "Home Language or First Additional Language",
     issue:
-      "Home Language and First Additional Language are loaded as separate subjects, so every child in this grade sees English and Afrikaans at both levels. A learner takes one Home Language and one First Additional Language. Should parents choose which two a child sees?",
+      "Home Language and First Additional Language are loaded as separate subjects. A learner takes one Home Language and one First Additional Language, so the parent chooses each child's Home Language and the child sees only those two language subjects.",
     where: "Whole plan",
-    decision: "Founder to decide (open question 31).",
+    decision: "Decided by the founder (open question 31): parents choose.",
   },
   {
     area: "Week labels",

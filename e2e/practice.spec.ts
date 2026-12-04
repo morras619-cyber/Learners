@@ -21,7 +21,7 @@ async function addChild(
   await page.goto("/account/children/new");
   await page.getByLabel("Nickname", { exact: true }).fill(nickname);
   await page.getByLabel("Grade", { exact: true }).selectOption(grade);
-  await page.getByRole("radio", { name: language }).check();
+  await page.getByRole("radio", { name: language, exact: true }).check();
   await page.locator("label", { hasText: "Zebra" }).click();
   await page.getByLabel("PIN (4 numbers)").fill(pin);
   await page.getByLabel("Type the PIN again").fill(pin);

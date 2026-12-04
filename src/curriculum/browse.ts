@@ -19,14 +19,26 @@ export type Options = {
    * exist and their status is visible; otherwise the English is shown.
    */
   language?: Language;
+  /**
+   * The child's Home Language subject (the other language is their First Additional
+   * Language). Given: the other two language subjects are hidden. Not given: all are shown.
+   */
+  homeLanguage?: Language;
+};
+
+/** The language subjects a child with this Home Language does not take. */
+export const NOT_TAKEN: Record<Language, string[]> = {
+  en: ["ENGFAL", "AFRHL"],
+  af: ["AFRFAL", "ENGHL"],
 };
 
 /** Topics a learner may see. */
-export const topicFilter = ({ gradeNumber, allowDraftContent }: Options) => ({
+export const topicFilter = ({ gradeNumber, allowDraftContent, homeLanguage }: Options) => ({
   curriculumVersion: { isActive: true },
   grade: { number: gradeNumber },
   kind: "topic" as const,
   status: { in: visibleStatuses(allowDraftContent) },
+  ...(homeLanguage ? { subject: { code: { notIn: NOT_TAKEN[homeLanguage] } } } : {}),
 });
 
 /** Which official names to look up: none for English (the curriculum itself is English). */

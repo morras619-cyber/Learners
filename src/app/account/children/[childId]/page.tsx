@@ -45,6 +45,11 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
           <p className="text-base text-zinc-700">
             Grade {child.gradeNumber} · {LANGUAGE_NAMES[toLanguage(child.language)]}
           </p>
+          <p className="text-sm text-zinc-700">
+            {LANGUAGE_NAMES[toLanguage(child.homeLanguage)]} Home Language ·{" "}
+            {LANGUAGE_NAMES[toLanguage(child.homeLanguage) === "en" ? "af" : "en"]} First Additional
+            Language
+          </p>
         </div>
       </div>
       {locked && (

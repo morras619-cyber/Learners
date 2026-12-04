@@ -355,8 +355,10 @@ something to see.
   Language**, **Afrikaans Huistaal** and **Afrikaans Eerste Addisionele Taal**, each from its
   official **2023/24** Annual Teaching Plan (no 2026 language plans are on the DBE website; every
   topic cites the plan). Everything is **draft** (yellow banner).
-- **Your decision (open question 31):** a learner takes one Home Language and one First Additional
-  Language, but for now every child sees all four. Should parents choose the two for each child?
+- A learner takes one Home Language and one First Additional Language. Since Stage 19 the parent
+  chooses each child's **language subjects** ("English Home Language + Afrikaans First Additional
+  Language" or the other way round) when adding or editing the child, and the child sees only
+  those two (open question 31, decided).
 - Each plan is a week grid with four skill columns. In each term every column is one topic,
   titled as printed ("LISTENING AND SPEAKING", "READING AND VIEWING", "WRITING AND PRESENTING",
   "LANGUAGE STRUCTURES AND CONVENTIONS"; in Afrikaans "LUISTER EN PRAAT", "LEES EN KYK", "SKRYF EN

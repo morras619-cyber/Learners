@@ -153,6 +153,7 @@ async function addDemoChild(
       gradeNumber: c.gradeNumber,
       avatarKey: c.avatarKey,
       language: c.language,
+      homeLanguage: c.language,
       pinHash: await hashPin(c.pin),
     },
   });

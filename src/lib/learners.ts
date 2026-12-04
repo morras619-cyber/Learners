@@ -37,6 +37,8 @@ export const ChildDetailsSchema = z.object({
     .max(7, { error: "Please choose a grade." }),
   avatarKey: z.enum(AVATAR_KEYS, { error: "Please choose a picture." }),
   language: z.enum(LANGUAGES, { error: "Please choose a language." }).default("en"),
+  /** Which language the child takes as Home Language subject; the other is First Additional Language. */
+  homeLanguage: z.enum(LANGUAGES, { error: "Please choose the language subjects." }).optional(),
 });
 
 export const NewPinSchema = z
@@ -46,9 +48,13 @@ export const NewPinSchema = z
     path: ["pinConfirm"],
   });
 
-/** A child's details; the language is English unless given. */
-export type ChildDetails = Omit<z.infer<typeof ChildDetailsSchema>, "language"> & {
+/**
+ * A child's details; the language is English unless given. The Home Language subject is the
+ * learning language unless given.
+ */
+export type ChildDetails = Omit<z.infer<typeof ChildDetailsSchema>, "language" | "homeLanguage"> & {
   language?: Language;
+  homeLanguage?: Language;
 };
 
 const childSelect = {
@@ -57,6 +63,7 @@ const childSelect = {
   gradeNumber: true,
   avatarKey: true,
   language: true,
+  homeLanguage: true,
   pinLockedUntil: true,
   createdAt: true,
 } as const;
@@ -90,7 +97,8 @@ export async function createChild(
   parentId: string,
   input: ChildDetails & { pin: string; consent: true },
 ) {
-  const details = ChildDetailsSchema.parse(input);
+  const parsed = ChildDetailsSchema.parse(input);
+  const details = { ...parsed, homeLanguage: parsed.homeLanguage ?? parsed.language };
   const pinHash = await hashPin(input.pin);
   if (input.consent !== true) throw new Error("Consent is required to add a child.");
 
@@ -126,11 +134,12 @@ export async function createChild(
   });
 }
 
-/** Change a child's nickname, grade, picture or language. */
+/** Change a child's nickname, grade, picture, language or language subjects. */
 export async function updateChild(db: Db, parentId: string, childId: string, input: ChildDetails) {
   const before = await getChild(db, parentId, childId);
-  // Not given: keep the child's language as it is.
-  const details = ChildDetailsSchema.parse({ language: before.language, ...input });
+  // Not given: keep the child's language and language subjects as they are.
+  const parsed = ChildDetailsSchema.parse({ language: before.language, ...input });
+  const details = { ...parsed, homeLanguage: parsed.homeLanguage ?? before.homeLanguage };
   const changed = (Object.keys(details) as (keyof typeof details)[]).filter(
     (k) => details[k] !== before[k],
   );

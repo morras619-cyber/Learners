@@ -25,6 +25,7 @@ async function ChildHome() {
     gradeNumber: learner.gradeNumber,
     allowDraftContent: getConfig().allowDraftContent,
     language: toLanguage(learner.language),
+    homeLanguage: toLanguage(learner.homeLanguage),
   });
   return (
     <div lang={htmlLang(learner.language)} className="contents">

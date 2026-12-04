@@ -25,6 +25,7 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
     gradeNumber: learner.gradeNumber,
     allowDraftContent,
     language: toLanguage(learner.language),
+    homeLanguage: toLanguage(learner.homeLanguage),
   });
   if (!topic) notFound();
   const canPractise = await hasPracticeQuestions(getDb(), learner, topic.id, allowDraftContent);

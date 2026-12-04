@@ -29,15 +29,16 @@ sign up with their address. Locally these go to Mailpit; no real email provider 
 
 ## Child (`app.learner_profiles`)
 
-| Field                              | Why we need it                                                                                                                                                             |
-| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| nickname                           | So the child recognises their profile and the parent can tell children apart                                                                                               |
-| gradeNumber                        | To show the right curriculum                                                                                                                                               |
-| avatarKey                          | Lets young children pick their profile without reading; built-in pictures only                                                                                             |
-| pinHash                            | Stops siblings using each other's profile; stored only as a one-way hash                                                                                                   |
-| pinFailedAttempts / pinLockedUntil | Protection against PIN guessing                                                                                                                                            |
-| outfitHat / outfitBackground       | Dress-up: the hat and background the child chose for their animal (built-in keys only, unlocked with XP; the database refuses anything else)                               |
-| language                           | The language the child learns in ("en" English or "af" Afrikaans), chosen by the parent: child screens, questions and the tutor use it. The database refuses anything else |
+| Field                              | Why we need it                                                                                                                                                                                                                                   |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| nickname                           | So the child recognises their profile and the parent can tell children apart                                                                                                                                                                     |
+| gradeNumber                        | To show the right curriculum                                                                                                                                                                                                                     |
+| avatarKey                          | Lets young children pick their profile without reading; built-in pictures only                                                                                                                                                                   |
+| pinHash                            | Stops siblings using each other's profile; stored only as a one-way hash                                                                                                                                                                         |
+| pinFailedAttempts / pinLockedUntil | Protection against PIN guessing                                                                                                                                                                                                                  |
+| outfitHat / outfitBackground       | Dress-up: the hat and background the child chose for their animal (built-in keys only, unlocked with XP; the database refuses anything else)                                                                                                     |
+| language                           | The language the child learns in ("en" English or "af" Afrikaans), chosen by the parent: child screens, questions and the tutor use it. The database refuses anything else                                                                       |
+| homeLanguage                       | Which language the child takes as Home Language subject at school ("en" or "af"; the other is their First Additional Language), chosen by the parent, so the child only sees their own two language subjects. The database refuses anything else |
 
 Nicknames may contain letters, spaces, `-` and `'` only, so numbers (phone, ID) and email
 addresses cannot be typed in.

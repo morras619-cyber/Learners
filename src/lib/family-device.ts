@@ -236,6 +236,7 @@ export async function findLearnerSession(db: Db, sessionToken: string | undefine
           outfitHat: true,
           outfitBackground: true,
           language: true,
+          homeLanguage: true,
         },
       },
     },

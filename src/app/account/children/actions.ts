@@ -23,7 +23,13 @@ export type FormState =
       errors?: Record<string, string>;
       done?: boolean;
       /** What was typed (never the PIN), so a mistake does not wipe the form. */
-      values?: { nickname: string; gradeNumber: string; avatarKey: string; language: string };
+      values?: {
+        nickname: string;
+        gradeNumber: string;
+        avatarKey: string;
+        language: string;
+        homeLanguage: string;
+      };
     }
   | undefined;
 
@@ -32,6 +38,7 @@ const typedDetails = (f: FormData) => ({
   gradeNumber: field(f, "gradeNumber"),
   avatarKey: field(f, "avatarKey"),
   language: field(f, "language"),
+  homeLanguage: field(f, "homeLanguage"),
 });
 
 function firstErrors(error: z.ZodError): Record<string, string> {
@@ -44,6 +51,11 @@ function firstErrors(error: z.ZodError): Record<string, string> {
 }
 
 const field = (f: FormData, name: string) => String(f.get(name) ?? "");
+/** A field that may be left out of the form (then the saved or default value is kept). */
+const optionalField = (f: FormData, name: string) => {
+  const v = f.get(name);
+  return v === null ? undefined : String(v);
+};
 
 const NewChildForm = ChildDetailsSchema.and(NewPinSchema).and(
   z.object({
@@ -60,17 +72,19 @@ export async function addChildAction(_prev: FormState, form: FormData): Promise<
     gradeNumber: field(form, "gradeNumber"),
     avatarKey: field(form, "avatarKey"),
     language: field(form, "language"),
+    homeLanguage: optionalField(form, "homeLanguage"),
     pin: field(form, "pin"),
     pinConfirm: field(form, "pinConfirm"),
     consent: form.get("consent"),
   });
   if (!parsed.success) return { errors: firstErrors(parsed.error), values: typedDetails(form) };
-  const { nickname, gradeNumber, avatarKey, language, pin } = parsed.data;
+  const { nickname, gradeNumber, avatarKey, language, homeLanguage, pin } = parsed.data;
   await createChild(getDb(), parent.userId, {
     nickname,
     gradeNumber,
     avatarKey,
     language,
+    homeLanguage,
     pin,
     consent: true,
   });
@@ -88,6 +102,7 @@ export async function updateChildAction(
     gradeNumber: field(form, "gradeNumber"),
     avatarKey: field(form, "avatarKey"),
     language: field(form, "language"),
+    homeLanguage: optionalField(form, "homeLanguage"),
   });
   if (!parsed.success) return { errors: firstErrors(parsed.error), values: typedDetails(form) };
   // Scoped to this parent's own children; another family's child is "not found".
