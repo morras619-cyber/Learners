@@ -326,11 +326,28 @@ something to see.
 - Spreadsheets: `data/curriculum/grade{4,5,6}_ls_2023-24_atp_topic_map.xlsx` (built with
   `npm run curriculum:build-ls-maps` from `scripts/curriculum/ls-*.transcription.ts`). Each has
   14-15 flags, including possible slips in the plans.
-- **Grades 1-3 Life Skills are not loaded yet: a decision for you.** The only Foundation Phase
-  Life Skills plans on the DBE website are "revised" COVID-era plans made in November 2020
-  (Grade 2 updated January 2023): they include masks, social distancing and sanitising, and
-  their layout is very irregular. See [open question 30](docs/open-questions.md).
+- Grades 1-3: see Stage 17 below.
 - **Not yet:** practice questions, Afrikaans names and a CAPS cross-check.
+
+## Life Skills Grades 1-3 (Stage 17)
+
+- As you chose (option b), Grades 1-3 Life Skills come from the **CAPS document for Life Skills
+  Grades R-3 (2011)**, not the COVID-era 2020 plans. Each term has the Beginning Knowledge and
+  Personal and Social Well-being topics (for example "Me", "At school", "Healthy habits", "The
+  weather"), then **Performing Arts**, **Visual Arts** and **Physical Education**. Everything is
+  **draft**.
+- CAPS gives hours per topic (kept, e.g. "6 hours") but no weeks. Each bullet is one objective,
+  with its sub-points. "Religious days and other special days" (a heading with no content), the
+  whole-term reminders (class calendar, weather chart, ...) and resources are kept for
+  reviewers only.
+- **Capital letters:** the PDF's hidden text loses some capitals ("topic: me" where the page
+  prints "Topic: Me"). They were restored from the width of each printed letter, and pages were
+  compared by eye with the page images. Two letters print the same width either way, so they
+  were only made capital at the start of a line or after "Topic:"; flagged for the teacher.
+- How it was checked: a script confirmed every line is in the PDF and that no words on the
+  topic pages were left out; topic hours add up to each term's total.
+- Spreadsheets: `data/curriculum/grade{1,2,3}_ls_caps_2011_topic_map.xlsx` (built with
+  `npm run curriculum:build-ls-maps` from `scripts/curriculum/ls-g{1,2,3}-caps-2011.transcription.ts`).
 
 ## Before launch (launch items)
 
@@ -370,7 +387,7 @@ family is never created in production.
 `data/curriculum/grade4_maths_2026_atp_topic_map.xlsx` is the Grade 4 Mathematics topic map,
 copied word for word from the 2026 ATP (`docs/sources/`). It is **draft** until a teacher has
 checked it. Grades 5, 6 and 7 (Stage 12), Grades 1, 2 and 3 (Stage 13), Natural Sciences
-(Stage 14), Social Sciences (Stage 15) and Life Skills (Stage 16) have their own spreadsheets in the
+(Stage 14), Social Sciences (Stage 15) and Life Skills (Stages 16-17) have their own spreadsheets in the
 same format.
 Corrections go into the spreadsheet; the import refuses to silently change wording
 that is already in the database.
@@ -393,7 +410,8 @@ that is already in the database.
 13. Mathematics Grades 1-3 topic maps from the official ATPs - **done**
 14. Natural Sciences and Technology Grades 4-6 and Natural Sciences Grade 7 - **done**
 15. Social Sciences (Geography and History) Grades 4-7 - **done**
-16. Life Skills Grades 4-6 - **done** (Grades 1-3: waiting for your decision, open question 30)
-17. Next (agreed order): English and Afrikaans; then the Grade 7 extra subjects
+16. Life Skills Grades 4-6 - **done**
+17. Life Skills Grades 1-3 from the CAPS - **done**
+18. Next (agreed order): English and Afrikaans; then the Grade 7 extra subjects
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

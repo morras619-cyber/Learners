@@ -160,7 +160,7 @@ describe("Natural Sciences and Technology (Grades 4-6) and Natural Sciences (Gra
     const g7 = await subjectsForGrade(db, { gradeNumber: 7, allowDraftContent: true });
     expect(g7.subjects.map((s) => s.code).sort()).toEqual(["MATH", "NS", "SSG", "SSH"]);
     const g2 = await subjectsForGrade(db, { gradeNumber: 2, allowDraftContent: true });
-    expect(g2.subjects.map((s) => s.code)).toEqual(["MATH"]);
+    expect(g2.subjects.map((s) => s.code)).toEqual(["LS", "MATH"]);
   });
 
   it("each strand is one term, and only real topics are listed for children", async () => {
@@ -228,7 +228,7 @@ describe("Life Skills (Grades 4-6)", () => {
     const subjects = await db.subject.findMany({ where: { code: "LS" } });
     expect(subjects.map((s) => s.name)).toEqual(["Life Skills"]);
     const docs = await db.topic.findMany({
-      where: { subject: { code: "LS" } },
+      where: { subject: { code: "LS" }, grade: { number: { in: [4, 5, 6] } } },
       select: { sourceDocument: { select: { versionLabel: true, title: true } } },
       distinct: ["sourceDocumentId"],
     });
@@ -269,5 +269,57 @@ describe("Life Skills (Grades 4-6)", () => {
       where: { topic: { subject: { code: "LS" } }, text: { contains: "Basic hygiene principles" } },
     });
     expect(hygiene).toBe(0);
+  });
+});
+
+describe("Life Skills Grades 1-3 (from the CAPS, as the founder chose)", () => {
+  it("cites the Foundation Phase Life Skills CAPS (2011), one document for the three grades", async () => {
+    const docs = await db.topic.findMany({
+      where: { subject: { code: "LS" }, grade: { number: { in: [1, 2, 3] } } },
+      select: { sourceDocument: { select: { title: true, versionLabel: true, year: true } } },
+      distinct: ["sourceDocumentId"],
+    });
+    expect(docs.map((d) => d.sourceDocument)).toEqual([
+      {
+        title: "Curriculum and Assessment Policy Statement: Life Skills: Grades R-3",
+        versionLabel: "CAPS 2011",
+        year: 2011,
+      },
+    ]);
+  });
+
+  it("Grade 1 Term 1 lists the CAPS topics, then Performing Arts, Visual Arts and Physical Education", async () => {
+    const list = await topicsForSubject(db, "LS", { gradeNumber: 1, allowDraftContent: true });
+    expect(list!.terms[0].topics.map((t) => t.title)).toEqual([
+      "Me",
+      "At school",
+      "Healthy habits",
+      "The weather",
+      "Performing Arts",
+      "Visual Arts",
+      "Physical Education",
+    ]);
+  });
+
+  it("keeps hours, bullets with their sub-points, and the restored capitals", async () => {
+    const t = await db.topic.findFirstOrThrow({
+      where: { code: "LS-G1-T1-03" },
+      include: { objectives: { orderBy: { sortOrder: "asc" } } },
+    });
+    expect(t.title).toBe("Healthy habits");
+    expect(t.hours).toBe("4 hours");
+    expect(t.objectives[4]).toMatchObject({
+      concept: "Healthy habits",
+      text: "Keeping clean\n– Hair, teeth and nails\n– Washing regularly",
+      sourcePage: 35,
+    });
+    const pe = await db.topic.findFirstOrThrow({
+      where: { code: "LS-G1-T1-07" },
+      include: { objectives: { orderBy: { sortOrder: "asc" } } },
+    });
+    expect(pe.objectives[0]).toMatchObject({
+      concept: "Locomotor",
+      text: "Dodging and walking in different directions",
+    });
   });
 });

@@ -69,6 +69,12 @@ Then the admin area lists every Grade 4 topic and its practice questions.
    drawn through them in the PDF), and each Flags sheet (14-15 items). Is the 2023/24 plan what
    schools use in 2026, and is "Basic hygiene principles" still taught?
 
+9. **Life Skills Grades 1-3** (open question 30), for a Foundation Phase teacher: check
+   `data/curriculum/grade{1,2,3}_ls_caps_2011_topic_map.xlsx` against the Life Skills CAPS
+   (Grades R-3, 2011). Please check **capital letters** in particular (they were restored by
+   script), that each bullet and its sub-points are complete, and the Flags sheets (8-9 items).
+   Is the CAPS order of topics what schools teach in 2026?
+
 ## 2. Practice questions (open question 7)
 
 Questions come from templates: the computer makes the numbers and works out the answer, so the

@@ -23,6 +23,7 @@ data. Every topic and objective in the database cites one of these (document, ve
 | `2023-24_ATP_Life_Skills_Grade_4.pdf`                  | 2023/24 Annual Teaching Plans: Life Skills (Personal and Social Wellbeing and Physical Education pp.1-4, Creative Arts pp.5-12): Grade 4 (no 2026 plan published) | 2023/24 ATP                 | 12 (Terms 1-4) |
 | `2023-24_ATP_Life_Skills_Grade_5.pdf`                  | 2023/24 Annual Teaching Plans: Life Skills (Personal and Social Wellbeing and Physical Education pp.1-4, Creative Arts pp.5-12): Grade 5 (no 2026 plan published) | 2023/24 ATP                 | 12 (Terms 1-4) |
 | `2023-24_ATP_Life_Skills_Grade_6.pdf`                  | 2023/24 Annual Teaching Plans: Life Skills (Personal and Social Wellbeing and Physical Education pp.1-4, Creative Arts pp.5-12): Grade 6 (no 2026 plan published) | 2023/24 ATP                 | 12 (Terms 1-4) |
+| `CAPS_FP_Life_Skills_GrR-3_2011.pdf`                   | CAPS Life Skills, Foundation Phase, Grades R-3 (used for Grades 1-3: pp.35-70 by PDF page; printed page numbers are 5 lower)                                      | © 2011 DBE                  | 74             |
 | `CAPS_IP_Mathematics_Gr4-6_2011.pdf`                   | CAPS Mathematics, Intermediate Phase, Grades 4-6                                                                                                                  | © 2011 DBE (published 2012) | 306            |
 | `KABV_IF_Wiskunde_Gr4-6_2011.pdf`                      | KABV Wiskunde, Intermediêre fase, Graad 4-6 (Afrikaans CAPS)                                                                                                      | © 2011 DBE                  | 312            |
 
@@ -43,6 +44,10 @@ Phase pages (listed as "Social Sciences"; the files are the 2023/24 plans).
 
 Life Skills Grades 4-6 were downloaded in December 2026 from the same Intermediate Phase page
 (listed as "Life Skills"; the files are the 2023/24 plans).
+
+The Life Skills CAPS for Grades R-3 was downloaded in December 2026 from
+https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSFoundation.aspx
+(listed as "Life Skills", English).
 
 When the ATP and CAPS disagree (e.g. which term a topic is taught in), the difference is
 recorded and flagged to the founder; it is never resolved silently.

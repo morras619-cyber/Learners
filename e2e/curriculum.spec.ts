@@ -89,6 +89,13 @@ test("a Grade 4 child browses Mathematics and Natural Sciences topics by term, w
     ),
   ).toBeVisible();
   await expect(page.getByText("No practice questions for this topic yet.")).toBeVisible();
+
+  // Grade 2 Life Skills comes from the CAPS (2011)
+  await page.goto("/kids/home");
+  await page.getByRole("link", { name: /Life Skills/ }).click();
+  await page.getByRole("link", { name: "Seasons", exact: true }).click();
+  await page.getByText("For grown-ups: what this topic covers").click();
+  await expect(page.getByText("The four seasons")).toBeVisible();
   await page.goto(grade4Topic);
   await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
 });
