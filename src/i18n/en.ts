@@ -48,6 +48,10 @@ export const en = {
     startPractice: "Start practice",
     noQuestions: "No practice questions for this topic yet.",
     forGrownUps: "For grown-ups: what this topic covers",
+    /** "What I'm doing in class now" (one topic per subject, shown first). */
+    inClassNow: "In class now",
+    markInClass: "We're doing this in class",
+    unmarkInClass: "Not in class any more",
     /** Under the grown-ups list when some lines have no official wording in this language. */
     stillEnglish: "",
     questionOf: (i: number, n: number) => `Question ${i} of ${n}`,

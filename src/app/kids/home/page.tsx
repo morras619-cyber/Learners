@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { getDb } from "@/db/client";
-import { subjectsForGrade } from "@/curriculum/browse";
+import { classTopicsForLearner, learnerOptions, subjectsForGrade } from "@/curriculum/browse";
 import { Buddy } from "@/components/kids/Buddy";
 import { SoundToggle } from "@/components/kids/SoundToggle";
 import { requireChild } from "@/lib/child-session";
@@ -21,12 +21,9 @@ async function ChildHome() {
   const { learner } = await requireChild();
   const t = messagesFor(learner.language).kids;
   const xp = await totalXp(getDb(), learner.id);
-  const { subjects, showsDraft } = await subjectsForGrade(getDb(), {
-    gradeNumber: learner.gradeNumber,
-    allowDraftContent: getConfig().allowDraftContent,
-    language: toLanguage(learner.language),
-    homeLanguage: toLanguage(learner.homeLanguage),
-  });
+  const opts = learnerOptions(learner, getConfig().allowDraftContent);
+  const { subjects, showsDraft } = await subjectsForGrade(getDb(), opts);
+  const inClass = await classTopicsForLearner(getDb(), learner.id, opts);
   return (
     <div lang={htmlLang(learner.language)} className="contents">
       {showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
@@ -40,6 +37,31 @@ async function ChildHome() {
       <p className="text-xl">
         {t.grade(learner.gradeNumber)} · <span aria-label={`${xp} XP`}>⭐ {xp} XP</span>
       </p>
+      {inClass.length > 0 && (
+        <section className="flex w-full flex-col gap-2">
+          <h2 className="text-2xl font-bold">
+            <span aria-hidden>📌</span> {t.inClassNow}
+          </h2>
+          <ul className="flex flex-col gap-2">
+            {inClass.map((c) => (
+              <li key={c.topicId}>
+                <Link
+                  href={`/kids/topics/${c.topicId}`}
+                  className="flex min-h-16 items-center gap-3 rounded-2xl border-4 border-green-400 bg-green-50 px-4 py-2 text-left text-xl font-semibold"
+                >
+                  <span aria-hidden>{subjectEmoji(c.subjectCode)}</span>
+                  <span>
+                    <span className="block text-base font-normal text-zinc-700">
+                      {c.subjectName}
+                    </span>
+                    {c.title}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {subjects.length === 0 ? (
         <p className="rounded-2xl bg-amber-100 p-4 text-xl">{t.nothingForGrade}</p>
       ) : (

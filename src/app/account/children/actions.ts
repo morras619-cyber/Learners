@@ -29,6 +29,7 @@ export type FormState =
         avatarKey: string;
         language: string;
         homeLanguage: string;
+        artForms: string[];
       };
     }
   | undefined;
@@ -39,6 +40,7 @@ const typedDetails = (f: FormData) => ({
   avatarKey: field(f, "avatarKey"),
   language: field(f, "language"),
   homeLanguage: field(f, "homeLanguage"),
+  artForms: f.getAll("artForms").map(String),
 });
 
 function firstErrors(error: z.ZodError): Record<string, string> {
@@ -73,18 +75,20 @@ export async function addChildAction(_prev: FormState, form: FormData): Promise<
     avatarKey: field(form, "avatarKey"),
     language: field(form, "language"),
     homeLanguage: optionalField(form, "homeLanguage"),
+    artForms: form.getAll("artForms").map(String),
     pin: field(form, "pin"),
     pinConfirm: field(form, "pinConfirm"),
     consent: form.get("consent"),
   });
   if (!parsed.success) return { errors: firstErrors(parsed.error), values: typedDetails(form) };
-  const { nickname, gradeNumber, avatarKey, language, homeLanguage, pin } = parsed.data;
+  const { nickname, gradeNumber, avatarKey, language, homeLanguage, artForms, pin } = parsed.data;
   await createChild(getDb(), parent.userId, {
     nickname,
     gradeNumber,
     avatarKey,
     language,
     homeLanguage,
+    artForms,
     pin,
     consent: true,
   });
@@ -103,6 +107,7 @@ export async function updateChildAction(
     avatarKey: field(form, "avatarKey"),
     language: field(form, "language"),
     homeLanguage: optionalField(form, "homeLanguage"),
+    artForms: form.getAll("artForms").map(String),
   });
   if (!parsed.success) return { errors: firstErrors(parsed.error), values: typedDetails(form) };
   // Scoped to this parent's own children; another family's child is "not found".

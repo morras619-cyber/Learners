@@ -556,6 +556,21 @@ describe("Grade 7 Economic and Management Sciences, Life Orientation, Technology
     expect(g6.subjects.some((s) => G7_EXTRA_CODES.includes(s.code))).toBe(false);
   });
 
+  it("a child sees only the two art forms the parent chose (all four until then)", async () => {
+    const arts = async (artForms?: string[]) =>
+      (await subjectsForGrade(db, { ...opts, homeLanguage: "en", artForms })).subjects
+        .map((s) => s.code)
+        .filter((c) => c.startsWith("CA"));
+    expect(await arts()).toEqual(["CADANCE", "CADRAMA", "CAMUSIC", "CAVISUAL"]);
+    expect(await arts([])).toEqual(["CADANCE", "CADRAMA", "CAMUSIC", "CAVISUAL"]);
+    expect(await arts(["CADRAMA", "CAVISUAL"])).toEqual(["CADRAMA", "CAVISUAL"]);
+    // A topic of an art form not taken cannot be opened either.
+    const music = await db.topic.findFirstOrThrow({ where: { code: "CAMUSIC-G7-T1-01" } });
+    const chosen = { ...opts, artForms: ["CADRAMA", "CAVISUAL"] };
+    expect(await topicForLearner(db, music.id, chosen)).toBeNull();
+    expect(await topicForLearner(db, music.id, opts)).not.toBeNull();
+  });
+
   it("each CAPS topic cell is a topic; neighbouring weeks with the same topic are one", async () => {
     const lo = await topicsForSubject(db, "LO", opts);
     expect(lo!.terms[0].topics.map((t) => t.title)).toEqual([

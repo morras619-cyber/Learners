@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LANGUAGE_NAMES, toLanguage } from "@/i18n/languages";
+import { ART_FORM_NAMES, ART_FORMS_GRADE, type ArtForm } from "@/curriculum/art-forms";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -7,6 +8,8 @@ import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { Alert, Page } from "@/components/ui";
 import { getDb } from "@/db/client";
 import { childProgress } from "@/dashboard/dashboard";
+import { classTopicsForLearner, learnerOptions } from "@/curriculum/browse";
+import { getConfig } from "@/lib/config";
 import { formatDay, formatTime } from "@/dashboard/format";
 import { avatarFor } from "@/lib/avatars";
 import { ChildNotFoundError } from "@/lib/learners";
@@ -32,10 +35,14 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
   const { child } = p;
   const locked = child.pinLockedUntil && child.pinLockedUntil > now;
   const editHref = `/account/children/${child.id}/edit`;
+  const inClass = await classTopicsForLearner(getDb(), child.id, {
+    ...learnerOptions(child, getConfig().allowDraftContent),
+    language: undefined, // parent screens are in English
+  });
 
   return (
     <>
-      {p.showsDraft && <PrototypeBanner />}
+      {(p.showsDraft || inClass.some((c) => c.draft)) && <PrototypeBanner />}
       <div className="flex items-center gap-3">
         <span className="text-5xl" aria-hidden>
           {avatarFor(child.avatarKey).emoji}
@@ -50,6 +57,21 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
             {LANGUAGE_NAMES[toLanguage(child.homeLanguage) === "en" ? "af" : "en"]} First Additional
             Language
           </p>
+          {child.gradeNumber === ART_FORMS_GRADE && (
+            <p className="text-sm text-zinc-700">
+              Creative Arts:{" "}
+              {child.artForms.length > 0 ? (
+                child.artForms.map((a) => ART_FORM_NAMES[a as ArtForm]).join(" and ")
+              ) : (
+                <>
+                  not chosen yet (all four shown).{" "}
+                  <Link href={editHref} className="text-blue-700 underline">
+                    Choose two
+                  </Link>
+                </>
+              )}
+            </p>
+          )}
         </div>
       </div>
       {locked && (
@@ -159,6 +181,34 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="flex flex-col gap-2" aria-labelledby="in-class-now">
+        <h2 id="in-class-now" className="text-xl font-bold">
+          In class now
+        </h2>
+        {inClass.length === 0 ? (
+          <p className="text-base text-zinc-700">
+            Not chosen yet. Tell us what {child.nickname}&apos;s class is busy with, and it is shown
+            first.
+          </p>
+        ) : (
+          <ul className="flex flex-col gap-1">
+            {inClass.map((c) => (
+              <li key={c.topicId} className="rounded-lg border-2 border-green-400 p-3 text-base">
+                <span className="text-sm text-zinc-700">{c.subjectName}</span>
+                <br />
+                {c.title}
+              </li>
+            ))}
+          </ul>
+        )}
+        <Link
+          href={`/account/children/${child.id}/class`}
+          className="flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 text-lg font-semibold"
+        >
+          Choose what {child.nickname} is doing in class
+        </Link>
       </section>
 
       <Link

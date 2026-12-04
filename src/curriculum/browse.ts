@@ -8,7 +8,8 @@
  */
 import { z } from "zod";
 import type { Db } from "@/db/client";
-import type { Language } from "@/i18n/languages";
+import { toLanguage, type Language } from "@/i18n/languages";
+import { artFormsNotTaken } from "./art-forms";
 import { visibleStatuses } from "./status";
 
 export type Options = {
@@ -24,7 +25,21 @@ export type Options = {
    * Language). Given: the other two language subjects are hidden. Not given: all are shown.
    */
   homeLanguage?: Language;
+  /** Grade 7: the two Creative Arts subjects the child takes. Empty or not given: all four. */
+  artForms?: readonly string[];
 };
+
+/** A logged-in child's browsing options. */
+export const learnerOptions = (
+  learner: { gradeNumber: number; language: string; homeLanguage: string; artForms: string[] },
+  allowDraftContent: boolean,
+): Options => ({
+  gradeNumber: learner.gradeNumber,
+  allowDraftContent,
+  language: toLanguage(learner.language),
+  homeLanguage: toLanguage(learner.homeLanguage),
+  artForms: learner.artForms,
+});
 
 /** The language subjects a child with this Home Language does not take. */
 export const NOT_TAKEN: Record<Language, string[]> = {
@@ -33,13 +48,24 @@ export const NOT_TAKEN: Record<Language, string[]> = {
 };
 
 /** Topics a learner may see. */
-export const topicFilter = ({ gradeNumber, allowDraftContent, homeLanguage }: Options) => ({
-  curriculumVersion: { isActive: true },
-  grade: { number: gradeNumber },
-  kind: "topic" as const,
-  status: { in: visibleStatuses(allowDraftContent) },
-  ...(homeLanguage ? { subject: { code: { notIn: NOT_TAKEN[homeLanguage] } } } : {}),
-});
+export const topicFilter = ({
+  gradeNumber,
+  allowDraftContent,
+  homeLanguage,
+  artForms,
+}: Options) => {
+  const notTaken = [
+    ...(homeLanguage ? NOT_TAKEN[homeLanguage] : []),
+    ...artFormsNotTaken(artForms),
+  ];
+  return {
+    curriculumVersion: { isActive: true },
+    grade: { number: gradeNumber },
+    kind: "topic" as const,
+    status: { in: visibleStatuses(allowDraftContent) },
+    ...(notTaken.length > 0 ? { subject: { code: { notIn: notTaken } } } : {}),
+  };
+};
 
 /** Which official names to look up: none for English (the curriculum itself is English). */
 const nameLanguage = (opts: Options) =>
@@ -96,6 +122,7 @@ export async function topicsForSubject(db: Db, subjectCode: string, opts: Option
     select: {
       id: true,
       title: true,
+      weeks: true,
       status: true,
       term: { select: { number: true } },
       names: { ...namesIn(opts), select: { title: true, status: true } },
@@ -103,10 +130,10 @@ export async function topicsForSubject(db: Db, subjectCode: string, opts: Option
     orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
   });
   if (topics.length === 0) return null;
-  const terms = new Map<number, { id: string; title: string }[]>();
+  const terms = new Map<number, { id: string; title: string; weeks: string }[]>();
   for (const t of topics) {
-    const title = t.names[0]?.title ?? t.title;
-    terms.set(t.term.number, [...(terms.get(t.term.number) ?? []), { id: t.id, title }]);
+    const item = { id: t.id, title: t.names[0]?.title ?? t.title, weeks: t.weeks };
+    terms.set(t.term.number, [...(terms.get(t.term.number) ?? []), item]);
   }
   return {
     subject,
@@ -250,4 +277,43 @@ export async function adminTopic(db: Db, topicId: string) {
       },
     },
   });
+}
+
+/**
+ * "In class now": the topic the child (or their parent) marked for each subject, if it is
+ * still visible to the child. Ordered like the child's subject list.
+ */
+export async function classTopicsForLearner(db: Db, learnerId: string, opts: Options) {
+  const language = nameLanguage(opts);
+  const rows = await db.classTopic.findMany({
+    where: { learnerProfileId: learnerId, topic: topicFilter(opts) },
+    select: {
+      topic: {
+        select: {
+          id: true,
+          title: true,
+          status: true,
+          names: { ...namesIn(opts), select: { title: true, status: true } },
+          subject: {
+            select: {
+              code: true,
+              name: true,
+              names: { where: { language }, select: { name: true } },
+            },
+          },
+        },
+      },
+    },
+  });
+  return rows
+    .map(({ topic: t }) => ({
+      topicId: t.id,
+      title: t.names[0]?.title ?? t.title,
+      subjectCode: t.subject.code,
+      subjectName: t.subject.names[0]?.name ?? t.subject.name,
+      /** Not yet teacher-approved (the screen shows the prototype banner). */
+      draft:
+        t.status !== "approved" || (t.names[0] !== undefined && t.names[0].status !== "approved"),
+    }))
+    .sort((a, b) => a.subjectName.localeCompare(b.subjectName));
 }

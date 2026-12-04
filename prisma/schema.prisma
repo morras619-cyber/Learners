@@ -77,11 +77,12 @@ model SourceDocument {
 }
 
 model Subject {
-  id     String               @id @default(uuid()) @db.Uuid
-  code   String               @unique // "MATH"
-  name   String // "Mathematics"
-  topics Topic[]
-  names  SubjectTranslation[]
+  id          String               @id @default(uuid()) @db.Uuid
+  code        String               @unique // "MATH"
+  name        String // "Mathematics"
+  topics      Topic[]
+  names       SubjectTranslation[]
+  classTopics ClassTopic[]
 
   @@map("subjects")
   @@schema("curriculum")
@@ -147,6 +148,7 @@ model Topic {
   priorKnowledge   PriorKnowledge[]
   practiceSessions PracticeSession[]
   names            TopicTranslation[]
+  classTopics      ClassTopic[]
 
   @@unique([curriculumVersionId, code])
   @@index([curriculumVersionId, gradeId, subjectId, termId, sortOrder])
@@ -523,6 +525,7 @@ model LearnerProfile {
   outfitBackground  String? // dress-up: one of our built-in backgrounds, unlocked with XP
   language          String    @default("en") // "en" or "af" (CHECK): child screens, questions, tutor
   homeLanguage      String    @default("en") // "en" or "af" (CHECK): Home Language subject; the other is First Additional Language
+  artForms          String[]  @default([]) // Grade 7 only: the two Creative Arts subjects taken (CHECK); empty = not chosen
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
 
@@ -533,6 +536,7 @@ model LearnerProfile {
   mastery          Mastery[]
   xpEntries        XpLedger[]
   learnerSessions  LearnerSession[]
+  classTopics      ClassTopic[]
 
   @@map("learner_profiles")
   @@schema("app")
@@ -675,6 +679,23 @@ model Mastery {
 
   @@id([learnerProfileId, objectiveId])
   @@map("mastery")
+  @@schema("app")
+}
+
+/// "What I'm doing in class now": at most one topic per child per subject, chosen by the child
+/// or their parent. Only used to show that topic first; never used to judge the child.
+model ClassTopic {
+  learnerProfileId String         @db.Uuid
+  learnerProfile   LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  subjectId        String         @db.Uuid
+  subject          Subject        @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  topicId          String         @db.Uuid
+  topic            Topic          @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  updatedAt        DateTime       @updatedAt
+
+  @@id([learnerProfileId, subjectId])
+  @@index([topicId])
+  @@map("class_topics")
   @@schema("app")
 }
 

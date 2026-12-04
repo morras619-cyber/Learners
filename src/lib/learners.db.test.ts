@@ -198,6 +198,63 @@ describe("adding and editing children", () => {
       db.learnerProfile.update({ where: { id: child.id }, data: { homeLanguage: "xx" } }),
     ).rejects.toThrow();
   });
+
+  it("stores two Creative Arts forms for a Grade 7 child only", async () => {
+    const parent = await makeParent("p@example.com");
+    const grade7 = { ...lindi, nickname: "Lerato", gradeNumber: 7 };
+    // Not given: none stored (the child sees all four until the parent chooses).
+    const lerato = await createChild(db, parent.id, grade7);
+    expect((await getChild(db, parent.id, lerato.id)).artForms).toEqual([]);
+
+    await updateChild(db, parent.id, lerato.id, { ...grade7, artForms: ["CAVISUAL", "CADANCE"] });
+    expect((await getChild(db, parent.id, lerato.id)).artForms).toEqual(["CADANCE", "CAVISUAL"]);
+    const log = await db.auditLog.findFirstOrThrow({
+      where: { action: "learner.updated", targetId: lerato.id },
+    });
+    expect(log.metadata).toEqual({ fields: ["artForms"] });
+
+    // Leaving it out of an edit keeps it; saving the same choice changes nothing.
+    await updateChild(db, parent.id, lerato.id, grade7);
+    await updateChild(db, parent.id, lerato.id, { ...grade7, artForms: ["CADANCE", "CAVISUAL"] });
+    expect(
+      await db.auditLog.count({ where: { targetId: lerato.id, action: "learner.updated" } }),
+    ).toBe(1);
+    expect((await getChild(db, parent.id, lerato.id)).artForms).toEqual(["CADANCE", "CAVISUAL"]);
+
+    // Exactly two different art forms
+    for (const artForms of [
+      [],
+      ["CADANCE"],
+      ["CADANCE", "CADANCE"],
+      ["CADANCE", "CADRAMA", "CAMUSIC"],
+    ]) {
+      await expect(
+        updateChild(db, parent.id, lerato.id, { ...grade7, artForms: artForms as ["CADANCE"] }),
+      ).rejects.toThrow("Please choose two art forms.");
+    }
+    await expect(
+      updateChild(db, parent.id, lerato.id, {
+        ...grade7,
+        artForms: ["CADANCE", "LS" as "CADANCE"],
+      }),
+    ).rejects.toThrow();
+
+    // Another grade stores none, and moving out of Grade 7 clears the choice.
+    const sipho6 = await createChild(db, parent.id, { ...sipho, artForms: ["CADANCE", "CAMUSIC"] });
+    expect((await getChild(db, parent.id, sipho6.id)).artForms).toEqual([]);
+    await updateChild(db, parent.id, lerato.id, { ...grade7, gradeNumber: 6 });
+    expect((await getChild(db, parent.id, lerato.id)).artForms).toEqual([]);
+
+    // The database itself refuses bad values.
+    for (const data of [
+      { artForms: ["CADANCE", "CAMUSIC"] }, // Grade 6
+      { gradeNumber: 7, artForms: ["CADANCE"] },
+      { gradeNumber: 7, artForms: ["CADANCE", "CADANCE"] },
+      { gradeNumber: 7, artForms: ["CADANCE", "ENGHL"] },
+    ]) {
+      await expect(db.learnerProfile.update({ where: { id: lerato.id }, data })).rejects.toThrow();
+    }
+  });
 });
 
 describe("one family can never reach another family's children", () => {
@@ -254,6 +311,7 @@ describe("one family can never reach another family's children", () => {
       outfitBackground: null,
       language: "en",
       homeLanguage: "en",
+      artForms: [],
     });
   });
 });

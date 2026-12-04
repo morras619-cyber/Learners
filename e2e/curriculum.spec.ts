@@ -3,7 +3,13 @@
  * non-admins cannot open the admin area.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { freshVisitor, signUpConfirmedParent, uniqueEmail, logInAsDemoAdmin } from "./helpers";
+import {
+  freshVisitor,
+  logIn,
+  signUpConfirmedParent,
+  uniqueEmail,
+  logInAsDemoAdmin,
+} from "./helpers";
 
 // Next.js keeps earlier screens hidden in the page, so only look at what is visible.
 const banner = (page: Page) =>
@@ -19,16 +25,38 @@ async function logInAs(page: Page, email: string) {
   await expect(page).toHaveURL(/\/account$/);
 }
 
-async function addChild(page: Page, nickname: string, grade: string, pin: string) {
+async function addChild(
+  page: Page,
+  nickname: string,
+  grade: string,
+  pin: string,
+  artForms: string[] = [],
+) {
   await page.goto("/account/children/new");
   await page.getByLabel("Nickname", { exact: true }).fill(nickname);
   await page.getByLabel("Grade", { exact: true }).selectOption(grade);
+  for (const a of artForms) await page.getByRole("checkbox", { name: a, exact: true }).check();
   await page.locator("label", { hasText: "Zebra" }).click();
   await page.getByLabel("PIN (4 numbers)").fill(pin);
   await page.getByLabel("Type the PIN again").fill(pin);
   await page.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
   await page.getByRole("button", { name: "Add child" }).click();
   await expect(page).toHaveURL(/notice=child_added/);
+}
+
+async function addChildExpectingError(page: Page, artForms: string[]) {
+  await page.goto("/account/children/new");
+  await page.getByLabel("Nickname", { exact: true }).fill("Lerato");
+  await page.getByLabel("Grade", { exact: true }).selectOption("7");
+  for (const a of artForms) await page.getByRole("checkbox", { name: a, exact: true }).check();
+  await page.locator("label", { hasText: "Zebra" }).click();
+  await page.getByLabel("PIN (4 numbers)").fill("9753");
+  await page.getByLabel("Type the PIN again").fill("9753");
+  await page.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
+  await page.getByRole("button", { name: "Add child" }).click();
+  await expect(page.getByText("Please choose two art forms.")).toBeVisible();
+  // What was typed stays (the grade and the art form ticked)
+  await expect(page.getByRole("checkbox", { name: artForms[0], exact: true })).toBeChecked();
 }
 
 async function childLogsIn(page: Page, nickname: string, pin: string) {
@@ -181,26 +209,28 @@ test("a Grade 6 child sees Grade 6 Mathematics, History, Life Skills and English
   ).toBeVisible();
 });
 
-test("a Grade 7 child sees Economic and Management Sciences, Life Orientation, Technology and the four Creative Arts plans from 2023/24", async ({
+test("a Grade 7 child sees Economic and Management Sciences, Life Orientation, Technology and the two Creative Arts forms the parent chose (2023/24 plans)", async ({
   page,
 }) => {
-  await signUpConfirmedParent(page, uniqueEmail("grade7"));
-  await addChild(page, "Lerato", "7", "9753");
+  const email = uniqueEmail("grade7");
+  await signUpConfirmedParent(page, email);
+  // The parent must choose exactly two art forms for a Grade 7 child
+  await addChildExpectingError(page, ["Drama"]);
+  await addChild(page, "Lerato", "7", "9753", ["Drama", "Visual Arts"]);
   await page.getByRole("button", { name: "Set up this device for my children" }).click();
   await expect(page).toHaveURL(/\/kids$/);
   await childLogsIn(page, "Lerato", "9753");
   await expect(banner(page)).toBeVisible();
   for (const name of [
-    "Technology",
-    "Life Orientation",
-    "Creative Arts (Dance)",
-    "Creative Arts (Drama)",
-    "Creative Arts (Music)",
-    "Creative Arts (Visual Arts)",
+    /Technology/,
+    /Life Orientation/,
+    /Creative Arts \(Drama\)/,
+    /Creative Arts \(Visual Arts\)/,
   ]) {
-    await expect(
-      page.getByRole("link", { name: new RegExp(name.replace(/[()]/g, "\\$&")) }),
-    ).toBeVisible();
+    await expect(page.getByRole("link", { name })).toBeVisible();
+  }
+  for (const name of [/Creative Arts \(Dance\)/, /Creative Arts \(Music\)/]) {
+    await expect(page.getByRole("link", { name })).toHaveCount(0);
   }
 
   // Economic and Management Sciences: one topic per CAPS topic cell, by term
@@ -219,6 +249,79 @@ test("a Grade 7 child sees Economic and Management Sciences, Life Orientation, T
   await page.getByRole("link", { name: "Development of the self in society" }).first().click();
   await page.getByText("For grown-ups: what this topic covers").click();
   await expect(page.getByText(/Effects of peer pressure/).first()).toBeVisible();
+
+  // The parent sees the choice on the child's page (setting up the device logged them out)
+  await page.goto("/kids/home");
+  await page.getByRole("button", { name: "Log out" }).click();
+  await logIn(page, email);
+  await page
+    .getByRole("link", { name: /Lerato/ })
+    .first()
+    .click();
+  await expect(page.getByText("Creative Arts: Drama and Visual Arts")).toBeVisible();
+});
+
+test("a child marks what their class is doing now, and the parent can choose it too", async ({
+  page,
+}) => {
+  const email = uniqueEmail("inclass");
+  await signUpConfirmedParent(page, email);
+  await addChild(page, "Thando", "4", "8642");
+  await page.getByRole("button", { name: "Set up this device for my children" }).click();
+  await expect(page).toHaveURL(/\/kids$/);
+  await childLogsIn(page, "Thando", "8642");
+  await expect(page.getByRole("heading", { name: /In class now/ })).toHaveCount(0);
+
+  // The child marks a Mathematics topic on its screen
+  await page.getByRole("link", { name: /Mathematics/ }).click();
+  await page.getByRole("link", { name: "WHOLE NUMBERS: MULTIPLICATION" }).first().click();
+  await page.getByRole("button", { name: /We're doing this in class/ }).click();
+  await expect(page.getByText("In class now")).toBeVisible();
+  await page.getByRole("link", { name: "Back" }).click();
+  await expect(page.getByRole("heading", { name: /In class now/ })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "WHOLE NUMBERS: MULTIPLICATION" }).first(),
+  ).toBeVisible();
+  await page.goto("/kids/home");
+  await expect(
+    page.getByRole("link", { name: /Mathematics\s*WHOLE NUMBERS: MULTIPLICATION/ }),
+  ).toBeVisible();
+
+  // The parent chooses a Natural Sciences and Technology topic
+  await page.getByRole("button", { name: "Log out" }).click();
+  await logIn(page, email);
+  await page
+    .getByRole("link", { name: /Thando/ })
+    .first()
+    .click();
+  await expect(
+    page.getByRole("region", { name: "In class now" }).getByText("WHOLE NUMBERS: MULTIPLICATION"),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Choose what Thando is doing in class" }).click();
+  await expect(banner(page)).toBeVisible();
+  await expect(page.getByLabel("Mathematics")).toHaveValue(/.+/);
+  const ns = page.getByLabel("Natural Sciences and Technology");
+  const nsLabel = await ns.locator("option").nth(2).innerText();
+  const nsTitle = nsLabel.replace(/ \(Weeks? [^)]*\)$/, "");
+  await ns.selectOption({ label: nsLabel });
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText("Saved.")).toBeVisible();
+
+  // The child sees both; unmarking on the topic screen removes it
+  await page.goto("/account");
+  await page.getByRole("button", { name: "Set up this device for my children" }).click();
+  await expect(page).toHaveURL(/\/kids$/);
+  await childLogsIn(page, "Thando", "8642");
+  await expect(
+    page.getByRole("link", { name: `Natural Sciences and Technology ${nsTitle}` }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: /Mathematics\s*WHOLE NUMBERS: MULTIPLICATION/ }).click();
+  await page.getByRole("button", { name: "Not in class any more" }).click();
+  await expect(page.getByRole("button", { name: /We're doing this in class/ })).toBeVisible();
+  await page.goto("/kids/home");
+  await expect(
+    page.getByRole("link", { name: /Mathematics\s*WHOLE NUMBERS: MULTIPLICATION/ }),
+  ).toHaveCount(0);
 });
 
 test("subject pages need a child to be logged in", async ({ page }) => {

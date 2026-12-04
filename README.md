@@ -435,6 +435,24 @@ something to see.
   (built with `npm run curriculum:build-g7-extra-maps` from
   `scripts/curriculum/g7-{ems,lo,technology,ca-dance,ca-drama,ca-music,ca-visual-arts}-2023-24-atp.transcription.ts`).
 
+## Art forms and "In class now" (Stage 21)
+
+- **Grade 7 art forms**: when adding or editing a Grade 7 child, the parent ticks **two** of
+  the four Creative Arts subjects (Dance, Drama, Music, Visual Arts); the child then sees only
+  those two. A Grade 7 child with no choice saved yet sees all four, and the parent's page says
+  "not chosen yet". Other grades store no choice (moving a child out of Grade 7 clears it).
+  Stored as one more field on the child (`artForms`, see the data inventory).
+- **"In class now"**: classes are often ahead of or behind the teaching plan, so nothing is tied
+  to the calendar. On a topic's screen the child taps "We're doing this in class"; the topic is
+  then shown first: at the top of the subject (with a 📌) and on the child's home screen. Tapping
+  "Not in class any more" removes it. One topic per subject; choosing another replaces it.
+- The parent sees the child's "In class now" topics on the child's progress page and can choose
+  them for every subject at once ("Choose what ... is doing in class": one list per subject,
+  topics grouped by term with their weeks).
+- Only topics the child may see can be chosen (own grade, own subjects, no assessment rows),
+  and another family can neither see nor change them. Stored in a new table (`class_topics`),
+  included in the data download and deleted with the child. It is never used to judge the child.
+
 ## Before launch (launch items)
 
 - **Delete my account**: on the account page. The parent types their password and ticks a box;
@@ -502,7 +520,9 @@ that is already in the database.
 19. English and Afrikaans Grades 1-3, and parents choose each child's language subjects - **done**
 20. Grade 7 Economic and Management Sciences, Life Orientation, Technology and Creative Arts -
     **done**. Every Grades 1-7 subject on the DBE plan pages is now loaded (as drafts).
-21. Next: to be agreed with the founder (for example teacher review of the loaded plans,
-    practice questions for more subjects, or parents choosing the Creative Arts art forms)
+21. Parents choose the Grade 7 art forms; "In class now" picker for children and parents -
+    **done**
+22. Next: to be agreed with the founder (for example a gentle warm-up check from each topic's
+    prior knowledge, topic search, teacher review, or practice questions for more subjects)
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

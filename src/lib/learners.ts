@@ -10,6 +10,7 @@ import { audit } from "./audit";
 import { AVATAR_KEYS } from "./avatars";
 import { hashPin, PinSchema } from "./pin";
 import { LANGUAGES, type Language } from "@/i18n/languages";
+import { ART_FORMS, ART_FORMS_GRADE, type ArtForm } from "@/curriculum/art-forms";
 
 export class ChildNotFoundError extends Error {
   constructor() {
@@ -28,18 +29,28 @@ export const NicknameSchema = z
     error: "Use letters only (spaces, - and ' are fine). No numbers or symbols.",
   });
 
-export const ChildDetailsSchema = z.object({
-  nickname: NicknameSchema,
-  gradeNumber: z.coerce
-    .number({ error: "Please choose a grade." })
-    .int()
-    .min(1, { error: "Please choose a grade." })
-    .max(7, { error: "Please choose a grade." }),
-  avatarKey: z.enum(AVATAR_KEYS, { error: "Please choose a picture." }),
-  language: z.enum(LANGUAGES, { error: "Please choose a language." }).default("en"),
-  /** Which language the child takes as Home Language subject; the other is First Additional Language. */
-  homeLanguage: z.enum(LANGUAGES, { error: "Please choose the language subjects." }).optional(),
-});
+export const ChildDetailsSchema = z
+  .object({
+    nickname: NicknameSchema,
+    gradeNumber: z.coerce
+      .number({ error: "Please choose a grade." })
+      .int()
+      .min(1, { error: "Please choose a grade." })
+      .max(7, { error: "Please choose a grade." }),
+    avatarKey: z.enum(AVATAR_KEYS, { error: "Please choose a picture." }),
+    language: z.enum(LANGUAGES, { error: "Please choose a language." }).default("en"),
+    /** Which language the child takes as Home Language subject; the other is First Additional Language. */
+    homeLanguage: z.enum(LANGUAGES, { error: "Please choose the language subjects." }).optional(),
+    /** Grade 7 only: the two Creative Arts subjects the child takes. Ignored for other grades. */
+    artForms: z.array(z.enum(ART_FORMS, { error: "Please choose two art forms." })).optional(),
+  })
+  .refine(
+    (v) =>
+      v.gradeNumber !== ART_FORMS_GRADE ||
+      v.artForms === undefined ||
+      (v.artForms.length === 2 && v.artForms[0] !== v.artForms[1]),
+    { error: "Please choose two art forms.", path: ["artForms"] },
+  );
 
 export const NewPinSchema = z
   .object({ pin: PinSchema, pinConfirm: z.string() })
@@ -52,10 +63,21 @@ export const NewPinSchema = z
  * A child's details; the language is English unless given. The Home Language subject is the
  * learning language unless given.
  */
-export type ChildDetails = Omit<z.infer<typeof ChildDetailsSchema>, "language" | "homeLanguage"> & {
+export type ChildDetails = Omit<
+  z.infer<typeof ChildDetailsSchema>,
+  "language" | "homeLanguage" | "artForms"
+> & {
   language?: Language;
   homeLanguage?: Language;
+  artForms?: ArtForm[];
 };
+
+/**
+ * The art forms to store: only for Grade 7 (other grades store none). Not given: keep what was
+ * saved, or none (then the child sees all four until the parent chooses).
+ */
+const artFormsToStore = (gradeNumber: number, given?: string[], saved: string[] = []) =>
+  gradeNumber !== ART_FORMS_GRADE ? [] : [...(given ?? saved)].sort();
 
 const childSelect = {
   id: true,
@@ -64,6 +86,7 @@ const childSelect = {
   avatarKey: true,
   language: true,
   homeLanguage: true,
+  artForms: true,
   pinLockedUntil: true,
   createdAt: true,
 } as const;
@@ -98,7 +121,11 @@ export async function createChild(
   input: ChildDetails & { pin: string; consent: true },
 ) {
   const parsed = ChildDetailsSchema.parse(input);
-  const details = { ...parsed, homeLanguage: parsed.homeLanguage ?? parsed.language };
+  const details = {
+    ...parsed,
+    homeLanguage: parsed.homeLanguage ?? parsed.language,
+    artForms: artFormsToStore(parsed.gradeNumber, parsed.artForms),
+  };
   const pinHash = await hashPin(input.pin);
   if (input.consent !== true) throw new Error("Consent is required to add a child.");
 
@@ -134,14 +161,18 @@ export async function createChild(
   });
 }
 
-/** Change a child's nickname, grade, picture, language or language subjects. */
+/** Change a child's nickname, grade, picture, language, language subjects or art forms. */
 export async function updateChild(db: Db, parentId: string, childId: string, input: ChildDetails) {
   const before = await getChild(db, parentId, childId);
   // Not given: keep the child's language and language subjects as they are.
   const parsed = ChildDetailsSchema.parse({ language: before.language, ...input });
-  const details = { ...parsed, homeLanguage: parsed.homeLanguage ?? before.homeLanguage };
+  const details = {
+    ...parsed,
+    homeLanguage: parsed.homeLanguage ?? before.homeLanguage,
+    artForms: artFormsToStore(parsed.gradeNumber, parsed.artForms, before.artForms),
+  };
   const changed = (Object.keys(details) as (keyof typeof details)[]).filter(
-    (k) => details[k] !== before[k],
+    (k) => JSON.stringify(details[k]) !== JSON.stringify(before[k]),
   );
   if (changed.length === 0) return before;
   await db.learnerProfile.update({ where: { id: before.id }, data: details });

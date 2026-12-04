@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { Alert, Button, Field } from "@/components/ui";
 import { AVATARS } from "@/lib/avatars";
 import { LANGUAGES, LANGUAGE_NAMES } from "@/i18n/languages";
+import { ART_FORMS, ART_FORM_NAMES, ART_FORMS_GRADE } from "@/curriculum/art-forms";
 import type { FormState } from "./actions";
 
 type Props = {
@@ -16,6 +17,7 @@ type Props = {
     avatarKey: string;
     language: string;
     homeLanguage: string;
+    artForms: string[];
   };
 };
 
@@ -28,14 +30,32 @@ export function ChildForm({ action, mode, initial }: Props) {
   const e = state?.errors ?? {};
   const shown = state?.values ?? initial;
   return (
+    <ChildFormFields
+      key={JSON.stringify(state ?? null)}
+      {...{ formAction, pending, mode, e, shown }}
+    />
+  );
+}
+
+function ChildFormFields({
+  formAction,
+  pending,
+  mode,
+  e,
+  shown,
+}: {
+  formAction: (form: FormData) => void;
+  pending: boolean;
+  mode: Props["mode"];
+  e: Record<string, string>;
+  shown: Props["initial"];
+}) {
+  // The art-form choice is only shown for Grade 7 (Creative Arts is part of Life Skills before).
+  const [grade, setGrade] = useState(String(shown?.gradeNumber ?? ""));
+  return (
     // noValidate: our own, clearer messages are shown instead of the browser's.
     // key: React clears a form after each submit; remounting refills what was typed.
-    <form
-      key={JSON.stringify(state ?? null)}
-      action={formAction}
-      className="flex flex-col gap-5"
-      noValidate
-    >
+    <form action={formAction} className="flex flex-col gap-5" noValidate>
       {Object.keys(e).length > 0 && (
         <Alert kind="error">Please fix the highlighted parts below.</Alert>
       )}
@@ -61,6 +81,7 @@ export function ChildForm({ action, mode, initial }: Props) {
           id="gradeNumber"
           name="gradeNumber"
           defaultValue={shown?.gradeNumber ?? ""}
+          onChange={(ev) => setGrade(ev.target.value)}
           className="min-h-12 rounded-lg border-2 border-zinc-400 bg-white px-3 text-base"
           required
         >
@@ -131,6 +152,33 @@ export function ChildForm({ action, mode, initial }: Props) {
         </div>
         <FieldError message={e.homeLanguage} />
       </fieldset>
+
+      {grade === String(ART_FORMS_GRADE) && (
+        <fieldset className="flex flex-col gap-2">
+          <legend className="mb-1 text-base font-semibold">Creative Arts (choose two)</legend>
+          <p className="text-sm text-zinc-600">
+            In Grade 7 your child takes two of the four art forms. Your child only sees these two.
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            {ART_FORMS.map((a) => (
+              <label
+                key={a}
+                className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border-2 border-zinc-300 px-3 text-base font-semibold has-checked:border-blue-700 has-checked:bg-blue-50"
+              >
+                <input
+                  type="checkbox"
+                  name="artForms"
+                  value={a}
+                  defaultChecked={shown?.artForms?.includes(a)}
+                  className="size-5 shrink-0"
+                />
+                {ART_FORM_NAMES[a]}
+              </label>
+            ))}
+          </div>
+          <FieldError message={e.artForms} />
+        </fieldset>
+      )}
 
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-1 text-base font-semibold">Picture</legend>

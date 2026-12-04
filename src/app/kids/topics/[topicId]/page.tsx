@@ -4,12 +4,14 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { getDb } from "@/db/client";
-import { topicForLearner } from "@/curriculum/browse";
+import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { hasPracticeQuestions } from "@/practice/session";
 import { KidsPage } from "../../KidsPage";
 import { startPracticeAction } from "../../practice/actions";
+import { markInClassAction, unmarkInClassAction } from "../actions";
+import { classTopicIds } from "@/lib/class-topics";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
 
@@ -21,14 +23,10 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
   const t = messagesFor(learner.language).kids;
   const { allowDraftContent } = getConfig();
   // Only topics for the child's own grade, in the active curriculum, with a visible status.
-  const topic = await topicForLearner(getDb(), topicId, {
-    gradeNumber: learner.gradeNumber,
-    allowDraftContent,
-    language: toLanguage(learner.language),
-    homeLanguage: toLanguage(learner.homeLanguage),
-  });
+  const topic = await topicForLearner(getDb(), topicId, learnerOptions(learner, allowDraftContent));
   if (!topic) notFound();
   const canPractise = await hasPracticeQuestions(getDb(), learner, topic.id, allowDraftContent);
+  const inClass = (await classTopicIds(getDb(), learner.id)).get(topic.subject.code) === topic.id;
   return (
     <div lang={htmlLang(learner.language)} className="contents">
       {topic.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
@@ -47,6 +45,28 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
         </form>
       ) : (
         <p className="w-full rounded-2xl bg-amber-100 p-4 text-xl">{t.noQuestions}</p>
+      )}
+      {inClass ? (
+        <form
+          action={unmarkInClassAction.bind(null, topic.id)}
+          className="flex w-full flex-col items-center gap-2 rounded-2xl border-4 border-green-400 bg-green-50 p-3"
+        >
+          <p className="text-2xl font-bold">
+            <span aria-hidden>📌</span> {t.inClassNow}
+          </p>
+          <button type="submit" className="min-h-12 text-lg text-blue-700 underline">
+            {t.unmarkInClass}
+          </button>
+        </form>
+      ) : (
+        <form action={markInClassAction.bind(null, topic.id)} className="w-full">
+          <button
+            type="submit"
+            className="min-h-16 w-full rounded-2xl border-4 border-green-400 bg-white text-xl font-bold"
+          >
+            <span aria-hidden>📌</span> {t.markInClass}
+          </button>
+        </form>
       )}
       <details className="w-full rounded-lg border border-zinc-300 p-3 text-left">
         <summary className="min-h-12 cursor-pointer py-3 text-base font-semibold">

@@ -22,7 +22,7 @@ export const EXPORT_FORMAT_VERSION = 1;
 export async function exportChildData(db: Db, parentId: string, childId: string, now = new Date()) {
   const child = await getChild(db, parentId, childId);
   const id = child.id;
-  const [profile, consents, sessions, mastery, xp, logins, events] = await Promise.all([
+  const [profile, consents, sessions, mastery, xp, logins, events, inClass] = await Promise.all([
     db.learnerProfile.findUniqueOrThrow({
       where: { id },
       select: {
@@ -33,6 +33,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
         outfitBackground: true,
         language: true,
         homeLanguage: true,
+        artForms: true,
         createdAt: true,
         updatedAt: true,
       },
@@ -92,6 +93,14 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
       orderBy: { createdAt: "asc" },
       select: { action: true, createdAt: true },
     }),
+    db.classTopic.findMany({
+      where: { learnerProfileId: id },
+      select: {
+        subject: { select: { code: true, name: true } },
+        topic: { select: { code: true, title: true } },
+        updatedAt: true,
+      },
+    }),
   ]);
   await audit(db, {
     action: "learner.data_exported",
@@ -113,6 +122,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
     xp,
     logIns: logins,
     events,
+    inClassNow: inClass,
   };
 }
 

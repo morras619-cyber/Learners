@@ -29,16 +29,17 @@ sign up with their address. Locally these go to Mailpit; no real email provider 
 
 ## Child (`app.learner_profiles`)
 
-| Field                              | Why we need it                                                                                                                                                                                                                                   |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| nickname                           | So the child recognises their profile and the parent can tell children apart                                                                                                                                                                     |
-| gradeNumber                        | To show the right curriculum                                                                                                                                                                                                                     |
-| avatarKey                          | Lets young children pick their profile without reading; built-in pictures only                                                                                                                                                                   |
-| pinHash                            | Stops siblings using each other's profile; stored only as a one-way hash                                                                                                                                                                         |
-| pinFailedAttempts / pinLockedUntil | Protection against PIN guessing                                                                                                                                                                                                                  |
-| outfitHat / outfitBackground       | Dress-up: the hat and background the child chose for their animal (built-in keys only, unlocked with XP; the database refuses anything else)                                                                                                     |
-| language                           | The language the child learns in ("en" English or "af" Afrikaans), chosen by the parent: child screens, questions and the tutor use it. The database refuses anything else                                                                       |
-| homeLanguage                       | Which language the child takes as Home Language subject at school ("en" or "af"; the other is their First Additional Language), chosen by the parent, so the child only sees their own two language subjects. The database refuses anything else |
+| Field                              | Why we need it                                                                                                                                                                                                                                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| nickname                           | So the child recognises their profile and the parent can tell children apart                                                                                                                                                                                                                                 |
+| gradeNumber                        | To show the right curriculum                                                                                                                                                                                                                                                                                 |
+| avatarKey                          | Lets young children pick their profile without reading; built-in pictures only                                                                                                                                                                                                                               |
+| pinHash                            | Stops siblings using each other's profile; stored only as a one-way hash                                                                                                                                                                                                                                     |
+| pinFailedAttempts / pinLockedUntil | Protection against PIN guessing                                                                                                                                                                                                                                                                              |
+| outfitHat / outfitBackground       | Dress-up: the hat and background the child chose for their animal (built-in keys only, unlocked with XP; the database refuses anything else)                                                                                                                                                                 |
+| language                           | The language the child learns in ("en" English or "af" Afrikaans), chosen by the parent: child screens, questions and the tutor use it. The database refuses anything else                                                                                                                                   |
+| homeLanguage                       | Which language the child takes as Home Language subject at school ("en" or "af"; the other is their First Additional Language), chosen by the parent, so the child only sees their own two language subjects. The database refuses anything else                                                             |
+| artForms                           | Grade 7 only: which two of the four Creative Arts subjects (Dance, Drama, Music, Visual Arts) the child takes, chosen by the parent, so the child only sees those two. Empty = not chosen yet (all four shown). The database refuses anything but none or two different art forms, and any for another grade |
 
 Nicknames may contain letters, spaces, `-` and `'` only, so numbers (phone, ID) and email
 addresses cannot be typed in.
@@ -65,12 +66,13 @@ free-text answers.
 
 ## Learning activity
 
-| Table             | Field(s)                                                                   | Why                                                                              |
-| ----------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| practice_sessions | topic, start/finish time, counts, the session's list of questions (`plan`) | Parent dashboard, progress; marking answers                                      |
-| attempts          | question number, answer given (numbers/choice only), correct?, time taken  | Feedback, mastery, parent dashboard                                              |
-| mastery           | counts, level, needs-practice flag, difficulty level (1-3)                 | Progress labels and suggestions; where to start next time ("start small, climb") |
-| xp_ledger         | points, reason, time                                                       | Rewards                                                                          |
+| Table             | Field(s)                                                                   | Why                                                                                                                                                                |
+| ----------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| practice_sessions | topic, start/finish time, counts, the session's list of questions (`plan`) | Parent dashboard, progress; marking answers                                                                                                                        |
+| attempts          | question number, answer given (numbers/choice only), correct?, time taken  | Feedback, mastery, parent dashboard                                                                                                                                |
+| mastery           | counts, level, needs-practice flag, difficulty level (1-3)                 | Progress labels and suggestions; where to start next time ("start small, climb")                                                                                   |
+| xp_ledger         | points, reason, time                                                       | Rewards                                                                                                                                                            |
+| class_topics      | child, subject, topic, time last changed                                   | "In class now": the topic the child's class is busy with (one per subject), chosen by the child or the parent, so it is shown first. Never used to judge the child |
 
 Notes:
 
@@ -110,10 +112,11 @@ log out; family device set up, family device removed; admin granted / removed, c
 
 - **Download**: a parent can download everything stored about their own child as a JSON file:
   profile (nickname, grade, avatar, dates), consent records, every practice session and
-  answer, progress, XP, log-in times, and the audit events about the child. The PIN is stored
+  answer, progress, XP, log-in times, the "in class now" topics, and the audit events about the
+  child. The PIN is stored
   only scrambled and is not included.
-- **Delete**: removes the child's profile, practice sessions, answers, progress, XP, guardian
-  links and log-in sessions from the database (deleted, not hidden). What stays, with nothing
+- **Delete**: removes the child's profile, practice sessions, answers, progress, XP, "in class
+  now" topics, guardian links and log-in sessions from the database (deleted, not hidden). What stays, with nothing
   that names the child: the parent's consent record for that child, marked withdrawn and
   unlinked (proof of consent; how long to keep it is open question 5), and audit log entries,
   which hold only random IDs. Backups, once there are any, will still hold the data until they
