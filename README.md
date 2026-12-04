@@ -572,6 +572,7 @@ that is already in the database.
 23. Mathematics questions for every grade: every Grades 1-7 objective has practice
     questions, a "try this at home" activity, or is listed as still to build - **done**
     (drafts, to be reviewed)
-24. Next: "try this at home" cards and hand-written questions, then the other subjects
+24. Next (specification awaiting approval): the Grade 6 fractions learning loop -
+    `docs/specs/stage-24-fractions-learning-loop.md`. Activity cards and other subjects later.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
