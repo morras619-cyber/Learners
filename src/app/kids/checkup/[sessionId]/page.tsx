@@ -11,6 +11,7 @@ import { messagesFor } from "@/i18n";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { KidsPage } from "../../KidsPage";
 import { DxCard } from "./DxCard";
+import { BTN_PRIMARY } from "@/components/kids/ui";
 
 export const metadata: Metadata = { title: "Check-up - Learners" };
 
@@ -39,7 +40,7 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
   return (
     <div lang={htmlLang(learner.language)} className="contents">
       {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
-      <h1 className="w-full text-lg leading-snug font-bold text-teal-900">
+      <h1 className="text-brand-teal w-full text-left text-xl leading-snug font-extrabold">
         {heading}
         {view.skillName && <span className="font-semibold"> · {view.skillName}</span>}
       </h1>
@@ -59,10 +60,7 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
           <p className="text-3xl font-bold">{dx.checkupFinished}</p>
           {view.kind === "checkup" && <p className="text-xl">{dx.checkupThanks}</p>}
           {view.xpEarned > 0 && <p className="text-2xl font-semibold">⭐ +{view.xpEarned} XP</p>}
-          <Link
-            href={`/kids/topics/${view.topic.id}`}
-            className="flex min-h-16 w-full items-center justify-center rounded-2xl bg-blue-700 text-2xl font-bold text-white"
-          >
+          <Link href={`/kids/topics/${view.topic.id}`} className={BTN_PRIMARY}>
             {dx.nextSteps}
           </Link>
         </>

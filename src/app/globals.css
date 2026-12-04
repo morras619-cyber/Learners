@@ -8,13 +8,35 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-sans:
+    var(--font-nunito-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial,
+    sans-serif;
+
+  /* Brand colours (docs/design/visual-direction.md). */
+  --color-brand-teal: #105b56;
+  --color-brand-cream: #fff7e6;
+  --color-brand-yellow: #ffb84d;
+  --color-brand-lavender: #8b80e8;
+  --color-brand-coral: #e98270;
+  /* Darker partners for text and the "3D" edge under buttons and bars. */
+  --color-brand-teal-dark: #0b3f3b;
+  --color-brand-mint: #2ec4b6;
+  --color-brand-purple: #5b4fcf;
+  --color-brand-orange: #f59e2b;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans);
+  font-family:
+    var(--font-nunito-sans),
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Arial,
+    sans-serif;
 }
 
 /* ---- Children's screens: the animal buddy and little celebrations ---- */

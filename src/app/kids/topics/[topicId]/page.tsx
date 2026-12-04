@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
@@ -16,6 +15,7 @@ import { markInClassAction, unmarkInClassAction } from "../actions";
 import { classTopicIds } from "@/lib/class-topics";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
+import { BackButton, BTN_PRIMARY, cardClass, HelperBubble, TopBar } from "@/components/kids/ui";
 
 export const metadata: Metadata = { title: "Topic - Learners" };
 
@@ -33,48 +33,45 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
   return (
     <div lang={htmlLang(learner.language)} className="contents">
       {topic.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
-      <p className="text-lg text-zinc-700">
-        {topic.subject.name} · {t.term(topic.term.number)}
-      </p>
-      <h1 className="text-3xl font-bold">{topic.title}</h1>
+      <TopBar back={<BackButton href={`/kids/subjects/${topic.subject.code}`} label={t.back} />}>
+        <p className="flex-1 text-left text-lg font-semibold text-zinc-600">
+          {topic.subject.name} · {t.term(topic.term.number)}
+        </p>
+      </TopBar>
+      <h1 className="text-3xl font-extrabold">{topic.title}</h1>
       {canPractise ? (
         <form action={startPracticeAction.bind(null, topic.id)} className="w-full">
-          <button
-            type="submit"
-            className="min-h-20 w-full rounded-2xl bg-blue-700 text-2xl font-bold text-white"
-          >
+          <button type="submit" className={`${BTN_PRIMARY} min-h-20`}>
             {t.startPractice}
           </button>
         </form>
       ) : (
-        !hasCheckup && (
-          <p className="w-full rounded-2xl bg-amber-100 p-4 text-xl">{t.noQuestions}</p>
-        )
+        !hasCheckup && <HelperBubble>{t.noQuestions}</HelperBubble>
       )}
       {hasCheckup && <CheckupPanel learner={learner} topicId={topic.id} />}
       {inClass ? (
         <form
           action={unmarkInClassAction.bind(null, topic.id)}
-          className="flex w-full flex-col items-center gap-2 rounded-2xl border-4 border-green-400 bg-green-50 p-3"
+          className="flex w-full flex-col items-center gap-2 rounded-3xl border-2 border-b-[6px] border-green-500 bg-white p-3"
         >
           <p className="text-2xl font-bold">
             <span aria-hidden>📌</span> {t.inClassNow}
           </p>
-          <button type="submit" className="min-h-12 text-lg text-blue-700 underline">
+          <button
+            type="submit"
+            className="text-brand-teal min-h-12 text-lg font-semibold underline"
+          >
             {t.unmarkInClass}
           </button>
         </form>
       ) : (
         <form action={markInClassAction.bind(null, topic.id)} className="w-full">
-          <button
-            type="submit"
-            className="min-h-16 w-full rounded-2xl border-4 border-green-400 bg-white text-xl font-bold"
-          >
+          <button type="submit" className={`${cardClass("green")} justify-center`}>
             <span aria-hidden>📌</span> {t.markInClass}
           </button>
         </form>
       )}
-      <details className="w-full rounded-lg border border-zinc-300 p-3 text-left">
+      <details className="w-full rounded-3xl border-2 border-zinc-200 bg-white p-3 text-left">
         <summary className="min-h-12 cursor-pointer py-3 text-base font-semibold">
           {t.forGrownUps}
         </summary>
@@ -93,12 +90,6 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
           <p className="mt-2 text-sm text-zinc-700">{t.stillEnglish}</p>
         )}
       </details>
-      <Link
-        href={`/kids/subjects/${topic.subject.code}`}
-        className="min-h-12 text-lg text-blue-700 underline"
-      >
-        {t.back}
-      </Link>
     </div>
   );
 }

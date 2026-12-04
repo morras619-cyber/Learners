@@ -1,0 +1,55 @@
+# Visual direction (from the founder, Stage 24)
+
+The founder's reference images, to guide every screen from now on:
+
+- `founder-brand-sheet.jpg`: logo, tagline, mascot, colours, typeface, design principles.
+- `founder-mockup-lesson-screen.jpg`: how a lesson screen should look and feel.
+
+## Brand
+
+- **Name and tagline:** Learners. "Learn with confidence, one step at a time." "A CAPS-aligned
+  learning experience that helps learners build skills, track progress and stay motivated."
+- **Colours:**
+
+  | Colour      | Hex       | Suggested use                                  |
+  | ----------- | --------- | ---------------------------------------------- |
+  | Deep teal   | `#105B56` | Headings, logo, main buttons                   |
+  | Cream       | `#FFF7E6` | Page background                                |
+  | Warm yellow | `#FFB84D` | Highlights, progress, stars                    |
+  | Lavender    | `#8B80E8` | Second accent (e.g. one bar colour)            |
+  | Coral       | `#E98270` | Third accent, gentle "try again" (never harsh) |
+
+- **Typeface in the sheet:** Nunito Sans ("Clear. Friendly. Easy to read."). See decision 1
+  below.
+- **Mascot:** a round teal character with a leaf, a pencil and books; the mockup also shows an
+  owl as a helper. See decision 2 below.
+- **Design principles:** focused learning; motivating progress; safe and supportive; built for
+  Grades 4-6 (the app also serves Grades 1-3 and 7).
+
+## The lesson screen (mockup)
+
+1. A back button (top left) and a **progress bar** with "4 of 7" instead of plain text.
+2. The lesson title with the book icon.
+3. A **helper speech bubble** (mascot + one short sentence), soft coloured background.
+4. **Fractions written stacked** (3 above the line, 4 below), large, not "3/4". The current result
+   is shown in a badge.
+5. **Big rounded, slightly 3D bars** in the palette colours, with the label on the right.
+6. **Something to do:** "Tap a whole bar to split it into 4 quarters", with tap hints on the bar.
+7. A large rounded "Next" button at the bottom.
+
+## Decisions (founder, Stage 24; open questions 50-53)
+
+1. **Typeface:** Nunito Sans, stored in the project (`src/app/fonts/`, SIL Open Font License) and
+   served by our own server. No other website is contacted. About 31 KB on the first visit.
+2. **Mascot:** a placeholder drawn in code (`Mascot` in `src/components/kids/ui.tsx`) until the
+   founder has final artwork they own.
+3. **Tap-to-split bars:** later in Stage 24.
+4. **Screens:** all child screens now; parent screens later.
+
+## How it is built
+
+Shared pieces live in `src/components/kids/ui.tsx`: the cream background, the back button, the
+progress bar ("4 of 7"), the helper speech bubble, big rounded "3D" buttons and cards
+(`BTN_PRIMARY`, `BTN_DONE`, `BTN_QUIET`, `CHOICE`, `cardClass`), and `FractionText`, which
+writes fractions stacked (the text underneath is still "3/4" for screen readers and copying).
+Colours are Tailwind tokens in `src/app/globals.css` (`bg-brand-cream`, `text-brand-teal`, ...).

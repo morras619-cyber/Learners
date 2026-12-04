@@ -22,13 +22,19 @@ async function PinScreen({ params }: { params: Promise<{ childId: string }> }) {
   const t = messagesFor(child.language).kids;
   return (
     <div lang={htmlLang(child.language)} className="contents">
-      <span className="text-7xl" aria-hidden>
+      <span
+        className="border-brand-mint flex h-32 w-32 items-center justify-center rounded-full border-b-[6px] bg-white text-7xl shadow-md"
+        aria-hidden
+      >
         {avatarFor(child.avatarKey).emoji}
       </span>
-      <h1 className="text-3xl font-bold">{t.hi(child.nickname)}</h1>
+      <h1 className="text-3xl font-extrabold">{t.hi(child.nickname)}</h1>
       <p className="text-xl">{t.typePin}</p>
       <PinPad action={pinLoginAction.bind(null, child.id)} language={child.language} />
-      <Link href="/kids" className="mt-4 min-h-12 text-lg text-blue-700 underline">
+      <Link
+        href="/kids"
+        className="text-brand-teal mt-4 inline-flex min-h-12 items-center text-lg font-semibold underline"
+      >
         {t.notYou(child.nickname)}
       </Link>
     </div>

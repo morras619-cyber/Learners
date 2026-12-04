@@ -20,6 +20,9 @@ import { subjectEmoji } from "../subjects";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
 import { checkupTopicIds, topicDiagnosis } from "@/diagnosis/report";
+import { BTN_QUIET, cardClass, type Accent } from "@/components/kids/ui";
+
+const SUBJECT_ACCENTS: Accent[] = ["teal", "lavender", "yellow", "coral"];
 
 export const metadata: Metadata = { title: "Your subjects - Learners" };
 
@@ -39,25 +42,25 @@ async function ChildHome() {
         background={learner.outfitBackground}
         size="lg"
       />
-      <h1 className="text-4xl font-bold">{t.hi(learner.nickname)}</h1>
-      <p className="text-xl">
-        {t.grade(learner.gradeNumber)} · <span aria-label={`${xp} XP`}>⭐ {xp} XP</span>
+      <h1 className="text-4xl font-extrabold">{t.hi(learner.nickname)}</h1>
+      <p className="flex items-center gap-2 rounded-full bg-white px-5 py-2 text-xl font-bold shadow-sm">
+        {t.grade(learner.gradeNumber)} ·{" "}
+        <span aria-label={`${xp} XP`} className="text-orange-800">
+          ⭐ {xp} XP
+        </span>
       </p>
       {inClass.length > 0 && (
         <section className="flex w-full flex-col gap-2">
-          <h2 className="text-2xl font-bold">
+          <h2 className="text-left text-2xl font-extrabold">
             <span aria-hidden>📌</span> {t.inClassNow}
           </h2>
           <ul className="flex flex-col gap-2">
             {inClass.map((c) => (
               <li key={c.topicId}>
-                <Link
-                  href={`/kids/topics/${c.topicId}`}
-                  className="flex min-h-16 items-center gap-3 rounded-2xl border-4 border-green-400 bg-green-50 px-4 py-2 text-left text-xl font-semibold"
-                >
+                <Link href={`/kids/topics/${c.topicId}`} className={cardClass("green")}>
                   <span aria-hidden>{subjectEmoji(c.subjectCode)}</span>
                   <span>
-                    <span className="block text-base font-normal text-zinc-700">
+                    <span className="block text-base font-semibold text-zinc-600">
                       {c.subjectName}
                     </span>
                     {c.title}
@@ -73,11 +76,11 @@ async function ChildHome() {
         <p className="rounded-2xl bg-amber-100 p-4 text-xl">{t.nothingForGrade}</p>
       ) : (
         <ul className="flex w-full flex-col gap-3">
-          {subjects.map((s) => (
+          {subjects.map((s, i) => (
             <li key={s.id}>
               <Link
                 href={`/kids/subjects/${s.code}`}
-                className="flex min-h-20 items-center justify-center gap-3 rounded-2xl border-4 border-blue-300 bg-blue-50 px-4 py-2 text-2xl font-bold"
+                className={`${cardClass(SUBJECT_ACCENTS[i % SUBJECT_ACCENTS.length])} min-h-20 justify-center text-2xl`}
               >
                 <span aria-hidden>{subjectEmoji(s.code)}</span>
                 {/* Long names wrap as one centred block next to the picture */}
@@ -87,18 +90,12 @@ async function ChildHome() {
           ))}
         </ul>
       )}
-      <Link
-        href="/kids/dress-up"
-        className="flex min-h-16 w-full items-center justify-center gap-3 rounded-2xl border-4 border-violet-300 bg-violet-50 text-2xl font-bold"
-      >
+      <Link href="/kids/dress-up" className={`${cardClass("lavender")} justify-center text-2xl`}>
         <span aria-hidden>👒</span> {t.dressUp}
       </Link>
       <SoundToggle language={learner.language} />
       <form action={switchChildAction} className="w-full">
-        <button
-          type="submit"
-          className="min-h-14 w-full rounded-2xl border-4 border-zinc-300 text-xl font-bold"
-        >
+        <button type="submit" className={BTN_QUIET}>
           {t.logOut}
         </button>
       </form>
@@ -126,16 +123,13 @@ async function NextSteps({
   if (items.length === 0) return null;
   return (
     <section className="flex w-full flex-col gap-2">
-      <h2 className="text-2xl font-bold">
+      <h2 className="text-left text-2xl font-extrabold">
         <span aria-hidden>🔍</span> {dx.nextSteps}
       </h2>
       <ul className="flex flex-col gap-2">
         {items.map((i) => (
           <li key={i.topicId}>
-            <Link
-              href={`/kids/topics/${i.topicId}`}
-              className="flex min-h-16 items-center rounded-2xl border-4 border-teal-400 bg-teal-50 px-4 py-2 text-left text-xl font-semibold"
-            >
+            <Link href={`/kids/topics/${i.topicId}`} className={cardClass("yellow")}>
               {i.title}
             </Link>
           </li>

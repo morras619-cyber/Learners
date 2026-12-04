@@ -7,7 +7,7 @@ import { messagesFor } from "@/i18n";
 import type { DxAnswerResult, DxKind, DxScreenQuestion } from "@/diagnosis/checkup";
 import { dxAnswerAction } from "../actions";
 import { Visual } from "@/components/kids/Visual";
-import { keepMixedTogether } from "@/diagnosis/fractions";
+import { BTN_PRIMARY, BTN_QUIET, CHOICE, FractionText, ProgressBar } from "@/components/kids/ui";
 
 type Props = {
   sessionId: string;
@@ -38,8 +38,8 @@ function Box({
       onClick={onSelect}
       aria-label={`${label}: ${value || "-"}`}
       aria-pressed={active}
-      className={`flex min-h-14 w-24 items-center justify-center rounded-2xl text-4xl font-bold ${
-        active ? "border-4 border-blue-600 bg-blue-50" : "border-2 border-zinc-400 bg-white"
+      className={`flex min-h-14 w-24 items-center justify-center rounded-2xl bg-white text-4xl font-extrabold ${
+        active ? "border-4 border-blue-600 shadow-md" : "border-2 border-zinc-300"
       }`}
     >
       {value}
@@ -67,8 +67,10 @@ function NumberPad({
           type="button"
           onClick={() => onKey(k)}
           aria-label={k === "delete" ? deleteLabel : k}
-          className={`min-h-12 rounded-2xl text-3xl font-bold active:scale-95 ${
-            k === "delete" ? "bg-zinc-200" : "bg-blue-100 text-blue-950"
+          className={`min-h-14 rounded-2xl border-b-4 text-3xl font-extrabold transition active:translate-y-0.5 active:border-b-0 ${
+            k === "delete"
+              ? "border-zinc-300 bg-zinc-100 text-zinc-800"
+              : "border-zinc-200 bg-white text-zinc-900 shadow-sm"
           }`}
         >
           {k === "delete" ? "⌫" : k}
@@ -80,7 +82,7 @@ function NumberPad({
           onClick={next.onPress}
           disabled={next.disabled}
           aria-label={next.label}
-          className="min-h-12 rounded-2xl bg-blue-600 text-3xl font-bold text-white active:scale-95 disabled:bg-zinc-200 disabled:text-zinc-400"
+          className="min-h-14 rounded-2xl border-b-4 border-blue-900 bg-blue-700 text-3xl font-extrabold text-white transition active:translate-y-0.5 active:border-b-0 disabled:border-zinc-300 disabled:bg-zinc-200 disabled:text-zinc-500"
         >
           ⬇
         </button>
@@ -161,25 +163,18 @@ export function DxCard({ sessionId, kind, index, total, question, language }: Pr
 
   return (
     <div className="flex w-full flex-col items-center gap-2">
-      <div className="flex w-full items-center gap-3">
-        <p className="shrink-0 text-base text-zinc-700">{t.questionOf(index + 1, total)}</p>
-        <div
-          className="h-3 flex-1 overflow-hidden rounded-full bg-zinc-200"
-          role="progressbar"
-          aria-valuemin={0}
-          aria-valuemax={total}
-          aria-valuenow={index}
-          aria-label={t.progress}
-        >
-          <div
-            className="h-full bg-teal-500 transition-all"
-            style={{ width: `${((index + (done ? 1 : 0)) / total) * 100}%` }}
-          />
-        </div>
-      </div>
+      <ProgressBar
+        done={index + (done ? 1 : 0)}
+        total={total}
+        text={t.questionOf(index + 1, total)}
+        label={t.progress}
+      />
 
-      <p className="text-3xl font-bold whitespace-pre-line" data-testid="prompt">
-        {keepMixedTogether(question.prompt)}
+      <p
+        className="w-full rounded-3xl bg-white p-4 text-3xl leading-snug font-extrabold whitespace-pre-line shadow-sm"
+        data-testid="prompt"
+      >
+        <FractionText text={question.prompt} />
       </p>
 
       {question.visual && <Visual visual={question.visual} language={language} />}
@@ -187,14 +182,17 @@ export function DxCard({ sessionId, kind, index, total, question, language }: Pr
       {!done && question.hint && (
         <div className="w-full">
           {showHint ? (
-            <p className="rounded-2xl bg-violet-50 p-3 text-xl text-violet-950" data-testid="hint">
-              <span aria-hidden>💡</span> {question.hint}
+            <p
+              className="border-brand-lavender rounded-3xl border-2 bg-violet-50 p-3 text-left text-xl text-violet-950"
+              data-testid="hint"
+            >
+              <span aria-hidden>💡</span> <FractionText text={question.hint} />
             </p>
           ) : (
             <button
               type="button"
               onClick={() => setShowHint(true)}
-              className="min-h-12 rounded-full border-4 border-violet-300 bg-violet-50 px-4 text-xl font-bold text-violet-900"
+              className="border-brand-lavender min-h-12 rounded-full border-2 border-b-4 bg-white px-4 text-xl font-bold text-violet-900"
             >
               <span aria-hidden>💡</span> {dx.hint}
             </button>
@@ -210,9 +208,9 @@ export function DxCard({ sessionId, kind, index, total, question, language }: Pr
               type="button"
               disabled={pending}
               onClick={() => send(c.key)}
-              className="min-h-16 rounded-2xl border-4 border-blue-300 bg-blue-50 p-2 text-2xl font-bold active:scale-95 disabled:opacity-50"
+              className={CHOICE}
             >
-              {keepMixedTogether(c.label)}
+              <FractionText text={c.label} />
             </button>
           ))}
         </div>
@@ -276,7 +274,7 @@ export function DxCard({ sessionId, kind, index, total, question, language }: Pr
             </>
           ) : (
             <p
-              className="min-h-14 w-full rounded-2xl border-4 border-zinc-400 text-center text-4xl font-bold"
+              className="min-h-14 w-full rounded-2xl border-4 border-blue-600 bg-white text-center text-4xl font-extrabold"
               data-testid="typed"
               aria-live="polite"
             >
@@ -301,14 +299,14 @@ export function DxCard({ sessionId, kind, index, total, question, language }: Pr
               type="button"
               disabled={pending}
               onClick={() => send("?", true)}
-              className="min-h-14 rounded-2xl border-4 border-zinc-300 px-1 text-lg leading-tight font-bold disabled:opacity-50"
+              className={`${BTN_QUIET} px-1 text-lg leading-tight`}
             >
               {dx.notSure}
             </button>
             <button
               type="submit"
               disabled={pending || !canSend}
-              className="min-h-14 rounded-2xl bg-green-600 text-2xl font-bold text-white disabled:opacity-50"
+              className={`${BTN_PRIMARY} min-h-14`}
             >
               {t.check}
             </button>
@@ -321,7 +319,7 @@ export function DxCard({ sessionId, kind, index, total, question, language }: Pr
           type="button"
           disabled={pending}
           onClick={() => send("?", true)}
-          className="min-h-14 w-full rounded-2xl border-4 border-zinc-300 text-xl font-bold disabled:opacity-50"
+          className={BTN_QUIET}
         >
           {dx.notSure}
         </button>
@@ -338,10 +336,8 @@ export function DxCard({ sessionId, kind, index, total, question, language }: Pr
           {practice && done.feedback ? (
             <div
               data-result={done.feedback.correct ? "right" : "wrong"}
-              className={`rounded-2xl p-4 text-left text-xl ${
-                done.feedback.correct
-                  ? "bg-green-100 text-green-950"
-                  : "bg-amber-100 text-amber-950"
+              className={`rounded-3xl border-2 border-b-[6px] bg-white p-4 text-left text-xl text-zinc-900 ${
+                done.feedback.correct ? "border-green-500" : "border-brand-coral"
               }`}
             >
               <p className="text-2xl font-bold">
@@ -350,23 +346,23 @@ export function DxCard({ sessionId, kind, index, total, question, language }: Pr
                   : `${t.encourage[index % t.encourage.length]} ${t.theAnswerIs(done.feedback.correctAnswer)}`}
               </p>
               {done.feedback.mixUp && (
-                <p className="mt-2 font-semibold" data-testid="mix-up">
-                  💡 {dx.mixUpTitle} {keepMixedTogether(done.feedback.mixUp)}
+                <p className="mt-2 rounded-2xl bg-orange-50 p-2 font-semibold" data-testid="mix-up">
+                  💡 {dx.mixUpTitle} <FractionText text={done.feedback.mixUp} />
                 </p>
               )}
-              <p className="mt-2">{keepMixedTogether(done.feedback.workedStep)}</p>
+              <p className="mt-2">
+                <FractionText text={done.feedback.workedStep} />
+              </p>
             </div>
           ) : (
-            <p className="rounded-2xl bg-teal-50 p-4 text-2xl font-bold" data-result="saved">
+            <p
+              className="border-brand-mint rounded-3xl border-2 border-b-[6px] bg-white p-4 text-2xl font-bold"
+              data-result="saved"
+            >
               {done.notSure ? dx.savedNotSure : dx.saved}
             </p>
           )}
-          <button
-            type="button"
-            autoFocus
-            onClick={() => router.refresh()}
-            className="min-h-16 rounded-2xl bg-blue-700 text-2xl font-bold text-white"
-          >
+          <button type="button" autoFocus onClick={() => router.refresh()} className={BTN_PRIMARY}>
             {done.finished ? t.seeResults : t.next}
           </button>
         </div>

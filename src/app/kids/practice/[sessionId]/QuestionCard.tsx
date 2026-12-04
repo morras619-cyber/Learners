@@ -11,6 +11,7 @@ import type { Step } from "@/practice/tutor";
 import type { Visual as VisualData } from "@/practice/visuals";
 import { answerAction, tutorExampleAction } from "../actions";
 import { Visual } from "@/components/kids/Visual";
+import { BTN_PRIMARY, CHOICE, ProgressBar } from "@/components/kids/ui";
 
 type Props = {
   sessionId: string;
@@ -43,8 +44,10 @@ function NumberPad({ onKey, deleteLabel }: { onKey: (key: string) => void; delet
           type="button"
           onClick={() => onKey(k)}
           aria-label={k === "delete" ? deleteLabel : k}
-          className={`min-h-12 rounded-2xl text-3xl font-bold active:scale-95 ${
-            k === "delete" ? "bg-zinc-200" : "bg-blue-100 text-blue-950"
+          className={`min-h-14 rounded-2xl border-b-4 text-3xl font-extrabold transition active:translate-y-0.5 active:border-b-0 ${
+            k === "delete"
+              ? "border-zinc-300 bg-zinc-100 text-zinc-800"
+              : "border-zinc-200 bg-white text-zinc-900 shadow-sm"
           }`}
         >
           {k === "delete" ? "⌫" : k}
@@ -124,27 +127,23 @@ export function QuestionCard(props: Props) {
 
   return (
     <div className="flex w-full flex-col items-center gap-3">
-      <div className="flex w-full items-center justify-between text-lg text-zinc-700">
-        <p>{t.questionOf(index + 1, total)}</p>
+      <div className="flex w-full items-center gap-2">
+        <ProgressBar
+          done={index + (feedback ? 1 : 0)}
+          total={total}
+          text={t.questionOf(index + 1, total)}
+          label={t.progress}
+        />
         {level !== null && (
-          <p role="img" aria-label={t.levelOf(level)} className="text-xl tracking-wider">
+          <p
+            role="img"
+            aria-label={t.levelOf(level)}
+            className="flex min-h-14 shrink-0 items-center rounded-full bg-white px-3 text-xl tracking-wider text-amber-500 shadow-md"
+          >
             {"★".repeat(level)}
             <span className="text-zinc-300">{"★".repeat(3 - level)}</span>
           </p>
         )}
-      </div>
-      <div
-        className="h-3 w-full overflow-hidden rounded-full bg-zinc-200"
-        role="progressbar"
-        aria-valuemin={0}
-        aria-valuemax={total}
-        aria-valuenow={index}
-        aria-label={t.progress}
-      >
-        <div
-          className="h-full bg-green-500 transition-all"
-          style={{ width: `${((index + (feedback ? 1 : 0)) / total) * 100}%` }}
-        />
       </div>
 
       <div className="relative">
@@ -152,7 +151,10 @@ export function QuestionCard(props: Props) {
         {feedback?.correct && <StarBurst />}
       </div>
 
-      <p className="text-3xl font-bold whitespace-pre-line" data-testid="prompt">
+      <p
+        className="w-full rounded-3xl bg-white p-4 text-3xl leading-snug font-extrabold whitespace-pre-line shadow-sm"
+        data-testid="prompt"
+      >
         {prompt}
       </p>
 
@@ -163,7 +165,7 @@ export function QuestionCard(props: Props) {
           type="button"
           onClick={showExample}
           disabled={loadingLesson}
-          className="flex min-h-12 items-center gap-2 rounded-full border-4 border-violet-300 bg-violet-50 px-4 text-xl font-bold text-violet-900 disabled:opacity-60"
+          className="border-brand-lavender flex min-h-12 items-center gap-2 rounded-full border-2 border-b-4 bg-white px-4 text-xl font-bold text-violet-900 disabled:opacity-60"
         >
           <span aria-hidden>🧑🏾‍🏫</span> {m.tutorUi.showMeHow}
         </button>
@@ -189,14 +191,10 @@ export function QuestionCard(props: Props) {
             maxLength={12}
             autoFocus
             placeholder="?"
-            className="min-h-14 w-full rounded-2xl border-4 border-zinc-400 text-center text-4xl font-bold placeholder:text-zinc-300"
+            className="min-h-14 w-full rounded-2xl border-4 border-blue-600 bg-white text-center text-4xl font-extrabold placeholder:text-zinc-300"
           />
           <NumberPad onKey={pressKey} deleteLabel={t.deleteKey} />
-          <button
-            type="submit"
-            disabled={pending || typed.trim() === ""}
-            className="min-h-16 rounded-2xl bg-green-600 text-2xl font-bold text-white disabled:opacity-50"
-          >
+          <button type="submit" disabled={pending || typed.trim() === ""} className={BTN_PRIMARY}>
             {t.check}
           </button>
         </form>
@@ -213,7 +211,7 @@ export function QuestionCard(props: Props) {
               type="button"
               disabled={pending}
               onClick={() => send(String(i))}
-              className="min-h-16 rounded-2xl border-4 border-blue-300 bg-blue-50 text-3xl font-bold active:scale-95 disabled:opacity-50"
+              className={`${CHOICE} text-3xl`}
             >
               {c}
             </button>
@@ -230,14 +228,14 @@ export function QuestionCard(props: Props) {
       {feedback && (
         <div className="flex w-full flex-col gap-4" role="status">
           {feedback.levelUp && (
-            <p className="rounded-2xl bg-violet-100 p-3 text-2xl font-bold text-violet-950">
+            <p className="border-brand-lavender rounded-3xl border-2 bg-violet-50 p-3 text-2xl font-bold text-violet-950">
               {t.levelUp}
             </p>
           )}
           <div
             data-result={feedback.correct ? "right" : "wrong"}
-            className={`rounded-2xl p-4 text-left text-xl ${
-              feedback.correct ? "bg-green-100 text-green-950" : "bg-amber-100 text-amber-950"
+            className={`rounded-3xl border-2 border-b-[6px] bg-white p-4 text-left text-xl text-zinc-900 ${
+              feedback.correct ? "border-green-500" : "border-brand-coral"
             }`}
           >
             <p className="text-2xl font-bold">
@@ -251,7 +249,7 @@ export function QuestionCard(props: Props) {
             <button
               type="button"
               onClick={() => showOwn(feedback)}
-              className="flex min-h-14 items-center justify-center gap-2 rounded-2xl border-4 border-violet-300 bg-violet-50 text-xl font-bold text-violet-900"
+              className="border-brand-lavender flex min-h-14 items-center justify-center gap-2 rounded-3xl border-2 border-b-[6px] bg-white text-xl font-bold text-violet-900"
             >
               <span aria-hidden>🧑🏾‍🏫</span>{" "}
               {feedback.correct ? m.tutorUi.smartWay : m.tutorUi.showAgain}
@@ -261,7 +259,7 @@ export function QuestionCard(props: Props) {
             type="button"
             autoFocus={!lesson}
             onClick={() => router.refresh()}
-            className="min-h-16 rounded-2xl bg-blue-700 text-2xl font-bold text-white"
+            className={BTN_PRIMARY}
           >
             {feedback.finished ? t.seeResults : t.next}
           </button>

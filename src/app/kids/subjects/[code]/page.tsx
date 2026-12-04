@@ -12,6 +12,9 @@ import { subjectEmoji } from "../../subjects";
 import { classTopicIds } from "@/lib/class-topics";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
+import { BackButton, cardClass, TopBar, type Accent } from "@/components/kids/ui";
+
+const TERM_ACCENTS: Accent[] = ["teal", "lavender", "yellow", "coral"];
 
 export const metadata: Metadata = { title: "Topics - Learners" };
 
@@ -30,31 +33,34 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
   return (
     <div lang={htmlLang(learner.language)} className="contents">
       {data.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
-      <h1 className="text-3xl font-bold">
-        <span aria-hidden>{subjectEmoji(data.subject.code)}</span> {data.subject.name}
-      </h1>
+      <TopBar back={<BackButton href="/kids/home" label={t.back} />}>
+        <h1 className="flex-1 text-left text-3xl font-extrabold">
+          <span aria-hidden>{subjectEmoji(data.subject.code)}</span> {data.subject.name}
+        </h1>
+      </TopBar>
       {inClass && (
         <section className="flex w-full flex-col gap-2">
-          <h2 className="text-2xl font-bold">
+          <h2 className="text-left text-2xl font-extrabold">
             <span aria-hidden>📌</span> {t.inClassNow}
           </h2>
-          <Link
-            href={`/kids/topics/${inClass.id}`}
-            className="flex min-h-16 items-center rounded-2xl border-4 border-green-400 bg-green-50 px-4 py-3 text-left text-xl font-semibold"
-          >
+          <Link href={`/kids/topics/${inClass.id}`} className={cardClass("green")}>
             {inClass.title}
           </Link>
         </section>
       )}
       {data.terms.map((term) => (
         <section key={term.number} className="flex w-full flex-col gap-3">
-          <h2 className="text-2xl font-bold">{t.term(term.number)}</h2>
+          <h2 className="text-brand-teal text-left text-2xl font-extrabold">
+            {t.term(term.number)}
+          </h2>
           <ul className="flex flex-col gap-3">
             {term.topics.map((topic) => (
               <li key={topic.id}>
                 <Link
                   href={`/kids/topics/${topic.id}`}
-                  className={`flex min-h-16 items-center gap-2 rounded-2xl border-4 ${topic.id === marked ? "border-green-400" : "border-zinc-300"} bg-white px-4 py-3 text-left text-xl font-semibold`}
+                  className={cardClass(
+                    topic.id === marked ? "green" : TERM_ACCENTS[(term.number - 1) % 4],
+                  )}
                 >
                   {topic.id === marked && <span aria-label={t.inClassNow}>📌</span>}
                   {topic.title}
@@ -64,9 +70,6 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
           </ul>
         </section>
       ))}
-      <Link href="/kids/home" className="min-h-12 text-lg text-blue-700 underline">
-        {t.back}
-      </Link>
     </div>
   );
 }

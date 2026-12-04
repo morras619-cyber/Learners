@@ -7,6 +7,9 @@ import { avatarFor } from "@/lib/avatars";
 import { getChildToken, getDeviceToken } from "@/lib/child-session";
 import { childrenForDevice, findLearnerSession } from "@/lib/family-device";
 import { KidsPage } from "./KidsPage";
+import { BrandHeader, cardClass, type Accent } from "@/components/kids/ui";
+
+const PICKER_ACCENTS: Accent[] = ["teal", "lavender", "yellow", "coral"];
 
 export const metadata: Metadata = { title: "Who is learning? - Learners" };
 
@@ -18,7 +21,7 @@ async function Picker() {
   if (children === null) {
     return (
       <>
-        <h1 className="text-3xl font-bold">Learners</h1>
+        <BrandHeader />
         <p className="text-xl">Ask a grown-up to set up this phone for you.</p>
         <p className="text-xl" lang="af">
           Vra &apos;n grootmens om hierdie foon vir jou op te stel.
@@ -40,16 +43,17 @@ async function Picker() {
   return (
     <>
       {/* Before a child is chosen we do not know their language: say it in both. */}
-      <h1 className="text-3xl font-bold">Who is learning?</h1>
+      <BrandHeader />
+      <h1 className="text-3xl font-extrabold">Who is learning?</h1>
       <p className="-mt-4 text-2xl font-semibold text-zinc-700" lang="af">
         Wie leer nou?
       </p>
       <ul className="grid w-full grid-cols-2 gap-4">
-        {children.map((c) => (
+        {children.map((c, i) => (
           <li key={c.id}>
             <Link
               href={`/kids/${c.id}`}
-              className="flex min-h-36 flex-col items-center justify-center gap-2 rounded-2xl border-4 border-zinc-300 bg-white p-4 hover:border-blue-700"
+              className={`${cardClass(PICKER_ACCENTS[i % PICKER_ACCENTS.length])} min-h-36 flex-col justify-center`}
             >
               <span className="text-6xl" aria-hidden>
                 {avatarFor(c.avatarKey).emoji}

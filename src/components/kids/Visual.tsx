@@ -6,6 +6,7 @@ import { messagesFor, type Messages } from "@/i18n";
 import { formatNumber as f } from "@/practice/numbers";
 import type { Visual as VisualData } from "@/practice/visuals";
 import { describeMaths, isMathsVisual, MathsPicture } from "./MathsVisual";
+import { FractionText } from "./ui";
 
 /** A short spoken description of the picture, in the child's language. */
 export function describe(v: VisualData, m: Messages): string {
@@ -36,6 +37,14 @@ export function describe(v: VisualData, m: Messages): string {
   }
 }
 
+/** Each bar in its own brand colour, as in the design (teal, lavender, orange). */
+const STRIP_COLOURS = [
+  { fill: "bg-brand-mint", text: "text-brand-teal" },
+  { fill: "bg-brand-lavender", text: "text-brand-purple" },
+  { fill: "bg-brand-orange", text: "text-orange-800" },
+  { fill: "bg-brand-teal", text: "text-brand-teal-dark" },
+] as const;
+
 function Dot({ className = "bg-blue-500" }: { className?: string }) {
   return <span className={`inline-block h-4 w-4 rounded-full ${className}`} />;
 }
@@ -49,7 +58,7 @@ function Picture({ v, m }: { v: VisualData; m: Messages }) {
           {Array.from({ length: v.rows }, (_, r) => (
             <div key={r} className="flex justify-center gap-1.5">
               {Array.from({ length: v.cols }, (_, c) => (
-                <Dot key={c} className={r % 2 ? "bg-orange-400" : "bg-blue-500"} />
+                <Dot key={c} className={r % 2 ? "bg-brand-orange" : "bg-brand-mint"} />
               ))}
             </div>
           ))}
@@ -193,21 +202,30 @@ function Picture({ v, m }: { v: VisualData; m: Messages }) {
     case "fractionStrips":
       return (
         <div className="flex w-full flex-col items-center gap-3">
-          {v.strips.map((x, k) => (
-            <div key={k} className="flex w-full max-w-xs items-center gap-2">
-              <div className="flex h-12 flex-1 overflow-hidden rounded-lg border-4 border-zinc-700">
-                {Array.from({ length: x.d }, (_, i) => (
-                  <span
-                    key={i}
-                    className={`flex-1 border-r-2 border-zinc-700 last:border-r-0 ${
-                      i < x.n ? "bg-blue-500" : "bg-white"
-                    }`}
-                  />
-                ))}
+          {v.strips.map((x, k) => {
+            const c = STRIP_COLOURS[k % STRIP_COLOURS.length];
+            return (
+              <div key={k} className="flex w-full max-w-sm items-center gap-3">
+                <div className="flex h-14 flex-1 overflow-hidden rounded-2xl border-2 border-zinc-300 bg-zinc-100 shadow-sm">
+                  {Array.from({ length: x.d }, (_, i) => (
+                    <span
+                      key={i}
+                      className={`flex-1 border-r-2 last:border-r-0 ${
+                        i < x.n
+                          ? `${c.fill} border-black/15 shadow-[inset_0_-6px_0_rgba(0,0,0,0.18)]`
+                          : "border-zinc-300"
+                      }`}
+                    />
+                  ))}
+                </div>
+                {x.label && (
+                  <span className={`min-w-14 shrink-0 text-2xl font-extrabold ${c.text}`}>
+                    <FractionText text={x.label} />
+                  </span>
+                )}
               </div>
-              {x.label && <span className="w-14 text-xl font-bold">{x.label}</span>}
-            </div>
-          ))}
+            );
+          })}
         </div>
       );
 

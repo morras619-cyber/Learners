@@ -13,6 +13,7 @@ import { XP_DAILY_CAP } from "@/practice/xp";
 import { KidsPage } from "../../KidsPage";
 import { startPracticeAction } from "../actions";
 import { QuestionCard } from "./QuestionCard";
+import { BTN_PRIMARY, BTN_QUIET, cardClass } from "@/components/kids/ui";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor, type Messages } from "@/i18n";
 
@@ -53,7 +54,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       ) : (
         <>
           <Buddy {...buddy} mood="happy" size="lg" />
-          <h1 className="text-3xl font-bold">{t.youGot(view.correctCount, view.total)}</h1>
+          <h1 className="text-3xl font-extrabold">{t.youGot(view.correctCount, view.total)}</h1>
           {view.xpEarned > 0 ? (
             <p className="text-2xl font-semibold">⭐ +{view.xpEarned} XP</p>
           ) : (
@@ -61,17 +62,11 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           )}
           <Unlocks learnerId={learner.id} earned={view.xpEarned} m={m} />
           <form action={startPracticeAction.bind(null, view.topic.id)} className="w-full">
-            <button
-              type="submit"
-              className="min-h-16 w-full rounded-2xl bg-blue-700 text-2xl font-bold text-white"
-            >
+            <button type="submit" className={BTN_PRIMARY}>
               {t.practiseAgain}
             </button>
           </form>
-          <Link
-            href={`/kids/subjects/${view.topic.subject.code}`}
-            className="flex min-h-14 w-full items-center justify-center rounded-2xl border-4 border-zinc-300 text-xl font-bold"
-          >
+          <Link href={`/kids/subjects/${view.topic.subject.code}`} className={BTN_QUIET}>
             {t.chooseAnotherTopic}
           </Link>
           <SoundToggle language={learner.language} />
@@ -99,7 +94,7 @@ async function Unlocks({
     return (
       <Link
         href="/kids/dress-up"
-        className="flex min-h-16 w-full flex-col items-center justify-center rounded-2xl bg-violet-100 p-3 text-xl font-bold text-violet-950"
+        className={`${cardClass("lavender")} flex-col justify-center text-center`}
       >
         <span>{m.kids.unlockedNew(unlocked.map((u) => name(u.key)).join(", "))}</span>
         <span className="text-lg underline">{m.kids.dressUpAnimal}</span>

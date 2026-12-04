@@ -74,4 +74,6 @@ privacy); any cost (hosting, email, paid services - prefer free tiers in develop
 ## UI
 
 Mobile-first. Child screens: large touch targets (min 48px), big text, minimal reading.
-System fonts only.
+Font: Nunito Sans, stored in the project and served by our own server (founder decision,
+Stage 24; `src/app/fonts/`), with system fonts as fallback. Never load fonts from other sites.
+Brand colours and look: `docs/design/visual-direction.md`.

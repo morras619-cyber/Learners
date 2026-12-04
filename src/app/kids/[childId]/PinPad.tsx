@@ -36,7 +36,7 @@ export function PinPad({
         {[0, 1, 2, 3].map((i) => (
           <span
             key={i}
-            className={`size-6 rounded-full border-4 border-zinc-700 ${i < digits.length ? "bg-zinc-700" : ""}`}
+            className={`border-brand-teal size-6 rounded-full border-4 ${i < digits.length ? "bg-brand-teal" : "bg-white"}`}
           />
         ))}
       </div>
@@ -51,8 +51,10 @@ export function PinPad({
             onClick={() => press(k)}
             disabled={pending || (state?.locked ?? false)}
             aria-label={k === "back" ? t.deleteKey : k}
-            className={`min-h-16 rounded-2xl text-3xl font-bold disabled:opacity-50 ${
-              k === "back" ? "bg-zinc-200" : "bg-blue-100 hover:bg-blue-200"
+            className={`min-h-16 rounded-3xl border-2 border-b-[6px] text-3xl font-extrabold transition active:translate-y-1 active:border-b-2 disabled:opacity-50 ${
+              k === "back"
+                ? "border-zinc-300 bg-zinc-100"
+                : "border-blue-300 bg-white text-blue-950"
             } ${k === "0" ? "col-start-2" : ""}`}
           >
             {k === "back" ? "⌫" : k}

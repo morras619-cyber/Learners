@@ -5,6 +5,7 @@ import { toLanguage } from "@/i18n/languages";
 import type { Learner } from "@/diagnosis/checkup";
 import { topicDiagnosis, type StepKind } from "@/diagnosis/report";
 import { startCheckupAction, startStepAction } from "./actions";
+import { BTN_DONE, BTN_PRIMARY } from "@/components/kids/ui";
 
 const STEP_EMOJI: Record<StepKind, string> = {
   lesson: "📖",
@@ -46,10 +47,10 @@ export async function CheckupPanel({
 
   return (
     <section
-      className="flex w-full flex-col gap-3 rounded-2xl border-4 border-teal-400 bg-teal-50 p-3"
+      className="border-brand-mint flex w-full flex-col gap-3 rounded-3xl border-2 border-b-[6px] bg-white p-4 text-left shadow-sm"
       aria-labelledby={`checkup-${topicId}`}
     >
-      <h2 id={`checkup-${topicId}`} className="text-2xl font-bold">
+      <h2 id={`checkup-${topicId}`} className="text-brand-teal text-2xl font-extrabold">
         <span aria-hidden>🔍</span> {t.checkupTitle}
         {showTitle && <span className="block text-lg font-semibold">{showTitle}</span>}
       </h2>
@@ -61,10 +62,7 @@ export async function CheckupPanel({
             <p className="text-lg">{t.checkupIntro}</p>
           )}
           <form action={startCheckupAction.bind(null, topicId)} className="w-full">
-            <button
-              type="submit"
-              className="min-h-16 w-full rounded-2xl bg-teal-700 text-2xl font-bold text-white"
-            >
+            <button type="submit" className={BTN_DONE}>
               {d.checkups.unfinished ? t.continueCheckup : t.startCheckup}
             </button>
           </form>
@@ -73,7 +71,7 @@ export async function CheckupPanel({
 
       {d.plans.length > 0 && (
         <div className="flex flex-col gap-3">
-          <h3 className="text-xl font-bold">{t.nextSteps}</h3>
+          <h3 className="text-xl font-extrabold">{t.nextSteps}</h3>
           {d.plans.map((p) => (
             <div key={p.skillId} className="flex flex-col gap-2">
               <p className="text-lg font-semibold">
@@ -84,20 +82,17 @@ export async function CheckupPanel({
                   <li key={s.kind}>
                     {s.status === "next" ? (
                       <form action={startStepAction.bind(null, topicId, p.skillId, s.kind)}>
-                        <button
-                          type="submit"
-                          className="flex min-h-14 w-full items-center gap-3 rounded-2xl bg-blue-700 px-4 text-xl font-bold text-white"
-                        >
+                        <button type="submit" className={`${BTN_PRIMARY} justify-start text-xl`}>
                           <span aria-hidden>{STEP_EMOJI[s.kind]}</span>
                           {stepLabel(s.kind, s.status)}
                         </button>
                       </form>
                     ) : (
                       <p
-                        className={`flex min-h-12 items-center gap-3 rounded-2xl border-2 px-4 text-lg ${
+                        className={`flex min-h-12 items-center gap-3 rounded-3xl border-2 px-4 text-lg font-semibold ${
                           s.status === "done"
-                            ? "border-green-400 bg-green-50"
-                            : "border-zinc-300 text-zinc-700"
+                            ? "border-green-400 bg-green-50 text-green-950"
+                            : "border-zinc-200 bg-zinc-50 text-zinc-700"
                         }`}
                       >
                         <span aria-hidden>{s.status === "done" ? "✅" : STEP_EMOJI[s.kind]}</span>

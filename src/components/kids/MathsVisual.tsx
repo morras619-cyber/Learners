@@ -981,7 +981,7 @@ export function MathsPicture({ v }: { v: MathsVisual; m: Messages }) {
                 y={2 + y * u}
                 width={u}
                 height={u}
-                className={`${on.has(`${x},${y}`) ? "fill-emerald-400" : "fill-white"} stroke-zinc-500`}
+                className={`${on.has(`${x},${y}`) ? "fill-brand-mint" : "fill-white"} stroke-zinc-500`}
                 strokeWidth={1}
               />
             );
