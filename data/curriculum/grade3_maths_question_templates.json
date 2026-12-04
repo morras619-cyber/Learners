@@ -7,9 +7,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 180
       },
       "basis": "Count forwards and backwards in 1s from any number between 0 to 180"
@@ -19,14 +17,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          3,
-          4,
-          5,
-          10,
-          100
-        ],
+        "steps": [2, 3, 4, 5, 10, 100],
         "max": 500
       },
       "basis": "Count forwards and backwards in 10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-80 and in 100s to at least 500 – use relationship between + and – – emphasise more than, less than – ascending and descending order"
@@ -36,14 +27,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          3,
-          4,
-          5,
-          10,
-          100
-        ],
+        "steps": [2, 3, 4, 5, 10, 100],
         "max": 500
       },
       "basis": "Count forwards and backwards in 10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-180 and in 100s to at least 500 – use relationship between + and – – emphasise more than, less than – ascending and descending order"
@@ -53,9 +37,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 200
       },
       "basis": "Count forwards and backwards in 1s from any number between 0 to 200"
@@ -65,14 +47,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          3,
-          4,
-          5,
-          10,
-          100
-        ],
+        "steps": [2, 3, 4, 5, 10, 100],
         "max": 500
       },
       "basis": "Count forwards and backwards in 10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-200 and in 100s to at least 500 – use relationship between + and – – emphasise more than, less than – ascending and descending order"
@@ -95,18 +70,8 @@
       "params": {
         "min": 0,
         "max": 150,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          10
-        ]
+        "asks": ["more", "less"],
+        "by": [1, 2, 3, 4, 5, 10]
       },
       "basis": "Compare numbers to 150 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
     },
@@ -126,10 +91,7 @@
       "type": "numeric",
       "params": {
         "max": 15,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Rapid recall addition and subtraction facts to 15"
     },
@@ -140,17 +102,8 @@
       "params": {
         "min": 0,
         "max": 100,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          10,
-          20,
-          30,
-          40,
-          50
-        ]
+        "asks": ["more", "less"],
+        "by": [10, 20, 30, 40, 50]
       },
       "basis": "Add or subtract multiples of 10 from 0-100 [multiples of 10 up to 50 NOT FROM ATP]"
     },
@@ -161,18 +114,8 @@
       "params": {
         "min": 0,
         "max": 200,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          10
-        ]
+        "asks": ["more", "less"],
+        "by": [1, 2, 3, 4, 5, 10]
       },
       "basis": "Compare numbers to 200 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
     },
@@ -192,10 +135,7 @@
       "type": "numeric",
       "params": {
         "max": 20,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Rapid recall addition and subtraction facts to 20"
     },
@@ -276,9 +216,7 @@
       "params": {
         "min": 0,
         "max": 500,
-        "direction": [
-          "toNumber"
-        ]
+        "direction": ["toNumber"]
       },
       "basis": "Recognise, identify, read number symbols up to 500"
     },
@@ -289,10 +227,7 @@
       "params": {
         "min": 0,
         "max": 250,
-        "direction": [
-          "toWords",
-          "toNumber"
-        ]
+        "direction": ["toWords", "toNumber"]
       },
       "basis": "Write number symbols and number names to 250"
     },
@@ -362,10 +297,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+",
-          "−"
-        ],
+        "ops": ["+", "−"],
         "max": 99
       },
       "basis": "Solve problems in context and explain solutions to addition and subtraction [range 99 from the topic heading]"
@@ -385,10 +317,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "×",
-          "÷"
-        ],
+        "ops": ["×", "÷"],
         "max": 99,
         "factorMax": 10
       },
@@ -399,12 +328,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+",
-          "−",
-          "×",
-          "÷"
-        ],
+        "ops": ["+", "−", "×", "÷"],
         "max": 99,
         "factorMax": 10
       },
@@ -415,11 +339,7 @@
       "templateKey": "fraction-of",
       "type": "numeric",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4
-        ],
+        "denominators": [2, 3, 4],
         "max": 40
       },
       "basis": "Solve problems in context and explain solutions – addition and subtraction – repeated addition leading to multiplication – sharing leading to fractions [wholes up to 40 NOT FROM ATP]"
@@ -429,10 +349,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "×",
-          "÷"
-        ],
+        "ops": ["×", "÷"],
         "max": 99,
         "factorMax": 10
       },
@@ -443,11 +360,7 @@
       "templateKey": "fraction-of",
       "type": "numeric",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4
-        ],
+        "denominators": [2, 3, 4],
         "max": 40
       },
       "basis": "Solve problems in context and explain solutions – repeated addition leading to multiplication – sharing leading to fractions [wholes up to 40 NOT FROM ATP]"
@@ -457,12 +370,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+",
-          "−",
-          "×",
-          "÷"
-        ],
+        "ops": ["+", "−", "×", "÷"],
         "max": 99,
         "factorMax": 10
       },
@@ -474,10 +382,7 @@
       "type": "numeric",
       "params": {
         "max": 80,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Addition and subtraction to 80 (+, -, =, □)"
     },
@@ -486,9 +391,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 20
       },
       "basis": "Calculations (context-free): Practise number bonds to 20"
@@ -498,10 +401,7 @@
       "templateKey": "times-table",
       "type": "numeric",
       "params": {
-        "tables": [
-          2,
-          5
-        ],
+        "tables": [2, 5],
         "upTo": 10,
         "divide": false
       },
@@ -512,12 +412,7 @@
       "templateKey": "times-table",
       "type": "numeric",
       "params": {
-        "tables": [
-          2,
-          3,
-          4,
-          5
-        ],
+        "tables": [2, 3, 4, 5],
         "upTo": 10,
         "divide": false
       },
@@ -528,11 +423,7 @@
       "templateKey": "times-table",
       "type": "numeric",
       "params": {
-        "tables": [
-          2,
-          5,
-          10
-        ],
+        "tables": [2, 5, 10],
         "upTo": 5,
         "divide": true
       },
@@ -544,10 +435,7 @@
       "type": "numeric",
       "params": {
         "max": 99,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Addition and subtraction to 99 (+, -, =, □)"
     },
@@ -556,12 +444,7 @@
       "templateKey": "name-fraction",
       "type": "multiple_choice",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4,
-          5
-        ]
+        "denominators": [2, 3, 4, 5]
       },
       "basis": "Use and name unitary fractions 1/2, 1/4, 1/3, 1/5, recognise fractions in diagrammatic form, write as 1 half, 1 third, 1 quarter"
     },
@@ -570,12 +453,7 @@
       "templateKey": "calendar",
       "type": "multiple_choice",
       "params": {
-        "asks": [
-          "dayAfter",
-          "dayBefore",
-          "monthAfter",
-          "monthBefore"
-        ]
+        "asks": ["dayAfter", "dayBefore", "monthAfter", "monthBefore"]
       },
       "basis": "Read dates on calendars, place birthdays, public events, holidays on calendars"
     },
@@ -584,12 +462,7 @@
       "templateKey": "read-clock",
       "type": "multiple_choice",
       "params": {
-        "kinds": [
-          "hour",
-          "half",
-          "quarter",
-          "five"
-        ]
+        "kinds": ["hour", "half", "quarter", "five"]
       },
       "basis": "Tell 12-hour time in hours, half hours and quarter hours, minutes on analogue and digital clocks"
     },
@@ -607,10 +480,7 @@
       "templateKey": "read-bar-graph",
       "type": "numeric",
       "params": {
-        "asks": [
-          "value",
-          "difference"
-        ],
+        "asks": ["value", "difference"],
         "max": 10,
         "bars": 3
       },
@@ -621,13 +491,8 @@
       "templateKey": "read-pictograph",
       "type": "numeric",
       "params": {
-        "asks": [
-          "value",
-          "difference"
-        ],
-        "per": [
-          1
-        ],
+        "asks": ["value", "difference"],
+        "per": [1],
         "rows": 4
       },
       "basis": "Analyse data from representations provided"
@@ -637,10 +502,7 @@
       "templateKey": "read-bar-graph",
       "type": "numeric",
       "params": {
-        "asks": [
-          "value",
-          "difference"
-        ],
+        "asks": ["value", "difference"],
         "max": 10,
         "bars": 4
       },
@@ -651,12 +513,7 @@
       "templateKey": "calendar",
       "type": "multiple_choice",
       "params": {
-        "asks": [
-          "dayAfter",
-          "dayBefore",
-          "monthAfter",
-          "monthBefore"
-        ]
+        "asks": ["dayAfter", "dayBefore", "monthAfter", "monthBefore"]
       },
       "basis": "Read dates on calendars, place birthdays, public events, holidays on calendars"
     },
@@ -665,12 +522,7 @@
       "templateKey": "read-clock",
       "type": "multiple_choice",
       "params": {
-        "kinds": [
-          "hour",
-          "half",
-          "quarter",
-          "five"
-        ]
+        "kinds": ["hour", "half", "quarter", "five"]
       },
       "basis": "Tell 12-hour time in hours, half hours and quarter hours, minutes on analogue and digital clocks"
     },
@@ -679,14 +531,7 @@
       "templateKey": "name-solid",
       "type": "multiple_choice",
       "params": {
-        "solids": [
-          "cube",
-          "rectangularPrism",
-          "sphere",
-          "cylinder",
-          "cone",
-          "squarePyramid"
-        ]
+        "solids": ["cube", "rectangularPrism", "sphere", "cylinder", "cone", "squarePyramid"]
       },
       "basis": "Range of 3D objects – boxes, balls, cylinders"
     },
@@ -704,9 +549,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 200
       },
       "basis": "Counting - integrated with number patterns and mental maths: 1s from any number between 0 to 200"
@@ -716,13 +559,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          3,
-          4,
-          5,
-          10
-        ],
+        "steps": [2, 3, 4, 5, 10],
         "max": 200
       },
       "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-200"
@@ -732,10 +569,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          50,
-          100
-        ],
+        "steps": [50, 100],
         "max": 1000
       },
       "basis": "50s, 100s to at least 1000 – use relationship between + and – – emphasise more than, less than – ascending and descending order"
@@ -745,9 +579,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 300
       },
       "basis": "Counting - integrated with number patterns and mental maths: 1s from any number between 0 to 300"
@@ -757,13 +589,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          3,
-          4,
-          5,
-          10
-        ],
+        "steps": [2, 3, 4, 5, 10],
         "max": 300
       },
       "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-300"
@@ -773,9 +599,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 400
       },
       "basis": "Counting - integrated with number patterns and mental maths: 1s from any number between 0 to 400"
@@ -785,13 +609,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          3,
-          4,
-          5,
-          10
-        ],
+        "steps": [2, 3, 4, 5, 10],
         "max": 400
       },
       "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-400"
@@ -801,9 +619,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 500
       },
       "basis": "Counting - integrated with number patterns and mental maths: 1s from any number between 0 to 500"
@@ -813,13 +629,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          3,
-          4,
-          5,
-          10
-        ],
+        "steps": [2, 3, 4, 5, 10],
         "max": 500
       },
       "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-500"
@@ -842,18 +652,8 @@
       "params": {
         "min": 0,
         "max": 200,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          10
-        ]
+        "asks": ["more", "less"],
+        "by": [1, 2, 3, 4, 5, 10]
       },
       "basis": "Compare numbers to 200 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
     },
@@ -873,10 +673,7 @@
       "type": "numeric",
       "params": {
         "max": 20,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Rapid recall addition and subtraction facts to 20"
     },
@@ -887,17 +684,8 @@
       "params": {
         "min": 0,
         "max": 100,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          10,
-          20,
-          30,
-          40,
-          50
-        ]
+        "asks": ["more", "less"],
+        "by": [10, 20, 30, 40, 50]
       },
       "basis": "Add or subtract multiples of 10 from 0-100 [multiples of 10 up to 50 NOT FROM ATP]"
     },
@@ -908,18 +696,8 @@
       "params": {
         "min": 0,
         "max": 300,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          10
-        ]
+        "asks": ["more", "less"],
+        "by": [1, 2, 3, 4, 5, 10]
       },
       "basis": "Compare numbers to 300 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
     },
@@ -940,18 +718,8 @@
       "params": {
         "min": 0,
         "max": 400,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          10
-        ]
+        "asks": ["more", "less"],
+        "by": [1, 2, 3, 4, 5, 10]
       },
       "basis": "Compare numbers to 400 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
     },
@@ -972,18 +740,8 @@
       "params": {
         "min": 0,
         "max": 500,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          10
-        ]
+        "asks": ["more", "less"],
+        "by": [1, 2, 3, 4, 5, 10]
       },
       "basis": "Compare numbers to 500 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
     },
@@ -1004,18 +762,8 @@
       "params": {
         "min": 0,
         "max": 500,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          10
-        ]
+        "asks": ["more", "less"],
+        "by": [1, 2, 3, 4, 5, 10]
       },
       "basis": "Compare numbers to 500 and say which is:1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
     },
@@ -1126,9 +874,7 @@
       "params": {
         "min": 0,
         "max": 500,
-        "direction": [
-          "toNumber"
-        ]
+        "direction": ["toNumber"]
       },
       "basis": "Recognise, identify, read number symbols up to 500"
     },
@@ -1139,10 +885,7 @@
       "params": {
         "min": 0,
         "max": 250,
-        "direction": [
-          "toWords",
-          "toNumber"
-        ]
+        "direction": ["toWords", "toNumber"]
       },
       "basis": "Write number symbols and number names to 250"
     },
@@ -1252,11 +995,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+",
-          "−",
-          "×"
-        ],
+        "ops": ["+", "−", "×"],
         "max": 400,
         "factorMax": 10
       },
@@ -1277,10 +1016,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "×",
-          "÷"
-        ],
+        "ops": ["×", "÷"],
         "max": 400,
         "factorMax": 10
       },
@@ -1291,11 +1027,7 @@
       "templateKey": "fraction-of",
       "type": "numeric",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4
-        ],
+        "denominators": [2, 3, 4],
         "max": 40
       },
       "basis": "Solve problems in context and explain solutions – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders. – sharing leading to fractions [wholes up to 40 NOT FROM ATP]"
@@ -1305,11 +1037,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+",
-          "−",
-          "×"
-        ],
+        "ops": ["+", "−", "×"],
         "max": 400,
         "factorMax": 10
       },
@@ -1320,10 +1048,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "×",
-          "÷"
-        ],
+        "ops": ["×", "÷"],
         "max": 400,
         "factorMax": 10
       },
@@ -1334,11 +1059,7 @@
       "templateKey": "fraction-of",
       "type": "numeric",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4
-        ],
+        "denominators": [2, 3, 4],
         "max": 40
       },
       "basis": "Solve problems in context and explain solutions – repeated addition leading to multiplication – sharing leading to fractions [wholes up to 40 NOT FROM ATP]"
@@ -1348,10 +1069,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "×",
-          "÷"
-        ],
+        "ops": ["×", "÷"],
         "max": 400,
         "factorMax": 10
       },
@@ -1363,10 +1081,7 @@
       "type": "numeric",
       "params": {
         "max": 200,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Addition and subtraction to 200 (+, -, =, □)"
     },
@@ -1375,9 +1090,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 20
       },
       "basis": "Calculations (context-free): Practise number bonds to 20"
@@ -1387,13 +1100,7 @@
       "templateKey": "times-table",
       "type": "numeric",
       "params": {
-        "tables": [
-          2,
-          3,
-          4,
-          5,
-          10
-        ],
+        "tables": [2, 3, 4, 5, 10],
         "upTo": 10,
         "divide": false
       },
@@ -1404,13 +1111,7 @@
       "templateKey": "times-table",
       "type": "numeric",
       "params": {
-        "tables": [
-          2,
-          3,
-          4,
-          5,
-          10
-        ],
+        "tables": [2, 3, 4, 5, 10],
         "upTo": 5,
         "divide": true
       },
@@ -1422,10 +1123,7 @@
       "type": "numeric",
       "params": {
         "max": 400,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Addition and subtraction to 400 (+, -, =, □)"
     },
@@ -1434,9 +1132,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 30
       },
       "basis": "Calculations (context-free): Practise number bonds to 30"
@@ -1446,13 +1142,7 @@
       "templateKey": "times-table",
       "type": "numeric",
       "params": {
-        "tables": [
-          2,
-          3,
-          4,
-          5,
-          10
-        ],
+        "tables": [2, 3, 4, 5, 10],
         "upTo": 5,
         "divide": true
       },
@@ -1463,12 +1153,7 @@
       "templateKey": "name-fraction",
       "type": "multiple_choice",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4,
-          5
-        ]
+        "denominators": [2, 3, 4, 5]
       },
       "basis": "Use and name unitary fractions 1/2, 1/4, 1/3, 1/5"
     },
@@ -1477,12 +1162,7 @@
       "templateKey": "name-fraction",
       "type": "multiple_choice",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4,
-          5
-        ]
+        "denominators": [2, 3, 4, 5]
       },
       "basis": "Recognise fractions in diagrammatic form [halves to fifths NOT FROM ATP]"
     },
@@ -1491,12 +1171,7 @@
       "templateKey": "name-fraction",
       "type": "multiple_choice",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4,
-          5
-        ]
+        "denominators": [2, 3, 4, 5]
       },
       "basis": "Fractions: Write as 1 half, 1 third, 1 quarter [halves to fifths NOT FROM ATP]"
     },
@@ -1505,12 +1180,7 @@
       "templateKey": "name-shape",
       "type": "multiple_choice",
       "params": {
-        "shapes": [
-          "triangle",
-          "square",
-          "rectangle",
-          "circle"
-        ]
+        "shapes": ["triangle", "square", "rectangle", "circle"]
       },
       "basis": "Range of 2D shapes (rectangles, triangles, circles, squares)"
     },
@@ -1519,16 +1189,8 @@
       "templateKey": "count-sides",
       "type": "numeric",
       "params": {
-        "shapes": [
-          "triangle",
-          "square",
-          "rectangle",
-          "circle"
-        ],
-        "ask": [
-          "sides",
-          "corners"
-        ]
+        "shapes": ["triangle", "square", "rectangle", "circle"],
+        "ask": ["sides", "corners"]
       },
       "basis": "SPACE AND SHAPE: Features of shapes"
     },
@@ -1537,13 +1199,7 @@
       "templateKey": "symmetry",
       "type": "numeric",
       "params": {
-        "shapes": [
-          "square",
-          "rectangle",
-          "isoscelesTriangle",
-          "equilateralTriangle",
-          "kite"
-        ]
+        "shapes": ["square", "rectangle", "isoscelesTriangle", "equilateralTriangle", "kite"]
       },
       "basis": "SPACE AND SHAPE: Symmetry"
     },
@@ -1552,10 +1208,7 @@
       "templateKey": "read-clock",
       "type": "multiple_choice",
       "params": {
-        "kinds": [
-          "hour",
-          "half"
-        ]
+        "kinds": ["hour", "half"]
       },
       "basis": "Read 12 hr time in hours and half hours. Use analogue clock to tell time."
     },
@@ -1564,16 +1217,8 @@
       "templateKey": "count-sides",
       "type": "numeric",
       "params": {
-        "shapes": [
-          "triangle",
-          "square",
-          "rectangle",
-          "circle"
-        ],
-        "ask": [
-          "sides",
-          "corners"
-        ]
+        "shapes": ["triangle", "square", "rectangle", "circle"],
+        "ask": ["sides", "corners"]
       },
       "basis": "Recognise, describe 2d shapes and features"
     },
@@ -1582,10 +1227,7 @@
       "templateKey": "read-clock",
       "type": "multiple_choice",
       "params": {
-        "kinds": [
-          "hour",
-          "half"
-        ]
+        "kinds": ["hour", "half"]
       },
       "basis": "Geometric patterns: Time: Hour, half hour analogue time"
     },
@@ -1594,13 +1236,8 @@
       "templateKey": "read-pictograph",
       "type": "numeric",
       "params": {
-        "asks": [
-          "value",
-          "difference"
-        ],
-        "per": [
-          1
-        ],
+        "asks": ["value", "difference"],
+        "per": [1],
         "rows": 4
       },
       "basis": "DATA HANDLING: Analyse and interpret data"
@@ -1610,10 +1247,7 @@
       "templateKey": "read-bar-graph",
       "type": "numeric",
       "params": {
-        "asks": [
-          "value",
-          "difference"
-        ],
+        "asks": ["value", "difference"],
         "max": 10,
         "bars": 4
       },
@@ -1624,9 +1258,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 500
       },
       "basis": "Counting - integrated with number patterns and mental maths: 1s from any number between 0 to 500"
@@ -1636,13 +1268,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          3,
-          4,
-          5,
-          10
-        ],
+        "steps": [2, 3, 4, 5, 10],
         "max": 500
       },
       "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-500"
@@ -1652,10 +1278,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          50,
-          100
-        ],
+        "steps": [50, 100],
         "max": 1000
       },
       "basis": "50s, 100s to at least 1000 – use relationship between + and – – emphasise more than, less than – ascending and descending order"
@@ -1665,9 +1288,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 600
       },
       "basis": "Counting - integrated with number patterns and mental maths: 1s from any number between 0 to 600"
@@ -1677,13 +1298,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          3,
-          4,
-          5,
-          10
-        ],
+        "steps": [2, 3, 4, 5, 10],
         "max": 600
       },
       "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-600"
@@ -1693,9 +1308,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 700
       },
       "basis": "Counting - integrated with number patterns and mental maths: 1s from any number between 0 to 700"
@@ -1705,13 +1318,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          3,
-          4,
-          5,
-          10
-        ],
+        "steps": [2, 3, 4, 5, 10],
         "max": 700
       },
       "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-700"
@@ -1734,18 +1341,8 @@
       "params": {
         "min": 0,
         "max": 500,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          10
-        ]
+        "asks": ["more", "less"],
+        "by": [1, 2, 3, 4, 5, 10]
       },
       "basis": "Compare numbers to 500 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
     },
@@ -1765,10 +1362,7 @@
       "type": "numeric",
       "params": {
         "max": 20,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Rapid recall addition and subtraction facts to 20"
     },
@@ -1779,17 +1373,8 @@
       "params": {
         "min": 0,
         "max": 100,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          10,
-          20,
-          30,
-          40,
-          50
-        ]
+        "asks": ["more", "less"],
+        "by": [10, 20, 30, 40, 50]
       },
       "basis": "Add or subtract multiples of 10 from 0-100 [multiples of 10 up to 50 NOT FROM ATP]"
     },
@@ -1798,10 +1383,7 @@
       "templateKey": "times-table",
       "type": "numeric",
       "params": {
-        "tables": [
-          2,
-          10
-        ],
+        "tables": [2, 10],
         "upTo": 10,
         "divide": true
       },
@@ -1814,18 +1396,8 @@
       "params": {
         "min": 0,
         "max": 600,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          10
-        ]
+        "asks": ["more", "less"],
+        "by": [1, 2, 3, 4, 5, 10]
       },
       "basis": "Compare numbers to 600 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
     },
@@ -1846,18 +1418,8 @@
       "params": {
         "min": 0,
         "max": 700,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          10
-        ]
+        "asks": ["more", "less"],
+        "by": [1, 2, 3, 4, 5, 10]
       },
       "basis": "Compare numbers to 700 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
     },
@@ -1948,9 +1510,7 @@
       "params": {
         "min": 0,
         "max": 1000,
-        "direction": [
-          "toNumber"
-        ]
+        "direction": ["toNumber"]
       },
       "basis": "Recognise, identify, read number symbols up to 1000"
     },
@@ -1961,10 +1521,7 @@
       "params": {
         "min": 0,
         "max": 500,
-        "direction": [
-          "toWords",
-          "toNumber"
-        ]
+        "direction": ["toWords", "toNumber"]
       },
       "basis": "Write number symbols and number names to 500"
     },
@@ -2044,12 +1601,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+",
-          "−",
-          "×",
-          "÷"
-        ],
+        "ops": ["+", "−", "×", "÷"],
         "max": 700,
         "factorMax": 10
       },
@@ -2060,11 +1612,7 @@
       "templateKey": "fraction-of",
       "type": "numeric",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4
-        ],
+        "denominators": [2, 3, 4],
         "max": 40
       },
       "basis": "Solve problems in context and explain solutions – addition and subtraction – repeated addition leading to multiplication – sharing leading to fractions [wholes up to 40 NOT FROM ATP]"
@@ -2084,10 +1632,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "×",
-          "÷"
-        ],
+        "ops": ["×", "÷"],
         "max": 700,
         "factorMax": 10
       },
@@ -2098,12 +1643,7 @@
       "templateKey": "fraction-of",
       "type": "numeric",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4,
-          5
-        ],
+        "denominators": [2, 3, 4, 5],
         "max": 40
       },
       "basis": "Solve problems in context up to 700: Sharing leading to fractions [wholes up to 40 NOT FROM ATP]"
@@ -2113,12 +1653,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+",
-          "−",
-          "×",
-          "÷"
-        ],
+        "ops": ["+", "−", "×", "÷"],
         "max": 700,
         "factorMax": 10
       },
@@ -2129,11 +1664,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+",
-          "−",
-          "×"
-        ],
+        "ops": ["+", "−", "×"],
         "max": 700,
         "factorMax": 10
       },
@@ -2155,10 +1686,7 @@
       "type": "numeric",
       "params": {
         "max": 500,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Addition and subtraction to 500 (+, -, =, □)"
     },
@@ -2167,9 +1695,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 30
       },
       "basis": "Calculations (context-free): Practise number bonds to 30"
@@ -2179,13 +1705,7 @@
       "templateKey": "times-table",
       "type": "numeric",
       "params": {
-        "tables": [
-          2,
-          3,
-          4,
-          5,
-          10
-        ],
+        "tables": [2, 3, 4, 5, 10],
         "upTo": 10,
         "divide": false
       },
@@ -2196,13 +1716,7 @@
       "templateKey": "times-table",
       "type": "numeric",
       "params": {
-        "tables": [
-          2,
-          3,
-          4,
-          5,
-          10
-        ],
+        "tables": [2, 3, 4, 5, 10],
         "upTo": 9,
         "divide": true
       },
@@ -2214,10 +1728,7 @@
       "type": "numeric",
       "params": {
         "max": 800,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Addition and subtraction to 800 (+, -, =, □)"
     },
@@ -2226,14 +1737,7 @@
       "templateKey": "name-fraction",
       "type": "multiple_choice",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4,
-          5,
-          6,
-          8
-        ]
+        "denominators": [2, 3, 4, 5, 6, 8]
       },
       "basis": "Use, name unitary fractions and non-unitary fractions 1/2, 1/4, 1/3, 1/5, 1/6, 1/8, 3/4, 2/5, 2/4, etc. and note that 2/4 = 1/2 and 4/4 and 3/3 = 1 whole"
     },
@@ -2242,10 +1746,7 @@
       "templateKey": "equivalent-fraction",
       "type": "numeric",
       "params": {
-        "denominators": [
-          2,
-          4
-        ],
+        "denominators": [2, 4],
         "maxFactor": 2
       },
       "basis": "Use, name unitary fractions and non-unitary fractions 1/2, 1/4, 1/3, 1/5, 1/6, 1/8, 3/4, 2/5, 2/4, etc. and note that 2/4 = 1/2 and 4/4 and 3/3 = 1 whole"
@@ -2255,12 +1756,7 @@
       "templateKey": "name-fraction",
       "type": "multiple_choice",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4,
-          5
-        ]
+        "denominators": [2, 3, 4, 5]
       },
       "basis": "Recognise fractions in diagrammatic form [halves to fifths NOT FROM ATP]"
     },
@@ -2269,10 +1765,7 @@
       "templateKey": "read-clock",
       "type": "multiple_choice",
       "params": {
-        "kinds": [
-          "hour",
-          "half"
-        ]
+        "kinds": ["hour", "half"]
       },
       "basis": "Telling time (dealt with during whole class teaching)"
     },
@@ -2281,9 +1774,7 @@
       "templateKey": "calendar",
       "type": "multiple_choice",
       "params": {
-        "asks": [
-          "daysLater"
-        ]
+        "asks": ["daysLater"]
       },
       "basis": "Use calendars to calculate and describe length of time in days or weeks"
     },
@@ -2292,9 +1783,7 @@
       "templateKey": "time-units",
       "type": "numeric",
       "params": {
-        "pairs": [
-          "week-day"
-        ],
+        "pairs": ["week-day"],
         "maxCount": 4
       },
       "basis": "Use calendars to calculate and describe length of time in days or weeks [up to 4 weeks NOT FROM ATP]"
@@ -2304,13 +1793,8 @@
       "templateKey": "read-pictograph",
       "type": "numeric",
       "params": {
-        "asks": [
-          "value",
-          "difference"
-        ],
-        "per": [
-          1
-        ],
+        "asks": ["value", "difference"],
+        "per": [1],
         "rows": 4
       },
       "basis": "DATA HANDLING: Analyse and interpret data"
@@ -2320,10 +1804,7 @@
       "templateKey": "read-bar-graph",
       "type": "numeric",
       "params": {
-        "asks": [
-          "value",
-          "difference"
-        ],
+        "asks": ["value", "difference"],
         "max": 10,
         "bars": 4
       },
@@ -2334,9 +1815,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 700
       },
       "basis": "Counting – integrated with number patterns and mental maths: 1s from any number between 0 to 700"
@@ -2346,13 +1825,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          3,
-          4,
-          5,
-          10
-        ],
+        "steps": [2, 3, 4, 5, 10],
         "max": 700
       },
       "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-700 and in"
@@ -2362,12 +1835,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          20,
-          25,
-          50,
-          100
-        ],
+        "steps": [20, 25, 50, 100],
         "max": 1000
       },
       "basis": "20s, 25s, 50s, 100s to at least 1000 – use relationship between + and – – emphasise more than, less than – ascending and descending order"
@@ -2377,9 +1845,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 800
       },
       "basis": "Counting – integrated with number patterns and mental maths: 1s from any number between 0 to 800"
@@ -2389,13 +1855,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          3,
-          4,
-          5,
-          10
-        ],
+        "steps": [2, 3, 4, 5, 10],
         "max": 800
       },
       "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-800 and in"
@@ -2405,9 +1865,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 900
       },
       "basis": "Counting – integrated with number patterns and mental maths: 1s from any number between 0 to 900"
@@ -2417,13 +1875,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          3,
-          4,
-          5,
-          10
-        ],
+        "steps": [2, 3, 4, 5, 10],
         "max": 900
       },
       "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-900 and in"
@@ -2433,9 +1885,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 1000
       },
       "basis": "Counting – integrated with number patterns and mental maths: 1s from any number between 0 to 1000"
@@ -2445,13 +1895,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          3,
-          4,
-          5,
-          10
-        ],
+        "steps": [2, 3, 4, 5, 10],
         "max": 1000
       },
       "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-1000"
@@ -2474,18 +1918,8 @@
       "params": {
         "min": 0,
         "max": 750,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          10
-        ]
+        "asks": ["more", "less"],
+        "by": [1, 2, 3, 4, 5, 10]
       },
       "basis": "Compare numbers to 750 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and – – use relationship between × and ÷"
     },
@@ -2505,10 +1939,7 @@
       "type": "numeric",
       "params": {
         "max": 30,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Rapid recall addition and subtraction facts to 30"
     },
@@ -2519,17 +1950,8 @@
       "params": {
         "min": 0,
         "max": 100,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          10,
-          20,
-          30,
-          40,
-          50
-        ]
+        "asks": ["more", "less"],
+        "by": [10, 20, 30, 40, 50]
       },
       "basis": "Add or subtract multiples of 10 from 0-100 [multiples of 10 up to 50 NOT FROM ATP]"
     },
@@ -2538,10 +1960,7 @@
       "templateKey": "times-table",
       "type": "numeric",
       "params": {
-        "tables": [
-          2,
-          10
-        ],
+        "tables": [2, 10],
         "upTo": 10,
         "divide": true
       },
@@ -2554,18 +1973,8 @@
       "params": {
         "min": 0,
         "max": 800,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          10
-        ]
+        "asks": ["more", "less"],
+        "by": [1, 2, 3, 4, 5, 10]
       },
       "basis": "Compare numbers to 800 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and – – use relationship between × and ÷"
     },
@@ -2586,18 +1995,8 @@
       "params": {
         "min": 0,
         "max": 900,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          10
-        ]
+        "asks": ["more", "less"],
+        "by": [1, 2, 3, 4, 5, 10]
       },
       "basis": "Compare numbers to 900 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and – – use relationship between × and ÷"
     },
@@ -2618,18 +2017,8 @@
       "params": {
         "min": 0,
         "max": 1000,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          10
-        ]
+        "asks": ["more", "less"],
+        "by": [1, 2, 3, 4, 5, 10]
       },
       "basis": "Compare numbers to 1000 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and – – use relationship between × and ÷"
     },
@@ -2740,9 +2129,7 @@
       "params": {
         "min": 0,
         "max": 1000,
-        "direction": [
-          "toNumber"
-        ]
+        "direction": ["toNumber"]
       },
       "basis": "Recognise, identify, read number symbols up to 1000"
     },
@@ -2753,10 +2140,7 @@
       "params": {
         "min": 0,
         "max": 1000,
-        "direction": [
-          "toWords",
-          "toNumber"
-        ]
+        "direction": ["toWords", "toNumber"]
       },
       "basis": "Write number symbols and number names to 0-1000"
     },
@@ -2877,10 +2261,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "×",
-          "÷"
-        ],
+        "ops": ["×", "÷"],
         "max": 999,
         "factorMax": 10
       },
@@ -2891,11 +2272,7 @@
       "templateKey": "fraction-of",
       "type": "numeric",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4
-        ],
+        "denominators": [2, 3, 4],
         "max": 40
       },
       "basis": "Solve problems in context and explain solutions – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders. – sharing leading to fractions [wholes up to 40 NOT FROM ATP]"
@@ -2905,12 +2282,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+",
-          "−",
-          "×",
-          "÷"
-        ],
+        "ops": ["+", "−", "×", "÷"],
         "max": 999,
         "factorMax": 10
       },
@@ -2931,9 +2303,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "÷"
-        ],
+        "ops": ["÷"],
         "max": 999,
         "factorMax": 10
       },
@@ -2944,11 +2314,7 @@
       "templateKey": "fraction-of",
       "type": "numeric",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4
-        ],
+        "denominators": [2, 3, 4],
         "max": 40
       },
       "basis": "Solve problems in context and explain solutions – sharing leading to fractions [wholes up to 40 NOT FROM ATP]"
@@ -2958,9 +2324,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "÷"
-        ],
+        "ops": ["÷"],
         "max": 999,
         "factorMax": 10
       },
@@ -2971,10 +2335,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+",
-          "−"
-        ],
+        "ops": ["+", "−"],
         "max": 999
       },
       "basis": "Solve problems in context and explain solutions [range 999 from the topic heading]"
@@ -2984,9 +2345,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 30
       },
       "basis": "Calculations (context-free): Practise number bonds to 30"
@@ -2996,10 +2355,7 @@
       "templateKey": "times-table",
       "type": "numeric",
       "params": {
-        "tables": [
-          2,
-          5
-        ],
+        "tables": [2, 5],
         "upTo": 10,
         "divide": false
       },
@@ -3010,11 +2366,7 @@
       "templateKey": "times-table",
       "type": "numeric",
       "params": {
-        "tables": [
-          2,
-          5,
-          10
-        ],
+        "tables": [2, 5, 10],
         "upTo": 9,
         "divide": true
       },
@@ -3026,10 +2378,7 @@
       "type": "numeric",
       "params": {
         "max": 900,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Addition and subtraction to 900 (+, -, =, □)"
     },
@@ -3039,10 +2388,7 @@
       "type": "numeric",
       "params": {
         "max": 999,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Addition and subtraction to 999 (+, -, =, □)"
     },
@@ -3051,14 +2397,7 @@
       "templateKey": "name-fraction",
       "type": "multiple_choice",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4,
-          5,
-          6,
-          8
-        ]
+        "denominators": [2, 3, 4, 5, 6, 8]
       },
       "basis": "Use, name unitary fractions and non-unitary fractions 1/2, 1/4, 1/3, 1/5, 1/6, 1/8, 3/4, 2/5, 2/4, etc. and note that 2/4 = 1/2 and 4/4 and 3/3 = 1 whole"
     },
@@ -3067,10 +2406,7 @@
       "templateKey": "equivalent-fraction",
       "type": "numeric",
       "params": {
-        "denominators": [
-          2,
-          4
-        ],
+        "denominators": [2, 4],
         "maxFactor": 2
       },
       "basis": "Use, name unitary fractions and non-unitary fractions 1/2, 1/4, 1/3, 1/5, 1/6, 1/8, 3/4, 2/5, 2/4, etc. and note that 2/4 = 1/2 and 4/4 and 3/3 = 1 whole"
@@ -3080,12 +2416,7 @@
       "templateKey": "name-fraction",
       "type": "multiple_choice",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4,
-          5
-        ]
+        "denominators": [2, 3, 4, 5]
       },
       "basis": "Recognise fractions in diagrammatic form [halves to fifths NOT FROM ATP]"
     },
@@ -3094,12 +2425,7 @@
       "templateKey": "calendar",
       "type": "multiple_choice",
       "params": {
-        "asks": [
-          "dayAfter",
-          "dayBefore",
-          "monthAfter",
-          "monthBefore"
-        ]
+        "asks": ["dayAfter", "dayBefore", "monthAfter", "monthBefore"]
       },
       "basis": "Read dates on calendars, place birthdays on calendars"
     },
@@ -3108,12 +2434,7 @@
       "templateKey": "read-clock",
       "type": "multiple_choice",
       "params": {
-        "kinds": [
-          "hour",
-          "half",
-          "quarter",
-          "five"
-        ]
+        "kinds": ["hour", "half", "quarter", "five"]
       },
       "basis": "Tell 12-hour time in hours, half hours and quarter hours, minutes on analogue clocks, length of time"
     },
@@ -3122,9 +2443,7 @@
       "templateKey": "calendar",
       "type": "multiple_choice",
       "params": {
-        "asks": [
-          "daysLater"
-        ]
+        "asks": ["daysLater"]
       },
       "basis": "Use calendars to calculate the length of time in days and weeks, convert between days and weeks, convert between weeks and months"
     },
@@ -3133,9 +2452,7 @@
       "templateKey": "time-units",
       "type": "numeric",
       "params": {
-        "pairs": [
-          "week-day"
-        ],
+        "pairs": ["week-day"],
         "maxCount": 4
       },
       "basis": "Use calendars to calculate the length of time in days and weeks, convert between days and weeks, convert between weeks and months [up to 4 weeks NOT FROM ATP]"
@@ -3145,13 +2462,8 @@
       "templateKey": "read-pictograph",
       "type": "numeric",
       "params": {
-        "asks": [
-          "value",
-          "difference"
-        ],
-        "per": [
-          1
-        ],
+        "asks": ["value", "difference"],
+        "per": [1],
         "rows": 4
       },
       "basis": "Analyse data from representations provided"
@@ -3161,10 +2473,7 @@
       "templateKey": "read-bar-graph",
       "type": "numeric",
       "params": {
-        "asks": [
-          "value",
-          "difference"
-        ],
+        "asks": ["value", "difference"],
         "max": 10,
         "bars": 4
       },

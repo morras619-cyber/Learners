@@ -7,9 +7,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 10
       },
       "basis": "Count forwards and backwards in 1s, from any number between 1-10 and describe the sequence"
@@ -19,9 +17,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 10
       },
       "basis": "Count forwards and backwards in 1s, from any number between 1-10 and describe the sequence: – link addition when counting forwards, add one more and subtraction when counting backwards, make one less"
@@ -31,9 +27,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 20
       },
       "basis": "Count forwards and backwards in 1s, from any number between 1-20 and describe the sequence: – link addition when counting forwards, add one more and subtraction when counting backwards, make one less"
@@ -43,9 +37,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 20
       },
       "basis": "Count forwards and backwards in 1s, from any number between 1-20 and describe the Sequence: – link addition when counting forwards and subtraction when counting backwards, also add one more, make one less"
@@ -68,11 +60,7 @@
       "params": {
         "min": 0,
         "max": 5,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Order a given set of numbers 1-5: – first, last, in the middle"
     },
@@ -103,17 +91,8 @@
       "params": {
         "min": 0,
         "max": 5,
-        "asks": [
-          "after",
-          "before",
-          "between",
-          "more",
-          "less"
-        ],
-        "by": [
-          1,
-          2
-        ]
+        "asks": ["after", "before", "between", "more", "less"],
+        "by": [1, 2]
       },
       "basis": "Compare numbers to 5 say which is more, less: – use relationship between more & less (+, -) – one more, one less, two more, two less – subitise (immediate recognition of how many objects in a group without counting) – what number comes after, before, between – position: after, before, between"
     },
@@ -134,17 +113,8 @@
       "params": {
         "min": 0,
         "max": 5,
-        "asks": [
-          "after",
-          "before",
-          "between",
-          "more",
-          "less"
-        ],
-        "by": [
-          1,
-          2
-        ]
+        "asks": ["after", "before", "between", "more", "less"],
+        "by": [1, 2]
       },
       "basis": "Compare numbers to 5 say which is more, less: – use relationship between more & less (+, -) – one more, one less, two more, two less – what number comes after, before, between – subitise (immediate recognition of how many objects in a group of without counting)"
     },
@@ -175,9 +145,7 @@
       "params": {
         "min": 0,
         "max": 20,
-        "direction": [
-          "toNumber"
-        ]
+        "direction": ["toNumber"]
       },
       "basis": "Recognise, identify, read number symbols from 1-20"
     },
@@ -188,10 +156,7 @@
       "params": {
         "min": 0,
         "max": 10,
-        "direction": [
-          "toWords",
-          "toNumber"
-        ]
+        "direction": ["toWords", "toNumber"]
       },
       "basis": "Write number symbols and number names to 10"
     },
@@ -293,13 +258,8 @@
       "params": {
         "min": 0,
         "max": 5,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          1
-        ]
+        "asks": ["more", "less"],
+        "by": [1]
       },
       "basis": "Describe and compare numbers: – more than, less than, 1 more, 1 less [range 5 from the topic heading]"
     },
@@ -352,11 +312,7 @@
       "params": {
         "min": 0,
         "max": 5,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Order numbers: – before, after, between, in the middle – use the number line, position first and last [range 5 from the topic heading]"
     },
@@ -367,14 +323,8 @@
       "params": {
         "min": 0,
         "max": 5,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          1,
-          2
-        ]
+        "asks": ["more", "less"],
+        "by": [1, 2]
       },
       "basis": "Describe and compare numbers: – one more, one less – 2 more, 2 less than [range 5 from the topic heading]"
     },
@@ -406,14 +356,8 @@
       "params": {
         "min": 0,
         "max": 5,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          1,
-          2
-        ]
+        "asks": ["more", "less"],
+        "by": [1, 2]
       },
       "basis": "Compare numbers – which is more, less: – 1, 2 more, 1, 2 less [range 5 from the topic heading]"
     },
@@ -434,10 +378,7 @@
       "params": {
         "min": 0,
         "max": 5,
-        "direction": [
-          "toWords",
-          "toNumber"
-        ]
+        "direction": ["toWords", "toNumber"]
       },
       "basis": "Identify, read, write numbers symbols and number names up to 5: – on the number line, (1st- 5th)"
     },
@@ -456,11 +397,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+",
-          "−",
-          "÷"
-        ],
+        "ops": ["+", "−", "÷"],
         "max": 20,
         "factorMax": 5
       },
@@ -472,10 +409,7 @@
       "type": "numeric",
       "params": {
         "max": 3,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Context-free calculations to 5: Addition and subtraction up to 3"
     },
@@ -484,9 +418,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 5
       },
       "basis": "Practise number bonds up to 3 (+, -, =, □) [smallest range 5]"
@@ -497,10 +429,7 @@
       "type": "numeric",
       "params": {
         "max": 4,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Context-free calculations to 5: Addition and subtraction up to 4"
     },
@@ -509,9 +438,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 5
       },
       "basis": "Practise number bonds up to 4 (+, -, =, □) [smallest range 5]"
@@ -522,10 +449,7 @@
       "type": "numeric",
       "params": {
         "max": 5,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Context-free calculations to 5: Addition and subtraction up to 5"
     },
@@ -534,9 +458,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 5
       },
       "basis": "Practise number bonds up to 5 (+, -, =, □)"
@@ -547,10 +469,7 @@
       "type": "numeric",
       "params": {
         "max": 5,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Do context-free calculations up to (+, -, =, □) [range 5 from the topic heading]"
     },
@@ -559,9 +478,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 5
       },
       "basis": "Context-free calculations to 5: Practise number bonds up to 5"
@@ -571,12 +488,8 @@
       "templateKey": "read-pictograph",
       "type": "numeric",
       "params": {
-        "asks": [
-          "value"
-        ],
-        "per": [
-          1
-        ],
+        "asks": ["value"],
+        "per": [1],
         "rows": 3
       },
       "basis": "DATA HANDLING (integrates with NOR): Answer questions of sorting process"
@@ -586,12 +499,7 @@
       "templateKey": "calendar",
       "type": "multiple_choice",
       "params": {
-        "asks": [
-          "dayAfter",
-          "dayBefore",
-          "monthAfter",
-          "monthBefore"
-        ]
+        "asks": ["dayAfter", "dayBefore", "monthAfter", "monthBefore"]
       },
       "basis": "Name and sequence days of week, months of year. Vocabulary: Today is, yesterday was, tomorrow will be"
     },
@@ -609,13 +517,9 @@
       "templateKey": "number-pattern",
       "type": "numeric",
       "params": {
-        "kinds": [
-          "difference"
-        ],
+        "kinds": ["difference"],
         "max": 50,
-        "steps": [
-          1
-        ]
+        "steps": [1]
       },
       "basis": "Copy, extend and describe number sequences in 1s to 50 forwards and backwards"
     },
@@ -643,9 +547,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 20
       },
       "basis": "Count forwards and backwards in 1s, from any number between 1-20"
@@ -655,10 +557,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          5
-        ],
+        "steps": [2, 5],
         "max": 20
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 20"
@@ -670,14 +569,8 @@
       "params": {
         "min": 0,
         "max": 20,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          1,
-          2
-        ]
+        "asks": ["more", "less"],
+        "by": [1, 2]
       },
       "basis": "Counting – integrate with number patterns and mental maths: see the relationship with addition [range 20 from the objective before]"
     },
@@ -707,9 +600,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 30
       },
       "basis": "Count forwards and backwards in 1s, from any number between 1-30"
@@ -719,10 +610,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          5
-        ],
+        "steps": [2, 5],
         "max": 30
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 30"
@@ -732,9 +620,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 40
       },
       "basis": "Count forwards and backwards in 1s, from any number between 1-40"
@@ -744,11 +630,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          5,
-          10
-        ],
+        "steps": [2, 5, 10],
         "max": 40
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 40"
@@ -758,9 +640,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 50
       },
       "basis": "Count forwards and backwards in 1s, from any number between 1-50"
@@ -770,11 +650,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          5,
-          10
-        ],
+        "steps": [2, 5, 10],
         "max": 50
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 50"
@@ -797,11 +673,7 @@
       "params": {
         "min": 0,
         "max": 5,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Compare numbers to 5 say which is more, less: – use relationship between more & less (+, -) – recognition of dot formation 1-5 – position: after, before, between first, last, in the middle"
     },
@@ -822,11 +694,7 @@
       "params": {
         "min": 0,
         "max": 7,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Compare numbers to 7 say which is more, less: – use relationship between more and less (+, -) – recognition of dot formation 1-7 – position: after, before, between first, last, in the middle, use number line"
     },
@@ -858,11 +726,7 @@
       "params": {
         "min": 0,
         "max": 9,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Compare numbers to 9 say which is more, less: – use relationship between more & less (+, -) – recognition of dot formation 1-9 – position: after, before, between, first, last, in the middle, use number line"
     },
@@ -894,11 +758,7 @@
       "params": {
         "min": 0,
         "max": 10,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Compare numbers to 10 say which is more, less: – use relationship between more & less (+, -) – recognition of dot formation 1-10 – position: after, before, between, first, last, in the middle, left, right, use number line"
     },
@@ -919,11 +779,7 @@
       "params": {
         "min": 0,
         "max": 10,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Compare numbers to 10 say which is more, less – use relationship between more & less (+, -) – recognition of dot formation 1-10 – position: after, before, between, to the left, to the right of, use number line"
     },
@@ -954,9 +810,7 @@
       "params": {
         "min": 0,
         "max": 50,
-        "direction": [
-          "toNumber"
-        ]
+        "direction": ["toNumber"]
       },
       "basis": "Recognise, identify, read number symbols from 1-50"
     },
@@ -967,10 +821,7 @@
       "params": {
         "min": 0,
         "max": 10,
-        "direction": [
-          "toWords",
-          "toNumber"
-        ]
+        "direction": ["toWords", "toNumber"]
       },
       "basis": "Write number symbols and number names to 10"
     },
@@ -1072,13 +923,8 @@
       "params": {
         "min": 0,
         "max": 10,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          1
-        ]
+        "asks": ["more", "less"],
+        "by": [1]
       },
       "basis": "Describe and compare numbers: – more than, less than (1 more, 1 less) [range 10 from the topic heading]"
     },
@@ -1110,11 +956,7 @@
       "params": {
         "min": 0,
         "max": 10,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Order numbers: – before, after, between/ in the middle – use the number line 1-10 [range 10 from the topic heading]"
     },
@@ -1125,13 +967,8 @@
       "params": {
         "min": 0,
         "max": 10,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          2
-        ]
+        "asks": ["more", "less"],
+        "by": [2]
       },
       "basis": "Describe and compare numbers: – greater than, smaller than – more than, less than (2 more, 2 less) – is equal to [range 10 from the topic heading]"
     },
@@ -1163,11 +1000,7 @@
       "params": {
         "min": 0,
         "max": 10,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Order numbers: – before, after, between, in the middle – use the number line [range 10 from the topic heading]"
     },
@@ -1178,13 +1011,8 @@
       "params": {
         "min": 0,
         "max": 10,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          2
-        ]
+        "asks": ["more", "less"],
+        "by": [2]
       },
       "basis": "Describe and compare numbers: – 2 more, 2 less than [range 10 from the topic heading]"
     },
@@ -1216,11 +1044,7 @@
       "params": {
         "min": 0,
         "max": 10,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Order numbers: – before, after, in the middle – use the number line – ascending, descending order [range 10 from the topic heading]"
     },
@@ -1231,14 +1055,8 @@
       "params": {
         "min": 0,
         "max": 10,
-        "asks": [
-          "more",
-          "less"
-        ],
-        "by": [
-          1,
-          2
-        ]
+        "asks": ["more", "less"],
+        "by": [1, 2]
       },
       "basis": "Compare numbers- which is more, less: – 1, 2 more, 1, 2 less [range 10 from the topic heading]"
     },
@@ -1259,10 +1077,7 @@
       "params": {
         "min": 0,
         "max": 10,
-        "direction": [
-          "toWords",
-          "toNumber"
-        ]
+        "direction": ["toWords", "toNumber"]
       },
       "basis": "Identify, read, write numbers, symbols and number names: – on the number line, (1st-10th) [range 10 from the topic heading]"
     },
@@ -1273,11 +1088,7 @@
       "params": {
         "min": 0,
         "max": 10,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Describe, compare numbers – before, after, in the middle [range 10 from the topic heading]"
     },
@@ -1296,11 +1107,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+",
-          "−",
-          "÷"
-        ],
+        "ops": ["+", "−", "÷"],
         "max": 20,
         "factorMax": 5
       },
@@ -1331,12 +1138,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+",
-          "−",
-          "×",
-          "÷"
-        ],
+        "ops": ["+", "−", "×", "÷"],
         "max": 20,
         "factorMax": 5
       },
@@ -1348,10 +1150,7 @@
       "type": "numeric",
       "params": {
         "max": 6,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Addition and subtraction up to 6 (+, -, =, □)"
     },
@@ -1360,9 +1159,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 5
       },
       "basis": "Context-free calculations to 10: Practise number bonds up to 5"
@@ -1373,10 +1170,7 @@
       "type": "numeric",
       "params": {
         "max": 7,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Addition and subtraction up to 7 (+, -, =, □)"
     },
@@ -1385,9 +1179,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 6
       },
       "basis": "Context-free calculations to 10: Practise number bonds up to 6"
@@ -1398,10 +1190,7 @@
       "type": "numeric",
       "params": {
         "max": 8,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Addition and subtraction up to 8 (+, -, =, □)"
     },
@@ -1410,9 +1199,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 7
       },
       "basis": "Context-free calculations to 10: Practise number bonds up to 7"
@@ -1423,10 +1210,7 @@
       "type": "numeric",
       "params": {
         "max": 9,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Addition and subtraction up to 9 (+, -, =, □)"
     },
@@ -1436,10 +1220,7 @@
       "type": "numeric",
       "params": {
         "max": 10,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Addition and subtraction up to 10 (+, -, =, □)"
     },
@@ -1475,11 +1256,7 @@
       "templateKey": "name-shape",
       "type": "multiple_choice",
       "params": {
-        "shapes": [
-          "circle",
-          "triangle",
-          "square"
-        ]
+        "shapes": ["circle", "triangle", "square"]
       },
       "basis": "Recognise and name: Circles, triangles, squares"
     },
@@ -1488,12 +1265,8 @@
       "templateKey": "read-pictograph",
       "type": "numeric",
       "params": {
-        "asks": [
-          "value"
-        ],
-        "per": [
-          1
-        ],
+        "asks": ["value"],
+        "per": [1],
         "rows": 3
       },
       "basis": "Answer questions about data in pictograph"
@@ -1503,9 +1276,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 50
       },
       "basis": "Count forwards and backwards in 1s, from any number between 1-50"
@@ -1515,11 +1286,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          5,
-          10
-        ],
+        "steps": [2, 5, 10],
         "max": 50
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 50 – see the relationship with addition – emphasise more than – ascending order"
@@ -1529,9 +1296,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 60
       },
       "basis": "Count forwards and backwards in 1s, from any number between 1-60"
@@ -1541,11 +1306,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          5,
-          10
-        ],
+        "steps": [2, 5, 10],
         "max": 60
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 60 – see the relationship with addition – emphasise more than – ascending order"
@@ -1555,9 +1316,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 70
       },
       "basis": "Count forwards and backwards in 1s, from any number between 1-70"
@@ -1567,11 +1326,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          5,
-          10
-        ],
+        "steps": [2, 5, 10],
         "max": 70
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 70 – see the relationship with addition – emphasise more than – ascending order"
@@ -1581,9 +1336,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 80
       },
       "basis": "Count forwards and backwards in 1s, from any number between 1-80"
@@ -1593,11 +1346,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          5,
-          10
-        ],
+        "steps": [2, 5, 10],
         "max": 80
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 80 – see the relationship with addition – emphasise more than – ascending order"
@@ -1620,11 +1369,7 @@
       "params": {
         "min": 0,
         "max": 10,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Compare numbers to 10 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between first, last, in the middle"
     },
@@ -1643,9 +1388,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 15
       },
       "basis": "Mental maths number range 15: Rapid recall of number bonds [range 15 from the topic heading]"
@@ -1656,10 +1399,7 @@
       "type": "numeric",
       "params": {
         "max": 5,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Practise addition and subtraction facts to 5"
     },
@@ -1681,11 +1421,7 @@
       "params": {
         "min": 0,
         "max": 12,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Compare numbers to 12 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between first, last, in the middle, use number line"
     },
@@ -1717,11 +1453,7 @@
       "params": {
         "min": 0,
         "max": 15,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Compare numbers to 15 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between, first, last, in the middle, use number line"
     },
@@ -1740,9 +1472,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 5
       },
       "basis": "Mental maths number range 15: Rapid recall of number bonds to 5"
@@ -1765,11 +1495,7 @@
       "params": {
         "min": 0,
         "max": 15,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Compare numbers to 15 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between, first, last, in the middle, left, right, use number line"
     },
@@ -1790,11 +1516,7 @@
       "params": {
         "min": 0,
         "max": 15,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Compare numbers to 15 say which is more, less: – use relationship between more and less (+, -) – position: after, before, between, to the left, to the right of…, use number line"
     },
@@ -1825,9 +1547,7 @@
       "params": {
         "min": 0,
         "max": 80,
-        "direction": [
-          "toNumber"
-        ]
+        "direction": ["toNumber"]
       },
       "basis": "Recognise, identify, read number symbols from 1-80"
     },
@@ -1838,10 +1558,7 @@
       "params": {
         "min": 0,
         "max": 15,
-        "direction": [
-          "toWords",
-          "toNumber"
-        ]
+        "direction": ["toWords", "toNumber"]
       },
       "basis": "Write number symbols and number names to 15"
     },
@@ -1943,11 +1660,7 @@
       "params": {
         "min": 0,
         "max": 15,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Describe and order numbers: – smallest to greatest and greatest to smallest – before, after, in the middle between [range 15 from the topic heading]"
     },
@@ -1979,11 +1692,7 @@
       "params": {
         "min": 0,
         "max": 15,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Describe and order numbers: – smallest to greatest, greatest to smallest – before, after, in the middle between – use the number line 0-15 [range 15 from the topic heading]"
     },
@@ -2005,11 +1714,7 @@
       "params": {
         "min": 0,
         "max": 15,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Order numbers: – smallest to greatest, greatest to smallest – before, after, in the middle between – use the number line 0-15 [range 15 from the topic heading]"
     },
@@ -2031,11 +1736,7 @@
       "params": {
         "min": 0,
         "max": 15,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Order numbers: – before, after, in the middle – use the number line 0-15 [range 15 from the topic heading]"
     },
@@ -2094,11 +1795,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+",
-          "−",
-          "÷"
-        ],
+        "ops": ["+", "−", "÷"],
         "max": 20,
         "factorMax": 5
       },
@@ -2120,10 +1817,7 @@
       "type": "numeric",
       "params": {
         "max": 10,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Addition and subtraction up to 10 (+, -, =, □)"
     },
@@ -2132,9 +1826,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 7
       },
       "basis": "Context-free calculations to 15: Practise number bonds up to 7"
@@ -2144,9 +1836,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 8
       },
       "basis": "Context-free calculations to 15: Practise number bonds up to 8"
@@ -2157,10 +1847,7 @@
       "type": "numeric",
       "params": {
         "max": 15,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Addition and subtraction up to 15 (+, -, =, □)"
     },
@@ -2169,9 +1856,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 9
       },
       "basis": "Context-free calculations to 15: Practise number bonds up to 9"
@@ -2181,11 +1866,7 @@
       "templateKey": "name-shape",
       "type": "multiple_choice",
       "params": {
-        "shapes": [
-          "circle",
-          "triangle",
-          "square"
-        ]
+        "shapes": ["circle", "triangle", "square"]
       },
       "basis": "Recognise & name: circles, triangles, squares"
     },
@@ -2194,12 +1875,7 @@
       "templateKey": "calendar",
       "type": "multiple_choice",
       "params": {
-        "asks": [
-          "dayAfter",
-          "dayBefore",
-          "monthAfter",
-          "monthBefore"
-        ]
+        "asks": ["dayAfter", "dayBefore", "monthAfter", "monthBefore"]
       },
       "basis": "During whole class teaching time: morning, afternoon, evening; days of the week; a long time, a short time; sequence days of the week; months of the year; place birthdays on the calendar."
     },
@@ -2208,9 +1884,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 80
       },
       "basis": "Count forwards and backwards in 1s, from any number between 1-80: – link to one more, one less (+, -)"
@@ -2220,11 +1894,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          5,
-          10
-        ],
+        "steps": [2, 5, 10],
         "max": 80
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 & 80 – see the relationship with addition – emphasise more than – ascending order"
@@ -2234,9 +1904,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 90
       },
       "basis": "Count forwards and backwards in 1s, from any number between 1-90: – link to one more, one less (+, -)"
@@ -2246,11 +1914,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          5,
-          10
-        ],
+        "steps": [2, 5, 10],
         "max": 90
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 90 – see the relationship with addition – emphasise more than, less than – ascending order"
@@ -2260,11 +1924,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          5,
-          10
-        ],
+        "steps": [2, 5, 10],
         "max": 90
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 & 90 – see the relationship with addition – emphasise more than – ascending order"
@@ -2274,9 +1934,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          1
-        ],
+        "steps": [1],
         "max": 100
       },
       "basis": "Count forwards and backwards in 1s, from any number between 1-100: – link to make one more, one less (+, -)"
@@ -2286,11 +1944,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          5,
-          10
-        ],
+        "steps": [2, 5, 10],
         "max": 100
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 100 – see the relationship with addition – emphasise more than – ascending order"
@@ -2313,11 +1967,7 @@
       "params": {
         "min": 0,
         "max": 16,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Compare numbers to 16 say which is more, less: – use relationship between more, less – position: after, before, between first, last, in the middle"
     },
@@ -2336,9 +1986,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 8
       },
       "basis": "Mental maths number range 20: Rapid recall of number bonds to 8"
@@ -2349,10 +1997,7 @@
       "type": "numeric",
       "params": {
         "max": 8,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Recall addition and subtraction facts to 8"
     },
@@ -2374,11 +2019,7 @@
       "params": {
         "min": 0,
         "max": 17,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Compare numbers to 17 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between first, last, in the middle, use number line"
     },
@@ -2410,11 +2051,7 @@
       "params": {
         "min": 0,
         "max": 18,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Compare numbers to 18 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between, first, last, in the middle, use number line"
     },
@@ -2433,9 +2070,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 9
       },
       "basis": "Mental maths number range 20: Number bonds to 9"
@@ -2446,10 +2081,7 @@
       "type": "numeric",
       "params": {
         "max": 9,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Recall addition and subtraction facts to 9"
     },
@@ -2471,11 +2103,7 @@
       "params": {
         "min": 0,
         "max": 15,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Compare numbers to 15 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between, first, last, in the middle, left, right, use number line"
     },
@@ -2494,9 +2122,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 10
       },
       "basis": "Mental maths number range 20: Number bonds to 10"
@@ -2507,10 +2133,7 @@
       "type": "numeric",
       "params": {
         "max": 10,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Recall addition and subtraction facts to 10"
     },
@@ -2532,11 +2155,7 @@
       "params": {
         "min": 0,
         "max": 15,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Compare numbers to 15 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between, to the left, to the right of…, use number line"
     },
@@ -2555,9 +2174,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 5
       },
       "basis": "Mental maths number range 20: Number bonds to 5"
@@ -2579,9 +2196,7 @@
       "params": {
         "min": 0,
         "max": 100,
-        "direction": [
-          "toNumber"
-        ]
+        "direction": ["toNumber"]
       },
       "basis": "Recognise, identify, read number symbols from 1-100"
     },
@@ -2592,10 +2207,7 @@
       "params": {
         "min": 0,
         "max": 20,
-        "direction": [
-          "toWords",
-          "toNumber"
-        ]
+        "direction": ["toWords", "toNumber"]
       },
       "basis": "Write number symbols and number names to 20"
     },
@@ -2727,11 +2339,7 @@
       "params": {
         "min": 0,
         "max": 20,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Describe and order numbers: – before, after, in the middle between – use number line 0-20 [range 20 from the topic heading]"
     },
@@ -2782,11 +2390,7 @@
       "params": {
         "min": 0,
         "max": 20,
-        "asks": [
-          "after",
-          "before",
-          "between"
-        ]
+        "asks": ["after", "before", "between"]
       },
       "basis": "Describe and order numbers: – smallest to greatest, greatest to smallest – before, after, in the middle between – use number line 0-20 [range 20 from the topic heading]"
     },
@@ -2854,11 +2458,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+",
-          "−",
-          "÷"
-        ],
+        "ops": ["+", "−", "÷"],
         "max": 20,
         "factorMax": 5
       },
@@ -2880,10 +2480,7 @@
       "type": "numeric",
       "params": {
         "max": 16,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Addition and subtraction up to 16 (+, -, =, □)"
     },
@@ -2892,9 +2489,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+"
-        ],
+        "ops": ["+"],
         "max": 8
       },
       "basis": "Context-free calculations to 20: Practise number bonds up to 8"
@@ -2904,16 +2499,9 @@
       "templateKey": "number-pattern",
       "type": "numeric",
       "params": {
-        "kinds": [
-          "difference"
-        ],
+        "kinds": ["difference"],
         "max": 100,
-        "steps": [
-          1,
-          2,
-          5,
-          10
-        ]
+        "steps": [1, 2, 5, 10]
       },
       "basis": "Number patterns are integrated with counting [range 20 from the objective before; steps 1, 2, 5, 10 NOT FROM ATP]"
     }

@@ -259,3 +259,37 @@ test("practice pages need a child to be logged in", async ({ page }) => {
   await page.goto("/kids/practice/00000000-0000-4000-8000-000000000000");
   await expect(page).toHaveURL(/\/kids$/);
 });
+
+test("Grade 1 and Grade 7 children can practise maths (Stage 23)", async ({ page }) => {
+  await signUpConfirmedParent(page, uniqueEmail("grades17"));
+  await addChild(page, "Lwazi", "1", "2580");
+  await addChild(page, "Naomi", "7", "1470");
+  await page.getByRole("button", { name: "Set up this device for my children" }).click();
+  await expect(page).toHaveURL(/\/kids$/);
+
+  for (const [nickname, pin, topic] of [
+    ["Lwazi", "2580", "Context-free calculations to 5"],
+    ["Naomi", "1470", "INTEGERS"],
+  ] as const) {
+    await childLogsIn(page, nickname, pin);
+    await page.getByRole("link", { name: /Mathematics/ }).click();
+    await page.getByRole("link", { name: topic }).first().click();
+    await page.getByRole("button", { name: "Start practice" }).click();
+    await expect(page).toHaveURL(/\/kids\/practice\//);
+    await expect(
+      page.getByText("Prototype - content not yet teacher-reviewed").filter({ visible: true }),
+    ).toBeVisible();
+    const tutor = page.getByRole("dialog", { name: "Let's learn!" });
+    await expect(tutor).toBeVisible();
+    await tutor.getByRole("button", { name: "Close" }).click();
+
+    // Level 1: the child taps one of the answers and is told right or wrong.
+    await expect(visible(page, "Question 1 of 10")).toBeVisible();
+    await expect(page.getByTestId("prompt").filter({ visible: true })).not.toBeEmpty();
+    await page.getByTestId("choices").filter({ visible: true }).getByRole("button").first().click();
+    await expect(page.locator("[data-result]").filter({ visible: true })).toBeVisible();
+
+    await page.goto("/kids/home");
+    await page.getByRole("button", { name: "Log out" }).click();
+  }
+});

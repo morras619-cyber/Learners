@@ -12,7 +12,7 @@ const data = JSON.parse(
 
 /** Every number inside a settings object (to check easier levels never go higher). */
 function biggest(params: unknown): number {
-  return Math.max(...JSON.stringify(params).match(/\d+/g)!.map(Number));
+  return Math.max(0, ...(JSON.stringify(params).match(/\d+/g) ?? []).map(Number)); // 0: no numbers
 }
 
 /** The numbers a child sees in a question. */

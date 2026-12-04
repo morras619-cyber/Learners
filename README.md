@@ -475,6 +475,29 @@ depth: Grade 6 common fractions. The full method and its limits are in
 - Demo: Thabo (Grade 6) has 3 made-up check-ups that show adding fractions as "needs help",
   with the "adds tops and bottoms" mix-up.
 
+## Maths questions for every grade (Stage 23)
+
+Every Grade 1-7 Mathematics objective (1,037 of them) now has exactly one of three things:
+
+- **Practice questions** (882 objectives, 1,008 links): 89 question kinds where the computer
+  makes the numbers and works out the answer (counting, place value, the four operations,
+  fractions, decimals, percentages, integers, exponents, patterns and flow diagrams, time,
+  measurement, money, 2-D shapes and 3-D objects, angles, symmetry, transformations, graphs,
+  mode/median/mean, chance). Grades 1-3 are short and picture-based (dots, bundles of sticks,
+  clocks, shapes, number lines). Pictures are drawn in the page (no image downloads).
+- **"Try this at home"** (113 objectives): things done away from the screen, such as measuring
+  with real scales and jugs, drawing, building models, sorting real things and following
+  directions. They are listed in each file's `activities` (no screen yet: Stage 24).
+- **Still to build** (42 objectives): kinds we do not have yet, for example repeated addition
+  (2 + 2 + 2), copying shape patterns, lengths of time on a 12-hour clock, laws of exponents and
+  similar shapes. They are listed in each file's `later`, with the reason.
+
+The links are data, in `data/curriculum/grade{1..7}_maths_question_templates.json`. Each link
+quotes the objective's ATP wording (`basis`); a choice that is ours, not the ATP's (usually a
+number range), is marked **NOT FROM ATP** for a teacher. Everything is a draft and shows the
+prototype banner. A test (`src/practice/maths/mapping.test.ts`) checks that every objective is
+covered once, and makes questions from every link at all 3 levels, in English and Afrikaans.
+
 ## Before launch (launch items)
 
 - **Delete my account**: on the account page. The parent types their password and ticks a box;
@@ -546,6 +569,9 @@ that is already in the database.
     **done**
 22. Grade 6 fractions check-up: skill map, mix-up detection, evidence rules, next steps for
     the child and an honest report for parents - **done** (first version, to be reviewed)
-23. Next: to be agreed with the founder
+23. Mathematics questions for every grade: every Grades 1-7 objective has practice
+    questions, a "try this at home" activity, or is listed as still to build - **done**
+    (drafts, to be reviewed)
+24. Next: "try this at home" cards and hand-written questions, then the other subjects
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

@@ -17,13 +17,7 @@
       "templateKey": "number-properties",
       "type": "multiple_choice",
       "params": {
-        "laws": [
-          "commutative",
-          "associative",
-          "distributive",
-          "zero",
-          "one"
-        ],
+        "laws": ["commutative", "associative", "distributive", "zero", "one"],
         "max": 999
       },
       "basis": "Revise the following: – Ordering and comparing whole numbers – Properties of operations with whole numbers – Calculations using all operations with whole numbers"
@@ -78,10 +72,7 @@
       "templateKey": "lcm-hcf",
       "type": "numeric",
       "params": {
-        "which": [
-          "lcm",
-          "hcf"
-        ],
+        "which": ["lcm", "hcf"],
         "max": 100
       },
       "basis": "Find the LCM and HCF of whole numbers by inspection or factorisation [numbers up to 100 NOT FROM ATP]"
@@ -91,10 +82,7 @@
       "templateKey": "ratio-rate",
       "type": "numeric",
       "params": {
-        "kinds": [
-          "share",
-          "rate"
-        ],
+        "kinds": ["share", "rate"],
         "max": 1000
       },
       "basis": "Solve problems involving whole numbers, including: – Comparing of two or more quantities of the same kind (ratio) – Comparing two quantities of different kinds (rate) – Sharing in a given ratio where the whole is given"
@@ -104,15 +92,7 @@
       "templateKey": "percent-of",
       "type": "numeric",
       "params": {
-        "percents": [
-          5,
-          10,
-          15,
-          20,
-          25,
-          30,
-          50
-        ],
+        "percents": [5, 10, 15, 20, 25, 30, 50],
         "max": 5000,
         "change": true
       },
@@ -143,24 +123,9 @@
       "templateKey": "add-subtract-fractions",
       "type": "multiple_choice",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12
-        ],
+        "denominators": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "mode": "any",
-        "ops": [
-          "+",
-          "−"
-        ],
+        "ops": ["+", "−"],
         "mixed": true
       },
       "basis": "Addition and subtraction of fractions including mixed numbers where one denominator is not a multiple of the other"
@@ -170,15 +135,7 @@
       "templateKey": "multiply-fractions",
       "type": "multiple_choice",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4,
-          5,
-          6,
-          8,
-          10
-        ],
+        "denominators": [2, 3, 4, 5, 6, 8, 10],
         "withWhole": true,
         "withFraction": true
       },
@@ -189,19 +146,7 @@
       "templateKey": "simplify-fraction",
       "type": "multiple_choice",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12
-        ],
+        "denominators": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "maxFactor": 10
       },
       "basis": "Use knowledge of multiples and factors to write fractions in the simplest form before or after calculations"
@@ -211,19 +156,7 @@
       "templateKey": "equivalent-fraction",
       "type": "numeric",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12
-        ],
+        "denominators": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "maxFactor": 12
       },
       "basis": "Use knowledge of equivalent fractions to add and subtract common fractions"
@@ -233,19 +166,8 @@
       "templateKey": "fraction-decimal-percent",
       "type": "multiple_choice",
       "params": {
-        "pairs": [
-          "fp"
-        ],
-        "denominators": [
-          2,
-          4,
-          5,
-          10,
-          20,
-          25,
-          50,
-          100
-        ]
+        "pairs": ["fp"],
+        "denominators": [2, 4, 5, 10, 20, 25, 50, 100]
       },
       "basis": "Calculate the percentage of part of a whole"
     },
@@ -254,13 +176,7 @@
       "templateKey": "percent-of",
       "type": "numeric",
       "params": {
-        "percents": [
-          5,
-          10,
-          20,
-          25,
-          50
-        ],
+        "percents": [5, 10, 20, 25, 50],
         "max": 2000,
         "change": true
       },
@@ -271,19 +187,7 @@
       "templateKey": "fraction-of",
       "type": "numeric",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12
-        ],
+        "denominators": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "max": 1000
       },
       "basis": "Solve problems in contexts involving common fractions and mixed numbers, including grouping and sharing; and finding fractions of whole numbers"
@@ -293,15 +197,7 @@
       "templateKey": "percent-of",
       "type": "numeric",
       "params": {
-        "percents": [
-          10,
-          12,
-          15,
-          20,
-          25,
-          40,
-          75
-        ],
+        "percents": [10, 12, 15, 20, 25, 40, 75],
         "max": 5000,
         "change": true
       },
@@ -332,9 +228,7 @@
       "templateKey": "decimal-calc",
       "type": "multiple_choice",
       "params": {
-        "ops": [
-          "round"
-        ],
+        "ops": ["round"],
         "places": 2,
         "maxWhole": 100
       },
@@ -345,10 +239,7 @@
       "templateKey": "decimal-calc",
       "type": "multiple_choice",
       "params": {
-        "ops": [
-          "+",
-          "−"
-        ],
+        "ops": ["+", "−"],
         "places": 3,
         "maxWhole": 100
       },
@@ -359,10 +250,7 @@
       "templateKey": "decimal-calc",
       "type": "multiple_choice",
       "params": {
-        "ops": [
-          "×whole",
-          "×10"
-        ],
+        "ops": ["×whole", "×10"],
         "places": 3,
         "maxWhole": 50
       },
@@ -373,10 +261,7 @@
       "templateKey": "decimal-calc",
       "type": "multiple_choice",
       "params": {
-        "ops": [
-          "÷whole",
-          "÷10"
-        ],
+        "ops": ["÷whole", "÷10"],
         "places": 3,
         "maxWhole": 50
       },
@@ -387,11 +272,7 @@
       "templateKey": "decimal-calc",
       "type": "multiple_choice",
       "params": {
-        "ops": [
-          "+",
-          "−",
-          "×whole"
-        ],
+        "ops": ["+", "−", "×whole"],
         "places": 2,
         "maxWhole": 100
       },
@@ -402,21 +283,8 @@
       "templateKey": "fraction-decimal-percent",
       "type": "multiple_choice",
       "params": {
-        "pairs": [
-          "fd",
-          "df"
-        ],
-        "denominators": [
-          2,
-          4,
-          5,
-          8,
-          10,
-          20,
-          25,
-          50,
-          100
-        ]
+        "pairs": ["fd", "df"],
+        "denominators": [2, 4, 5, 8, 10, 20, 25, 50, 100]
       },
       "basis": "Recognise equivalence between common fraction and decimal fraction forms of the same number"
     },
@@ -425,24 +293,8 @@
       "templateKey": "fraction-decimal-percent",
       "type": "multiple_choice",
       "params": {
-        "pairs": [
-          "fd",
-          "df",
-          "fp",
-          "pf",
-          "dp",
-          "pd"
-        ],
-        "denominators": [
-          2,
-          4,
-          5,
-          10,
-          20,
-          25,
-          50,
-          100
-        ]
+        "pairs": ["fd", "df", "fp", "pf", "dp", "pd"],
+        "denominators": [2, 4, 5, 10, 20, 25, 50, 100]
       },
       "basis": "Recognise equivalence between common fraction, decimal fraction and percentage forms of the same number"
     },
@@ -451,10 +303,7 @@
       "templateKey": "squares-cubes",
       "type": "numeric",
       "params": {
-        "kinds": [
-          "square",
-          "sqrt"
-        ],
+        "kinds": ["square", "sqrt"],
         "maxBase": 12
       },
       "basis": "Determine squares to at least 12² and their square roots"
@@ -464,10 +313,7 @@
       "templateKey": "squares-cubes",
       "type": "numeric",
       "params": {
-        "kinds": [
-          "cube",
-          "cbrt"
-        ],
+        "kinds": ["cube", "cbrt"],
         "maxBase": 6
       },
       "basis": "Determine cubes to at least 6³ and their cube roots"
@@ -496,12 +342,7 @@
       "templateKey": "squares-cubes",
       "type": "numeric",
       "params": {
-        "kinds": [
-          "square",
-          "cube",
-          "sqrt",
-          "cbrt"
-        ],
+        "kinds": ["square", "cube", "sqrt", "cbrt"],
         "maxBase": 12
       },
       "basis": "Calculations involving all four operations using numbers in exponential form, limited exponents up to 5, and square and cube roots"
@@ -511,9 +352,7 @@
       "templateKey": "integers",
       "type": "multiple_choice",
       "params": {
-        "ops": [
-          "compare"
-        ],
+        "ops": ["compare"],
         "max": 50
       },
       "basis": "INTEGERS: Recognise, order and compare integers"
@@ -523,10 +362,7 @@
       "templateKey": "integers",
       "type": "multiple_choice",
       "params": {
-        "ops": [
-          "+",
-          "−"
-        ],
+        "ops": ["+", "−"],
         "max": 50
       },
       "basis": "INTEGERS: Add and subtract with integers [numbers from −50 to 50 NOT FROM ATP]"
@@ -536,11 +372,7 @@
       "templateKey": "number-pattern",
       "type": "numeric",
       "params": {
-        "kinds": [
-          "difference",
-          "ratio",
-          "growing"
-        ],
+        "kinds": ["difference", "ratio", "growing"],
         "max": 1000
       },
       "basis": "Investigate and extend numeric and geometric patterns looking for relationships between numbers, including patterns: – Represented in physical or diagram form – Not limited to sequences involving a constant – Difference or ratio – Of learner’s own creation – Represented in tables"
@@ -550,11 +382,7 @@
       "templateKey": "geometric-pattern",
       "type": "numeric",
       "params": {
-        "patterns": [
-          "squares",
-          "triangles",
-          "dotSquares"
-        ],
+        "patterns": ["squares", "triangles", "dotSquares"],
         "maxStage": 20
       },
       "basis": "Investigate and extend numeric and geometric patterns looking for relationships between numbers, including patterns: – Represented in physical or diagram form – Not limited to sequences involving a constant – Difference or ratio – Of learner’s own creation – Represented in tables"
@@ -564,11 +392,7 @@
       "templateKey": "flow-diagram",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+",
-          "−",
-          "×"
-        ],
+        "ops": ["+", "−", "×"],
         "max": 100,
         "twoSteps": true
       },
@@ -611,13 +435,7 @@
       "templateKey": "angle-type",
       "type": "multiple_choice",
       "params": {
-        "kinds": [
-          "acute",
-          "right",
-          "obtuse",
-          "straight",
-          "reflex"
-        ],
+        "kinds": ["acute", "right", "obtuse", "straight", "reflex"],
         "showDegrees": true
       },
       "basis": "Accurately use a protractor to measure and classify angles: – < 90° (acute angles) – Right-angles – >90° (obtuse angles) – Straight angles – >180° but less than 360° (reflex angles)"
@@ -627,13 +445,7 @@
       "templateKey": "circle-part",
       "type": "multiple_choice",
       "params": {
-        "parts": [
-          "centre",
-          "radius",
-          "diameter",
-          "circumference",
-          "chord"
-        ]
+        "parts": ["centre", "radius", "diameter", "circumference", "chord"]
       },
       "basis": "CONSTRUCTION OF GEOMETRIC FIGURES: Describe and name parts of a circle"
     },
@@ -642,11 +454,7 @@
       "templateKey": "name-lines",
       "type": "multiple_choice",
       "params": {
-        "lines": [
-          "segment",
-          "ray",
-          "line"
-        ]
+        "lines": ["segment", "ray", "line"]
       },
       "basis": "CONSTRUCTION OF GEOMETRIC FIGURES: Line segment"
     },
@@ -655,11 +463,7 @@
       "templateKey": "name-lines",
       "type": "multiple_choice",
       "params": {
-        "lines": [
-          "ray",
-          "segment",
-          "line"
-        ]
+        "lines": ["ray", "segment", "line"]
       },
       "basis": "CONSTRUCTION OF GEOMETRIC FIGURES: Ray"
     },
@@ -668,11 +472,7 @@
       "templateKey": "name-lines",
       "type": "multiple_choice",
       "params": {
-        "lines": [
-          "line",
-          "ray",
-          "segment"
-        ]
+        "lines": ["line", "ray", "segment"]
       },
       "basis": "CONSTRUCTION OF GEOMETRIC FIGURES: Straight line"
     },
@@ -681,10 +481,7 @@
       "templateKey": "name-lines",
       "type": "multiple_choice",
       "params": {
-        "lines": [
-          "parallel",
-          "perpendicular"
-        ]
+        "lines": ["parallel", "perpendicular"]
       },
       "basis": "CONSTRUCTION OF GEOMETRIC FIGURES: Parallel lines"
     },
@@ -693,10 +490,7 @@
       "templateKey": "name-lines",
       "type": "multiple_choice",
       "params": {
-        "lines": [
-          "perpendicular",
-          "parallel"
-        ]
+        "lines": ["perpendicular", "parallel"]
       },
       "basis": "CONSTRUCTION OF GEOMETRIC FIGURES: Perpendicular lines"
     },
@@ -705,10 +499,7 @@
       "templateKey": "triangle-type",
       "type": "multiple_choice",
       "params": {
-        "by": [
-          "sides",
-          "angles"
-        ]
+        "by": ["sides", "angles"]
       },
       "basis": "Describe, sort, name and compare triangles according to their sides and angles, focussing on: – Equilateral triangles – Isosceles triangles – Right-angled triangles"
     },
@@ -717,14 +508,7 @@
       "templateKey": "name-shape",
       "type": "multiple_choice",
       "params": {
-        "shapes": [
-          "square",
-          "rectangle",
-          "parallelogram",
-          "rhombus",
-          "kite",
-          "trapezium"
-        ]
+        "shapes": ["square", "rectangle", "parallelogram", "rhombus", "kite", "trapezium"]
       },
       "basis": "Describe, sort, name and compare quadrilaterals in terms of: – Length of sides – Parallel and perpendicular sides – Size of angles (right angles or not)"
     },
@@ -733,11 +517,7 @@
       "templateKey": "unknown-angle",
       "type": "numeric",
       "params": {
-        "kinds": [
-          "triangle",
-          "straight",
-          "point"
-        ]
+        "kinds": ["triangle", "straight", "point"]
       },
       "basis": "Solve simple geometric problems involving unknown sides and angles in triangles and quadrilaterals, using known properties"
     },
@@ -774,11 +554,7 @@
       "templateKey": "enlargement",
       "type": "numeric",
       "params": {
-        "factors": [
-          2,
-          3,
-          4
-        ],
+        "factors": [2, 3, 4],
         "reduce": true
       },
       "basis": "Draw enlargements and reductions of geometric figures on squared paper and compare them in terms of shape and size [scale factors 2-4 NOT FROM ATP]"
@@ -788,13 +564,7 @@
       "templateKey": "perimeter",
       "type": "numeric",
       "params": {
-        "shapes": [
-          "square",
-          "rectangle",
-          "triangle",
-          "pentagon",
-          "hexagon"
-        ],
+        "shapes": ["square", "rectangle", "triangle", "pentagon", "hexagon"],
         "max": 100
       },
       "basis": "Calculate the perimeter of regular and irregular polygons"
@@ -804,11 +574,7 @@
       "templateKey": "area-formula",
       "type": "numeric",
       "params": {
-        "shapes": [
-          "square",
-          "rectangle",
-          "triangle"
-        ],
+        "shapes": ["square", "rectangle", "triangle"],
         "max": 50
       },
       "basis": "Use appropriate formulae to calculate perimeter and area of: – Squares – Rectangles – Triangles [sides up to 50 cm NOT FROM ATP]"
@@ -818,11 +584,7 @@
       "templateKey": "area-formula",
       "type": "numeric",
       "params": {
-        "shapes": [
-          "square",
-          "rectangle",
-          "triangle"
-        ],
+        "shapes": ["square", "rectangle", "triangle"],
         "max": 30
       },
       "basis": "Solve problems involving perimeter and area of polygons"
@@ -832,10 +594,7 @@
       "templateKey": "perimeter",
       "type": "numeric",
       "params": {
-        "shapes": [
-          "square",
-          "rectangle"
-        ],
+        "shapes": ["square", "rectangle"],
         "max": 50
       },
       "basis": "Solve problems involving perimeter and area of polygons"
@@ -883,11 +642,7 @@
       "templateKey": "tally",
       "type": "numeric",
       "params": {
-        "asks": [
-          "value",
-          "difference",
-          "total"
-        ],
+        "asks": ["value", "difference", "total"],
         "max": 40,
         "rows": 5
       },
@@ -898,11 +653,7 @@
       "templateKey": "data-summary",
       "type": "numeric",
       "params": {
-        "stats": [
-          "mean",
-          "median",
-          "mode"
-        ],
+        "stats": ["mean", "median", "mode"],
         "max": 100,
         "count": 7
       },
@@ -913,9 +664,7 @@
       "templateKey": "data-summary",
       "type": "numeric",
       "params": {
-        "stats": [
-          "range"
-        ],
+        "stats": ["range"],
         "max": 100,
         "count": 9
       },
@@ -926,11 +675,7 @@
       "templateKey": "read-bar-graph",
       "type": "numeric",
       "params": {
-        "asks": [
-          "value",
-          "difference",
-          "total"
-        ],
+        "asks": ["value", "difference", "total"],
         "max": 500,
         "bars": 6
       },
@@ -941,11 +686,7 @@
       "templateKey": "read-bar-graph",
       "type": "numeric",
       "params": {
-        "asks": [
-          "value",
-          "difference",
-          "total"
-        ],
+        "asks": ["value", "difference", "total"],
         "max": 1000,
         "bars": 6
       },
@@ -956,15 +697,7 @@
       "templateKey": "pie-chart",
       "type": "numeric",
       "params": {
-        "parts": [
-          2,
-          3,
-          4,
-          5,
-          6,
-          8,
-          10
-        ],
+        "parts": [2, 3, 4, 5, 6, 8, 10],
         "maxTotal": 1000
       },
       "basis": "Critically read and interpret data represented in: – Words – Bar graphs – Double bar graphs – Pie charts – Histograms"
@@ -974,12 +707,7 @@
       "templateKey": "data-summary",
       "type": "numeric",
       "params": {
-        "stats": [
-          "mean",
-          "median",
-          "mode",
-          "range"
-        ],
+        "stats": ["mean", "median", "mode", "range"],
         "max": 100,
         "count": 9
       },

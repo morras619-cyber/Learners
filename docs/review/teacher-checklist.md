@@ -207,3 +207,18 @@ Mathematics, then "Common fractions".
     way you would teach it?
 18. **Mixed numbers.** Our questions only use the same bottom number. Does Grade 6 also need
     different bottom numbers?
+
+## 7. Maths questions for every grade (open questions 42-47)
+
+Files: `data/curriculum/grade{1..7}_maths_question_templates.json`. Each grade has three lists:
+`questions` (objective, question kind, settings, and the ATP wording it follows), `activities`
+(done at home) and `later` (still to build). The easiest way to see the questions is to log in
+as a child of that grade on the demo link and practise each topic.
+
+19. **Kind.** For each objective: does the question kind practise what the objective says?
+20. **Ranges.** Settings marked "NOT FROM ATP" are our choices. Keep or change?
+21. **At home or on screen.** Should any "try this at home" objective have questions on screen
+    instead, or the other way round?
+22. **Grades 1-3.** Are the questions short and simple enough for children who read little?
+    Are the pictures (dots, bundles of sticks, clocks, shapes) clear?
+23. **Grade 7 'Extend to thousandths'.** What does it mean (open question 43)?

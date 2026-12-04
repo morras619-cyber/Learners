@@ -16,7 +16,8 @@ const data = JSON.parse(
 const NUM = String.raw`\d{1,3}(?:\u00a0\d{3})*`; // numbers use a non-breaking space
 const OP = "[+−×÷]";
 const EQUATION = new RegExp(
-  String.raw`(?<![\d/])(${NUM}(?: ${OP} ${NUM})+) = (${NUM})(?![\d/])`,
+  // The right side must be a plain number: "3 × 25 = 25 × 3" (a law) is not a sum to check.
+  String.raw`(?<![\d/(])(${NUM}(?: ${OP} ${NUM})+) = (${NUM})(?![\d/]| ${OP})`,
   "g",
 );
 const num = (s: string) => Number(s.replace(/\u00a0/g, ""));

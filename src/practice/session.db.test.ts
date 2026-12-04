@@ -91,13 +91,24 @@ beforeAll(async () => {
   await resetDb(db);
   await seedCurriculum(db);
   multiplicationId = (await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } })).id;
-  timeId = (await db.topic.findFirstOrThrow({ where: { code: "G4-T4-01" } })).id;
+  // Transformations: every objective is done away from the screen, so no questions.
+  timeId = (await db.topic.findFirstOrThrow({ where: { code: "G4-T3-05" } })).id;
+  // The level and mastery tests need a topic where every answer lands on one objective:
+  // retire every other Grade 4 fractions question in this test database (retired questions
+  // are never practised; re-running the import leaves their status alone).
+  await db.question.updateMany({
+    where: { objective: { topic: { code: "G4-T3-02" } }, templateKey: { not: "add-fractions" } },
+    data: { status: "retired" },
+  });
 });
 beforeEach(async () => {
   await db.learnerProfile.deleteMany(); // cascades to sessions, attempts, mastery, XP
   await db.topic.updateMany({ data: { status: "draft" } });
   await db.objective.updateMany({ data: { status: "draft" } });
-  await db.question.updateMany({ data: { status: "draft" } });
+  await db.question.updateMany({
+    where: { status: { not: "retired" } },
+    data: { status: "draft" },
+  });
 });
 afterAll(() => db.$disconnect());
 
@@ -115,7 +126,7 @@ describe("starting practice", () => {
     for (const it of items as unknown as { objectiveId: string }[]) {
       expect(ids.has(it.objectiveId)).toBe(true);
     }
-    expect(await db.question.count({ where: { status: { not: "draft" } } })).toBe(0);
+    expect(await db.question.count({ where: { status: { notIn: ["draft", "retired"] } } })).toBe(0);
     expect((await practiceView(db, child.id, id!))!.showsDraft).toBe(true);
   });
 
@@ -422,8 +433,8 @@ describe("practising in Afrikaans", () => {
     const prompts = (await storedItems(id)).flatMap((it) =>
       (it.variants ?? []).map((v) => v.prompt ?? ""),
     );
-    // Multiplication questions are sums ("6 × 7 = □") or worded in Afrikaans.
-    for (const p of prompts) expect(p).toMatch(/= □$|Watter getal/);
+    // Multiplication questions are sums ("6 × 7 = □") or worded in Afrikaans (stories too).
+    for (const p of prompts) expect(p).toMatch(/= □$|Watter getal|Hoeveel/);
     expect(prompts.join(" ")).not.toMatch(/Which number/);
     expect(view.current).not.toBeNull();
 
@@ -434,7 +445,7 @@ describe("practising in Afrikaans", () => {
     });
     if (!r.ok) throw new Error("answer failed");
     expect(r.tutor!.map((s) => s.say).join(" ")).toMatch(
-      /Kontroleer|beteken|Slim truuk|Breek|Veelvoude|Kan /,
+      /Kontroleer|beteken|Slim truuk|Breek|Veelvoude|Kan |Tel in|Skryf dit|Een kos|dus maal|dus deel/,
     );
     expect(r.workedStep).not.toMatch(/\b(Check|Break|Add)\b/);
 

@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { MORE_TEMPLATES } from "@/practice/maths";
 import { describe, expect, it } from "vitest";
 import { AVATAR_KEYS } from "@/lib/avatars";
 import { BACKGROUNDS, HATS } from "@/lib/outfits";
@@ -51,13 +52,16 @@ describe("Afrikaans questions", () => {
         for (let seed = 1; seed <= 40; seed++) {
           const e = questionAtLevel(q.templateKey, q.params, level, seededRng(seed), en);
           const a = questionAtLevel(q.templateKey, q.params, level, seededRng(seed), af);
-          // The language never changes which numbers are chosen.
-          expect(a.facts).toEqual(e.facts);
+          // The language never changes which numbers are chosen. (Stage 23 templates keep
+          // their tutor's words in the facts and some answers are words, such as day names:
+          // their numbers are compared in src/practice/maths/maths.test.ts.)
+          const stage23 = q.templateKey in MORE_TEMPLATES;
+          if (!stage23) expect(a.facts).toEqual(e.facts);
           expect(a.type).toBe(e.type);
           if (a.type === "numeric" && e.type === "numeric") expect(a.answer).toBe(e.answer);
           if (a.type === "multiple_choice") {
             expect(a.choices).toContain(a.answer);
-            if (q.templateKey !== "odd-even") expect(a.answer).toBe(e.answer);
+            if (!stage23 && q.templateKey !== "odd-even") expect(a.answer).toBe(e.answer);
           }
           expect(a.prompt, a.prompt).not.toMatch(ENGLISH);
           expect(a.workedStep, a.workedStep).not.toMatch(ENGLISH);

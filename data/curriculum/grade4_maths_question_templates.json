@@ -7,15 +7,7 @@
       "templateKey": "count-on",
       "type": "numeric",
       "params": {
-        "steps": [
-          2,
-          3,
-          5,
-          10,
-          25,
-          50,
-          100
-        ],
+        "steps": [2, 3, 5, 10, 25, 50, 100],
         "max": 10000
       },
       "basis": "Count forwards and backwards in 2s, 3s, 5s, 10s, 25s, 50s, 100s between 0 and at least 10 000"
@@ -55,11 +47,7 @@
       "templateKey": "round-off",
       "type": "numeric",
       "params": {
-        "to": [
-          10,
-          100,
-          1000
-        ],
+        "to": [10, 100, 1000],
         "min": 1000,
         "max": 9999
       },
@@ -221,14 +209,7 @@
       "templateKey": "add-fractions",
       "type": "multiple_choice",
       "params": {
-        "denominators": [
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ]
+        "denominators": [3, 4, 5, 6, 7, 8]
       },
       "basis": "Addition of common fractions with same denominators. Denominators from G4-T3-02-01 (thirds to eighths; halves left out because two halves cannot add to less than 1). NOT FROM ATP: answers kept below 1."
     },
@@ -237,12 +218,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+",
-          "−",
-          "×",
-          "÷"
-        ],
+        "ops": ["+", "−", "×", "÷"],
         "max": 9999,
         "factorMax": 10
       },
@@ -253,12 +229,7 @@
       "templateKey": "missing-number",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+",
-          "−",
-          "×",
-          "÷"
-        ],
+        "ops": ["+", "−", "×", "÷"],
         "max": 100
       },
       "basis": "Solve and complete number sentences by: – Inspection – Trial and improvement – Checking the solution by substitution [numbers up to 100 NOT FROM ATP]"
@@ -268,11 +239,7 @@
       "templateKey": "number-properties",
       "type": "multiple_choice",
       "params": {
-        "laws": [
-          "commutative",
-          "associative",
-          "distributive"
-        ],
+        "laws": ["commutative", "associative", "distributive"],
         "max": 99
       },
       "basis": "Recognize and use the commutative, associative and distributive properties of operations with whole numbers [numbers up to 99 NOT FROM ATP]"
@@ -283,10 +250,7 @@
       "type": "numeric",
       "params": {
         "max": 9999,
-        "ops": [
-          "+",
-          "−"
-        ]
+        "ops": ["+", "−"]
       },
       "basis": "Use any two techniques to perform and check written and mental calculations of whole numbers including: – Estimation – Building up and breaking down numbers – Using a number line – Rounding off and compensating – Using addition and subtraction as inverse operations [4-digit numbers, as in T1-03-01]"
     },
@@ -295,10 +259,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+",
-          "−"
-        ],
+        "ops": ["+", "−"],
         "max": 9999,
         "money": true
       },
@@ -309,15 +270,8 @@
       "templateKey": "measure-story",
       "type": "numeric",
       "params": {
-        "kinds": [
-          "length",
-          "mass",
-          "capacity"
-        ],
-        "ops": [
-          "+",
-          "−"
-        ],
+        "kinds": ["length", "mass", "capacity"],
+        "ops": ["+", "−"],
         "max": 9999
       },
       "basis": "Solve problems involving whole numbers, including the following: – Financial contexts – Measurement contexts"
@@ -327,18 +281,7 @@
       "templateKey": "times-table",
       "type": "numeric",
       "params": {
-        "tables": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10
-        ],
+        "tables": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
         "upTo": 10,
         "divide": false
       },
@@ -349,17 +292,7 @@
       "templateKey": "times-table",
       "type": "numeric",
       "params": {
-        "tables": [
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10
-        ],
+        "tables": [2, 3, 4, 5, 6, 7, 8, 9, 10],
         "upTo": 10,
         "divide": true
       },
@@ -370,10 +303,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "×",
-          "÷"
-        ],
+        "ops": ["×", "÷"],
         "max": 1000,
         "factorMax": 10,
         "money": true
@@ -385,9 +315,7 @@
       "templateKey": "ratio-rate",
       "type": "numeric",
       "params": {
-        "kinds": [
-          "rate"
-        ],
+        "kinds": ["rate"],
         "max": 100
       },
       "basis": "Solve problems involving whole numbers, including: – Financial contexts – Measurement contexts – Comparing two or more quantities of the same kind (ratio) – Comparing two quantities of different kinds (rate) [amounts up to R100 NOT FROM ATP]"
@@ -401,16 +329,7 @@
           "min": 10,
           "max": 99
         },
-        "divisors": [
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9
-        ]
+        "divisors": [2, 3, 4, 5, 6, 7, 8, 9]
       },
       "basis": "Use any two of the range of techniques to perform and check written and mental calculations with whole numbers including: – Estimation – Building up and breaking down numbers – Using multiplication and division as inverse operations"
     },
@@ -419,10 +338,7 @@
       "templateKey": "word-problem",
       "type": "numeric",
       "params": {
-        "ops": [
-          "×",
-          "÷"
-        ],
+        "ops": ["×", "÷"],
         "max": 999,
         "factorMax": 9,
         "money": false
@@ -434,9 +350,7 @@
       "templateKey": "ratio-rate",
       "type": "numeric",
       "params": {
-        "kinds": [
-          "rate"
-        ],
+        "kinds": ["rate"],
         "max": 100
       },
       "basis": "Solve problems in contexts involving whole numbers, including: – Financial contexts – Measurement contexts – Comparing two or more quantities of the same kind (ratio) – Comparing two quantities of different kinds (rate) – Grouping and equal sharing with remainders [amounts up to R100 NOT FROM ATP]"
@@ -446,11 +360,7 @@
       "templateKey": "geometric-pattern",
       "type": "numeric",
       "params": {
-        "patterns": [
-          "squares",
-          "triangles",
-          "dotSquares"
-        ],
+        "patterns": ["squares", "triangles", "dotSquares"],
         "maxStage": 10
       },
       "basis": "Investigate and extend geometric patterns looking for relationships or rules of patterns: – in sequences not limited to a constant difference or ratio – of the learners’ own creation [stage up to 10 NOT FROM ATP]"
@@ -460,10 +370,7 @@
       "templateKey": "flow-diagram",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+",
-          "×"
-        ],
+        "ops": ["+", "×"],
         "max": 100,
         "twoSteps": false
       },
@@ -485,10 +392,7 @@
       "templateKey": "number-pattern",
       "type": "numeric",
       "params": {
-        "kinds": [
-          "difference",
-          "ratio"
-        ],
+        "kinds": ["difference", "ratio"],
         "max": 1000
       },
       "basis": "Investigate and extend numeric patterns looking for relationships or rules of patterns – sequences involving a constant difference or ratio – of learner’s own creation [numbers up to 1000 NOT FROM ATP]"
@@ -498,11 +402,7 @@
       "templateKey": "flow-diagram",
       "type": "numeric",
       "params": {
-        "ops": [
-          "+",
-          "−",
-          "×"
-        ],
+        "ops": ["+", "−", "×"],
         "max": 100,
         "twoSteps": false
       },
@@ -554,12 +454,7 @@
       "templateKey": "name-shape",
       "type": "multiple_choice",
       "params": {
-        "shapes": [
-          "circle",
-          "triangle",
-          "square",
-          "rectangle"
-        ]
+        "shapes": ["circle", "triangle", "square", "rectangle"]
       },
       "basis": "Recognise, visualise and name 2-D shapes in the environment and geometric setting, focusing on circles"
     },
@@ -580,9 +475,7 @@
           "heptagon",
           "circle"
         ],
-        "ask": [
-          "sides"
-        ]
+        "ask": ["sides"]
       },
       "basis": "Describe, sort and compare 2-D shapes in terms of the following: – Straight and curved sides – Number of sides"
     },
@@ -609,12 +502,7 @@
       "templateKey": "name-solid",
       "type": "multiple_choice",
       "params": {
-        "solids": [
-          "rectangularPrism",
-          "sphere",
-          "cylinder",
-          "squarePyramid"
-        ]
+        "solids": ["rectangularPrism", "sphere", "cylinder", "squarePyramid"]
       },
       "basis": "Recognize, visualize and name 3-D objects in the environment and geometric settings, focusing on: – rectangular prisms, – spheres – cylinders – pyramids"
     },
@@ -623,14 +511,8 @@
       "templateKey": "solid-properties",
       "type": "numeric",
       "params": {
-        "solids": [
-          "cube",
-          "rectangularPrism",
-          "squarePyramid"
-        ],
-        "ask": [
-          "faces"
-        ]
+        "solids": ["cube", "rectangularPrism", "squarePyramid"],
+        "ask": ["faces"]
       },
       "basis": "Describe, sort and compare 3-D objects in terms of – shapes of faces – flat and curved surfaces"
     },
@@ -639,19 +521,8 @@
       "templateKey": "compare-fractions",
       "type": "multiple_choice",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "mode": [
-          "unit",
-          "any"
-        ]
+        "denominators": [2, 3, 4, 5, 6, 7, 8],
+        "mode": ["unit", "any"]
       },
       "basis": "Compare and order common fractions with different denominators (halves, thirds, quarters, fifths, sixths, sevenths and eighths)"
     },
@@ -660,15 +531,7 @@
       "templateKey": "name-fraction",
       "type": "multiple_choice",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ]
+        "denominators": [2, 3, 4, 5, 6, 7, 8]
       },
       "basis": "Describe and compare common fractions in diagram form"
     },
@@ -677,15 +540,7 @@
       "templateKey": "fraction-of",
       "type": "numeric",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
+        "denominators": [2, 3, 4, 5, 6, 7, 8],
         "max": 100
       },
       "basis": "Solve problems in contexts involving fractions, including grouping and equal sharing [wholes up to 100 NOT FROM ATP]"
@@ -695,12 +550,7 @@
       "templateKey": "equivalent-fraction",
       "type": "numeric",
       "params": {
-        "denominators": [
-          2,
-          3,
-          4,
-          5
-        ],
+        "denominators": [2, 3, 4, 5],
         "maxFactor": 4
       },
       "basis": "Recognise and use equivalent forms of common fractions (denominators which are multiples of one another) [factor up to 4 NOT FROM ATP]"
@@ -710,10 +560,7 @@
       "templateKey": "tally",
       "type": "numeric",
       "params": {
-        "asks": [
-          "value",
-          "total"
-        ],
+        "asks": ["value", "total"],
         "max": 20,
         "rows": 4
       },
@@ -724,13 +571,8 @@
       "templateKey": "read-pictograph",
       "type": "numeric",
       "params": {
-        "asks": [
-          "value",
-          "difference"
-        ],
-        "per": [
-          1
-        ],
+        "asks": ["value", "difference"],
+        "per": [1],
         "rows": 4
       },
       "basis": "Draw a variety of graphs to display and interpret data including: – pictographs (one-to-one correspondence) data and representation) – bar graphs"
@@ -740,10 +582,7 @@
       "templateKey": "read-bar-graph",
       "type": "numeric",
       "params": {
-        "asks": [
-          "value",
-          "difference"
-        ],
+        "asks": ["value", "difference"],
         "max": 20,
         "bars": 4
       },
@@ -754,10 +593,7 @@
       "templateKey": "pie-chart",
       "type": "numeric",
       "params": {
-        "parts": [
-          2,
-          4
-        ],
+        "parts": [2, 4],
         "maxTotal": 40
       },
       "basis": "Critically read and interpret data represented in – words – pictographs – bar graphs – pie charts [halves and quarters NOT FROM ATP]"
@@ -767,11 +603,7 @@
       "templateKey": "read-bar-graph",
       "type": "numeric",
       "params": {
-        "asks": [
-          "value",
-          "difference",
-          "total"
-        ],
+        "asks": ["value", "difference", "total"],
         "max": 50,
         "bars": 5
       },
@@ -791,9 +623,7 @@
       "templateKey": "compare-measures",
       "type": "multiple_choice",
       "params": {
-        "pairs": [
-          "kg-g"
-        ],
+        "pairs": ["kg-g"],
         "maxBig": 20
       },
       "basis": "Record, compare and order the mass in grams (g) and kilograms (kg); [amounts up to 20 big units NOT FROM ATP]"
@@ -803,15 +633,8 @@
       "templateKey": "measure-story",
       "type": "numeric",
       "params": {
-        "kinds": [
-          "mass"
-        ],
-        "ops": [
-          "+",
-          "−",
-          "×",
-          "÷"
-        ],
+        "kinds": ["mass"],
+        "ops": ["+", "−", "×", "÷"],
         "max": 1000
       },
       "basis": "Solve problems in contexts involving mass [numbers up to 1 000 NOT FROM ATP]"
@@ -821,9 +644,7 @@
       "templateKey": "convert-units",
       "type": "numeric",
       "params": {
-        "pairs": [
-          "kg-g"
-        ],
+        "pairs": ["kg-g"],
         "maxBig": 20,
         "bothWays": true
       },
@@ -834,10 +655,7 @@
       "templateKey": "read-clock",
       "type": "multiple_choice",
       "params": {
-        "kinds": [
-          "five",
-          "minute"
-        ]
+        "kinds": ["five", "minute"]
       },
       "basis": "Read, tell and write time in 12-hour and 24-hour formats on both analogue and digital instruments in the following: – Hours – Minutes – Seconds"
     },
@@ -856,13 +674,7 @@
       "templateKey": "calendar",
       "type": "multiple_choice",
       "params": {
-        "asks": [
-          "dayAfter",
-          "dayBefore",
-          "daysLater",
-          "monthAfter",
-          "monthBefore"
-        ]
+        "asks": ["dayAfter", "dayBefore", "daysLater", "monthAfter", "monthBefore"]
       },
       "basis": "TIME: Reading calendars"
     },
@@ -881,13 +693,7 @@
       "templateKey": "time-units",
       "type": "numeric",
       "params": {
-        "pairs": [
-          "min-s",
-          "h-min",
-          "day-h",
-          "week-day",
-          "year-month"
-        ],
+        "pairs": ["min-s", "h-min", "day-h", "week-day", "year-month"],
         "maxCount": 12
       },
       "basis": "calculation of time intervals where time is given in: – seconds and/or minutes – minutes and/or hours – hours and/or days – days, weeks and/or months – years and/or decades [up to 12 units NOT FROM ATP]"
@@ -897,11 +703,7 @@
       "templateKey": "compare-measures",
       "type": "multiple_choice",
       "params": {
-        "pairs": [
-          "cm-mm",
-          "m-cm",
-          "km-m"
-        ],
+        "pairs": ["cm-mm", "m-cm", "km-m"],
         "maxBig": 20
       },
       "basis": "Record, compare and order lengths of shapes and objects in millimetres (mm) and centimetres (cm), metres (m) and kilometres (km) [amounts up to 20 NOT FROM ATP]"
@@ -911,15 +713,8 @@
       "templateKey": "measure-story",
       "type": "numeric",
       "params": {
-        "kinds": [
-          "length"
-        ],
-        "ops": [
-          "+",
-          "−",
-          "×",
-          "÷"
-        ],
+        "kinds": ["length"],
+        "ops": ["+", "−", "×", "÷"],
         "max": 1000
       },
       "basis": "Solve problems in contexts involving length [numbers up to 1 000 NOT FROM ATP]"
@@ -929,11 +724,7 @@
       "templateKey": "convert-units",
       "type": "numeric",
       "params": {
-        "pairs": [
-          "cm-mm",
-          "m-cm",
-          "km-m"
-        ],
+        "pairs": ["cm-mm", "m-cm", "km-m"],
         "maxBig": 20,
         "bothWays": true
       },
@@ -944,11 +735,7 @@
       "templateKey": "convert-units",
       "type": "numeric",
       "params": {
-        "pairs": [
-          "cm-mm",
-          "m-cm",
-          "km-m"
-        ],
+        "pairs": ["cm-mm", "m-cm", "km-m"],
         "maxBig": 100,
         "bothWays": true
       },
@@ -959,11 +746,7 @@
       "templateKey": "perimeter",
       "type": "numeric",
       "params": {
-        "shapes": [
-          "square",
-          "rectangle",
-          "triangle"
-        ],
+        "shapes": ["square", "rectangle", "triangle"],
         "max": 30
       },
       "basis": "Measure perimeter using rulers or measuring tapes [sides given (measuring with a ruler is practical); up to 30 cm NOT FROM ATP]"
@@ -992,9 +775,7 @@
       "templateKey": "compare-measures",
       "type": "multiple_choice",
       "params": {
-        "pairs": [
-          "l-ml"
-        ],
+        "pairs": ["l-ml"],
         "maxBig": 20
       },
       "basis": "Record, compare and order the capacity and volume of 3D objects in millilitres (ml) and litres (ℓ) [amounts up to 20 big units NOT FROM ATP]"
@@ -1004,15 +785,8 @@
       "templateKey": "measure-story",
       "type": "numeric",
       "params": {
-        "kinds": [
-          "capacity"
-        ],
-        "ops": [
-          "+",
-          "−",
-          "×",
-          "÷"
-        ],
+        "kinds": ["capacity"],
+        "ops": ["+", "−", "×", "÷"],
         "max": 1000
       },
       "basis": "Solve problems in contexts involving capacity/volume [numbers up to 1 000 NOT FROM ATP]"
@@ -1022,9 +796,7 @@
       "templateKey": "convert-units",
       "type": "numeric",
       "params": {
-        "pairs": [
-          "l-ml"
-        ],
+        "pairs": ["l-ml"],
         "maxBig": 20,
         "bothWays": true
       },
