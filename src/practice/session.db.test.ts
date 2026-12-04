@@ -192,10 +192,12 @@ describe("answering", () => {
     expect(r).toMatchObject({ ok: true, correct: true, finished: false });
     if (r.ok) expect(r.workedStep.length).toBeGreaterThan(10);
 
+    // Read the plan again: a right answer can change the level, and so the form, of question 2.
+    const second = (await plan(id))[1];
     const wrong = await submitAnswer(db, child.id, {
       sessionId: id,
       index: 1,
-      answer: answerFor(items[1], false),
+      answer: answerFor(second, false),
     });
     expect(wrong).toMatchObject({ ok: true, correct: false });
 

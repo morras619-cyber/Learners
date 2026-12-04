@@ -34,6 +34,16 @@ Then the admin area lists every Grade 4 topic and its practice questions.
    where the plan seems misprinted or where we had to choose how to copy it. Grades 6 and 7 use
    the 2023/24 plan: is that what schools use in 2026?
 
+5. **Grades 1, 2 and 3** (open question 27): the same checks for
+   `data/curriculum/grade{1,2,3}_maths_2023-24_atp_topic_map.xlsx` (2023/24 plan; no 2026 plan
+   was published). These plans are laid out per week, so each line's "Concept" column lists the
+   weeks it is printed under. Please also check: the weeks we gave to the assessment (SBA) and
+   REMEDIATION / CONSOLIDATION / REVISION boxes (they do not line up with the week columns); the
+   Grade 3 fractions, which we typed by hand as "1/2" because the PDF prints them stacked; and the
+   possible slips in each Flags sheet (11 items each). The "Weekly notes (not imported)" sheet
+   holds previous knowledge, workbook pages and informal assessment word for word: should any of
+   it be shown in the app?
+
 ## 2. Practice questions (open question 7)
 
 Questions come from templates: the computer makes the numbers and works out the answer, so the

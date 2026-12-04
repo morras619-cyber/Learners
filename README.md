@@ -222,6 +222,27 @@ something to see.
   topic yet."
 - New demo child **Thabo** (Grade 6, PIN 3579) to look at it.
 
+## Mathematics Grades 1, 2 and 3 (Stage 13)
+
+- Children in Grades 1, 2 and 3 now see their own grade's Mathematics topics, term by term, with
+  "For grown-ups: what this topic covers" copied word for word from the official DBE plans.
+  Everything is **draft** (yellow banner; the live app shows none of it until a teacher approves).
+- **Which plan:** the **2023/24** ATP for all three grades. The DBE has not published a 2026 plan
+  for Grades 1-3. Every topic cites the 2023/24 document, and each Flags sheet says so.
+- These plans are laid out **per week** (Week 1 and 2 ... Week 9 and 10), not per topic. So:
+  each bold heading row is a topic; a line printed in several weeks is stored once, and its
+  "Concept" lists those weeks; formal assessment (SBA) is one row per term. Previous knowledge,
+  DBE workbook pages and informal assessment are kept word for word in a "Weekly notes (not
+  imported)" sheet for reviewers, but not loaded into the app.
+- How it was copied: a script read the PDF tables, every page was checked by hand against page
+  images, and a script checked that every line appears in the PDF. The only exception: Grade 3
+  fractions are printed stacked (1 over 2), so we typed them as "1/2" by hand (flagged).
+  Each spreadsheet has 11 flags, including possible slips in the plans.
+- Spreadsheets: `data/curriculum/grade{1,2,3}_maths_2023-24_atp_topic_map.xlsx` (built with
+  `npm run curriculum:build-g1-g3-maps` from `scripts/curriculum/g{1,2,3}-*.transcription.ts`).
+- **Not yet:** practice questions, Afrikaans names and a CAPS cross-check for these grades.
+- Demo child **Kabelo** (Grade 2, PIN 2468) now sees Grade 2 topics.
+
 ## Before launch (launch items)
 
 - **Delete my account**: on the account page. The parent types their password and ticks a box;
@@ -259,7 +280,8 @@ family is never created in production.
 
 `data/curriculum/grade4_maths_2026_atp_topic_map.xlsx` is the Grade 4 Mathematics topic map,
 copied word for word from the 2026 ATP (`docs/sources/`). It is **draft** until a teacher has
-checked it. Grades 5, 6 and 7 have their own spreadsheets in the same format (Stage 12).
+checked it. Grades 5, 6 and 7 (Stage 12) and Grades 1, 2 and 3 (Stage 13) have their own
+spreadsheets in the same format.
 Corrections go into the spreadsheet; the import refuses to silently change wording
 that is already in the database.
 
@@ -278,7 +300,8 @@ that is already in the database.
 10. Afrikaans for children (per child) - **done** (Afrikaans parent screens: later)
 11. Afrikaans curriculum names from the official Afrikaans CAPS - **done**
 12. Mathematics Grades 5-7 topic maps from the official ATPs - **done**
-13. Next (agreed order): Mathematics Grades 1-3; then Natural Sciences and Technology, Social
-    Sciences and Life Skills; then English and Afrikaans; then the Grade 7 extra subjects
+13. Mathematics Grades 1-3 topic maps from the official ATPs - **done**
+14. Next (agreed order): Natural Sciences and Technology, Social Sciences and Life Skills; then
+    English and Afrikaans; then the Grade 7 extra subjects
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

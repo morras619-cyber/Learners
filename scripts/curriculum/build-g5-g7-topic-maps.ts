@@ -10,12 +10,12 @@
 import { mkdirSync } from "node:fs";
 import ExcelJS from "exceljs";
 import { styleSheet } from "./build-g4-topic-map";
-import type { Flag, TopicRow } from "./g4-maths-2026-atp.transcription";
+import type { Flag, TopicRow, WeeklyNote } from "./g4-maths-2026-atp.transcription";
 import * as g5 from "./g5-maths-2026-atp.transcription";
 import * as g6 from "./g6-maths-2023-24-atp.transcription";
 import * as g7 from "./g7-maths-2023-24-atp.transcription";
 
-type Map = {
+export type Map = {
   SOURCE: {
     curriculumVersion: string;
     documentName: string;
@@ -28,6 +28,8 @@ type Map = {
   };
   TOPICS: TopicRow[];
   FLAGS: Flag[];
+  /** Foundation Phase only: per-week notes kept for reviewers, not imported. */
+  WEEKLY_NOTES?: WeeklyNote[];
 };
 
 export const MAPS: { output: string; map: Map }[] = [
@@ -36,7 +38,7 @@ export const MAPS: { output: string; map: Map }[] = [
   { output: "data/curriculum/grade7_maths_2023-24_atp_topic_map.xlsx", map: g7 },
 ];
 
-export async function buildWorkbook({ SOURCE, TOPICS, FLAGS }: Map) {
+export async function buildWorkbook({ SOURCE, TOPICS, FLAGS, WEEKLY_NOTES }: Map) {
   const wb = new ExcelJS.Workbook();
   wb.creator = "Learners (draft, not teacher-reviewed)";
 
@@ -164,6 +166,14 @@ export async function buildWorkbook({ SOURCE, TOPICS, FLAGS }: Map) {
   flags.addRow(["#", "Area", "Issue", "Where to look", "Decision (teacher/founder)"]);
   FLAGS.forEach((f, i) => flags.addRow([i + 1, f.area, f.issue, f.where, f.decision ?? ""]));
   styleSheet(flags, [5, 24, 80, 26, 40]);
+
+  if (WEEKLY_NOTES) {
+    // The importer reads sheets by name, so this extra sheet is for reviewers only.
+    const weekly = wb.addWorksheet("Weekly notes (not imported)");
+    weekly.addRow(["Term", "Row in ATP", "Week(s)", "Text (word for word from ATP)", "ATP page"]);
+    for (const n of WEEKLY_NOTES) weekly.addRow([n.term, n.kind, n.weeks, n.text, n.atpPage]);
+    styleSheet(weekly, [6, 30, 30, 70, 8]);
+  }
   return wb;
 }
 

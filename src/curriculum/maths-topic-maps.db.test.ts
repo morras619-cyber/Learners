@@ -1,12 +1,14 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { seedCurriculum, TOPIC_MAPS } from "@/db/seed";
-import { MAPS } from "../../scripts/curriculum/build-g5-g7-topic-maps";
+import { MAPS as FOUNDATION } from "../../scripts/curriculum/build-g1-g3-topic-maps";
+import { MAPS as LATER } from "../../scripts/curriculum/build-g5-g7-topic-maps";
 import { subjectsForGrade, topicForLearner, topicsForSubject } from "./browse";
 import { importTopicMap } from "./import";
 import { readTopicMap } from "./topic-map";
 
 const db = testDb();
+const MAPS = [...FOUNDATION, ...LATER];
 
 beforeAll(async () => {
   await resetDb(db);
@@ -94,8 +96,8 @@ describe.each(MAPS)("$output", ({ output, map }) => {
 });
 
 describe("older plans are clearly labelled", () => {
-  it("Grades 6 and 7 cite the 2023/24 ATP, and their flags say so", async () => {
-    for (const grade of [6, 7]) {
+  it("Grades 1, 2, 3, 6 and 7 cite the 2023/24 ATP, and their flags say so", async () => {
+    for (const grade of [1, 2, 3, 6, 7]) {
       const t = await db.topic.findFirstOrThrow({
         where: { grade: { number: grade } },
         include: { sourceDocument: true },
@@ -104,7 +106,18 @@ describe("older plans are clearly labelled", () => {
       expect(t.sourceDocument.year).toBe(2023);
     }
     const flags = await db.curriculumFlag.findMany({ where: { area: "Older edition in use" } });
-    expect(flags).toHaveLength(2);
+    expect(flags).toHaveLength(5);
+  });
+
+  it("Grade 1-3 weekly notes stay in the spreadsheet only (no prior-knowledge rows imported)", async () => {
+    for (const { map } of FOUNDATION) {
+      expect(map.WEEKLY_NOTES!.length).toBeGreaterThan(0);
+      expect(map.TOPICS.every((t) => t.priorKnowledge.length === 0)).toBe(true);
+    }
+    const prior = await db.priorKnowledge.count({
+      where: { topic: { grade: { number: { in: [1, 2, 3] } } } },
+    });
+    expect(prior).toBe(0);
   });
 
   it("Grade 5 cites its own 2026 ATP", async () => {

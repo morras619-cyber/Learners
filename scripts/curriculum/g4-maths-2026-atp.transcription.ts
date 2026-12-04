@@ -930,6 +930,14 @@ const FOUNDER_ATP_TERMS = "Founder, 3 Dec 2026: follow the 2026 ATP term placeme
 const FOUNDER_LEAVE_OUT = "Founder, 3 Dec 2026: leave out for now; a teacher may revisit.";
 
 export type Flag = { area: string; issue: string; where: string; decision?: string };
+/** Foundation Phase plans print these per week, not per topic: kept word for word, not imported. */
+export type WeeklyNote = {
+  term: number;
+  kind: string;
+  weeks: string;
+  atpPage: number;
+  text: string;
+};
 export const FLAGS: Flag[] = [
   // Term placement: CAPS 2011 vs 2026 ATP
   ...(

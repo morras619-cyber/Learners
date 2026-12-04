@@ -14,6 +14,10 @@ import { hashPassword } from "@/lib/password";
 import { PRIVACY_NOTICE_VERSION, TERMS_VERSION } from "@/legal/versions";
 
 export const TOPIC_MAPS = [
+  // No 2026 plan published for Grades 1-3: the 2023/24 ATP, labelled as such on every topic.
+  "data/curriculum/grade1_maths_2023-24_atp_topic_map.xlsx",
+  "data/curriculum/grade2_maths_2023-24_atp_topic_map.xlsx",
+  "data/curriculum/grade3_maths_2023-24_atp_topic_map.xlsx",
   "data/curriculum/grade4_maths_2026_atp_topic_map.xlsx",
   "data/curriculum/grade5_maths_2026_atp_topic_map.xlsx",
   // No 2026 plan published for these grades: the 2023/24 ATP, labelled as such on every topic.

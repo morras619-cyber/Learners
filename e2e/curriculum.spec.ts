@@ -37,7 +37,7 @@ async function childLogsIn(page: Page, nickname: string, pin: string) {
   await expect(page).toHaveURL(/\/kids\/home$/);
 }
 
-test("a Grade 4 child browses Mathematics topics by term, with the prototype banner", async ({
+test("a Grade 4 child browses Mathematics topics by term, with the prototype banner; a Grade 2 child sees only Grade 2", async ({
   page,
 }) => {
   await signUpConfirmedParent(page, uniqueEmail("browse"));
@@ -55,16 +55,29 @@ test("a Grade 4 child browses Mathematics topics by term, with the prototype ban
   await expect(page.getByText(/ASSESSMENT/)).toHaveCount(0);
   await page.getByRole("link", { name: "WHOLE NUMBERS: MULTIPLICATION" }).first().click();
   await expect(page.getByRole("heading", { name: "WHOLE NUMBERS: MULTIPLICATION" })).toBeVisible();
+  const grade4Topic = page.url();
   await expect(banner(page)).toBeVisible();
   await page.getByText("For grown-ups: what this topic covers").click();
   await expect(page.getByText("Factors of two-digit whole numbers to at least 100")).toBeVisible();
 
-  // Grade 2 has no curriculum loaded yet
+  // A Grade 2 child sees Grade 2 topics (2023/24 plan) and cannot open a Grade 4 topic
   await page.goto("/kids/home");
   await page.getByRole("button", { name: "Log out" }).click();
   await childLogsIn(page, "Naledi", "1357");
-  await expect(page.getByText(/Nothing to practise for your grade yet/)).toBeVisible();
-  await page.goto("/kids/subjects/MATH");
+  await expect(banner(page)).toBeVisible();
+  await page.getByRole("link", { name: /Mathematics/ }).click();
+  await expect(
+    page.getByRole("link", { name: "WHOLE NUMBERS: MULTIPLICATION", exact: true }),
+  ).toHaveCount(0);
+  await page.getByRole("link", { name: "Place value of numbers 11 to 25" }).click();
+  await page.getByText("For grown-ups: what this topic covers").click();
+  await expect(
+    page.getByText(
+      "Decompose two-digit numbers to 15 into multiples of tens and ones (15 as 10 and 5)",
+    ),
+  ).toBeVisible();
+  await expect(page.getByText("No practice questions for this topic yet.")).toBeVisible();
+  await page.goto(grade4Topic);
   await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
 });
 

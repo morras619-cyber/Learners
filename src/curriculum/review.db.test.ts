@@ -103,9 +103,7 @@ describe("what learners see", () => {
   it("children only see their own grade", async () => {
     const t = await multiplication();
     await approve("topic", t.id);
-    expect(
-      (await subjectsForGrade(db, { gradeNumber: 2, allowDraftContent: true })).subjects,
-    ).toEqual([]);
+    expect(await topicForLearner(db, t.id, { gradeNumber: 2, allowDraftContent: true })).toBeNull();
     expect(await topicForLearner(db, t.id, { gradeNumber: 5, allowDraftContent: true })).toBeNull();
   });
 
