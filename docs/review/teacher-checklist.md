@@ -60,6 +60,15 @@ Then the admin area lists every Grade 4 topic and its practice questions.
    clear), whether Week 1 introductions should be shown to children, and each Flags sheet (7-10
    items). Is the 2023/24 plan what schools use in 2026?
 
+8. **Life Skills Grades 4-6** (open question 30), for a Life Skills teacher: the same checks for
+   `data/curriculum/grade{4,5,6}_ls_2023-24_atp_topic_map.xlsx` (2023/24 plans). Personal and
+   Social Wellbeing, Physical Education and Creative Arts are one subject: should Creative Arts
+   be its own subject? Creative Arts topic titles are the weekly lists of CAPS topic names
+   joined with "; ": are they useful to children, or should friendlier names be added? Please
+   check the line breaks inside cells, the Grade 4 Creative Arts Week 9 cells (a stray line is
+   drawn through them in the PDF), and each Flags sheet (14-15 items). Is the 2023/24 plan what
+   schools use in 2026, and is "Basic hygiene principles" still taught?
+
 ## 2. Practice questions (open question 7)
 
 Questions come from templates: the computer makes the numbers and works out the answer, so the

@@ -5,13 +5,14 @@ import { MAPS as FOUNDATION } from "../../scripts/curriculum/build-g1-g3-topic-m
 import { MAPS as LATER } from "../../scripts/curriculum/build-g5-g7-topic-maps";
 import { MAPS as SCIENCE } from "../../scripts/curriculum/build-ns-topic-maps";
 import { MAPS as SOCIAL } from "../../scripts/curriculum/build-ss-topic-maps";
+import { MAPS as LIFE } from "../../scripts/curriculum/build-ls-topic-maps";
 import { subjectsForGrade, topicForLearner, topicsForSubject } from "./browse";
 import { importTopicMap } from "./import";
 import { readTopicMap } from "./topic-map";
 
 const db = testDb();
 /** Every topic map built from a checked transcription (Grade 4 Mathematics has its own tests). */
-const MAPS = [...FOUNDATION, ...LATER, ...SCIENCE, ...SOCIAL];
+const MAPS = [...FOUNDATION, ...LATER, ...SCIENCE, ...SOCIAL, ...LIFE];
 
 beforeAll(async () => {
   await resetDb(db);
@@ -114,8 +115,8 @@ describe("older plans are clearly labelled", () => {
     }
     const flags = await db.curriculumFlag.findMany({ where: { area: "Older edition in use" } });
     // 5 Mathematics maps (Grades 1, 2, 3, 6, 7) + Social Sciences Grades 4-7 (Geography and
-    // History share one plan per grade, and an identical flag is stored once)
-    expect(flags).toHaveLength(5 + 4);
+    // History share one plan per grade, and an identical flag is stored once) + Life Skills 4-6
+    expect(flags).toHaveLength(5 + 4 + 3);
   });
 
   it("Grade 1-3 weekly notes stay in the spreadsheet only (no prior-knowledge rows imported)", async () => {
@@ -155,7 +156,7 @@ describe("Natural Sciences and Technology (Grades 4-6) and Natural Sciences (Gra
 
   it("Grade 4 adds Natural Sciences and Technology; Grade 7 has Natural Sciences instead", async () => {
     const g4 = await subjectsForGrade(db, { gradeNumber: 4, allowDraftContent: true });
-    expect(g4.subjects.map((s) => s.code).sort()).toEqual(["MATH", "NST", "SSG", "SSH"]);
+    expect(g4.subjects.map((s) => s.code).sort()).toEqual(["LS", "MATH", "NST", "SSG", "SSH"]);
     const g7 = await subjectsForGrade(db, { gradeNumber: 7, allowDraftContent: true });
     expect(g7.subjects.map((s) => s.code).sort()).toEqual(["MATH", "NS", "SSG", "SSH"]);
     const g2 = await subjectsForGrade(db, { gradeNumber: 2, allowDraftContent: true });
@@ -219,5 +220,54 @@ describe("Social Sciences (Grades 4-7)", () => {
       text: "Information from pictures",
       sourcePage: 5,
     });
+  });
+});
+
+describe("Life Skills (Grades 4-6)", () => {
+  it("is one subject from the 2023/24 ATP, with both parts of the plan in each term", async () => {
+    const subjects = await db.subject.findMany({ where: { code: "LS" } });
+    expect(subjects.map((s) => s.name)).toEqual(["Life Skills"]);
+    const docs = await db.topic.findMany({
+      where: { subject: { code: "LS" } },
+      select: { sourceDocument: { select: { versionLabel: true, title: true } } },
+      distinct: ["sourceDocumentId"],
+    });
+    expect(docs.map((d) => d.sourceDocument.title).sort()).toEqual([
+      "2023/24 Annual Teaching Plans: Life Skills: Grade 4",
+      "2023/24 Annual Teaching Plans: Life Skills: Grade 5",
+      "2023/24 Annual Teaching Plans: Life Skills: Grade 6",
+    ]);
+    expect(docs.every((d) => d.sourceDocument.versionLabel === "2023/24 ATP")).toBe(true);
+    const g7 = await subjectsForGrade(db, { gradeNumber: 7, allowDraftContent: true });
+    expect(g7.subjects.map((s) => s.code)).not.toContain("LS");
+  });
+
+  it("Grade 4 Term 1 lists the plan's topics in order, without assessment rows", async () => {
+    const list = await topicsForSubject(db, "LS", { gradeNumber: 4, allowDraftContent: true });
+    expect(list!.terms[0].topics.map((t) => t.title)).toEqual([
+      "Development of the self",
+      "PHYSICAL EDUCATION",
+      "Warm up and play; Improvise and create",
+      "Warm up and play; Read, interpret and perform; Appreciate and reflect on",
+      "Create in 2D, family and friends; Visual literacy",
+      "Create in 3D, self and others; Visual literacy",
+    ]);
+  });
+
+  it("week cells keep their weeks and pages; the hygiene line is not imported", async () => {
+    const t = await db.topic.findFirstOrThrow({
+      where: { code: "LS-G4-T3-01" },
+      include: { objectives: { orderBy: { sortOrder: "asc" } } },
+    });
+    expect(t.title).toBe("Social responsibility");
+    expect(t.objectives[3]).toMatchObject({
+      concept: "Week 4: Knowledge of major religions in South Africa > Judaism and Christianity",
+      text: "Significant places, buildings and worship symbols of different religions",
+      sourcePage: 3,
+    });
+    const hygiene = await db.objective.count({
+      where: { topic: { subject: { code: "LS" } }, text: { contains: "Basic hygiene principles" } },
+    });
+    expect(hygiene).toBe(0);
   });
 });

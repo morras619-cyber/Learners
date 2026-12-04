@@ -93,7 +93,7 @@ test("a Grade 4 child browses Mathematics and Natural Sciences topics by term, w
   await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
 });
 
-test("a Grade 6 child sees Grade 6 Mathematics and History topics from the 2023/24 plans, without practice questions yet", async ({
+test("a Grade 6 child sees Grade 6 Mathematics, History and Life Skills topics from the 2023/24 plans, without practice questions yet", async ({
   page,
 }) => {
   await signUpConfirmedParent(page, uniqueEmail("grade6"));
@@ -130,6 +130,17 @@ test("a Grade 6 child sees Grade 6 Mathematics and History topics from the 2023/
   await expect(
     page.getByText("Settlements in the Limpopo Valley before Mapungubwe: K2 and Schroda"),
   ).toBeVisible();
+
+  // Life Skills, 2023/24 plan: Personal and Social Wellbeing, Physical Education and Creative Arts
+  await page.goto("/kids/home");
+  await page.getByRole("link", { name: /Life Skills/ }).click();
+  await expect(page.getByRole("heading", { name: "Term 4" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "PHYSICAL EDUCATION" }).first()).toBeVisible();
+  await expect(page.getByText(/Formal assessment/)).toHaveCount(0);
+  await page.getByRole("link", { name: "Development of the self", exact: true }).first().click();
+  await expect(banner(page)).toBeVisible();
+  await page.getByText("For grown-ups: what this topic covers").click();
+  await expect(page.getByText("Positive self-esteem: Body image")).toBeVisible();
 });
 
 test("subject pages need a child to be logged in", async ({ page }) => {

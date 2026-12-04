@@ -298,6 +298,40 @@ something to see.
   Each has 7-10 flags, including possible slips in the plans.
 - **Not yet:** practice questions, Afrikaans names and a CAPS cross-check.
 
+## Life Skills Grades 4-6 (Stage 16)
+
+- Children in Grades 4-6 now also see **Life Skills**. Each term lists the Personal and Social
+  Wellbeing topics first, then **Physical Education**, then the **Creative Arts** topics, with
+  "For grown-ups" copied word for word. Everything is **draft** (yellow banner; the live app
+  shows none of it until a teacher approves).
+- **Which plan:** the **2023/24** ATP for all three grades (the DBE has not published a 2026
+  Life Skills plan). Every topic cites it, and each Flags sheet says so.
+- The plan has two parts: Personal and Social Wellbeing with Physical Education (pages 1-4, one
+  page per term) and Creative Arts (pages 5-12, two pages per term). Both are in one subject
+  (flagged in case you want Creative Arts on its own). The Physical Education row is one topic
+  per term, titled as the plan prints the row ("PHYSICAL EDUCATION"). In Creative Arts every
+  week has its own list of CAPS topic names; weeks with the same list are one topic, and the
+  names are joined with "; " (for example "Warm up and play; Improvise and create"). These
+  titles repeat across terms; a teacher could give friendlier names later without changing
+  the source wording.
+- As before, each week's cell is one objective (concept = the week and any heading above it).
+  Formal assessment weeks are assessment rows, not topics. "Basic hygiene principles" (printed
+  across every term, apparently a COVID-19 addition), pre-knowledge, resources, informal
+  assessment and test outlines are in a "Weekly notes (not imported)" sheet for reviewers.
+- How it was copied: a script read every grid cell, pages were checked by hand against page
+  images, a script checked that every line appears in the PDF, and another that no text on the
+  pages was left out. Grade 4's Creative Arts pages have a stray line drawn through the Week 9
+  column, which the script reads across. Five words split by the PDF's letter spacing were
+  joined (for example "find h elp" to "find help"); each is listed in the flags.
+- Spreadsheets: `data/curriculum/grade{4,5,6}_ls_2023-24_atp_topic_map.xlsx` (built with
+  `npm run curriculum:build-ls-maps` from `scripts/curriculum/ls-*.transcription.ts`). Each has
+  14-15 flags, including possible slips in the plans.
+- **Grades 1-3 Life Skills are not loaded yet: a decision for you.** The only Foundation Phase
+  Life Skills plans on the DBE website are "revised" COVID-era plans made in November 2020
+  (Grade 2 updated January 2023): they include masks, social distancing and sanitising, and
+  their layout is very irregular. See [open question 30](docs/open-questions.md).
+- **Not yet:** practice questions, Afrikaans names and a CAPS cross-check.
+
 ## Before launch (launch items)
 
 - **Delete my account**: on the account page. The parent types their password and ticks a box;
@@ -336,7 +370,8 @@ family is never created in production.
 `data/curriculum/grade4_maths_2026_atp_topic_map.xlsx` is the Grade 4 Mathematics topic map,
 copied word for word from the 2026 ATP (`docs/sources/`). It is **draft** until a teacher has
 checked it. Grades 5, 6 and 7 (Stage 12), Grades 1, 2 and 3 (Stage 13), Natural Sciences
-(Stage 14) and Social Sciences (Stage 15) have their own spreadsheets in the same format.
+(Stage 14), Social Sciences (Stage 15) and Life Skills (Stage 16) have their own spreadsheets in the
+same format.
 Corrections go into the spreadsheet; the import refuses to silently change wording
 that is already in the database.
 
@@ -358,7 +393,7 @@ that is already in the database.
 13. Mathematics Grades 1-3 topic maps from the official ATPs - **done**
 14. Natural Sciences and Technology Grades 4-6 and Natural Sciences Grade 7 - **done**
 15. Social Sciences (Geography and History) Grades 4-7 - **done**
-16. Next (agreed order): Life Skills Grades 1-6; then English and Afrikaans; then the Grade 7
-    extra subjects
+16. Life Skills Grades 4-6 - **done** (Grades 1-3: waiting for your decision, open question 30)
+17. Next (agreed order): English and Afrikaans; then the Grade 7 extra subjects
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
