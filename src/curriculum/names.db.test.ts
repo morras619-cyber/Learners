@@ -105,7 +105,11 @@ describe("Afrikaans curriculum names", () => {
 describe("what an Afrikaans child sees", () => {
   it("subject and topic names come from the Afrikaans CAPS", async () => {
     const home = await subjectsForGrade(db, G4_AF);
-    expect(home.subjects.map((s) => s.name)).toEqual(["Wiskunde"]);
+    // Natural Sciences and Technology has no official Afrikaans wording loaded yet: English.
+    expect(home.subjects.map((s) => s.name)).toEqual([
+      "Wiskunde",
+      "Natural Sciences and Technology",
+    ]);
     const list = await topicsForSubject(db, "MATH", G4_AF);
     expect(list!.subject.name).toBe("Wiskunde");
     const titles = list!.terms.flatMap((t) => t.topics.map((x) => x.title));
@@ -129,6 +133,7 @@ describe("what an Afrikaans child sees", () => {
   it("an English child still sees the English", async () => {
     expect((await subjectsForGrade(db, G4_EN)).subjects.map((s) => s.name)).toEqual([
       "Mathematics",
+      "Natural Sciences and Technology",
     ]);
     const t = await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } });
     const topic = await topicForLearner(db, t.id, G4_EN);

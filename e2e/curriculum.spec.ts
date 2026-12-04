@@ -37,7 +37,7 @@ async function childLogsIn(page: Page, nickname: string, pin: string) {
   await expect(page).toHaveURL(/\/kids\/home$/);
 }
 
-test("a Grade 4 child browses Mathematics topics by term, with the prototype banner; a Grade 2 child sees only Grade 2", async ({
+test("a Grade 4 child browses Mathematics and Natural Sciences topics by term, with the prototype banner; a Grade 2 child sees only Grade 2", async ({
   page,
 }) => {
   await signUpConfirmedParent(page, uniqueEmail("browse"));
@@ -59,6 +59,18 @@ test("a Grade 4 child browses Mathematics topics by term, with the prototype ban
   await expect(banner(page)).toBeVisible();
   await page.getByText("For grown-ups: what this topic covers").click();
   await expect(page.getByText("Factors of two-digit whole numbers to at least 100")).toBeVisible();
+
+  // Natural Sciences and Technology (2026 ATP): one strand per term
+  await page.goto("/kids/home");
+  await page.getByRole("link", { name: /Natural Sciences and Technology/ }).click();
+  for (const term of [1, 2, 3, 4]) {
+    await expect(page.getByRole("heading", { name: `Term ${term}` })).toBeVisible();
+  }
+  await expect(page.getByText(/SBA|Remediation/)).toHaveCount(0);
+  await page.getByRole("link", { name: "Living and non-living things" }).click();
+  await expect(banner(page)).toBeVisible();
+  await page.getByText("For grown-ups: what this topic covers").click();
+  await expect(page.getByText("there are many different kinds of living things")).toBeVisible();
 
   // A Grade 2 child sees Grade 2 topics (2023/24 plan) and cannot open a Grade 4 topic
   await page.goto("/kids/home");

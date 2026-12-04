@@ -243,6 +243,37 @@ something to see.
 - **Not yet:** practice questions, Afrikaans names and a CAPS cross-check for these grades.
 - Demo child **Kabelo** (Grade 2, PIN 2468) now sees Grade 2 topics.
 
+## Natural Sciences Grades 4-7 (Stage 14)
+
+- Children in Grades 4, 5 and 6 now also see **Natural Sciences and Technology**, and Grade 7
+  children see **Natural Sciences**, term by term, with "For grown-ups: what this topic covers"
+  copied word for word from the official DBE **2026** plans (a 2026 plan exists for all four
+  grades). Everything is **draft** (yellow banner; the live app shows none of it until a teacher
+  approves).
+- These plans have one table per strand (Life and Living; Matter and Materials; Energy and Change;
+  Planet Earth and Beyond) and **do not print term numbers**. We took each strand as one term, in
+  the order printed (flagged for a teacher to confirm). The printed duration (such as
+  "2½ weeks") is kept; hours are not given in these plans.
+- Objectives are the bullets under "Core Concepts, Skills and Values"; the bold sub-heading above
+  them is the concept. "Remediation, revision and consolidation" and the formal assessment (SBA)
+  rows are kept but are not shown to children as topics. Resources, informal assessment and the
+  strand headings are kept in a "Weekly notes (not imported)" sheet for reviewers only.
+- How it was copied: a script read the PDF tables, pages were checked by hand against page images,
+  and a script checked that every topic, concept and objective appears in the PDF. One choice was
+  ours (a Grade 6 line without a bullet became its own objective); it is flagged. Each spreadsheet
+  has 6-8 flags, including footnote stars with no footnotes and a Grade 7 line that stops
+  mid-sentence.
+- **Please decide:** Grade 7 Term 1 "Sexual Reproduction" includes human reproduction, puberty and
+  contraception, exactly as in the plan. Should children see these objectives in the app, or only
+  parents (open question 28)?
+- Spreadsheets: `data/curriculum/grade{4,5,6}_nst_2026_atp_topic_map.xlsx` and
+  `grade7_ns_2026_atp_topic_map.xlsx` (built with `npm run curriculum:build-ns-maps` from
+  `scripts/curriculum/nst-g*-2026-atp.transcription.ts` and `ns-g7-...`).
+- **Not yet:** practice questions, Afrikaans names (an Afrikaans child sees the English subject
+  name for now) and a CAPS cross-check.
+- Demo children **Lindi** and **Anri** (Grade 4) and **Thabo** (Grade 6) now also see Natural
+  Sciences and Technology.
+
 ## Before launch (launch items)
 
 - **Delete my account**: on the account page. The parent types their password and ticks a box;
@@ -280,8 +311,8 @@ family is never created in production.
 
 `data/curriculum/grade4_maths_2026_atp_topic_map.xlsx` is the Grade 4 Mathematics topic map,
 copied word for word from the 2026 ATP (`docs/sources/`). It is **draft** until a teacher has
-checked it. Grades 5, 6 and 7 (Stage 12) and Grades 1, 2 and 3 (Stage 13) have their own
-spreadsheets in the same format.
+checked it. Grades 5, 6 and 7 (Stage 12), Grades 1, 2 and 3 (Stage 13) and Natural Sciences
+(Stage 14) have their own spreadsheets in the same format.
 Corrections go into the spreadsheet; the import refuses to silently change wording
 that is already in the database.
 
@@ -301,7 +332,8 @@ that is already in the database.
 11. Afrikaans curriculum names from the official Afrikaans CAPS - **done**
 12. Mathematics Grades 5-7 topic maps from the official ATPs - **done**
 13. Mathematics Grades 1-3 topic maps from the official ATPs - **done**
-14. Next (agreed order): Natural Sciences and Technology, Social Sciences and Life Skills; then
-    English and Afrikaans; then the Grade 7 extra subjects
+14. Natural Sciences and Technology Grades 4-6 and Natural Sciences Grade 7 - **done**
+15. Next (agreed order): Social Sciences Grades 4-7; then Life Skills Grades 1-6; then English
+    and Afrikaans; then the Grade 7 extra subjects
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

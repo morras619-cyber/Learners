@@ -24,11 +24,13 @@ export type Map = {
     documentFile: string;
     documentUrl: string;
     subject: string;
+    /** Defaults to MATH (the first subject loaded). */
+    subjectCode?: string;
     grade: number;
   };
   TOPICS: TopicRow[];
   FLAGS: Flag[];
-  /** Foundation Phase only: per-week notes kept for reviewers, not imported. */
+  /** Notes kept for reviewers, not imported (per week in Grades 1-3, per topic in NST). */
   WEEKLY_NOTES?: WeeklyNote[];
 };
 
@@ -45,7 +47,7 @@ export async function buildWorkbook({ SOURCE, TOPICS, FLAGS, WEEKLY_NOTES }: Map
   const older = SOURCE.documentVersion !== SOURCE.curriculumVersion;
   const readme = wb.addWorksheet("README");
   [
-    `Grade ${SOURCE.grade} Mathematics topic map - DRAFT, NOT TEACHER-REVIEWED`,
+    `Grade ${SOURCE.grade} ${SOURCE.subject} topic map - DRAFT, NOT TEACHER-REVIEWED`,
     "",
     `Source: ${SOURCE.documentName} (${SOURCE.documentFile})`,
     `Downloaded from: ${SOURCE.documentUrl}`,
@@ -79,7 +81,7 @@ export async function buildWorkbook({ SOURCE, TOPICS, FLAGS, WEEKLY_NOTES }: Map
   (
     [
       ["curriculum_version", SOURCE.curriculumVersion],
-      ["subject_code", "MATH"],
+      ["subject_code", SOURCE.subjectCode ?? "MATH"],
       ["subject_name", SOURCE.subject],
       ["grade", SOURCE.grade],
       ["main_document_title", SOURCE.documentName],
@@ -170,7 +172,13 @@ export async function buildWorkbook({ SOURCE, TOPICS, FLAGS, WEEKLY_NOTES }: Map
   if (WEEKLY_NOTES) {
     // The importer reads sheets by name, so this extra sheet is for reviewers only.
     const weekly = wb.addWorksheet("Weekly notes (not imported)");
-    weekly.addRow(["Term", "Row in ATP", "Week(s)", "Text (word for word from ATP)", "ATP page"]);
+    weekly.addRow([
+      "Term",
+      "Row in ATP",
+      "Week(s) or topic",
+      "Text (word for word from ATP)",
+      "ATP page",
+    ]);
     for (const n of WEEKLY_NOTES) weekly.addRow([n.term, n.kind, n.weeks, n.text, n.atpPage]);
     styleSheet(weekly, [6, 30, 30, 70, 8]);
   }

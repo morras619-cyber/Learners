@@ -57,7 +57,10 @@ describe("what learners see", () => {
 
   it("with drafts switched on, draft content is shown and flagged for the prototype banner", async () => {
     const home = await subjectsForGrade(db, G4_DRAFTS);
-    expect(home.subjects.map((s) => s.name)).toEqual(["Mathematics"]);
+    expect(home.subjects.map((s) => s.name)).toEqual([
+      "Mathematics",
+      "Natural Sciences and Technology",
+    ]);
     expect(home.showsDraft).toBe(true);
     const topics = await topicsForSubject(db, "MATH", G4_DRAFTS);
     expect(topics!.terms.map((t) => t.number)).toEqual([1, 2, 3, 4]);
@@ -68,7 +71,9 @@ describe("what learners see", () => {
     const topics = await topicsForSubject(db, "MATH", G4_DRAFTS);
     const titles = topics!.terms.flatMap((t) => t.topics.map((x) => x.title));
     expect(titles.length).toBe(
-      await db.topic.count({ where: { kind: "topic", grade: { number: 4 } } }),
+      await db.topic.count({
+        where: { kind: "topic", grade: { number: 4 }, subject: { code: "MATH" } },
+      }),
     );
     expect(titles.some((t) => /ASSESSMENT|REVISION/i.test(t))).toBe(false);
   });

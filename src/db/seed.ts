@@ -23,6 +23,11 @@ export const TOPIC_MAPS = [
   // No 2026 plan published for these grades: the 2023/24 ATP, labelled as such on every topic.
   "data/curriculum/grade6_maths_2023-24_atp_topic_map.xlsx",
   "data/curriculum/grade7_maths_2023-24_atp_topic_map.xlsx",
+  // Natural Sciences and Technology (Grades 4-6) and Natural Sciences (Grade 7), 2026 ATP.
+  "data/curriculum/grade4_nst_2026_atp_topic_map.xlsx",
+  "data/curriculum/grade5_nst_2026_atp_topic_map.xlsx",
+  "data/curriculum/grade6_nst_2026_atp_topic_map.xlsx",
+  "data/curriculum/grade7_ns_2026_atp_topic_map.xlsx",
 ];
 /** Official names in other languages (loaded after the topic maps they belong to). */
 export const NAME_FILES = ["data/curriculum/grade4_maths_afrikaans_names.xlsx"];

@@ -44,6 +44,15 @@ Then the admin area lists every Grade 4 topic and its practice questions.
    holds previous knowledge, workbook pages and informal assessment word for word: should any of
    it be shown in the app?
 
+6. **Natural Sciences and Technology Grades 4-6 and Natural Sciences Grade 7** (open question 28),
+   for a Natural Sciences teacher: the same checks for
+   `data/curriculum/grade{4,5,6}_nst_2026_atp_topic_map.xlsx` and
+   `grade7_ns_2026_atp_topic_map.xlsx` (2026 plans). The plans print no term numbers, so each
+   strand (Life and Living, Matter and Materials, Energy and Change, Planet Earth and Beyond) was
+   taken as one term in the order printed: is that right? Each objective is one printed bullet,
+   with sub-points ("– ") kept with it. Please also check each Flags sheet (6-8 items), and say
+   whether Grade 7 human reproduction objectives should be shown to children or only to parents.
+
 ## 2. Practice questions (open question 7)
 
 Questions come from templates: the computer makes the numbers and works out the answer, so the
