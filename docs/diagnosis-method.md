@@ -21,6 +21,11 @@ number, and percentages. Each skill also points to the **earlier-grade skills** 
 (Grades 4-5, also linked to their ATP objectives). We did not invent any curriculum: skills
 only group objectives that are already in the database.
 
+Since Stage 24 a skill can also list skills of the same topic to **learn first** (`learnAfter`
+in the file): adding and subtracting after equivalent fractions, mixed numbers after adding and
+subtracting. A skill waits while the skill it builds on is being worked on. The import refuses a
+learning order that goes round in a circle.
+
 ## The questions
 
 Every skill has questions in four **kinds**:
@@ -75,7 +80,7 @@ every time a page is shown.
 
 ## Next steps
 
-For at most 2 skills (needs help first), the child sees a short list:
+For at most 2 skills (needs help first, then the learning order), the child sees a short list:
 
 1. **Learn it**: a 6-step lesson with pictures (equivalent fractions only, so far).
 2. **Practise with hints**: 6 questions, with a hint and the worked answer after each. This
@@ -87,6 +92,11 @@ For at most 2 skills (needs help first), the child sees a short list:
 Steps open one at a time, and the server checks that a step really is the next one. After a
 retest the parent sees "before practising: x of y right; in the retests after: x of y right".
 If the skill still needs help, a new round starts.
+
+Stage 24 adds the rules for what happens after "show what you learnt" (pass marks, learning it
+another way, going back a step, pausing, the re-check a week later, and when parents see
+numbers). They are written in plain words, with example children, in
+`docs/specs/stage-24-rules.md`.
 
 ## What it cannot do (yet)
 

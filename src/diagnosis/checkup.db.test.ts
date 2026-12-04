@@ -148,6 +148,24 @@ describe("check-up content", () => {
     bad3.misconceptions = bad3.misconceptions.filter((m) => m.code !== "ADDS_TOPS_AND_BOTTOMS");
     expect(() => checkDiagnosticFile(bad3)).toThrow(/not described/);
   });
+
+  it("stores the learning order, and refuses circles or links to other kinds of skill", async () => {
+    const mixed = await db.diagnosticSkill.findFirstOrThrow({
+      where: { code: "FR6-MIXED" },
+      include: { learnAfter: { include: { firstSkill: true } } },
+    });
+    expect(mixed.learnAfter.map((l) => l.firstSkill.code)).toEqual(["FR6-ADDSUB"]);
+    const file = readDiagnosticFile(DIAGNOSTIC_FILES[0]);
+    const circle = structuredClone(file);
+    circle.skills.find((s) => s.code === "FR6-EQUIV")!.learnAfter = ["FR6-MIXED"];
+    expect(() => checkDiagnosticFile(circle)).toThrow(/circle/);
+    const earlier = structuredClone(file);
+    earlier.skills.find((s) => s.code === "FR6-OF")!.learnAfter = ["FR5-OF"];
+    expect(() => checkDiagnosticFile(earlier)).toThrow(/another target skill/);
+    const self = structuredClone(file);
+    self.skills.find((s) => s.code === "FR6-OF")!.learnAfter = ["FR6-OF"];
+    expect(() => checkDiagnosticFile(self)).toThrow(/another target skill/);
+  });
 });
 
 describe("starting a check-up", () => {
@@ -378,6 +396,21 @@ describe("evidence and the parent report", () => {
       { kind: "retest", status: "later" },
     ]);
     expect(d.plans[0].earlierSkillIds).toContain(skillIds["FR5-ADDSUB"]);
+  });
+
+  it("works on the skill to learn first: equivalent fractions before adding them (Stage 24)", async () => {
+    const child = await makeChild();
+    const wrongOnBoth = (it: Item): How =>
+      it.skillCode === "FR6-EQUIV" || it.skillCode === "FR6-ADDSUB" ? "wrong" : "right";
+    for (const n of [0, 1, 2, 3]) await checkup(child.id, day(n), wrongOnBoth);
+    const d = (await topicDiagnosis(db, learnerOf(child), fractionsId, {
+      ...DRAFTS,
+      now: day(3, 30),
+    }))!;
+    const state = (code: string) => d.skills.find((s) => s.code === code)!.evidence.state;
+    expect(state("FR6-EQUIV")).toBe("needs_help");
+    expect(state("FR6-ADDSUB")).toBe("needs_help");
+    expect(d.plans.map((p) => p.code)).toEqual(["FR6-EQUIV"]);
   });
 
   it("follows the steps: lesson, hints, on my own, then a retest the next day, and shows the change", async () => {

@@ -407,6 +407,8 @@ model DiagnosticSkill {
   objectives DiagnosticSkillObjective[]
   earlier    DiagnosticSkillEarlier[]   @relation("LaterSkill")
   later      DiagnosticSkillEarlier[]   @relation("EarlierSkill")
+  learnAfter DiagnosticSkillOrder[]     @relation("LearnSkill")
+  learnFirst DiagnosticSkillOrder[]     @relation("FirstSkill")
   items      DiagnosticItem[]
   lessons    SkillLesson[]
   sessions   PracticeSession[]
@@ -440,6 +442,18 @@ model DiagnosticSkillEarlier {
 
   @@id([skillId, earlierSkillId])
   @@map("diagnostic_skill_earlier")
+  @@schema("curriculum")
+}
+
+/// "Learn THAT skill (same topic) before THIS one" - the learning order (Stage 24).
+model DiagnosticSkillOrder {
+  skillId      String          @db.Uuid
+  skill        DiagnosticSkill @relation("LearnSkill", fields: [skillId], references: [id], onDelete: Cascade)
+  firstSkillId String          @db.Uuid
+  firstSkill   DiagnosticSkill @relation("FirstSkill", fields: [firstSkillId], references: [id], onDelete: Restrict)
+
+  @@id([skillId, firstSkillId])
+  @@map("diagnostic_skill_order")
   @@schema("curriculum")
 }
 

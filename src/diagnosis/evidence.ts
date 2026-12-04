@@ -26,6 +26,10 @@
  *     has 3+ answers with under half right. If the earlier skill is 80%+ right, the gap is in
  *     the new grade's step.
  *
+ *  7. The learning loop (Stage 24): re-check pass marks, the re-check a week later, when to go
+ *     back a step, when to pause and tell the parent, and when parents see numbers. See
+ *     progression.ts.
+ *
  * Which answers count: check-ups, "practise on my own" and retests. "Practise with hints" does
  * not count (the hints help), and nor do lessons.
  */
@@ -56,6 +60,18 @@ export const RULES = {
   misconception: { times: 2, days: 2, kinds: 2, timesIfOnlyTapped: 3, grownOutAfterRight: 3 },
   wordProblems: { answers: 4, days: 2, below: 0.5, calcAnswers: 4, calcAtLeast: 0.75 },
   earlier: { answers: 3, below: 0.5, fineAtLeast: 0.8 },
+
+  // ---- Stage 24: the learning loop (used by progression.ts; spec section 6) ----
+  /** "Show what you learnt": out of 5 questions. */
+  recheck: { questions: 5, passRight: 4, onceMoreRight: 3 },
+  /** The later re-check about a week after a skill is first learnt. */
+  retention: { afterDays: 7, earliestDays: 6, questions: 3, passRight: 2 },
+  /** Rounds that end in "try it another way". */
+  rounds: { goBackAfter: 2, pauseAfter: 3, pauseDays: 14 },
+  /** "Before x of y, after x of y" for parents: enough answers on both sides. */
+  change: { before: 6, after: 6, afterDays: 2, improvedBy: 0.2 },
+  /** A re-check avoids question forms the child practised this recently. */
+  fresh: { avoidDays: 3 },
 } as const;
 
 export type Confidence = "none" | "low" | "some" | "strong";

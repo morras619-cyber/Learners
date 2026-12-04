@@ -6,7 +6,8 @@
  *  - if an existing row's content differs from the file, the whole import is refused (changes
  *    go through review, never silently over the top).
  *
- * Checked before anything is written: every skill points at real ATP objectives, every
+ * Checked before anything is written: every skill points at real ATP objectives, the learning
+ * order ("learn after") has no circles, every
  * question uses a known generator with valid settings, and every misconception a generator
  * can point to has a description for parents (and no description is left unused).
  */
@@ -55,6 +56,8 @@ export const DiagnosticFileSchema = z.object({
         childNameAf: z.string().min(3),
         objectiveCodes: z.array(z.string().min(1)).min(1),
         earlier: z.array(CODE),
+        /** Skills of this topic to learn before this one (the learning order). */
+        learnAfter: z.array(CODE).default([]),
       }),
     )
     .min(1),
@@ -106,6 +109,31 @@ export function checkDiagnosticFile(json: unknown): DiagnosticFile {
       }
     }
   }
+  for (const s of file.skills) {
+    for (const f of s.learnAfter) {
+      const first = skills.get(f);
+      if (s.kind !== "target" || !first || first.kind !== "target" || f === s.code) {
+        throw new DiagnosticImportError(
+          `${s.code}: "learn after" ${f} must be another target skill of this topic.`,
+        );
+      }
+    }
+  }
+  // No circles in the learning order (A after B after A).
+  const visiting = new Set<string>();
+  const done = new Set<string>();
+  const visit = (code: string) => {
+    if (done.has(code)) return;
+    if (visiting.has(code)) {
+      throw new DiagnosticImportError(`The learning order goes round in a circle at ${code}.`);
+    }
+    visiting.add(code);
+    for (const f of skills.get(code)!.learnAfter) visit(f);
+    visiting.delete(code);
+    done.add(code);
+  };
+  for (const s of file.skills) visit(s.code);
+
   const seen = new Set<string>();
   const usedCodes = new Set<string>();
   for (const item of file.items) {
@@ -226,6 +254,14 @@ export async function importDiagnostics(db: Db, file: DiagnosticFile) {
               },
             },
             create: { skillId: skillIds.get(s.code)!, earlierSkillId: skillIds.get(e)! },
+            update: {},
+          });
+        }
+        for (const f of s.learnAfter) {
+          const link = { skillId: skillIds.get(s.code)!, firstSkillId: skillIds.get(f)! };
+          await tx.diagnosticSkillOrder.upsert({
+            where: { skillId_firstSkillId: link },
+            create: link,
             update: {},
           });
         }

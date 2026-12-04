@@ -23,6 +23,7 @@ import {
 } from "./evidence";
 import { checkupStatus, EVIDENCE_KINDS, topicContent, type Learner } from "./checkup";
 import { GENERATORS, isGeneratorKey } from "./generators";
+import { chooseSkills } from "./progression";
 
 /** At most this many skills are worked on at once (a short, clear list for the child). */
 export const MAX_SKILLS_IN_PLAN = 2;
@@ -111,6 +112,7 @@ export async function topicDiagnosis(
         childName: true,
         childNameAf: true,
         earlier: { select: { earlierSkillId: true } },
+        learnAfter: { select: { firstSkill: { select: { code: true } } } },
         lessons: { where: { status: { in: statuses } }, select: { language: true } },
       },
     }),
@@ -170,6 +172,7 @@ export async function topicDiagnosis(
       childNameAf: s.childNameAf,
       hasLesson: s.lessons.some((l) => l.language === language || l.language === "en"),
       earlierSkillIds: s.earlier.map((e) => e.earlierSkillId),
+      learnAfter: s.learnAfter.map((l) => l.firstSkill.code),
       evidence,
       earlier,
       improvement,
@@ -226,13 +229,15 @@ type SkillSummary = {
   childNameAf: string;
   hasLesson: boolean;
   earlierSkillIds: string[];
+  /** Skills to learn before this one (codes). */
+  learnAfter: string[];
   evidence: SkillEvidence;
   earlier: { verdict: EarlierVerdict } | null;
 };
 
 /**
- * The child's next steps: for at most 2 skills that need help (then still learning), in
- * order: learn it (if there is a lesson), practise with hints, practise on my own, then show
+ * The child's next steps: for at most 2 skills that need help (then still learning), chosen
+ * by chooseSkills (progression.ts: the learning order comes first), in order: learn it (if there is a lesson), practise with hints, practise on my own, then show
  * what you learnt (from the next day, so it shows what stuck). Steps count from the last
  * retest of that skill, so a skill that still needs help after a retest starts a new round.
  */
@@ -241,18 +246,10 @@ export function skillPlans(
   sessions: { kind: string; skillId: string | null; startedAt: Date; completedAt: Date | null }[],
   now: Date,
 ): SkillPlan[] {
-  const chosen = skills
-    .filter(
-      (s) =>
-        s.kind === "target" &&
-        (s.evidence.state === "needs_help" || s.evidence.state === "still_learning"),
-    )
-    .sort(
-      (a, b) =>
-        (a.evidence.state === "needs_help" ? 0 : 1) - (b.evidence.state === "needs_help" ? 0 : 1) ||
-        (a.evidence.recentShare ?? 0) - (b.evidence.recentShare ?? 0),
-    )
-    .slice(0, MAX_SKILLS_IN_PLAN);
+  const chosen = chooseSkills(
+    skills.map((s) => ({ ...s, state: s.evidence.state })),
+    MAX_SKILLS_IN_PLAN,
+  );
 
   return chosen.map((s) => {
     const mine = sessions.filter((x) => x.skillId === s.id && x.completedAt);

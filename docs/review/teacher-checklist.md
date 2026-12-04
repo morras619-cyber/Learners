@@ -222,3 +222,15 @@ as a child of that grade on the demo link and practise each topic.
 22. **Grades 1-3.** Are the questions short and simple enough for children who read little?
     Are the pictures (dots, bundles of sticks, clocks, shapes) clear?
 23. **Grade 7 'Extend to thousandths'.** What does it mean (open question 43)?
+
+## 8. The fractions learning loop (Stage 24, open question 48)
+
+The plan: `docs/specs/stage-24-fractions-learning-loop.md`. The rules in plain words, with
+example children: `docs/specs/stage-24-rules.md`.
+
+24. **Learning order.** Adding and subtracting fractions after equivalent fractions; mixed
+    numbers after adding and subtracting. Right? Anything missing?
+25. **Pass marks.** 4 of 5 to pass "show what you learnt"; 2 of 3 at the re-check a week later;
+    a pause and a note to the parent after 3 rounds without progress. Sensible?
+26. **Improvement.** Parents see "improved after practice" only with 6+ answers before and
+    after, and at least 20 points more right. Fair?

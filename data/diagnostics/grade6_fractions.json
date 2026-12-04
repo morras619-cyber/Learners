@@ -12,7 +12,8 @@
       "childName": "Which fraction is bigger?",
       "childNameAf": "Watter breuk is groter?",
       "objectiveCodes": ["G6-T2-05-01"],
-      "earlier": ["FR5-COMPARE"]
+      "earlier": ["FR5-COMPARE"],
+      "learnAfter": []
     },
     {
       "code": "FR6-EQUIV",
@@ -23,7 +24,8 @@
       "childName": "Fractions that are the same amount",
       "childNameAf": "Breuke wat ewe veel is",
       "objectiveCodes": ["G6-T2-05-07"],
-      "earlier": ["FR5-EQUIV"]
+      "earlier": ["FR5-EQUIV"],
+      "learnAfter": []
     },
     {
       "code": "FR6-ADDSUB",
@@ -34,7 +36,8 @@
       "childName": "Adding and taking away fractions",
       "childNameAf": "Breuke bymekaartel en aftrek",
       "objectiveCodes": ["G6-T2-05-02"],
-      "earlier": ["FR5-ADDSUB", "FR5-EQUIV"]
+      "earlier": ["FR5-ADDSUB", "FR5-EQUIV"],
+      "learnAfter": ["FR6-EQUIV"]
     },
     {
       "code": "FR6-MIXED",
@@ -45,7 +48,8 @@
       "childName": "Mixed numbers",
       "childNameAf": "Gemengde getalle",
       "objectiveCodes": ["G6-T2-05-03"],
-      "earlier": ["FR5-ADDSUB"]
+      "earlier": ["FR5-ADDSUB"],
+      "learnAfter": ["FR6-ADDSUB"]
     },
     {
       "code": "FR6-OF",
@@ -56,7 +60,8 @@
       "childName": "A fraction of an amount",
       "childNameAf": "'n Breuk van 'n hoeveelheid",
       "objectiveCodes": ["G6-T2-05-04"],
-      "earlier": ["FR5-OF"]
+      "earlier": ["FR5-OF"],
+      "learnAfter": []
     },
     {
       "code": "FR6-PERCENT",
@@ -67,7 +72,8 @@
       "childName": "Fractions and percentages",
       "childNameAf": "Breuke en persentasies",
       "objectiveCodes": ["G6-T2-05-08", "G6-T2-05-06"],
-      "earlier": ["FR5-EQUIV"]
+      "earlier": ["FR5-EQUIV"],
+      "learnAfter": []
     },
     {
       "code": "FR5-COMPARE",
@@ -78,7 +84,8 @@
       "childName": "Naming fractions",
       "childNameAf": "Breuke benoem",
       "objectiveCodes": ["G4-T3-02-01", "G4-T3-02-02", "G5-T2-03-02"],
-      "earlier": []
+      "earlier": [],
+      "learnAfter": []
     },
     {
       "code": "FR5-EQUIV",
@@ -89,7 +96,8 @@
       "childName": "Halves, quarters and the same amount",
       "childNameAf": "Halwes, kwarte en ewe veel",
       "objectiveCodes": ["G4-T3-02-06", "G5-T2-03-08"],
-      "earlier": []
+      "earlier": [],
+      "learnAfter": []
     },
     {
       "code": "FR5-ADDSUB",
@@ -100,7 +108,8 @@
       "childName": "Adding fractions with the same bottom number",
       "childNameAf": "Breuke met dieselfde onderste getal bymekaartel",
       "objectiveCodes": ["G4-T3-02-04", "G5-T2-03-03"],
-      "earlier": []
+      "earlier": [],
+      "learnAfter": []
     },
     {
       "code": "FR5-OF",
@@ -111,7 +120,8 @@
       "childName": "Sharing into equal parts",
       "childNameAf": "In gelyke dele deel",
       "objectiveCodes": ["G5-T2-03-05"],
-      "earlier": []
+      "earlier": [],
+      "learnAfter": []
     }
   ],
   "misconceptions": [

@@ -1,6 +1,6 @@
 # Stage 24 specification: the Grade 6 fractions learning loop
 
-**Status: draft for the founder's approval. Nothing here is built yet.**
+**Status: approved by the founder. Part 24a (skill map and rules) is built; 24b-24g to follow.**
 
 The aim of this stage is one complete, honest, testable learning cycle for one topic:
 
@@ -72,8 +72,8 @@ FR5-OF       Simple fractions of whole numbers (Gr 5) ──►  FR6-OF        F
 **Proposed changes for the teacher to confirm (§13):**
 
 - FR6-ADDSUB depends on FR6-EQUIV (you need equal bottom numbers to add), so when both need
-  work, equivalent fractions come first. This is already in the data; the loop will use it.
-- FR6-MIXED should also depend on FR6-ADDSUB (today it only lists the Grade 5 skill).
+  work, equivalent fractions come first. (Correction: the data only linked it to the Grade 4-5 skills; 24a adds this link.)
+- FR6-MIXED should also depend on FR6-ADDSUB (added in 24a).
 - Word problems stay a **kind of question in every skill**, not a separate skill. This covers
   objective G6-T2-05-05. The report already flags "the sums are fine but the stories are not".
 
@@ -338,15 +338,15 @@ Automated tests, run with `npm run ci`, using made-up children only:
 
 ## 11. Work packages (built in parts, with a check and a stop after each)
 
-| Part    | Work                                                                                                 | What you can check afterwards                                                   |
-| ------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| **24a** | B: skill map changes; the rules (§6) in the rules file with their own tests                          | The rules file in plain words, and a table of example children and their labels |
-| **24b** | C: lessons (2 per skill), mistake feedback, hints, in English and Afrikaans                          | Screenshots of every lesson; a review sheet for the teacher                     |
-| **24c** | D: re-check question forms; "fresh" question choice; the later re-check                              | Sample questions per skill and form                                             |
-| **24d** | The child screens for the full cycle; the extra records (§8) with the data inventory                 | Try it on the demo as a made-up child                                           |
-| **24e** | E: the parent report (§5) with "over time"; demo child Thabo updated to show a full made-up history  | The demo report                                                                 |
-| **24f** | F: the acceptance tests (§10); full CI                                                               | Test results                                                                    |
-| **24g** | G: the teacher review pack: everything a Grade 6 maths teacher needs to review content **and** rules | The pack, ready to send                                                         |
+| Part           | Work                                                                                                 | What you can check afterwards                                                   |
+| -------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| **24a** (done) | B: skill map changes; the rules (§6) in the rules file with their own tests                          | The rules file in plain words, and a table of example children and their labels |
+| **24b**        | C: lessons (2 per skill), mistake feedback, hints, in English and Afrikaans                          | Screenshots of every lesson; a review sheet for the teacher                     |
+| **24c**        | D: re-check question forms; "fresh" question choice; the later re-check                              | Sample questions per skill and form                                             |
+| **24d**        | The child screens for the full cycle; the extra records (§8) with the data inventory                 | Try it on the demo as a made-up child                                           |
+| **24e**        | E: the parent report (§5) with "over time"; demo child Thabo updated to show a full made-up history  | The demo report                                                                 |
+| **24f**        | F: the acceptance tests (§10); full CI                                                               | Test results                                                                    |
+| **24g**        | G: the teacher review pack: everything a Grade 6 maths teacher needs to review content **and** rules | The pack, ready to send                                                         |
 
 ---
 
