@@ -75,6 +75,15 @@ Then the admin area lists every Grade 4 topic and its practice questions.
    script), that each bullet and its sub-points are complete, and the Flags sheets (8-9 items).
    Is the CAPS order of topics what schools teach in 2026?
 
+10. **English and Afrikaans Grades 4-7** (open question 31), for a language teacher of each:
+    check `data/curriculum/grade{4,5,6,7}_{english,afrikaans}_{hl,fal}_2023-24_atp_topic_map.xlsx`
+    against the 2023/24 plans in `docs/sources/`. Each term's four skill columns are four topics
+    and each two-week cell is one objective: please check that each cell is complete, that line
+    breaks and bold sub-headings are kept where printed, and that cells continued on the next page
+    were joined correctly. Check the assessment rows (formal tasks) and the Flags sheet (5-7
+    items), including the Grade 4 English "CWP STAGE 3" label in Term 3 Weeks 5-6. Is the 2023/24
+    plan what schools use in 2026?
+
 ## 2. Practice questions (open question 7)
 
 Questions come from templates: the computer makes the numbers and works out the answer, so the

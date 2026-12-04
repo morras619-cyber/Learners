@@ -107,6 +107,10 @@ describe("what an Afrikaans child sees", () => {
     const home = await subjectsForGrade(db, G4_AF);
     // Other subjects have no official Afrikaans wording loaded yet: English.
     expect(home.subjects.map((s) => s.name)).toEqual([
+      "Afrikaans Eerste Addisionele Taal",
+      "Afrikaans Huistaal",
+      "English First Additional Language",
+      "English Home Language",
       "Life Skills",
       "Wiskunde",
       "Natural Sciences and Technology",
@@ -135,6 +139,10 @@ describe("what an Afrikaans child sees", () => {
 
   it("an English child still sees the English", async () => {
     expect((await subjectsForGrade(db, G4_EN)).subjects.map((s) => s.name)).toEqual([
+      "Afrikaans Eerste Addisionele Taal",
+      "Afrikaans Huistaal",
+      "English First Additional Language",
+      "English Home Language",
       "Life Skills",
       "Mathematics",
       "Natural Sciences and Technology",

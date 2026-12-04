@@ -6,5 +6,9 @@ const EMOJI: Record<string, string> = {
   SSG: "🌍",
   SSH: "📜",
   LS: "🌱",
+  ENGHL: "🔤",
+  ENGFAL: "🔤",
+  AFRHL: "💬",
+  AFRFAL: "💬",
 };
 export const subjectEmoji = (code: string) => EMOJI[code] ?? "📘";

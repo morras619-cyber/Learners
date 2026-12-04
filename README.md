@@ -349,6 +349,31 @@ something to see.
 - Spreadsheets: `data/curriculum/grade{1,2,3}_ls_caps_2011_topic_map.xlsx` (built with
   `npm run curriculum:build-ls-maps` from `scripts/curriculum/ls-g{1,2,3}-caps-2011.transcription.ts`).
 
+## English and Afrikaans Grades 4-7 (Stage 18)
+
+- Children in Grades 4-7 now also see **English Home Language**, **English First Additional
+  Language**, **Afrikaans Huistaal** and **Afrikaans Eerste Addisionele Taal**, each from its
+  official **2023/24** Annual Teaching Plan (no 2026 language plans are on the DBE website; every
+  topic cites the plan). Everything is **draft** (yellow banner).
+- **Your decision (open question 31):** a learner takes one Home Language and one First Additional
+  Language, but for now every child sees all four. Should parents choose the two for each child?
+- Each plan is a week grid with four skill columns. In each term every column is one topic,
+  titled as printed ("LISTENING AND SPEAKING", "READING AND VIEWING", "WRITING AND PRESENTING",
+  "LANGUAGE STRUCTURES AND CONVENTIONS"; in Afrikaans "LUISTER EN PRAAT", "LEES EN KYK", "SKRYF EN
+  AANBIED", "TAALSTRUKTURE EN -KONVENSIES"). Each two-week cell is one objective, copied word for
+  word with its bullets, ticks and bold sub-headings, under "Weeks 1-2" and so on. In Term 3 the
+  creative writing project stage printed in the week column is kept too.
+- Formal assessment tasks (oral, writing, tests) are assessment rows that children do not see.
+  The baseline note, notes to the teacher and the term summary pages are kept word for word in
+  each spreadsheet's "Weekly notes (not imported)" sheet.
+- How it was copied: a script read every grid cell from the ruled lines of the tables, pages were
+  compared by eye with the page images, and a second script confirmed that every printed word on
+  every page is kept exactly once (the few differences are words the PDF prints letter by letter).
+- Grades 1-3 languages are a later step (see open question 31).
+- Spreadsheets: `data/curriculum/grade{4,5,6,7}_{english,afrikaans}_{hl,fal}_2023-24_atp_topic_map.xlsx`
+  (built with `npm run curriculum:build-lang-maps` from
+  `scripts/curriculum/lang-{english,afrikaans}-{hl,fal}-g{4,5,6,7}-2023-24-atp.transcription.ts`).
+
 ## Before launch (launch items)
 
 - **Delete my account**: on the account page. The parent types their password and ticks a box;
@@ -412,6 +437,7 @@ that is already in the database.
 15. Social Sciences (Geography and History) Grades 4-7 - **done**
 16. Life Skills Grades 4-6 - **done**
 17. Life Skills Grades 1-3 from the CAPS - **done**
-18. Next (agreed order): English and Afrikaans; then the Grade 7 extra subjects
+18. English and Afrikaans Grades 4-7 (Home Language and First Additional Language) - **done**
+19. Next (agreed order): English and Afrikaans Grades 1-3; then the Grade 7 extra subjects
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

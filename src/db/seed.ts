@@ -40,6 +40,13 @@ export const TOPIC_MAPS = [
   ...[4, 5, 6].map((g) => `data/curriculum/grade${g}_ls_2023-24_atp_topic_map.xlsx`),
   // Life Skills Grades 1-3 from the CAPS (2011), as the founder chose (open question 30).
   ...[1, 2, 3].map((g) => `data/curriculum/grade${g}_ls_caps_2011_topic_map.xlsx`),
+  // English and Afrikaans Grades 4-7: no 2026 plan published, so the 2023/24 ATP (labelled on
+  // every topic). Home Language and First Additional Language are separate subjects.
+  ...[4, 5, 6, 7].flatMap((g) =>
+    ["english_hl", "english_fal", "afrikaans_hl", "afrikaans_fal"].map(
+      (part) => `data/curriculum/grade${g}_${part}_2023-24_atp_topic_map.xlsx`,
+    ),
+  ),
 ];
 /** Official names in other languages (loaded after the topic maps they belong to). */
 export const NAME_FILES = ["data/curriculum/grade4_maths_afrikaans_names.xlsx"];

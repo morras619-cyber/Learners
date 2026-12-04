@@ -1,0 +1,1007 @@
+/**
+ * Word-for-word transcription of the 2023/24 Annual Teaching Plans: English First Additional Language: Grade 5
+ * (English First Additional Language), from docs/sources/2023-24_ATP_English_FAL_Grade_5.pdf.
+ *
+ * No 2026 ATP for this subject and grade was on the DBE website when this was made, so the most
+ * recent official plan is used. It is clearly labelled as such.
+ *
+ * The plan is a week grid, one block of pages per term (pages 1-20), with a WEEK column and four
+ * skill columns: LISTENING AND SPEAKING; READING AND VIEWING; WRITING AND PRESENTING; LANGUAGE STRUCTURES AND CONVENTIONS.
+ * - In each term every skill column is one topic, titled with the column heading as printed.
+ *   Each two-week cell is one objective, word for word; the concept is its weeks (and, in
+ *   Term 3, the creative writing project stage printed in the week column).
+ * - Formal assessment tasks printed in the week grid are assessment rows (not shown to
+ *   children); the note is the box as printed.
+ * - Baseline notes, notes to the teacher and the term summary pages are in WEEKLY_NOTES
+ *   (spreadsheet only, not imported).
+ * - Everything here is DRAFT until a qualified teacher has checked it against the PDF.
+ *
+ * Made by extracting the PDF tables with a script (rows from the ruled lines, columns from the
+ * cell borders), checking pages by hand against the page images, and checking by script that
+ * every printed word is kept once. This file is only used to build the review spreadsheet.
+ */
+import type { Flag, TopicRow, WeeklyNote } from "./g4-maths-2026-atp.transcription";
+
+export const SOURCE = {
+  curriculumVersion: "2026 ATP",
+  documentName: "2023/24 Annual Teaching Plans: English First Additional Language: Grade 5",
+  documentVersion: "2023/24 ATP",
+  documentYear: 2023,
+  documentFile: "docs/sources/2023-24_ATP_English_FAL_Grade_5.pdf",
+  documentUrl:
+    "https://www.education.gov.za/Curriculum/NationalCurriculumStatementsGradesR-12/2023ATPsIP.aspx",
+  subject: "English First Additional Language",
+  subjectCode: "ENGFAL",
+  grade: 5,
+};
+
+const HOURS = "Not given in this ATP";
+
+export const TOPICS: TopicRow[] = [
+  {
+    code: "ENGFAL-G5-T1-01",
+    term: 1,
+    weeks: "1-10",
+    hours: HOURS,
+    kind: "topic",
+    title: "LISTENING AND SPEAKING",
+    atpPages: "1-5",
+    objectives: [
+      {
+        concept: "Weeks 1-2",
+        text: "Listens and responds to an information text\nIntroductory activities\n– Makes predictions\n– Describes events\n– Identifies and explains cause and effect\n– Comments on the social, moral and cultural values\n– Asks critical questions\n– Expresses and justifies own opinion with reasons\n– Uses interaction strategies to communicate effectively in a group situation",
+        atpPage: 1,
+      },
+      {
+        concept: "Weeks 3-4",
+        text: "Listens and responds to an extract from a novelette/ novella\nIntroductory activities\n– Makes predictions\n– Listens to extracts from the novel\n– Listens for main message and specific sequence\n– Expresses feelings in relation to events\n– Relates to own life\nDescribes events\n– Discusses the main ideas and specific details\n– Explains events clearly\n– Discusses the social, moral and cultural values in the text\n– Uses information from the text in response to questions",
+        atpPage: 2,
+      },
+      {
+        concept: "Weeks 5-6",
+        text: "Listens and responds to a story\nIntroductory activities\n– Makes predictions\n– Identifies main ideas and specific details\n– Relates to own life\nDescribes events\n– Discusses and gives opinion\n– Participates in group discussion, e.g., on issues related to the story\n– Asks relevant questions\n– Gives feedback\n– Maintains discussion\n– Responds to others’ ideas with empathy and respect\n– Takes turns to speak",
+        atpPage: 3,
+      },
+      {
+        concept: "Weeks 7-8",
+        text: "Listens and responds to a newspaper article\nIntroductory activities\n– Makes predictions\n– Listens for specific details\n– Identifies the main message\n– Relates to own life\nDescribes events\n– Uses information from the text in response to questions\n– Comments on the social, moral and cultural values in the text\n– Discusses the assumptions and the intention of the writer\n– Participates in a discussion",
+        atpPage: 4,
+      },
+      {
+        concept: "Weeks 9-10",
+        text: "Gives and follows instructions\nIntroductory activities\n– Makes prediction\n– Listens and gives specific details\n– Uses correct sequence\n– Asks relevant questions and responds appropriately\n– Carries out instructions",
+        atpPage: 5,
+      },
+    ],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T1-02",
+    term: 1,
+    weeks: "1-10",
+    hours: HOURS,
+    kind: "topic",
+    title: "READING AND VIEWING",
+    atpPages: "1-5",
+    objectives: [
+      {
+        concept: "Weeks 1-2",
+        text: "Reads an information text (Visual)\n– Pre-reading: Predicting from title, headings and pictures\n– Discusses central idea and specific details\n– Comments on choice of pictures in text\nRead for meaning\n– Uses reading strategies, e.g., textual and contextual clues\n– Shares ideas and offers opinions using speculation\n– Uses a mind map/ notes to summarise information\n– Uses a dictionary for vocabulary development\nReads social texts, e.g., SMS/ email\n– Explains main message\n– Identifies features of text\n– Discusses purpose of text\n– Uses a dictionary to find meaning of new words\nReflects on texts read independently\n– Retells story or main ideas\n– Expresses emotional response to texts read\n– Relates to own life\nReading methodologies\nRead aloud/ Drop all and read/ group guided/ shared/ paired/ independent reading of novelette\nAssessment for Learning – in preparation for Read Aloud\nReading for enjoyment\nNovel/ reader to be read daily for at least 30 minutes.",
+        atpPage: 1,
+      },
+      {
+        concept: "Weeks 3-4",
+        text: "Reads an extract from a novelette/ novella\nReading for meaning\n– Pre-reading: Predicts from title and discusses related themes/ content\n– Uses reading strategies:\n− Skimming for main ideas\n− Scanning for supporting details\n− Making predictions\n− Inferring the meaning of unfamiliar words and images\nLiterature study\n– Discusses the characters\n– Identifies and explains the central events\n– Identifies and discusses feelings expressed\n– Relates events and characters to own life\n– Uses a range of reading strategies\n– Discusses the structure, language use, purpose and audience\n– Identifies the difference/s between biographies, diaries and stories\n– Uses a dictionary for vocabulary development\nReading methodologies\nRead aloud/ Drop all and read/ group guided/ shared/ paired/ independent reading of novelette\nAssessment for Learning – in preparation for Read Aloud\nReading for enjoyment\nNovel/ reader to be read daily for at least 30 minutes.",
+        atpPage: 2,
+      },
+      {
+        concept: "Weeks 5-6",
+        text: "Reads a story\nReading for meaning\n– Pre-reading: Predicting from title and pictures\n– Uses reading strategies:\n− Skimming for main ideas\n− Scanning for supporting details\n− Making predictions\n− Inferring the meaning of unfamiliar words and images\nComprehension strategies\n– Makes predictions,\n– Uses phonic and contextual clues\n– Discusses new vocabulary from the text\nLiterature study\n– Discusses the central idea, plot, characters and setting\n– Expresses feelings and opinions\n– Discusses cause and effect in the story\n– Uses a dictionary for vocabulary development\nReading methodologies\nRead aloud/ Drop all and read/ group guided/ shared/ paired/ independent reading of novelette\nAssessment for Learning – in preparation for Read Aloud\nReading for enjoyment\nNovel/ reader to be read daily for at least 30 minutes.",
+        atpPage: 3,
+      },
+      {
+        concept: "Weeks 7-8",
+        text: "Reads a newspaper article\n– Pre-reading: predicting from headlines, surveying the text\nReading for meaning\n– Uses a range of reading strategies, e.g., skimming, scanning, using previous knowledge\n– Makes predictions\n– Uses contextual clues to determine meaning\n– Makes inferences\n– Identifies and explains the similarities and differences of something\n– Discusses new vocabulary from the read text\n– Uses a dictionary\nReading methodologies\nRead aloud/ Drop all and read/ group guided/ shared/ paired/ independent reading of novelette\nAssessment for Learning – in preparation for Read Aloud\nReading for enjoyment\nNovel/ reader to be read daily for at least 30 minutes.",
+        atpPage: 4,
+      },
+      {
+        concept: "Weeks 9-10",
+        text: "Reads an instructional text containing a sequence of instructions\nReading for meaning\n– Pre-reading: Predicting from title and pictures\n– Uses reading strategies\n− Skimming for main ideas\n− Scanning for supporting details\n− Making predictions\n− Inferring the meaning of unfamiliar words and images\n– Discusses specific details of text\n– Discusses sequence of instructions\n– Carries out instructions/ procedure\n– Discusses new vocabulary from the read text\n– Uses a dictionary\nReading methodologies\nRead aloud/ Drop all and read/ group guided/ shared/ paired/ independent reading of novelette\nAssessment for Learning – in preparation for Read Aloud\nReading for enjoyment\nNovel/ reader to be read daily for at least 30 minutes.",
+        atpPage: 5,
+      },
+    ],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T1-03",
+    term: 1,
+    weeks: "1-10",
+    hours: HOURS,
+    kind: "topic",
+    title: "WRITING AND PRESENTING",
+    atpPages: "1-5",
+    objectives: [
+      {
+        concept: "Weeks 1-2",
+        text: "Writes an information text\n– Writes 3-4 paragraphs\n– Uses relevant content appropriate to the audience and purpose of the text\n– Expresses information clearly\n– Organises content logically\n– Writes a topic sentence and includes relevant information to develop a coherent paragraph\n– Links sentences into a coherent paragraph using pronouns, connecting words and correct punctuation\n– Uses a variety of sentence types\n– Uses appropriate grammar and spelling\nWrites an SMS/ email\n– Chooses relevant content\n– Organises information correctly\n– Uses correct format, e.g., salutation, date, etc.\nUses the writing process\n– Brainstorms ideas using mind maps\n– Produces first draft\n– Revises\n– Proofreads\n– Writes final draft\n– Presents neat, legible final draft Records words and their meanings in a personal dictionary or word wall.\nUses a dictionary for spelling and vocabulary development.\nUses reading log/ card to manage reading progress.",
+        atpPage: 1,
+      },
+      {
+        concept: "Weeks 3-4",
+        text: "Writes a book review/ summary\n– Uses a frame\n– Pre-writing: Listens to extracts from a read novel\n– Selects content appropriate for the purpose\n– Uses appropriate language and text structure\n– Uses the correct format\n– Organises content logically - uses chronology\n– Uses appropriate grammar, spelling and punctuation, including subject-verb concord\n– Uses a dictionary for spelling and vocabulary development\nUses the writing process\n– Brainstorms ideas using mind maps\n– Produces first draft\n– Revises\n– Proofreads\n– Writes final draft\n– Presents neat, legible final draft\nRecords words and their meanings in a personal dictionary or word wall.\nUses a dictionary for spelling and vocabulary development.\nUses reading log/ card to manage reading progress.",
+        atpPage: 2,
+      },
+      {
+        concept: "Weeks 5-6",
+        text: "Writes a story (narrative/ descriptive)\n– Selects content appropriate for the purpose\n– Uses appropriate language and text structure\n– Uses the correct format\n– Writes topic sentences and includes relevant information to develop coherent paragraphs\n– Uses appropriate grammar, spelling and punctuation\n– Uses a dictionary for spelling and vocabulary development\n– Uses complex tenses\nUses the writing process\n– Brainstorms ideas using mind maps\n– Produces first draft\n– Revises\n– Proofreads\n– Writes final draft\n– Presents neat, legible final draft\nRecords words and their meanings in a personal dictionary or word wall.\nUses a dictionary for spelling and vocabulary development.\nUses reading log/ card to manage reading progress.",
+        atpPage: 3,
+      },
+      {
+        concept: "Weeks 7-8",
+        text: "Writes a newspaper article\nUses headline, by-line, lead paragraph, answers to who, what, where, when, why and how\n– Selects content appropriate to the audience and purpose of the text\n– Links sentences into a coherent paragraph using pronouns, connecting words and correct punctuation\n– Uses a wide variety of vocabulary and appropriate grammar and spelling\nUses the writing process\n– Brainstorms ideas using mind maps\n– Produces first draft\n– Revises\n– Proofreads\n– Writes final draft\n– Presents neat, legible final draft\nRecords words and their meanings in a personal dictionary or word wall.\nUses a dictionary for spelling and vocabulary development.\nUses reading log/ card to manage reading progress.",
+        atpPage: 4,
+      },
+      {
+        concept: "Weeks 9-10",
+        text: "Writes instructions, e.g., how to make a sandwich\n– Selects relevant information\n– Uses correct specific details\n– Uses correct sequence\n– Uses correct format\n– Uses the command form of the verb and imperatives\n– Uses appropriate grammar, spelling and punctuation\nUses the writing process\n– Planning / pre-writing\n– Drafting\n– Revising\n– Editing\n– Proofreading\n– Presenting\nRecords words and their meanings in a personal dictionary or word wall.\nUses a dictionary for spelling and vocabulary development.\nUses reading log/ card to manage reading progress.",
+        atpPage: 5,
+      },
+    ],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T1-04",
+    term: 1,
+    weeks: "1-10",
+    hours: HOURS,
+    kind: "topic",
+    title: "LANGUAGE STRUCTURES AND CONVENTIONS",
+    atpPages: "1-5",
+    objectives: [
+      {
+        concept: "Weeks 1-2",
+        text: "Word level work\nFinite verbs, infinite verbs\nSentence level work\nSimple present tense, simple future tense\nWord meaning\nPersonification, proverbs, idioms, similes",
+        atpPage: 1,
+      },
+      {
+        concept: "Weeks 3-4",
+        text: "Word level work\nRelative pronouns, reflexive pronouns, adjectives, adverbs, conjunctions, connections, interjections\nSentence level work\nSimple present tense, simple past tense, concord\nWord meaning\nSimiles, proverbs, idioms\nSpelling and punctuation\nFull stop, comma, dictionary use, word division",
+        atpPage: 2,
+      },
+      {
+        concept: "Weeks 5-6",
+        text: "Word level work: common and proper nouns, noun prefixes, suffixes\nSentence level work: simple past tense\nWord meaning: synonyms\nSpelling and punctuation: full stop, comma, quotation marks and dictionary use",
+        atpPage: 3,
+      },
+      {
+        concept: "Weeks 7-8",
+        text: "Word meaning prepositions, determiners, articles\nSentence level work\nTenses\nWord meaning\nAntonyms\nSpelling and punctuation\nQuestion marks, dictionary use, word order",
+        atpPage: 4,
+      },
+      {
+        concept: "Weeks 9-10",
+        text: "Word level work\nAdverbs of manner, time, place and degree, prepositions, moods, adjectives\nSentence level work\nSimple sentences, complex sentences\nSpelling and punctuation\nFull stop, exclamation marks, abbreviations: acronyms, initialisation, truncation",
+        atpPage: 5,
+      },
+    ],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T1-05",
+    term: 1,
+    weeks: "3-4",
+    hours: HOURS,
+    kind: "assessment",
+    title: "FORMAL ASSESSMENT TASK 1: ORAL",
+    atpPages: "3",
+    note: "FORMAL ASSESSMENT TASK 1: ORAL\n• Read Aloud (20 marks)\nCommence with this task in Term 1 and conclude in Term 2 when the mark will be recorded.",
+    objectives: [],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T1-06",
+    term: 1,
+    weeks: "5-6",
+    hours: HOURS,
+    kind: "assessment",
+    title: "FORMAL ASSESSMENT TASK 2: WRITING",
+    atpPages: "4",
+    note: "FORMAL ASSESSMENT TASK 2: WRITING\n• Essay (20 marks)\nNarrative or descriptive\nThree (3) paragraphs\nDone during the term",
+    objectives: [],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T1-07",
+    term: 1,
+    weeks: "7-8",
+    hours: HOURS,
+    kind: "assessment",
+    title: "FORMAL ASSESSMENT TASK 3: RESPONSE TO TEXTS (40 marks)",
+    atpPages: "5",
+    note: "FORMAL ASSESSMENT TASK 3: RESPONSE TO TEXTS (40 marks)\n• Literary/ non-literary text (15 marks)\n• Visual text (10 marks)\n• Language structures and conventions (15 marks)",
+    objectives: [],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T2-01",
+    term: 2,
+    weeks: "1-8",
+    hours: HOURS,
+    kind: "topic",
+    title: "LISTENING AND SPEAKING",
+    atpPages: "7-10",
+    objectives: [
+      {
+        concept: "Weeks 1-2",
+        text: "Listens to a poem\nIntroductory activities\n– Makes predictions •\n– Appreciates and responds to the sound effect stimulated by the poem •\nDescribes events\n– Discusses central idea\n– Relates to own experience\n– Expresses feelings stimulated by the poem\n– Discusses tone and language use and its effect on the listener, including how language is used to create an atmosphere\nPerforms a poem/ selected lines\n– Selects tone and expression appropriate to content and style of poem\n– Uses appropriate intonation and facial expressions\n– Uses appropriate body language, posture and presentation skills, e.g., adjusts tempo, volume and pacing\n– Uses appropriate intonation and facial expressions",
+        atpPage: 7,
+      },
+      {
+        concept: "Weeks 3-4",
+        text: "Listens to and discusses a weather report\nIntroductory activities:\n– Prediction\n– Listens for specific details\n– Discusses usefulness of the information\n– Links information to own life\nDescribes events:\n– Discusses possible effects on people\n– Compares conditions in different places\n– Indicates preferred destinations with reasons\n– Participates in discussions, justifying own opinion\n– Identifies features of weather reports: register and the nature of language used\n– Uses interaction strategies to communicate effectively in group situations",
+        atpPage: 8,
+      },
+      {
+        concept: "Weeks 5-6",
+        text: "Listens and responds to a play\nIntroductory activities\n– Predicts from title/ picture\nDescribes events\n– Retells the drama scene in sequence\n– Identifies and discusses the central idea, plot, setting, atmosphere, and characters\n– Listens to specific details\n– Uses details accurately\n– Expresses thoughts and feelings\n– Uses the correct language form\nRole-plays a character\n– Varies voice and facial expression\n– Changes register, grammar structure and idioms",
+        atpPage: 9,
+      },
+      {
+        concept: "Weeks 7-8",
+        text: "Listens and responds to a report\nIntroductory activities\n– Predicting from title, headings and pictures\n– Listens to central idea and specific details\n– Answers questions\n– Shares ideas and offers opinion\n– Analyses information\n– Summarises information\n– Presents information using a table/ chart/ graph\nParticipates in group discussion\n– Stays on topic\n– Gives constructive feedback\n– Maintains discussion\n– Shows sensitivity to the rights and feelings of others",
+        atpPage: 9,
+      },
+    ],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T2-02",
+    term: 2,
+    weeks: "1-8",
+    hours: HOURS,
+    kind: "topic",
+    title: "READING AND VIEWING",
+    atpPages: "7-10",
+    objectives: [
+      {
+        concept: "Weeks 1-2",
+        text: "Reads a poem\nReading for meaning\nPre-reading: Predicts from title and picture\nUses reading strategies:\n− Skimming for main ideas\n− Scanning for supporting details\n− Making predictions\n− Inferring the meaning of unfamiliar words and images\nComprehension strategies\n– Makes predictions\n– Uses phonic and contextual clues\n– Predicts ending\nLiterature study\n– Identifies rhyme and rhythm, and comments on their effect on the listener\n– Expresses feelings and opinions\n– Relates to own life\n– Uses a dictionary for vocabulary development\nReading methodologies\nRead aloud/ Drop all and read/ group guided/ shared/ paired/ independent reading of novelette\nAssessment for Learning – in preparation for Read Aloud\nReading for enjoyment\nNovel/ reader to be read daily for at least 30 minutes.",
+        atpPage: 7,
+      },
+      {
+        concept: "Weeks 3-4",
+        text: "Reads a weather report\n– Pre-reading: Predicting from title, headings and pictures\nReading for meaning\n– Uses reading strategies:\n− Skimming for main ideas\n− Scanning for supporting details\n− Making predictions\n− Inferring the meaning of unfamiliar words and images\nComprehension strategies\n– Identifies and explains similarities and differences\n– Identifies the way the text is organised\n– Reads an information text with visuals, e.g., a map\n– Interprets visuals\n– Uses a mind map/ notes to summarise information\nReading methodologies\nRead aloud/ Drop all and read/ group guided/ shared/ paired/ independent reading of novelette\nAssessment for Learning – in preparation for Read Aloud\nReading for enjoyment\nNovel/ reader to be read daily for at least 30 minutes.",
+        atpPage: 8,
+      },
+      {
+        concept: "Weeks 5-6",
+        text: "Reads a play\nReading for meaning\n– Uses reading strategies:\n− Skimming for main ideas\n− Scanning for supporting details\n− Making predictions\n− Inferring the meaning of unfamiliar words and images\n– Reads aloud, changing speed as appropriate\nComprehension strategies\n– Explains how writers use vocabulary and language to describe the plot, setting and characters\n– Explains the effects of word and imagery\n– Identifies cause and effect in oral and written texts, and explains the relationship\nReading methodologies\nRead aloud/ Drop all and read/ group guided/ shared/ paired/ independent reading of novelette\nAssessment for Learning – in preparation for Read Aloud",
+        atpPage: 9,
+      },
+      {
+        concept: "Weeks 7-8",
+        text: "Reads a report with visuals e.g., tables/ charts/ graphs/ diagrams/ maps\n– Pre-reading: Predicting from title, headings and pictures\n– Discusses central idea and specific details\nReading for meaning\n– Uses reading strategies:\n− Explains how writers use vocabulary and language to describe the plot, setting and characters\n− Explains the effects of word and imagery\n− Identifies cause and effect in oral and written texts, and explains the relationship\n− Reads aloud, changing speed as appropriate\nComprehension strategies\n– Interprets graphic information\n– Share ideas and offers opinions, using speculation and hypothesis\n– Uses a mind map/ notes to summarise information\n– Discusses new vocabulary from the read text\n– Uses a dictionary\nReading methodologies\nRead aloud/ Drop all and read/ group guided/ shared/ paired/ independent reading of novelette\nAssessment of Read Aloud\nReading for enjoyment\nNovel/ reader to be read daily for at least 30 minutes.",
+        atpPage: 9,
+      },
+    ],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T2-03",
+    term: 2,
+    weeks: "1-8",
+    hours: HOURS,
+    kind: "topic",
+    title: "WRITING AND PRESENTING",
+    atpPages: "7-10",
+    objectives: [
+      {
+        concept: "Weeks 1-2",
+        text: "Writes a poem\n– Uses alliteration, (consonance and assonance), metaphor, simile\n– Shows understanding of style and register\n– Reflects on and evaluates writing and creative work\n– Uses appropriate punctuation rules\nUses the writing process\n– Planning/ pre-writing\n– Drafting\n– Revising\n– Editing\n– Proofreading\n– Presenting\nRecords words and their meanings in a personal dictionary or word wall.\nUses a dictionary for spelling and vocabulary development.\nUses drawings or sentences using the words or explanations to show the meaning, etc.. Uses reading log/ card to manage reading progress.",
+        atpPage: 7,
+      },
+      {
+        concept: "Weeks 3-4",
+        text: "Writes a weather report\n– Links sentences into a coherent paragraph using pronouns, connecting words and correct punctuation\n– Presents information using a map, chart, graph or diagram\nWriting process\n– Planning/ pre-writing\n– Drafting\n– Revising\n– Editing\n– Proofreading\n– Presenting\nRecords words and their meanings in a personal dictionary or word wall.\nUses a dictionary for spelling and vocabulary development.\nUses drawings or sentences, using the words or explanations to show the meaning, etc. Uses reading log/ card to manage reading progress.",
+        atpPage: 8,
+      },
+      {
+        concept: "Weeks 5-6",
+        text: "Writes a play script/ dialogue OR a narrative/ descriptive essay\n– Creates characters\n– Describes setting\n– Develops plot\n– Uses correct format\n– Establishes tone or mood\n– Writes sentences using direct and indirect speech\n– Uses subject-verb concord\n– Uses appropriate grammar, spelling and punctuation\nUses the writing process\n– Planning/ pre-writing\n– Drafting\n– Revising\n– Editing\n– Proofreading\n– Presenting\nRecords words and their meanings in a personal dictionary or word wall.\nUses a dictionary for spelling and vocabulary development.\nUses reading log/ card to manage reading progress.",
+        atpPage: 9,
+      },
+      {
+        concept: "Weeks 7-8",
+        text: "Writes a report\n– Formulates relevant content based on investigation\n– Converts information from one form to another\n– Uses what, when, where, who orders information logically\n– Links sentences into a coherent paragraph using pronouns and connecting words\n– Uses appropriate grammar, spelling and punctuation\n– Presents work neatly using proper form, such as headings, spacing for paragraphs etc.\nUses the writing process\n– Planning/ pre-writing\n– Drafting\n– Revising\n– Editing\n– Proofreading\n– Presenting\nRecords words and their meanings in a personal dictionary or word wall.\nUses a dictionary for spelling and vocabulary development.\nUses reading log/ card to manage reading progress.",
+        atpPage: 9,
+      },
+    ],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T2-04",
+    term: 2,
+    weeks: "1-8",
+    hours: HOURS,
+    kind: "topic",
+    title: "LANGUAGE STRUCTURES AND CONVENTIONS",
+    atpPages: "7-10",
+    objectives: [
+      {
+        concept: "Weeks 1-2",
+        text: "Word level work\nCollective nouns, abstract nouns, interjections\nSentence level work Present continuous tense\nWord meaning\nAlliteration, assonance, consonance, personification, rhythm, rhyme, metaphor, simile\nSpelling and punctuation\nWord division, dictionary use, exclamation mark",
+        atpPage: 7,
+      },
+      {
+        concept: "Weeks 3-4",
+        text: "Word level work\nVerbs, gerunds, pronouns, adverbs, adjectives, conjunctions, abstract nouns\nSentence level work\nSimple sentences, compound sentences, future tense\nWord meaning\nHomophones, homonyms, polysemy, antonyms, synonyms",
+        atpPage: 8,
+      },
+      {
+        concept: "Weeks 5-6",
+        text: "Word level work\nVerbs (gerunds)\nSentence level work\nStatements, questions, commands, simple sentences, compound sentences, direct and indirect speech\nWord meaning\nOxymoron\nSpelling and punctuation\nQuotation marks, semi-colon, inverted commas",
+        atpPage: 9,
+      },
+      {
+        concept: "Weeks 7-8",
+        text: "Word level work\nAdjectives, pronouns, conjunctions, connections\nSentence level work\nPast continuous tense, future continuous tense, active and passive voice, reported speech, question form\nSpelling and punctuation\nEllipsis, exclamation mark, quotation marks, question mark",
+        atpPage: 9,
+      },
+    ],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T2-05",
+    term: 2,
+    weeks: "3-4",
+    hours: HOURS,
+    kind: "assessment",
+    title: "FORMAL ASSESSMENT TASK 1: ORAL",
+    atpPages: "8",
+    note: "FORMAL ASSESSMENT TASK 1: ORAL\n• Read Aloud (20 marks)\nThis task is a continuation from Term 1. It will be completed and recorded in Term 2.",
+    objectives: [],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T2-06",
+    term: 2,
+    weeks: "5-6",
+    hours: HOURS,
+    kind: "assessment",
+    title: "FORMAL ASSESSMENT TASK 4",
+    atpPages: "9",
+    note: "FORMAL ASSESSMENT TASK 4\n• Transactional writing (10 marks)\nWritten before the June controlled test",
+    objectives: [],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T2-07",
+    term: 2,
+    weeks: "9-10",
+    hours: HOURS,
+    kind: "assessment",
+    title: "Formal assessment task 5: June Controlled Test: Response to Texts (40 marks)",
+    atpPages: "10",
+    note: "Formal assessment task 5: June Controlled Test: Response to Texts (40 marks)\nQuestion 3: Summary writing (5 marks)\nQuestion 1: Literary/ non-literary text (15 marks)\nQuestion 4: Language structures and conventions (10 marks)\nQuestion 2: Visual text (10 marks)",
+    objectives: [],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T3-01",
+    term: 3,
+    weeks: "1-10",
+    hours: HOURS,
+    kind: "topic",
+    title: "LISTENING AND SPEAKING",
+    atpPages: "12-17",
+    objectives: [
+      {
+        concept: "Weeks 1-2",
+        text: "Listens to folklore, e.g., myth/ legend\nIntroductory activities\n– Predicts what the text could be about\n– Identifies the central idea, plot, setting, atmosphere and characters of a folklore text\n– Distinguishes between realistic and unrealistic events\n– Participates in discussions, justifying own opinion\n– Responds sensitively to ideas and suggestions\nRetells the story (Folklore: Myth or legend)\n– Retells events in the text in the correct sequence\n– Names the characters correctly\n– Expresses thoughts and feelings about the storyline/ characters/ setting/ message / theme of the text, etc.",
+        atpPage: 12,
+      },
+      {
+        concept: "Weeks 3-4 (CWP STAGE 1 RESEARCH)",
+        text: "Listens to and participate in a discussion on the CWP based on the selected genre (poetry/ folklore/ drama/ short story)\nIntroductory activities\n– Discusses the research process and timeline\n– Discusses the development of a driving question/ topic\n– Talks about the use of research sources and resources\n– Focuses on note-taking\n– Explains referencing and the importance of a bibliography\n– Explains the assessment criteria and descriptors in the rubric/ checklist\nLearners are to:\n– Divide into groups or work individually\n– Gather information for research\n– Share ideas and opinions, and participate in the discussion\n– Compile a bibliography\n– Keep a record of the research process (Portfolio of Evidence)",
+        atpPage: 13,
+      },
+      {
+        concept: "Weeks 5-6 (CWP STAGE 2 WRITING)",
+        text: "Listening and Speaking strategies\nFocus on the relevant literature genre, e.g., poetry/ folklore/ drama/ short story\nIntroductory activities\n– Discusses the writing genre and explain the features\n– Explains the expectations for the writing task\n– Discusses with the learners on how to plan their writing, using the writing process\n– Gives the learners a frame to use when writing\n– Guides the learners on how to complete the frame\n– Demonstrates how to write – “I do, We do, You do”\n– Gives instructions based on the writing activity\nLearners are to:\n– Create a word bank regarding the chosen topic\n– Contribute to the discussion\n– Understand the expectations related to the driving question/ topic",
+        atpPage: 14,
+      },
+      {
+        concept: "Weeks 7-8",
+        text: "Listens to and discusses an advertisement\nIntroductory activities\n– Makes predictions\n– Listens for specific details\n– Identifies key issues\nLearners are to:\n– Discuss the effectiveness of the advertisement\n– Express thoughts and feelings in an imaginative way\n– Respond sensitively to ideas and suggestions\n– Give feedback\n– Share ideas and offer opinions on less familiar topics\nNOTE\nOngoing Assessment for Learning – in preparation for oral presentation in Term 4",
+        atpPage: 15,
+      },
+      {
+        concept: "Weeks 9-10",
+        text: "Listens to a poem\nIntroductory activities\n– Makes predictions\n– Appreciates and responds to the sound effect stimulated by the poem\nDescribes events\n– Discusses the central idea\n– Relates to own experience\n– Expresses feelings stimulated by the poem\n– Discusses tone and language use and their effect on the listener, including how language is used to create atmosphere\nPerforms a poem/ selected lines\n– Selects a tone and expression appropriate to content and style of poem\n– Uses appropriate intonation and facial expressions\n– Uses appropriate body language, posture, and presentation skills, e.g., adjusts tempo, volume and pacing\nNOTE\nOngoing Assessment for Learning",
+        atpPage: 16,
+      },
+    ],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T3-02",
+    term: 3,
+    weeks: "1-10",
+    hours: HOURS,
+    kind: "topic",
+    title: "READING AND VIEWING",
+    atpPages: "12-17",
+    objectives: [
+      {
+        concept: "Weeks 1-2",
+        text: "Reads folklore, e.g., myth/ legend\nReading for meaning/\nReading comprehension\nIntroductory activities\n– Pre-reading: Makes predictions from the title and pictures in the text\n– Uses a range of reading strategies: skimming, scanning contextual clues and prior knowledge\nLiterature study\n– Explains how writers use vocabulary and language to describe the plot, theme and setting\n– Discusses and gives reasons for action of characters\n– Uses a dictionary to understand new terminology and vocabulary in the text\nReading methodologies\nRead aloud/ Drop all and read/ group-guided/ shared / paired/ independent reading of the novelette\nReading for enjoyment\n– Novel / reader to be read daily for a minimum of 30 minutes\n– Reflects on texts read independently\n– Relates to own context",
+        atpPage: 12,
+      },
+      {
+        concept: "Weeks 3-4 (CWP STAGE 1 RESEARCH)",
+        text: "Reads for information based on the genre selected, e.g., poetry/ folklore/ drama/ short story\nIntroductory activities\n– Provides research material\n– Encourages learners to add to research material provided\n– Reviews the text to promote understanding\n– Discusses the effects of the features/ elements of poetry/ folklore/ drama/ short story\n– Discusses the impact of visual techniques evident in literature (poetry/ folklore/ drama/ short story)\nLearners are to:\n– Use reading strategies for comprehension\n– Skim for main ideas\n– Scan for supporting details\n– Make predictions\n– Infer the meaning of unfamiliar words and images\n– Synthesise selected information into a graphic organiser, e.g., mind map, sequence chart, Venn diagram, etc.\n– Take notes in preparation for Stage 2: Writing",
+        atpPage: 13,
+      },
+      {
+        concept: "Weeks 5-6 (CWP STAGE 2 WRITING)",
+        text: "Reading and Viewing strategies\nGuides learners to understand the CWP rubric/s and assessment requirements\nIntroductory activities\n– Provides clarity regarding timelines\n– Guides learners to read and use the research notes\n– Reads and discusses the rubric\n– Unpacks the criteria and descriptors in the rubric\nLearners are to:\n– Read the selected genre\n– Read and understand the rubric\n– Read and understand the writing frame\n– Identify the conventions specific to the genre being researched",
+        atpPage: 14,
+      },
+      {
+        concept: "Weeks 7-8",
+        text: "Reads an advertisement\nIntroductory activities\n– Uses reading strategies: Scans for specific details, skims for general idea, predicts content, uses previous knowledge or textual clues, makes inferences\nLearners are to:\n– View and comment on graphical techniques used in visual texts, e.g., colour, lettering and layout\nReading methodologies\nRead aloud/ Drop all and read/ group-guided/ shared/ paired/ independent reading of the novelette\nReading for enjoyment\n– Poetry/ novelette to be read daily for a minimum of 30 minutes\n– Reflects on texts read independently\n– Relates to own context",
+        atpPage: 15,
+      },
+      {
+        concept: "Weeks 9-10",
+        text: "Reads a poem\nReading for meaning\n– Pre-reading: Predicts from title and picture.\n– Uses reading strategies:\n− Skimming for main ideas\n− Scanning for supporting details\n− Making predictions\n− Inferring the meaning of unfamiliar words and images\nComprehension strategies\n– Makes predictions\n– Uses phonic and contextual clues\n– Predicts ending\nLiterature study\n– Identifies rhyme and rhythm and comments on their effect on the listener\n– Expresses feelings and opinions\n– Relates to own life\n– Uses a dictionary for vocabulary development\nReading methodologies\n– Read aloud (Drop all and read)\n– Group-guided reading\n– Shared reading\n– Paired reading\n– Independent reading of the novelette\n– Reads aloud with appropriate pronunciation, expression and tempo\n– Reflects on texts read during independent/ paired reading\n– Completes a short oral book review using an appropriate frame\nReading for enjoyment\n– Poetry/ reader to be read daily for a minimum of 30 minutes\n– Reflects on texts read independently\n– Relates to own context",
+        atpPage: 16,
+      },
+    ],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T3-03",
+    term: 3,
+    weeks: "1-10",
+    hours: HOURS,
+    kind: "topic",
+    title: "WRITING AND PRESENTING",
+    atpPages: "12-17",
+    objectives: [
+      {
+        concept: "Weeks 1-2",
+        text: "Writes descriptive paragraphs of the folklore genre read, e.g., myth/ legend, using a writing frame\nIntroductory activities\n– Chooses relevant, contextually appropriate content\n– Discusses the characters, place and timeline in the text read\n– Discusses the purpose of the text\n– Discusses the plot, characters and setting in the text\nLearners are to:\n– Write a description of the characters in the text\n– Stay on the topic/ theme\n– Use descriptive vocabulary creatively, e.g., adjectives\n– Use figurative language, e.g., similes and metaphors\n– Use appropriate grammar, spelling and punctuation\n– Link sentences into a coherent paragraph, using pronouns, connecting words and correct punctuation\nPersonal dictionary\n– Records words and their meanings in a personal dictionary\n– Uses drawings or sentences using the words or explanations to show the meaning, etc.\n– Place new vocabulary on a word wall",
+        atpPage: 12,
+      },
+      {
+        concept: "Weeks 3-4 (CWP STAGE 1 RESEARCH)",
+        text: "Uses different types of graphic organisers to collate research findings of the CWP\nIntroductory activities\n– Demonstrates appropriate frames/ tools to support the type of product to be produced, e.g., mind map, sequence chart, Venn diagram, etc.\n– Iterates referencing and the importance of a bibliography\n– Reiterates the assessment criteria and descriptors in the rubric/ checklist Remind learners to pay attention to responding to the driving question / topic\nLearners are to:\n– Focus on the research process\n– Respond to the driving question/ topic of research by selecting relevant information from the sources used during research\n– Do note-taking in own words and in preparation for Stage 2: Writing\n– Follow a writing frame (if provided)\n– Use suitable language conventions related to literary analysis",
+        atpPage: 13,
+      },
+      {
+        concept: "Weeks 5-6 (CWP STAGE 2 WRITING)",
+        text: "Writes/ draws/ creates the written aspect of the selected topic\nIntroductory activities\n– Gives the learners a frame to use when writing\n– Guides the learners on how to complete the writing frame\n– Discuss the writing process:\n✓ Planning/ pre-writing\n✓ Drafting\n✓ Revising\n✓ Editing\n✓ Proofreading\n✓ Presenting\n– Discusses the literary elements/ features specific to the selected genre\nLearners are to:\n– Use a writing fame (if required)\n– Edit the first draft\n– Proofread after editing the first draft\n– Write and present the final draft",
+        atpPage: 14,
+      },
+      {
+        concept: "Weeks 7-8",
+        text: "Writes an advertisement\nIntroductory activities\n– Expresses ideas clearly and logically\n– Uses appropriate visuals and layout for the purpose\n– Uses a wide variety of vocabulary, appropriate grammar, spelling and punctuation\n– Uses language for creative and imaginative self-expression\nUses the writing process\n– Planning/ pre-writing\n– Drafting\n– Revising\n– Editing\n– Proofreading\n– Presenting\nPersonal dictionary\n– Records words and their meanings in a personal dictionary\n– Uses drawings or sentences using the words or explanations to show the meaning, etc.\n– Places new vocabulary on a word wall",
+        atpPage: 15,
+      },
+      {
+        concept: "Weeks 9-10",
+        text: "Writes a poem\nIntroductory activities\n– Uses alliteration, (consonance and assonance), metaphor, simile\n– Shows understanding of style and register\n– Reflects on and evaluates writing and creative work\n– Uses appropriate punctuation rules\nUses the writing process\n– Planning/ pre-writing\n– Drafting\n– Revising\n– Editing\n– Proofreading\n– Presenting\nPersonal dictionary\n– Records words and their meanings in a personal dictionary\n– Uses drawings or sentences using the words or explanations to show the meaning, etc.\n– Places new vocabulary on a word wall",
+        atpPage: 16,
+      },
+    ],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T3-04",
+    term: 3,
+    weeks: "1-10",
+    hours: HOURS,
+    kind: "topic",
+    title: "LANGUAGE STRUCTURES AND CONVENTIONS",
+    atpPages: "12-17",
+    objectives: [
+      {
+        concept: "Weeks 1-2",
+        text: "Word level work\nInfinite verbs, gerund, singular and plural nouns, diminutive prefixes (African languages), adjectives\nSentence level work\nObject, questions, direct and indirect speech, paragraphs\nSpelling and punctuation\nQuotation marks, capital letters, full stop, comma",
+        atpPage: 12,
+      },
+      {
+        concept: "Weeks 3-4 (CWP STAGE 1 RESEARCH)",
+        text: "Word level work\nFinite verbs, infinite verbs\nSentence level work\nSimple present tense, simple future tense\nWord meaning\nPersonification, proverbs, idioms, simile\nStrengthening of language structures and conventions that are related to research of the literary genre focused on, e.g., poetry/ folklore/ drama/ short story\nFor example, speech, sentence and paragraph types, parts of speech, literal and figurative meaning, punctuation and spelling and vocabulary in context",
+        atpPage: 13,
+      },
+      {
+        concept: "Weeks 5-6 (CWP STAGE 2 WRITING)",
+        text: "Word level work\nPrepositions, determiners, articles\nSentence level work\nTenses\nWord meaning\nAntonyms\nSpelling and punctuation\nQuestion marks, dictionary use, word order\nReinforcement of language structures and conventions covered in previous weeks\n– Punctuation and spelling\n– Selling patterns\n– Vocabulary in context\n– Correct format and features\n– Organise content (mind map)\n– Correct format and features\n– Organise content (mind map of main and supporting ideas)\n– Paragraph/ visual conventions\n– Logical progression of paragraphs/ ideas to ensure coherence\n– Language conventions as required by the selected topics",
+        atpPage: 14,
+      },
+      {
+        concept: "Weeks 7-8",
+        text: "Word level work\nDegrees of comparison, adverbs\nSentence level work\nSimple short sentences, subject-verb agreement\nSpelling and punctuation\nAbbreviations; Inverted commas",
+        atpPage: 15,
+      },
+      {
+        concept: "Weeks 9-10",
+        text: "Word level work\nCollective nouns, abstract nouns, interjections\nSentence level work Present continuous tense\nWord meaning\nAlliteration, assonance, consonance, personification, rhythm, rhyme, metaphor, simile\nSpelling and punctuation\nWord division, dictionary use, exclamation mark",
+        atpPage: 16,
+      },
+    ],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T4-01",
+    term: 4,
+    weeks: "1-6",
+    hours: HOURS,
+    kind: "topic",
+    title: "LISTENING AND SPEAKING",
+    atpPages: "18-20",
+    objectives: [
+      {
+        concept: "Weeks 1-2",
+        text: "Listens and responds to story, e.g., folklore (myth/ legend) from a class reader\nIntroductory activities\n– Makes predictions\nDescribes events\n– Identifies the central idea, plot, setting, atmosphere and characters of a fiction story\n– Distinguishes between realistic and unrealistic events\n– Justifies own opinion\n– Responds sensitively to ideas and suggestions\n– Gives balanced and constructive feedback on plot, theme and setting",
+        atpPage: 18,
+      },
+      {
+        concept: "Weeks 3-4",
+        text: "Listens and responds to a report, e.g., news/ topical issues\nIntroductory activities\n– Makes predictions\nDescribes events\n– Identifies main ideas and specific details\n– Relates to own life\n– Expresses and justifies own opinion with reasons\n– Asks critical questions which do not have obvious answers\n– Responds thoughtfully to critical questions\n– Discusses format, features, language use and structure of the text\nPresents an oral report\n– Uses appropriate structure: Introduction, body and conclusion\n– Presents central idea and supporting details\n– Uses appropriate body language and presentation skills, e.g., makes eye contact, volume\n– Participates in a discussion\n– Stays on topic\n– Gives constructive feedback\n– Maintains discussion\n– Shows sensitivity to the rights and feelings of others\nAssessment for Learning – in preparation for oral presentation",
+        atpPage: 19,
+      },
+      {
+        concept: "Weeks 5-6",
+        text: "Listens to and discusses an information text\nIntroductory activities\n– Makes predictions\n– Participates in discussions, explaining own opinion\nDescribes events\n– Identifies and explains cause and effect\n– Comments on the social, moral and cultural values\n– Asks critical questions\n– Expresses and justifies own opinion with reasons\nUses interaction strategies to communicate effectively in group situations",
+        atpPage: 20,
+      },
+    ],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T4-02",
+    term: 4,
+    weeks: "1-6",
+    hours: HOURS,
+    kind: "topic",
+    title: "READING AND VIEWING",
+    atpPages: "18-20",
+    objectives: [
+      {
+        concept: "Weeks 1-2",
+        text: "Reads a story, e.g., a folklore (myth/ legend) from the textbook or class reader\nReading for meaning\n– Uses a range of reading strategies:\n− Skimming for main ideas\n− Scanning for supporting details\n− Making predictions\n− Inferring the meaning of unfamiliar words and images\n− Reviewing to promote understanding\n− Understanding the effect of figurative and rhetorical devises\nComprehension strategies\n– Writers use vocabulary and language to describe the setting\n– Reads aloud individually with clear expression\n– Comments on plot, theme, characters and setting\n– Discusses new vocabulary from the read text\n– Uses a dictionary\nReading methodologies\nRead aloud/ Drop all and read/ group guided/ shared/ paired/ independent reading of the novelette\nReading for enjoyment\nNovel/ reader to be read daily for at least 30 minutes.",
+        atpPage: 18,
+      },
+      {
+        concept: "Weeks 3-4",
+        text: "Reads an information text with visuals, e.g., pictures/ diagrams/ maps\n– Pre-reading: Predicts from title, headings and pictures\nReading for meaning\n– Uses reading strategies:\n− Skimming for main ideas\n− Scanning for supporting details\n− Making predictions\n− Inferring the meaning of unfamiliar words and images\n− Reviewing to promote understanding\nComprehension strategies\n– Shares ideas and offers opinion using speculation and hypothesis\n– Discusses central idea and specific details\n– Expresses and justifies own opinion with reasons\n– Asks critical questions which do not have obvious answers\n– Responds thoughtfully to critical questions\n– Uses a mind map/ notes to summarise information\n– Uses a dictionary for vocabulary development [to be repeated with every activity]\nReading methodologies\nRead aloud/ Drop all and read/ group guided/ shared/ paired/ independent reading of the novelette\nReading for enjoyment\nNovel/ reader to be read daily for at least 30 minutes.",
+        atpPage: 19,
+      },
+      {
+        concept: "Weeks 5-6",
+        text: "Reads an information text with visuals, e.g., maps/ graphs/ charts/ tables\nReading for meaning:\n– Uses a range of reading strategies to identify the main and supporting ideas\n– Summarises information\n– Interprets visuals\n– Uses previous knowledge or textual clues to determine meaning\n– Makes inferences\n– Transfers information from the visual to narrative form.\nReflects on texts read independently\n– Retells story or main ideas\n– Expresses emotional response to texts read\n– Relates to own life\nReading for enjoyment\nNovel/ reader to be read daily for at least 30 minutes.",
+        atpPage: 20,
+      },
+    ],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T4-03",
+    term: 4,
+    weeks: "1-6",
+    hours: HOURS,
+    kind: "topic",
+    title: "WRITING AND PRESENTING",
+    atpPages: "18-20",
+    objectives: [
+      {
+        concept: "Weeks 1-2",
+        text: "Writes a story, e.g., a folklore (myth/ legend)\n– Uses animal characters\n– Develops plot, characters and setting\n– Selects content appropriate to the audience and purpose of the text\n– Uses language imaginatively, especially a variety of vocabulary\n– Uses figurative language, e.g., similes and metaphors\n– Links sentences into a coherent paragraph using pronouns, connecting words and correct punctuation\n– Uses appropriate grammar and spelling\nWrites descriptions of characters\n– Chooses relevant content\n– Stays on topic\n– Uses descriptive vocabulary, especially a range of adjectives\n– Uses figurative language, e.g., similes and metaphors\nUses the writing process\n– Brainstorms ideas using mind maps\n– Produces a first draft\n– Revises\n– Proofreads\n– Writes the final draft\n– Presents a neat, legible final draft Records words and their meanings in a personal dictionary or word wall.\nUses a dictionary for spelling and vocabulary development.\nUses reading log/ card to manage reading progress.",
+        atpPage: 18,
+      },
+      {
+        concept: "Weeks 3-4",
+        text: "Writes a report\n– Writes a report using a frame\n– Orders information logically\n– Uses appropriate grammar, spelling and punctuation\n– Presents work neatly using the proper format such as headings, spacing for paragraphs, etc.\nUses the writing process\n– Planning/ pre-writing\n– Drafting\n– Revising\n– Editing\n– Proofreading\n– Presenting\nRecords words and their meanings in a personal dictionary or word wall.\nUses a dictionary for spelling and vocabulary development.\nUses reading log/ card to manage reading progress.",
+        atpPage: 19,
+      },
+      {
+        concept: "Weeks 5-6",
+        text: "Writes an information text\n– Writes 3-4 paragraphs\n– Uses relevant content appropriate to the audience and purpose of the text\n– Expresses information clearly\n– Organises content logically\n– Writes a topic sentence and includes relevant information to develop a coherent paragraph\n– Links sentences into a coherent paragraph using pronouns, connecting words and correct punctuation\n– Uses a variety of sentence types\n– Uses appropriate grammar and spelling\nUses the writing process\n– Planning/ pre-writing\n– Drafting\n– Revising\n– Editing\n– Proofreading\n– Presenting\nRecords words and their meanings in a personal dictionary or a word wall.\nUses drawings or sentences using the words or explanations to show the meaning, etc.\nUses reading log/ card to manage reading progress.",
+        atpPage: 20,
+      },
+    ],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T4-04",
+    term: 4,
+    weeks: "1-6",
+    hours: HOURS,
+    kind: "topic",
+    title: "LANGUAGE STRUCTURES AND CONVENTIONS",
+    atpPages: "18-20",
+    objectives: [
+      {
+        concept: "Weeks 1-2",
+        text: "Word level work\nNoun prefixes, adjectives, adverbs, pronouns, conjunctions\nSentence level work\nSubject, object, subject-verb agreement, concord\nWord meaning\nProverbs, idioms, metaphors\nSpelling and punctuation\nDictionary use",
+        atpPage: 18,
+      },
+      {
+        concept: "Weeks 3-4",
+        text: "Word level work\nConjunctions, mood\nSentence level work\nNoun phrase, adjectival phrase, adverbial phrase, prepositional phrase\nWord meaning\nSynonyms, antonyms, homophones, homonyms, polysemy\nSpelling and punctuation\nWord division, dictionary use, capital letters",
+        atpPage: 19,
+      },
+      {
+        concept: "Weeks 5-6",
+        text: "Word level work\nDefinite and indefinite articles, adjectives\nSentence level work\nNoun clause, verb clause, negative form, question form\nWord meaning\nMetaphors, similes, proverbs, idioms\nSpelling and punctuation\nDictionary use, word division",
+        atpPage: 20,
+      },
+    ],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T4-05",
+    term: 4,
+    weeks: "3-4",
+    hours: HOURS,
+    kind: "assessment",
+    title: "FORMAL ASSESSMENT TASK 7",
+    atpPages: "20",
+    note: "FORMAL ASSESSMENT TASK 7\n• Oral presentation (20 marks)\nThis task is a continuation from Term 3. It will be completed and recorded in Term 4.",
+    objectives: [],
+    priorKnowledge: [],
+  },
+  {
+    code: "ENGFAL-G5-T4-06",
+    term: 4,
+    weeks: "7-8",
+    hours: HOURS,
+    kind: "assessment",
+    title: "FORMAL ASSESSMENT TASK 8:",
+    atpPages: "21",
+    note: "FORMAL ASSESSMENT TASK 8:\n• Transactional writing (10 marks)\nWritten before the controlled test\nRevision\nFormal assessment of the oral presentation\nFORMAL ASSESSMENT TASK 9: END-OF-THE-YEAR CONTROLLED TEST\nRESPONSE TO TEXTS (40 marks)",
+    objectives: [],
+    priorKnowledge: [],
+  },
+];
+
+export const WEEKLY_NOTES: WeeklyNote[] = [
+  {
+    term: 1,
+    kind: "Note in the week grid",
+    weeks: "1",
+    atpPage: 1,
+    text: "Baseline Assessment (set internally by the school) and Orientation to be conducted during the first 3 days of the term in Week 1 – Day 1 to 3. Data is captured so that competency is determined\nand learning gaps identified. This information should be used to inform subsequent teaching and learning activities.",
+  },
+  {
+    term: 3,
+    kind: "Note in the week grid",
+    weeks: "3-4",
+    atpPage: 13,
+    text: "NOTE TO THE TEACHER:\n✓ The research process continues over the two-week cycle\n✓ Evidence of activities and the process to be kept in learner workbook/ file/ portfolio of evidence\n✓ Demonstrate how to do research – “I do, We do, You do”\n✓ Findings in the research should respond to the driving question/ topic\n✓ Pay special attention to referencing and the format of the bibliography\n✓ Assess Stage 1: Research using a rubric/ checklist and providing feedback to learners\n✓ All activities must be done in class with the guidance of the teacher\n✓ Assessment for Learning should be ongoing",
+  },
+  {
+    term: 3,
+    kind: "Note in the week grid",
+    weeks: "5-6",
+    atpPage: 14,
+    text: "NOTE TO THE TEACHER\n✓ The writing process continues over the two-week cycle\n✓ Evidence of writing process to be kept in learner workbook/ file/ portfolio of evidence\n✓ Manage the writing process\n✓ Findings in the research should respond to the driving question/ topicPay special attention to referencing and the format of the bibliography\n✓ Assess Stage 2: Writing, using a rubric and providing feedback to learners\n✓ All activities must be done in class with the guidance of the teacher\n✓ Each learner to write his/ her own work that will be marked individually, using a rubric\nNOTES\n• All activities must be done in class with the guidance of the teacher.\n• The oral presentation may be done in the following ways: Independent, pairs or groups but marked individually with a separate rubric.\n• It should be relevant to the genre chosen, e.g., poetry/ folklore/ drama/ short story).\n• For Example: Drama can do role-play, Poetry: Slam Poetry, etc.\n• Preparation for the oral presentation should commence in Term 3 and executed during Term 4 for recording and reporting purposes.\nAssessment for Learning should be ongoing.",
+  },
+  {
+    term: 4,
+    kind: "Note in the week grid",
+    weeks: "9-10",
+    atpPage: 21,
+    text: "Question 1: Literary/ non-literary text comprehension (15 marks)\nQuestion 2: Visual text comprehension (10 marks)\nQuestion 3: Summary writing (5 marks)\nQuestion 4: Language structures and conventions (10 marks)",
+  },
+  {
+    term: 1,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 6,
+    text: "FORMATIVE ASSESSMENT ACTIVITIES (ASSESSMENT FOR LEARNING)",
+  },
+  {
+    term: 1,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 6,
+    text: "Listening and Speaking activities\n• Variety of Listening and Speaking activities\nReading and Viewing activities\n• Reading process\n• Reading aloud activities\n• Reading comprehension activities\n• Literature activities based on the three\nprescribed genres for the semester\nWriting and Presenting activities\n• Writing process\n• Summary\n• Creative writing\n• Transactional texts\nLanguage Structures and Conventions\nactivities\nVariety of Language Structures and Convention\nactivities are aligned to the text type",
+  },
+  {
+    term: 1,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 6,
+    text: "CAPS: FORMAL ASSESSMENT TASKS: FIRST ADDITIONAL LANGUAGES (FAL): GRADE 5 TERM 1",
+  },
+  {
+    term: 1,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 6,
+    text: "FORMAL ASSESSMENT TASK 1: ORAL\nFORMAL ASSESSMENT TASK 2: WRITING\nFORMAL ASSESSMENT TASK 3",
+  },
+  {
+    term: 1,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 6,
+    text: "• Read Aloud (20 marks)\nCommence with this task in Term 1 and conclude in Term 2 when\nthe mark will be recorded.\n• Essay (20 marks)\nDescriptive/ narrative (3 paragraphs)\nDuring the term\nRESPONSE TO TEXTS (40 marks)\n• Literary/ non-literary text (15 marks)\n• Visual text (10 marks)\n• Language structures and conventions (15 marks)",
+  },
+  {
+    term: 2,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 7,
+    text: "TERM 2",
+  },
+  {
+    term: 2,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 11,
+    text: "FORMATIVE ASSESSMENT ACTIVITIES (ASSESSMENT FOR LEARNING)",
+  },
+  {
+    term: 2,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 11,
+    text: "Listening and Speaking activities\nReading and Viewing activities\nWriting and Presenting activities\nLanguage Structures and",
+  },
+  {
+    term: 2,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 11,
+    text: "• Variety of Listening and Speaking activities\n• Reading process\n• Writing process\nConventions activities",
+  },
+  {
+    term: 2,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 11,
+    text: "• Reading aloud activities\n• Reading comprehension activities\n• Literature activities based on the three\nprescribed genres for the semester\n• Summary\n• Creative writing\n• Transactional text\nVariety of Language Structures and Convention\nactivities are aligned to text types",
+  },
+  {
+    term: 2,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 11,
+    text: "CAPS: FORMAL ASSESSMENT TASKS: FIRST ADDITIONAL LANGUAGES (FAL): GRADE 5 TERM 2",
+  },
+  {
+    term: 2,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 11,
+    text: "FORMAL ASSESSMENT TASK 1: ORAL\nFORMAL ASSESSMENT TASK 4: WRITING\nFORMAL ASSESSMENT TASK 5: JUNE CONTROLLED TEST",
+  },
+  {
+    term: 2,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 11,
+    text: "• Read Aloud (20 marks)\n• Transactional writing (10 marks)\nRESPONSE TO TEXTS (40 marks)",
+  },
+  {
+    term: 2,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 11,
+    text: "This task is a continuation from Term 1. It will be completed and\nrecorded in Term 2.\nWritten before the controlled test\n• Question 1: Literary/ non-literary text comprehension (15\nmarks)\n• Question 2: Visual text comprehension (10 marks)\n• Question 3: Summary writing (5 marks)\n• Question 4: Language structures and conventions in context\n(10 marks)",
+  },
+  {
+    term: 3,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 12,
+    text: "TERM 3",
+  },
+  {
+    term: 3,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 17,
+    text: "GRADE 5 FORMATIVE ASSESSMENT TASKS (ASSESSMENT FOR LEARNING): TERM 3",
+  },
+  {
+    term: 3,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 17,
+    text: "Listening and Speaking activities\n• Variety of Listening and Speaking activities\n• Class discussions\n• Conversations\n• Debate\nReading and Viewing activities\n• Reading daily\n• Reading process\n• Reading aloud and other methodologies\n• Reading comprehension activities (Reading for\nmeaning)\n• Literature activities based on the literature\ngenres studied\nWriting and Presenting activities\n• Writing process\n• Summarising\n• Paragraphing\n• Creative writing\n• Transactional texts\nLanguage Structures and Conventions\nactivities\nVariety of Language Structures and Convention\nactivities are aligned to text type",
+  },
+  {
+    term: 3,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 17,
+    text: "INFORMAL OR FORMATIVE ASSESSMENT",
+  },
+  {
+    term: 3,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 17,
+    text: "• Informal assessments should be used to guide instruction and opportunities for remediation and strengthening.",
+  },
+  {
+    term: 3,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 17,
+    text: "• Through the use of questioning, discussions and observation, informal assessments can provide a teacher with quick feedback.",
+  },
+  {
+    term: 3,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 17,
+    text: "• Assessment for Learning should be ongoing.",
+  },
+  {
+    term: 3,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 17,
+    text: "• Ongoing Assessment for Learning to prepare for the oral presentation in Term 4",
+  },
+  {
+    term: 3,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 17,
+    text: "CAPS: SUMMARY OF FORMAL ASSESSMENT TASKS: FIRST ADDITIONAL LANGUAGES (FAL): GRADE 5 TERM 3",
+  },
+  {
+    term: 3,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 17,
+    text: "FORMAL ASSESSMENT TASK 6: CREATIVE WRITING PROJECT\nFORMAL ASSESSMENT TASK 7: ORAL",
+  },
+  {
+    term: 3,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 17,
+    text: "• Stage 1: Research (10 marks)\n• Oral presentation of creative writing project (20 marks)",
+  },
+  {
+    term: 3,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 17,
+    text: "• Stage 2: Writing (30 marks)\nTotal marks (40)\n▪ Creative writing project will be based on any ONE of the literature genres studied: Poetry/\nfolklore/ drama/ short story\nTotal marks (20)\n▪ Commence with the oral task in Term 3 and conclude in Term 4 when the marks will be\nrecorded\n▪ There must be a variation of genres across the grades\n▪ Ongoing Assessment for Learning to prepare for the oral presentation in Term 4\n▪ Grades 4-6 amendments of weightings of 80% (SBA) and 20% (exams)",
+  },
+  {
+    term: 4,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 18,
+    text: "TERM 4",
+  },
+  {
+    term: 4,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 21,
+    text: "FORMATIVE ASSESSMENT ACTIVITIES (ASSESSMENT FOR LEARNING)",
+  },
+  {
+    term: 4,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 21,
+    text: "Listening and Speaking activities\n• Variety of Listening and Speaking activities\nReading and Viewing activities\n• Reading process\n• Reading aloud activities\n• Reading comprehension activities\n• Literature activities based on the three prescribed\ngenres for the semester\nWriting and Presenting activities\n• Writing process\n• Summary\n• Creative writing\n• Transactional text\nLanguage Structures and Conventions\nactivities\nVariety of Language Structures and Convention\nactivities are aligned with the text types",
+  },
+  {
+    term: 4,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 21,
+    text: "CAPS: SUMMARY OF FORMAL ASSESSMENT TASKS: FIRST ADDITIONAL LANGUAGES (FAL): GRADE 5 TERM 4",
+  },
+  {
+    term: 4,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 21,
+    text: "FORMAL ASSESSMENT TASK 7: ORAL\n• Read Aloud (20 marks)\nThis task is a continuation from Term 3. It will be completed and\nrecorded in Term 4.\nFORMAL ASSESSMENT TASK 8: WRITING\n• Transactional writing (10 marks)\nWritten before the end-of-the-year controlled test\nFORMAL ASSESSMENT TASK 9: END-OF-THE-YEAR\nCONTROLLED TEST\nRESPONSE TO TEXTS (40 marks)\n• Question 1: Literary/ non-literary text comprehension (15 marks)\n• Question 2: Visual text comprehension (10 marks)\n• Question 3: Summary writing (5 marks)\n• Question 4: Language structures and conventions (10 marks)",
+  },
+  {
+    term: 4,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 22,
+    text: "CAPS: FORMAL ASSESSMENT TASKS: FIRST ADDITIONAL LANGUAGES (FAL): GRADE 5",
+  },
+  {
+    term: 4,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 22,
+    text: "DURING THE YEAR\nEXAMINATION",
+  },
+  {
+    term: 4,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 22,
+    text: "SCHOOL-BASED ASSESSMENT (SBA)\nEXAMS",
+  },
+  {
+    term: 4,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 22,
+    text: "Six (6) formal assessment tasks\n1 oral task – Presentation on the creative writing project (Semester 2)",
+  },
+  {
+    term: 4,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 22,
+    text: "1 transactional writing task",
+  },
+  {
+    term: 4,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 22,
+    text: "1 oral task (Read Aloud across Semester 1)\n1 end-of-the-year controlled test",
+  },
+  {
+    term: 4,
+    kind: "Term summary page (formative and formal assessment)",
+    weeks: "Whole term",
+    atpPage: 22,
+    text: "3 writing tasks\n1 response to texts\n1 June controlled test",
+  },
+];
+
+export const FLAGS: Flag[] = [
+  {
+    area: "Older edition in use",
+    issue:
+      "No 2026 Annual Teaching Plan for English First Additional Language Grade 5 was on the DBE website in December 2026, so the most recent official plan (2023/24) is used, clearly labelled as such. Is this what schools use in 2026?",
+    where: "Whole plan",
+  },
+  {
+    area: "How the plan was copied",
+    issue:
+      "The plan is a week grid with four skill columns (LISTENING AND SPEAKING; READING AND VIEWING; WRITING AND PRESENTING; LANGUAGE STRUCTURES AND CONVENTIONS). In each term every column is one topic, titled with the column heading as printed, and every two-week cell is one objective, word for word, with its weeks as the concept. Bullets are written '– ' and ticks '✓ '; bold sub-headings are kept on their own lines. Is this split useful to children and parents, or should the text types (for example 'Reads folklore') become the topics?",
+    where: "Whole plan",
+    decision: "Our choice; please confirm.",
+  },
+  {
+    area: "Not imported",
+    issue:
+      "The baseline assessment note, notes to the teacher, the 'NOTES' boxes and the term summary pages (formative assessment activities and the CAPS summary of formal assessment tasks) are kept word for word in the 'Weekly notes (not imported)' sheet only.",
+    where: "Whole plan",
+  },
+  {
+    area: "Formal assessment",
+    issue:
+      "Each formal assessment task printed in the week grid is an assessment row (children do not see it); its note is the box as printed. Where a box also holds a note to the teacher, the note is kept with it. The weeks are those of the row the box is printed under.",
+    where: "Assessment rows",
+  },
+  {
+    area: "Home Language or First Additional Language",
+    issue:
+      "Home Language and First Additional Language are loaded as separate subjects, so every child in this grade sees English and Afrikaans at both levels. A learner takes one Home Language and one First Additional Language. Should parents choose which two a child sees?",
+    where: "Whole plan",
+    decision: "Founder to decide (open question 31).",
+  },
+  {
+    area: "Week labels",
+    issue:
+      "In Term 3 the week column also names the creative writing project stage (Weeks 3-4: 'CWP STAGE 1 RESEARCH'; Weeks 5-6: 'CWP STAGE 2 WRITING'). The label is kept in the objective's concept, as printed.",
+    where: "Term 3",
+  },
+];

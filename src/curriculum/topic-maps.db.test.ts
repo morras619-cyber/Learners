@@ -6,13 +6,15 @@ import { MAPS as LATER } from "../../scripts/curriculum/build-g5-g7-topic-maps";
 import { MAPS as SCIENCE } from "../../scripts/curriculum/build-ns-topic-maps";
 import { MAPS as SOCIAL } from "../../scripts/curriculum/build-ss-topic-maps";
 import { MAPS as LIFE } from "../../scripts/curriculum/build-ls-topic-maps";
+import { MAPS as LANGUAGES } from "../../scripts/curriculum/build-lang-topic-maps";
 import { subjectsForGrade, topicForLearner, topicsForSubject } from "./browse";
 import { importTopicMap } from "./import";
 import { readTopicMap } from "./topic-map";
 
 const db = testDb();
 /** Every topic map built from a checked transcription (Grade 4 Mathematics has its own tests). */
-const MAPS = [...FOUNDATION, ...LATER, ...SCIENCE, ...SOCIAL, ...LIFE];
+const MAPS = [...FOUNDATION, ...LATER, ...SCIENCE, ...SOCIAL, ...LIFE, ...LANGUAGES];
+const LANGUAGE_CODES = ["AFRFAL", "AFRHL", "ENGFAL", "ENGHL"];
 
 beforeAll(async () => {
   await resetDb(db);
@@ -116,7 +118,8 @@ describe("older plans are clearly labelled", () => {
     const flags = await db.curriculumFlag.findMany({ where: { area: "Older edition in use" } });
     // 5 Mathematics maps (Grades 1, 2, 3, 6, 7) + Social Sciences Grades 4-7 (Geography and
     // History share one plan per grade, and an identical flag is stored once) + Life Skills 4-6
-    expect(flags).toHaveLength(5 + 4 + 3);
+    // + English and Afrikaans, Home Language and First Additional Language, Grades 4-7
+    expect(flags).toHaveLength(5 + 4 + 3 + 16);
   });
 
   it("Grade 1-3 weekly notes stay in the spreadsheet only (no prior-knowledge rows imported)", async () => {
@@ -156,9 +159,13 @@ describe("Natural Sciences and Technology (Grades 4-6) and Natural Sciences (Gra
 
   it("Grade 4 adds Natural Sciences and Technology; Grade 7 has Natural Sciences instead", async () => {
     const g4 = await subjectsForGrade(db, { gradeNumber: 4, allowDraftContent: true });
-    expect(g4.subjects.map((s) => s.code).sort()).toEqual(["LS", "MATH", "NST", "SSG", "SSH"]);
+    expect(g4.subjects.map((s) => s.code).sort()).toEqual(
+      [...LANGUAGE_CODES, "LS", "MATH", "NST", "SSG", "SSH"].sort(),
+    );
     const g7 = await subjectsForGrade(db, { gradeNumber: 7, allowDraftContent: true });
-    expect(g7.subjects.map((s) => s.code).sort()).toEqual(["MATH", "NS", "SSG", "SSH"]);
+    expect(g7.subjects.map((s) => s.code).sort()).toEqual(
+      [...LANGUAGE_CODES, "MATH", "NS", "SSG", "SSH"].sort(),
+    );
     const g2 = await subjectsForGrade(db, { gradeNumber: 2, allowDraftContent: true });
     expect(g2.subjects.map((s) => s.code)).toEqual(["LS", "MATH"]);
   });
@@ -321,5 +328,80 @@ describe("Life Skills Grades 1-3 (from the CAPS, as the founder chose)", () => {
       concept: "Locomotor",
       text: "Dodging and walking in different directions",
     });
+  });
+});
+
+describe("English and Afrikaans (Grades 4-7)", () => {
+  it("Home Language and First Additional Language are four subjects, all from the 2023/24 ATP", async () => {
+    const subjects = await db.subject.findMany({ where: { code: { in: LANGUAGE_CODES } } });
+    expect(subjects.map((s) => [s.code, s.name]).sort()).toEqual([
+      ["AFRFAL", "Afrikaans Eerste Addisionele Taal"],
+      ["AFRHL", "Afrikaans Huistaal"],
+      ["ENGFAL", "English First Additional Language"],
+      ["ENGHL", "English Home Language"],
+    ]);
+    const docs = await db.topic.findMany({
+      where: { subject: { code: { in: LANGUAGE_CODES } } },
+      select: { sourceDocument: { select: { versionLabel: true } } },
+      distinct: ["sourceDocumentId"],
+    });
+    expect(docs.map((d) => d.sourceDocument.versionLabel)).toEqual(Array(16).fill("2023/24 ATP"));
+  });
+
+  it("not before Grade 4 (the Foundation Phase plans are a later step)", async () => {
+    const g3 = await subjectsForGrade(db, { gradeNumber: 3, allowDraftContent: true });
+    expect(g3.subjects.map((s) => s.code)).toEqual(["LS", "MATH"]);
+  });
+
+  it("each term lists the four skill columns as printed; assessment rows are not listed", async () => {
+    const list = await topicsForSubject(db, "ENGHL", { gradeNumber: 4, allowDraftContent: true });
+    expect(list!.terms.map((t) => t.number)).toEqual([1, 2, 3, 4]);
+    for (const term of list!.terms) {
+      expect(term.topics.map((t) => t.title)).toEqual([
+        "LISTENING AND SPEAKING",
+        "READING AND VIEWING",
+        "WRITING AND PRESENTING",
+        "LANGUAGE STRUCTURES AND CONVENTIONS",
+      ]);
+    }
+    const af = await topicsForSubject(db, "AFRHL", { gradeNumber: 5, allowDraftContent: true });
+    expect(af!.terms[1].topics.map((t) => t.title)).toEqual([
+      "LUISTER EN PRAAT (MONDELING)",
+      "LEES EN KYK",
+      "SKRYF EN AANBIED",
+      "TAALSTRUKTURE EN -KONVENSIES",
+    ]);
+    const tasks = await db.topic.findMany({
+      where: { subject: { code: "ENGHL" }, grade: { number: 4 }, kind: "assessment" },
+      orderBy: { code: "asc" },
+    });
+    expect(tasks[0]).toMatchObject({
+      code: "ENGHL-G4-T1-05",
+      title: "FORMAL ASSESSMENT TASK 1: ORAL",
+      weeks: "3-4",
+    });
+  });
+
+  it("each two-week cell is one objective, word for word, with its weeks and page", async () => {
+    const en = await db.topic.findFirstOrThrow({
+      where: { code: "ENGHL-G4-T1-01" },
+      include: { objectives: { orderBy: { sortOrder: "asc" } } },
+    });
+    expect(en.objectives[0]).toMatchObject({
+      concept: "Weeks 1-2",
+      text: "Listens to information text of a poster advertising an event\n– Identifies specific details\n– Interprets the information given\n– Relates to personal experience",
+      sourcePage: 1,
+    });
+    const af = await db.topic.findFirstOrThrow({
+      where: { code: "AFRHL-G5-T2-01" },
+      include: { objectives: { orderBy: { sortOrder: "asc" } } },
+    });
+    const weeks34 = af.objectives.find((o) => o.concept === "Weeks 3-4")!;
+    expect(weeks34.sourcePage).toBe(8);
+    expect(weeks34.text.split("\n").slice(0, 3)).toEqual([
+      "Luister en reageer op ’n weerverslag",
+      "Inleidende adtiwiteite",
+      "– Maak voorspellings",
+    ]);
   });
 });

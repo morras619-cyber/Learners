@@ -58,6 +58,10 @@ describe("what learners see", () => {
   it("with drafts switched on, draft content is shown and flagged for the prototype banner", async () => {
     const home = await subjectsForGrade(db, G4_DRAFTS);
     expect(home.subjects.map((s) => s.name)).toEqual([
+      "Afrikaans Eerste Addisionele Taal",
+      "Afrikaans Huistaal",
+      "English First Additional Language",
+      "English Home Language",
       "Life Skills",
       "Mathematics",
       "Natural Sciences and Technology",

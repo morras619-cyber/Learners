@@ -26,6 +26,22 @@ data. Every topic and objective in the database cites one of these (document, ve
 | `CAPS_FP_Life_Skills_GrR-3_2011.pdf`                   | CAPS Life Skills, Foundation Phase, Grades R-3 (used for Grades 1-3: pp.35-70 by PDF page; printed page numbers are 5 lower)                                      | © 2011 DBE                  | 74             |
 | `CAPS_IP_Mathematics_Gr4-6_2011.pdf`                   | CAPS Mathematics, Intermediate Phase, Grades 4-6                                                                                                                  | © 2011 DBE (published 2012) | 306            |
 | `KABV_IF_Wiskunde_Gr4-6_2011.pdf`                      | KABV Wiskunde, Intermediêre fase, Graad 4-6 (Afrikaans CAPS)                                                                                                      | © 2011 DBE                  | 312            |
+| `2023-24_ATP_English_HL_Grade_4.pdf`                   | 2023/24 Annual Teaching Plan: English Home Language: Grade 4 (no 2026 plan published)                                                                             | 2023/24 ATP                 | 22 (Terms 1-4) |
+| `2023-24_ATP_English_HL_Grade_5.pdf`                   | 2023/24 Annual Teaching Plan: English Home Language: Grade 5 (no 2026 plan published)                                                                             | 2023/24 ATP                 | 22 (Terms 1-4) |
+| `2023-24_ATP_English_HL_Grade_6.pdf`                   | 2023/24 Annual Teaching Plan: English Home Language: Grade 6 (no 2026 plan published)                                                                             | 2023/24 ATP                 | 23 (Terms 1-4) |
+| `2023-24_ATP_English_HL_Grade_7.pdf`                   | 2023/24 Annual Teaching Plan: English Home Language: Grade 7 (no 2026 plan published)                                                                             | 2023/24 ATP                 | 20 (Terms 1-4) |
+| `2023-24_ATP_English_FAL_Grade_4.pdf`                  | 2023/24 Annual Teaching Plan: English First Additional Language: Grade 4 (no 2026 plan published)                                                                 | 2023/24 ATP                 | 22 (Terms 1-4) |
+| `2023-24_ATP_English_FAL_Grade_5.pdf`                  | 2023/24 Annual Teaching Plan: English First Additional Language: Grade 5 (no 2026 plan published)                                                                 | 2023/24 ATP                 | 22 (Terms 1-4) |
+| `2023-24_ATP_English_FAL_Grade_6.pdf`                  | 2023/24 Annual Teaching Plan: English First Additional Language: Grade 6 (no 2026 plan published)                                                                 | 2023/24 ATP                 | 23 (Terms 1-4) |
+| `2023-24_ATP_English_FAL_Grade_7.pdf`                  | 2023/24 Annual Teaching Plan: English First Additional Language: Grade 7 (no 2026 plan published)                                                                 | 2023/24 ATP                 | 21 (Terms 1-4) |
+| `2023-24_ATP_Afrikaans_HL_Grade_4.pdf`                 | 2023/24 Annual Teaching Plan: Afrikaans Huistaal: Grade 4 (no 2026 plan published)                                                                                | 2023/24 ATP                 | 23 (Terms 1-4) |
+| `2023-24_ATP_Afrikaans_HL_Grade_5.pdf`                 | 2023/24 Annual Teaching Plan: Afrikaans Huistaal: Grade 5 (no 2026 plan published)                                                                                | 2023/24 ATP                 | 21 (Terms 1-4) |
+| `2023-24_ATP_Afrikaans_HL_Grade_6.pdf`                 | 2023/24 Annual Teaching Plan: Afrikaans Huistaal: Grade 6 (no 2026 plan published)                                                                                | 2023/24 ATP                 | 20 (Terms 1-4) |
+| `2023-24_ATP_Afrikaans_HL_Grade_7.pdf`                 | 2023/24 Annual Teaching Plan: Afrikaans Huistaal: Grade 7 (no 2026 plan published)                                                                                | 2023/24 ATP                 | 22 (Terms 1-4) |
+| `2023-24_ATP_Afrikaans_FAL_Grade_4.pdf`                | 2023/24 Annual Teaching Plan: Afrikaans Eerste Addisionele Taal: Grade 4 (no 2026 plan published)                                                                 | 2023/24 ATP                 | 23 (Terms 1-4) |
+| `2023-24_ATP_Afrikaans_FAL_Grade_5.pdf`                | 2023/24 Annual Teaching Plan: Afrikaans Eerste Addisionele Taal: Grade 5 (no 2026 plan published)                                                                 | 2023/24 ATP                 | 23 (Terms 1-4) |
+| `2023-24_ATP_Afrikaans_FAL_Grade_6.pdf`                | 2023/24 Annual Teaching Plan: Afrikaans Eerste Addisionele Taal: Grade 6 (no 2026 plan published)                                                                 | 2023/24 ATP                 | 20 (Terms 1-4) |
+| `2023-24_ATP_Afrikaans_FAL_Grade_7.pdf`                | 2023/24 Annual Teaching Plan: Afrikaans Eerste Addisionele Taal: Grade 7 (no 2026 plan published)                                                                 | 2023/24 ATP                 | 24 (Terms 1-4) |
 
 Grades 1-3 were downloaded in December 2026 from
 https://www.education.gov.za/Curriculum/NationalCurriculumStatementsGradesR-12/2023ATPsFP.aspx
@@ -48,6 +64,9 @@ Life Skills Grades 4-6 were downloaded in December 2026 from the same Intermedia
 The Life Skills CAPS for Grades R-3 was downloaded in December 2026 from
 https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSFoundation.aspx
 (listed as "Life Skills", English).
+
+English and Afrikaans (Home Language and First Additional Language) Grades 4-7 were downloaded in
+December 2026 from the same Intermediate and Senior Phase pages (the files are the 2023/24 plans).
 
 When the ATP and CAPS disagree (e.g. which term a topic is taught in), the difference is
 recorded and flagged to the founder; it is never resolved silently.
