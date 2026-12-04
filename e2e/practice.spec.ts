@@ -17,11 +17,13 @@ async function addChild(
   grade: string,
   pin: string,
   language: "English" | "Afrikaans" = "English",
+  artForms: string[] = [], // Grade 7: two Creative Arts forms
 ) {
   await page.goto("/account/children/new");
   await page.getByLabel("Nickname", { exact: true }).fill(nickname);
   await page.getByLabel("Grade", { exact: true }).selectOption(grade);
   await page.getByRole("radio", { name: language, exact: true }).check();
+  for (const a of artForms) await page.getByRole("checkbox", { name: a, exact: true }).check();
   await page.locator("label", { hasText: "Zebra" }).click();
   await page.getByLabel("PIN (4 numbers)").fill(pin);
   await page.getByLabel("Type the PIN again").fill(pin);
@@ -263,7 +265,7 @@ test("practice pages need a child to be logged in", async ({ page }) => {
 test("Grade 1 and Grade 7 children can practise maths (Stage 23)", async ({ page }) => {
   await signUpConfirmedParent(page, uniqueEmail("grades17"));
   await addChild(page, "Lwazi", "1", "2580");
-  await addChild(page, "Naomi", "7", "1470");
+  await addChild(page, "Naomi", "7", "1470", "English", ["Drama", "Visual Arts"]);
   await page.getByRole("button", { name: "Set up this device for my children" }).click();
   await expect(page).toHaveURL(/\/kids$/);
 
