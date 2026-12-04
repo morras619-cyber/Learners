@@ -284,13 +284,18 @@ export const MEASUREMENT_TEMPLATES = {
     params: z.object({
       pairs: z.array(z.enum(Object.keys(UNITS) as [UnitPair, ...UnitPair[]])).min(1),
       maxBig: z.number().int().min(1).max(100),
+      /** At most this many decimal places in the answer (the ATP says 2 in Grade 6). */
+      maxPlaces: z.number().int().min(1).max(3).default(3),
     }),
     easier: (p) => ({ ...p, maxBig: Math.min(p.maxBig, 9) }),
-    generate: ({ pairs, maxBig }, rng, m) => {
+    generate: ({ pairs, maxBig, maxPlaces }, rng, m) => {
       const [big, small, per] = UNITS[pick(rng, pairs)];
       const places = Math.log10(per);
-      let units = randomInt(rng, per + 1, Math.max(per + 1, maxBig * per)); // in the small unit
-      if (units % per === 0) units -= Math.max(1, per / 2); // keep a decimal part
+      // Steps of 10 g (for example) when only 2 decimal places of kg are allowed.
+      const grain = 10 ** Math.max(0, places - maxPlaces);
+      const lo = Math.ceil((per + 1) / grain);
+      let units = grain * randomInt(rng, lo, Math.max(lo, (maxBig * per) / grain)); // small unit
+      if (units % per === 0) units -= Math.max(grain, per / 2); // keep a decimal part
       const answer = `${shortDecimal(units, places)} ${big}`;
       const wrong = [
         shortDecimal(units * 10, places),
@@ -318,6 +323,43 @@ export const MEASUREMENT_TEMPLATES = {
                 `${f(units)} ÷ ${f(per)} = ${shortDecimal(units, places)}`,
               ),
             ),
+          ],
+        },
+      };
+    },
+  }),
+
+  "compare-measures": define({
+    type: "multiple_choice",
+    description: "Which is more: two amounts written in different units (1 kg 200 g or 1 500 g)?",
+    params: z.object({
+      pairs: z.array(z.enum(Object.keys(UNITS) as [UnitPair, ...UnitPair[]])).min(1),
+      maxBig: z.number().int().min(1).max(100),
+    }),
+    easier: (p) => ({ ...p, maxBig: Math.min(p.maxBig, 3) }),
+    generate: ({ pairs, maxBig }, rng, m) => {
+      const pair = pick(rng, pairs);
+      const [big, small, per] = UNITS[pair];
+      const whole = randomInt(rng, 1, maxBig);
+      const part = randomInt(rng, 1, per - 1);
+      const a = whole * per + part; // shown as "1 kg 200 g"
+      let b = a;
+      while (b === a) b = randomInt(rng, Math.max(1, a - per), a + per); // in the small unit
+      const textA = `${f(whole)} ${big} ${f(part)} ${small}`;
+      const textB = `${f(b)} ${small}`;
+      const answer = a > b ? textA : textB;
+      const kind = pair === "kg-g" ? "mass" : pair === "l-ml" ? "capacity" : "length";
+      return {
+        type: "multiple_choice",
+        prompt: m.mq.whichMore(kind),
+        choices: [textA, textB],
+        answer,
+        workedStep: m.mq.sameUnitStep(textA, `${f(a)} ${small}`, answer),
+        facts: {
+          kind: "steps",
+          steps: [
+            step(m.mq.sameUnit(small), `1 ${big} = ${f(per)} ${small}`),
+            step(m.mq.sameUnitStep(textA, `${f(a)} ${small}`, answer)),
           ],
         },
       };

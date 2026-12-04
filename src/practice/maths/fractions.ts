@@ -566,13 +566,18 @@ export const FRACTION_TEMPLATES = {
       ops: z.array(z.enum(["+", "−", "×10", "÷10", "×whole", "÷whole", "round"])).min(1),
       places: z.number().int().min(1).max(3),
       maxWhole: z.number().int().min(1),
+      /** For ×10 and ÷10: which of 10, 100 and 1 000 to use. */
+      powers: z
+        .array(z.union([z.literal(10), z.literal(100), z.literal(1000)]))
+        .min(1)
+        .default([10, 100, 1000]),
     }),
     easier: (p, level) => ({
       ...p,
       places: level === 1 ? 1 : Math.min(p.places, 2),
       maxWhole: Math.min(p.maxWhole, 20),
     }),
-    generate: ({ ops, places, maxWhole }, rng, m) => {
+    generate: ({ ops, places, maxWhole, powers }, rng, m) => {
       const op = pick(rng, ops);
       const s = 10 ** places;
       const num = () => randomInt(rng, 1, maxWhole * s);
@@ -588,7 +593,7 @@ export const FRACTION_TEMPLATES = {
         prompt = `${shortDecimal(a, places)} ${op} ${shortDecimal(b, places)} = ?`;
         work = m.mq.lineUpCommas;
       } else if (op === "×10" || op === "÷10") {
-        const k = pick(rng, [10, 100, 1000]);
+        const k = pick(rng, powers);
         const a = num();
         const kp = Math.log10(k);
         if (op === "×10") {

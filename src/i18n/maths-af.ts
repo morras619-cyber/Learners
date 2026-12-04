@@ -375,6 +375,14 @@ export const mathsAf: MathsMessages = {
   monthBefore: (mo: S) => `Watter maand kom voor ${mo}?`,
   inOrder: (list: S) => `In volgorde: ${list}.`,
   convertTo: (amount: S, unit: S) => `Skryf ${amount} in ${unit}.`,
+  whichMore: (kind): S =>
+    ({
+      mass: "Watter een is swaarder?",
+      length: "Watter een is langer?",
+      capacity: "Watter een hou meer?",
+    })[kind],
+  sameUnit: (u: S) => `Skryf albei in ${u}.`,
+  sameUnitStep: (a: S, aSmall: S, ans: S) => `${a} = ${aSmall}. Dus is ${ans} meer.`,
   whichLongest: "Watter een is die langste?",
   whichShortest: "Watter een is die kortste?",
   sameStart: "Hulle begin almal by dieselfde lyn. Kyk waar elkeen eindig.",

@@ -191,7 +191,11 @@ const SAMPLES: Record<Key, unknown[]> = {
     { pairs: ["cm-mm", "m-cm", "km-m", "kg-g", "l-ml"], maxBig: 1000, bothWays: true },
   ],
   "convert-decimal-units": [
-    { pairs: ["kg-g"], maxBig: 9 },
+    { pairs: ["kg-g"], maxBig: 9, maxPlaces: 2 },
+    { pairs: ["cm-mm", "m-cm", "km-m", "kg-g", "l-ml"], maxBig: 100 },
+  ],
+  "compare-measures": [
+    { pairs: ["kg-g"], maxBig: 3 },
     { pairs: ["cm-mm", "m-cm", "km-m", "kg-g", "l-ml"], maxBig: 100 },
   ],
   "longest-shortest": [{ count: 2 }, { count: 5 }],

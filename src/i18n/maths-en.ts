@@ -366,6 +366,12 @@ export const mathsEn = {
   monthBefore: (mo: S) => `Which month comes before ${mo}?`,
   inOrder: (list: S) => `In order: ${list}.`,
   convertTo: (amount: S, unit: S) => `Write ${amount} in ${unit}.`,
+  whichMore: (kind: Measure): S =>
+    ({ mass: "Which is heavier?", length: "Which is longer?", capacity: "Which holds more?" })[
+      kind
+    ],
+  sameUnit: (u: S) => `Write both in ${u}.`,
+  sameUnitStep: (a: S, aSmall: S, ans: S) => `${a} = ${aSmall}. So ${ans} is more.`,
   whichLongest: "Which one is the longest?",
   whichShortest: "Which one is the shortest?",
   sameStart: "They all start at the same line. Look where each one ends.",
