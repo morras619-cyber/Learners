@@ -50,7 +50,7 @@ export const af: Messages = {
     noQuestions: "Nog geen oefenvrae vir hierdie onderwerp nie.",
     forGrownUps: "Vir grootmense: wat hierdie onderwerp dek",
     stillEnglish:
-      "Reëls in Engels het nog nie ’n amptelike Afrikaanse bewoording nie (uit die Engelse 2026-onderrigplan).",
+      "Reëls in Engels het nog nie ’n amptelike Afrikaanse bewoording nie (uit die Engelse onderrigplan).",
     questionOf: (i: number, n: number) => `Vraag ${i} van ${n}`,
     levelOf: (l: number) => `Vlak ${l} van 3`,
     progress: "Vordering",

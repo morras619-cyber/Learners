@@ -404,4 +404,23 @@ describe("English and Afrikaans (Grades 4-7)", () => {
       "– Maak voorspellings",
     ]);
   });
+
+  it("the Afrikaans plans are Afrikaans wording, not English awaiting a translation", async () => {
+    const af = await db.topic.findFirstOrThrow({ where: { code: "AFRHL-G5-T2-01" } });
+    for (const language of ["af", "en"] as const) {
+      const shown = await topicForLearner(db, af.id, {
+        gradeNumber: 5,
+        allowDraftContent: true,
+        language,
+      });
+      expect(shown!.objectives.every((o) => !o.english && o.afrikaans)).toBe(true);
+    }
+    const en = await db.topic.findFirstOrThrow({ where: { code: "ENGHL-G5-T2-01" } });
+    const shown = await topicForLearner(db, en.id, {
+      gradeNumber: 5,
+      allowDraftContent: true,
+      language: "af",
+    });
+    expect(shown!.objectives.every((o) => o.english && !o.afrikaans)).toBe(true);
+  });
 });

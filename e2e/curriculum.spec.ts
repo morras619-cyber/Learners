@@ -157,7 +157,9 @@ test("a Grade 6 child sees Grade 6 Mathematics, History, Life Skills and English
   await page.getByRole("link", { name: "LISTENING AND SPEAKING" }).first().click();
   await expect(banner(page)).toBeVisible();
   await page.getByText("For grown-ups: what this topic covers").click();
-  await expect(page.getByText("Identifies how stereotypes are created")).toBeVisible();
+  await expect(
+    page.getByText("Listens to radio or newspaper reports and discusses current issues"),
+  ).toBeVisible();
 });
 
 test("subject pages need a child to be logged in", async ({ page }) => {

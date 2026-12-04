@@ -33,6 +33,11 @@ export const topicFilter = ({ gradeNumber, allowDraftContent }: Options) => ({
 const nameLanguage = (opts: Options) =>
   opts.language && opts.language !== "en" ? opts.language : "none";
 
+/** Subjects whose plan is itself written in Afrikaans (all others are in English). */
+const AFRIKAANS_SUBJECTS = new Set(["AFRHL", "AFRFAL"]);
+export const writtenIn = (subjectCode: string) =>
+  AFRIKAANS_SUBJECTS.has(subjectCode) ? "af" : "en";
+
 /** Prisma filter for a topic's/objective's name in the child's language, if visible. */
 const namesIn = (opts: Options) => ({
   where: { language: nameLanguage(opts), status: { in: visibleStatuses(opts.allowDraftContent) } },
@@ -139,7 +144,9 @@ export async function topicForLearner(db: Db, topicId: string, opts: Options) {
       text: name?.text ?? o.text,
       status: o.status,
       /** Shown in English because there is no official wording in the child's language yet. */
-      english: language !== "none" && !name,
+      english: language !== "none" && !name && writtenIn(topic.subject.code) === "en",
+      /** The text is the Afrikaans plan's own wording (for the page's lang attribute). */
+      afrikaans: name ? language === "af" : writtenIn(topic.subject.code) === "af",
       nameStatus: name?.status,
     };
   });

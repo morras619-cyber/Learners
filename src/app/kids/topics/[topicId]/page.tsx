@@ -53,7 +53,11 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
         </summary>
         <ul className="flex list-disc flex-col gap-1 pl-6 text-base">
           {topic.objectives.map((o) => (
-            <li key={o.id} lang={o.english ? "en-ZA" : undefined} className="whitespace-pre-line">
+            <li
+              key={o.id}
+              lang={o.english ? "en-ZA" : o.afrikaans ? "af" : undefined}
+              className="whitespace-pre-line"
+            >
               {o.text}
             </li>
           ))}
