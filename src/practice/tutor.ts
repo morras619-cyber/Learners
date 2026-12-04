@@ -342,7 +342,9 @@ export function explain(facts: Facts, m: Messages): Lesson {
             ? { kind: "visual", visual: s.visual }
             : {
                 kind: "lines",
-                lines: s.show ? s.show.split("\n").map((l) => [{ text: l, tone: "plain" as const }]) : [],
+                lines: s.show
+                  ? s.show.split("\n").map((l) => [{ text: l, tone: "plain" as const }])
+                  : [],
               },
           mood: i === n - 1 ? "happy" : "thinking",
         })),

@@ -64,4 +64,3 @@ export function choicesWith(rng: Rng, answer: string, wrong: string[], count = 4
   const distinct = [...new Set(wrong.filter((w) => w !== answer))];
   return shuffle(rng, [answer, ...shuffle(rng, distinct).slice(0, count - 1)]);
 }
-

@@ -4,7 +4,11 @@
  */
 import { describe, expect, it } from "vitest";
 import { formatNumber, parseWholeNumber, seededRng } from "./numbers";
-import { generateQuestion, TEMPLATE_KEYS, type GeneratedQuestion } from "./templates";
+import { generateQuestion, TEMPLATE_KEYS as ALL_KEYS, type GeneratedQuestion } from "./templates";
+import { MORE_TEMPLATES } from "./maths";
+
+/** The Grade 4 originals. The Stage 23 templates are tested in maths/maths.test.ts. */
+const TEMPLATE_KEYS = ALL_KEYS.filter((k) => !(k in MORE_TEMPLATES));
 
 const RUNS = 2000;
 const nums = (s: string) => [...s.replace(/ /g, "").matchAll(/\d+/g)].map((m) => Number(m[0]));
@@ -24,7 +28,7 @@ function mc(q: GeneratedQuestion) {
 }
 
 describe("every template", () => {
-  it("is covered by these tests", () => {
+  it("is covered by these tests or by maths/maths.test.ts", () => {
     expect(TEMPLATE_KEYS.sort()).toEqual(
       [
         "add",

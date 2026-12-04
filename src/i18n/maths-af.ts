@@ -1,0 +1,318 @@
+/**
+ * Afrikaans words for the Stage 23 maths questions. Same shape as maths-en.ts (TypeScript
+ * checks it).
+ *
+ * DRAFT: written by Claude Code, NOT yet checked by a fluent Afrikaans maths teacher (open
+ * question 22). Number names follow common school spelling ("sewe-en-veertig", "driehonderd en
+ * vyf"); a teacher should confirm them, and the terms (priemgetal, saamgestelde getal, KGV, GGF).
+ */
+import type { MathsMessages } from "./maths-en";
+
+type S = string;
+
+const ONES = [
+  "nul",
+  "een",
+  "twee",
+  "drie",
+  "vier",
+  "vyf",
+  "ses",
+  "sewe",
+  "agt",
+  "nege",
+  "tien",
+  "elf",
+  "twaalf",
+  "dertien",
+  "veertien",
+  "vyftien",
+  "sestien",
+  "sewentien",
+  "agttien",
+  "negentien",
+];
+const TENS = [
+  "",
+  "",
+  "twintig",
+  "dertig",
+  "veertig",
+  "vyftig",
+  "sestig",
+  "sewentig",
+  "tagtig",
+  "negentig",
+];
+
+/** Below 100, as one word ("sewe-en-veertig"). */
+function below100(n: number): string {
+  if (n < 20) return ONES[n];
+  const t = TENS[Math.floor(n / 10)];
+  return n % 10 ? `${ONES[n % 10]}-en-${t}` : t;
+}
+
+/** "en" comes before a last part that is a single word (305: driehonderd en vyf). */
+function join(head: string, rest: number, restWords: string): string {
+  if (rest === 0) return head;
+  const single = rest < 20 || rest % 10 === 0 ? rest < 100 : false;
+  return single ? `${head} en ${restWords}` : `${head} ${restWords}`;
+}
+
+function below1000(n: number): string {
+  if (n < 100) return below100(n);
+  const h = Math.floor(n / 100);
+  return join(`${h === 1 ? "een" : ONES[h]}honderd`, n % 100, below100(n % 100));
+}
+
+export function afrikaansNumberName(n: number): string {
+  if (n < 1000) return below1000(n);
+  if (n < 1_000_000) {
+    const k = Math.floor(n / 1000);
+    return join(`${k === 1 ? "een" : below1000(k)}duisend`, n % 1000, below1000(n % 1000));
+  }
+  const mil = Math.floor(n / 1_000_000);
+  const rest = n % 1_000_000;
+  const head = `${below1000(mil)} miljoen`;
+  return rest === 0 ? head : join(head, rest, afrikaansNumberName(rest));
+}
+
+function afrikaansOrdinal(n: number): string {
+  return `${n}${n === 1 || n === 8 || n >= 20 ? "ste" : "de"}`;
+}
+
+export const mathsAf: MathsMessages = {
+  names: ["Sipho", "Lerato", "Ayesha", "Johan", "Thandi", "Pieter", "Zanele", "Kagiso"],
+  storyThings: ["lekkers", "albasters", "plakkers", "lemoene", "potlode", "krale"],
+
+  isAnswer: (a: S) => `Die antwoord is dus ${a}.`,
+  thenNext: "Dan die volgende een.",
+  fillBox: (sentence: S) => `Watter getal kom in die blokkie?\n${sentence}`,
+
+  howMany: "Hoeveel is daar?",
+  howManySticks: "Hoeveel stokkies is daar? Elke bondel het 10 stokkies; 'n groot bondel het 100.",
+  countOneByOne: "Raak elkeen aan en tel.",
+  countedOne: (n: S) => `Daar is ${n}.`,
+  bundlesStep: (h: S, t: S, o: S, n: S) => `${h} honderde, ${t} tiene en ${o} ene maak ${n}.`,
+  addParts: "Tel die dele bymekaar.",
+
+  after: (n: S) => `Watter getal kom net na ${n}?`,
+  before: (n: S) => `Watter getal kom net voor ${n}?`,
+  between: (a: S, b: S) => `Watter getal is tussen ${a} en ${b}?`,
+  more: (k: S, n: S) => `Wat is ${k} meer as ${n}?`,
+  less: (k: S, n: S) => `Wat is ${k} minder as ${n}?`,
+  lookAtLine: "Kyk na die getalle in volgorde.",
+  neighboursStep: (line: S, ans: S) => `Tel in volgorde: ${line}. Die antwoord is ${ans}.`,
+
+  orderUp: "Watter lys gaan van kleinste na grootste?",
+  orderDown: "Watter lys gaan van grootste na kleinste?",
+  findSmallest: "Kry eers die kleinste getal.",
+  findBiggest: "Kry eers die grootste getal.",
+  orderStep: (up: boolean, list: S) =>
+    `Van ${up ? "kleinste na grootste" : "grootste na kleinste"}: ${list}.`,
+  whichSign: (a: S, b: S) => `Watter teken kom in die blokkie?\n${a} □ ${b}`,
+  signMeaning: "< beteken kleiner as, > beteken groter as, = beteken dieselfde as.",
+  signStep: (a: S, sign: S, b: S) =>
+    `${a} is ${sign === "<" ? "kleiner as" : sign === ">" ? "groter as" : "dieselfde as"} ${b}.`,
+
+  numberName: afrikaansNumberName,
+  nameOf: (n: S) => `Hoe skryf ons ${n} in woorde?`,
+  numberFor: (words: S) => `Watter getal is "${words}"?`,
+  nameStep: (n: S, words: S) => `${n} is "${words}".`,
+
+  expandStep: (n: S, parts: S) => `Breek ${n} op volgens plekwaarde: ${parts}.`,
+  whichPosition: "In watter plek is die omkringde een in die ry?",
+  countFromLeft: "Tel van links af: 1ste, 2de, 3de...",
+  ordinal: afrikaansOrdinal,
+  ordinalStep: (o: S) => `Dit is ${o} in die ry.`,
+
+  countOnFrom: (a: S, b: S) => `Begin by ${a} en tel ${b} aan.`,
+  countBackFrom: (a: S, b: S) => `Begin by ${a} en tel ${b} terug.`,
+  checkInverse: "Kontroleer met die teenoorgestelde bewerking.",
+  opStep: (a: S, op: S, b: S, ans: S) => `${a} ${op} ${b} = ${ans}.`,
+  countInGroups: (t: S) => `Tel in ${t}'e.`,
+  groupsOf: (k: S, t: S, p: S) => `${k} groepe van ${t} maak ${p}.`,
+  divideFact: (t: S, k: S, p: S) => `${t} × ${k} = ${p}, dus ${p} ÷ ${t} = ${k}.`,
+  remainder: (q: S, r: S) => `${q} res ${r}`,
+  howManyFit: (d: S, n: S) => `Hoeveel ${d}'e pas in ${n}?`,
+  leftOver: "Wat oorbly, is die res.",
+  remainderStep: (d: S, q: S, dq: S, n: S, r: S) =>
+    `${d} × ${q} = ${dq}. ${n} − ${dq} = ${r} bly oor.`,
+
+  storyAdd: (who: S, a: S, b: S, things: S) =>
+    `${who} het ${a} ${things}. ${who} kry nog ${b}. Hoeveel ${things} het ${who} nou?`,
+  storySub: (who: S, a: S, b: S, things: S) =>
+    `${who} het ${a} ${things} en gee ${b} weg. Hoeveel ${things} bly oor?`,
+  storyTimes: (a: S, b: S, things: S) =>
+    `Daar is ${a} sakkies met ${b} ${things} in elke sakkie. Hoeveel ${things} is daar altesaam?`,
+  storyShare: (n: S, things: S, k: S) =>
+    `${n} ${things} word gelykop tussen ${k} kinders gedeel. Hoeveel kry elke kind?`,
+  storyAddMoney: (who: S, a: S, b: S) =>
+    `${who} het R${a} en kry nog R${b}. Hoeveel rand het ${who} nou?`,
+  storySubMoney: (who: S, a: S, b: S) =>
+    `${who} het R${a} en spandeer R${b}. Hoeveel rand bly oor?`,
+  storyTimesMoney: (who: S, a: S, b: S) =>
+    `${who} koop ${a} penne teen R${b} elk. Hoeveel rand is dit altesaam?`,
+  storyShareMoney: (n: S, k: S) =>
+    `R${n} word gelykop tussen ${k} maats gedeel. Hoeveel rand kry elke maat?`,
+  whatHappens: (op) =>
+    ({
+      "+": "Nog word bygevoeg, dus tel ons bymekaar.",
+      "−": "Sommige word weggeneem, dus trek ons af.",
+      "×": "Gelyke groepe, dus maal ons.",
+      "÷": "Gelykop gedeel, dus deel ons.",
+    })[op],
+  storyStep: (sum: S) => `Skryf dit as 'n getallesin: ${sum}.`,
+
+  useInverse: "Gebruik die teenoorgestelde bewerking om die ontbrekende getal te kry.",
+  checkSentence: (s: S) => `Kontroleer: ${s}.`,
+  sameAnswer: (given: S) => `Watter een het dieselfde antwoord as ${given}?`,
+  law: (law, given: S, right: S) =>
+    ({
+      commutative: `As jy die volgorde omruil, verander die antwoord nie: ${given} = ${right}.`,
+      associative: `As jy die getalle anders groepeer, verander die antwoord nie: ${given} = ${right}.`,
+      distributive: `Breek die getal op en maal elke deel: ${given} = ${right}.`,
+      zero: `Om 0 by te tel, verander 'n getal nie: ${given} = ${right}.`,
+      one: `Om met 1 te maal, verander 'n getal nie: ${given} = ${right}.`,
+    })[law],
+  orderOpsRule: "Hakies eerste, dan × en ÷, dan + en −.",
+  doFirst: "Doen hierdie deel eerste:",
+  orderOpsStep: (first: S, ans: S) => `Eers ${first}. Maak dan klaar: die antwoord is ${ans}.`,
+
+  prime: "Priemgetal",
+  composite: "Saamgestelde getal",
+  primeOrComposite: (n: S) => `Is ${n} 'n priemgetal of 'n saamgestelde getal?`,
+  primeMeaning: "'n Priemgetal het presies twee faktore: 1 en homself.",
+  isPrimeStep: (n: S) => `Net 1 en ${n} deel in ${n}, dus is dit 'n priemgetal.`,
+  isCompositeStep: (n: S, a: S, b: S) =>
+    `${a} × ${b} = ${n}, dus het ${n} meer as twee faktore: dit is saamgestel.`,
+  primeFactorsOf: (n: S) => `Watter een wys ${n} as 'n produk van priemfaktore?`,
+  divideByPrimes: "Deel aanhoudend deur die kleinste priemgetal wat pas (2, 3, 5, 7...).",
+  primeFactorsStep: (n: S, fs: S) => `${n} = ${fs}.`,
+  hcfOf: (a: S, b: S) => `Wat is die grootste gemene faktor (GGF) van ${a} en ${b}?`,
+  lcmOf: (a: S, b: S) => `Wat is die kleinste gemene veelvoud (KGV) van ${a} en ${b}?`,
+  listFactors: (n: S) => `Faktore van ${n}:`,
+  listMultiples: (n: S) => `Veelvoude van ${n}:`,
+  lcmHcfStep: (hcf: boolean, ans: S) =>
+    hcf
+      ? `Die grootste faktor in albei lyste is ${ans}.`
+      : `Die kleinste veelvoud in albei lyste is ${ans}.`,
+
+  nextInPattern: (shown: S) => `Watter getal kom volgende?\n${shown}`,
+  lookBetween: "Kyk hoe die getalle verander.",
+  ruleAdd: (d: S) => `Tel elke keer ${d} by.`,
+  ruleSubtract: (d: S) => `Trek elke keer ${d} af.`,
+  ruleTimes: (r: S) => `Maal elke keer met ${r}.`,
+  ruleGrowing: (d: S) => `Die spronge word elke keer 1 groter, en begin by ${d}.`,
+  patternStep: (rule: S, ans: S) => `${rule} Die volgende getal is ${ans}.`,
+  flowOutput: "Watter getal kom uit die vloeidiagram?",
+  flowStart: (n: S) => `Begin met ${n}.`,
+  flowStep: (lines: S) => `${lines}.`,
+  input: "Invoer",
+  output: "Uitvoer",
+  tableMissing: "Kry die reël. Watter getal kom in die oop spasie?",
+  findRule: "Kry die reël wat vir elke kolom werk:",
+  tableStep: (rule: S, x: S, ans: S) => `Die reël is ${rule}. Vir ${x}: ${ans}.`,
+  stageCount: (n: S) => `Hoeveel stokkies (of kolle) is in stap ${n}?`,
+  stageStep: (p, n: S, ans: S) =>
+    ({
+      squares: `Elke nuwe vierkant het 3 stokkies meer nodig: stap ${n} het 3 × ${n} + 1 = ${ans}.`,
+      triangles: `Elke nuwe driehoek het 2 stokkies meer nodig: stap ${n} het 2 × ${n} + 1 = ${ans}.`,
+      dotSquares: `Stap ${n} is 'n vierkant van ${n} by ${n} kolle: ${ans}.`,
+    })[p],
+
+  whatFractionShaded: "Watter breuk is ingekleur?",
+  countParts: (d: S) => `Die geheel is in ${d} gelyke dele gesny.`,
+  nameFractionStep: (d: S, n: S, ans: S) => `${n} van die ${d} gelyke dele is ingekleur: ${ans}.`,
+  biggerFraction: "Watter breuk is groter?",
+  compareStrips: "Kyk na die stroke: watter ingekleurde deel is langer?",
+  sameBottomStep: (big: S) =>
+    `Die onderste getalle is dieselfde, dus wen die groter boonste getal: ${big}.`,
+  unitFractionStep: (big: S) => `Hoe minder dele die geheel het, hoe groter is elke deel: ${big}.`,
+  commonBottomStep: (a: S, b: S, big: S) =>
+    `Skryf ${a} en ${b} met dieselfde onderste getal. ${big} is groter.`,
+  equivalentIdea: "Maal die boonste en onderste getal met dieselfde getal.",
+  equivalentStep: (k: S, eq: S) => `Maal bo en onder met ${k}: ${eq}.`,
+  simplest: (given: S) => `Skryf ${given} in die eenvoudigste vorm.`,
+  commonFactor: (k: S) => `Deel die boonste en onderste getal deur ${k}.`,
+  simplifyStep: (k: S, eq: S) => `Deel bo en onder deur ${k}: ${eq}.`,
+  sameBottomAdd:
+    "Die onderste getalle is dieselfde: tel die boonste getalle bymekaar of trek hulle af.",
+  makeSameBottom: (d: S) => `Maak eers die onderste getalle dieselfde: ${d}.`,
+  fractionSumStep: (d: S, ans: S) =>
+    `Gebruik ${d} as die onderste getal, en vereenvoudig dan: ${ans}.`,
+  fractionOfNumber: (fr: S, n: S) => `Wat is ${fr} van ${n}?`,
+  shareInto: (d: S) => `Deel in ${d} gelyke dele.`,
+  takeParts: (n: S) => `Neem ${n} van die dele.`,
+  fractionOfStep: (n: S, d: S, one: S, k: S, ans: S) =>
+    `${n} ÷ ${d} = ${one}, en ${one} × ${k} = ${ans}.`,
+  timesTop: "Maal die boonste getal met die heelgetal.",
+  topsAndBottoms: "Maal die boonste getalle, dan die onderste getalle.",
+  multiplyFractionStep: (ans: S) => `Vereenvoudig: ${ans}.`,
+
+  percentOf: (p: S, n: S) => `Wat is ${p}% van ${n}?`,
+  priceUp: (n: S, p: S) => `'n Prys van R${n} styg met ${p}%. Wat is die nuwe prys in rand?`,
+  priceDown: (n: S, p: S) =>
+    `'n Prys van R${n} word met ${p}% verminder. Wat is die nuwe prys in rand?`,
+  percentMeaning: (p: S) => `${p}% beteken ${p} uit elke 100.`,
+  percentStep: (p: S, n: S, part: S) => `${p}% van ${n} is ${part}.`,
+  writeAs: (x: S, to) =>
+    `Skryf ${x} as ${to === "f" ? "'n breuk" : to === "d" ? "'n desimale getal" : "'n persentasie"}.`,
+  outOf100: "Skryf dit as 'n hoeveelheid uit 100.",
+  fdpStep: (fr: S, h: S, d: S, p: S) => `${fr} = ${h} = ${d} = ${p}.`,
+  biggerDecimal: "Watter desimale getal is groter?",
+  samePlaces: "Gee hulle ewe veel desimale plekke, en vergelyk dan.",
+  decimalCompareStep: (a: S, b: S, big: S) =>
+    `Vergelyk ${a} en ${b} plek vir plek: ${big} is groter.`,
+  decimalDigitValue: (d: S, n: S) => `Wat is die waarde van die ${d} in ${n}?`,
+  afterComma: "Na die komma: tiendes, dan honderdstes, dan duisendstes.",
+  decimalPlace: (at: number) => ["tiendes", "honderdstes", "duisendstes"][at],
+  decimalPlaceStep: (d: S, place: S, value: S) =>
+    `Die ${d} is in die ${place}-plek, dus is dit ${value} werd.`,
+  lineUpCommas: "Skryf die getalle onder mekaar met die kommas in 'n ry.",
+  digitsLeft: (k: S) => `Om te maal, skuif elke syfer ${k} plek(ke) na links.`,
+  digitsRight: (k: S) => `Om te deel, skuif elke syfer ${k} plek(ke) na regs.`,
+  workWithoutComma: (p: S) => `Werk sonder die komma, en sit dan ${p} desimale plek(ke) terug.`,
+  roundDecimal: (n: S, to: S) => `Rond ${n} af tot ${to}.`,
+  decimalPlaces: (p: number) => (p === 1 ? "een desimale plek" : `${p} desimale plekke`),
+  roundDecimalStep: "Kyk na die volgende syfer: 5 of meer rond op, minder as 5 rond af.",
+
+  biggerInteger: "Watter getal is groter?",
+  rightIsBigger: "Op 'n getallelyn is die getal verder na regs groter.",
+  integerCompareStep: (big: S) => `${big} is verder na regs op die getallelyn.`,
+  startAt: (a: S) => `Begin by ${a} op die getallelyn.`,
+  integerStep: (a: S, right: boolean, k: S, ans: S) =>
+    `Van ${a}, beweeg ${k} na ${right ? "regs" : "links"}: ${ans}.`,
+  powerMeaning: (cube: boolean) =>
+    cube
+      ? "Tot die derde mag beteken drie keer met homself gemaal."
+      : "Kwadraat beteken met homself gemaal.",
+  rootMeaning: (cube: boolean) =>
+    cube
+      ? "Watter getal, drie keer met homself gemaal, gee dit?"
+      : "Watter getal, met homself gemaal, gee dit?",
+  powerStep: (product: S, value: S) => `${product} = ${value}.`,
+  exponentForm: (product: S) => `Skryf ${product} in eksponentvorm.`,
+  exponentStep: (b: S, e: S) => `${b} word ${e} keer gemaal, dus is die eksponent ${e}.`,
+  scientific: (n: S) => `Skryf ${n} in wetenskaplike notasie.`,
+  scientificIdea: "Sit die komma na die eerste syfer, en tel hoeveel plekke dit geskuif het.",
+  scientificStep: (a: S, e: S) => `${a} × 10 tot die mag ${e}.`,
+  shareRatio: (total: S, a: S, b: S, ratio: S) =>
+    `${a} en ${b} deel R${total} in die verhouding ${ratio}. Hoeveel rand kry ${a}?`,
+  ratioParts: (parts: S) => `Tel die dele van die verhouding bymekaar: ${parts} dele.`,
+  shareRatioStep: (parts: S, unit: S, x: S, ans: S) =>
+    `Een deel uit ${parts} is R${unit}. ${x} dele is R${ans}.`,
+  rate: (k: S, cost: S, want: S) => `${k} penne kos R${cost}. Hoeveel rand kos ${want} penne?`,
+  findOne: "Kry eers die prys van een.",
+  rateStep: (each: S, want: S, ans: S) => `Een kos R${each}, dus kos ${want} R${ans}.`,
+  interest: (p: S, r: S, y: S) =>
+    `R${p} word teen ${r}% enkelvoudige rente per jaar gespaar. Hoeveel rand rente word in ${y} jaar verdien?`,
+  interestOneYear: "Rente vir een jaar:",
+  interestStep: (yearly: S, y: S, ans: S) => `R${yearly} elke jaar vir ${y} jaar is R${ans}.`,
+  solveFor: (eq: S) => `Wat is x?\n${eq}`,
+  undoIt: "Doen die teenoorgestelde bewerking aan albei kante.",
+  solveStep: (s: S) => `x = ${s}.`,
+  substitute: (x: S, expr: S) => `As x = ${x}, wat is ${expr}?`,
+  putIn: (x: S) => `Sit ${x} in die plek van x.`,
+  substituteStep: (work: S, ans: S) => `${work} = ${ans}.`,
+};

@@ -1,6 +1,15 @@
 /**
- * Stage 23 question templates for Mathematics Grades 1-7, grouped by content area. Which
- * template is used for which ATP objective (and with which settings) is data:
- * data/curriculum/grade{1..7}_maths_question_templates.json.
+ * Stage 23 maths templates for Grades 1-7, by strand. Which objective uses which template is
+ * data: data/curriculum/grade{1..7}_maths_question_templates.json.
  */
-export const MORE_TEMPLATES = {} as const;
+import { ALGEBRA_TEMPLATES } from "./algebra";
+import { FRACTION_TEMPLATES } from "./fractions";
+import { NUMBER_TEMPLATES } from "./number";
+import { PATTERN_TEMPLATES } from "./patterns";
+
+export const MORE_TEMPLATES = {
+  ...NUMBER_TEMPLATES,
+  ...PATTERN_TEMPLATES,
+  ...FRACTION_TEMPLATES,
+  ...ALGEBRA_TEMPLATES,
+} as const;

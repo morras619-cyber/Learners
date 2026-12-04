@@ -7,6 +7,7 @@
  * the official Afrikaans ATP before real families use them.
  */
 import { dxAf } from "./dx-af";
+import { mathsAf } from "./maths-af";
 import type { Messages } from "./en";
 
 type S = string;
@@ -291,4 +292,5 @@ export const af: Messages = {
   },
   /** Check-up (diagnosis) questions, lessons and screens. */
   dx: dxAf,
+  mq: mathsAf,
 };

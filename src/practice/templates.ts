@@ -11,13 +11,7 @@ import { formatNumber as f, pick, randomInt, shuffle, type Rng } from "./numbers
 import { DOTS_LIMIT } from "./visuals";
 import { en, type Messages } from "@/i18n/en";
 
-import {
-  choicesWith,
-  define,
-  range,
-  type GeneratedQuestion,
-  type Template,
-} from "./template-kit";
+import { choicesWith, define, range, type GeneratedQuestion, type Template } from "./template-kit";
 import { MORE_TEMPLATES } from "./maths";
 
 export type { Facts, GeneratedQuestion, TutorLine } from "./template-kit";

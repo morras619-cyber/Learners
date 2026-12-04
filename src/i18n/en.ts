@@ -7,6 +7,7 @@
  * from the official ATP documents.
  */
 import { dxEn } from "./dx-en";
+import { mathsEn } from "./maths-en";
 type S = string;
 
 export const en = {
@@ -311,6 +312,8 @@ export const en = {
   },
   /** Check-up (diagnosis) questions, lessons and screens. */
   dx: dxEn,
+  /** Stage 23 maths questions. */
+  mq: mathsEn,
 };
 
 export type Messages = typeof en;
