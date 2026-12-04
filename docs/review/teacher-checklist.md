@@ -84,6 +84,19 @@ Then the admin area lists every Grade 4 topic and its practice questions.
     items), including the Grade 4 English "CWP STAGE 3" label in Term 3 Weeks 5-6. Is the 2023/24
     plan what schools use in 2026?
 
+11. **English and Afrikaans Grades 1-3** (open question 32), for a Foundation Phase language
+    teacher of each: check
+    `data/curriculum/grade{1,2,3}_{english,afrikaans}_{hl,fal}_2021_atp[_term{1-4}]_topic_map.xlsx`
+    against the 2021 revised plans in `docs/sources/`. Each "CAPS Topic" band is one topic and
+    each cell under it is one objective (concept = its week or weeks, plus the row name where a
+    topic has several rows). Please check that each cell is complete, that cells spanning several
+    weeks were kept together, and that small tables inside cells (word lists, songs) read
+    correctly ("a | b" per row). Please copy the Grade 1 Afrikaans FAL Term 2 song and rhyme row
+    (page 3) from the printed plan. Check the Flags sheets (4-7 items), especially the term
+    labels printed in the grids that disagree with the file's term. Is the 2021 plan what schools
+    use in 2026, and do you have the missing plans (Grade 1 Afrikaans FAL Term 4, Grade 2 English
+    HL Term 3, Grade 3 English FAL and Afrikaans HL)?
+
 ## 2. Practice questions (open question 7)
 
 Questions come from templates: the computer makes the numbers and works out the answer, so the

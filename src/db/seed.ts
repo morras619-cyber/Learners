@@ -13,6 +13,21 @@ import { hashPin } from "@/lib/pin";
 import { hashPassword } from "@/lib/password";
 import { PRIVACY_NOTICE_VERSION, TERMS_VERSION } from "@/legal/versions";
 
+/** Grade, part and term of each Grade 1-3 language plan the DBE publishes (0 = whole year). */
+const FOUNDATION_LANGUAGE_PLANS: [number, string, number][] = [
+  ...[1, 2, 3, 4].map((t): [number, string, number] => [1, "english_hl", t]),
+  ...[1, 2, 3, 4].map((t): [number, string, number] => [1, "english_fal", t]),
+  [1, "afrikaans_hl", 0],
+  ...[1, 2, 3].map((t): [number, string, number] => [1, "afrikaans_fal", t]), // no Term 4 file
+  ...[1, 2, 4].map((t): [number, string, number] => [2, "english_hl", t]), // no Term 3 file
+  ...[1, 2, 3, 4].map((t): [number, string, number] => [2, "english_fal", t]),
+  [2, "afrikaans_hl", 0],
+  ...[1, 2, 3, 4].map((t): [number, string, number] => [2, "afrikaans_fal", t]),
+  // Grade 3: no English First Additional Language or Afrikaans Huistaal plan was published.
+  ...[1, 2, 3, 4].map((t): [number, string, number] => [3, "english_hl", t]),
+  ...[1, 2, 3, 4].map((t): [number, string, number] => [3, "afrikaans_fal", t]),
+];
+
 export const TOPIC_MAPS = [
   // No 2026 plan published for Grades 1-3: the 2023/24 ATP, labelled as such on every topic.
   "data/curriculum/grade1_maths_2023-24_atp_topic_map.xlsx",
@@ -46,6 +61,13 @@ export const TOPIC_MAPS = [
     ["english_hl", "english_fal", "afrikaans_hl", "afrikaans_fal"].map(
       (part) => `data/curriculum/grade${g}_${part}_2023-24_atp_topic_map.xlsx`,
     ),
+  ),
+  // English and Afrikaans Grades 1-3: the 2021 revised ATP is the newest on the DBE website
+  // (labelled on every topic). One file per term, as the DBE publishes them; Afrikaans
+  // Huistaal is one file per year. Plans missing from the DBE website are flagged.
+  ...FOUNDATION_LANGUAGE_PLANS.map(
+    ([grade, part, term]) =>
+      `data/curriculum/grade${grade}_${part}_2021_atp${term ? `_term${term}` : ""}_topic_map.xlsx`,
   ),
 ];
 /** Official names in other languages (loaded after the topic maps they belong to). */

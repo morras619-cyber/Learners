@@ -37,7 +37,7 @@ async function childLogsIn(page: Page, nickname: string, pin: string) {
   await expect(page).toHaveURL(/\/kids\/home$/);
 }
 
-test("a Grade 4 child browses Mathematics and Natural Sciences topics by term, with the prototype banner; a Grade 2 child sees only Grade 2", async ({
+test("a Grade 4 child browses Mathematics and Natural Sciences topics by term, with the prototype banner; a Grade 2 child sees only Grade 2, including English Home Language", async ({
   page,
 }) => {
   await signUpConfirmedParent(page, uniqueEmail("browse"));
@@ -96,6 +96,18 @@ test("a Grade 4 child browses Mathematics and Natural Sciences topics by term, w
   await page.getByRole("link", { name: "Seasons", exact: true }).click();
   await page.getByText("For grown-ups: what this topic covers").click();
   await expect(page.getByText("The four seasons")).toBeVisible();
+
+  // Grade 2 English Home Language comes from the 2021 revised plan (one file per term);
+  // the child's First Additional Language is Afrikaans.
+  await page.goto("/kids/home");
+  await expect(page.getByRole("link", { name: /Afrikaans Eerste Addisionele Taal/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Afrikaans Huistaal/ })).toHaveCount(0);
+  await page.getByRole("link", { name: /English Home Language/ }).click();
+  await expect(page.getByRole("heading", { name: "Term 4" })).toBeVisible();
+  await page.getByRole("link", { name: "PHONICS" }).first().click();
+  await expect(banner(page)).toBeVisible();
+  await page.getByText("For grown-ups: what this topic covers").click();
+  await expect(page.getByText(/Groups common words into sound families/).first()).toBeVisible();
   await page.goto(grade4Topic);
   await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
 });

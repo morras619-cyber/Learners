@@ -7,13 +7,22 @@ import { MAPS as SCIENCE } from "../../scripts/curriculum/build-ns-topic-maps";
 import { MAPS as SOCIAL } from "../../scripts/curriculum/build-ss-topic-maps";
 import { MAPS as LIFE } from "../../scripts/curriculum/build-ls-topic-maps";
 import { MAPS as LANGUAGES } from "../../scripts/curriculum/build-lang-topic-maps";
+import { MAPS as FP_LANGUAGES } from "../../scripts/curriculum/build-lang-fp-topic-maps";
 import { subjectsForGrade, topicForLearner, topicsForSubject } from "./browse";
 import { importTopicMap } from "./import";
 import { readTopicMap } from "./topic-map";
 
 const db = testDb();
 /** Every topic map built from a checked transcription (Grade 4 Mathematics has its own tests). */
-const MAPS = [...FOUNDATION, ...LATER, ...SCIENCE, ...SOCIAL, ...LIFE, ...LANGUAGES];
+const MAPS = [
+  ...FOUNDATION,
+  ...LATER,
+  ...SCIENCE,
+  ...SOCIAL,
+  ...LIFE,
+  ...LANGUAGES,
+  ...FP_LANGUAGES,
+];
 const LANGUAGE_CODES = ["AFRFAL", "AFRHL", "ENGFAL", "ENGHL"];
 
 beforeAll(async () => {
@@ -25,7 +34,9 @@ afterAll(() => db.$disconnect());
 describe.each(MAPS)("$output", ({ output, map }) => {
   const grade = map.SOURCE.grade;
   const subject = map.SOURCE.subjectCode ?? "MATH";
-  const ofThisMap = { grade: { number: grade }, subject: { code: subject } };
+  // Grade 1-3 language plans are one file per term, so a map is its own topic codes.
+  const codes = map.TOPICS.map((t) => t.code);
+  const ofThisMap = { grade: { number: grade }, subject: { code: subject }, code: { in: codes } };
   // Mathematics codes look like "G5-T1-01"; other subjects add their code: "NST-G5-T1-01".
   const codePrefix = subject === "MATH" ? `G${grade}-` : `${subject}-G${grade}-`;
 
@@ -87,7 +98,9 @@ describe.each(MAPS)("$output", ({ output, map }) => {
     const list = await topicsForSubject(db, subject, opts);
     const ids = list!.terms.flatMap((t) => t.topics.map((x) => x.id));
     const shown = await db.topic.findMany({ where: { id: { in: ids } }, select: { code: true } });
-    expect(shown.length).toBe(map.TOPICS.filter((t) => t.kind === "topic").length);
+    expect(shown.filter((t) => codes.includes(t.code)).length).toBe(
+      map.TOPICS.filter((t) => t.kind === "topic").length,
+    );
     expect(shown.every((t) => t.code.startsWith(codePrefix))).toBe(true);
     expect(list!.showsDraft).toBe(true);
 
@@ -119,7 +132,9 @@ describe("older plans are clearly labelled", () => {
     // 5 Mathematics maps (Grades 1, 2, 3, 6, 7) + Social Sciences Grades 4-7 (Geography and
     // History share one plan per grade, and an identical flag is stored once) + Life Skills 4-6
     // + English and Afrikaans, Home Language and First Additional Language, Grades 4-7
-    expect(flags).toHaveLength(5 + 4 + 3 + 16);
+    // + the 2021 plans for Grades 1-3 (the term files of one subject share one flag): English
+    // HL and FAL, Afrikaans HL and FAL in Grades 1 and 2; English HL and Afrikaans FAL in Grade 3
+    expect(flags).toHaveLength(5 + 4 + 3 + 16 + 10);
   });
 
   it("Grade 1-3 weekly notes stay in the spreadsheet only (no prior-knowledge rows imported)", async () => {
@@ -167,7 +182,7 @@ describe("Natural Sciences and Technology (Grades 4-6) and Natural Sciences (Gra
       [...LANGUAGE_CODES, "MATH", "NS", "SSG", "SSH"].sort(),
     );
     const g2 = await subjectsForGrade(db, { gradeNumber: 2, allowDraftContent: true });
-    expect(g2.subjects.map((s) => s.code)).toEqual(["LS", "MATH"]);
+    expect(g2.subjects.map((s) => s.code).sort()).toEqual([...LANGUAGE_CODES, "LS", "MATH"]);
   });
 
   it("each strand is one term, and only real topics are listed for children", async () => {
@@ -341,16 +356,11 @@ describe("English and Afrikaans (Grades 4-7)", () => {
       ["ENGHL", "English Home Language"],
     ]);
     const docs = await db.topic.findMany({
-      where: { subject: { code: { in: LANGUAGE_CODES } } },
+      where: { subject: { code: { in: LANGUAGE_CODES } }, grade: { number: { gte: 4 } } },
       select: { sourceDocument: { select: { versionLabel: true } } },
       distinct: ["sourceDocumentId"],
     });
     expect(docs.map((d) => d.sourceDocument.versionLabel)).toEqual(Array(16).fill("2023/24 ATP"));
-  });
-
-  it("not before Grade 4 (the Foundation Phase plans are a later step)", async () => {
-    const g3 = await subjectsForGrade(db, { gradeNumber: 3, allowDraftContent: true });
-    expect(g3.subjects.map((s) => s.code)).toEqual(["LS", "MATH"]);
   });
 
   it("a child sees only their own Home Language and First Additional Language", async () => {
@@ -441,5 +451,72 @@ describe("English and Afrikaans (Grades 4-7)", () => {
       language: "af",
     });
     expect(shown!.objectives.every((o) => o.english && !o.afrikaans)).toBe(true);
+  });
+});
+
+describe("English and Afrikaans (Grades 1-3, 2021 revised plans)", () => {
+  const opts = (gradeNumber: number) => ({ gradeNumber, allowDraftContent: true });
+
+  it("cite the 2021 revised ATP, one source document per published file", async () => {
+    const docs = await db.topic.findMany({
+      where: { subject: { code: { in: LANGUAGE_CODES } }, grade: { number: { lte: 3 } } },
+      select: { sourceDocument: { select: { versionLabel: true, year: true } } },
+      distinct: ["sourceDocumentId"],
+    });
+    expect(docs).toHaveLength(FP_LANGUAGES.length);
+    expect(docs.every((d) => d.sourceDocument.versionLabel === "2021 revised ATP")).toBe(true);
+    expect(docs.every((d) => d.sourceDocument.year === 2021)).toBe(true);
+  });
+
+  it("Grade 3 has only the plans the DBE published: English HL and Afrikaans FAL", async () => {
+    const g3 = await subjectsForGrade(db, opts(3));
+    expect(g3.subjects.map((s) => s.code).sort()).toEqual(["AFRFAL", "ENGHL", "LS", "MATH"]);
+  });
+
+  it("missing term files leave a gap that is flagged, not filled", async () => {
+    const terms = async (code: string, grade: number) =>
+      (await topicsForSubject(db, code, opts(grade)))!.terms.map((t) => t.number);
+    expect(await terms("ENGHL", 1)).toEqual([1, 2, 3, 4]);
+    expect(await terms("AFRFAL", 1)).toEqual([1, 2, 3]);
+    expect(await terms("ENGHL", 2)).toEqual([1, 2, 4]);
+    expect(await terms("AFRHL", 2)).toEqual([1, 2, 3, 4]);
+    const missing = await db.curriculumFlag.findMany({ where: { area: "Missing plan" } });
+    expect(missing.map((f) => f.whereToLook).sort()).toEqual(["Term 3", "Term 4"]);
+  });
+
+  it("each term lists the plan's CAPS topics as printed", async () => {
+    const en = await topicsForSubject(db, "ENGHL", opts(1));
+    for (const term of en!.terms) {
+      expect(term.topics.map((t) => t.title)).toEqual([
+        "LISTENING AND SPEAKING",
+        "PHONICS",
+        "READING",
+        "WRITING",
+        "HANDWRITING",
+      ]);
+    }
+  });
+
+  it("each cell is one objective, word for word, with its week and page", async () => {
+    for (const { map } of FP_LANGUAGES) {
+      for (const t of map.TOPICS) {
+        expect(t.objectives.length).toBeGreaterThan(0);
+        for (const o of t.objectives) {
+          expect(o.concept).toMatch(/^Weeks? \d+(-\d+)?( \(.+\))?$/);
+          expect(o.text.trim()).not.toBe("");
+          expect(o.atpPage).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it("a Grade 2 child with English Home Language sees English HL and Afrikaans FAL", async () => {
+    const codes = async (homeLanguage: "en" | "af") =>
+      (await subjectsForGrade(db, { ...opts(2), homeLanguage })).subjects
+        .map((s) => s.code)
+        .filter((c) => LANGUAGE_CODES.includes(c))
+        .sort();
+    expect(await codes("en")).toEqual(["AFRFAL", "ENGHL"]);
+    expect(await codes("af")).toEqual(["AFRHL", "ENGFAL"]);
   });
 });

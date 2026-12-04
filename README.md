@@ -371,10 +371,41 @@ something to see.
 - How it was copied: a script read every grid cell from the ruled lines of the tables, pages were
   compared by eye with the page images, and a second script confirmed that every printed word on
   every page is kept exactly once (the few differences are words the PDF prints letter by letter).
-- Grades 1-3 languages are a later step (see open question 31).
+- Grades 1-3: see Stage 19 below.
 - Spreadsheets: `data/curriculum/grade{4,5,6,7}_{english,afrikaans}_{hl,fal}_2023-24_atp_topic_map.xlsx`
   (built with `npm run curriculum:build-lang-maps` from
   `scripts/curriculum/lang-{english,afrikaans}-{hl,fal}-g{4,5,6,7}-2023-24-atp.transcription.ts`).
+
+## English and Afrikaans Grades 1-3 (Stage 19)
+
+- **Language subjects per child**: when adding or editing a child, the parent chooses "English
+  Home Language + Afrikaans First Additional Language" or the other way round. The child sees
+  only those two language subjects (in every grade). Stored as one more field on the child
+  (`homeLanguage`, see the data inventory).
+- Grades 1-3 now also have English and Afrikaans, from the **2021 revised** Annual Teaching
+  Plans (written for catching up after COVID-19). They are the newest Foundation Phase language
+  plans on the DBE website, so they are used and **labelled as the 2021 plan on every topic**.
+  Everything is **draft** (yellow banner).
+- The DBE publishes these plans **one file per term** (Afrikaans Huistaal: one file per year), so
+  there is one spreadsheet per file. Each plan is a week grid: each "CAPS Topic" band (for example
+  LISTENING AND SPEAKING, PHONICS, READING, WRITING, HANDWRITING; in Afrikaans LUISTER EN PRAAT,
+  KLANKE, LEES, SKRYF, HANDSKRIF) is one topic, titled as printed, and each cell under it is one
+  objective, copied word for word under "Week 1", "Weeks 2-3" and so on (plus the row's name
+  where a topic has several rows, such as "Shared" or "Group Guided"). The suggested themes
+  printed above the first topic are a topic of their own.
+- Guidelines, resources, pre-requisite knowledge, assessment rows and checklists are kept word
+  for word in each spreadsheet's "Weekly notes (not imported)" sheet only.
+- **Gaps (flagged, not filled):** there is no Grade 3 English First Additional Language and no
+  Grade 3 Afrikaans Huistaal plan on the DBE website, and two links give the wrong file, so
+  Grade 1 Afrikaans FAL Term 4 and Grade 2 English HL Term 3 are missing. A Grade 3 child with
+  Afrikaans as Home Language therefore sees no language subject yet (open question 32).
+- How it was copied: a script read every cell from the ruled lines of the tables (cells spanning
+  several weeks kept together), pages were compared by eye with the page images, and a second
+  script confirmed that every printed word is kept. One song-and-rhyme row (Grade 1 Afrikaans FAL
+  Term 2, page 3) is printed with overlapping tables and was **not** copied; it is flagged.
+- Spreadsheets: `data/curriculum/grade{1,2,3}_{english,afrikaans}_{hl,fal}_2021_atp[_term{1-4}]_topic_map.xlsx`
+  (built with `npm run curriculum:build-lang-fp-maps` from
+  `scripts/curriculum/lang-{english,afrikaans}-{hl,fal}-g{1,2,3}[-t{1-4}]-2021-atp.transcription.ts`).
 
 ## Before launch (launch items)
 
@@ -440,6 +471,8 @@ that is already in the database.
 16. Life Skills Grades 4-6 - **done**
 17. Life Skills Grades 1-3 from the CAPS - **done**
 18. English and Afrikaans Grades 4-7 (Home Language and First Additional Language) - **done**
-19. Next (agreed order): English and Afrikaans Grades 1-3; then the Grade 7 extra subjects
+19. English and Afrikaans Grades 1-3, and parents choose each child's language subjects - **done**
+20. Next (agreed order): the Grade 7 extra subjects (Economic and Management Sciences, Life
+    Orientation, Technology, Creative Arts)
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
