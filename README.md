@@ -453,6 +453,28 @@ something to see.
   and another family can neither see nor change them. Stored in a new table (`class_topics`),
   included in the data download and deleted with the child. It is never used to judge the child.
 
+## Fractions check-up (Stage 22)
+
+A first try at finding out **which part** of a topic is hard and **why**, for one topic in
+depth: Grade 6 common fractions. The full method and its limits are in
+[docs/diagnosis-method.md](docs/diagnosis-method.md).
+
+- **Children** see a "Check-up" box on the topic's screen: about 12 questions, **no marks**,
+  and an "I'm not sure yet" button. At most one check-up a day. Answers that match a common
+  mix-up (e.g. 1/2 + 1/3 = 2/5) get a follow-up question, and so do wrong answers with an
+  unexplained cause (an earlier-grade question). After enough evidence the child sees "My next
+  steps" (also on their home screen): learn it, practise with hints, practise on my own, and
+  show what you learnt (the next day).
+- **Parents** get "See what the check-ups show" on the child's progress page. For each skill it
+  shows a label, or **"Not enough evidence yet"**, with the number of answers and days it is
+  based on. It also shows likely mix-ups with something to try together, a word-problem note,
+  where the gap seems to start, improvement after practice, and an honest "how this works".
+- Content (skills linked to ATP objectives, questions, 18 mix-ups, one lesson in English and
+  Afrikaans) is in `data/diagnostics/grade6_fractions.json`. It is imported as **drafts** with
+  the curriculum and shown with the prototype banner. The engine is in `src/diagnosis/`.
+- Demo: Thabo (Grade 6) has 3 made-up check-ups that show adding fractions as "needs help",
+  with the "adds tops and bottoms" mix-up.
+
 ## Before launch (launch items)
 
 - **Delete my account**: on the account page. The parent types their password and ticks a box;
@@ -522,7 +544,8 @@ that is already in the database.
     **done**. Every Grades 1-7 subject on the DBE plan pages is now loaded (as drafts).
 21. Parents choose the Grade 7 art forms; "In class now" picker for children and parents -
     **done**
-22. Next: to be agreed with the founder (for example a gentle warm-up check from each topic's
-    prior knowledge, topic search, teacher review, or practice questions for more subjects)
+22. Grade 6 fractions check-up: skill map, mix-up detection, evidence rules, next steps for
+    the child and an honest report for parents - **done** (first version, to be reviewed)
+23. Next: to be agreed with the founder
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

@@ -186,3 +186,24 @@ with its page). Is "Datahantering" right for the ATP's "Data cycle"?
 ## 5. Next grades
 
 12. Which grade and subject should come next, and would you review it?
+
+## 6. Grade 6 fractions check-up (open questions 36-39)
+
+Everything is in `data/diagnostics/grade6_fractions.json`; the method is explained in
+`docs/diagnosis-method.md`. Log in as the demo parent, open Thabo's progress page and tap "See
+what the check-ups show" to see a report. To try a check-up, log in as Thabo (PIN 3579), open
+Mathematics, then "Common fractions".
+
+13. **Skill map.** Six Grade 6 skills, each linked to the 2026 ATP objectives it comes from, and
+    four Grade 4-5 "earlier skills". Are the links right? Is anything important missing?
+14. **Questions.** Each skill has questions of four kinds (idea, calculation, word problem,
+    mix-up check). Do them as a learner would: are they at Grade 6 level, fair, and clearly
+    worded? Is the word-problem reading load right for Grade 6?
+15. **Mix-ups.** 18 common mistakes, each with an explanation for parents and a "try together"
+    tip. Are these the mistakes you see in class? Are the explanations correct and kind?
+16. **Rules.** A label needs at least 5 answers on 2 days; a mix-up needs to appear twice on 2
+    days. Too cautious, or not cautious enough?
+17. **Lesson.** The 6-step equivalent-fractions lesson (English and Afrikaans): correct, and the
+    way you would teach it?
+18. **Mixed numbers.** Our questions only use the same bottom number. Does Grade 6 also need
+    different bottom numbers?
