@@ -14,6 +14,7 @@ import { formatDay, formatTime } from "@/dashboard/format";
 import { avatarFor } from "@/lib/avatars";
 import { ChildNotFoundError } from "@/lib/learners";
 import { requireParent } from "@/lib/session";
+import { checkupTopicIds } from "@/diagnosis/report";
 
 export const metadata: Metadata = { title: "Progress - Learners" };
 
@@ -21,6 +22,15 @@ const LEVEL_STYLES: Record<string, string> = {
   getting_started: "bg-sky-100 text-sky-950",
   building_confidence: "bg-violet-100 text-violet-950",
   strong: "bg-green-100 text-green-950",
+};
+
+/** Check-ups and their follow-ups show no marks: they are for finding out, not for scoring. */
+const KIND_NAMES: Record<string, string> = {
+  checkup: "Check-up",
+  lesson: "Lesson",
+  guided: "Practice with hints",
+  independent: "Practice on their own",
+  retest: "Retest",
 };
 
 async function Progress({ params }: { params: Promise<{ childId: string }> }) {
@@ -34,6 +44,8 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
   const now = new Date();
   const { child } = p;
   const locked = child.pinLockedUntil && child.pinLockedUntil > now;
+  const hasCheckups =
+    (await checkupTopicIds(getDb(), child, getConfig().allowDraftContent)).length > 0;
   const editHref = `/account/children/${child.id}/edit`;
   const inClass = await classTopicsForLearner(getDb(), child.id, {
     ...learnerOptions(child, getConfig().allowDraftContent),
@@ -161,6 +173,24 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
         </details>
       </section>
 
+      {hasCheckups && (
+        <section className="flex flex-col gap-2" aria-labelledby="checkups">
+          <h2 id="checkups" className="text-xl font-bold">
+            Check-ups
+          </h2>
+          <p className="text-base">
+            Short check-ups that look for which part of a topic is hard, and why. Labels only appear
+            once there is enough evidence.
+          </p>
+          <Link
+            href={`/account/children/${child.id}/checkup`}
+            className="flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 text-lg font-semibold"
+          >
+            See what the check-ups show
+          </Link>
+        </section>
+      )}
+
       <section className="flex flex-col gap-2">
         <h2 className="text-xl font-bold">Recent activity</h2>
         {p.recent.length === 0 && <p className="text-base text-zinc-700">Nothing yet.</p>}
@@ -174,9 +204,11 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
               {r.topicTitle}
               <br />
               <span className="text-sm text-zinc-700">
-                {r.finished
-                  ? `${r.correct} of ${r.answered} right`
-                  : `Stopped after ${r.answered} question${r.answered === 1 ? "" : "s"}`}
+                {r.kind !== "practice"
+                  ? `${KIND_NAMES[r.kind]} · ${r.answered} question${r.answered === 1 ? "" : "s"}${r.finished ? "" : " so far"}`
+                  : r.finished
+                    ? `${r.correct} of ${r.answered} right`
+                    : `Stopped after ${r.answered} question${r.answered === 1 ? "" : "s"}`}
               </span>
             </li>
           ))}

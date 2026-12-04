@@ -8,6 +8,8 @@ import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { hasPracticeQuestions } from "@/practice/session";
+import { topicContent } from "@/diagnosis/checkup";
+import { CheckupPanel } from "../../checkup/CheckupPanel";
 import { KidsPage } from "../../KidsPage";
 import { startPracticeAction } from "../../practice/actions";
 import { markInClassAction, unmarkInClassAction } from "../actions";
@@ -26,6 +28,7 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
   const topic = await topicForLearner(getDb(), topicId, learnerOptions(learner, allowDraftContent));
   if (!topic) notFound();
   const canPractise = await hasPracticeQuestions(getDb(), learner, topic.id, allowDraftContent);
+  const hasCheckup = !!(await topicContent(getDb(), learner, topic.id, allowDraftContent));
   const inClass = (await classTopicIds(getDb(), learner.id)).get(topic.subject.code) === topic.id;
   return (
     <div lang={htmlLang(learner.language)} className="contents">
@@ -44,8 +47,11 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
           </button>
         </form>
       ) : (
-        <p className="w-full rounded-2xl bg-amber-100 p-4 text-xl">{t.noQuestions}</p>
+        !hasCheckup && (
+          <p className="w-full rounded-2xl bg-amber-100 p-4 text-xl">{t.noQuestions}</p>
+        )
       )}
+      {hasCheckup && <CheckupPanel learner={learner} topicId={topic.id} />}
       {inClass ? (
         <form
           action={unmarkInClassAction.bind(null, topic.id)}

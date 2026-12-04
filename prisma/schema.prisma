@@ -46,9 +46,10 @@ model CurriculumVersion {
   isActive    Boolean  @default(false) // the version learners currently see
   createdAt   DateTime @default(now())
 
-  terms  Term[]
-  topics Topic[]
-  flags  CurriculumFlag[]
+  terms            Term[]
+  topics           Topic[]
+  flags            CurriculumFlag[]
+  diagnosticSkills DiagnosticSkill[]
 
   @@map("curriculum_versions")
   @@schema("curriculum")
@@ -149,6 +150,7 @@ model Topic {
   practiceSessions PracticeSession[]
   names            TopicTranslation[]
   classTopics      ClassTopic[]
+  diagnosticSkills DiagnosticSkill[]
 
   @@unique([curriculumVersionId, code])
   @@index([curriculumVersionId, gradeId, subjectId, termId, sortOrder])
@@ -196,12 +198,14 @@ model Objective {
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
 
-  requires   ObjectivePrerequisite[] @relation("Requires")
-  requiredBy ObjectivePrerequisite[] @relation("RequiredBy")
-  questions  Question[]
-  attempts   Attempt[]
-  mastery    Mastery[]
-  names      ObjectiveTranslation[]
+  requires        ObjectivePrerequisite[]    @relation("Requires")
+  requiredBy      ObjectivePrerequisite[]    @relation("RequiredBy")
+  questions       Question[]
+  attempts        Attempt[]
+  mastery         Mastery[]
+  names           ObjectiveTranslation[]
+  skillLinks      DiagnosticSkillObjective[]
+  diagnosticItems DiagnosticItem[]
 
   @@unique([curriculumVersionId, code])
   @@index([topicId, sortOrder])
@@ -359,6 +363,136 @@ model Question {
 
   @@index([objectiveId, status])
   @@map("questions")
+  @@schema("curriculum")
+}
+
+// ─────────────── Check-ups (diagnosis): skills, misconceptions, question kinds ───────────────
+
+enum DiagnosticSkillKind {
+  target // a skill of the topic itself (e.g. Grade 6 fractions)
+  earlier // a skill from earlier grades, checked to see where a gap starts
+
+  @@schema("curriculum")
+}
+
+enum DiagnosticCategory {
+  conceptual // does the child understand the idea?
+  procedural // can the child do the calculation?
+  application // can the child use it in a word problem?
+  misconception_check // does the child agree with a known wrong idea?
+
+  @@schema("curriculum")
+}
+
+/// A small, testable skill: OUR breakdown of one or more ATP objectives (never a new CAPS
+/// requirement). Loaded from data/diagnostics/*.json; starts as draft like all content.
+model DiagnosticSkill {
+  id                  String              @id @default(uuid()) @db.Uuid
+  curriculumVersionId String              @db.Uuid
+  curriculumVersion   CurriculumVersion   @relation(fields: [curriculumVersionId], references: [id], onDelete: Restrict)
+  code                String // "FR6-EQUIV"
+  topicId             String              @db.Uuid // the topic whose check-up this skill belongs to
+  topic               Topic               @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  kind                DiagnosticSkillKind
+  gradeLabel          String // "Grade 6", or "Grades 4-5" for earlier skills
+  name                String // for parents
+  description         String // for parents and reviewers: what the skill covers
+  childName           String // for children, English
+  childNameAf         String // for children, Afrikaans (draft wording)
+  sortOrder           Int
+  status              ContentStatus       @default(draft)
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+
+  objectives DiagnosticSkillObjective[]
+  earlier    DiagnosticSkillEarlier[]   @relation("LaterSkill")
+  later      DiagnosticSkillEarlier[]   @relation("EarlierSkill")
+  items      DiagnosticItem[]
+  lessons    SkillLesson[]
+  sessions   PracticeSession[]
+  attempts   Attempt[]
+
+  @@unique([curriculumVersionId, code])
+  @@index([topicId])
+  @@map("diagnostic_skills")
+  @@schema("curriculum")
+}
+
+/// Which ATP objectives a skill comes from (the source reference of the skill).
+model DiagnosticSkillObjective {
+  skillId     String          @db.Uuid
+  skill       DiagnosticSkill @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  objectiveId String          @db.Uuid
+  objective   Objective       @relation(fields: [objectiveId], references: [id], onDelete: Restrict)
+
+  @@id([skillId, objectiveId])
+  @@index([objectiveId])
+  @@map("diagnostic_skill_objectives")
+  @@schema("curriculum")
+}
+
+/// "To check where a gap in THIS skill starts, look at THAT earlier skill."
+model DiagnosticSkillEarlier {
+  skillId        String          @db.Uuid
+  skill          DiagnosticSkill @relation("LaterSkill", fields: [skillId], references: [id], onDelete: Cascade)
+  earlierSkillId String          @db.Uuid
+  earlierSkill   DiagnosticSkill @relation("EarlierSkill", fields: [earlierSkillId], references: [id], onDelete: Restrict)
+
+  @@id([skillId, earlierSkillId])
+  @@map("diagnostic_skill_earlier")
+  @@schema("curriculum")
+}
+
+/// A known wrong idea, described for adults. The code matches src/diagnosis/generators.ts.
+model Misconception {
+  id         String        @id @default(uuid()) @db.Uuid
+  code       String        @unique // "ADDS_TOPS_AND_BOTTOMS"
+  name       String // short, for reviewers
+  parentText String // what a parent is told, in plain words
+  doTogether String // a suggestion for parent and child, away from the screen
+  status     ContentStatus @default(draft)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@map("misconceptions")
+  @@schema("curriculum")
+}
+
+/// One kind of check-up question: a generator (code computes the answer and the typical
+/// wrong answers) with its settings, for one skill, category and ATP objective.
+model DiagnosticItem {
+  id           String             @id @default(uuid()) @db.Uuid
+  skillId      String             @db.Uuid
+  skill        DiagnosticSkill    @relation(fields: [skillId], references: [id], onDelete: Restrict)
+  objectiveId  String             @db.Uuid
+  objective    Objective          @relation(fields: [objectiveId], references: [id], onDelete: Restrict)
+  category     DiagnosticCategory
+  generatorKey String
+  params       Json
+  status       ContentStatus      @default(draft)
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+
+  attempts Attempt[]
+
+  @@unique([skillId, category, generatorKey])
+  @@map("diagnostic_items")
+  @@schema("curriculum")
+}
+
+/// A short picture lesson for one skill, in one language (our wording, draft).
+model SkillLesson {
+  id        String          @id @default(uuid()) @db.Uuid
+  skillId   String          @db.Uuid
+  skill     DiagnosticSkill @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  language  String // "en" or "af"
+  steps     Json // [{ text, visual? }]
+  status    ContentStatus   @default(draft)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  @@unique([skillId, language])
+  @@map("skill_lessons")
   @@schema("curriculum")
 }
 
@@ -604,19 +738,35 @@ model ConsentRecord {
   @@schema("app")
 }
 
+enum SessionKind {
+  practice // ordinary topic practice (feedback, tutor, levels)
+  checkup // diagnosis check-up: no marks shown, "not sure" allowed, follow-up questions
+  lesson // a picture lesson was read to the end (no answers)
+  guided // practise one skill with hints
+  independent // practise one skill without hints
+  retest // fresh check-up questions on one skill, after practising it
+
+  @@schema("app")
+}
+
 model PracticeSession {
-  id               String         @id @default(uuid()) @db.Uuid
-  learnerProfileId String         @db.Uuid
-  learnerProfile   LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
-  topicId          String         @db.Uuid
-  topic            Topic          @relation(fields: [topicId], references: [id], onDelete: Restrict)
-  startedAt        DateTime       @default(now())
+  id               String           @id @default(uuid()) @db.Uuid
+  learnerProfileId String           @db.Uuid
+  learnerProfile   LearnerProfile   @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  topicId          String           @db.Uuid
+  topic            Topic            @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  startedAt        DateTime         @default(now())
   completedAt      DateTime?
-  questionCount    Int            @default(0)
-  correctCount     Int            @default(0)
+  questionCount    Int              @default(0)
+  correctCount     Int              @default(0)
   /// The questions generated for this session, with their correct answers, so answers are
   /// checked on the server. Not personal data (no answers from the child are stored here).
-  plan             Json           @default("{}")
+  plan             Json             @default("{}")
+  /// practice (topic practice), checkup, lesson, guided, independent or retest.
+  kind             SessionKind      @default(practice)
+  /// For lessons, guided/independent practice and retests: the skill being worked on.
+  skillId          String?          @db.Uuid
+  skill            DiagnosticSkill? @relation(fields: [skillId], references: [id], onDelete: Restrict)
 
   attempts  Attempt[]
   xpEntries XpLedger[]
@@ -629,25 +779,37 @@ model PracticeSession {
 /// One answer to one question. Stores exactly what was shown, so history stays correct even
 /// if the question or template changes later.
 model Attempt {
-  id                String          @id @default(uuid()) @db.Uuid
-  practiceSessionId String          @db.Uuid
-  practiceSession   PracticeSession @relation(fields: [practiceSessionId], references: [id], onDelete: Cascade)
-  learnerProfileId  String          @db.Uuid
-  learnerProfile    LearnerProfile  @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
-  objectiveId       String          @db.Uuid
-  objective         Objective       @relation(fields: [objectiveId], references: [id], onDelete: Restrict)
-  questionId        String?         @db.Uuid
-  question          Question?       @relation(fields: [questionId], references: [id], onDelete: SetNull)
+  id                String              @id @default(uuid()) @db.Uuid
+  practiceSessionId String              @db.Uuid
+  practiceSession   PracticeSession     @relation(fields: [practiceSessionId], references: [id], onDelete: Cascade)
+  learnerProfileId  String              @db.Uuid
+  learnerProfile    LearnerProfile      @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  objectiveId       String              @db.Uuid
+  objective         Objective           @relation(fields: [objectiveId], references: [id], onDelete: Restrict)
+  questionId        String?             @db.Uuid
+  question          Question?           @relation(fields: [questionId], references: [id], onDelete: SetNull)
   questionIndex     Int // 0-9: position in the session; each position can be answered once
   shown             Json // prompt, choices and correct answer as shown
   answerGiven       String // max 50 chars (CHECK); numbers or a choice key, never free text
   isCorrect         Boolean
   timeTakenMs       Int?
-  answeredAt        DateTime        @default(now())
+  answeredAt        DateTime            @default(now())
+  /// Check-ups and skill practice only:
+  diagnosticItemId  String?             @db.Uuid
+  diagnosticItem    DiagnosticItem?     @relation(fields: [diagnosticItemId], references: [id], onDelete: Restrict)
+  skillId           String?             @db.Uuid
+  skill             DiagnosticSkill?    @relation(fields: [skillId], references: [id], onDelete: Restrict)
+  category          DiagnosticCategory?
+  /// The wrong idea this wrong answer MAY show (a code, max 40 chars, CHECK). One answer is
+  /// never enough to tell a parent: see src/diagnosis/evidence.ts.
+  misconceptionCode String?
+  /// The child tapped "I'm not sure yet" (answerGiven is then "?").
+  notSure           Boolean             @default(false)
 
   @@unique([practiceSessionId, questionIndex])
   @@index([learnerProfileId, answeredAt])
   @@index([learnerProfileId, objectiveId])
+  @@index([learnerProfileId, skillId])
   @@map("attempts")
   @@schema("app")
 }

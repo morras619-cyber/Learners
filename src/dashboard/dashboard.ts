@@ -147,6 +147,7 @@ export async function childProgress(db: Db, parentId: string, childId: string) {
       take: RECENT_ACTIVITY_COUNT,
       select: {
         id: true,
+        kind: true,
         startedAt: true,
         completedAt: true,
         questionCount: true,
@@ -224,6 +225,7 @@ export async function childProgress(db: Db, parentId: string, childId: string) {
   const recent = sessions.map((s) => ({
     id: s.id,
     at: s.startedAt,
+    kind: s.kind,
     topicTitle: s.topic.title,
     subject: s.topic.subject.name,
     finished: s.completedAt !== null,

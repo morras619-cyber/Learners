@@ -1,0 +1,640 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "topicCode": "G6-T2-05",
+  "note": "DRAFT, for teacher review. Our breakdown of the Grade 6 'COMMON FRACTIONS' objectives (2023/24 ATP, Term 2) into small skills that can be checked one by one, plus four skills from Grades 4-5 used to see where a gap starts. Every skill lists the ATP objectives it comes from; nothing here adds a CAPS requirement. Question wording, the misconception list and the lesson are ours, inspired by the style of the DBE workbooks (nothing copied).",
+  "skills": [
+    {
+      "code": "FR6-COMPARE",
+      "kind": "target",
+      "gradeLabel": "Grade 6",
+      "name": "Comparing and ordering fractions",
+      "description": "Says which fraction is bigger and puts fractions in order, including fractions with different bottom numbers and tenths and hundredths.",
+      "childName": "Which fraction is bigger?",
+      "childNameAf": "Watter breuk is groter?",
+      "objectiveCodes": ["G6-T2-05-01"],
+      "earlier": ["FR5-COMPARE"]
+    },
+    {
+      "code": "FR6-EQUIV",
+      "kind": "target",
+      "gradeLabel": "Grade 6",
+      "name": "Equivalent fractions",
+      "description": "Recognises and makes fractions that are the same amount (for example 1/2 = 2/4 = 4/8), where one bottom number is a multiple of the other.",
+      "childName": "Fractions that are the same amount",
+      "childNameAf": "Breuke wat ewe veel is",
+      "objectiveCodes": ["G6-T2-05-07"],
+      "earlier": ["FR5-EQUIV"]
+    },
+    {
+      "code": "FR6-ADDSUB",
+      "kind": "target",
+      "gradeLabel": "Grade 6",
+      "name": "Adding and subtracting fractions",
+      "description": "Adds and subtracts fractions where one bottom number is a multiple of the other (for example 1/2 + 1/4).",
+      "childName": "Adding and taking away fractions",
+      "childNameAf": "Breuke bymekaartel en aftrek",
+      "objectiveCodes": ["G6-T2-05-02"],
+      "earlier": ["FR5-ADDSUB", "FR5-EQUIV"]
+    },
+    {
+      "code": "FR6-MIXED",
+      "kind": "target",
+      "gradeLabel": "Grade 6",
+      "name": "Adding and subtracting mixed numbers",
+      "description": "Adds and subtracts mixed numbers such as 2 1/4 + 1 3/4, including taking away when a whole has to be broken into parts. For now our questions use the same bottom number in both mixed numbers.",
+      "childName": "Mixed numbers",
+      "childNameAf": "Gemengde getalle",
+      "objectiveCodes": ["G6-T2-05-03"],
+      "earlier": ["FR5-ADDSUB"]
+    },
+    {
+      "code": "FR6-OF",
+      "kind": "target",
+      "gradeLabel": "Grade 6",
+      "name": "Fractions of whole numbers",
+      "description": "Finds a fraction of an amount, such as 3/4 of 20.",
+      "childName": "A fraction of an amount",
+      "childNameAf": "'n Breuk van 'n hoeveelheid",
+      "objectiveCodes": ["G6-T2-05-04"],
+      "earlier": ["FR5-OF"]
+    },
+    {
+      "code": "FR6-PERCENT",
+      "kind": "target",
+      "gradeLabel": "Grade 6",
+      "name": "Fractions and percentages",
+      "description": "Knows which percentage a fraction is (1/4 = 25%) and finds percentages of whole numbers.",
+      "childName": "Fractions and percentages",
+      "childNameAf": "Breuke en persentasies",
+      "objectiveCodes": ["G6-T2-05-08", "G6-T2-05-06"],
+      "earlier": ["FR5-EQUIV"]
+    },
+    {
+      "code": "FR5-COMPARE",
+      "kind": "earlier",
+      "gradeLabel": "Grades 4-5",
+      "name": "Naming and comparing fractions (Grades 4-5)",
+      "description": "Names a fraction from a picture and compares simple fractions.",
+      "childName": "Naming fractions",
+      "childNameAf": "Breuke benoem",
+      "objectiveCodes": ["G4-T3-02-01", "G4-T3-02-02", "G5-T2-03-02"],
+      "earlier": []
+    },
+    {
+      "code": "FR5-EQUIV",
+      "kind": "earlier",
+      "gradeLabel": "Grades 4-5",
+      "name": "Simple equivalent fractions (Grades 4-5)",
+      "description": "Sees that fractions like 1/2 and 2/4 are the same amount, using halves, thirds and quarters.",
+      "childName": "Halves, quarters and the same amount",
+      "childNameAf": "Halwes, kwarte en ewe veel",
+      "objectiveCodes": ["G4-T3-02-06", "G5-T2-03-08"],
+      "earlier": []
+    },
+    {
+      "code": "FR5-ADDSUB",
+      "kind": "earlier",
+      "gradeLabel": "Grades 4-5",
+      "name": "Adding and subtracting with the same bottom number (Grades 4-5)",
+      "description": "Adds and subtracts fractions that already have the same bottom number, such as 2/5 + 1/5.",
+      "childName": "Adding fractions with the same bottom number",
+      "childNameAf": "Breuke met dieselfde onderste getal bymekaartel",
+      "objectiveCodes": ["G4-T3-02-04", "G5-T2-03-03"],
+      "earlier": []
+    },
+    {
+      "code": "FR5-OF",
+      "kind": "earlier",
+      "gradeLabel": "Grade 5",
+      "name": "Simple fractions of whole numbers (Grade 5)",
+      "description": "Finds a unit fraction of a small number, such as 1/4 of 12.",
+      "childName": "Sharing into equal parts",
+      "childNameAf": "In gelyke dele deel",
+      "objectiveCodes": ["G5-T2-03-05"],
+      "earlier": []
+    }
+  ],
+  "misconceptions": [
+    {
+      "code": "WHOLE_NUMBER_THINKING",
+      "name": "Treats fractions like whole numbers",
+      "parentText": "Thinks bigger numbers in a fraction mean a bigger fraction, for example that 1/8 is more than 1/4 because 8 is more than 4, or that 2/4 is more than 1/2.",
+      "doTogether": "Cut two slices of bread the same size: one into 4 pieces and one into 8. Ask which single piece is bigger, and why. Then put 2 of the quarters next to 1 half."
+    },
+    {
+      "code": "EQUIV_ADDS_SAME_NUMBER",
+      "name": "Adds instead of multiplies to make equivalent fractions",
+      "parentText": "Makes 'the same' fraction by adding the same number to the top and bottom (1/2 becomes 2/3), instead of multiplying both by the same number (1/2 becomes 2/4).",
+      "doTogether": "Fold a piece of paper in half and colour one half. Fold it again: count the parts and the coloured parts (2/4). Fold again (4/8). Talk about how both numbers doubled each time."
+    },
+    {
+      "code": "EQUIV_CHANGES_ONE_PART",
+      "name": "Changes only the top or only the bottom number",
+      "parentText": "Multiplies only the top or only the bottom number when making an equivalent fraction, which changes the amount.",
+      "doTogether": "Use the folded paper again: when the number of parts doubles, the coloured parts double too. Ask what happens to the amount if only one number changes."
+    },
+    {
+      "code": "ADDS_TOPS_AND_BOTTOMS",
+      "name": "Adds the top numbers and the bottom numbers",
+      "parentText": "Adds fractions by adding the top numbers together and the bottom numbers together (1/2 + 1/4 = 2/6). This is one of the most common fraction mistakes.",
+      "doTogether": "Ask: is 1/2 + 1/4 more or less than 1/2? (More.) Then check whether 2/6 is more or less than 1/2 (less). Seeing that the answer can't be right is a powerful first step."
+    },
+    {
+      "code": "NO_COMMON_DENOMINATOR",
+      "name": "Adds without first making the bottom numbers the same",
+      "parentText": "Adds or subtracts the top numbers while the bottom numbers are still different (1/2 + 1/4 = 2/4), instead of first changing 1/2 into 2/4.",
+      "doTogether": "With coins or measuring cups: 'half a cup plus a quarter of a cup'. Pour it and see it's three quarters. Talk about swapping the half for two quarters first."
+    },
+    {
+      "code": "MIXED_DROPS_WHOLE",
+      "name": "Loses the whole numbers in mixed numbers",
+      "parentText": "Works only with the fraction parts of mixed numbers and forgets the whole numbers (for example 2 1/4 + 1 2/4 = 3/4).",
+      "doTogether": "Use whole and cut apples or sandwiches: '2 and a quarter apples plus 1 and two quarters'. Count the whole ones first, then the pieces."
+    },
+    {
+      "code": "MIXED_SUBTRACTS_BACKWARDS",
+      "name": "Takes the smaller fraction from the bigger one, whichever comes first",
+      "parentText": "When taking away mixed numbers like 3 1/4 - 1 3/4, takes 1/4 from 3/4 because it is easier, instead of breaking a whole into quarters.",
+      "doTogether": "Take away with real things: 3 whole sandwiches and a quarter, eat 1 and three quarters. You need to cut a whole sandwich into quarters first. Let your child do the cutting."
+    },
+    {
+      "code": "MIXED_CONVERSION",
+      "name": "Mixes up how to change a mixed number into parts",
+      "parentText": "Struggles to count how many parts are in a mixed number (for example how many quarters are in 2 3/4).",
+      "doTogether": "Count quarters out loud with a clock face or cut-up paper: 'one quarter, two quarters, ... four quarters is one whole'. Then count to 2 3/4."
+    },
+    {
+      "code": "OF_DIVIDES_ONLY",
+      "name": "Divides by the bottom number but forgets the top number",
+      "parentText": "To find 3/4 of 20, works out 20 ÷ 4 = 5 and stops, instead of taking 3 of those parts (15).",
+      "doTogether": "Share 20 sweets or bottle tops into 4 equal piles. Ask how many are in 1 pile, then in 3 piles."
+    },
+    {
+      "code": "OF_MULTIPLIES_BY_BOTTOM",
+      "name": "Multiplies by the bottom number",
+      "parentText": "To find a fraction of a number, multiplies by the bottom number (1/4 of 20 = 80), so the answer gets bigger instead of smaller.",
+      "doTogether": "Ask first: 'Will a quarter of 20 be more or less than 20?' Then share real objects into equal groups."
+    },
+    {
+      "code": "OF_SWAPS_NUMBERS",
+      "name": "Uses the top and bottom numbers the wrong way round",
+      "parentText": "To find 3/4 of an amount, divides by 3 and multiplies by 4 instead of dividing by 4 and multiplying by 3.",
+      "doTogether": "Say it in words together: 'three quarters' means cut into quarters (4 equal parts), then take three of them."
+    },
+    {
+      "code": "PERCENT_FROM_DIGITS",
+      "name": "Makes a percentage from the digits of the fraction",
+      "parentText": "Thinks a fraction's percentage comes from its digits, for example that 1/4 is 4% or 14%, instead of 25%.",
+      "doTogether": "Use R1 = 100 cents: a quarter of R1 is 25c, so 1/4 = 25%. Try half (50c) and a tenth (10c)."
+    },
+    {
+      "code": "PERCENT_AS_PLAIN_NUMBER",
+      "name": "Treats a percentage as a plain number",
+      "parentText": "Treats 25% of R80 as R25 off (or R80 - 25 = R55), instead of a quarter of the amount (R20).",
+      "doTogether": "Look at real sale signs in a shop or flyer: work out together how many rand 10% or 25% off really is."
+    },
+    {
+      "code": "PART_TO_PART",
+      "name": "Compares coloured parts with uncoloured parts",
+      "parentText": "Names a fraction as 'coloured parts over uncoloured parts' (3 of 4 coloured written as 3/1), instead of 'coloured parts over all the parts' (3/4).",
+      "doTogether": "Cut a sandwich into equal pieces and eat some. Ask: how many pieces were there altogether, and how many were eaten?"
+    },
+    {
+      "code": "FRACTION_UPSIDE_DOWN",
+      "name": "Writes fractions upside down",
+      "parentText": "Puts the number of all the parts on top and the chosen parts at the bottom.",
+      "doTogether": "Say a fraction out loud while pointing: 'the bottom number is how many equal pieces altogether; the top number is how many we have.'"
+    },
+    {
+      "code": "STOPS_AFTER_FIRST_STEP",
+      "name": "Stops a word problem after the first step",
+      "parentText": "Does the first step of a two-step word problem correctly but gives that as the answer (for example works out how much was spent when the question asks how much is left).",
+      "doTogether": "Before answering, ask your child to say what the question wants in their own words, and how they'll know they're finished."
+    },
+    {
+      "code": "ANSWERS_A_DIFFERENT_QUESTION",
+      "name": "Answers a different question from the one asked",
+      "parentText": "Works out a related amount, but not the one the question asked for (for example how much is left when the question asks how much was spent).",
+      "doTogether": "Read a word problem together and underline the question part. Ask: 'What exactly must the answer tell us?'"
+    },
+    {
+      "code": "WRONG_OPERATION",
+      "name": "Chooses the wrong operation in a word problem",
+      "parentText": "Adds when the story needs taking away, or the other way round. The fraction work itself may be fine: the difficulty is in reading the story.",
+      "doTogether": "Act out a short story with real objects ('there was some cake, the family ate some'). Ask: will there be more or less at the end?"
+    }
+  ],
+  "items": [
+    {
+      "skill": "FR6-COMPARE",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-01",
+      "generator": "compare-unit",
+      "params": { "denominators": [2, 3, 4, 5, 6, 8, 10, 12], "sameTopUpTo": 3 }
+    },
+    {
+      "skill": "FR6-COMPARE",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-01",
+      "generator": "compare-related",
+      "params": {
+        "pairs": [
+          [2, 4],
+          [3, 6],
+          [4, 8],
+          [3, 9],
+          [5, 10],
+          [4, 12],
+          [10, 100]
+        ]
+      }
+    },
+    {
+      "skill": "FR6-COMPARE",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-01",
+      "generator": "order-fractions",
+      "params": { "denominators": [2, 3, 4, 5, 6, 8, 10, 12] }
+    },
+    {
+      "skill": "FR6-COMPARE",
+      "category": "misconception_check",
+      "objectiveCode": "G6-T2-05-01",
+      "generator": "claim",
+      "params": { "about": "compare" }
+    },
+    {
+      "skill": "FR6-EQUIV",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-07",
+      "generator": "equiv-choose",
+      "params": {
+        "fractions": ["1/2", "1/3", "2/3", "1/4", "3/4", "2/5", "3/5", "5/6", "3/10"],
+        "maxMultiplier": 5
+      }
+    },
+    {
+      "skill": "FR6-EQUIV",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-07",
+      "generator": "equiv-missing",
+      "params": {
+        "fractions": ["1/2", "1/3", "2/3", "1/4", "3/4", "2/5", "3/5", "5/6", "3/10"],
+        "maxMultiplier": 6
+      }
+    },
+    {
+      "skill": "FR6-EQUIV",
+      "category": "application",
+      "objectiveCode": "G6-T2-05-05",
+      "generator": "equiv-same-amount",
+      "params": { "fractions": ["1/2", "1/3", "2/3", "1/4", "3/4", "2/5"], "maxMultiplier": 4 }
+    },
+    {
+      "skill": "FR6-EQUIV",
+      "category": "misconception_check",
+      "objectiveCode": "G6-T2-05-07",
+      "generator": "claim",
+      "params": { "about": "equiv", "fractions": ["1/2", "1/3", "2/3", "3/4", "2/5"] }
+    },
+    {
+      "skill": "FR6-ADDSUB",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-02",
+      "generator": "add-concept",
+      "params": {
+        "pairs": [
+          [2, 4],
+          [2, 6],
+          [3, 6],
+          [2, 8],
+          [4, 8],
+          [3, 9],
+          [5, 10],
+          [3, 12],
+          [4, 12],
+          [6, 12]
+        ],
+        "ops": ["+", "-"]
+      }
+    },
+    {
+      "skill": "FR6-ADDSUB",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-02",
+      "generator": "add-sub",
+      "params": {
+        "pairs": [
+          [2, 4],
+          [2, 6],
+          [3, 6],
+          [2, 8],
+          [4, 8],
+          [3, 9],
+          [5, 10],
+          [3, 12],
+          [4, 12],
+          [6, 12]
+        ],
+        "ops": ["+", "-"]
+      }
+    },
+    {
+      "skill": "FR6-ADDSUB",
+      "category": "application",
+      "objectiveCode": "G6-T2-05-05",
+      "generator": "add-story",
+      "params": {
+        "pairs": [
+          [2, 4],
+          [3, 6],
+          [4, 8],
+          [2, 8],
+          [5, 10]
+        ],
+        "ops": ["+", "-"]
+      }
+    },
+    {
+      "skill": "FR6-ADDSUB",
+      "category": "misconception_check",
+      "objectiveCode": "G6-T2-05-02",
+      "generator": "claim",
+      "params": {
+        "about": "add",
+        "pairs": [
+          [2, 4],
+          [3, 6],
+          [4, 8],
+          [2, 8],
+          [5, 10]
+        ]
+      }
+    },
+    {
+      "skill": "FR6-MIXED",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-03",
+      "generator": "mixed-concept",
+      "params": { "denominators": [2, 3, 4, 5, 6, 8], "maxWhole": 5 }
+    },
+    {
+      "skill": "FR6-MIXED",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-03",
+      "generator": "mixed-add-sub",
+      "params": { "denominators": [3, 4, 5, 6, 8, 10], "maxWhole": 6, "ops": ["+", "-"] }
+    },
+    {
+      "skill": "FR6-MIXED",
+      "category": "application",
+      "objectiveCode": "G6-T2-05-05",
+      "generator": "mixed-story",
+      "params": { "denominators": [3, 4, 5, 8, 10], "maxWhole": 6, "ops": ["+", "-"] }
+    },
+    {
+      "skill": "FR6-MIXED",
+      "category": "misconception_check",
+      "objectiveCode": "G6-T2-05-03",
+      "generator": "claim",
+      "params": { "about": "mixed" }
+    },
+    {
+      "skill": "FR6-OF",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-04",
+      "generator": "of-concept",
+      "params": { "denominators": [3, 4, 5, 6, 8, 10], "maxWhole": 120 }
+    },
+    {
+      "skill": "FR6-OF",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-04",
+      "generator": "of-whole",
+      "params": { "denominators": [2, 3, 4, 5, 6, 8, 10, 12], "maxWhole": 200 }
+    },
+    {
+      "skill": "FR6-OF",
+      "category": "application",
+      "objectiveCode": "G6-T2-05-05",
+      "generator": "of-story",
+      "params": { "denominators": [2, 3, 4, 5, 10], "maxWhole": 300 }
+    },
+    {
+      "skill": "FR6-PERCENT",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-08",
+      "generator": "percent-equiv",
+      "params": {
+        "fractions": [
+          "1/2",
+          "1/4",
+          "3/4",
+          "1/5",
+          "2/5",
+          "3/5",
+          "4/5",
+          "1/10",
+          "3/10",
+          "7/10",
+          "1/20",
+          "1/25",
+          "1/50"
+        ]
+      }
+    },
+    {
+      "skill": "FR6-PERCENT",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-06",
+      "generator": "percent-of",
+      "params": { "percents": [5, 10, 20, 25, 30, 50, 75], "maxWhole": 800 }
+    },
+    {
+      "skill": "FR6-PERCENT",
+      "category": "application",
+      "objectiveCode": "G6-T2-05-06",
+      "generator": "percent-story",
+      "params": { "percents": [10, 20, 25, 50], "maxWhole": 500 }
+    },
+    {
+      "skill": "FR6-PERCENT",
+      "category": "misconception_check",
+      "objectiveCode": "G6-T2-05-08",
+      "generator": "claim",
+      "params": {
+        "about": "percent",
+        "fractions": ["1/2", "1/4", "3/4", "1/5", "2/5", "1/20", "1/25"]
+      }
+    },
+    {
+      "skill": "FR5-COMPARE",
+      "category": "conceptual",
+      "objectiveCode": "G4-T3-02-02",
+      "generator": "name-shaded",
+      "params": { "denominators": [3, 4, 5, 6, 8] }
+    },
+    {
+      "skill": "FR5-COMPARE",
+      "category": "procedural",
+      "objectiveCode": "G5-T2-03-02",
+      "generator": "compare-same-d",
+      "params": { "denominators": [3, 4, 5, 6, 7, 8, 10, 12] }
+    },
+    {
+      "skill": "FR5-COMPARE",
+      "category": "misconception_check",
+      "objectiveCode": "G4-T3-02-01",
+      "generator": "compare-unit",
+      "params": { "denominators": [2, 3, 4, 5, 6, 8], "sameTopUpTo": 1 }
+    },
+    {
+      "skill": "FR5-EQUIV",
+      "category": "conceptual",
+      "objectiveCode": "G4-T3-02-06",
+      "generator": "equiv-choose",
+      "params": { "fractions": ["1/2", "1/3", "1/4"], "maxMultiplier": 4, "picture": true }
+    },
+    {
+      "skill": "FR5-EQUIV",
+      "category": "procedural",
+      "objectiveCode": "G4-T3-02-06",
+      "generator": "equiv-missing",
+      "params": { "fractions": ["1/2", "1/3", "1/4", "1/5"], "maxMultiplier": 4 }
+    },
+    {
+      "skill": "FR5-ADDSUB",
+      "category": "procedural",
+      "objectiveCode": "G5-T2-03-03",
+      "generator": "add-sub",
+      "params": {
+        "pairs": [
+          [3, 3],
+          [4, 4],
+          [5, 5],
+          [6, 6],
+          [8, 8],
+          [10, 10]
+        ],
+        "ops": ["+", "-"]
+      }
+    },
+    {
+      "skill": "FR5-OF",
+      "category": "procedural",
+      "objectiveCode": "G5-T2-03-05",
+      "generator": "of-whole",
+      "params": { "denominators": [2, 3, 4, 5], "maxWhole": 40, "unitOnly": true }
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "FR6-EQUIV",
+      "language": "en",
+      "steps": [
+        {
+          "text": "A fraction is part of a whole. This bar is cut into 2 equal parts, and 1 part is coloured. That's 1/2.",
+          "visual": { "kind": "fractionStrips", "strips": [{ "n": 1, "d": 2, "label": "1/2" }] }
+        },
+        {
+          "text": "Now cut each part in two. There are 4 parts, and 2 are coloured: 2/4. The coloured amount did NOT change!",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 4, "label": "2/4" }
+            ]
+          }
+        },
+        {
+          "text": "Cut each part in two again: 8 parts, and 4 are coloured. So 1/2 = 2/4 = 4/8. Same amount, smaller pieces.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 4, "label": "2/4" },
+              { "n": 4, "d": 8, "label": "4/8" }
+            ]
+          }
+        },
+        {
+          "text": "Cutting every part into 2 doubles the number of parts AND the number of coloured parts. So we multiply the top and the bottom by the same number: 1/2 = (1×2)/(2×2) = 2/4."
+        },
+        {
+          "text": "Careful! Adding the same number to the top and bottom does NOT work. 1 + 1 = 2 and 2 + 1 = 3, but 2/3 is not the same as 1/2. Look at the bars.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 3, "label": "2/3" }
+            ]
+          }
+        },
+        {
+          "text": "Try it: 1/3 = ?/6. The bottom number went from 3 to 6: that's × 2. So the top goes × 2 too: 1 × 2 = 2. The answer is 2/6.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 3, "label": "1/3" },
+              { "n": 2, "d": 6, "label": "2/6" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-EQUIV",
+      "language": "af",
+      "steps": [
+        {
+          "text": "'n Breuk is 'n deel van 'n heel. Hierdie strook is in 2 gelyke dele gesny, en 1 deel is ingekleur. Dis 1/2.",
+          "visual": { "kind": "fractionStrips", "strips": [{ "n": 1, "d": 2, "label": "1/2" }] }
+        },
+        {
+          "text": "Sny nou elke deel in twee. Daar is 4 dele, en 2 is ingekleur: 2/4. Die ingekleurde deel het NIE verander nie!",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 4, "label": "2/4" }
+            ]
+          }
+        },
+        {
+          "text": "Sny elke deel weer in twee: 8 dele, en 4 is ingekleur. Dus 1/2 = 2/4 = 4/8. Ewe veel, kleiner stukke.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 4, "label": "2/4" },
+              { "n": 4, "d": 8, "label": "4/8" }
+            ]
+          }
+        },
+        {
+          "text": "As jy elke deel in 2 sny, verdubbel die aantal dele EN die aantal ingekleurde dele. Ons maal dus die boonste en onderste getal met dieselfde getal: 1/2 = (1×2)/(2×2) = 2/4."
+        },
+        {
+          "text": "Pasop! Om dieselfde getal by die boonste en onderste getal te tel, werk NIE. 1 + 1 = 2 en 2 + 1 = 3, maar 2/3 is nie dieselfde as 1/2 nie. Kyk na die stroke.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 3, "label": "2/3" }
+            ]
+          }
+        },
+        {
+          "text": "Probeer dit: 1/3 = ?/6. Die onderste getal het van 3 na 6 gegaan: dis × 2. Die boonste getal gaan dus ook × 2: 1 × 2 = 2. Die antwoord is 2/6.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 3, "label": "1/3" },
+              { "n": 2, "d": 6, "label": "2/6" }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

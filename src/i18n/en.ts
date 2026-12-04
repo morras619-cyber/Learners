@@ -6,6 +6,7 @@
  * Curriculum names (subjects, topics, objectives) are NOT here: they come from the database,
  * from the official ATP documents.
  */
+import { dxEn } from "./dx-en";
 type S = string;
 
 export const en = {
@@ -132,6 +133,7 @@ export const en = {
       `${a} ${plus ? "plus" : "minus"} ${b} written in columns`,
     fractionBars: (d: S, a: S, b: S) =>
       `A bar cut into ${d} equal parts, ${a} shaded blue and ${b} shaded orange`,
+    fractionStrip: (d: S, n: S) => `A bar cut into ${d} equal parts, with ${n} coloured in`,
     barModel: (total: S, part: S) => `A bar of ${total}, with a part of ${part} and a missing part`,
     halfway: "halfway",
   },
@@ -307,6 +309,8 @@ export const en = {
     showAgain: "Show me again",
     stepOf: (i: number, n: number) => `Step ${i} of ${n}`,
   },
+  /** Check-up (diagnosis) questions, lessons and screens. */
+  dx: dxEn,
 };
 
 export type Messages = typeof en;

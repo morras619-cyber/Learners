@@ -77,6 +77,12 @@ type Learner = { id: string; gradeNumber: number; language?: string };
 
 const readPlan = (json: Prisma.JsonValue) => json as unknown as Plan;
 
+/** Mastery (topic labels) counts topic-practice answers only; check-ups have their own rules. */
+const masteryAnswers = (learnerId: string) => ({
+  learnerProfileId: learnerId,
+  practiceSession: { kind: "practice" as const },
+});
+
 /** Questions this child may practise for a topic (visible status, own grade, active version). */
 async function practiceQuestions(db: Db, learner: Learner, topicId: string, allowDraft: boolean) {
   const statuses = visibleStatuses(allowDraft);
@@ -185,7 +191,8 @@ export async function startPractice(
 async function ownSession(db: Db, learnerId: string, sessionId: string) {
   if (!z.uuid().safeParse(sessionId).success) return null;
   return db.practiceSession.findFirst({
-    where: { id: sessionId, learnerProfileId: learnerId },
+    // Topic practice only: check-ups and skill practice have their own code (src/diagnosis).
+    where: { id: sessionId, learnerProfileId: learnerId, kind: "practice" },
     include: {
       topic: { select: { id: true, title: true, subject: { select: { code: true } } } },
       _count: { select: { attempts: true } },
@@ -314,13 +321,15 @@ export async function submitAnswer(
 
       // Mastery for this objective, from all of this child's answers on it.
       const [attempts, sessions, recent, before] = await Promise.all([
-        tx.attempt.count({ where: { learnerProfileId: learnerId, objectiveId: slot.objectiveId } }),
+        tx.attempt.count({
+          where: { ...masteryAnswers(learnerId), objectiveId: slot.objectiveId },
+        }),
         tx.attempt.groupBy({
           by: ["practiceSessionId"],
-          where: { learnerProfileId: learnerId, objectiveId: slot.objectiveId },
+          where: { ...masteryAnswers(learnerId), objectiveId: slot.objectiveId },
         }),
         tx.attempt.findMany({
-          where: { learnerProfileId: learnerId, objectiveId: slot.objectiveId },
+          where: { ...masteryAnswers(learnerId), objectiveId: slot.objectiveId },
           orderBy: [{ answeredAt: "desc" }, { questionIndex: "desc" }],
           take: RECENT_WINDOW,
           select: { isCorrect: true },
@@ -335,7 +344,7 @@ export async function submitAnswer(
         }),
       ]);
       const correctTotal = await tx.attempt.count({
-        where: { learnerProfileId: learnerId, objectiveId: slot.objectiveId, isCorrect: true },
+        where: { ...masteryAnswers(learnerId), objectiveId: slot.objectiveId, isCorrect: true },
       });
       const m = computeMastery({
         attempts,

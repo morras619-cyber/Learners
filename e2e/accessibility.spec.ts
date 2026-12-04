@@ -68,6 +68,11 @@ test("parent pages", async ({ page }) => {
   await check(page, "delete child");
   await page.goto("/account/children/new");
   await check(page, "add child");
+  await page.goto("/account");
+  await page.getByRole("link", { name: /Thabo/ }).click();
+  await page.getByRole("link", { name: "See what the check-ups show" }).click();
+  await expect(page.getByText("Possible misunderstandings")).toBeVisible();
+  await check(page, "check-up report");
 });
 
 test("the 'phone not set up' screen has big targets", async ({ page }) => {
@@ -138,6 +143,37 @@ test("children's pages", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /Dress up your/ })).toBeVisible();
   await check(page, "dress-up");
   await bigTargets(page, "dress-up");
+});
+
+test("check-up screens", async ({ page }) => {
+  await signUpConfirmedParent(page, uniqueEmail("a11y-checkup"));
+  await page.goto("/account/children/new");
+  await page.getByLabel("Nickname", { exact: true }).fill("Thabo");
+  await page.getByLabel("Grade", { exact: true }).selectOption("6");
+  await page.locator("label", { hasText: "Lion" }).click();
+  await page.getByLabel("PIN (4 numbers)").fill("1234");
+  await page.getByLabel("Type the PIN again").fill("1234");
+  await page.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
+  await page.getByRole("button", { name: "Add child" }).click();
+  await expect(page).toHaveURL(/notice=child_added/);
+  await page.getByRole("button", { name: "Set up this device for my children" }).click();
+  await expect(page).toHaveURL(/\/kids$/);
+  await page.getByRole("link", { name: /Thabo/ }).click();
+  for (const d of "1234") await page.getByRole("button", { name: d, exact: true }).click();
+  await expect(page).toHaveURL(/\/kids\/home$/);
+  await page.getByRole("link", { name: /Mathematics/ }).click();
+  await page.getByRole("link", { name: "COMMON FRACTIONS" }).first().click();
+  await expect(page.getByRole("button", { name: "Start the check-up" })).toBeVisible();
+  await check(page, "check-up topic");
+  await bigTargets(page, "check-up topic");
+  await page.getByRole("button", { name: "Start the check-up" }).click();
+  await expect(page.getByText(/Question 1 of \d+/).filter({ visible: true })).toBeVisible();
+  await check(page, "check-up question");
+  await bigTargets(page, "check-up question");
+  await page.getByRole("button", { name: "I'm not sure yet" }).click();
+  await expect(page.getByRole("status").filter({ visible: true })).toBeVisible();
+  await check(page, "check-up saved");
+  await bigTargets(page, "check-up saved");
 });
 
 test("admin pages", async ({ page }) => {

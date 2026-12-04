@@ -27,6 +27,8 @@ export function describe(v: VisualData, m: Messages): string {
       return t.columns(f(v.a), v.op === "+", f(v.b));
     case "fractionBars":
       return t.fractionBars(String(v.d), String(v.a), String(v.b));
+    case "fractionStrips":
+      return v.strips.map((x) => t.fractionStrip(String(x.d), String(x.n))).join(`; `);
     case "barModel":
       return t.barModel(f(v.total), f(v.part));
   }
@@ -184,6 +186,27 @@ function Picture({ v, m }: { v: VisualData; m: Messages }) {
         </div>
       );
     }
+
+    case "fractionStrips":
+      return (
+        <div className="flex w-full flex-col items-center gap-3">
+          {v.strips.map((x, k) => (
+            <div key={k} className="flex w-full max-w-xs items-center gap-2">
+              <div className="flex h-12 flex-1 overflow-hidden rounded-lg border-4 border-zinc-700">
+                {Array.from({ length: x.d }, (_, i) => (
+                  <span
+                    key={i}
+                    className={`flex-1 border-r-2 border-zinc-700 last:border-r-0 ${
+                      i < x.n ? "bg-blue-500" : "bg-white"
+                    }`}
+                  />
+                ))}
+              </div>
+              {x.label && <span className="w-14 text-xl font-bold">{x.label}</span>}
+            </div>
+          ))}
+        </div>
+      );
 
     case "fractionBars":
       return (

@@ -18,6 +18,8 @@ export type Visual =
   | { kind: "columns"; a: number; b: number; op: "+" | "−" }
   /** Two fractions shaded on one bar of `d` parts. */
   | { kind: "fractionBars"; a: number; b: number; d: number }
+  /** One bar per fraction, cut into d equal parts with n coloured (check-ups and lessons). */
+  | { kind: "fractionStrips"; strips: { n: number; d: number; label?: string }[] }
   /** A bar: the whole, with the known part and the missing part. */
   | { kind: "barModel"; part: number; total: number };
 

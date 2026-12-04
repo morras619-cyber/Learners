@@ -93,6 +93,18 @@ Notes:
   was asked at.
 - **Sounds on/off** for children's screens is remembered only on the phone itself (browser
   storage, key `learners.sounds`). It is not sent to us.
+- **Check-ups and their follow-ups (Stage 22).** `practice_sessions.kind` says what the session
+  was: ordinary practice, a check-up, a lesson read, practice with hints, practice on their own,
+  or a retest. `practice_sessions.skillId` is the skill a lesson/practice/retest was for. Each
+  check-up answer also stores `attempts.diagnosticItemId` and `attempts.skillId` (which
+  question and skill), `attempts.category` (idea, calculation, word problem or mix-up check),
+  `attempts.misconceptionCode` (which common mix-up a wrong answer matches, a fixed code such as
+  `ADDS_TOPS_AND_BOTTOMS`, never free text) and `attempts.notSure` (the child tapped "I'm not
+  sure yet"; then the answer is stored as `?`). Purpose: to work out, from several answers over
+  several days, which part of a topic is hard and why, and to suggest next steps to the child
+  and parent. **No label about the child is stored**: "needs help", "strong" and "likely
+  misunderstanding" are worked out from these answers each time a page is shown, so deleting the
+  answers removes them. Check-up answers do not change the practice progress labels (`mastery`).
 - Practice is not written to the audit log (it is ordinary learning activity, not a sensitive
   event).
 
@@ -133,5 +145,8 @@ log out; family device set up, family device removed; admin granted / removed, c
 
 Everything in the `curriculum` area (topics, objectives, questions, documents, and the official
 names in other languages: `subject_translations`, `topic_translations`, `objective_translations`)
-is curriculum content. The only personal link is the reviewer's user ID and time on topics and objectives
+is curriculum content. So are the check-up tables (`diagnostic_skills`,
+`diagnostic_skill_objectives`, `diagnostic_skill_earlier`, `misconceptions`,
+`diagnostic_items`, `skill_lessons`): skills, common mix-ups, question settings and lessons, with
+no information about any child. The only personal link is the reviewer's user ID and time on topics and objectives
 (who last changed the review status). Admin pages show the reviewer's email to other admins.

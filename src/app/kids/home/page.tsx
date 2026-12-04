@@ -3,7 +3,12 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { getDb } from "@/db/client";
-import { classTopicsForLearner, learnerOptions, subjectsForGrade } from "@/curriculum/browse";
+import {
+  classTopicsForLearner,
+  learnerOptions,
+  subjectsForGrade,
+  topicForLearner,
+} from "@/curriculum/browse";
 import { Buddy } from "@/components/kids/Buddy";
 import { SoundToggle } from "@/components/kids/SoundToggle";
 import { requireChild } from "@/lib/child-session";
@@ -14,6 +19,7 @@ import { KidsPage } from "../KidsPage";
 import { subjectEmoji } from "../subjects";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
+import { checkupTopicIds, topicDiagnosis } from "@/diagnosis/report";
 
 export const metadata: Metadata = { title: "Your subjects - Learners" };
 
@@ -62,6 +68,7 @@ async function ChildHome() {
           </ul>
         </section>
       )}
+      <NextSteps learner={learner} />
       {subjects.length === 0 ? (
         <p className="rounded-2xl bg-amber-100 p-4 text-xl">{t.nothingForGrade}</p>
       ) : (
@@ -96,6 +103,45 @@ async function ChildHome() {
         </button>
       </form>
     </div>
+  );
+}
+
+/** "My next steps": check-up topics where the child has something to do next. */
+async function NextSteps({
+  learner,
+}: {
+  learner: Awaited<ReturnType<typeof requireChild>>["learner"];
+}) {
+  const db = getDb();
+  const { allowDraftContent } = getConfig();
+  const dx = messagesFor(learner.language).dx.ui;
+  const items: { topicId: string; title: string }[] = [];
+  for (const id of await checkupTopicIds(db, learner, allowDraftContent)) {
+    const d = await topicDiagnosis(db, learner, id, { allowDraftContent });
+    const hasNext = d?.plans.some((p) => p.steps.some((s) => s.status === "next"));
+    if (!d || !hasNext) continue;
+    const topic = await topicForLearner(db, id, learnerOptions(learner, allowDraftContent));
+    if (topic) items.push({ topicId: id, title: topic.title });
+  }
+  if (items.length === 0) return null;
+  return (
+    <section className="flex w-full flex-col gap-2">
+      <h2 className="text-2xl font-bold">
+        <span aria-hidden>🔍</span> {dx.nextSteps}
+      </h2>
+      <ul className="flex flex-col gap-2">
+        {items.map((i) => (
+          <li key={i.topicId}>
+            <Link
+              href={`/kids/topics/${i.topicId}`}
+              className="flex min-h-16 items-center rounded-2xl border-4 border-teal-400 bg-teal-50 px-4 py-2 text-left text-xl font-semibold"
+            >
+              {i.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

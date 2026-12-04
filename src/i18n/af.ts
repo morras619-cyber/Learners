@@ -6,6 +6,7 @@
  * use (eenhede, tiene, honderde; veelvoud, faktor; teller, noemer) but must be checked against
  * the official Afrikaans ATP before real families use them.
  */
+import { dxAf } from "./dx-af";
 import type { Messages } from "./en";
 
 type S = string;
@@ -124,6 +125,7 @@ export const af: Messages = {
       `${a} ${plus ? "plus" : "minus"} ${b} in kolomme geskryf`,
     fractionBars: (d: S, a: S, b: S) =>
       `'n Strook in ${d} gelyke dele, ${a} blou en ${b} oranje ingekleur`,
+    fractionStrip: (d: S, n: S) => `'n Strook in ${d} gelyke dele gesny, met ${n} ingekleur`,
     barModel: (total: S, part: S) =>
       `'n Strook van ${total}, met 'n deel van ${part} en 'n ontbrekende deel`,
     halfway: "halfpad",
@@ -287,4 +289,6 @@ export const af: Messages = {
     showAgain: "Wys my weer",
     stepOf: (i: number, n: number) => `Stap ${i} van ${n}`,
   },
+  /** Check-up (diagnosis) questions, lessons and screens. */
+  dx: dxAf,
 };

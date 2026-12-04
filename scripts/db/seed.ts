@@ -2,6 +2,7 @@
  * npm run db:seed  - grades, curriculum topic maps, and (outside production) the demo family.
  */
 import { createDb } from "@/db/client";
+import { seedDemoCheckups } from "@/db/demo-checkup";
 import { seedDemoPractice } from "@/db/demo-practice";
 import { seedCurriculum, seedDemoAdmin, seedDemoFamily } from "@/db/seed";
 import { parseConfig } from "@/lib/config";
@@ -24,6 +25,7 @@ async function main() {
       await seedDemoFamily(db, { isProduction: false });
       await seedDemoAdmin(db, { isProduction: false, authSecret: cfg.authSecret });
       await seedDemoPractice(db, { isProduction: false });
+      await seedDemoCheckups(db, { isProduction: false });
       console.log("Demo family and demo admin ready (made-up data).");
     }
   } finally {

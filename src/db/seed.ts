@@ -9,6 +9,7 @@ import { importTopicMap } from "@/curriculum/import";
 import { importNames, readNamesFile } from "@/curriculum/names";
 import { readTopicMap } from "@/curriculum/topic-map";
 import { importQuestionTemplates, readTemplateFile } from "@/practice/import-templates";
+import { importDiagnostics, readDiagnosticFile } from "@/diagnosis/import";
 import { hashPin } from "@/lib/pin";
 import { hashPassword } from "@/lib/password";
 import { PRIVACY_NOTICE_VERSION, TERMS_VERSION } from "@/legal/versions";
@@ -78,6 +79,8 @@ export const TOPIC_MAPS = [
 /** Official names in other languages (loaded after the topic maps they belong to). */
 export const NAME_FILES = ["data/curriculum/grade4_maths_afrikaans_names.xlsx"];
 const QUESTION_TEMPLATE_FILES = ["data/curriculum/grade4_maths_question_templates.json"];
+/** Check-up content: skills, misconceptions, question kinds and lessons (all draft). */
+export const DIAGNOSTIC_FILES = ["data/diagnostics/grade6_fractions.json"];
 export const ACTIVE_VERSION = "2026 ATP";
 
 export const DEMO_PARENT_EMAIL = "demo.parent@example.com"; // example.com never delivers mail
@@ -111,6 +114,9 @@ export async function seedCurriculum(db: Db) {
   }
   for (const file of QUESTION_TEMPLATE_FILES) {
     await importQuestionTemplates(db, readTemplateFile(file));
+  }
+  for (const file of DIAGNOSTIC_FILES) {
+    await importDiagnostics(db, readDiagnosticFile(file));
   }
   const anyActive = await db.curriculumVersion.findFirst({ where: { isActive: true } });
   if (!anyActive) {

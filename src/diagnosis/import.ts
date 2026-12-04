@@ -1,0 +1,292 @@
+/**
+ * Loads a check-up content file (data/diagnostics/*.json) into the database. Same safety
+ * rules as the curriculum and question-template imports:
+ *  - everything new starts as "draft";
+ *  - rows that already exist keep their status;
+ *  - if an existing row's content differs from the file, the whole import is refused (changes
+ *    go through review, never silently over the top).
+ *
+ * Checked before anything is written: every skill points at real ATP objectives, every
+ * question uses a known generator with valid settings, and every misconception a generator
+ * can point to has a description for parents (and no description is left unused).
+ */
+import { readFileSync } from "node:fs";
+import { z } from "zod";
+import type { Db } from "@/db/client";
+import type { Prisma } from "@/generated/prisma/client";
+import { sameJson } from "@/practice/import-templates";
+import { checkGeneratorParams, GENERATORS, isGeneratorKey, MISCONCEPTIONS } from "./generators";
+
+const Visual = z.object({
+  kind: z.literal("fractionStrips"),
+  strips: z
+    .array(
+      z.object({
+        n: z.number().int().min(0),
+        d: z.number().int().min(1).max(24),
+        label: z.string().max(8).optional(),
+      }),
+    )
+    .min(1)
+    .max(4),
+});
+
+export const LessonStepSchema = z.object({
+  text: z.string().min(5).max(400),
+  visual: Visual.optional(),
+});
+export type LessonStep = z.infer<typeof LessonStepSchema>;
+
+const CODE = z.string().regex(/^[A-Z0-9-]{3,20}$/);
+
+export const DiagnosticFileSchema = z.object({
+  curriculumVersion: z.string().min(1),
+  topicCode: z.string().min(1),
+  note: z.string().min(10),
+  skills: z
+    .array(
+      z.object({
+        code: CODE,
+        kind: z.enum(["target", "earlier"]),
+        gradeLabel: z.string().min(1),
+        name: z.string().min(3),
+        description: z.string().min(10),
+        childName: z.string().min(3),
+        childNameAf: z.string().min(3),
+        objectiveCodes: z.array(z.string().min(1)).min(1),
+        earlier: z.array(CODE),
+      }),
+    )
+    .min(1),
+  misconceptions: z.array(
+    z.object({
+      code: z.enum(MISCONCEPTIONS),
+      name: z.string().min(3),
+      parentText: z.string().min(10),
+      doTogether: z.string().min(10),
+    }),
+  ),
+  items: z.array(
+    z.object({
+      skill: CODE,
+      category: z.enum(["conceptual", "procedural", "application", "misconception_check"]),
+      objectiveCode: z.string().min(1),
+      generator: z.string().min(1),
+      params: z.record(z.string(), z.unknown()),
+    }),
+  ),
+  lessons: z.array(
+    z.object({
+      skill: CODE,
+      language: z.enum(["en", "af"]),
+      steps: z.array(LessonStepSchema).min(2).max(12),
+    }),
+  ),
+});
+export type DiagnosticFile = z.infer<typeof DiagnosticFileSchema>;
+
+export class DiagnosticImportError extends Error {}
+
+/** Read and check a file; throws DiagnosticImportError with a plain reason. */
+export function readDiagnosticFile(path: string): DiagnosticFile {
+  return checkDiagnosticFile(JSON.parse(readFileSync(path, "utf8")));
+}
+
+export function checkDiagnosticFile(json: unknown): DiagnosticFile {
+  const parsed = DiagnosticFileSchema.safeParse(json);
+  if (!parsed.success) throw new DiagnosticImportError(parsed.error.message);
+  const file = parsed.data;
+  const skills = new Map(file.skills.map((s) => [s.code, s]));
+  if (skills.size !== file.skills.length) throw new DiagnosticImportError("Duplicate skill code.");
+  for (const s of file.skills) {
+    for (const e of s.earlier) {
+      const earlier = skills.get(e);
+      if (!earlier || earlier.kind !== "earlier") {
+        throw new DiagnosticImportError(`${s.code}: earlier skill ${e} is not an "earlier" skill.`);
+      }
+    }
+  }
+  const seen = new Set<string>();
+  const usedCodes = new Set<string>();
+  for (const item of file.items) {
+    const where = `${item.skill} ${item.category} ${item.generator}`;
+    if (!skills.has(item.skill)) throw new DiagnosticImportError(`${where}: unknown skill.`);
+    if (seen.has(where)) throw new DiagnosticImportError(`${where}: listed twice.`);
+    seen.add(where);
+    if (!isGeneratorKey(item.generator)) {
+      throw new DiagnosticImportError(`${where}: unknown generator.`);
+    }
+    const check = checkGeneratorParams(item.generator, item.params);
+    if (!check.ok) throw new DiagnosticImportError(`${where}: bad settings: ${check.error}`);
+    for (const c of GENERATORS[item.generator].reveals) usedCodes.add(c);
+  }
+  for (const s of file.skills) {
+    if (!file.items.some((i) => i.skill === s.code)) {
+      throw new DiagnosticImportError(`${s.code}: has no questions.`);
+    }
+  }
+  const described = new Set<string>(file.misconceptions.map((m) => m.code));
+  for (const c of usedCodes) {
+    if (!described.has(c)) throw new DiagnosticImportError(`Misconception ${c} is not described.`);
+  }
+  for (const c of described) {
+    if (!usedCodes.has(c)) throw new DiagnosticImportError(`Misconception ${c} is never used.`);
+  }
+  for (const l of file.lessons) {
+    if (!skills.has(l.skill))
+      throw new DiagnosticImportError(`Lesson for unknown skill ${l.skill}.`);
+  }
+  return file;
+}
+
+export async function importDiagnostics(db: Db, file: DiagnosticFile) {
+  return db.$transaction(
+    async (tx) => {
+      const version = await tx.curriculumVersion.findUnique({
+        where: { name: file.curriculumVersion },
+      });
+      if (!version) {
+        throw new DiagnosticImportError(`Curriculum version ${file.curriculumVersion} not loaded.`);
+      }
+      const topic = await tx.topic.findUnique({
+        where: {
+          curriculumVersionId_code: { curriculumVersionId: version.id, code: file.topicCode },
+        },
+      });
+      if (!topic) throw new DiagnosticImportError(`Unknown topic ${file.topicCode}.`);
+      const objectiveId = async (code: string) => {
+        const o = await tx.objective.findUnique({
+          where: { curriculumVersionId_code: { curriculumVersionId: version.id, code } },
+          select: { id: true },
+        });
+        if (!o) throw new DiagnosticImportError(`Unknown objective ${code}.`);
+        return o.id;
+      };
+
+      const conflicts: string[] = [];
+      let created = 0;
+
+      for (const m of file.misconceptions) {
+        const existing = await tx.misconception.findUnique({ where: { code: m.code } });
+        const data = { name: m.name, parentText: m.parentText, doTogether: m.doTogether };
+        if (!existing) {
+          await tx.misconception.create({ data: { code: m.code, ...data } });
+          created++;
+        } else if (!sameJson(pickKeys(existing, data), data))
+          conflicts.push(`misconception ${m.code}`);
+      }
+
+      const skillIds = new Map<string, string>();
+      for (const [i, s] of file.skills.entries()) {
+        const data = {
+          topicId: topic.id,
+          kind: s.kind,
+          gradeLabel: s.gradeLabel,
+          name: s.name,
+          description: s.description,
+          childName: s.childName,
+          childNameAf: s.childNameAf,
+          sortOrder: i + 1,
+        };
+        const objectiveIds = [];
+        for (const code of s.objectiveCodes) objectiveIds.push(await objectiveId(code));
+        const existing = await tx.diagnosticSkill.findUnique({
+          where: { curriculumVersionId_code: { curriculumVersionId: version.id, code: s.code } },
+          include: { objectives: true },
+        });
+        if (!existing) {
+          const row = await tx.diagnosticSkill.create({
+            data: {
+              curriculumVersionId: version.id,
+              code: s.code,
+              ...data,
+              objectives: { create: objectiveIds.map((id) => ({ objectiveId: id })) },
+            },
+          });
+          skillIds.set(s.code, row.id);
+          created++;
+        } else {
+          skillIds.set(s.code, existing.id);
+          const same =
+            sameJson(pickKeys(existing, data), data) &&
+            sameJson(
+              existing.objectives.map((o) => o.objectiveId).sort(),
+              [...objectiveIds].sort(),
+            );
+          if (!same) conflicts.push(`skill ${s.code}`);
+        }
+      }
+      for (const s of file.skills) {
+        for (const e of s.earlier) {
+          await tx.diagnosticSkillEarlier.upsert({
+            where: {
+              skillId_earlierSkillId: {
+                skillId: skillIds.get(s.code)!,
+                earlierSkillId: skillIds.get(e)!,
+              },
+            },
+            create: { skillId: skillIds.get(s.code)!, earlierSkillId: skillIds.get(e)! },
+            update: {},
+          });
+        }
+      }
+
+      for (const item of file.items) {
+        const skillId = skillIds.get(item.skill)!;
+        const objId = await objectiveId(item.objectiveCode);
+        const existing = await tx.diagnosticItem.findUnique({
+          where: {
+            skillId_category_generatorKey: {
+              skillId,
+              category: item.category,
+              generatorKey: item.generator,
+            },
+          },
+        });
+        if (!existing) {
+          await tx.diagnosticItem.create({
+            data: {
+              skillId,
+              objectiveId: objId,
+              category: item.category,
+              generatorKey: item.generator,
+              params: item.params as Prisma.InputJsonValue,
+            },
+          });
+          created++;
+        } else if (!sameJson(existing.params, item.params) || existing.objectiveId !== objId) {
+          conflicts.push(`question ${item.skill} ${item.category} ${item.generator}`);
+        }
+      }
+
+      for (const l of file.lessons) {
+        const skillId = skillIds.get(l.skill)!;
+        const existing = await tx.skillLesson.findUnique({
+          where: { skillId_language: { skillId, language: l.language } },
+        });
+        if (!existing) {
+          await tx.skillLesson.create({
+            data: { skillId, language: l.language, steps: l.steps as Prisma.InputJsonValue },
+          });
+          created++;
+        } else if (!sameJson(existing.steps, l.steps)) {
+          conflicts.push(`lesson ${l.skill} ${l.language}`);
+        }
+      }
+
+      if (conflicts.length) {
+        throw new DiagnosticImportError(
+          `Import refused: ${conflicts.join(", ")} differ from what is stored. Change them through review.`,
+        );
+      }
+      return { created };
+    },
+    { timeout: 60_000 },
+  );
+}
+
+function pickKeys<T extends object>(row: object, like: T): Partial<T> {
+  const out: Record<string, unknown> = {};
+  for (const k of Object.keys(like)) out[k] = (row as Record<string, unknown>)[k];
+  return out as Partial<T>;
+}
