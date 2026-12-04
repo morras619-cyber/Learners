@@ -234,3 +234,7 @@ example children: `docs/specs/stage-24-rules.md`.
     a pause and a note to the parent after 3 rounds without progress. Sensible?
 26. **Improvement.** Parents see "improved after practice" only with 6+ answers before and
     after, and at least 20 points more right. Fair?
+27. **Lessons, mix-ups and hints.** Everything is on one page, English and Afrikaans side by
+    side: `docs/review/fractions-loop-content.md`. Is each lesson correct and the way you
+    would teach it? Is the second explanation really a different method? Are the "Look again"
+    explanations right and kind? Is the Afrikaans natural (open question 22)?

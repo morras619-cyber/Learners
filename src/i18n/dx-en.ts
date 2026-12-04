@@ -97,6 +97,43 @@ export const dxEn = {
   },
 
   /** Check-up and next-steps screens. */
+  /** For the child after a wrong answer that matches a common mix-up (practise with hints). */
+  mixUp: {
+    WHOLE_NUMBER_THINKING:
+      "A bigger bottom number means the whole is cut into MORE pieces, so each piece is SMALLER. 1/8 is less than 1/4.",
+    EQUIV_ADDS_SAME_NUMBER:
+      "Adding the same number to the top and bottom changes the amount. To keep the same amount, multiply (or divide) both by the same number.",
+    EQUIV_CHANGES_ONE_PART:
+      "If the pieces are cut smaller, there are more coloured pieces too. Change the top AND the bottom, by the same number.",
+    ADDS_TOPS_AND_BOTTOMS:
+      "Don't add the bottom numbers: they tell the size of the pieces. Make the pieces the same size, then add only the tops.",
+    NO_COMMON_DENOMINATOR:
+      "The pieces are different sizes, so they can't be counted together yet. First make the bottom numbers the same.",
+    MIXED_DROPS_WHOLE:
+      "Don't forget the whole numbers! Work out the wholes and the fractions, then put them together.",
+    MIXED_SUBTRACTS_BACKWARDS:
+      "You can't swap the fractions round to make it easier. If the top fraction is too small, break one whole into pieces first.",
+    MIXED_CONVERSION:
+      "Each whole is made of pieces too. For quarters, every whole is 4 quarters: count those, then add the extra pieces.",
+    OF_DIVIDES_ONLY:
+      "Nearly! Dividing by the bottom number gives ONE part. Now multiply by the top number to get all the parts you need.",
+    OF_MULTIPLIES_BY_BOTTOM:
+      "A fraction of an amount is smaller than the amount. Divide by the bottom number, don't multiply.",
+    OF_SWAPS_NUMBERS:
+      "Divide by the bottom number (how many parts), then multiply by the top number (how many parts you take).",
+    PERCENT_FROM_DIGITS:
+      "Per cent means 'out of 100'. Make the bottom number 100 first: 1/4 = 25/100 = 25%.",
+    PERCENT_AS_PLAIN_NUMBER:
+      "A percentage is a part of the amount, not an amount of rand. 25% of something is a quarter of it.",
+    PART_TO_PART: "The bottom number counts ALL the parts, coloured and not coloured.",
+    FRACTION_UPSIDE_DOWN:
+      "The top number is the parts you have; the bottom number is all the parts. Swap them round.",
+    STOPS_AFTER_FIRST_STEP:
+      "Good start! That was the first step. Read the question again: what does it ask for in the end?",
+    ANSWERS_A_DIFFERENT_QUESTION:
+      "Your sum is right, but for a different question. Read again what the question asks for.",
+    WRONG_OPERATION: "Read the story again: does something get more (add) or less (take away)?",
+  },
   ui: {
     checkupTitle: "Check-up",
     checkupIntro:
@@ -127,6 +164,8 @@ export const dxEn = {
     nextBox: "Next box",
     addWhole: "+ whole number",
     removeWhole: "Remove",
+    mixUpTitle: "Look again:",
+    learnOtherWay: "Learn it another way",
     backToTopic: "Back",
   },
 };

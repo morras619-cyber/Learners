@@ -120,5 +120,7 @@ test("the demo parent sees Thabo's check-up report", async ({ page }) => {
   await expect(visible(page, /The gap seems to start earlier/)).toBeVisible();
   await expect(visible(page, "Adds the top numbers and the bottom numbers")).toBeVisible();
   await expect(visible(page, /Try together:/)).toBeVisible();
-  await expect(visible(page, /Practise with hints \(next\)/)).toBeVisible();
+  // Every skill has a lesson since Stage 24b, so the plan starts with it.
+  await expect(visible(page, /Learn it \(a short lesson\) \(next\)/)).toBeVisible();
+  await expect(visible(page, /Practise with hints \(later\)/)).toBeVisible();
 });

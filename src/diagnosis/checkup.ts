@@ -28,8 +28,15 @@ import { pick, shuffle, type Rng } from "@/practice/numbers";
 import { awardXp, XP_SESSION_COMPLETED } from "@/practice/xp";
 import type { Visual } from "@/practice/visuals";
 import { saDay, type Category } from "./evidence";
-import { GENERATORS, generateDx, isGeneratorKey, markDx, type DxQuestion } from "./generators";
-import type { LessonStep } from "./import";
+import {
+  GENERATORS,
+  generateDx,
+  isGeneratorKey,
+  markDx,
+  type DxQuestion,
+  type Misconception,
+} from "./generators";
+import { lessonScreen, type LessonStep } from "./import";
 
 export const QUESTIONS_PER_SKILL = 2;
 export const MAX_FOLLOW_UPS = 4;
@@ -338,8 +345,18 @@ export async function completeLesson(db: Db, learner: Learner, skillId: string, 
   return true;
 }
 
-/** A skill's lesson in the child's language (English if there is none yet). */
-export async function lessonFor(db: Db, learner: Learner, skillId: string, allowDraft: boolean) {
+/**
+ * A skill's lesson in the child's language (English if there is none yet). `explanation` 2 is
+ * "Learn it another way" (Stage 24): a different method. If a skill has no second explanation,
+ * the first is shown.
+ */
+export async function lessonFor(
+  db: Db,
+  learner: Learner,
+  skillId: string,
+  allowDraft: boolean,
+  explanation: 1 | 2 = 1,
+) {
   if (!z.uuid().safeParse(skillId).success) return null;
   const statuses = visibleStatuses(allowDraft);
   const row = await db.diagnosticSkill.findUnique({
@@ -351,7 +368,7 @@ export async function lessonFor(db: Db, learner: Learner, skillId: string, allow
       childNameAf: true,
       lessons: {
         where: { status: { in: statuses } },
-        select: { language: true, steps: true, status: true },
+        select: { language: true, explanation: true, steps: true, status: true },
       },
     },
   });
@@ -359,15 +376,19 @@ export async function lessonFor(db: Db, learner: Learner, skillId: string, allow
   const content = await topicContent(db, learner, row.topicId, allowDraft);
   if (!content?.skills.some((s) => s.id === skillId)) return null;
   const language = toLanguage(learner.language);
+  const find = (lang: string, e: number) =>
+    row.lessons.find((l) => l.language === lang && l.explanation === e);
   const lesson =
-    row.lessons.find((l) => l.language === language) ??
-    row.lessons.find((l) => l.language === "en");
+    find(language, explanation) ?? find("en", explanation) ?? find(language, 1) ?? find("en", 1);
   if (!lesson) return null;
   return {
     skillId: row.id,
     topicId: row.topicId,
     title: language === "af" ? row.childNameAf : row.childName,
-    steps: lesson.steps as unknown as LessonStep[],
+    explanation: lesson.explanation,
+    /** There is a second explanation ("Learn it another way"). */
+    hasOtherWay: row.lessons.some((l) => l.explanation === 2),
+    steps: (lesson.steps as unknown as LessonStep[]).map(lessonScreen),
     /** Shown in English because there is no lesson in the child's language yet. */
     english: lesson.language !== language,
     showsDraft: content.showsDraft || lesson.status !== "approved",
@@ -434,7 +455,13 @@ export type DxAnswerResult =
       ok: true;
       finished: boolean;
       /** Right/wrong and the worked step: only in practice, never in check-ups and retests. */
-      feedback: { correct: boolean; correctAnswer: string; workedStep: string } | null;
+      feedback: {
+        correct: boolean;
+        correctAnswer: string;
+        workedStep: string;
+        /** "Practise with hints" only: why a wrong answer that matches a common mix-up is wrong. */
+        mixUp: string | null;
+      } | null;
       xp?: { earned: number; reachedDailyCap: boolean };
     }
   | {
@@ -543,6 +570,10 @@ export async function submitDx(
                 ? (q.choices.find((c) => c.key === q.answer)?.label ?? q.answer)
                 : q.answer,
             workedStep: q.workedStep,
+            mixUp:
+              kind === "guided" && !correct && misconception
+                ? (messagesFor(plan.language).dx.mixUp[misconception as Misconception] ?? null)
+                : null,
           }
         : null,
       xp,

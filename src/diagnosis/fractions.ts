@@ -35,6 +35,14 @@ export function formatFraction(f: Fraction): string {
   return f.w > 0 ? `${f.w} ${f.n}/${f.d}` : `${f.n}/${f.d}`;
 }
 
+/**
+ * For display: a non-breaking space inside mixed numbers ("2 3/4"), so a narrow phone screen never
+ * shows the whole number at the end of one line and the fraction on the next.
+ */
+export function keepMixedTogether(text: string): string {
+  return text.replace(/(\d) (\d+\/\d+)/g, "$1\u00a0$2");
+}
+
 export const frac = (n: number, d: number): Fraction => ({ w: 0, n, d });
 export const mixed = (w: number, n: number, d: number): Fraction => ({ w, n, d });
 

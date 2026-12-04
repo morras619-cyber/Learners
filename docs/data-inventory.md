@@ -148,6 +148,6 @@ names in other languages: `subject_translations`, `topic_translations`, `objecti
 is curriculum content. So are the check-up tables (`diagnostic_skills`,
 `diagnostic_skill_objectives`, `diagnostic_skill_earlier`, `diagnostic_skill_order` (which skill to
 learn first, Stage 24), `misconceptions`,
-`diagnostic_items`, `skill_lessons`): skills, common mix-ups, question settings and lessons, with
+`diagnostic_items`, `skill_lessons` (since Stage 24 with a first and a second explanation)): skills, common mix-ups, question settings and lessons, with
 no information about any child. The only personal link is the reviewer's user ID and time on topics and objectives
 (who last changed the review status). Admin pages show the reviewer's email to other admins.

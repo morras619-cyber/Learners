@@ -82,9 +82,12 @@ every time a page is shown.
 
 For at most 2 skills (needs help first, then the learning order), the child sees a short list:
 
-1. **Learn it**: a 6-step lesson with pictures (equivalent fractions only, so far).
-2. **Practise with hints**: 6 questions, with a hint and the worked answer after each. This
-   is not counted as evidence, because the hints help.
+1. **Learn it**: a short lesson with pictures (5 to 7 screens). Since Stage 24 every skill has
+   one, plus a second explanation with a different method ("Learn it another way"), in English
+   and Afrikaans. Each ends with something to try and the answer on the next screen.
+2. **Practise with hints**: 6 questions, with a hint and the worked answer after each. A wrong
+   answer that matches a common mix-up also gets a short "Look again:" explanation of that
+   mix-up. This is not counted as evidence, because the hints help.
 3. **Practise on my own**: 6 questions with the worked answer after each (counted).
 4. **Show what you learnt**: a 5-question retest without marks, **from the next day**, so it
    shows what stuck.

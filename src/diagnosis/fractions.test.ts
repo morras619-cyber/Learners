@@ -3,6 +3,7 @@ import {
   addFractions,
   compareFractions,
   formatFraction,
+  keepMixedTogether,
   frac,
   mixed,
   parseFraction,
@@ -44,5 +45,13 @@ describe("fractions", () => {
   it("simplifies", () => {
     expect(simplest(frac(10, 8))).toEqual(mixed(1, 1, 4));
     expect(simplest(frac(4, 4))).toEqual({ w: 1, n: 0, d: 1 });
+  });
+});
+
+describe("showing mixed numbers", () => {
+  it("keeps the whole number and the fraction on one line", () => {
+    expect(keepMixedTogether("3 1/4 − 1 3/4 = 1 2/4, and 2 + 1 = 3")).toBe(
+      "3 1/4 − 1 3/4 = 1 2/4, and 2 + 1 = 3",
+    );
   });
 });

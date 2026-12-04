@@ -16,9 +16,10 @@ import { z } from "zod";
 import type { Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
 import { sameJson } from "@/practice/import-templates";
+import type { Visual as PictureData } from "@/practice/visuals";
 import { checkGeneratorParams, GENERATORS, isGeneratorKey, MISCONCEPTIONS } from "./generators";
 
-const Visual = z.object({
+const Strips = z.object({
   kind: z.literal("fractionStrips"),
   strips: z
     .array(
@@ -31,12 +32,46 @@ const Visual = z.object({
     .min(1)
     .max(4),
 });
+/** Rows of dots, each row a different colour: sharing into equal groups ("fraction of"). */
+const Dots = z.object({
+  kind: z.literal("dots"),
+  rows: z.number().int().min(1).max(10),
+  cols: z.number().int().min(1).max(12),
+});
+/** A 10 by 10 grid with the first `coloured` squares coloured: hundredths and percentages. */
+const HundredGrid = z.object({
+  kind: z.literal("hundredGrid"),
+  coloured: z.number().int().min(0).max(100),
+});
+/** A round "pizza", cut into equal parts (sharing). */
+const Pie = z.object({
+  kind: z.literal("pie"),
+  slices: z
+    .array(z.object({ label: z.string().max(8), parts: z.number().int().min(1).max(24) }))
+    .min(1)
+    .max(6),
+});
+const Visual = z.union([Strips, Dots, HundredGrid, Pie]);
 
 export const LessonStepSchema = z.object({
   text: z.string().min(5).max(400),
   visual: Visual.optional(),
 });
 export type LessonStep = z.infer<typeof LessonStepSchema>;
+
+/** A lesson screen as the child sees it: the short forms in the file become full pictures. */
+export type LessonScreen = { text: string; visual?: PictureData };
+
+export function lessonScreen(step: LessonStep): LessonScreen {
+  const v = step.visual;
+  if (!v) return { text: step.text };
+  if (v.kind !== "hundredGrid") return { text: step.text, visual: v };
+  const cells = Array.from({ length: v.coloured }, (_, i): [number, number] => [
+    i % 10,
+    Math.floor(i / 10),
+  ]);
+  return { text: step.text, visual: { kind: "grid", width: 10, height: 10, cells } };
+}
 
 const CODE = z.string().regex(/^[A-Z0-9-]{3,20}$/);
 
@@ -82,6 +117,8 @@ export const DiagnosticFileSchema = z.object({
     z.object({
       skill: CODE,
       language: z.enum(["en", "af"]),
+      /** 1 = the first explanation, 2 = "Learn it another way" (a different method). */
+      explanation: z.union([z.literal(1), z.literal(2)]).default(1),
       steps: z.array(LessonStepSchema).min(2).max(12),
     }),
   ),
@@ -160,9 +197,13 @@ export function checkDiagnosticFile(json: unknown): DiagnosticFile {
   for (const c of described) {
     if (!usedCodes.has(c)) throw new DiagnosticImportError(`Misconception ${c} is never used.`);
   }
+  const lessonKeys = new Set<string>();
   for (const l of file.lessons) {
     if (!skills.has(l.skill))
       throw new DiagnosticImportError(`Lesson for unknown skill ${l.skill}.`);
+    const key = `${l.skill} ${l.language} ${l.explanation}`;
+    if (lessonKeys.has(key)) throw new DiagnosticImportError(`Lesson ${key} is listed twice.`);
+    lessonKeys.add(key);
   }
   return file;
 }
@@ -297,16 +338,17 @@ export async function importDiagnostics(db: Db, file: DiagnosticFile) {
 
       for (const l of file.lessons) {
         const skillId = skillIds.get(l.skill)!;
+        const key = { skillId, language: l.language, explanation: l.explanation };
         const existing = await tx.skillLesson.findUnique({
-          where: { skillId_language: { skillId, language: l.language } },
+          where: { skillId_language_explanation: key },
         });
         if (!existing) {
           await tx.skillLesson.create({
-            data: { skillId, language: l.language, steps: l.steps as Prisma.InputJsonValue },
+            data: { ...key, steps: l.steps as Prisma.InputJsonValue },
           });
           created++;
         } else if (!sameJson(existing.steps, l.steps)) {
-          conflicts.push(`lesson ${l.skill} ${l.language}`);
+          conflicts.push(`lesson ${l.skill} ${l.language} ${l.explanation}`);
         }
       }
 

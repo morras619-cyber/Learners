@@ -1,6 +1,6 @@
 # Stage 24 specification: the Grade 6 fractions learning loop
 
-**Status: approved by the founder. Part 24a (skill map and rules) is built; 24b-24g to follow.**
+**Status: approved by the founder. Parts 24a (skill map and rules) and 24b (lessons, mix-up feedback, hints) are built; 24c-24g to follow.**
 
 The aim of this stage is one complete, honest, testable learning cycle for one topic:
 

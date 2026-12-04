@@ -784,7 +784,8 @@ function Pie({ slices }: { slices: { label: string; parts: number }[] }) {
         const a = (2 * Math.PI * (starts[i] + s.parts / 2)) / total;
         return (
           <text
-            key={s.label}
+            // By position: two slices can have the same label (1/2 and 1/2).
+            key={i}
             x={cx + r * 0.55 * Math.sin(a)}
             y={cy - r * 0.55 * Math.cos(a) + 4}
             textAnchor="middle"

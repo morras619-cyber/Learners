@@ -26,6 +26,7 @@ import {
   readDiagnosticFile,
 } from "./import";
 import { parentDiagnosis, topicDiagnosis } from "./report";
+import { en } from "@/i18n/en";
 
 const db = testDb();
 const DRAFTS = { allowDraftContent: true };
@@ -391,7 +392,8 @@ describe("evidence and the parent report", () => {
     expect(d.plans).toHaveLength(1);
     expect(d.plans[0].code).toBe("FR6-ADDSUB");
     expect(d.plans[0].steps).toEqual([
-      { kind: "guided", status: "next" },
+      { kind: "lesson", status: "next" },
+      { kind: "guided", status: "later" },
       { kind: "independent", status: "later" },
       { kind: "retest", status: "later" },
     ]);
@@ -411,6 +413,66 @@ describe("evidence and the parent report", () => {
     expect(state("FR6-EQUIV")).toBe("needs_help");
     expect(state("FR6-ADDSUB")).toBe("needs_help");
     expect(d.plans.map((p) => p.code)).toEqual(["FR6-EQUIV"]);
+  });
+
+  it("has a second explanation, and explains a known mix-up in practice with hints (Stage 24b)", async () => {
+    const child = await makeChild();
+    const wrongOnEquiv = (it: Item): How =>
+      it.skillCode === "FR6-EQUIV" || it.skillCode === "FR5-EQUIV" ? "wrong" : "right";
+    for (const n of [0, 1, 2]) await checkup(child.id, day(n), wrongOnEquiv);
+    const L = learnerOf(child);
+    const first = (await lessonFor(db, L, skillIds["FR6-EQUIV"], true))!;
+    const other = (await lessonFor(db, L, skillIds["FR6-EQUIV"], true, 2))!;
+    expect(first.explanation).toBe(1);
+    expect(other.explanation).toBe(2);
+    expect(other.hasOtherWay).toBe(true);
+    expect(other.steps[0].text).not.toBe(first.steps[0].text);
+    const afrikaans = (await lessonFor(
+      db,
+      { ...L, language: "af" },
+      skillIds["FR6-EQUIV"],
+      true,
+      2,
+    ))!;
+    expect(afrikaans.english).toBe(false);
+    expect(afrikaans.steps).toHaveLength(other.steps.length);
+    // Percentages use a 10 by 10 grid.
+    const percent = (await lessonFor(db, L, skillIds["FR6-PERCENT"], true))!;
+    expect(percent.steps[0].visual).toMatchObject({ kind: "grid", width: 10, height: 10 });
+
+    await completeLesson(db, L, skillIds["FR6-EQUIV"], { ...DRAFTS, now: day(2, 40) });
+    const g = await startSkillSession(db, L, skillIds["FR6-EQUIV"], "guided", {
+      ...DRAFTS,
+      now: day(2, 41),
+    });
+    const sessionId = (g as { sessionId: string }).sessionId;
+    const list = await items(sessionId);
+    const seen: string[] = [];
+    for (let i = 0; i < list.length; i++) {
+      const code = Object.values(list[i].q.wrong)[0];
+      const answer = await scriptedDxAnswer(
+        db,
+        sessionId,
+        i,
+        code ? { misconception: code } : "wrong",
+      );
+      const r = await submitDx(
+        db,
+        child.id,
+        { sessionId, index: i, answer },
+        {
+          ...DRAFTS,
+          now: day(2, 42 + i),
+        },
+      );
+      const feedback = (r as { feedback: { correct: boolean; mixUp: string | null } }).feedback;
+      expect(feedback.correct).toBe(false);
+      if (code) {
+        expect(feedback.mixUp).toBe(en.dx.mixUp[code as keyof typeof en.dx.mixUp]);
+        seen.push(code);
+      } else expect(feedback.mixUp).toBeNull();
+    }
+    expect(seen.length).toBeGreaterThan(0);
   });
 
   it("follows the steps: lesson, hints, on my own, then a retest the next day, and shows the change", async () => {

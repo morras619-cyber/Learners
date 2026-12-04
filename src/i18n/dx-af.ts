@@ -95,6 +95,43 @@ export const dxAf: DxMessages = {
     claimWrong: (why: S) => `Nee. ${why}`,
   },
 
+  /** Vir die kind ná 'n verkeerde antwoord wat by 'n algemene verwarring pas (oefen met wenke). */
+  mixUp: {
+    WHOLE_NUMBER_THINKING:
+      "'n Groter onderste getal beteken die heel is in MEER stukke gesny, so elke stuk is KLEINER. 1/8 is minder as 1/4.",
+    EQUIV_ADDS_SAME_NUMBER:
+      "As jy dieselfde getal by die boonste en onderste getal tel, verander die hoeveelheid. Om ewe veel te hou, maal (of deel) albei met dieselfde getal.",
+    EQUIV_CHANGES_ONE_PART:
+      "As die stukke kleiner gesny word, is daar ook meer ingekleurde stukke. Verander die boonste EN die onderste getal, met dieselfde getal.",
+    ADDS_TOPS_AND_BOTTOMS:
+      "Moenie die onderste getalle bymekaartel nie: hulle sê hoe groot die stukke is. Maak die stukke ewe groot, en tel dan net die boonste getalle bymekaar.",
+    NO_COMMON_DENOMINATOR:
+      "Die stukke is nie ewe groot nie, so hulle kan nog nie saam getel word nie. Maak eers die onderste getalle dieselfde.",
+    MIXED_DROPS_WHOLE:
+      "Moenie die heelgetalle vergeet nie! Werk die heles en die breuke uit, en sit hulle dan saam.",
+    MIXED_SUBTRACTS_BACKWARDS:
+      "Jy kan nie die breuke omruil om dit makliker te maak nie. As die boonste breuk te klein is, breek eers een heel op in stukke.",
+    MIXED_CONVERSION:
+      "Elke heel bestaan ook uit stukke. By kwarte is elke heel 4 kwarte: tel dié, en tel dan die ekstra stukke by.",
+    OF_DIVIDES_ONLY:
+      "Amper! As jy deur die onderste getal deel, kry jy EEN deel. Maal nou met die boonste getal om al die dele te kry wat jy nodig het.",
+    OF_MULTIPLIES_BY_BOTTOM:
+      "'n Breuk van 'n hoeveelheid is kleiner as die hoeveelheid. Deel deur die onderste getal, moenie maal nie.",
+    OF_SWAPS_NUMBERS:
+      "Deel deur die onderste getal (hoeveel dele), en maal dan met die boonste getal (hoeveel dele jy neem).",
+    PERCENT_FROM_DIGITS:
+      "Persent beteken 'uit 100'. Maak eers die onderste getal 100: 1/4 = 25/100 = 25%.",
+    PERCENT_AS_PLAIN_NUMBER:
+      "'n Persentasie is 'n deel van die bedrag, nie 'n bedrag in rand nie. 25% van iets is 'n kwart daarvan.",
+    PART_TO_PART: "Die onderste getal tel AL die dele, ingekleur en nie ingekleur nie.",
+    FRACTION_UPSIDE_DOWN:
+      "Die boonste getal is die dele wat jy het; die onderste getal is al die dele. Ruil hulle om.",
+    STOPS_AFTER_FIRST_STEP:
+      "Goeie begin! Dit was die eerste stap. Lees die vraag weer: waarna vra dit op die ou end?",
+    ANSWERS_A_DIFFERENT_QUESTION:
+      "Jou som is reg, maar vir 'n ander vraag. Lees weer waarna die vraag vra.",
+    WRONG_OPERATION: "Lees die storie weer: word iets meer (plus) of minder (minus)?",
+  },
   ui: {
     checkupTitle: "Toets-jouself",
     checkupIntro:
@@ -125,6 +162,8 @@ export const dxAf: DxMessages = {
     nextBox: "Volgende blokkie",
     addWhole: "+ heelgetal",
     removeWhole: "Verwyder",
+    mixUpTitle: "Kyk weer:",
+    learnOtherWay: "Leer dit op 'n ander manier",
     backToTopic: "Terug",
   },
 };

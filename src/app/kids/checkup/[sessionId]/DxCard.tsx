@@ -7,6 +7,7 @@ import { messagesFor } from "@/i18n";
 import type { DxAnswerResult, DxKind, DxScreenQuestion } from "@/diagnosis/checkup";
 import { dxAnswerAction } from "../actions";
 import { Visual } from "@/components/kids/Visual";
+import { keepMixedTogether } from "@/diagnosis/fractions";
 
 type Props = {
   sessionId: string;
@@ -178,7 +179,7 @@ export function DxCard({ sessionId, kind, index, total, question, language }: Pr
       </div>
 
       <p className="text-3xl font-bold whitespace-pre-line" data-testid="prompt">
-        {question.prompt}
+        {keepMixedTogether(question.prompt)}
       </p>
 
       {question.visual && <Visual visual={question.visual} language={language} />}
@@ -211,7 +212,7 @@ export function DxCard({ sessionId, kind, index, total, question, language }: Pr
               onClick={() => send(c.key)}
               className="min-h-16 rounded-2xl border-4 border-blue-300 bg-blue-50 p-2 text-2xl font-bold active:scale-95 disabled:opacity-50"
             >
-              {c.label}
+              {keepMixedTogether(c.label)}
             </button>
           ))}
         </div>
@@ -348,7 +349,12 @@ export function DxCard({ sessionId, kind, index, total, question, language }: Pr
                   ? `✅ ${t.praise[index % t.praise.length]}`
                   : `${t.encourage[index % t.encourage.length]} ${t.theAnswerIs(done.feedback.correctAnswer)}`}
               </p>
-              <p className="mt-2">{done.feedback.workedStep}</p>
+              {done.feedback.mixUp && (
+                <p className="mt-2 font-semibold" data-testid="mix-up">
+                  💡 {dx.mixUpTitle} {keepMixedTogether(done.feedback.mixUp)}
+                </p>
+              )}
+              <p className="mt-2">{keepMixedTogether(done.feedback.workedStep)}</p>
             </div>
           ) : (
             <p className="rounded-2xl bg-teal-50 p-4 text-2xl font-bold" data-result="saved">

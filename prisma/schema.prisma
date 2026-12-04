@@ -496,16 +496,18 @@ model DiagnosticItem {
 
 /// A short picture lesson for one skill, in one language (our wording, draft).
 model SkillLesson {
-  id        String          @id @default(uuid()) @db.Uuid
-  skillId   String          @db.Uuid
-  skill     DiagnosticSkill @relation(fields: [skillId], references: [id], onDelete: Cascade)
-  language  String // "en" or "af"
-  steps     Json // [{ text, visual? }]
-  status    ContentStatus   @default(draft)
-  createdAt DateTime        @default(now())
-  updatedAt DateTime        @updatedAt
+  id          String          @id @default(uuid()) @db.Uuid
+  skillId     String          @db.Uuid
+  skill       DiagnosticSkill @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  language    String // "en" or "af"
+  /// 1 = the first explanation; 2 = "Learn it another way" (Stage 24), a different method.
+  explanation Int             @default(1)
+  steps       Json // [{ text, visual? }]
+  status      ContentStatus   @default(draft)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
 
-  @@unique([skillId, language])
+  @@unique([skillId, language, explanation])
   @@map("skill_lessons")
   @@schema("curriculum")
 }

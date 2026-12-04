@@ -14,10 +14,18 @@ import { LessonSteps } from "./LessonSteps";
 
 export const metadata: Metadata = { title: "Lesson - Learners" };
 
-async function Lesson({ params }: { params: Promise<{ skillId: string }> }) {
+async function Lesson({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ skillId: string }>;
+  searchParams: Promise<{ way?: string | string[] }>;
+}) {
   const { learner } = await requireChild();
   const { skillId } = await params;
-  const lesson = await lessonFor(getDb(), learner, skillId, getConfig().allowDraftContent);
+  // ?way=2 is "Learn it another way" (a second, different explanation).
+  const way = (await searchParams).way === "2" ? 2 : 1;
+  const lesson = await lessonFor(getDb(), learner, skillId, getConfig().allowDraftContent, way);
   if (!lesson) notFound();
   const dx = messagesFor(learner.language).dx.ui;
   return (
@@ -43,11 +51,11 @@ async function Lesson({ params }: { params: Promise<{ skillId: string }> }) {
   );
 }
 
-export default function LessonPage({ params }: PageProps<"/kids/lesson/[skillId]">) {
+export default function LessonPage({ params, searchParams }: PageProps<"/kids/lesson/[skillId]">) {
   return (
     <KidsPage>
       <Suspense fallback={<p className="text-xl">Loading...</p>}>
-        <Lesson params={params} />
+        <Lesson params={params} searchParams={searchParams} />
       </Suspense>
     </KidsPage>
   );
