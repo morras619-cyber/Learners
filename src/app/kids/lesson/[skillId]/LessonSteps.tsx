@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { messagesFor } from "@/i18n";
 import type { LessonStep } from "@/diagnosis/import";
-import { Visual } from "../../practice/[sessionId]/Visual";
+import { Visual } from "@/components/kids/Visual";
 import { finishLessonAction } from "../../checkup/actions";
 
 /** One step of the lesson at a time, so there is little to read on each screen. */

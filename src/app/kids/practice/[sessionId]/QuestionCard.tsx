@@ -10,7 +10,7 @@ import type { AnswerResult } from "@/practice/session";
 import type { Step } from "@/practice/tutor";
 import type { Visual as VisualData } from "@/practice/visuals";
 import { answerAction, tutorExampleAction } from "../actions";
-import { Visual } from "./Visual";
+import { Visual } from "@/components/kids/Visual";
 
 type Props = {
   sessionId: string;

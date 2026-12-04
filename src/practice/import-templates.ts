@@ -23,12 +23,32 @@ const FileSchema = z.object({
       basis: z.string().min(10),
     }),
   ),
+  /**
+   * Objectives the child does away from the screen (writing, measuring with real things...):
+   * these become "try this at home" cards later, never marked questions.
+   */
+  activities: z
+    .array(z.object({ objectiveCode: z.string().min(1), why: z.string().min(10) }))
+    .default([]),
+  /** Objectives that need hand-written (authored) questions, still to come. */
+  later: z
+    .array(z.object({ objectiveCode: z.string().min(1), why: z.string().min(10) }))
+    .default([]),
 });
 
 export class TemplateImportError extends Error {}
 
 export function readTemplateFile(path: string) {
   const parsed = FileSchema.parse(JSON.parse(readFileSync(path, "utf8")));
+  // An objective is either quizzed, an activity, or waiting: never two of these at once.
+  const quizzed = new Set(parsed.questions.map((q) => q.objectiveCode));
+  const seen = new Set<string>();
+  for (const e of [...parsed.activities, ...parsed.later]) {
+    if (quizzed.has(e.objectiveCode) || seen.has(e.objectiveCode)) {
+      throw new TemplateImportError(`${e.objectiveCode} is listed more than once.`);
+    }
+    seen.add(e.objectiveCode);
+  }
   for (const q of parsed.questions) {
     if (!isTemplateKey(q.templateKey)) {
       throw new TemplateImportError(`${q.objectiveCode}: unknown template "${q.templateKey}".`);
@@ -104,6 +124,16 @@ export async function importQuestionTemplates(db: Db, file: ReturnType<typeof re
         },
       });
       created++;
+    }
+    // Activities and "later" are only recorded in the file for now; check they are real.
+    for (const e of [...file.activities, ...file.later]) {
+      const found = await tx.objective.findUnique({
+        where: {
+          curriculumVersionId_code: { curriculumVersionId: version.id, code: e.objectiveCode },
+        },
+        select: { id: true },
+      });
+      if (!found) throw new TemplateImportError(`Unknown objective ${e.objectiveCode}.`);
     }
     if (conflicts.length) {
       throw new TemplateImportError(

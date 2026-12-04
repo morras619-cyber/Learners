@@ -13,6 +13,7 @@
 import type { Messages } from "@/i18n/en";
 import { formatNumber as f } from "./numbers";
 import type { Facts } from "./templates";
+import type { Visual } from "./visuals";
 
 export type Tone = "thousands" | "hundreds" | "tens" | "units" | "answer" | "muted" | "plain";
 export type Token = { text: string; tone?: Tone };
@@ -34,7 +35,9 @@ export type Scene =
   /** An area model for multiplying: `filled` cells show their answers. */
   | { kind: "area"; rowParts: number[]; colParts: number[]; filled: number }
   /** A bar of `d` parts with `a` (blue) and then `b` (orange) coloured. */
-  | { kind: "bar"; d: number; a: number; b: number };
+  | { kind: "bar"; d: number; a: number; b: number }
+  /** One of the question pictures (clock, shape, graph...). */
+  | { kind: "visual"; visual: Visual };
 
 export type Mood = "idle" | "happy" | "thinking";
 export type Step = { say: string; scene: Scene; mood?: Mood };
@@ -328,6 +331,23 @@ function multiplyLesson(m: Messages, a: number, b: number): Lesson {
 export function explain(facts: Facts, m: Messages): Lesson {
   const t = m.tutor;
   switch (facts.kind) {
+    case "steps": {
+      // Stage 23 templates: steps written when the question was made, in the child's language.
+      const n = facts.steps.length;
+      return {
+        method: "Worked steps",
+        steps: facts.steps.map((s, i) => ({
+          say: s.say,
+          scene: s.visual
+            ? { kind: "visual", visual: s.visual }
+            : {
+                kind: "lines",
+                lines: s.show ? s.show.split("\n").map((l) => [{ text: l, tone: "plain" as const }]) : [],
+              },
+          mood: i === n - 1 ? "happy" : "thinking",
+        })),
+      };
+    }
     case "add": {
       const { a, b } = facts;
       const ans = a + b;

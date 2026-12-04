@@ -11,7 +11,9 @@
  * (mastery.difficultyLevel); a session starts at the lowest of these for the topic.
  */
 import { formatNumber, randomInt, shuffle, type Rng } from "./numbers";
-import { generateQuestion, type GeneratedQuestion } from "./templates";
+import { generateQuestion, isTemplateKey, TEMPLATES, type GeneratedQuestion } from "./templates";
+import type { Template } from "./template-kit";
+import type { z } from "zod";
 import { en, type Messages } from "@/i18n/en";
 
 export const LEVELS = [1, 2, 3] as const;
@@ -57,6 +59,11 @@ type Params = Record<string, unknown>;
 export function paramsForLevel(templateKey: string, params: unknown, level: Level): unknown {
   if (level === 3) return params;
   const p = params as Params;
+  // Stage 23 templates say how to make themselves easier.
+  if (isTemplateKey(templateKey)) {
+    const t = TEMPLATES[templateKey] as Template<z.ZodType>;
+    if (t.easier) return t.easier(t.params.parse(params), level);
+  }
   switch (templateKey) {
     case "count-on": {
       const steps = p.steps as number[];

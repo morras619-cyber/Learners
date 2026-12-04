@@ -12,6 +12,7 @@ import { messagesFor } from "@/i18n";
 import { formatNumber as f } from "@/practice/numbers";
 import type { Scene, Step, Token, Tone } from "@/practice/tutor";
 import { Buddy } from "./Buddy";
+import { Visual } from "./Visual";
 
 /** Colours for the place value parts, the same on every picture. */
 const TONE_TEXT: Record<Tone, string> = {
@@ -278,8 +279,18 @@ function Bar({ scene }: { scene: Extract<Scene, { kind: "bar" }> }) {
   );
 }
 
-function ScenePicture({ scene, headings }: { scene: Scene; headings: string[] }) {
+function ScenePicture({
+  scene,
+  headings,
+  language,
+}: {
+  scene: Scene;
+  headings: string[];
+  language: string;
+}) {
   switch (scene.kind) {
+    case "visual":
+      return <Visual visual={scene.visual} language={language} />;
     case "lines":
       return (
         <div className="flex flex-col items-center gap-3">
@@ -392,7 +403,7 @@ export function Tutor({
           className="flex min-h-48 w-full items-center justify-center rounded-2xl bg-zinc-50 p-3"
           data-testid="tutor-scene"
         >
-          <ScenePicture scene={step.scene} headings={m.placeShort} />
+          <ScenePicture scene={step.scene} headings={m.placeShort} language={language} />
         </div>
 
         <div className="flex items-center justify-between">

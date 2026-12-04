@@ -5,9 +5,11 @@
 import { messagesFor, type Messages } from "@/i18n";
 import { formatNumber as f } from "@/practice/numbers";
 import type { Visual as VisualData } from "@/practice/visuals";
+import { describeMaths, isMathsVisual, MathsPicture } from "./MathsVisual";
 
 /** A short spoken description of the picture, in the child's language. */
 export function describe(v: VisualData, m: Messages): string {
+  if (isMathsVisual(v)) return describeMaths(v, m);
   const t = m.visuals;
   switch (v.kind) {
     case "dots":
@@ -39,6 +41,7 @@ function Dot({ className = "bg-blue-500" }: { className?: string }) {
 }
 
 function Picture({ v, m }: { v: VisualData; m: Messages }) {
+  if (isMathsVisual(v)) return <MathsPicture v={v} m={m} />;
   switch (v.kind) {
     case "dots":
       return (

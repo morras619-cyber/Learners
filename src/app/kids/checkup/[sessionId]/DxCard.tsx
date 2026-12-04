@@ -6,7 +6,7 @@ import { playRight, playTryAgain } from "@/components/kids/sounds";
 import { messagesFor } from "@/i18n";
 import type { DxAnswerResult, DxKind, DxScreenQuestion } from "@/diagnosis/checkup";
 import { dxAnswerAction } from "../actions";
-import { Visual } from "../../practice/[sessionId]/Visual";
+import { Visual } from "@/components/kids/Visual";
 
 type Props = {
   sessionId: string;

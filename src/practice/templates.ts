@@ -8,57 +8,21 @@
  */
 import { z } from "zod";
 import { formatNumber as f, pick, randomInt, shuffle, type Rng } from "./numbers";
-import { DOTS_LIMIT, type Visual } from "./visuals";
+import { DOTS_LIMIT } from "./visuals";
 import { en, type Messages } from "@/i18n/en";
 
-/**
- * The numbers behind a question, so the tutor (tutor.ts) can show how to work it out. Kept on
- * the server with the answer; never sent to the child's screen before they answer.
- */
-export type Facts =
-  | { kind: "count-on"; seq: number[]; step: number; forwards: boolean }
-  | { kind: "compare-numbers"; a: number; b: number; bigger: boolean }
-  | { kind: "odd-even"; n: number }
-  | { kind: "place-value"; n: number; digit: number; place: number }
-  | { kind: "round-off"; n: number; unit: number; below: number; above: number }
-  | { kind: "missing-addend"; a: number; total: number }
-  | { kind: "add-zero"; n: number; zeroFirst: boolean }
-  | { kind: "add"; a: number; b: number }
-  | { kind: "subtract"; a: number; b: number }
-  | { kind: "multiply"; a: number; b: number }
-  | { kind: "multiple-of"; d: number; answer: number }
-  | { kind: "factor-of"; n: number; answer: number }
-  | { kind: "divide"; n: number; d: number; q: number }
-  | { kind: "add-fractions"; a: number; b: number; d: number };
+import {
+  choicesWith,
+  define,
+  range,
+  type GeneratedQuestion,
+  type Template,
+} from "./template-kit";
+import { MORE_TEMPLATES } from "./maths";
 
-type Common = { prompt: string; workedStep: string; visual?: Visual; facts: Facts };
+export type { Facts, GeneratedQuestion, TutorLine } from "./template-kit";
 
-export type GeneratedQuestion =
-  | ({ type: "numeric"; answer: number } & Common)
-  | ({ type: "multiple_choice"; choices: string[]; answer: string /* one of choices */ } & Common);
-
-type Template<P extends z.ZodType> = {
-  type: "numeric" | "multiple_choice";
-  /** Plain description for admins. */
-  description: string;
-  params: P;
-  /** `m`: the words in the child's language. Random choices never depend on the language. */
-  generate: (params: z.infer<P>, rng: Rng, m: Messages) => GeneratedQuestion;
-};
-
-const define = <P extends z.ZodType>(t: Template<P>) => t;
-
-const range = z
-  .object({ min: z.number().int().min(0), max: z.number().int().positive() })
-  .refine((r) => r.min < r.max, { error: "min must be below max" });
-
-/** Multiple-choice options: the answer plus distinct wrong options, shuffled. */
-function choicesWith(rng: Rng, answer: string, wrong: string[], count = 4): string[] {
-  const distinct = [...new Set(wrong.filter((w) => w !== answer))];
-  return shuffle(rng, [answer, ...shuffle(rng, distinct).slice(0, count - 1)]);
-}
-
-export const TEMPLATES = {
+const BASE_TEMPLATES = {
   "count-on": define({
     type: "numeric",
     description: "Continue a counting sequence forwards or backwards in a given step.",
@@ -431,6 +395,9 @@ export const TEMPLATES = {
     },
   }),
 } as const;
+
+/** All question templates: the Grade 4 originals plus the Stage 23 ones (src/practice/maths). */
+export const TEMPLATES = { ...BASE_TEMPLATES, ...MORE_TEMPLATES };
 
 export type TemplateKey = keyof typeof TEMPLATES;
 
