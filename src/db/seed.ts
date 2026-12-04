@@ -69,6 +69,11 @@ export const TOPIC_MAPS = [
     ([grade, part, term]) =>
       `data/curriculum/grade${grade}_${part}_2021_atp${term ? `_term${term}` : ""}_topic_map.xlsx`,
   ),
+  // Grade 7 Economic and Management Sciences, Life Orientation, Technology and Creative Arts
+  // (one plan per art form): no 2026 plan published, so the 2023/24 ATP (labelled on every topic).
+  ...["ems", "lo", "technology", "ca_dance", "ca_drama", "ca_music", "ca_visual_arts"].map(
+    (part) => `data/curriculum/grade7_${part}_2023-24_atp_topic_map.xlsx`,
+  ),
 ];
 /** Official names in other languages (loaded after the topic maps they belong to). */
 export const NAME_FILES = ["data/curriculum/grade4_maths_afrikaans_names.xlsx"];

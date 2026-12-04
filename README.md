@@ -407,6 +407,34 @@ something to see.
   (built with `npm run curriculum:build-lang-fp-maps` from
   `scripts/curriculum/lang-{english,afrikaans}-{hl,fal}-g{1,2,3}[-t{1-4}]-2021-atp.transcription.ts`).
 
+## Grade 7: EMS, Life Orientation, Technology and Creative Arts (Stage 20)
+
+- Grade 7 now also has **Economic and Management Sciences**, **Life Orientation**,
+  **Technology** and **Creative Arts**. The DBE has no 2026 plans for these, so they come from
+  the **2023/24** Annual Teaching Plans and are **labelled as the 2023/24 plan on every topic**.
+  Everything is **draft** (yellow banner).
+- Creative Arts has one plan per art form (Dance, Drama, Music, Visual Arts), so it is four
+  subjects. For now a Grade 7 child sees all four. As we understand the CAPS a school teaches
+  two of the four, so the founder needs to decide whether parents should choose (open question 33).
+- Each topic cell printed in a plan is one topic, titled as printed; where several cells are
+  printed in one week, their names are joined with "; ". Neighbouring weeks with the same topic
+  are one topic. Each content cell is one objective, copied word for word under "Week 1",
+  "Weeks 2-3" and so on. In Life Orientation, each term's "Physical Education" row is its own
+  topic.
+- Assessment, examination, revision and school-closure weeks are kept as hidden rows (not shown
+  to children). Resources, prior knowledge, informal assessment, days and dates, and the Visual
+  Arts arrows and banners printed across several weeks are kept word for word in each
+  spreadsheet's "Weekly notes (not imported)" sheet only.
+- **To check (flagged):** the Life Orientation Term 4 assessment cell repeats Term 2's words
+  (possible slip in the plan). Technology prints one Week 11 table headed only "TERM", loaded as
+  Term 2. Life Orientation starts each term with "Basic hygiene principles", kept as printed.
+- How it was copied: a script read every cell from the ruled lines of the tables (cells spanning
+  several weeks or rows kept together, sideways text read in order), pages were compared by eye
+  with the page images, and a second script confirmed that every printed word is kept.
+- Spreadsheets: `data/curriculum/grade7_{ems,lo,technology,ca_dance,ca_drama,ca_music,ca_visual_arts}_2023-24_atp_topic_map.xlsx`
+  (built with `npm run curriculum:build-g7-extra-maps` from
+  `scripts/curriculum/g7-{ems,lo,technology,ca-dance,ca-drama,ca-music,ca-visual-arts}-2023-24-atp.transcription.ts`).
+
 ## Before launch (launch items)
 
 - **Delete my account**: on the account page. The parent types their password and ticks a box;
@@ -445,8 +473,8 @@ family is never created in production.
 `data/curriculum/grade4_maths_2026_atp_topic_map.xlsx` is the Grade 4 Mathematics topic map,
 copied word for word from the 2026 ATP (`docs/sources/`). It is **draft** until a teacher has
 checked it. Grades 5, 6 and 7 (Stage 12), Grades 1, 2 and 3 (Stage 13), Natural Sciences
-(Stage 14), Social Sciences (Stage 15) and Life Skills (Stages 16-17) have their own spreadsheets in the
-same format.
+(Stage 14), Social Sciences (Stage 15), Life Skills (Stages 16-17), English and Afrikaans (Stages 18-19) and the Grade 7
+extra subjects (Stage 20) have their own spreadsheets in the same format.
 Corrections go into the spreadsheet; the import refuses to silently change wording
 that is already in the database.
 
@@ -472,7 +500,9 @@ that is already in the database.
 17. Life Skills Grades 1-3 from the CAPS - **done**
 18. English and Afrikaans Grades 4-7 (Home Language and First Additional Language) - **done**
 19. English and Afrikaans Grades 1-3, and parents choose each child's language subjects - **done**
-20. Next (agreed order): the Grade 7 extra subjects (Economic and Management Sciences, Life
-    Orientation, Technology, Creative Arts)
+20. Grade 7 Economic and Management Sciences, Life Orientation, Technology and Creative Arts -
+    **done**. Every Grades 1-7 subject on the DBE plan pages is now loaded (as drafts).
+21. Next: to be agreed with the founder (for example teacher review of the loaded plans,
+    practice questions for more subjects, or parents choosing the Creative Arts art forms)
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

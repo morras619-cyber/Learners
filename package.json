@@ -36,6 +36,7 @@
     "curriculum:build-ls-maps": "tsx scripts/curriculum/build-ls-topic-maps.ts",
     "curriculum:build-lang-maps": "tsx scripts/curriculum/build-lang-topic-maps.ts",
     "curriculum:build-lang-fp-maps": "tsx scripts/curriculum/build-lang-fp-topic-maps.ts",
+    "curriculum:build-g7-extra-maps": "tsx scripts/curriculum/build-g7-extra-topic-maps.ts",
     "curriculum:build-g4-af": "tsx scripts/curriculum/build-g4-afrikaans-names.ts",
     "curriculum:import-names": "tsx scripts/curriculum/import-names.ts",
     "ci": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build && npm run test:e2e"

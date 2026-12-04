@@ -181,6 +181,46 @@ test("a Grade 6 child sees Grade 6 Mathematics, History, Life Skills and English
   ).toBeVisible();
 });
 
+test("a Grade 7 child sees Economic and Management Sciences, Life Orientation, Technology and the four Creative Arts plans from 2023/24", async ({
+  page,
+}) => {
+  await signUpConfirmedParent(page, uniqueEmail("grade7"));
+  await addChild(page, "Lerato", "7", "9753");
+  await page.getByRole("button", { name: "Set up this device for my children" }).click();
+  await expect(page).toHaveURL(/\/kids$/);
+  await childLogsIn(page, "Lerato", "9753");
+  await expect(banner(page)).toBeVisible();
+  for (const name of [
+    "Technology",
+    "Life Orientation",
+    "Creative Arts (Dance)",
+    "Creative Arts (Drama)",
+    "Creative Arts (Music)",
+    "Creative Arts (Visual Arts)",
+  ]) {
+    await expect(
+      page.getByRole("link", { name: new RegExp(name.replace(/[()]/g, "\\$&")) }),
+    ).toBeVisible();
+  }
+
+  // Economic and Management Sciences: one topic per CAPS topic cell, by term
+  await page.getByRole("link", { name: /Economic and Management Sciences/ }).click();
+  await expect(page.getByRole("heading", { name: "Term 4" })).toBeVisible();
+  await expect(page.getByText(/EXAMINATION|SCHOOL CLOSURE/)).toHaveCount(0);
+  await page.getByRole("link", { name: "ENTREPRENEURSHIP: Starting a business" }).click();
+  await expect(banner(page)).toBeVisible();
+  await page.getByText("For grown-ups: what this topic covers").click();
+  await expect(page.getByText("SWOT analysis")).toBeVisible();
+
+  // Life Orientation: Physical Education is its own topic each term
+  await page.goto("/kids/home");
+  await page.getByRole("link", { name: /Life Orientation/ }).click();
+  await expect(page.getByRole("link", { name: "Physical Education" }).first()).toBeVisible();
+  await page.getByRole("link", { name: "Development of the self in society" }).first().click();
+  await page.getByText("For grown-ups: what this topic covers").click();
+  await expect(page.getByText(/Effects of peer pressure/).first()).toBeVisible();
+});
+
 test("subject pages need a child to be logged in", async ({ page }) => {
   await page.goto("/kids/subjects/MATH");
   await expect(page).toHaveURL(/\/kids$/);

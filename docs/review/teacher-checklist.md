@@ -97,6 +97,15 @@ Then the admin area lists every Grade 4 topic and its practice questions.
     use in 2026, and do you have the missing plans (Grade 1 Afrikaans FAL Term 4, Grade 2 English
     HL Term 3, Grade 3 English FAL and Afrikaans HL)?
 
+12. **Grade 7 Economic and Management Sciences, Life Orientation, Technology and Creative Arts**
+    (open question 33), for a Senior Phase teacher of each: check
+    `data/curriculum/grade7_{ems,lo,technology,ca_dance,ca_drama,ca_music,ca_visual_arts}_2023-24_atp_topic_map.xlsx`
+    against the 2023/24 plans in `docs/sources/`. Each topic cell is one topic (names of cells
+    printed in the same week joined with "; "), each content cell one objective under its week;
+    Life Orientation's "Physical Education" row is its own topic each term. Is the Life
+    Orientation Term 4 assessment cell (same words as Term 2) a slip? Does a school teach two of
+    the four Creative Arts forms, and which? Are the 2023/24 plans what schools use in 2026?
+
 ## 2. Practice questions (open question 7)
 
 Questions come from templates: the computer makes the numbers and works out the answer, so the

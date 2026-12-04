@@ -8,6 +8,7 @@ import { MAPS as SOCIAL } from "../../scripts/curriculum/build-ss-topic-maps";
 import { MAPS as LIFE } from "../../scripts/curriculum/build-ls-topic-maps";
 import { MAPS as LANGUAGES } from "../../scripts/curriculum/build-lang-topic-maps";
 import { MAPS as FP_LANGUAGES } from "../../scripts/curriculum/build-lang-fp-topic-maps";
+import { MAPS as G7_EXTRA } from "../../scripts/curriculum/build-g7-extra-topic-maps";
 import { subjectsForGrade, topicForLearner, topicsForSubject } from "./browse";
 import { importTopicMap } from "./import";
 import { readTopicMap } from "./topic-map";
@@ -22,7 +23,9 @@ const MAPS = [
   ...LIFE,
   ...LANGUAGES,
   ...FP_LANGUAGES,
+  ...G7_EXTRA,
 ];
+const G7_EXTRA_CODES = ["CADANCE", "CADRAMA", "CAMUSIC", "CAVISUAL", "EMS", "LO", "TECH"];
 const LANGUAGE_CODES = ["AFRFAL", "AFRHL", "ENGFAL", "ENGHL"];
 
 beforeAll(async () => {
@@ -134,7 +137,9 @@ describe("older plans are clearly labelled", () => {
     // + English and Afrikaans, Home Language and First Additional Language, Grades 4-7
     // + the 2021 plans for Grades 1-3 (the term files of one subject share one flag): English
     // HL and FAL, Afrikaans HL and FAL in Grades 1 and 2; English HL and Afrikaans FAL in Grade 3
-    expect(flags).toHaveLength(5 + 4 + 3 + 16 + 10);
+    // + Grade 7 Economic and Management Sciences, Life Orientation, Technology and the four
+    // Creative Arts plans
+    expect(flags).toHaveLength(5 + 4 + 3 + 16 + 10 + 7);
   });
 
   it("Grade 1-3 weekly notes stay in the spreadsheet only (no prior-knowledge rows imported)", async () => {
@@ -179,7 +184,7 @@ describe("Natural Sciences and Technology (Grades 4-6) and Natural Sciences (Gra
     );
     const g7 = await subjectsForGrade(db, { gradeNumber: 7, allowDraftContent: true });
     expect(g7.subjects.map((s) => s.code).sort()).toEqual(
-      [...LANGUAGE_CODES, "MATH", "NS", "SSG", "SSH"].sort(),
+      [...LANGUAGE_CODES, ...G7_EXTRA_CODES, "MATH", "NS", "SSG", "SSH"].sort(),
     );
     const g2 = await subjectsForGrade(db, { gradeNumber: 2, allowDraftContent: true });
     expect(g2.subjects.map((s) => s.code).sort()).toEqual([...LANGUAGE_CODES, "LS", "MATH"]);
@@ -518,5 +523,96 @@ describe("English and Afrikaans (Grades 1-3, 2021 revised plans)", () => {
         .sort();
     expect(await codes("en")).toEqual(["AFRFAL", "ENGHL"]);
     expect(await codes("af")).toEqual(["AFRHL", "ENGFAL"]);
+  });
+});
+
+describe("Grade 7 Economic and Management Sciences, Life Orientation, Technology and Creative Arts", () => {
+  const opts = { gradeNumber: 7, allowDraftContent: true };
+
+  it("are seven subjects from the 2023/24 ATP, for Grade 7 only", async () => {
+    const subjects = await db.subject.findMany({ where: { code: { in: G7_EXTRA_CODES } } });
+    expect(subjects.map((s) => [s.code, s.name]).sort()).toEqual([
+      ["CADANCE", "Creative Arts (Dance)"],
+      ["CADRAMA", "Creative Arts (Drama)"],
+      ["CAMUSIC", "Creative Arts (Music)"],
+      ["CAVISUAL", "Creative Arts (Visual Arts)"],
+      ["EMS", "Economic and Management Sciences"],
+      ["LO", "Life Orientation"],
+      ["TECH", "Technology"],
+    ]);
+    const grades = await db.topic.findMany({
+      where: { subject: { code: { in: G7_EXTRA_CODES } } },
+      select: {
+        grade: { select: { number: true } },
+        sourceDocument: { select: { versionLabel: true } },
+      },
+      distinct: ["sourceDocumentId"],
+    });
+    expect(grades).toHaveLength(7);
+    expect(
+      grades.every((g) => g.grade.number === 7 && g.sourceDocument.versionLabel === "2023/24 ATP"),
+    ).toBe(true);
+    const g6 = await subjectsForGrade(db, { gradeNumber: 6, allowDraftContent: true });
+    expect(g6.subjects.some((s) => G7_EXTRA_CODES.includes(s.code))).toBe(false);
+  });
+
+  it("each CAPS topic cell is a topic; neighbouring weeks with the same topic are one", async () => {
+    const lo = await topicsForSubject(db, "LO", opts);
+    expect(lo!.terms[0].topics.map((t) => t.title)).toEqual([
+      "Development of the self in society",
+      "World of work",
+      "Physical Education",
+    ]);
+    const ems = await db.topic.findFirstOrThrow({
+      where: { code: "EMS-G7-T3-02" },
+      include: { objectives: { orderBy: { sortOrder: "asc" } } },
+    });
+    expect(ems).toMatchObject({ title: "ENTREPRENEURSHIP: Starting a business", weeks: "5-10" });
+    expect(ems.objectives.map((o) => o.concept)).toEqual([
+      "Week 5",
+      "Week 6",
+      "Week 7",
+      "Week 8",
+      "Week 9",
+      "Week 10",
+    ]);
+  });
+
+  it("assessment and revision weeks are not listed for children", async () => {
+    const hidden = await db.topic.findMany({
+      where: { subject: { code: "TECH" }, term: { number: 4 }, kind: { not: "topic" } },
+      orderBy: { code: "asc" },
+    });
+    expect(hidden.map((t) => [t.title, t.kind])).toEqual([
+      ["REVISION ON TERM 3 AND 4 WORK", "revision"],
+      ["ADMINISTRATION OF END OF YEAR EXAMINATION", "assessment"],
+      ["SCHOOL CLOSURE", "assessment"],
+    ]);
+    const list = await topicsForSubject(db, "TECH", opts);
+    const titles = list!.terms.flatMap((t) => t.topics.map((x) => x.title));
+    expect(titles).not.toContain("SCHOOL CLOSURE");
+  });
+
+  it("objectives are copied word for word, with sub-bullets and their week", async () => {
+    const lo = await db.topic.findFirstOrThrow({
+      where: { code: "LO-G7-T1-01" },
+      include: { objectives: { orderBy: { sortOrder: "asc" } } },
+    });
+    const weeks79 = lo.objectives.find((o) => o.concept === "Weeks 7-9")!;
+    expect(weeks79.text.split("\n").slice(0, 4)).toEqual([
+      "– Peer pressure: Effects of peer pressure",
+      "– How peer pressure may influence an individual:",
+      "◦ Use of substances",
+      "◦ Crime",
+    ]);
+    expect(weeks79.sourcePage).toBe(1);
+  });
+
+  it("Visual Arts arrows and banners are notes for reviewers, not objectives", () => {
+    const visual = G7_EXTRA.find((m) => m.map.SOURCE.subjectCode === "CAVISUAL")!.map;
+    const banners = visual.WEEKLY_NOTES!.filter((n) => n.kind.startsWith("Printed across"));
+    expect(banners.map((n) => n.text)).toContain("Two-week process towards 2D Visual Art product");
+    const objectives = visual.TOPICS.flatMap((t) => t.objectives.map((o) => o.text));
+    expect(objectives.some((o) => o.includes("Two-week process"))).toBe(false);
   });
 });

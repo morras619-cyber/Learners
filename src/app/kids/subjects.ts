@@ -10,5 +10,12 @@ const EMOJI: Record<string, string> = {
   ENGFAL: "🔤",
   AFRHL: "💬",
   AFRFAL: "💬",
+  EMS: "💰",
+  LO: "🧭",
+  TECH: "🛠️",
+  CADANCE: "💃",
+  CADRAMA: "🎭",
+  CAMUSIC: "🎵",
+  CAVISUAL: "🎨",
 };
 export const subjectEmoji = (code: string) => EMOJI[code] ?? "📘";
