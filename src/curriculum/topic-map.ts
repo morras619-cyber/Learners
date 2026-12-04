@@ -24,10 +24,10 @@ export const SourceSchema = z.object({
   main_document_version: str,
   main_document_year: posInt,
   main_document_file: optStr,
-  reference_document_title: optStr,
-  reference_document_version: optStr,
+  reference_document_title: optStr.optional(),
+  reference_document_version: optStr.optional(),
   reference_document_year: z.coerce.number().int().positive().optional(),
-  reference_document_file: optStr,
+  reference_document_file: optStr.optional(),
 });
 
 const TopicSchema = z.object({

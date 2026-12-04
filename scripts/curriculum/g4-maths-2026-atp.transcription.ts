@@ -929,7 +929,8 @@ export const TOPICS: TopicRow[] = [
 const FOUNDER_ATP_TERMS = "Founder, 3 Dec 2026: follow the 2026 ATP term placement.";
 const FOUNDER_LEAVE_OUT = "Founder, 3 Dec 2026: leave out for now; a teacher may revisit.";
 
-export const FLAGS: { area: string; issue: string; where: string; decision?: string }[] = [
+export type Flag = { area: string; issue: string; where: string; decision?: string };
+export const FLAGS: Flag[] = [
   // Term placement: CAPS 2011 vs 2026 ATP
   ...(
     [

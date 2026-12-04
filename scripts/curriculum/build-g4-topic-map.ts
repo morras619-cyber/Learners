@@ -21,7 +21,7 @@ function capsText(caps: { topic: string; pages: string; terms: number[] }[] | un
   };
 }
 
-function styleSheet(ws: ExcelJS.Worksheet, widths: number[]) {
+export function styleSheet(ws: ExcelJS.Worksheet, widths: number[]) {
   ws.columns.forEach((col, i) => {
     col.width = widths[i] ?? 15;
     col.alignment = { vertical: "top", wrapText: true };

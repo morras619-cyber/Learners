@@ -23,7 +23,7 @@ async function approve(type: "topic" | "objective", id: string) {
 
 const multiplication = () =>
   db.topic.findFirstOrThrow({
-    where: { title: "WHOLE NUMBERS: MULTIPLICATION" },
+    where: { code: "G4-T1-05" },
     include: { objectives: { orderBy: { sortOrder: "asc" } } },
   });
 
@@ -67,7 +67,9 @@ describe("what learners see", () => {
   it("does not list assessment or revision rows as topics", async () => {
     const topics = await topicsForSubject(db, "MATH", G4_DRAFTS);
     const titles = topics!.terms.flatMap((t) => t.topics.map((x) => x.title));
-    expect(titles.length).toBe(await db.topic.count({ where: { kind: "topic" } }));
+    expect(titles.length).toBe(
+      await db.topic.count({ where: { kind: "topic", grade: { number: 4 } } }),
+    );
     expect(titles.some((t) => /ASSESSMENT|REVISION/i.test(t))).toBe(false);
   });
 

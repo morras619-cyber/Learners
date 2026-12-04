@@ -68,6 +68,31 @@ test("a Grade 4 child browses Mathematics topics by term, with the prototype ban
   await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
 });
 
+test("a Grade 6 child sees Grade 6 topics from the 2023/24 plan, without practice questions yet", async ({
+  page,
+}) => {
+  await signUpConfirmedParent(page, uniqueEmail("grade6"));
+  await addChild(page, "Sizwe", "6", "2580");
+  await page.getByRole("button", { name: "Set up this device for my children" }).click();
+  await expect(page).toHaveURL(/\/kids$/);
+  await childLogsIn(page, "Sizwe", "2580");
+  await expect(banner(page)).toBeVisible();
+  await page.getByRole("link", { name: /Mathematics/ }).click();
+  for (const term of [1, 2, 3, 4]) {
+    await expect(page.getByRole("heading", { name: `Term ${term}` })).toBeVisible();
+  }
+  // Grade 6 topics, not Grade 4 ones
+  await expect(page.getByRole("link", { name: "WHOLE NUMBERS: Division" })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "WHOLE NUMBERS: MULTIPLICATION", exact: true }),
+  ).toHaveCount(0);
+  await page.getByRole("link", { name: "DECIMAL FRACTIONS" }).click();
+  await expect(banner(page)).toBeVisible();
+  await page.getByText("For grown-ups: what this topic covers").click();
+  await expect(page.getByText("Multiply decimal fractions by 10 and 100")).toBeVisible();
+  await expect(page.getByText("No practice questions for this topic yet.")).toBeVisible();
+});
+
 test("subject pages need a child to be logged in", async ({ page }) => {
   await page.goto("/kids/subjects/MATH");
   await expect(page).toHaveURL(/\/kids$/);

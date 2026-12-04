@@ -13,7 +13,13 @@ import { hashPin } from "@/lib/pin";
 import { hashPassword } from "@/lib/password";
 import { PRIVACY_NOTICE_VERSION, TERMS_VERSION } from "@/legal/versions";
 
-export const TOPIC_MAPS = ["data/curriculum/grade4_maths_2026_atp_topic_map.xlsx"];
+export const TOPIC_MAPS = [
+  "data/curriculum/grade4_maths_2026_atp_topic_map.xlsx",
+  "data/curriculum/grade5_maths_2026_atp_topic_map.xlsx",
+  // No 2026 plan published for these grades: the 2023/24 ATP, labelled as such on every topic.
+  "data/curriculum/grade6_maths_2023-24_atp_topic_map.xlsx",
+  "data/curriculum/grade7_maths_2023-24_atp_topic_map.xlsx",
+];
 /** Official names in other languages (loaded after the topic maps they belong to). */
 export const NAME_FILES = ["data/curriculum/grade4_maths_afrikaans_names.xlsx"];
 const QUESTION_TEMPLATE_FILES = ["data/curriculum/grade4_maths_question_templates.json"];
@@ -29,6 +35,8 @@ export const DEMO_CHILDREN = [
   { nickname: "Kabelo", gradeNumber: 2, avatarKey: "giraffe", pin: "2468", language: "en" },
   // Learns in Afrikaans, to try the Afrikaans screens.
   { nickname: "Anri", gradeNumber: 4, avatarKey: "zebra", pin: "1357", language: "af" },
+  // Grade 6, to see a grade that has topics but no practice questions yet.
+  { nickname: "Thabo", gradeNumber: 6, avatarKey: "rhino", pin: "3579", language: "en" },
 ] as const;
 export const DEMO_DOCUMENT_VERSION = "demo-placeholder-not-a-real-notice";
 

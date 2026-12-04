@@ -27,6 +27,13 @@ Then the admin area lists every Grade 4 topic and its practice questions.
    where 2012 CAPS and the 2026 ATP disagree, or the ATP looks misprinted. Please decide each
    one (open question 6).
 
+4. **Grades 5, 6 and 7** (open question 25): the same checks for
+   `data/curriculum/grade5_maths_2026_atp_topic_map.xlsx`,
+   `grade6_maths_2023-24_atp_topic_map.xlsx` and `grade7_maths_2023-24_atp_topic_map.xlsx`,
+   against the PDFs in `docs/sources/`. Each has a "Flags" sheet (9, 9 and 10 items): places
+   where the plan seems misprinted or where we had to choose how to copy it. Grades 6 and 7 use
+   the 2023/24 plan: is that what schools use in 2026?
+
 ## 2. Practice questions (open question 7)
 
 Questions come from templates: the computer makes the numbers and works out the answer, so the

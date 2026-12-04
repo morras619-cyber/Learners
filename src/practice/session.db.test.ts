@@ -90,10 +90,8 @@ async function playSession(
 beforeAll(async () => {
   await resetDb(db);
   await seedCurriculum(db);
-  multiplicationId = (
-    await db.topic.findFirstOrThrow({ where: { title: "WHOLE NUMBERS: MULTIPLICATION" } })
-  ).id;
-  timeId = (await db.topic.findFirstOrThrow({ where: { title: "TIME" } })).id;
+  multiplicationId = (await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } })).id;
+  timeId = (await db.topic.findFirstOrThrow({ where: { code: "G4-T4-01" } })).id;
 });
 beforeEach(async () => {
   await db.learnerProfile.deleteMany(); // cascades to sessions, attempts, mastery, XP
@@ -289,7 +287,7 @@ describe("answering", () => {
 describe("difficulty levels: start small, climb", () => {
   async function fractionsTopic() {
     // One objective only, so every answer moves the same level.
-    return (await db.topic.findFirstOrThrow({ where: { title: "COMMON FRACTIONS" } })).id;
+    return (await db.topic.findFirstOrThrow({ where: { code: "G4-T3-02" } })).id;
   }
 
   it("a new child starts at level 1, where answers are tapped, not typed", async () => {
@@ -464,7 +462,7 @@ describe("finishing, mastery and XP", () => {
 
   it("struggling across sessions raises the flag; improving clears it and earns bonus XP", async () => {
     const child = await makeChild();
-    const fractions = await db.topic.findFirstOrThrow({ where: { title: "COMMON FRACTIONS" } });
+    const fractions = await db.topic.findFirstOrThrow({ where: { code: "G4-T3-02" } });
     // Only one template in this topic, so all 10 answers are on the same objective.
     await playSession(child.id, fractions.id, () => false);
     let m = await db.mastery.findFirstOrThrow({ where: { learnerProfileId: child.id } });

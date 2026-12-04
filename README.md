@@ -200,6 +200,28 @@ something to see.
   English, the import refuses to change wording already in the database, and refuses any row
   whose English does not match (so a name can never land on the wrong topic).
 
+## Mathematics Grades 5, 6 and 7 (Stage 12)
+
+- Children in Grades 5, 6 and 7 now see their own grade's Mathematics topics, term by term, with
+  "For grown-ups: what this topic covers" copied word for word from the official DBE Annual
+  Teaching Plans (ATP). Everything is **draft**, so the yellow banner shows, and the live app
+  (drafts off) shows none of it until a teacher approves it.
+- **Which plan each grade uses** (downloaded from the DBE website, in `docs/sources/`):
+  - Grade 5: the **2026** ATP.
+  - Grades 6 and 7: the **2023/24** ATP. The DBE has not published a 2026 plan for these
+    grades. Every Grade 6 and 7 topic cites the 2023/24 document, and its Flags sheet says so.
+- How it was copied: a script read the PDF tables, then every row was checked by hand against
+  images of the pages, and every line was checked by a script to appear in the PDF. Every place
+  where we had to make a choice, and every printing mistake in the plans, is listed in the
+  "Flags" sheet of each spreadsheet (9, 9 and 10 flags).
+- Spreadsheets: `data/curriculum/grade5_maths_2026_atp_topic_map.xlsx`,
+  `grade6_maths_2023-24_atp_topic_map.xlsx`, `grade7_maths_2023-24_atp_topic_map.xlsx` (built
+  with `npm run curriculum:build-g5-g7-maps` from `scripts/curriculum/g{5,6,7}-*.transcription.ts`).
+- **Not yet:** practice questions (Grade 4 only), Afrikaans names (Grade 4 only), and the CAPS
+  cross-check that Grade 4 has. Topics without questions say "No practice questions for this
+  topic yet."
+- New demo child **Thabo** (Grade 6, PIN 3579) to look at it.
+
 ## Before launch (launch items)
 
 - **Delete my account**: on the account page. The parent types their password and ticks a box;
@@ -224,9 +246,9 @@ it to `true` in production, the app **refuses to start** (unless the override
 
 ## Demo family (made-up, local and preview links only)
 
-Parent `demo.parent@example.com`, password `demo-password-123`, with three children: **Lindi**
-(Grade 4, lion, PIN 1234), **Kabelo** (Grade 2, giraffe, PIN 2468) and **Anri** (Grade 4,
-zebra, PIN 1357, learns in Afrikaans). Log in as the demo
+Parent `demo.parent@example.com`, password `demo-password-123`, with four children: **Lindi**
+(Grade 4, lion, PIN 1234), **Kabelo** (Grade 2, giraffe, PIN 2468), **Anri** (Grade 4,
+zebra, PIN 1357, learns in Afrikaans) and **Thabo** (Grade 6, rhino, PIN 3579). Log in as the demo
 parent and tap "Set up this device for my children" to try child log-in. Demo admin:
 `demo.admin@example.com`, same password; it asks for a two-step code. To get codes, add
 this made-up key to an authenticator app: `NRSWC4TOMVZHGZDFNVXWCZDNNFXG2YLEMV2XA43FMNZGK5BQGAYQ` (or use a backup code: `demo1-backup`,
@@ -237,7 +259,8 @@ family is never created in production.
 
 `data/curriculum/grade4_maths_2026_atp_topic_map.xlsx` is the Grade 4 Mathematics topic map,
 copied word for word from the 2026 ATP (`docs/sources/`). It is **draft** until a teacher has
-checked it. Corrections go into the spreadsheet; the import refuses to silently change wording
+checked it. Grades 5, 6 and 7 have their own spreadsheets in the same format (Stage 12).
+Corrections go into the spreadsheet; the import refuses to silently change wording
 that is already in the database.
 
 ## Build stages
@@ -254,5 +277,8 @@ that is already in the database.
 9. The tutor (visual step-by-step explanations) - **done**
 10. Afrikaans for children (per child) - **done** (Afrikaans parent screens: later)
 11. Afrikaans curriculum names from the official Afrikaans CAPS - **done**
+12. Mathematics Grades 5-7 topic maps from the official ATPs - **done**
+13. Next (agreed order): Mathematics Grades 1-3; then Natural Sciences and Technology, Social
+    Sciences and Life Skills; then English and Afrikaans; then the Grade 7 extra subjects
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
