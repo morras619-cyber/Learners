@@ -116,7 +116,7 @@ test("a Grade 4 child browses Mathematics and Natural Sciences topics by term, w
       "Decompose two-digit numbers to 15 into multiples of tens and ones (15 as 10 and 5)",
     ),
   ).toBeVisible();
-  await expect(page.getByText("No practice questions for this topic yet.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Start practice" })).toBeVisible();
 
   // Grade 2 Life Skills comes from the CAPS (2011)
   await page.goto("/kids/home");
@@ -140,7 +140,7 @@ test("a Grade 4 child browses Mathematics and Natural Sciences topics by term, w
   await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
 });
 
-test("a Grade 6 child sees Grade 6 Mathematics, History, Life Skills and English topics from the 2023/24 plans, without practice questions yet", async ({
+test("a Grade 6 child sees Grade 6 Mathematics, History, Life Skills and English topics from the 2023/24 plans", async ({
   page,
 }) => {
   await signUpConfirmedParent(page, uniqueEmail("grade6"));
@@ -162,7 +162,7 @@ test("a Grade 6 child sees Grade 6 Mathematics, History, Life Skills and English
   await expect(banner(page)).toBeVisible();
   await page.getByText("For grown-ups: what this topic covers").click();
   await expect(page.getByText("Multiply decimal fractions by 10 and 100")).toBeVisible();
-  await expect(page.getByText("No practice questions for this topic yet.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Start practice" })).toBeVisible();
 
   // Social Sciences (History), 2023/24 plan: one CAPS topic per term
   await page.goto("/kids/home");

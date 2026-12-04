@@ -1,0 +1,3278 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "note": "Draft. Links ATP objectives to question templates. Number ranges follow each objective's wording (quoted in 'basis'). Where the ATP gives no range, the choice is marked 'NOT FROM ATP' for a teacher to confirm. 'activities' are done away from the screen (try-this-at-home cards); 'later' still needs a question kind or hand-written questions.",
+  "questions": [
+    {
+      "objectiveCode": "G3-T1-01-01",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 180
+      },
+      "basis": "Count forwards and backwards in 1s from any number between 0 to 180"
+    },
+    {
+      "objectiveCode": "G3-T1-01-02",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          3,
+          4,
+          5,
+          10,
+          100
+        ],
+        "max": 500
+      },
+      "basis": "Count forwards and backwards in 10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-80 and in 100s to at least 500 – use relationship between + and – – emphasise more than, less than – ascending and descending order"
+    },
+    {
+      "objectiveCode": "G3-T1-01-03",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          3,
+          4,
+          5,
+          10,
+          100
+        ],
+        "max": 500
+      },
+      "basis": "Count forwards and backwards in 10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-180 and in 100s to at least 500 – use relationship between + and – – emphasise more than, less than – ascending and descending order"
+    },
+    {
+      "objectiveCode": "G3-T1-01-04",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 200
+      },
+      "basis": "Count forwards and backwards in 1s from any number between 0 to 200"
+    },
+    {
+      "objectiveCode": "G3-T1-01-05",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          3,
+          4,
+          5,
+          10,
+          100
+        ],
+        "max": 500
+      },
+      "basis": "Count forwards and backwards in 10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-200 and in 100s to at least 500 – use relationship between + and – – emphasise more than, less than – ascending and descending order"
+    },
+    {
+      "objectiveCode": "G3-T1-02-01",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 1000,
+        "count": 4
+      },
+      "basis": "Mental maths: Order a given set of numbers [range 1000 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T1-02-02",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 150,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          10
+        ]
+      },
+      "basis": "Compare numbers to 150 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
+    },
+    {
+      "objectiveCode": "G3-T1-02-02",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 150
+      },
+      "basis": "Compare numbers to 150 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
+    },
+    {
+      "objectiveCode": "G3-T1-02-03",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 15,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Rapid recall addition and subtraction facts to 15"
+    },
+    {
+      "objectiveCode": "G3-T1-02-04",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 100,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      "basis": "Add or subtract multiples of 10 from 0-100 [multiples of 10 up to 50 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T1-02-05",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 200,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          10
+        ]
+      },
+      "basis": "Compare numbers to 200 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
+    },
+    {
+      "objectiveCode": "G3-T1-02-05",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 200
+      },
+      "basis": "Compare numbers to 200 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
+    },
+    {
+      "objectiveCode": "G3-T1-02-06",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 20,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Rapid recall addition and subtraction facts to 20"
+    },
+    {
+      "objectiveCode": "G3-T1-03-01",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 180
+      },
+      "basis": "Count objects reliably: Count out concrete objects to 180"
+    },
+    {
+      "objectiveCode": "G3-T1-03-02",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 180
+      },
+      "basis": "Estimate, check by counting reliably to 180"
+    },
+    {
+      "objectiveCode": "G3-T1-03-03",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 180
+      },
+      "basis": "Count objects reliably: Encourage group counting [range 180 from the objective before]"
+    },
+    {
+      "objectiveCode": "G3-T1-03-04",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 190
+      },
+      "basis": "Count objects reliably: Count out concrete objects to 190"
+    },
+    {
+      "objectiveCode": "G3-T1-03-05",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 190
+      },
+      "basis": "Estimate, check by counting reliably to 190"
+    },
+    {
+      "objectiveCode": "G3-T1-03-06",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 200
+      },
+      "basis": "Count objects reliably: Count out concrete objects to 200"
+    },
+    {
+      "objectiveCode": "G3-T1-03-07",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 200
+      },
+      "basis": "Estimate, check by counting reliably to 200"
+    },
+    {
+      "objectiveCode": "G3-T1-04-01",
+      "templateKey": "number-names",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 500,
+        "direction": [
+          "toNumber"
+        ]
+      },
+      "basis": "Recognise, identify, read number symbols up to 500"
+    },
+    {
+      "objectiveCode": "G3-T1-04-02",
+      "templateKey": "number-names",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 250,
+        "direction": [
+          "toWords",
+          "toNumber"
+        ]
+      },
+      "basis": "Write number symbols and number names to 250"
+    },
+    {
+      "objectiveCode": "G3-T1-05-01",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 80
+      },
+      "basis": "Describe and compare numbers to 80 – smaller than, greater than, >, <, ="
+    },
+    {
+      "objectiveCode": "G3-T1-05-02",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 99,
+        "count": 4
+      },
+      "basis": "Describe and order numbers from smallest to greatest and greatest to smallest [range 99 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T1-05-03",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 99
+      },
+      "basis": "Describe and compare numbers to 99 – smaller than, greater than"
+    },
+    {
+      "objectiveCode": "G3-T1-06-01",
+      "templateKey": "expand-number",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 80
+      },
+      "basis": "Decompose two-digit numbers into multiples of tens and ones up to 80"
+    },
+    {
+      "objectiveCode": "G3-T1-06-02",
+      "templateKey": "place-value",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 80
+      },
+      "basis": "Identify and know the value of each digit [range 80 from the objective before]"
+    },
+    {
+      "objectiveCode": "G3-T1-06-03",
+      "templateKey": "expand-number",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 99
+      },
+      "basis": "Decompose two-digit numbers into multiples of tens and ones up to 99"
+    },
+    {
+      "objectiveCode": "G3-T1-07-01",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−"
+        ],
+        "max": 99
+      },
+      "basis": "Solve problems in context and explain solutions to addition and subtraction [range 99 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T1-07-02",
+      "templateKey": "money",
+      "type": "numeric",
+      "params": {
+        "max": 99,
+        "change": true
+      },
+      "basis": "Solve money problems involving totals & change [range 99 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T1-07-03",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "×",
+          "÷"
+        ],
+        "max": 99,
+        "factorMax": 10
+      },
+      "basis": "Solve problems in context and explain solutions to – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders. [range 99 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T1-07-04",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "×",
+          "÷"
+        ],
+        "max": 99,
+        "factorMax": 10
+      },
+      "basis": "Solve problems in context and explain solutions – addition and subtraction – repeated addition leading to multiplication – sharing leading to fractions [range 99 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T1-07-04",
+      "templateKey": "fraction-of",
+      "type": "numeric",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4
+        ],
+        "max": 40
+      },
+      "basis": "Solve problems in context and explain solutions – addition and subtraction – repeated addition leading to multiplication – sharing leading to fractions [wholes up to 40 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T1-07-05",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "×",
+          "÷"
+        ],
+        "max": 99,
+        "factorMax": 10
+      },
+      "basis": "Solve problems in context and explain solutions – repeated addition leading to multiplication – sharing leading to fractions [range 99 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T1-07-05",
+      "templateKey": "fraction-of",
+      "type": "numeric",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4
+        ],
+        "max": 40
+      },
+      "basis": "Solve problems in context and explain solutions – repeated addition leading to multiplication – sharing leading to fractions [wholes up to 40 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T1-07-06",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "×",
+          "÷"
+        ],
+        "max": 99,
+        "factorMax": 10
+      },
+      "basis": "Solve problems in context and explain solutions – addition and subtraction – repeated addition leading to multiplication – equal grouping and sharing leading to division that includes remainders [range 99 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T1-08-01",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 80,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Addition and subtraction to 80 (+, -, =, □)"
+    },
+    {
+      "objectiveCode": "G3-T1-08-02",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 20
+      },
+      "basis": "Calculations (context-free): Practise number bonds to 20"
+    },
+    {
+      "objectiveCode": "G3-T1-08-03",
+      "templateKey": "times-table",
+      "type": "numeric",
+      "params": {
+        "tables": [
+          2,
+          5
+        ],
+        "upTo": 10,
+        "divide": false
+      },
+      "basis": "Calculations (context-free): Multiply, 1 to 10 by 2 and 5 (×, □, =)"
+    },
+    {
+      "objectiveCode": "G3-T1-08-04",
+      "templateKey": "times-table",
+      "type": "numeric",
+      "params": {
+        "tables": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "upTo": 10,
+        "divide": false
+      },
+      "basis": "Multiply, 1 to 10 by 2, 5, 3, 4 (×, □, =)"
+    },
+    {
+      "objectiveCode": "G3-T1-08-05",
+      "templateKey": "times-table",
+      "type": "numeric",
+      "params": {
+        "tables": [
+          2,
+          5,
+          10
+        ],
+        "upTo": 5,
+        "divide": true
+      },
+      "basis": "Divide numbers to 50 by 2, 5, 10 (÷, □, =) [answers kept within 50: up to 5 × each table]"
+    },
+    {
+      "objectiveCode": "G3-T1-08-06",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 99,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Addition and subtraction to 99 (+, -, =, □)"
+    },
+    {
+      "objectiveCode": "G3-T1-09-01",
+      "templateKey": "name-fraction",
+      "type": "multiple_choice",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "basis": "Use and name unitary fractions 1/2, 1/4, 1/3, 1/5, recognise fractions in diagrammatic form, write as 1 half, 1 third, 1 quarter"
+    },
+    {
+      "objectiveCode": "G3-T1-10-01",
+      "templateKey": "calendar",
+      "type": "multiple_choice",
+      "params": {
+        "asks": [
+          "dayAfter",
+          "dayBefore",
+          "monthAfter",
+          "monthBefore"
+        ]
+      },
+      "basis": "Read dates on calendars, place birthdays, public events, holidays on calendars"
+    },
+    {
+      "objectiveCode": "G3-T1-10-02",
+      "templateKey": "read-clock",
+      "type": "multiple_choice",
+      "params": {
+        "kinds": [
+          "hour",
+          "half",
+          "quarter",
+          "five"
+        ]
+      },
+      "basis": "Tell 12-hour time in hours, half hours and quarter hours, minutes on analogue and digital clocks"
+    },
+    {
+      "objectiveCode": "G3-T1-12-03",
+      "templateKey": "longest-shortest",
+      "type": "multiple_choice",
+      "params": {
+        "count": 3
+      },
+      "basis": "Use language to talk about comparisons: longer, shorter, taller, wider"
+    },
+    {
+      "objectiveCode": "G3-T1-13-03",
+      "templateKey": "read-bar-graph",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value",
+          "difference"
+        ],
+        "max": 10,
+        "bars": 3
+      },
+      "basis": "DATA HANDLING: Tables, bar graphs [values up to 10 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T1-13-04",
+      "templateKey": "read-pictograph",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value",
+          "difference"
+        ],
+        "per": [
+          1
+        ],
+        "rows": 4
+      },
+      "basis": "Analyse data from representations provided"
+    },
+    {
+      "objectiveCode": "G3-T1-13-04",
+      "templateKey": "read-bar-graph",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value",
+          "difference"
+        ],
+        "max": 10,
+        "bars": 4
+      },
+      "basis": "Analyse data from representations provided [values up to 10 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T1-14-01",
+      "templateKey": "calendar",
+      "type": "multiple_choice",
+      "params": {
+        "asks": [
+          "dayAfter",
+          "dayBefore",
+          "monthAfter",
+          "monthBefore"
+        ]
+      },
+      "basis": "Read dates on calendars, place birthdays, public events, holidays on calendars"
+    },
+    {
+      "objectiveCode": "G3-T1-14-02",
+      "templateKey": "read-clock",
+      "type": "multiple_choice",
+      "params": {
+        "kinds": [
+          "hour",
+          "half",
+          "quarter",
+          "five"
+        ]
+      },
+      "basis": "Tell 12-hour time in hours, half hours and quarter hours, minutes on analogue and digital clocks"
+    },
+    {
+      "objectiveCode": "G3-T1-15-01",
+      "templateKey": "name-solid",
+      "type": "multiple_choice",
+      "params": {
+        "solids": [
+          "cube",
+          "rectangularPrism",
+          "sphere",
+          "cylinder",
+          "cone",
+          "squarePyramid"
+        ]
+      },
+      "basis": "Range of 3D objects – boxes, balls, cylinders"
+    },
+    {
+      "objectiveCode": "G3-T1-15-03",
+      "templateKey": "position",
+      "type": "multiple_choice",
+      "params": {
+        "count": 4
+      },
+      "basis": "Language of position: in front of, next to, inside, etc."
+    },
+    {
+      "objectiveCode": "G3-T2-01-01",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 200
+      },
+      "basis": "Counting - integrated with number patterns and mental maths: 1s from any number between 0 to 200"
+    },
+    {
+      "objectiveCode": "G3-T2-01-02",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "max": 200
+      },
+      "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-200"
+    },
+    {
+      "objectiveCode": "G3-T2-01-03",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          50,
+          100
+        ],
+        "max": 1000
+      },
+      "basis": "50s, 100s to at least 1000 – use relationship between + and – – emphasise more than, less than – ascending and descending order"
+    },
+    {
+      "objectiveCode": "G3-T2-01-04",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 300
+      },
+      "basis": "Counting - integrated with number patterns and mental maths: 1s from any number between 0 to 300"
+    },
+    {
+      "objectiveCode": "G3-T2-01-05",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "max": 300
+      },
+      "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-300"
+    },
+    {
+      "objectiveCode": "G3-T2-01-06",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 400
+      },
+      "basis": "Counting - integrated with number patterns and mental maths: 1s from any number between 0 to 400"
+    },
+    {
+      "objectiveCode": "G3-T2-01-07",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "max": 400
+      },
+      "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-400"
+    },
+    {
+      "objectiveCode": "G3-T2-01-08",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 500
+      },
+      "basis": "Counting - integrated with number patterns and mental maths: 1s from any number between 0 to 500"
+    },
+    {
+      "objectiveCode": "G3-T2-01-09",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "max": 500
+      },
+      "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-500"
+    },
+    {
+      "objectiveCode": "G3-T2-02-01",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 500,
+        "count": 4
+      },
+      "basis": "Mental maths: number range 500: Order a given set of numbers [range 500 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T2-02-02",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 200,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          10
+        ]
+      },
+      "basis": "Compare numbers to 200 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
+    },
+    {
+      "objectiveCode": "G3-T2-02-02",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 200
+      },
+      "basis": "Compare numbers to 200 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
+    },
+    {
+      "objectiveCode": "G3-T2-02-03",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 20,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Rapid recall addition and subtraction facts to 20"
+    },
+    {
+      "objectiveCode": "G3-T2-02-04",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 100,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      "basis": "Add or subtract multiples of 10 from 0-100 [multiples of 10 up to 50 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T2-02-05",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 300,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          10
+        ]
+      },
+      "basis": "Compare numbers to 300 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
+    },
+    {
+      "objectiveCode": "G3-T2-02-05",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 300
+      },
+      "basis": "Compare numbers to 300 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
+    },
+    {
+      "objectiveCode": "G3-T2-02-06",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 400,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          10
+        ]
+      },
+      "basis": "Compare numbers to 400 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
+    },
+    {
+      "objectiveCode": "G3-T2-02-06",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 400
+      },
+      "basis": "Compare numbers to 400 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
+    },
+    {
+      "objectiveCode": "G3-T2-02-07",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 500,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          10
+        ]
+      },
+      "basis": "Compare numbers to 500 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
+    },
+    {
+      "objectiveCode": "G3-T2-02-07",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 500
+      },
+      "basis": "Compare numbers to 500 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
+    },
+    {
+      "objectiveCode": "G3-T2-02-08",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 500,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          10
+        ]
+      },
+      "basis": "Compare numbers to 500 and say which is:1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
+    },
+    {
+      "objectiveCode": "G3-T2-02-08",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 500
+      },
+      "basis": "Compare numbers to 500 and say which is:1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
+    },
+    {
+      "objectiveCode": "G3-T2-03-01",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 200
+      },
+      "basis": "Count objects reliably to 500: Count out concrete objects to 200"
+    },
+    {
+      "objectiveCode": "G3-T2-03-02",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 200
+      },
+      "basis": "Estimate, check by counting reliably up to 200"
+    },
+    {
+      "objectiveCode": "G3-T2-03-03",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 500
+      },
+      "basis": "Count objects reliably to 500: Encourage group counting [range 500 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T2-03-04",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 300
+      },
+      "basis": "Count objects reliably to 500: Count out concrete objects to 300"
+    },
+    {
+      "objectiveCode": "G3-T2-03-05",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 300
+      },
+      "basis": "Estimate, check by counting reliably up to 300"
+    },
+    {
+      "objectiveCode": "G3-T2-03-06",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 400
+      },
+      "basis": "Count objects reliably to 500: Count out concrete objects to 400"
+    },
+    {
+      "objectiveCode": "G3-T2-03-07",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 400
+      },
+      "basis": "Estimate, check by counting reliably up to 400"
+    },
+    {
+      "objectiveCode": "G3-T2-03-08",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 500
+      },
+      "basis": "Count objects reliably to 500: Count out concrete objects to 500"
+    },
+    {
+      "objectiveCode": "G3-T2-03-09",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 500
+      },
+      "basis": "Estimate, check by counting reliably up to 500"
+    },
+    {
+      "objectiveCode": "G3-T2-04-01",
+      "templateKey": "number-names",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 500,
+        "direction": [
+          "toNumber"
+        ]
+      },
+      "basis": "Recognise, identify, read number symbols up to 500"
+    },
+    {
+      "objectiveCode": "G3-T2-04-02",
+      "templateKey": "number-names",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 250,
+        "direction": [
+          "toWords",
+          "toNumber"
+        ]
+      },
+      "basis": "Write number symbols and number names to 250"
+    },
+    {
+      "objectiveCode": "G3-T2-05-01",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 200
+      },
+      "basis": "Describe and compare numbers to 200 – smaller than, greater than"
+    },
+    {
+      "objectiveCode": "G3-T2-05-02",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 500,
+        "count": 4
+      },
+      "basis": "Describe and order numbers from smallest to greatest and greatest to smallest [range 500 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T2-05-03",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 300
+      },
+      "basis": "Describe and compare numbers to 300 – smaller than, greater than"
+    },
+    {
+      "objectiveCode": "G3-T2-05-04",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 400
+      },
+      "basis": "Describe and compare numbers to 400 – smaller than, greater than"
+    },
+    {
+      "objectiveCode": "G3-T2-05-05",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 500
+      },
+      "basis": "Describe and compare numbers to 500 – smaller than, greater than"
+    },
+    {
+      "objectiveCode": "G3-T2-06-01",
+      "templateKey": "place-value",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 1000
+      },
+      "basis": "Place value: Know what each digit represents [range 1000 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T2-06-02",
+      "templateKey": "expand-number",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 200
+      },
+      "basis": "Decompose two-digit numbers up to 200 into multiples of hundreds, tens and ones up to 200"
+    },
+    {
+      "objectiveCode": "G3-T2-06-03",
+      "templateKey": "place-value",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 200
+      },
+      "basis": "Identify and state the value of each digit [range 200 from the objective before]"
+    },
+    {
+      "objectiveCode": "G3-T2-06-04",
+      "templateKey": "expand-number",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 400
+      },
+      "basis": "Decompose two-digit numbers up to 400 into multiples of hundreds, tens and ones up to 400"
+    },
+    {
+      "objectiveCode": "G3-T2-06-05",
+      "templateKey": "expand-number",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 500
+      },
+      "basis": "Decompose two-digit numbers up to 500 into multiples of hundreds, tens and ones up to 500"
+    },
+    {
+      "objectiveCode": "G3-T2-07-01",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "×"
+        ],
+        "max": 400,
+        "factorMax": 10
+      },
+      "basis": "Solve problems in context and explain solutions – addition and subtraction – repeated addition leading to multiplication [range 400 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T2-07-02",
+      "templateKey": "money",
+      "type": "numeric",
+      "params": {
+        "max": 400,
+        "change": true
+      },
+      "basis": "Solve money problems involving totals & change [range 400 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T2-07-03",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "×",
+          "÷"
+        ],
+        "max": 400,
+        "factorMax": 10
+      },
+      "basis": "Solve problems in context and explain solutions – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders. – sharing leading to fractions [range 400 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T2-07-03",
+      "templateKey": "fraction-of",
+      "type": "numeric",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4
+        ],
+        "max": 40
+      },
+      "basis": "Solve problems in context and explain solutions – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders. – sharing leading to fractions [wholes up to 40 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T2-07-04",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "×"
+        ],
+        "max": 400,
+        "factorMax": 10
+      },
+      "basis": "Solve problems in context and explain solutions – addition and subtraction – repeated addition leading to multiplication . [range 400 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T2-07-05",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "×",
+          "÷"
+        ],
+        "max": 400,
+        "factorMax": 10
+      },
+      "basis": "Solve problems in context and explain solutions – repeated addition leading to multiplication – sharing leading to fractions [range 400 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T2-07-05",
+      "templateKey": "fraction-of",
+      "type": "numeric",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4
+        ],
+        "max": 40
+      },
+      "basis": "Solve problems in context and explain solutions – repeated addition leading to multiplication – sharing leading to fractions [wholes up to 40 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T2-07-06",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "×",
+          "÷"
+        ],
+        "max": 400,
+        "factorMax": 10
+      },
+      "basis": "Solve problems in context and explain solutions – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders. [range 400 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T2-08-01",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 200,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Addition and subtraction to 200 (+, -, =, □)"
+    },
+    {
+      "objectiveCode": "G3-T2-08-02",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 20
+      },
+      "basis": "Calculations (context-free): Practise number bonds to 20"
+    },
+    {
+      "objectiveCode": "G3-T2-08-03",
+      "templateKey": "times-table",
+      "type": "numeric",
+      "params": {
+        "tables": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "upTo": 10,
+        "divide": false
+      },
+      "basis": "Multiply numbers 1 to 10 by 2, 4, 5, 10, 3 and 5 to 50 (×, □, =)"
+    },
+    {
+      "objectiveCode": "G3-T2-08-04",
+      "templateKey": "times-table",
+      "type": "numeric",
+      "params": {
+        "tables": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "upTo": 5,
+        "divide": true
+      },
+      "basis": "Divide numbers to 50 by 2, 3, 5, 4, 10 (÷, □,=) [answers kept within 50: up to 5 × each table]"
+    },
+    {
+      "objectiveCode": "G3-T2-08-05",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 400,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Addition and subtraction to 400 (+, -, =, □)"
+    },
+    {
+      "objectiveCode": "G3-T2-08-06",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 30
+      },
+      "basis": "Calculations (context-free): Practise number bonds to 30"
+    },
+    {
+      "objectiveCode": "G3-T2-08-07",
+      "templateKey": "times-table",
+      "type": "numeric",
+      "params": {
+        "tables": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "upTo": 5,
+        "divide": true
+      },
+      "basis": "Divide numbers to 50 by 2, 3, 5, 4, 10 (÷,□,=) [answers kept within 50: up to 5 × each table]"
+    },
+    {
+      "objectiveCode": "G3-T2-09-01",
+      "templateKey": "name-fraction",
+      "type": "multiple_choice",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "basis": "Use and name unitary fractions 1/2, 1/4, 1/3, 1/5"
+    },
+    {
+      "objectiveCode": "G3-T2-09-02",
+      "templateKey": "name-fraction",
+      "type": "multiple_choice",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "basis": "Recognise fractions in diagrammatic form [halves to fifths NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T2-09-03",
+      "templateKey": "name-fraction",
+      "type": "multiple_choice",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "basis": "Fractions: Write as 1 half, 1 third, 1 quarter [halves to fifths NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T2-10-01",
+      "templateKey": "name-shape",
+      "type": "multiple_choice",
+      "params": {
+        "shapes": [
+          "triangle",
+          "square",
+          "rectangle",
+          "circle"
+        ]
+      },
+      "basis": "Range of 2D shapes (rectangles, triangles, circles, squares)"
+    },
+    {
+      "objectiveCode": "G3-T2-10-02",
+      "templateKey": "count-sides",
+      "type": "numeric",
+      "params": {
+        "shapes": [
+          "triangle",
+          "square",
+          "rectangle",
+          "circle"
+        ],
+        "ask": [
+          "sides",
+          "corners"
+        ]
+      },
+      "basis": "SPACE AND SHAPE: Features of shapes"
+    },
+    {
+      "objectiveCode": "G3-T2-10-03",
+      "templateKey": "symmetry",
+      "type": "numeric",
+      "params": {
+        "shapes": [
+          "square",
+          "rectangle",
+          "isoscelesTriangle",
+          "equilateralTriangle",
+          "kite"
+        ]
+      },
+      "basis": "SPACE AND SHAPE: Symmetry"
+    },
+    {
+      "objectiveCode": "G3-T2-12-01",
+      "templateKey": "read-clock",
+      "type": "multiple_choice",
+      "params": {
+        "kinds": [
+          "hour",
+          "half"
+        ]
+      },
+      "basis": "Read 12 hr time in hours and half hours. Use analogue clock to tell time."
+    },
+    {
+      "objectiveCode": "G3-T2-13-02",
+      "templateKey": "count-sides",
+      "type": "numeric",
+      "params": {
+        "shapes": [
+          "triangle",
+          "square",
+          "rectangle",
+          "circle"
+        ],
+        "ask": [
+          "sides",
+          "corners"
+        ]
+      },
+      "basis": "Recognise, describe 2d shapes and features"
+    },
+    {
+      "objectiveCode": "G3-T2-13-03",
+      "templateKey": "read-clock",
+      "type": "multiple_choice",
+      "params": {
+        "kinds": [
+          "hour",
+          "half"
+        ]
+      },
+      "basis": "Geometric patterns: Time: Hour, half hour analogue time"
+    },
+    {
+      "objectiveCode": "G3-T2-15-01",
+      "templateKey": "read-pictograph",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value",
+          "difference"
+        ],
+        "per": [
+          1
+        ],
+        "rows": 4
+      },
+      "basis": "DATA HANDLING: Analyse and interpret data"
+    },
+    {
+      "objectiveCode": "G3-T2-15-01",
+      "templateKey": "read-bar-graph",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value",
+          "difference"
+        ],
+        "max": 10,
+        "bars": 4
+      },
+      "basis": "DATA HANDLING: Analyse and interpret data [values up to 10 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T3-01-01",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 500
+      },
+      "basis": "Counting - integrated with number patterns and mental maths: 1s from any number between 0 to 500"
+    },
+    {
+      "objectiveCode": "G3-T3-01-02",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "max": 500
+      },
+      "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-500"
+    },
+    {
+      "objectiveCode": "G3-T3-01-03",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          50,
+          100
+        ],
+        "max": 1000
+      },
+      "basis": "50s, 100s to at least 1000 – use relationship between + and – – emphasise more than, less than – ascending and descending order"
+    },
+    {
+      "objectiveCode": "G3-T3-01-04",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 600
+      },
+      "basis": "Counting - integrated with number patterns and mental maths: 1s from any number between 0 to 600"
+    },
+    {
+      "objectiveCode": "G3-T3-01-05",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "max": 600
+      },
+      "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-600"
+    },
+    {
+      "objectiveCode": "G3-T3-01-06",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 700
+      },
+      "basis": "Counting - integrated with number patterns and mental maths: 1s from any number between 0 to 700"
+    },
+    {
+      "objectiveCode": "G3-T3-01-07",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "max": 700
+      },
+      "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-700"
+    },
+    {
+      "objectiveCode": "G3-T3-02-01",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 700,
+        "count": 4
+      },
+      "basis": "Mental maths: Number range 700: Order a given set of numbers [range 700 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T3-02-02",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 500,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          10
+        ]
+      },
+      "basis": "Compare numbers to 500 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
+    },
+    {
+      "objectiveCode": "G3-T3-02-02",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 500
+      },
+      "basis": "Compare numbers to 500 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
+    },
+    {
+      "objectiveCode": "G3-T3-02-03",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 20,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Rapid recall addition and subtraction facts to 20"
+    },
+    {
+      "objectiveCode": "G3-T3-02-04",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 100,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      "basis": "Add or subtract multiples of 10 from 0-100 [multiples of 10 up to 50 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T3-02-05",
+      "templateKey": "times-table",
+      "type": "numeric",
+      "params": {
+        "tables": [
+          2,
+          10
+        ],
+        "upTo": 10,
+        "divide": true
+      },
+      "basis": "Multiplication and division facts for: – two times table up to 2×10 and 20÷ 2 – ten times table up to 10×10 and 100 ÷ 10"
+    },
+    {
+      "objectiveCode": "G3-T3-02-06",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 600,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          10
+        ]
+      },
+      "basis": "Compare numbers to 600 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
+    },
+    {
+      "objectiveCode": "G3-T3-02-06",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 600
+      },
+      "basis": "Compare numbers to 600 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
+    },
+    {
+      "objectiveCode": "G3-T3-02-07",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 700,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          10
+        ]
+      },
+      "basis": "Compare numbers to 700 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
+    },
+    {
+      "objectiveCode": "G3-T3-02-07",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 700
+      },
+      "basis": "Compare numbers to 700 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
+    },
+    {
+      "objectiveCode": "G3-T3-03-01",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 500
+      },
+      "basis": "Count objects reliably to 700: Count out concrete objects to 500"
+    },
+    {
+      "objectiveCode": "G3-T3-03-02",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 500
+      },
+      "basis": "Estimate, check by counting reliably up to 500"
+    },
+    {
+      "objectiveCode": "G3-T3-03-03",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 700
+      },
+      "basis": "Count objects reliably to 700: Encourage group counting [range 700 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T3-03-04",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 600
+      },
+      "basis": "Count objects reliably to 700: Count out concrete objects to 600"
+    },
+    {
+      "objectiveCode": "G3-T3-03-05",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 600
+      },
+      "basis": "Estimate, check by counting reliably up to 600"
+    },
+    {
+      "objectiveCode": "G3-T3-03-06",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 700
+      },
+      "basis": "Count objects reliably to 700: Count out concrete objects to 700"
+    },
+    {
+      "objectiveCode": "G3-T3-03-07",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 700
+      },
+      "basis": "Estimate, check by counting reliably up to 700"
+    },
+    {
+      "objectiveCode": "G3-T3-04-01",
+      "templateKey": "number-names",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 1000,
+        "direction": [
+          "toNumber"
+        ]
+      },
+      "basis": "Recognise, identify, read number symbols up to 1000"
+    },
+    {
+      "objectiveCode": "G3-T3-04-02",
+      "templateKey": "number-names",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 500,
+        "direction": [
+          "toWords",
+          "toNumber"
+        ]
+      },
+      "basis": "Write number symbols and number names to 500"
+    },
+    {
+      "objectiveCode": "G3-T3-05-01",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 500
+      },
+      "basis": "Describe and compare numbers to 500 – Smaller than, greater than"
+    },
+    {
+      "objectiveCode": "G3-T3-05-02",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 700,
+        "count": 4
+      },
+      "basis": "Describe and order numbers from smallest to greatest and greatest to smallest [range 700 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T3-05-03",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 600
+      },
+      "basis": "Describe and compare numbers to 600 – Smaller than, greater than"
+    },
+    {
+      "objectiveCode": "G3-T3-05-04",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 700
+      },
+      "basis": "Describe and compare numbers to 700 – Smaller than, greater than"
+    },
+    {
+      "objectiveCode": "G3-T3-06-01",
+      "templateKey": "place-value",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 1000
+      },
+      "basis": "Place value: Know what each digit represents [range 1000 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T3-06-02",
+      "templateKey": "expand-number",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 700
+      },
+      "basis": "Decompose two-digit numbers up to 700 into multiples of hundreds, tens and ones up to 700"
+    },
+    {
+      "objectiveCode": "G3-T3-06-03",
+      "templateKey": "place-value",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 700
+      },
+      "basis": "Identify and state the value of each digit [range 700 from the objective before]"
+    },
+    {
+      "objectiveCode": "G3-T3-07-01",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "×",
+          "÷"
+        ],
+        "max": 700,
+        "factorMax": 10
+      },
+      "basis": "Solve problems in context and explain solutions – addition and subtraction – repeated addition leading to multiplication – sharing leading to fractions [range 700 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T3-07-01",
+      "templateKey": "fraction-of",
+      "type": "numeric",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4
+        ],
+        "max": 40
+      },
+      "basis": "Solve problems in context and explain solutions – addition and subtraction – repeated addition leading to multiplication – sharing leading to fractions [wholes up to 40 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T3-07-02",
+      "templateKey": "money",
+      "type": "numeric",
+      "params": {
+        "max": 700,
+        "change": true
+      },
+      "basis": "Solve money problems involving totals & change [range 700 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T3-07-03",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "×",
+          "÷"
+        ],
+        "max": 700,
+        "factorMax": 10
+      },
+      "basis": "Solve problems in context and explain solutions – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders [range 700 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T3-07-04",
+      "templateKey": "fraction-of",
+      "type": "numeric",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "max": 40
+      },
+      "basis": "Solve problems in context up to 700: Sharing leading to fractions [wholes up to 40 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T3-07-05",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "×",
+          "÷"
+        ],
+        "max": 700,
+        "factorMax": 10
+      },
+      "basis": "Solve problems in context and explain solutions – addition and subtraction – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders [range 700 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T3-07-06",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "×"
+        ],
+        "max": 700,
+        "factorMax": 10
+      },
+      "basis": "Solve problems in context and explain solutions to – addition and subtraction – repeated addition leading to multiplication [range 700 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T3-07-07",
+      "templateKey": "money",
+      "type": "numeric",
+      "params": {
+        "max": 700,
+        "change": true
+      },
+      "basis": "Solve money problems involving totals &change [range 700 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T3-08-01",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 500,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Addition and subtraction to 500 (+, -, =, □)"
+    },
+    {
+      "objectiveCode": "G3-T3-08-02",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 30
+      },
+      "basis": "Calculations (context-free): Practise number bonds to 30"
+    },
+    {
+      "objectiveCode": "G3-T3-08-03",
+      "templateKey": "times-table",
+      "type": "numeric",
+      "params": {
+        "tables": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "upTo": 10,
+        "divide": false
+      },
+      "basis": "Multiply numbers 1 to 10 by 2, 4, 5, 10, 3 and 5 to 100 (×, □, =)"
+    },
+    {
+      "objectiveCode": "G3-T3-08-04",
+      "templateKey": "times-table",
+      "type": "numeric",
+      "params": {
+        "tables": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "upTo": 9,
+        "divide": true
+      },
+      "basis": "Divide numbers to 99 by 2, 3, 5, 4, 10 (÷, □, =) [answers kept within 99: up to 9 × each table]"
+    },
+    {
+      "objectiveCode": "G3-T3-08-05",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 800,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Addition and subtraction to 800 (+, -, =, □)"
+    },
+    {
+      "objectiveCode": "G3-T3-09-01",
+      "templateKey": "name-fraction",
+      "type": "multiple_choice",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ]
+      },
+      "basis": "Use, name unitary fractions and non-unitary fractions 1/2, 1/4, 1/3, 1/5, 1/6, 1/8, 3/4, 2/5, 2/4, etc. and note that 2/4 = 1/2 and 4/4 and 3/3 = 1 whole"
+    },
+    {
+      "objectiveCode": "G3-T3-09-01",
+      "templateKey": "equivalent-fraction",
+      "type": "numeric",
+      "params": {
+        "denominators": [
+          2,
+          4
+        ],
+        "maxFactor": 2
+      },
+      "basis": "Use, name unitary fractions and non-unitary fractions 1/2, 1/4, 1/3, 1/5, 1/6, 1/8, 3/4, 2/5, 2/4, etc. and note that 2/4 = 1/2 and 4/4 and 3/3 = 1 whole"
+    },
+    {
+      "objectiveCode": "G3-T3-09-02",
+      "templateKey": "name-fraction",
+      "type": "multiple_choice",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "basis": "Recognise fractions in diagrammatic form [halves to fifths NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T3-10-01",
+      "templateKey": "read-clock",
+      "type": "multiple_choice",
+      "params": {
+        "kinds": [
+          "hour",
+          "half"
+        ]
+      },
+      "basis": "Telling time (dealt with during whole class teaching)"
+    },
+    {
+      "objectiveCode": "G3-T3-10-02",
+      "templateKey": "calendar",
+      "type": "multiple_choice",
+      "params": {
+        "asks": [
+          "daysLater"
+        ]
+      },
+      "basis": "Use calendars to calculate and describe length of time in days or weeks"
+    },
+    {
+      "objectiveCode": "G3-T3-10-02",
+      "templateKey": "time-units",
+      "type": "numeric",
+      "params": {
+        "pairs": [
+          "week-day"
+        ],
+        "maxCount": 4
+      },
+      "basis": "Use calendars to calculate and describe length of time in days or weeks [up to 4 weeks NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T3-14-03",
+      "templateKey": "read-pictograph",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value",
+          "difference"
+        ],
+        "per": [
+          1
+        ],
+        "rows": 4
+      },
+      "basis": "DATA HANDLING: Analyse and interpret data"
+    },
+    {
+      "objectiveCode": "G3-T3-14-03",
+      "templateKey": "read-bar-graph",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value",
+          "difference"
+        ],
+        "max": 10,
+        "bars": 4
+      },
+      "basis": "DATA HANDLING: Analyse and interpret data [values up to 10 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T4-01-01",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 700
+      },
+      "basis": "Counting – integrated with number patterns and mental maths: 1s from any number between 0 to 700"
+    },
+    {
+      "objectiveCode": "G3-T4-01-02",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "max": 700
+      },
+      "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-700 and in"
+    },
+    {
+      "objectiveCode": "G3-T4-01-03",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          20,
+          25,
+          50,
+          100
+        ],
+        "max": 1000
+      },
+      "basis": "20s, 25s, 50s, 100s to at least 1000 – use relationship between + and – – emphasise more than, less than – ascending and descending order"
+    },
+    {
+      "objectiveCode": "G3-T4-01-04",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 800
+      },
+      "basis": "Counting – integrated with number patterns and mental maths: 1s from any number between 0 to 800"
+    },
+    {
+      "objectiveCode": "G3-T4-01-05",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "max": 800
+      },
+      "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-800 and in"
+    },
+    {
+      "objectiveCode": "G3-T4-01-06",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 900
+      },
+      "basis": "Counting – integrated with number patterns and mental maths: 1s from any number between 0 to 900"
+    },
+    {
+      "objectiveCode": "G3-T4-01-07",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "max": 900
+      },
+      "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-900 and in"
+    },
+    {
+      "objectiveCode": "G3-T4-01-08",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 1000
+      },
+      "basis": "Counting – integrated with number patterns and mental maths: 1s from any number between 0 to 1000"
+    },
+    {
+      "objectiveCode": "G3-T4-01-09",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "max": 1000
+      },
+      "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-1000"
+    },
+    {
+      "objectiveCode": "G3-T4-02-01",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 750,
+        "count": 4
+      },
+      "basis": "Mental maths: number range 750: Order a given set of numbers [range 750 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T4-02-02",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 750,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          10
+        ]
+      },
+      "basis": "Compare numbers to 750 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and – – use relationship between × and ÷"
+    },
+    {
+      "objectiveCode": "G3-T4-02-02",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 750
+      },
+      "basis": "Compare numbers to 750 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and – – use relationship between × and ÷"
+    },
+    {
+      "objectiveCode": "G3-T4-02-03",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 30,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Rapid recall addition and subtraction facts to 30"
+    },
+    {
+      "objectiveCode": "G3-T4-02-04",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 100,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      "basis": "Add or subtract multiples of 10 from 0-100 [multiples of 10 up to 50 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T4-02-05",
+      "templateKey": "times-table",
+      "type": "numeric",
+      "params": {
+        "tables": [
+          2,
+          10
+        ],
+        "upTo": 10,
+        "divide": true
+      },
+      "basis": "Multiplication and division facts for: – two times table up to 2×10 and 20÷ 2 – ten times table up to 10×10 and 100 ÷ 10"
+    },
+    {
+      "objectiveCode": "G3-T4-02-06",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 800,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          10
+        ]
+      },
+      "basis": "Compare numbers to 800 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and – – use relationship between × and ÷"
+    },
+    {
+      "objectiveCode": "G3-T4-02-06",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 800
+      },
+      "basis": "Compare numbers to 800 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and – – use relationship between × and ÷"
+    },
+    {
+      "objectiveCode": "G3-T4-02-07",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 900,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          10
+        ]
+      },
+      "basis": "Compare numbers to 900 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and – – use relationship between × and ÷"
+    },
+    {
+      "objectiveCode": "G3-T4-02-07",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 900
+      },
+      "basis": "Compare numbers to 900 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and – – use relationship between × and ÷"
+    },
+    {
+      "objectiveCode": "G3-T4-02-08",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 1000,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          10
+        ]
+      },
+      "basis": "Compare numbers to 1000 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and – – use relationship between × and ÷"
+    },
+    {
+      "objectiveCode": "G3-T4-02-08",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 1000
+      },
+      "basis": "Compare numbers to 1000 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and – – use relationship between × and ÷"
+    },
+    {
+      "objectiveCode": "G3-T4-03-01",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 700
+      },
+      "basis": "Count objects reliably to 1000: Count out concrete objects to 700"
+    },
+    {
+      "objectiveCode": "G3-T4-03-02",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 700
+      },
+      "basis": "Estimate, check by counting reliably up to 700"
+    },
+    {
+      "objectiveCode": "G3-T4-03-03",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 1000
+      },
+      "basis": "Count objects reliably to 1000: Encourage group counting [range 1000 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T4-03-04",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 800
+      },
+      "basis": "Count objects reliably to 1000: Count out concrete objects to 800"
+    },
+    {
+      "objectiveCode": "G3-T4-03-05",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 800
+      },
+      "basis": "Estimate, check by counting reliably up to 800"
+    },
+    {
+      "objectiveCode": "G3-T4-03-06",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 900
+      },
+      "basis": "Count objects reliably to 1000: Count out concrete objects to 900"
+    },
+    {
+      "objectiveCode": "G3-T4-03-07",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 900
+      },
+      "basis": "Estimate, check by counting reliably up to 900"
+    },
+    {
+      "objectiveCode": "G3-T4-03-08",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 1000
+      },
+      "basis": "Count objects reliably to 1000: Count out concrete objects to 1000"
+    },
+    {
+      "objectiveCode": "G3-T4-03-09",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 1000
+      },
+      "basis": "Estimate, check by counting reliably up to 1000"
+    },
+    {
+      "objectiveCode": "G3-T4-04-01",
+      "templateKey": "number-names",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 1000,
+        "direction": [
+          "toNumber"
+        ]
+      },
+      "basis": "Recognise, identify, read number symbols up to 1000"
+    },
+    {
+      "objectiveCode": "G3-T4-04-02",
+      "templateKey": "number-names",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 1000,
+        "direction": [
+          "toWords",
+          "toNumber"
+        ]
+      },
+      "basis": "Write number symbols and number names to 0-1000"
+    },
+    {
+      "objectiveCode": "G3-T4-05-01",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 700
+      },
+      "basis": "Describe and compare numbers to 700 – smaller than, greater than"
+    },
+    {
+      "objectiveCode": "G3-T4-05-02",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 999,
+        "count": 4
+      },
+      "basis": "Describe and order numbers from smallest to greatest and greatest to smallest [range 999 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T4-05-03",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 800
+      },
+      "basis": "Describe and compare numbers to 800 – smaller than, greater than"
+    },
+    {
+      "objectiveCode": "G3-T4-05-04",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 900
+      },
+      "basis": "Describe and compare numbers to 900 – smaller than, greater than"
+    },
+    {
+      "objectiveCode": "G3-T4-05-05",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 999,
+        "count": 4
+      },
+      "basis": "Describe and order numbers from smallest greatest and greatest to smallest [range 999 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T4-05-06",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 999
+      },
+      "basis": "Describe and compare numbers to 999 – smaller than, greater than"
+    },
+    {
+      "objectiveCode": "G3-T4-06-01",
+      "templateKey": "place-value",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 1000
+      },
+      "basis": "Place value: Know what each digit represents [range 1000 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T4-06-02",
+      "templateKey": "expand-number",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 700
+      },
+      "basis": "Decompose two-digit numbers up to 700 into multiples of hundreds, tens and ones up to 700"
+    },
+    {
+      "objectiveCode": "G3-T4-06-03",
+      "templateKey": "place-value",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 700
+      },
+      "basis": "Identify and state the value of each digit [range 700 from the objective before]"
+    },
+    {
+      "objectiveCode": "G3-T4-06-04",
+      "templateKey": "expand-number",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 900
+      },
+      "basis": "Decompose two-digit numbers up to 900 into multiples of hundreds, tens and ones up to 900"
+    },
+    {
+      "objectiveCode": "G3-T4-06-05",
+      "templateKey": "expand-number",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 999
+      },
+      "basis": "Decompose two-digit numbers up to 999 into multiples of hundreds, tens and ones up to 999"
+    },
+    {
+      "objectiveCode": "G3-T4-07-01",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "×",
+          "÷"
+        ],
+        "max": 999,
+        "factorMax": 10
+      },
+      "basis": "Solve problems in context and explain solutions – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders. – sharing leading to fractions [range 999 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T4-07-01",
+      "templateKey": "fraction-of",
+      "type": "numeric",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4
+        ],
+        "max": 40
+      },
+      "basis": "Solve problems in context and explain solutions – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders. – sharing leading to fractions [wholes up to 40 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T4-07-02",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "×",
+          "÷"
+        ],
+        "max": 999,
+        "factorMax": 10
+      },
+      "basis": "Solve problems in context and explain solutions – addition and subtraction with 3 -digit numbers – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders. [range 999 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T4-07-03",
+      "templateKey": "money",
+      "type": "numeric",
+      "params": {
+        "max": 999,
+        "change": true
+      },
+      "basis": "Solve money problems involving totals & change [range 999 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T4-07-04",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "÷"
+        ],
+        "max": 999,
+        "factorMax": 10
+      },
+      "basis": "Solve problems in context and explain solutions – sharing leading to fractions [range 999 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T4-07-04",
+      "templateKey": "fraction-of",
+      "type": "numeric",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4
+        ],
+        "max": 40
+      },
+      "basis": "Solve problems in context and explain solutions – sharing leading to fractions [wholes up to 40 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T4-07-05",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "÷"
+        ],
+        "max": 999,
+        "factorMax": 10
+      },
+      "basis": "Solve problems in context and explain solutions – equal grouping and sharing leading to division that may include remainders. [range 999 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T4-07-06",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−"
+        ],
+        "max": 999
+      },
+      "basis": "Solve problems in context and explain solutions [range 999 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G3-T4-08-01",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 30
+      },
+      "basis": "Calculations (context-free): Practise number bonds to 30"
+    },
+    {
+      "objectiveCode": "G3-T4-08-02",
+      "templateKey": "times-table",
+      "type": "numeric",
+      "params": {
+        "tables": [
+          2,
+          5
+        ],
+        "upTo": 10,
+        "divide": false
+      },
+      "basis": "Multiply 1-10 by 2 and 5 to 100 (×, □, =)"
+    },
+    {
+      "objectiveCode": "G3-T4-08-03",
+      "templateKey": "times-table",
+      "type": "numeric",
+      "params": {
+        "tables": [
+          2,
+          5,
+          10
+        ],
+        "upTo": 9,
+        "divide": true
+      },
+      "basis": "Divide numbers to 99 by 2, 5, 10 (÷, □, =) [answers kept within 99: up to 9 × each table]"
+    },
+    {
+      "objectiveCode": "G3-T4-08-04",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 900,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Addition and subtraction to 900 (+, -, =, □)"
+    },
+    {
+      "objectiveCode": "G3-T4-08-05",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 999,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Addition and subtraction to 999 (+, -, =, □)"
+    },
+    {
+      "objectiveCode": "G3-T4-09-01",
+      "templateKey": "name-fraction",
+      "type": "multiple_choice",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ]
+      },
+      "basis": "Use, name unitary fractions and non-unitary fractions 1/2, 1/4, 1/3, 1/5, 1/6, 1/8, 3/4, 2/5, 2/4, etc. and note that 2/4 = 1/2 and 4/4 and 3/3 = 1 whole"
+    },
+    {
+      "objectiveCode": "G3-T4-09-01",
+      "templateKey": "equivalent-fraction",
+      "type": "numeric",
+      "params": {
+        "denominators": [
+          2,
+          4
+        ],
+        "maxFactor": 2
+      },
+      "basis": "Use, name unitary fractions and non-unitary fractions 1/2, 1/4, 1/3, 1/5, 1/6, 1/8, 3/4, 2/5, 2/4, etc. and note that 2/4 = 1/2 and 4/4 and 3/3 = 1 whole"
+    },
+    {
+      "objectiveCode": "G3-T4-09-02",
+      "templateKey": "name-fraction",
+      "type": "multiple_choice",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "basis": "Recognise fractions in diagrammatic form [halves to fifths NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T4-10-01",
+      "templateKey": "calendar",
+      "type": "multiple_choice",
+      "params": {
+        "asks": [
+          "dayAfter",
+          "dayBefore",
+          "monthAfter",
+          "monthBefore"
+        ]
+      },
+      "basis": "Read dates on calendars, place birthdays on calendars"
+    },
+    {
+      "objectiveCode": "G3-T4-10-02",
+      "templateKey": "read-clock",
+      "type": "multiple_choice",
+      "params": {
+        "kinds": [
+          "hour",
+          "half",
+          "quarter",
+          "five"
+        ]
+      },
+      "basis": "Tell 12-hour time in hours, half hours and quarter hours, minutes on analogue clocks, length of time"
+    },
+    {
+      "objectiveCode": "G3-T4-10-03",
+      "templateKey": "calendar",
+      "type": "multiple_choice",
+      "params": {
+        "asks": [
+          "daysLater"
+        ]
+      },
+      "basis": "Use calendars to calculate the length of time in days and weeks, convert between days and weeks, convert between weeks and months"
+    },
+    {
+      "objectiveCode": "G3-T4-10-03",
+      "templateKey": "time-units",
+      "type": "numeric",
+      "params": {
+        "pairs": [
+          "week-day"
+        ],
+        "maxCount": 4
+      },
+      "basis": "Use calendars to calculate the length of time in days and weeks, convert between days and weeks, convert between weeks and months [up to 4 weeks NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T4-13-01",
+      "templateKey": "read-pictograph",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value",
+          "difference"
+        ],
+        "per": [
+          1
+        ],
+        "rows": 4
+      },
+      "basis": "Analyse data from representations provided"
+    },
+    {
+      "objectiveCode": "G3-T4-13-01",
+      "templateKey": "read-bar-graph",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value",
+          "difference"
+        ],
+        "max": 10,
+        "bars": 4
+      },
+      "basis": "Analyse data from representations provided [values up to 10 NOT FROM ATP]"
+    }
+  ],
+  "activities": [
+    {
+      "objectiveCode": "G3-T1-11-01",
+      "why": "Making, drawing or packing out with real things; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G3-T1-11-03",
+      "why": "Making, drawing or packing out with real things; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G3-T1-12-01",
+      "why": "Measured with real things (hands, string, cups, a balance); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G3-T1-12-02",
+      "why": "Measured with real things (hands, string, cups, a balance); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G3-T1-12-04",
+      "why": "Measured with real things (hands, string, cups, a balance); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G3-T1-12-05",
+      "why": "Measured with real things (hands, string, cups, a balance); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G3-T1-13-01",
+      "why": "Collecting, sorting and drawing real things at home; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G3-T1-13-02",
+      "why": "Collecting, sorting and drawing real things at home; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G3-T1-15-02",
+      "why": "Measured with real things (hands, string, cups, a balance); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G3-T2-11-01",
+      "why": "Measured with real things (hands, string, cups, a balance); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G3-T2-11-02",
+      "why": "Measured with real things (hands, string, cups, a balance); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G3-T2-11-03",
+      "why": "Measured with real things (hands, string, cups, a balance); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G3-T2-14-01",
+      "why": "Collecting, sorting and drawing real things at home; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G3-T2-14-02",
+      "why": "Collecting, sorting and drawing real things at home; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G3-T3-11-01",
+      "why": "Following and giving directions by moving around; done at home, not marked."
+    },
+    {
+      "objectiveCode": "G3-T3-11-02",
+      "why": "Following and giving directions by moving around; done at home, not marked."
+    },
+    {
+      "objectiveCode": "G3-T3-13-01",
+      "why": "Measured with real things (hands, string, cups, a balance); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G3-T3-13-02",
+      "why": "Measured with real things (hands, string, cups, a balance); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G3-T3-13-03",
+      "why": "Measured with real things (hands, string, cups, a balance); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G3-T3-14-01",
+      "why": "Collecting, sorting and drawing real things at home; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G3-T3-14-02",
+      "why": "Collecting, sorting and drawing real things at home; a 'try this at home' card."
+    }
+  ],
+  "later": [
+    {
+      "objectiveCode": "G3-T1-11-02",
+      "why": "Copying and extending repeating shape patterns needs its own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G3-T2-12-02",
+      "why": "Lengths of time in hours on a 12-hour clock need their own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G3-T2-13-01",
+      "why": "Copying and extending repeating shape patterns needs its own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G3-T3-12-01",
+      "why": "Lengths of time in hours on a 12-hour clock need their own question kind (still to build)."
+    }
+  ]
+}

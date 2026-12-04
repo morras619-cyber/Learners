@@ -78,7 +78,10 @@ export const TOPIC_MAPS = [
 ];
 /** Official names in other languages (loaded after the topic maps they belong to). */
 export const NAME_FILES = ["data/curriculum/grade4_maths_afrikaans_names.xlsx"];
-const QUESTION_TEMPLATE_FILES = ["data/curriculum/grade4_maths_question_templates.json"];
+/** Maths question links for every grade (which question kinds practise which objective). */
+const QUESTION_TEMPLATE_FILES = [1, 2, 3, 4, 5, 6, 7].map(
+  (g) => `data/curriculum/grade${g}_maths_question_templates.json`,
+);
 /** Check-up content: skills, misconceptions, question kinds and lessons (all draft). */
 export const DIAGNOSTIC_FILES = ["data/diagnostics/grade6_fractions.json"];
 export const ACTIVE_VERSION = "2026 ATP";
@@ -93,7 +96,7 @@ export const DEMO_CHILDREN = [
   { nickname: "Kabelo", gradeNumber: 2, avatarKey: "giraffe", pin: "2468", language: "en" },
   // Learns in Afrikaans, to try the Afrikaans screens.
   { nickname: "Anri", gradeNumber: 4, avatarKey: "zebra", pin: "1357", language: "af" },
-  // Grade 6, to see a grade that has topics but no practice questions yet.
+  // Grade 6, whose demo check-up report has enough evidence to show.
   { nickname: "Thabo", gradeNumber: 6, avatarKey: "rhino", pin: "3579", language: "en" },
 ] as const;
 export const DEMO_DOCUMENT_VERSION = "demo-placeholder-not-a-real-notice";

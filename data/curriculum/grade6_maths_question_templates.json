@@ -1,0 +1,1474 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "note": "Draft. Links ATP objectives to question templates. Number ranges follow each objective's wording (quoted in 'basis'). Where the ATP gives no range, the choice is marked 'NOT FROM ATP' for a teacher to confirm. 'activities' are done away from the screen (try-this-at-home cards); 'later' still needs a question kind or hand-written questions.",
+  "questions": [
+    {
+      "objectiveCode": "G6-T1-01-01",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 1000000,
+        "max": 999999999,
+        "count": 4
+      },
+      "basis": "Order, compare and represent numbers up to at least 9-digit numbers"
+    },
+    {
+      "objectiveCode": "G6-T1-01-01",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 1000000,
+        "max": 999999999
+      },
+      "basis": "Order, compare and represent numbers up to at least 9-digit numbers"
+    },
+    {
+      "objectiveCode": "G6-T1-01-02",
+      "templateKey": "prime-composite",
+      "type": "multiple_choice",
+      "params": {
+        "max": 100
+      },
+      "basis": "WHOLE NUMBERS: Represent prime numbers to at least 100"
+    },
+    {
+      "objectiveCode": "G6-T1-01-03",
+      "templateKey": "expand-number",
+      "type": "numeric",
+      "params": {
+        "min": 1000000,
+        "max": 9999999
+      },
+      "basis": "Recognize the place value of digits in whole numbers to at least 9-digit numbers [7 digits (the most the number pad takes) NOT FROM ATP; 9 digits still to come]"
+    },
+    {
+      "objectiveCode": "G6-T1-01-04",
+      "templateKey": "round-off",
+      "type": "numeric",
+      "params": {
+        "to": [
+          10,
+          100,
+          1000
+        ],
+        "min": 1000,
+        "max": 999999
+      },
+      "basis": "Round off to the nearest 5, 10, 100 and 1 000 [rounding to 5 still to come]"
+    },
+    {
+      "objectiveCode": "G6-T1-02-01",
+      "templateKey": "add",
+      "type": "numeric",
+      "params": {
+        "min": 10000,
+        "max": 999999
+      },
+      "basis": "Addition and subtraction of whole numbers with at least 5-digit and 6-digit numbers"
+    },
+    {
+      "objectiveCode": "G6-T1-02-01",
+      "templateKey": "subtract",
+      "type": "numeric",
+      "params": {
+        "min": 10000,
+        "max": 999999
+      },
+      "basis": "Addition and subtraction of whole numbers with at least 5-digit and 6-digit numbers"
+    },
+    {
+      "objectiveCode": "G6-T1-02-02",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 999999,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Use any two of the range of techniques to perform and check written and mental calculations with whole numbers including: – Estimation – Adding, subtracting in columns – Building up and breaking down numbers – Rounding off and compensating – Using a number line – Using addition and subtraction as inverse operations – Using a calculator"
+    },
+    {
+      "objectiveCode": "G6-T1-02-03",
+      "templateKey": "number-properties",
+      "type": "multiple_choice",
+      "params": {
+        "laws": [
+          "commutative",
+          "associative",
+          "distributive"
+        ],
+        "max": 999
+      },
+      "basis": "Recognise and use the commutative, associative, distributive properties of whole numbers [numbers up to 999 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T1-02-04",
+      "templateKey": "add-zero",
+      "type": "numeric",
+      "params": {
+        "max": 999999
+      },
+      "basis": "WHOLE NUMBERS: Addition and subtraction: 0 in terms of its additive property"
+    },
+    {
+      "objectiveCode": "G6-T1-02-05",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−"
+        ],
+        "max": 999999,
+        "money": true
+      },
+      "basis": "Solve problems involving whole numbers, including: – Financial contexts – Measurement contexts"
+    },
+    {
+      "objectiveCode": "G6-T1-02-05",
+      "templateKey": "measure-story",
+      "type": "numeric",
+      "params": {
+        "kinds": [
+          "length",
+          "mass",
+          "capacity"
+        ],
+        "ops": [
+          "+",
+          "−"
+        ],
+        "max": 99999
+      },
+      "basis": "Solve problems involving whole numbers, including: – Financial contexts – Measurement contexts"
+    },
+    {
+      "objectiveCode": "G6-T1-03-01",
+      "templateKey": "multiply",
+      "type": "numeric",
+      "params": {
+        "a": {
+          "min": 1000,
+          "max": 9999
+        },
+        "b": {
+          "min": 100,
+          "max": 999
+        }
+      },
+      "basis": "Multiplication of at least whole 4-digit by 3-digit numbers"
+    },
+    {
+      "objectiveCode": "G6-T1-03-02",
+      "templateKey": "order-of-operations",
+      "type": "numeric",
+      "params": {
+        "max": 100,
+        "brackets": true
+      },
+      "basis": "Multiple operations on whole numbers with or without brackets [numbers up to 100 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T1-03-03",
+      "templateKey": "multiply",
+      "type": "numeric",
+      "params": {
+        "a": {
+          "min": 100,
+          "max": 999
+        },
+        "b": {
+          "min": 10,
+          "max": 99
+        }
+      },
+      "basis": "Use any two of the range of techniques to perform and check written and mental calculations with whole numbers including: – Estimation – Multiplying in columns – Building up and breaking down numbers – Doubling and halving – Using multiplication and division as inverse operations – Using a calculator [3-digit × 2-digit for practice NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T1-03-04",
+      "templateKey": "multiple-of",
+      "type": "multiple_choice",
+      "params": {
+        "divisor": {
+          "min": 10,
+          "max": 99
+        },
+        "max": 1000
+      },
+      "basis": "Multiples of 2-digit and 3-digit numbers"
+    },
+    {
+      "objectiveCode": "G6-T1-03-05",
+      "templateKey": "factor-of",
+      "type": "multiple_choice",
+      "params": {
+        "min": 10,
+        "max": 999
+      },
+      "basis": "Factors of 2-digit and 3-digit whole numbers"
+    },
+    {
+      "objectiveCode": "G6-T1-03-06",
+      "templateKey": "prime-factors",
+      "type": "multiple_choice",
+      "params": {
+        "max": 100
+      },
+      "basis": "Prime factors of numbers to at least 100"
+    },
+    {
+      "objectiveCode": "G6-T1-03-07",
+      "templateKey": "number-properties",
+      "type": "multiple_choice",
+      "params": {
+        "laws": [
+          "commutative",
+          "associative",
+          "distributive"
+        ],
+        "max": 999
+      },
+      "basis": "Recognise and use the commutative, associative, distributive properties of whole numbers [numbers up to 999 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T1-03-08",
+      "templateKey": "number-properties",
+      "type": "multiple_choice",
+      "params": {
+        "laws": [
+          "one"
+        ],
+        "max": 999
+      },
+      "basis": "1 in terms of its multiplicative property"
+    },
+    {
+      "objectiveCode": "G6-T1-03-09",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "×",
+          "÷"
+        ],
+        "max": 99999,
+        "factorMax": 100,
+        "money": true
+      },
+      "basis": "Solve problems involving whole numbers, including: – Financial contexts – Measurement contexts – Comparing two or more quantities of the same kind (ratio) – Comparing two quantities of different kinds (rate)"
+    },
+    {
+      "objectiveCode": "G6-T1-03-09",
+      "templateKey": "ratio-rate",
+      "type": "numeric",
+      "params": {
+        "kinds": [
+          "share",
+          "rate"
+        ],
+        "max": 500
+      },
+      "basis": "Solve problems involving whole numbers, including: – Financial contexts – Measurement contexts – Comparing two or more quantities of the same kind (ratio) – Comparing two quantities of different kinds (rate) [amounts up to R500 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T1-05-01",
+      "templateKey": "divide",
+      "type": "numeric",
+      "params": {
+        "dividend": {
+          "min": 1000,
+          "max": 9999
+        },
+        "divisor": {
+          "min": 100,
+          "max": 999
+        }
+      },
+      "basis": "Division of at least whole 4-digit by 3-digit numbers"
+    },
+    {
+      "objectiveCode": "G6-T1-05-02",
+      "templateKey": "order-of-operations",
+      "type": "numeric",
+      "params": {
+        "max": 50,
+        "brackets": true
+      },
+      "basis": "Multiple operations on whole numbers with or without brackets [numbers up to 50 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T1-05-03",
+      "templateKey": "divide-remainder",
+      "type": "multiple_choice",
+      "params": {
+        "dividend": {
+          "min": 1000,
+          "max": 9999
+        },
+        "divisors": [
+          12,
+          15,
+          20,
+          25,
+          50,
+          100
+        ]
+      },
+      "basis": "Use any two of the range of techniques to perform and check written and mental calculations with whole numbers including: – Estimation – Long division – Building up and breaking down numbers – Using multiplication and division as inverse operations – Using a calculator [divisors NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T1-05-04",
+      "templateKey": "number-properties",
+      "type": "multiple_choice",
+      "params": {
+        "laws": [
+          "distributive"
+        ],
+        "max": 999
+      },
+      "basis": "Recognise and use the distributive property of whole numbers"
+    },
+    {
+      "objectiveCode": "G6-T1-05-05",
+      "templateKey": "number-properties",
+      "type": "multiple_choice",
+      "params": {
+        "laws": [
+          "one"
+        ],
+        "max": 9999
+      },
+      "basis": "1 in terms of its multiplicative property"
+    },
+    {
+      "objectiveCode": "G6-T1-05-06",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "×",
+          "÷"
+        ],
+        "max": 99999,
+        "factorMax": 100,
+        "money": true
+      },
+      "basis": "Solve problems involving whole numbers, including: – Financial contexts – Measurement contexts – Comparing two or more quantities of the same kind (ratio) – Comparing two quantities of different kinds (rate) – Grouping and equal sharing with remainders"
+    },
+    {
+      "objectiveCode": "G6-T2-02-01",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "×",
+          "÷"
+        ],
+        "max": 9999,
+        "factorMax": 20
+      },
+      "basis": "Write number sentences to describe problem situations"
+    },
+    {
+      "objectiveCode": "G6-T2-02-02",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "×",
+          "÷"
+        ],
+        "max": 1000
+      },
+      "basis": "Solve and complete number sentences by: – Inspection – Trial and improvement [numbers up to 1 000 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T2-02-03",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "×",
+          "÷"
+        ],
+        "max": 1000
+      },
+      "basis": "NUMBER SENTENCES: Check solutions by substitution [numbers up to 1 000 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T2-03-01",
+      "templateKey": "number-pattern",
+      "type": "numeric",
+      "params": {
+        "kinds": [
+          "difference",
+          "ratio"
+        ],
+        "max": 10000
+      },
+      "basis": "Investigate and extend numeric patterns looking for relationships or rules of patterns: – Sequences not limited to a constant difference or ratio – Of learner’s own creation – Represented in tables [numbers up to 10000 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T2-03-03",
+      "templateKey": "flow-diagram",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "×"
+        ],
+        "max": 100,
+        "twoSteps": true
+      },
+      "basis": "Determine input values, output values and rules for the patterns and relationships using: – flow diagrams – tables [numbers up to 100 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T2-03-03",
+      "templateKey": "table-rule",
+      "type": "numeric",
+      "params": {
+        "maxMultiplier": 10,
+        "withAdd": true,
+        "farTerm": false
+      },
+      "basis": "Determine input values, output values and rules for the patterns and relationships using: – flow diagrams – tables [rule a × input + b NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T2-03-04",
+      "templateKey": "table-rule",
+      "type": "numeric",
+      "params": {
+        "maxMultiplier": 10,
+        "withAdd": true,
+        "farTerm": true
+      },
+      "basis": "Determine equivalence of different descriptions of the same relationship or rule presented: – Verbally – In a flow diagram – In a table – By a number sentence [far input (10, 12, 15, 20) NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T2-04-01",
+      "templateKey": "geometric-pattern",
+      "type": "numeric",
+      "params": {
+        "patterns": [
+          "squares",
+          "triangles",
+          "dotSquares"
+        ],
+        "maxStage": 20
+      },
+      "basis": "Investigate and extend geometric patterns looking for relationships or rules of patterns: – Represented in physical or diagram form – Sequences not limited to a constant difference or ratio – Of learner’s own creation [stage up to 20 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T2-04-03",
+      "templateKey": "flow-diagram",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "×"
+        ],
+        "max": 100,
+        "twoSteps": false
+      },
+      "basis": "Determine input values, output values and rules for the patterns and relationships using: – Flow diagrams – Tables [numbers up to 100 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T2-04-04",
+      "templateKey": "table-rule",
+      "type": "numeric",
+      "params": {
+        "maxMultiplier": 10,
+        "withAdd": false,
+        "farTerm": false
+      },
+      "basis": "Determine equivalence of different descriptions of the same relationship or rule presented: – Verbally – In a flow diagram – In a table – By a number sentence [rule a × input NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T2-05-01",
+      "templateKey": "compare-fractions",
+      "type": "multiple_choice",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          100
+        ],
+        "mode": [
+          "same",
+          "unit",
+          "any"
+        ]
+      },
+      "basis": "Compare and order common fractions, including specifically tenths and hundredths"
+    },
+    {
+      "objectiveCode": "G6-T2-05-02",
+      "templateKey": "add-subtract-fractions",
+      "type": "multiple_choice",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "mode": "related",
+        "ops": [
+          "+",
+          "−"
+        ],
+        "mixed": false
+      },
+      "basis": "Addition and subtraction of common fractions in which one denominator is a multiple of another"
+    },
+    {
+      "objectiveCode": "G6-T2-05-03",
+      "templateKey": "add-subtract-fractions",
+      "type": "multiple_choice",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "mode": "related",
+        "ops": [
+          "+",
+          "−"
+        ],
+        "mixed": true
+      },
+      "basis": "Addition and subtraction of mixed numbers"
+    },
+    {
+      "objectiveCode": "G6-T2-05-04",
+      "templateKey": "fraction-of",
+      "type": "numeric",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "max": 240
+      },
+      "basis": "COMMON FRACTIONS: Fractions of whole numbers [wholes up to 240 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T2-05-05",
+      "templateKey": "fraction-of",
+      "type": "numeric",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          8,
+          10
+        ],
+        "max": 200
+      },
+      "basis": "Solve problems in contexts involving common fractions, including grouping and sharing [wholes up to 200 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T2-05-06",
+      "templateKey": "percent-of",
+      "type": "numeric",
+      "params": {
+        "percents": [
+          10,
+          20,
+          25,
+          50,
+          75
+        ],
+        "max": 1000,
+        "change": false
+      },
+      "basis": "COMMON FRACTIONS: Find percentages of whole numbers [these percentages NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T2-05-07",
+      "templateKey": "equivalent-fraction",
+      "type": "numeric",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "maxFactor": 10
+      },
+      "basis": "Recognise and use equivalent forms of common fractions with 1-digit or 2-digit denominators (fractions in which one denominator is a multiple of another)"
+    },
+    {
+      "objectiveCode": "G6-T2-05-07",
+      "templateKey": "simplify-fraction",
+      "type": "multiple_choice",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "maxFactor": 8
+      },
+      "basis": "Recognise and use equivalent forms of common fractions with 1-digit or 2-digit denominators (fractions in which one denominator is a multiple of another)"
+    },
+    {
+      "objectiveCode": "G6-T2-05-08",
+      "templateKey": "fraction-decimal-percent",
+      "type": "multiple_choice",
+      "params": {
+        "pairs": [
+          "fp",
+          "pf"
+        ],
+        "denominators": [
+          2,
+          4,
+          5,
+          10,
+          20,
+          25,
+          50,
+          100
+        ]
+      },
+      "basis": "Recognise equivalence between common fraction and percentage forms of the same number"
+    },
+    {
+      "objectiveCode": "G6-T2-06-02",
+      "templateKey": "decimal-compare",
+      "type": "multiple_choice",
+      "params": {
+        "places": 2,
+        "maxWhole": 99
+      },
+      "basis": "Compare and order decimal fractions to at least two decimal places"
+    },
+    {
+      "objectiveCode": "G6-T2-06-03",
+      "templateKey": "decimal-place-value",
+      "type": "multiple_choice",
+      "params": {
+        "places": 2,
+        "maxWhole": 99
+      },
+      "basis": "Place value of digits to at least two decimal places"
+    },
+    {
+      "objectiveCode": "G6-T2-06-04",
+      "templateKey": "decimal-calc",
+      "type": "multiple_choice",
+      "params": {
+        "ops": [
+          "+",
+          "−"
+        ],
+        "places": 2,
+        "maxWhole": 100
+      },
+      "basis": "Addition and subtraction of decimal fractions of at least two decimal places"
+    },
+    {
+      "objectiveCode": "G6-T2-06-05",
+      "templateKey": "decimal-calc",
+      "type": "multiple_choice",
+      "params": {
+        "ops": [
+          "×10"
+        ],
+        "places": 2,
+        "maxWhole": 100,
+        "powers": [
+          10,
+          100
+        ]
+      },
+      "basis": "Multiply decimal fractions by 10 and 100"
+    },
+    {
+      "objectiveCode": "G6-T2-06-06",
+      "templateKey": "decimal-calc",
+      "type": "multiple_choice",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "×10"
+        ],
+        "places": 2,
+        "maxWhole": 50,
+        "powers": [
+          10,
+          100
+        ]
+      },
+      "basis": "Solve problems in context involving decimal fractions"
+    },
+    {
+      "objectiveCode": "G6-T2-06-07",
+      "templateKey": "fraction-decimal-percent",
+      "type": "multiple_choice",
+      "params": {
+        "pairs": [
+          "fd",
+          "df"
+        ],
+        "denominators": [
+          2,
+          4,
+          5,
+          10,
+          20,
+          25,
+          50,
+          100
+        ]
+      },
+      "basis": "Recognise equivalence between common fraction and decimal fraction forms of the same number"
+    },
+    {
+      "objectiveCode": "G6-T2-06-08",
+      "templateKey": "fraction-decimal-percent",
+      "type": "multiple_choice",
+      "params": {
+        "pairs": [
+          "fd",
+          "df",
+          "fp",
+          "pf",
+          "dp",
+          "pd"
+        ],
+        "denominators": [
+          2,
+          4,
+          5,
+          10,
+          20,
+          25,
+          50,
+          100
+        ]
+      },
+      "basis": "Recognise equivalence between common fraction, decimal fraction and percentage forms of the same number"
+    },
+    {
+      "objectiveCode": "G6-T3-02-02",
+      "templateKey": "compare-measures",
+      "type": "multiple_choice",
+      "params": {
+        "pairs": [
+          "cm-mm",
+          "m-cm",
+          "km-m"
+        ],
+        "maxBig": 20
+      },
+      "basis": "Record, compare and order lengths of shapes and objects in millimetres (mm), centimetres (cm), metres (m), kilometres (km) [amounts up to 20 big units NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T3-02-03",
+      "templateKey": "measure-story",
+      "type": "numeric",
+      "params": {
+        "kinds": [
+          "length"
+        ],
+        "ops": [
+          "+",
+          "−",
+          "×",
+          "÷"
+        ],
+        "max": 1000
+      },
+      "basis": "Solve problems in contexts involving length [numbers up to 1 000 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T3-02-04",
+      "templateKey": "convert-units",
+      "type": "numeric",
+      "params": {
+        "pairs": [
+          "cm-mm",
+          "m-cm",
+          "km-m"
+        ],
+        "maxBig": 20,
+        "bothWays": true
+      },
+      "basis": "Convert between millimetres (mm), centimetres (cm), metres (m) and kilometres (km) [up to 20 big units NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T3-02-05",
+      "templateKey": "convert-decimal-units",
+      "type": "multiple_choice",
+      "params": {
+        "pairs": [
+          "cm-mm",
+          "m-cm"
+        ],
+        "maxBig": 20,
+        "maxPlaces": 2
+      },
+      "basis": "Conversions should include common fractions and decimal fractions forms to 2 decimal places [2 decimal places (ATP)]"
+    },
+    {
+      "objectiveCode": "G6-T3-03-01",
+      "templateKey": "name-shape",
+      "type": "multiple_choice",
+      "params": {
+        "shapes": [
+          "triangle",
+          "square",
+          "rectangle",
+          "parallelogram",
+          "irregularQuadrilateral",
+          "pentagon",
+          "hexagon",
+          "heptagon",
+          "octagon"
+        ]
+      },
+      "basis": "Regular and irregular polygons – Triangles, squares, rectangles, parallelograms, other quadrilaterals, pentagons, hexagons, heptagons, octagons"
+    },
+    {
+      "objectiveCode": "G6-T3-03-02",
+      "templateKey": "name-shape",
+      "type": "multiple_choice",
+      "params": {
+        "shapes": [
+          "rectangle",
+          "parallelogram",
+          "square",
+          "rhombus"
+        ]
+      },
+      "basis": "Similarities and differences between rectangles and parallelograms"
+    },
+    {
+      "objectiveCode": "G6-T3-03-03",
+      "templateKey": "angle-type",
+      "type": "multiple_choice",
+      "params": {
+        "kinds": [
+          "acute",
+          "right",
+          "obtuse",
+          "straight",
+          "reflex",
+          "revolution"
+        ],
+        "showDegrees": false
+      },
+      "basis": "Describe, sort and compare 2D shapes in terms of – Number of sides – Length of sides – Size of angles ✓ Acute ✓ Right ✓ Obtuse ✓ Straight ✓ Reflex ✓ Revolution"
+    },
+    {
+      "objectiveCode": "G6-T3-03-06",
+      "templateKey": "angle-type",
+      "type": "multiple_choice",
+      "params": {
+        "kinds": [
+          "acute",
+          "right",
+          "obtuse",
+          "straight",
+          "reflex",
+          "revolution"
+        ],
+        "showDegrees": true
+      },
+      "basis": "Recognise and name the following angles in 2D shapes: – Acute – Right – Obtuse – Straight – Reflex – Revolution"
+    },
+    {
+      "objectiveCode": "G6-T3-04-01",
+      "templateKey": "symmetry",
+      "type": "numeric",
+      "params": {
+        "shapes": [
+          "square",
+          "rectangle",
+          "kite",
+          "rhombus",
+          "parallelogram",
+          "equilateralTriangle",
+          "isoscelesTriangle",
+          "scaleneTriangle",
+          "pentagon",
+          "hexagon",
+          "octagon"
+        ]
+      },
+      "basis": "Recognize, draw and describe lines of symmetry in 2-D shapes"
+    },
+    {
+      "objectiveCode": "G6-T3-04-02",
+      "templateKey": "transformation",
+      "type": "multiple_choice",
+      "params": {},
+      "basis": "Make composite 2D shapes including shapes with line symmetry by tracing and moving a 2D shape in one or more of the following ways: – By rotation – By translation – By reflection"
+    },
+    {
+      "objectiveCode": "G6-T3-04-05",
+      "templateKey": "enlargement",
+      "type": "numeric",
+      "params": {
+        "factors": [
+          2,
+          3
+        ],
+        "reduce": true
+      },
+      "basis": "Draw enlargement and reductions of 2D shapes to compare size and shape of – Triangles – Quadrilaterals [scale factors 2 and 3 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T3-05-01",
+      "templateKey": "name-solid",
+      "type": "multiple_choice",
+      "params": {
+        "solids": [
+          "rectangularPrism",
+          "cube",
+          "tetrahedron",
+          "squarePyramid"
+        ]
+      },
+      "basis": "Recognise, visualize and name 3-D objects in the environment and geometric settings, focusing on: – rectangular prisms – cubes – tetrahedrons – pyramids"
+    },
+    {
+      "objectiveCode": "G6-T3-05-02",
+      "templateKey": "solid-properties",
+      "type": "numeric",
+      "params": {
+        "solids": [
+          "tetrahedron",
+          "squarePyramid"
+        ],
+        "ask": [
+          "faces",
+          "edges",
+          "vertices"
+        ]
+      },
+      "basis": "Similarities and differences between tetrahedrons and other pyramids"
+    },
+    {
+      "objectiveCode": "G6-T3-05-03",
+      "templateKey": "solid-properties",
+      "type": "numeric",
+      "params": {
+        "solids": [
+          "cube",
+          "rectangularPrism",
+          "triangularPrism",
+          "squarePyramid",
+          "tetrahedron"
+        ],
+        "ask": [
+          "faces",
+          "edges",
+          "vertices"
+        ]
+      },
+      "basis": "Describe, sort and compare 3-D objects in terms of: – number and shape of faces – number of vertices – number of edges"
+    },
+    {
+      "objectiveCode": "G6-T3-06-01",
+      "templateKey": "perimeter",
+      "type": "numeric",
+      "params": {
+        "shapes": [
+          "square",
+          "rectangle",
+          "triangle",
+          "pentagon",
+          "hexagon"
+        ],
+        "max": 100
+      },
+      "basis": "Measure perimeter using rulers or measuring tapes [sides given; up to 100 cm NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T3-06-02",
+      "templateKey": "area-count",
+      "type": "numeric",
+      "params": {
+        "maxSide": 10
+      },
+      "basis": "Continue to find areas of regular and irregular shapes by counting squares on grids [grids up to 10 × 10 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T3-06-03",
+      "templateKey": "area-formula",
+      "type": "numeric",
+      "params": {
+        "shapes": [
+          "square",
+          "rectangle"
+        ],
+        "max": 20
+      },
+      "basis": "Develop rules for calculating the areas of squares and rectangles [sides up to 20 cm NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T3-06-04",
+      "templateKey": "volume",
+      "type": "numeric",
+      "params": {
+        "max": 5,
+        "cubes": true
+      },
+      "basis": "Continue to find volume/capacity of objects by packing or filling them [boxes up to 5 cubes a side NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T3-06-05",
+      "templateKey": "volume",
+      "type": "numeric",
+      "params": {
+        "max": 12,
+        "cubes": false
+      },
+      "basis": "Develop an understanding of why the volume of rectangular prisms is given by length multiplied by width multiplied by height [sides up to 12 cm NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T4-01-02",
+      "templateKey": "compare-measures",
+      "type": "multiple_choice",
+      "params": {
+        "pairs": [
+          "kg-g"
+        ],
+        "maxBig": 20
+      },
+      "basis": "Record, compare and order mass of objects in grams (g) and kilograms (kg) [amounts up to 20 big units NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T4-01-03",
+      "templateKey": "measure-story",
+      "type": "numeric",
+      "params": {
+        "kinds": [
+          "mass"
+        ],
+        "ops": [
+          "+",
+          "−",
+          "×",
+          "÷"
+        ],
+        "max": 1000
+      },
+      "basis": "Solve problems in contexts involving mass [numbers up to 1 000 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T4-01-04",
+      "templateKey": "convert-units",
+      "type": "numeric",
+      "params": {
+        "pairs": [
+          "kg-g"
+        ],
+        "maxBig": 20,
+        "bothWays": true
+      },
+      "basis": "Convert between grams and kilograms to include fraction and decimal forms (to 2 decimal places) [whole kilograms up to 20 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T4-01-04",
+      "templateKey": "convert-decimal-units",
+      "type": "multiple_choice",
+      "params": {
+        "pairs": [
+          "kg-g"
+        ],
+        "maxBig": 20,
+        "maxPlaces": 2
+      },
+      "basis": "Convert between grams and kilograms to include fraction and decimal forms (to 2 decimal places) [at most 2 decimal places (ATP)]"
+    },
+    {
+      "objectiveCode": "G6-T4-02-01",
+      "templateKey": "read-clock",
+      "type": "multiple_choice",
+      "params": {
+        "kinds": [
+          "five",
+          "minute"
+        ]
+      },
+      "basis": "Read, tell and write time in 12-hour and 24-hour formats on both analogue and digital instruments in: – Hours – Minutes – Seconds"
+    },
+    {
+      "objectiveCode": "G6-T4-02-01",
+      "templateKey": "time-24h",
+      "type": "multiple_choice",
+      "params": {
+        "to24": true,
+        "from24": true
+      },
+      "basis": "Read, tell and write time in 12-hour and 24-hour formats on both analogue and digital instruments in: – Hours – Minutes – Seconds"
+    },
+    {
+      "objectiveCode": "G6-T4-02-03",
+      "templateKey": "calendar",
+      "type": "multiple_choice",
+      "params": {
+        "asks": [
+          "dayAfter",
+          "dayBefore",
+          "daysLater",
+          "monthAfter",
+          "monthBefore"
+        ]
+      },
+      "basis": "TIME: Reading calendars"
+    },
+    {
+      "objectiveCode": "G6-T4-02-04",
+      "templateKey": "time-interval",
+      "type": "numeric",
+      "params": {
+        "maxMinutes": 240,
+        "step": 5
+      },
+      "basis": "Solve problems in contexts involving time [up to 4 hours, 5-minute steps NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T4-02-06",
+      "templateKey": "time-units",
+      "type": "numeric",
+      "params": {
+        "pairs": [
+          "min-s",
+          "h-min",
+          "day-h",
+          "week-day",
+          "year-month"
+        ],
+        "maxCount": 12
+      },
+      "basis": "Calculation of time intervals where time is given in: – Seconds and/or minutes; – Minutes and/or hours – Hours and /or days – Days and/or weeks and/or months – Years and/or decades – Centuries and/or decades and/or years [up to 12 units NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T4-03-02",
+      "templateKey": "compare-measures",
+      "type": "multiple_choice",
+      "params": {
+        "pairs": [
+          "l-ml"
+        ],
+        "maxBig": 20
+      },
+      "basis": "Record, compare and order capacity and volume of 3D objects in millilitres (ml), litres (l) and kilolitres (kl) [amounts up to 20 big units NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T4-03-03",
+      "templateKey": "measure-story",
+      "type": "numeric",
+      "params": {
+        "kinds": [
+          "capacity"
+        ],
+        "ops": [
+          "+",
+          "−",
+          "×",
+          "÷"
+        ],
+        "max": 1000
+      },
+      "basis": "Solve problems in contexts involving capacity/volume [numbers up to 1 000 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T4-03-04",
+      "templateKey": "convert-units",
+      "type": "numeric",
+      "params": {
+        "pairs": [
+          "l-ml"
+        ],
+        "maxBig": 20,
+        "bothWays": true
+      },
+      "basis": "Convert between kilolitres, litres and millilitres to include fraction and decimal forms (to 2 decimal places) [whole litres up to 20 NOT FROM ATP; kilolitres still to come]"
+    },
+    {
+      "objectiveCode": "G6-T4-03-04",
+      "templateKey": "convert-decimal-units",
+      "type": "multiple_choice",
+      "params": {
+        "pairs": [
+          "l-ml"
+        ],
+        "maxBig": 20,
+        "maxPlaces": 2
+      },
+      "basis": "Convert between kilolitres, litres and millilitres to include fraction and decimal forms (to 2 decimal places) [at most 2 decimal places (ATP)]"
+    },
+    {
+      "objectiveCode": "G6-T4-04-01",
+      "templateKey": "tally",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value",
+          "difference",
+          "total"
+        ],
+        "max": 40,
+        "rows": 5
+      },
+      "basis": "Use tally marks and tables for recording"
+    },
+    {
+      "objectiveCode": "G6-T4-04-03",
+      "templateKey": "read-bar-graph",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value",
+          "difference"
+        ],
+        "max": 100,
+        "bars": 6
+      },
+      "basis": "Order data from smallest group to largest group"
+    },
+    {
+      "objectiveCode": "G6-T4-04-04",
+      "templateKey": "read-pictograph",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value",
+          "difference",
+          "total"
+        ],
+        "per": [
+          2,
+          5,
+          10
+        ],
+        "rows": 5
+      },
+      "basis": "Draw a variety of graphs to display and interpret data including: – Pictographs with many-to-one representations – Bar graphs and double bar graphs"
+    },
+    {
+      "objectiveCode": "G6-T4-04-05",
+      "templateKey": "read-bar-graph",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value",
+          "difference",
+          "total"
+        ],
+        "max": 200,
+        "bars": 6
+      },
+      "basis": "Critically read and interpret data represented in: – Words – Pictographs – Bar graphs – Double bar graphs – Pie charts [values up to 200 NOT FROM ATP; double bar graphs still to come]"
+    },
+    {
+      "objectiveCode": "G6-T4-04-05",
+      "templateKey": "pie-chart",
+      "type": "numeric",
+      "params": {
+        "parts": [
+          2,
+          4,
+          5,
+          8,
+          10
+        ],
+        "maxTotal": 200
+      },
+      "basis": "Critically read and interpret data represented in: – Words – Pictographs – Bar graphs – Double bar graphs – Pie charts"
+    },
+    {
+      "objectiveCode": "G6-T4-04-06",
+      "templateKey": "data-summary",
+      "type": "numeric",
+      "params": {
+        "stats": [
+          "mode",
+          "median"
+        ],
+        "max": 50,
+        "count": 7
+      },
+      "basis": "Analyse data by answering questions related to: – Data categories, including data intervals – Data sources and contexts – Central tendencies – (mode and median) [7 numbers up to 50 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G6-T4-05-01",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "×",
+          "÷"
+        ],
+        "max": 9999,
+        "factorMax": 20,
+        "money": true
+      },
+      "basis": "Solve problems in contexts involving whole numbers and fractions, including: – Financial contexts – Measurement contexts – Fractions, including grouping and equal sharing – Comparing two or more quantities of the same kind (ratio) – Comparing two quantities of different kinds (rate)"
+    },
+    {
+      "objectiveCode": "G6-T4-05-01",
+      "templateKey": "fraction-of",
+      "type": "numeric",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "max": 200
+      },
+      "basis": "Solve problems in contexts involving whole numbers and fractions, including: – Financial contexts – Measurement contexts – Fractions, including grouping and equal sharing – Comparing two or more quantities of the same kind (ratio) – Comparing two quantities of different kinds (rate)"
+    },
+    {
+      "objectiveCode": "G6-T4-05-01",
+      "templateKey": "ratio-rate",
+      "type": "numeric",
+      "params": {
+        "kinds": [
+          "share",
+          "rate"
+        ],
+        "max": 500
+      },
+      "basis": "Solve problems in contexts involving whole numbers and fractions, including: – Financial contexts – Measurement contexts – Fractions, including grouping and equal sharing – Comparing two or more quantities of the same kind (ratio) – Comparing two quantities of different kinds (rate)"
+    }
+  ],
+  "activities": [
+    {
+      "objectiveCode": "G6-T2-03-02",
+      "why": "Describing in the child's own words: done by talking with a parent, not marked."
+    },
+    {
+      "objectiveCode": "G6-T2-04-02",
+      "why": "Describing in the child's own words: done by talking with a parent, not marked."
+    },
+    {
+      "objectiveCode": "G6-T3-02-01",
+      "why": "Measured with real instruments (scales, rulers, jugs); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G6-T3-03-04",
+      "why": "Drawing or making by hand; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G6-T3-03-05",
+      "why": "Drawing circles with a pair of compasses."
+    },
+    {
+      "objectiveCode": "G6-T3-04-03",
+      "why": "Drawing or making by hand; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G6-T3-04-04",
+      "why": "Looking for symmetry, slides, flips and turns in patterns around the home."
+    },
+    {
+      "objectiveCode": "G6-T3-05-04",
+      "why": "Drawing or making by hand; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G6-T4-01-01",
+      "why": "Measured with real instruments (scales, rulers, jugs); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G6-T4-02-02",
+      "why": "Using a real stopwatch or watch at home."
+    },
+    {
+      "objectiveCode": "G6-T4-03-01",
+      "why": "Measured with real instruments (scales, rulers, jugs); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G6-T4-04-02",
+      "why": "Asking family members a yes/no question and recording the answers."
+    },
+    {
+      "objectiveCode": "G6-T4-04-07",
+      "why": "Summarising and predicting in words: talked through at home, not marked."
+    }
+  ],
+  "later": [
+    {
+      "objectiveCode": "G6-T2-06-01",
+      "why": "Counting in decimals needs its own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G6-T3-06-06",
+      "why": "Comparing perimeter and area of rectangles needs its own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G6-T3-06-07",
+      "why": "Comparing surface area and volume needs its own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G6-T4-02-05",
+      "why": "Time-zone maps need a map picture (still to build)."
+    }
+  ]
+}

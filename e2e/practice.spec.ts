@@ -42,6 +42,17 @@ const num = (s: string) => Number(s.replace(/\s/g, ""));
 function solve(prompt: string, choices: string[]): string {
   let m = prompt.match(/^([\d\s]+) × ([\d\s]+) = □$/);
   if (m) return String(num(m[1]) * num(m[2]));
+  m = prompt.match(/^([\d\s]+) ÷ ([\d\s]+) = □$/);
+  if (m) return String(num(m[1]) / num(m[2]));
+  // Story sums (Stage 23): equal groups, sharing, buying, and a rate.
+  m = prompt.match(/There are ([\d\s]+) bags with ([\d\s]+) /);
+  if (m) return String(num(m[1]) * num(m[2]));
+  m = prompt.match(/buys ([\d\s]+) pens at R([\d\s]+) each/);
+  if (m) return String(num(m[1]) * num(m[2]));
+  m = prompt.match(/R?([\d\s]+?) (?:[a-z]+ )?(?:is|are) shared equally between ([\d\s]+) /);
+  if (m) return String(num(m[1]) / num(m[2]));
+  m = prompt.match(/([\d\s]+) pens cost R([\d\s]+)\. How many rand do ([\d\s]+) pens cost/);
+  if (m) return String((num(m[2]) / num(m[1])) * num(m[3]));
   m = prompt.match(/multiple of ([\d\s]+)\?/);
   if (m) {
     const d = num(m[1]);
@@ -64,9 +75,10 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
   await childLogsIn(page, "Sipho", "2580");
   await expect(visible(page, "⭐ 0 XP")).toBeVisible();
 
-  // A topic without question templates says so
+  // A topic whose objectives are all done away from the screen (shapes and tessellations)
+  // has no questions, and says so
   await page.getByRole("link", { name: /Mathematics/ }).click();
-  await page.getByRole("link", { name: "TIME" }).first().click();
+  await page.getByRole("link", { name: "TRANSFORMATIONS" }).first().click();
   await expect(visible(page, "No practice questions for this topic yet.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Start practice" })).toHaveCount(0);
 
@@ -231,7 +243,7 @@ test("a child who learns in Afrikaans sees Afrikaans screens, questions and tuto
   await expect(visible(page, "Vraag 1 van 10")).toBeVisible();
   await expect(page.getByRole("button", { name: "Wys my hoe" })).toBeVisible();
   const prompt = (await page.getByTestId("prompt").filter({ visible: true }).innerText()).trim();
-  expect(prompt).toMatch(/= □$|Watter getal/);
+  expect(prompt).toMatch(/= □$|Watter getal|Hoeveel/); // sums, multiples and stories, in Afrikaans
   await page.getByTestId("choices").filter({ visible: true }).getByRole("button").first().click();
   const result = page.locator("[data-result]").filter({ visible: true });
   await expect(result).toBeVisible();

@@ -72,9 +72,14 @@ export function paramsForLevel(templateKey: string, params: unknown, level: Leve
       const steps = p.steps as number[];
       const easy = level === 1 ? [2, 5, 10] : [2, 3, 5, 10, 25, 50];
       const allowed = steps.filter((s) => easy.includes(s));
+      const chosen = allowed.length ? allowed : steps.slice(0, 1);
+      // Room for at least three steps of the biggest count, so the answer is never below 0.
       return {
-        steps: allowed.length ? allowed : steps.slice(0, 1),
-        max: scaleMax(p.max as number, level),
+        steps: chosen,
+        max: Math.min(
+          p.max as number,
+          Math.max(scaleMax(p.max as number, level), 3 * Math.max(...chosen)),
+        ),
       };
     }
     case "round-off": {

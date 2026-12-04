@@ -1,0 +1,1088 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "note": "Draft. Links ATP objectives to question templates. Number ranges follow each objective's wording (quoted in 'basis'). Where the ATP gives no range, the choice is marked 'NOT FROM ATP' for a teacher to confirm. 'activities' are done away from the screen (try-this-at-home cards); 'later' still needs a question kind or hand-written questions.",
+  "questions": [
+    {
+      "objectiveCode": "G5-T1-01-01",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 1000,
+        "max": 999999,
+        "count": 4
+      },
+      "basis": "Order, compare and represent numbers to at least 6-digit numbers"
+    },
+    {
+      "objectiveCode": "G5-T1-01-01",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 10000,
+        "max": 999999
+      },
+      "basis": "Order, compare and represent numbers to at least 6-digit numbers"
+    },
+    {
+      "objectiveCode": "G5-T1-01-02",
+      "templateKey": "expand-number",
+      "type": "numeric",
+      "params": {
+        "min": 100000,
+        "max": 999999
+      },
+      "basis": "Recognise the place value of digits in whole numbers to at least 6-digit numbers"
+    },
+    {
+      "objectiveCode": "G5-T1-01-03",
+      "templateKey": "round-off",
+      "type": "numeric",
+      "params": {
+        "to": [
+          10,
+          100,
+          1000
+        ],
+        "min": 1000,
+        "max": 99999
+      },
+      "basis": "Round off to the nearest 5, 10, 100 and 1 000 [rounding to 5 still to come]"
+    },
+    {
+      "objectiveCode": "G5-T1-02-01",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "×",
+          "÷"
+        ],
+        "max": 99999,
+        "factorMax": 12
+      },
+      "basis": "Write number sentences to describe problem situations [factors up to 12 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T1-02-02",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "×",
+          "÷"
+        ],
+        "max": 144
+      },
+      "basis": "Solve and complete number sentences by: – Inspection – Trial and improvement – Checking the solution by substitution [numbers up to 144 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T1-02-03",
+      "templateKey": "number-properties",
+      "type": "multiple_choice",
+      "params": {
+        "laws": [
+          "commutative",
+          "associative",
+          "distributive",
+          "zero",
+          "one"
+        ],
+        "max": 99
+      },
+      "basis": "Recognize and use the commutative, associative and distributive properties of operations with whole numbers – 0 in terms of its additive property – 1 in terms of its multiplicative property [numbers up to 99 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T1-03-01",
+      "templateKey": "add",
+      "type": "numeric",
+      "params": {
+        "min": 10000,
+        "max": 99999
+      },
+      "basis": "Addition and subtraction of whole numbers of at least 5-digits"
+    },
+    {
+      "objectiveCode": "G5-T1-03-01",
+      "templateKey": "subtract",
+      "type": "numeric",
+      "params": {
+        "min": 10000,
+        "max": 99999
+      },
+      "basis": "Addition and subtraction of whole numbers of at least 5-digits"
+    },
+    {
+      "objectiveCode": "G5-T1-03-02",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 99999,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Use any two techniques to perform and check written and mental calculations of whole numbers including: – Estimation – Adding and subtracting in columns – Building up and breaking down numbers – Using a number line – Rounding off and compensating – Using addition and subtraction as inverse operations"
+    },
+    {
+      "objectiveCode": "G5-T1-03-03",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−"
+        ],
+        "max": 99999,
+        "money": true
+      },
+      "basis": "Solve problems involving whole numbers, including: – Financial contexts – Measurement contexts"
+    },
+    {
+      "objectiveCode": "G5-T1-03-03",
+      "templateKey": "measure-story",
+      "type": "numeric",
+      "params": {
+        "kinds": [
+          "length",
+          "mass",
+          "capacity"
+        ],
+        "ops": [
+          "+",
+          "−"
+        ],
+        "max": 9999
+      },
+      "basis": "Solve problems involving whole numbers, including: – Financial contexts – Measurement contexts"
+    },
+    {
+      "objectiveCode": "G5-T1-05-01",
+      "templateKey": "multiply",
+      "type": "numeric",
+      "params": {
+        "a": {
+          "min": 100,
+          "max": 999
+        },
+        "b": {
+          "min": 10,
+          "max": 99
+        }
+      },
+      "basis": "Multiplication of at least whole 3-digit by 2-digit numbers"
+    },
+    {
+      "objectiveCode": "G5-T1-05-02",
+      "templateKey": "times-table",
+      "type": "numeric",
+      "params": {
+        "tables": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "upTo": 12,
+        "divide": true
+      },
+      "basis": "Use any two techniques to perform and check written and mental calculations of whole numbers including: – Estimation – Building up and breaking down numbers – Doubling and halving – Using multiplication and division as inverse operations [tables up to 12 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T1-05-03",
+      "templateKey": "multiple-of",
+      "type": "multiple_choice",
+      "params": {
+        "divisor": {
+          "min": 10,
+          "max": 25
+        },
+        "max": 100
+      },
+      "basis": "Multiples of 2-digits whole numbers to at least 100"
+    },
+    {
+      "objectiveCode": "G5-T1-05-04",
+      "templateKey": "factor-of",
+      "type": "multiple_choice",
+      "params": {
+        "min": 10,
+        "max": 100
+      },
+      "basis": "Factors of 2-digit whole numbers to at least 100"
+    },
+    {
+      "objectiveCode": "G5-T1-05-05",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "×",
+          "÷"
+        ],
+        "max": 9999,
+        "factorMax": 12,
+        "money": true
+      },
+      "basis": "Solve problems involving whole numbers, including: – Financial contexts – Measurement contexts – Comparing two or more quantities of the same kind (ratio) – Comparing two quantities of different kinds (rate)"
+    },
+    {
+      "objectiveCode": "G5-T1-05-05",
+      "templateKey": "ratio-rate",
+      "type": "numeric",
+      "params": {
+        "kinds": [
+          "rate"
+        ],
+        "max": 200
+      },
+      "basis": "Solve problems involving whole numbers, including: – Financial contexts – Measurement contexts – Comparing two or more quantities of the same kind (ratio) – Comparing two quantities of different kinds (rate) [amounts up to R200 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T2-02-01",
+      "templateKey": "divide",
+      "type": "numeric",
+      "params": {
+        "dividend": {
+          "min": 100,
+          "max": 999
+        },
+        "divisor": {
+          "min": 10,
+          "max": 99
+        }
+      },
+      "basis": "Division of at least whole 3-digit by 2-digit numbers"
+    },
+    {
+      "objectiveCode": "G5-T2-02-02",
+      "templateKey": "divide-remainder",
+      "type": "multiple_choice",
+      "params": {
+        "dividend": {
+          "min": 100,
+          "max": 999
+        },
+        "divisors": [
+          11,
+          12,
+          15,
+          20,
+          25
+        ]
+      },
+      "basis": "Use any two of the range of techniques to perform and check written and mental calculations with whole numbers including: – Estimation – Building up and breaking down numbers – Using multiplication and division as inverse operations [divisors NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T2-02-03",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "×",
+          "÷"
+        ],
+        "max": 999,
+        "factorMax": 20
+      },
+      "basis": "Solve problems in contexts involving whole numbers, including: – Financial contexts – Measurement contexts – Comparing two or more quantities of the same kind (ratio) – Comparing two quantities of different kinds (rate) – Grouping and equal sharing with remainders"
+    },
+    {
+      "objectiveCode": "G5-T2-03-02",
+      "templateKey": "compare-fractions",
+      "type": "multiple_choice",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "mode": [
+          "same",
+          "unit",
+          "any"
+        ]
+      },
+      "basis": "Compare and order common fractions to at least twelfths"
+    },
+    {
+      "objectiveCode": "G5-T2-03-03",
+      "templateKey": "add-subtract-fractions",
+      "type": "multiple_choice",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "mode": "same",
+        "ops": [
+          "+",
+          "−"
+        ],
+        "mixed": false
+      },
+      "basis": "Addition and subtraction of common fractions with the same denominators"
+    },
+    {
+      "objectiveCode": "G5-T2-03-04",
+      "templateKey": "add-subtract-fractions",
+      "type": "multiple_choice",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "mode": "same",
+        "ops": [
+          "+",
+          "−"
+        ],
+        "mixed": true
+      },
+      "basis": "Addition and subtraction of mixed numbers [same bottom numbers NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T2-03-05",
+      "templateKey": "fraction-of",
+      "type": "numeric",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "max": 120
+      },
+      "basis": "Fractions of whole numbers which result in whole numbers [wholes up to 120 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T2-03-07",
+      "templateKey": "fraction-of",
+      "type": "numeric",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "max": 100
+      },
+      "basis": "Solve problems in contexts involving common fractions, including grouping and sharing [wholes up to 100 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T2-03-08",
+      "templateKey": "equivalent-fraction",
+      "type": "numeric",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "maxFactor": 6
+      },
+      "basis": "Recognize and use equivalent forms of common fractions (fractions in [factor up to 6 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T2-04-01",
+      "templateKey": "geometric-pattern",
+      "type": "numeric",
+      "params": {
+        "patterns": [
+          "squares",
+          "triangles",
+          "dotSquares"
+        ],
+        "maxStage": 12
+      },
+      "basis": "Investigate and extend geometric patterns looking for relationships or rules of patterns: – in sequences not limited to a constant difference or ratio – of learner’s own creation [stage up to 12 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T2-04-03",
+      "templateKey": "flow-diagram",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "×"
+        ],
+        "max": 100,
+        "twoSteps": false
+      },
+      "basis": "Determine input values, output values and rules for the patterns and relationships using flow diagrams [numbers up to 100 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T2-04-04",
+      "templateKey": "table-rule",
+      "type": "numeric",
+      "params": {
+        "maxMultiplier": 10,
+        "withAdd": false,
+        "farTerm": false
+      },
+      "basis": "Determine equivalence of different descriptions of the same relationship or rule presented: – Verbally – In a flow diagram – By a number sentence [rule a × input NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T2-05-01",
+      "templateKey": "number-pattern",
+      "type": "numeric",
+      "params": {
+        "kinds": [
+          "difference",
+          "ratio"
+        ],
+        "max": 10000
+      },
+      "basis": "Investigate and extend numeric patterns looking for relationships or rules of patterns – sequences involving a constant difference or ratio – of learner’s own creation [numbers up to 10000 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T2-05-03",
+      "templateKey": "flow-diagram",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "×"
+        ],
+        "max": 100,
+        "twoSteps": false
+      },
+      "basis": "Determine input values, output values and rules for patterns and relationships: – Flow diagrams – Tables [numbers up to 100 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T2-05-03",
+      "templateKey": "table-rule",
+      "type": "numeric",
+      "params": {
+        "maxMultiplier": 10,
+        "withAdd": true,
+        "farTerm": false
+      },
+      "basis": "Determine input values, output values and rules for patterns and relationships: – Flow diagrams – Tables [rule a × input + b NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T2-05-04",
+      "templateKey": "table-rule",
+      "type": "numeric",
+      "params": {
+        "maxMultiplier": 10,
+        "withAdd": false,
+        "farTerm": true
+      },
+      "basis": "Determine the equivalence of different descriptions of the same relationship or rule presented in the following ways: – Verbally – In a flow diagram – In a table – By a number sentence [far input (10, 12, 15, 20) NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T2-06-01",
+      "templateKey": "name-shape",
+      "type": "multiple_choice",
+      "params": {
+        "shapes": [
+          "triangle",
+          "square",
+          "rectangle",
+          "irregularQuadrilateral",
+          "pentagon",
+          "irregularPentagon",
+          "hexagon",
+          "irregularHexagon",
+          "heptagon",
+          "circle"
+        ]
+      },
+      "basis": "Recognise, visualise and name 2D shapes in the environment and geometric setting, focusing on – regular and irregular polygons: :triangles, squares, rectangles, other quadrilaterals, pentagons, hexagons, heptagons – Circles"
+    },
+    {
+      "objectiveCode": "G5-T2-06-02",
+      "templateKey": "name-shape",
+      "type": "multiple_choice",
+      "params": {
+        "shapes": [
+          "circle",
+          "triangle",
+          "square",
+          "pentagon"
+        ]
+      },
+      "basis": "Recognise, visualise and name 2D shapes in the environment and geometric setting, focusing on circles"
+    },
+    {
+      "objectiveCode": "G5-T2-06-03",
+      "templateKey": "count-sides",
+      "type": "numeric",
+      "params": {
+        "shapes": [
+          "triangle",
+          "square",
+          "rectangle",
+          "irregularQuadrilateral",
+          "pentagon",
+          "irregularPentagon",
+          "hexagon",
+          "irregularHexagon",
+          "heptagon",
+          "circle"
+        ],
+        "ask": [
+          "sides",
+          "corners"
+        ]
+      },
+      "basis": "Describe, sort and compare 2D shapes in terms of the following: – Straight and curved sides – Number of sides"
+    },
+    {
+      "objectiveCode": "G5-T2-06-05",
+      "templateKey": "symmetry",
+      "type": "numeric",
+      "params": {
+        "shapes": [
+          "square",
+          "rectangle",
+          "kite",
+          "rhombus",
+          "parallelogram",
+          "equilateralTriangle",
+          "isoscelesTriangle",
+          "scaleneTriangle",
+          "pentagon",
+          "hexagon"
+        ]
+      },
+      "basis": "Recognize, draw and describe line(s) of symmetry in 2-D shapes"
+    },
+    {
+      "objectiveCode": "G5-T3-02-01",
+      "templateKey": "name-solid",
+      "type": "multiple_choice",
+      "params": {
+        "solids": [
+          "rectangularPrism",
+          "triangularPrism",
+          "cube",
+          "cylinder",
+          "cone",
+          "squarePyramid"
+        ]
+      },
+      "basis": "Recognize, visualize and name 3-D objects in the environment and geometric settings, focusing on: – rectangular prisms and other prisms – cubes – cylinders – cones – pyramids"
+    },
+    {
+      "objectiveCode": "G5-T3-02-02",
+      "templateKey": "solid-properties",
+      "type": "numeric",
+      "params": {
+        "solids": [
+          "cube",
+          "rectangularPrism"
+        ],
+        "ask": [
+          "faces",
+          "edges",
+          "vertices"
+        ]
+      },
+      "basis": "similarities and differences between cubes and rectangular prisms"
+    },
+    {
+      "objectiveCode": "G5-T3-02-03",
+      "templateKey": "solid-properties",
+      "type": "numeric",
+      "params": {
+        "solids": [
+          "cube",
+          "rectangularPrism",
+          "triangularPrism",
+          "squarePyramid",
+          "tetrahedron"
+        ],
+        "ask": [
+          "faces"
+        ]
+      },
+      "basis": "Describe, sort and compare 3-D objects in terms of: – shape of faces – number of faces – flat and curved surfaces"
+    },
+    {
+      "objectiveCode": "G5-T3-03-01",
+      "templateKey": "tally",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value",
+          "difference",
+          "total"
+        ],
+        "max": 30,
+        "rows": 4
+      },
+      "basis": "Collect data using tally marks and tables for recording [counts up to 30 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T3-03-02",
+      "templateKey": "read-bar-graph",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value",
+          "difference"
+        ],
+        "max": 50,
+        "bars": 5
+      },
+      "basis": "Order data from smallest group to largest group [values up to 50 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T3-03-03",
+      "templateKey": "read-pictograph",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value",
+          "difference",
+          "total"
+        ],
+        "per": [
+          2,
+          5,
+          10
+        ],
+        "rows": 4
+      },
+      "basis": "Draw a variety of graphs to display and interpret data including: – pictographs (many-to-one correspondence) data and representation) – bar graphs"
+    },
+    {
+      "objectiveCode": "G5-T3-03-04",
+      "templateKey": "read-bar-graph",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value",
+          "difference",
+          "total"
+        ],
+        "max": 100,
+        "bars": 5
+      },
+      "basis": "Critically read and interpret data represented in – words – pictographs – bar graphs – pie charts [values up to 100 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T3-03-04",
+      "templateKey": "pie-chart",
+      "type": "numeric",
+      "params": {
+        "parts": [
+          2,
+          4,
+          8
+        ],
+        "maxTotal": 80
+      },
+      "basis": "Critically read and interpret data represented in – words – pictographs – bar graphs – pie charts [halves, quarters, eighths NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T3-03-05",
+      "templateKey": "read-bar-graph",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "difference",
+          "total"
+        ],
+        "max": 100,
+        "bars": 6
+      },
+      "basis": "Analyse data by answering questions related to – data categories – data sources and contexts"
+    },
+    {
+      "objectiveCode": "G5-T3-03-07",
+      "templateKey": "data-summary",
+      "type": "numeric",
+      "params": {
+        "stats": [
+          "mode"
+        ],
+        "max": 20,
+        "count": 7
+      },
+      "basis": "Examine ungrouped numerical data to determine the most frequently occurring score in the data set (mode) [7 numbers up to 20 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T3-03-08",
+      "templateKey": "outcomes",
+      "type": "numeric",
+      "params": {
+        "combined": false
+      },
+      "basis": "Perform simple repeated events and list possible outcomes for experiments such as: – tossing a coin – rolling a die – spinning a spinner"
+    },
+    {
+      "objectiveCode": "G5-T3-04-02",
+      "templateKey": "compare-measures",
+      "type": "multiple_choice",
+      "params": {
+        "pairs": [
+          "cm-mm",
+          "m-cm",
+          "km-m"
+        ],
+        "maxBig": 20
+      },
+      "basis": "Record, compare and order lengths of shapes and objects in millimetres (mm) and centimetres (cm), metres (m) and kilometres (km) [amounts up to 20 big units NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T3-04-03",
+      "templateKey": "measure-story",
+      "type": "numeric",
+      "params": {
+        "kinds": [
+          "length"
+        ],
+        "ops": [
+          "+",
+          "−",
+          "×",
+          "÷"
+        ],
+        "max": 1000
+      },
+      "basis": "Solve problems in contexts involving length [numbers up to 1 000 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T3-04-04",
+      "templateKey": "convert-units",
+      "type": "numeric",
+      "params": {
+        "pairs": [
+          "cm-mm",
+          "m-cm",
+          "km-m"
+        ],
+        "maxBig": 20,
+        "bothWays": true
+      },
+      "basis": "Convert between the following: – Millimetres (mm) – centimetres (cm) – metres (m) – kilometres (km) [up to 20 big units NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T3-04-05",
+      "templateKey": "convert-units",
+      "type": "numeric",
+      "params": {
+        "pairs": [
+          "cm-mm",
+          "m-cm",
+          "km-m"
+        ],
+        "maxBig": 100,
+        "bothWays": true
+      },
+      "basis": "Conversions limited to whole numbers and common fractions [whole numbers only; fractions still to come]"
+    },
+    {
+      "objectiveCode": "G5-T3-05-01",
+      "templateKey": "perimeter",
+      "type": "numeric",
+      "params": {
+        "shapes": [
+          "square",
+          "rectangle",
+          "triangle",
+          "pentagon",
+          "hexagon"
+        ],
+        "max": 50
+      },
+      "basis": "Measure perimeter using rulers or measuring tapes [sides given; up to 50 cm NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T3-05-02",
+      "templateKey": "area-count",
+      "type": "numeric",
+      "params": {
+        "maxSide": 8
+      },
+      "basis": "Find areas of regular and irregular shapes by counting squares on grids in order to develop an understanding of square units [grids up to 8 × 8 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T3-05-03",
+      "templateKey": "volume",
+      "type": "numeric",
+      "params": {
+        "max": 5,
+        "cubes": true
+      },
+      "basis": "Find volume/ capacity of objects by packing or filling them in order to develop an understanding of cubic units [boxes up to 5 cubes a side NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T4-01-01",
+      "templateKey": "read-clock",
+      "type": "multiple_choice",
+      "params": {
+        "kinds": [
+          "five",
+          "minute"
+        ]
+      },
+      "basis": "Read, tell and write time in 12-hour and 24-hour formats on both analogue and digital instruments in the following: – Hours – Minutes – Seconds"
+    },
+    {
+      "objectiveCode": "G5-T4-01-01",
+      "templateKey": "time-24h",
+      "type": "multiple_choice",
+      "params": {
+        "to24": true,
+        "from24": true
+      },
+      "basis": "Read, tell and write time in 12-hour and 24-hour formats on both analogue and digital instruments in the following: – Hours – Minutes – Seconds"
+    },
+    {
+      "objectiveCode": "G5-T4-01-03",
+      "templateKey": "calendar",
+      "type": "multiple_choice",
+      "params": {
+        "asks": [
+          "dayAfter",
+          "dayBefore",
+          "daysLater",
+          "monthAfter",
+          "monthBefore"
+        ]
+      },
+      "basis": "TIME: Reading calendars"
+    },
+    {
+      "objectiveCode": "G5-T4-01-04",
+      "templateKey": "time-interval",
+      "type": "numeric",
+      "params": {
+        "maxMinutes": 240,
+        "step": 5
+      },
+      "basis": "Solve problems in contexts involving time [up to 4 hours, 5-minute steps NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T4-01-06",
+      "templateKey": "time-units",
+      "type": "numeric",
+      "params": {
+        "pairs": [
+          "min-s",
+          "h-min",
+          "day-h",
+          "week-day",
+          "year-month"
+        ],
+        "maxCount": 12
+      },
+      "basis": "calculation of time intervals where time is given in: – seconds and/or minutes – minutes and/or hours – hours and/or days – days, weeks and/or months – years and/or decades [up to 12 units NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T4-02-02",
+      "templateKey": "compare-measures",
+      "type": "multiple_choice",
+      "params": {
+        "pairs": [
+          "l-ml"
+        ],
+        "maxBig": 20
+      },
+      "basis": "Record, compare and order the capacity and volume of 3D objects in millilitres (ml) and litres (ℓ) [amounts up to 20 big units NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T4-02-03",
+      "templateKey": "measure-story",
+      "type": "numeric",
+      "params": {
+        "kinds": [
+          "capacity"
+        ],
+        "ops": [
+          "+",
+          "−",
+          "×",
+          "÷"
+        ],
+        "max": 1000
+      },
+      "basis": "Solve problems in contexts involving capacity/volume [numbers up to 1 000 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T4-02-04",
+      "templateKey": "convert-units",
+      "type": "numeric",
+      "params": {
+        "pairs": [
+          "l-ml"
+        ],
+        "maxBig": 20,
+        "bothWays": true
+      },
+      "basis": "Convert between millilitres and litres (limited to examples with whole numbers and fractions) [whole litres up to 20 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T4-03-02",
+      "templateKey": "compare-measures",
+      "type": "multiple_choice",
+      "params": {
+        "pairs": [
+          "kg-g"
+        ],
+        "maxBig": 20
+      },
+      "basis": "Record, compare and order the mass in grams (g) and kilograms (kg); [amounts up to 20 big units NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T4-03-03",
+      "templateKey": "measure-story",
+      "type": "numeric",
+      "params": {
+        "kinds": [
+          "mass"
+        ],
+        "ops": [
+          "+",
+          "−",
+          "×",
+          "÷"
+        ],
+        "max": 1000
+      },
+      "basis": "Solve problems in contexts involving mass [numbers up to 1 000 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T4-03-04",
+      "templateKey": "convert-units",
+      "type": "numeric",
+      "params": {
+        "pairs": [
+          "kg-g"
+        ],
+        "maxBig": 20,
+        "bothWays": true
+      },
+      "basis": "Convert between grams and kilograms limited to examples with whole numbers and fractions [whole kilograms up to 20 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G5-T4-04-01",
+      "templateKey": "transformation",
+      "type": "multiple_choice",
+      "params": {},
+      "basis": "Make composite 2-D shapes including shapes with line symmetry by tracing and moving a 2-D shape in one or more of the following ways: – by rotation – by translation – by reflection"
+    }
+  ],
+  "activities": [
+    {
+      "objectiveCode": "G5-T2-04-02",
+      "why": "Describing in the child's own words: done by talking with a parent, not marked."
+    },
+    {
+      "objectiveCode": "G5-T2-05-02",
+      "why": "Describing in the child's own words: done by talking with a parent, not marked."
+    },
+    {
+      "objectiveCode": "G5-T2-06-04",
+      "why": "Drawing or making by hand; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G5-T3-02-04",
+      "why": "Drawing or making by hand; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G5-T3-02-05",
+      "why": "Cutting open a real box to see its net."
+    },
+    {
+      "objectiveCode": "G5-T3-03-06",
+      "why": "Summarising and predicting in words: talked through at home, not marked."
+    },
+    {
+      "objectiveCode": "G5-T3-03-09",
+      "why": "Doing the trials (tossing a coin 20 times) at home and counting."
+    },
+    {
+      "objectiveCode": "G5-T3-04-01",
+      "why": "Measured with real instruments (scales, rulers, jugs); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G5-T4-01-02",
+      "why": "Using a real stopwatch or watch at home."
+    },
+    {
+      "objectiveCode": "G5-T4-02-01",
+      "why": "Measured with real instruments (scales, rulers, jugs); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G5-T4-03-01",
+      "why": "Measured with real instruments (scales, rulers, jugs); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G5-T4-04-02",
+      "why": "Drawing or making by hand; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G5-T4-04-03",
+      "why": "Looking for slides, flips and turns in patterns around the home."
+    }
+  ],
+  "later": [
+    {
+      "objectiveCode": "G5-T2-03-01",
+      "why": "Counting in fractions needs its own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G5-T2-03-06",
+      "why": "Division as a fraction needs its own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G5-T4-01-05",
+      "why": "Days between two dates needs a calendar question kind (still to build)."
+    }
+  ]
+}

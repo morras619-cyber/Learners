@@ -1,0 +1,1081 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "note": "Draft. Links ATP objectives to question templates. Number ranges follow each objective's wording (quoted in 'basis'). Where the ATP gives no range, the choice is marked 'NOT FROM ATP' for a teacher to confirm. 'activities' are done away from the screen (try-this-at-home cards); 'later' still needs a question kind or hand-written questions.",
+  "questions": [
+    {
+      "objectiveCode": "G7-T1-01-01",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 1000,
+        "max": 999999999
+      },
+      "basis": "Revise the following: – Ordering and comparing whole numbers – Properties of operations with whole numbers – Calculations using all operations with whole numbers"
+    },
+    {
+      "objectiveCode": "G7-T1-01-01",
+      "templateKey": "number-properties",
+      "type": "multiple_choice",
+      "params": {
+        "laws": [
+          "commutative",
+          "associative",
+          "distributive",
+          "zero",
+          "one"
+        ],
+        "max": 999
+      },
+      "basis": "Revise the following: – Ordering and comparing whole numbers – Properties of operations with whole numbers – Calculations using all operations with whole numbers"
+    },
+    {
+      "objectiveCode": "G7-T1-01-01",
+      "templateKey": "order-of-operations",
+      "type": "numeric",
+      "params": {
+        "max": 100,
+        "brackets": true
+      },
+      "basis": "Revise the following: – Ordering and comparing whole numbers – Properties of operations with whole numbers – Calculations using all operations with whole numbers"
+    },
+    {
+      "objectiveCode": "G7-T1-01-02",
+      "templateKey": "add",
+      "type": "numeric",
+      "params": {
+        "min": 1000,
+        "max": 999999
+      },
+      "basis": "Use any strategy to perform and check written and mental calculations of whole numbers including: – Long division – Adding, subtracting and multiplying in columns – Estimation – Rounding off and compensating – Using a calculator"
+    },
+    {
+      "objectiveCode": "G7-T1-01-02",
+      "templateKey": "divide",
+      "type": "numeric",
+      "params": {
+        "dividend": {
+          "min": 1000,
+          "max": 9999
+        },
+        "divisor": {
+          "min": 10,
+          "max": 99
+        }
+      },
+      "basis": "Use any strategy to perform and check written and mental calculations of whole numbers including: – Long division – Adding, subtracting and multiplying in columns – Estimation – Rounding off and compensating – Using a calculator"
+    },
+    {
+      "objectiveCode": "G7-T1-01-03",
+      "templateKey": "prime-factors",
+      "type": "multiple_choice",
+      "params": {
+        "max": 999
+      },
+      "basis": "List prime factors of numbers to at least 3-digit whole numbers"
+    },
+    {
+      "objectiveCode": "G7-T1-01-04",
+      "templateKey": "lcm-hcf",
+      "type": "numeric",
+      "params": {
+        "which": [
+          "lcm",
+          "hcf"
+        ],
+        "max": 100
+      },
+      "basis": "Find the LCM and HCF of whole numbers by inspection or factorisation [numbers up to 100 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G7-T1-01-05",
+      "templateKey": "ratio-rate",
+      "type": "numeric",
+      "params": {
+        "kinds": [
+          "share",
+          "rate"
+        ],
+        "max": 1000
+      },
+      "basis": "Solve problems involving whole numbers, including: – Comparing of two or more quantities of the same kind (ratio) – Comparing two quantities of different kinds (rate) – Sharing in a given ratio where the whole is given"
+    },
+    {
+      "objectiveCode": "G7-T1-01-06",
+      "templateKey": "percent-of",
+      "type": "numeric",
+      "params": {
+        "percents": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          50
+        ],
+        "max": 5000,
+        "change": true
+      },
+      "basis": "Solve problems that involve whole numbers, percentages and decimal fractions in financial contexts such as: – Profit, loss and discount – Budgets – Accounts – Loans – Simple interest"
+    },
+    {
+      "objectiveCode": "G7-T1-01-06",
+      "templateKey": "simple-interest",
+      "type": "numeric",
+      "params": {
+        "maxAmount": 10000,
+        "maxYears": 5
+      },
+      "basis": "Solve problems that involve whole numbers, percentages and decimal fractions in financial contexts such as: – Profit, loss and discount – Budgets – Accounts – Loans – Simple interest [up to R10 000 and 5 years NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G7-T1-01-06",
+      "templateKey": "money",
+      "type": "numeric",
+      "params": {
+        "max": 1000,
+        "change": true
+      },
+      "basis": "Solve problems that involve whole numbers, percentages and decimal fractions in financial contexts such as: – Profit, loss and discount – Budgets – Accounts – Loans – Simple interest"
+    },
+    {
+      "objectiveCode": "G7-T1-03-02",
+      "templateKey": "add-subtract-fractions",
+      "type": "multiple_choice",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "mode": "any",
+        "ops": [
+          "+",
+          "−"
+        ],
+        "mixed": true
+      },
+      "basis": "Addition and subtraction of fractions including mixed numbers where one denominator is not a multiple of the other"
+    },
+    {
+      "objectiveCode": "G7-T1-03-03",
+      "templateKey": "multiply-fractions",
+      "type": "multiple_choice",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10
+        ],
+        "withWhole": true,
+        "withFraction": true
+      },
+      "basis": "Multiplication common fractions, including mixed numbers, not limited to fractions where one denominator is a multiple of another"
+    },
+    {
+      "objectiveCode": "G7-T1-03-05",
+      "templateKey": "simplify-fraction",
+      "type": "multiple_choice",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "maxFactor": 10
+      },
+      "basis": "Use knowledge of multiples and factors to write fractions in the simplest form before or after calculations"
+    },
+    {
+      "objectiveCode": "G7-T1-03-06",
+      "templateKey": "equivalent-fraction",
+      "type": "numeric",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "maxFactor": 12
+      },
+      "basis": "Use knowledge of equivalent fractions to add and subtract common fractions"
+    },
+    {
+      "objectiveCode": "G7-T1-03-07",
+      "templateKey": "fraction-decimal-percent",
+      "type": "multiple_choice",
+      "params": {
+        "pairs": [
+          "fp"
+        ],
+        "denominators": [
+          2,
+          4,
+          5,
+          10,
+          20,
+          25,
+          50,
+          100
+        ]
+      },
+      "basis": "Calculate the percentage of part of a whole"
+    },
+    {
+      "objectiveCode": "G7-T1-03-08",
+      "templateKey": "percent-of",
+      "type": "numeric",
+      "params": {
+        "percents": [
+          5,
+          10,
+          20,
+          25,
+          50
+        ],
+        "max": 2000,
+        "change": true
+      },
+      "basis": "Calculate percentage increase or decrease of whole numbers"
+    },
+    {
+      "objectiveCode": "G7-T1-03-09",
+      "templateKey": "fraction-of",
+      "type": "numeric",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "max": 1000
+      },
+      "basis": "Solve problems in contexts involving common fractions and mixed numbers, including grouping and sharing; and finding fractions of whole numbers"
+    },
+    {
+      "objectiveCode": "G7-T1-03-10",
+      "templateKey": "percent-of",
+      "type": "numeric",
+      "params": {
+        "percents": [
+          10,
+          12,
+          15,
+          20,
+          25,
+          40,
+          75
+        ],
+        "max": 5000,
+        "change": true
+      },
+      "basis": "Solve problems in contexts involving percentages"
+    },
+    {
+      "objectiveCode": "G7-T1-04-02",
+      "templateKey": "decimal-place-value",
+      "type": "multiple_choice",
+      "params": {
+        "places": 3,
+        "maxWhole": 999
+      },
+      "basis": "Place value of decimals to at least 3 decimal places"
+    },
+    {
+      "objectiveCode": "G7-T1-04-03",
+      "templateKey": "decimal-compare",
+      "type": "multiple_choice",
+      "params": {
+        "places": 3,
+        "maxWhole": 99
+      },
+      "basis": "Order and compare decimal fractions to at least 3 decimals"
+    },
+    {
+      "objectiveCode": "G7-T1-04-04",
+      "templateKey": "decimal-calc",
+      "type": "multiple_choice",
+      "params": {
+        "ops": [
+          "round"
+        ],
+        "places": 2,
+        "maxWhole": 100
+      },
+      "basis": "Rounding off decimal fractions to at least 2 decimal places"
+    },
+    {
+      "objectiveCode": "G7-T1-04-05",
+      "templateKey": "decimal-calc",
+      "type": "multiple_choice",
+      "params": {
+        "ops": [
+          "+",
+          "−"
+        ],
+        "places": 3,
+        "maxWhole": 100
+      },
+      "basis": "Addition and subtraction to decimal fractions of at least three decimal places"
+    },
+    {
+      "objectiveCode": "G7-T1-04-06",
+      "templateKey": "decimal-calc",
+      "type": "multiple_choice",
+      "params": {
+        "ops": [
+          "×whole",
+          "×10"
+        ],
+        "places": 3,
+        "maxWhole": 50
+      },
+      "basis": "Multiply decimal fractions to include: – Decimal fractions to at least 3 decimal places by whole numbers – Decimal fractions to at least 2 decimal places by decimal fractions to at least 1 decimal place [decimal × decimal still to come]"
+    },
+    {
+      "objectiveCode": "G7-T1-04-07",
+      "templateKey": "decimal-calc",
+      "type": "multiple_choice",
+      "params": {
+        "ops": [
+          "÷whole",
+          "÷10"
+        ],
+        "places": 3,
+        "maxWhole": 50
+      },
+      "basis": "Divide decimal fractions to include decimal fractions to at least 3 decimal places by whole numbers"
+    },
+    {
+      "objectiveCode": "G7-T1-04-10",
+      "templateKey": "decimal-calc",
+      "type": "multiple_choice",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "×whole"
+        ],
+        "places": 2,
+        "maxWhole": 100
+      },
+      "basis": "Solve problems in context involving decimal fractions"
+    },
+    {
+      "objectiveCode": "G7-T1-04-11",
+      "templateKey": "fraction-decimal-percent",
+      "type": "multiple_choice",
+      "params": {
+        "pairs": [
+          "fd",
+          "df"
+        ],
+        "denominators": [
+          2,
+          4,
+          5,
+          8,
+          10,
+          20,
+          25,
+          50,
+          100
+        ]
+      },
+      "basis": "Recognise equivalence between common fraction and decimal fraction forms of the same number"
+    },
+    {
+      "objectiveCode": "G7-T1-04-12",
+      "templateKey": "fraction-decimal-percent",
+      "type": "multiple_choice",
+      "params": {
+        "pairs": [
+          "fd",
+          "df",
+          "fp",
+          "pf",
+          "dp",
+          "pd"
+        ],
+        "denominators": [
+          2,
+          4,
+          5,
+          10,
+          20,
+          25,
+          50,
+          100
+        ]
+      },
+      "basis": "Recognise equivalence between common fraction, decimal fraction and percentage forms of the same number"
+    },
+    {
+      "objectiveCode": "G7-T2-02-01",
+      "templateKey": "squares-cubes",
+      "type": "numeric",
+      "params": {
+        "kinds": [
+          "square",
+          "sqrt"
+        ],
+        "maxBase": 12
+      },
+      "basis": "Determine squares to at least 12² and their square roots"
+    },
+    {
+      "objectiveCode": "G7-T2-02-02",
+      "templateKey": "squares-cubes",
+      "type": "numeric",
+      "params": {
+        "kinds": [
+          "cube",
+          "cbrt"
+        ],
+        "maxBase": 6
+      },
+      "basis": "Determine cubes to at least 6³ and their cube roots"
+    },
+    {
+      "objectiveCode": "G7-T2-02-03",
+      "templateKey": "exponents",
+      "type": "multiple_choice",
+      "params": {
+        "maxBase": 10,
+        "maxExp": 5
+      },
+      "basis": "Compare and represent whole numbers in exponential form: aᵇ = a × a × a × ... for b number of factors"
+    },
+    {
+      "objectiveCode": "G7-T2-02-03",
+      "templateKey": "scientific-notation",
+      "type": "multiple_choice",
+      "params": {
+        "maxExp": 9
+      },
+      "basis": "Compare and represent whole numbers in exponential form: aᵇ = a × a × a × ... for b number of factors [scientific notation NOT IN this objective's wording; a teacher should confirm]"
+    },
+    {
+      "objectiveCode": "G7-T2-02-05",
+      "templateKey": "squares-cubes",
+      "type": "numeric",
+      "params": {
+        "kinds": [
+          "square",
+          "cube",
+          "sqrt",
+          "cbrt"
+        ],
+        "maxBase": 12
+      },
+      "basis": "Calculations involving all four operations using numbers in exponential form, limited exponents up to 5, and square and cube roots"
+    },
+    {
+      "objectiveCode": "G7-T2-03-02",
+      "templateKey": "integers",
+      "type": "multiple_choice",
+      "params": {
+        "ops": [
+          "compare"
+        ],
+        "max": 50
+      },
+      "basis": "INTEGERS: Recognise, order and compare integers"
+    },
+    {
+      "objectiveCode": "G7-T2-03-03",
+      "templateKey": "integers",
+      "type": "multiple_choice",
+      "params": {
+        "ops": [
+          "+",
+          "−"
+        ],
+        "max": 50
+      },
+      "basis": "INTEGERS: Add and subtract with integers [numbers from −50 to 50 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G7-T2-04-01",
+      "templateKey": "number-pattern",
+      "type": "numeric",
+      "params": {
+        "kinds": [
+          "difference",
+          "ratio",
+          "growing"
+        ],
+        "max": 1000
+      },
+      "basis": "Investigate and extend numeric and geometric patterns looking for relationships between numbers, including patterns: – Represented in physical or diagram form – Not limited to sequences involving a constant – Difference or ratio – Of learner’s own creation – Represented in tables"
+    },
+    {
+      "objectiveCode": "G7-T2-04-01",
+      "templateKey": "geometric-pattern",
+      "type": "numeric",
+      "params": {
+        "patterns": [
+          "squares",
+          "triangles",
+          "dotSquares"
+        ],
+        "maxStage": 20
+      },
+      "basis": "Investigate and extend numeric and geometric patterns looking for relationships between numbers, including patterns: – Represented in physical or diagram form – Not limited to sequences involving a constant – Difference or ratio – Of learner’s own creation – Represented in tables"
+    },
+    {
+      "objectiveCode": "G7-T2-05-01",
+      "templateKey": "flow-diagram",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "×"
+        ],
+        "max": 100,
+        "twoSteps": true
+      },
+      "basis": "Determine input values, output values or rules for patterns and relationships using: – Flow diagrams – Tables – Formulae"
+    },
+    {
+      "objectiveCode": "G7-T2-05-01",
+      "templateKey": "table-rule",
+      "type": "numeric",
+      "params": {
+        "maxMultiplier": 12,
+        "withAdd": true,
+        "farTerm": true
+      },
+      "basis": "Determine input values, output values or rules for patterns and relationships using: – Flow diagrams – Tables – Formulae"
+    },
+    {
+      "objectiveCode": "G7-T2-05-01",
+      "templateKey": "substitute",
+      "type": "numeric",
+      "params": {
+        "max": 10,
+        "squares": true
+      },
+      "basis": "Determine input values, output values or rules for patterns and relationships using: – Flow diagrams – Tables – Formulae [values up to 10 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G7-T2-05-02",
+      "templateKey": "table-rule",
+      "type": "numeric",
+      "params": {
+        "maxMultiplier": 12,
+        "withAdd": true,
+        "farTerm": true
+      },
+      "basis": "Determine, interpret and justify equivalence of different descriptions of the same relationship or rule presented: – Verbally – In flow diagrams – In tables – By formulae – By number sentences"
+    },
+    {
+      "objectiveCode": "G7-T3-02-01",
+      "templateKey": "angle-type",
+      "type": "multiple_choice",
+      "params": {
+        "kinds": [
+          "acute",
+          "right",
+          "obtuse",
+          "straight",
+          "reflex"
+        ],
+        "showDegrees": true
+      },
+      "basis": "Accurately use a protractor to measure and classify angles: – < 90° (acute angles) – Right-angles – >90° (obtuse angles) – Straight angles – >180° but less than 360° (reflex angles)"
+    },
+    {
+      "objectiveCode": "G7-T3-02-03",
+      "templateKey": "circle-part",
+      "type": "multiple_choice",
+      "params": {
+        "parts": [
+          "centre",
+          "radius",
+          "diameter",
+          "circumference",
+          "chord"
+        ]
+      },
+      "basis": "CONSTRUCTION OF GEOMETRIC FIGURES: Describe and name parts of a circle"
+    },
+    {
+      "objectiveCode": "G7-T3-02-04",
+      "templateKey": "name-lines",
+      "type": "multiple_choice",
+      "params": {
+        "lines": [
+          "segment",
+          "ray",
+          "line"
+        ]
+      },
+      "basis": "CONSTRUCTION OF GEOMETRIC FIGURES: Line segment"
+    },
+    {
+      "objectiveCode": "G7-T3-02-05",
+      "templateKey": "name-lines",
+      "type": "multiple_choice",
+      "params": {
+        "lines": [
+          "ray",
+          "segment",
+          "line"
+        ]
+      },
+      "basis": "CONSTRUCTION OF GEOMETRIC FIGURES: Ray"
+    },
+    {
+      "objectiveCode": "G7-T3-02-06",
+      "templateKey": "name-lines",
+      "type": "multiple_choice",
+      "params": {
+        "lines": [
+          "line",
+          "ray",
+          "segment"
+        ]
+      },
+      "basis": "CONSTRUCTION OF GEOMETRIC FIGURES: Straight line"
+    },
+    {
+      "objectiveCode": "G7-T3-02-07",
+      "templateKey": "name-lines",
+      "type": "multiple_choice",
+      "params": {
+        "lines": [
+          "parallel",
+          "perpendicular"
+        ]
+      },
+      "basis": "CONSTRUCTION OF GEOMETRIC FIGURES: Parallel lines"
+    },
+    {
+      "objectiveCode": "G7-T3-02-08",
+      "templateKey": "name-lines",
+      "type": "multiple_choice",
+      "params": {
+        "lines": [
+          "perpendicular",
+          "parallel"
+        ]
+      },
+      "basis": "CONSTRUCTION OF GEOMETRIC FIGURES: Perpendicular lines"
+    },
+    {
+      "objectiveCode": "G7-T3-03-01",
+      "templateKey": "triangle-type",
+      "type": "multiple_choice",
+      "params": {
+        "by": [
+          "sides",
+          "angles"
+        ]
+      },
+      "basis": "Describe, sort, name and compare triangles according to their sides and angles, focussing on: – Equilateral triangles – Isosceles triangles – Right-angled triangles"
+    },
+    {
+      "objectiveCode": "G7-T3-03-02",
+      "templateKey": "name-shape",
+      "type": "multiple_choice",
+      "params": {
+        "shapes": [
+          "square",
+          "rectangle",
+          "parallelogram",
+          "rhombus",
+          "kite",
+          "trapezium"
+        ]
+      },
+      "basis": "Describe, sort, name and compare quadrilaterals in terms of: – Length of sides – Parallel and perpendicular sides – Size of angles (right angles or not)"
+    },
+    {
+      "objectiveCode": "G7-T3-03-04",
+      "templateKey": "unknown-angle",
+      "type": "numeric",
+      "params": {
+        "kinds": [
+          "triangle",
+          "straight",
+          "point"
+        ]
+      },
+      "basis": "Solve simple geometric problems involving unknown sides and angles in triangles and quadrilaterals, using known properties"
+    },
+    {
+      "objectiveCode": "G7-T3-04-01",
+      "templateKey": "transformation",
+      "type": "multiple_choice",
+      "params": {},
+      "basis": "Recognise, describe and perform translations, reflections and rotations with geometric figures and shapes on squared paper"
+    },
+    {
+      "objectiveCode": "G7-T3-04-02",
+      "templateKey": "symmetry",
+      "type": "numeric",
+      "params": {
+        "shapes": [
+          "square",
+          "rectangle",
+          "kite",
+          "rhombus",
+          "parallelogram",
+          "equilateralTriangle",
+          "isoscelesTriangle",
+          "scaleneTriangle",
+          "pentagon",
+          "hexagon",
+          "octagon"
+        ]
+      },
+      "basis": "Identify and draw lines of symmetry in geometric figures"
+    },
+    {
+      "objectiveCode": "G7-T3-04-03",
+      "templateKey": "enlargement",
+      "type": "numeric",
+      "params": {
+        "factors": [
+          2,
+          3,
+          4
+        ],
+        "reduce": true
+      },
+      "basis": "Draw enlargements and reductions of geometric figures on squared paper and compare them in terms of shape and size [scale factors 2-4 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G7-T4-01-01",
+      "templateKey": "perimeter",
+      "type": "numeric",
+      "params": {
+        "shapes": [
+          "square",
+          "rectangle",
+          "triangle",
+          "pentagon",
+          "hexagon"
+        ],
+        "max": 100
+      },
+      "basis": "Calculate the perimeter of regular and irregular polygons"
+    },
+    {
+      "objectiveCode": "G7-T4-01-02",
+      "templateKey": "area-formula",
+      "type": "numeric",
+      "params": {
+        "shapes": [
+          "square",
+          "rectangle",
+          "triangle"
+        ],
+        "max": 50
+      },
+      "basis": "Use appropriate formulae to calculate perimeter and area of: – Squares – Rectangles – Triangles [sides up to 50 cm NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G7-T4-01-03",
+      "templateKey": "area-formula",
+      "type": "numeric",
+      "params": {
+        "shapes": [
+          "square",
+          "rectangle",
+          "triangle"
+        ],
+        "max": 30
+      },
+      "basis": "Solve problems involving perimeter and area of polygons"
+    },
+    {
+      "objectiveCode": "G7-T4-01-03",
+      "templateKey": "perimeter",
+      "type": "numeric",
+      "params": {
+        "shapes": [
+          "square",
+          "rectangle"
+        ],
+        "max": 50
+      },
+      "basis": "Solve problems involving perimeter and area of polygons"
+    },
+    {
+      "objectiveCode": "G7-T4-02-01",
+      "templateKey": "volume",
+      "type": "numeric",
+      "params": {
+        "max": 20,
+        "cubes": false
+      },
+      "basis": "Use appropriate formulae to calculate the surface area, volume and capacity of: – Cubes – Rectangular prisms"
+    },
+    {
+      "objectiveCode": "G7-T4-02-01",
+      "templateKey": "surface-area",
+      "type": "numeric",
+      "params": {
+        "max": 20
+      },
+      "basis": "Use appropriate formulae to calculate the surface area, volume and capacity of: – Cubes – Rectangular prisms"
+    },
+    {
+      "objectiveCode": "G7-T4-02-03",
+      "templateKey": "volume",
+      "type": "numeric",
+      "params": {
+        "max": 30,
+        "cubes": false
+      },
+      "basis": "Solve problems involving surface area, volume and capacity"
+    },
+    {
+      "objectiveCode": "G7-T4-02-03",
+      "templateKey": "surface-area",
+      "type": "numeric",
+      "params": {
+        "max": 30
+      },
+      "basis": "Solve problems involving surface area, volume and capacity"
+    },
+    {
+      "objectiveCode": "G7-T4-03-05",
+      "templateKey": "tally",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value",
+          "difference",
+          "total"
+        ],
+        "max": 40,
+        "rows": 5
+      },
+      "basis": "Organise (including grouping where appropriate) and record data using – Tally marks – Tables – Stem-and-leaf displays [stem-and-leaf still to come]"
+    },
+    {
+      "objectiveCode": "G7-T4-03-07",
+      "templateKey": "data-summary",
+      "type": "numeric",
+      "params": {
+        "stats": [
+          "mean",
+          "median",
+          "mode"
+        ],
+        "max": 100,
+        "count": 7
+      },
+      "basis": "Summarise and distinguishing between ungrouped numerical data by determining: – Mean – Median – Mode"
+    },
+    {
+      "objectiveCode": "G7-T4-03-08",
+      "templateKey": "data-summary",
+      "type": "numeric",
+      "params": {
+        "stats": [
+          "range"
+        ],
+        "max": 100,
+        "count": 9
+      },
+      "basis": "Identify the largest and smallest scores in a data set and determine the difference between them in order to determine the spread of the data (range)"
+    },
+    {
+      "objectiveCode": "G7-T4-03-09",
+      "templateKey": "read-bar-graph",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value",
+          "difference",
+          "total"
+        ],
+        "max": 500,
+        "bars": 6
+      },
+      "basis": "Draw a variety of graphs by hand/technology to display and interpret data (grouped and ungrouped) including: – Bar graphs and double bar graphs – Histograms with given intervals – Pie charts [histograms still to come]"
+    },
+    {
+      "objectiveCode": "G7-T4-03-10",
+      "templateKey": "read-bar-graph",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value",
+          "difference",
+          "total"
+        ],
+        "max": 1000,
+        "bars": 6
+      },
+      "basis": "Critically read and interpret data represented in: – Words – Bar graphs – Double bar graphs – Pie charts – Histograms"
+    },
+    {
+      "objectiveCode": "G7-T4-03-10",
+      "templateKey": "pie-chart",
+      "type": "numeric",
+      "params": {
+        "parts": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10
+        ],
+        "maxTotal": 1000
+      },
+      "basis": "Critically read and interpret data represented in: – Words – Bar graphs – Double bar graphs – Pie charts – Histograms"
+    },
+    {
+      "objectiveCode": "G7-T4-03-11",
+      "templateKey": "data-summary",
+      "type": "numeric",
+      "params": {
+        "stats": [
+          "mean",
+          "median",
+          "mode",
+          "range"
+        ],
+        "max": 100,
+        "count": 9
+      },
+      "basis": "Critically analyse data by answering questions related to: – Data categories, including data intervals – Data sources and contexts – Central tendencies (mean, mode, median) – Scales used on graphs"
+    }
+  ],
+  "activities": [
+    {
+      "objectiveCode": "G7-T1-04-09",
+      "why": "Checking answers with a calculator at home."
+    },
+    {
+      "objectiveCode": "G7-T2-04-02",
+      "why": "Describing in the child's own words: done by talking with a parent, not marked."
+    },
+    {
+      "objectiveCode": "G7-T3-02-02",
+      "why": "Constructing with a compass, ruler and protractor."
+    },
+    {
+      "objectiveCode": "G7-T4-03-01",
+      "why": "Posing a question about the home or community: a project, not marked."
+    },
+    {
+      "objectiveCode": "G7-T4-03-02",
+      "why": "Choosing where to find data (family, newspapers): a project, not marked."
+    },
+    {
+      "objectiveCode": "G7-T4-03-04",
+      "why": "Designing a short questionnaire for family: a project, not marked."
+    },
+    {
+      "objectiveCode": "G7-T4-03-12",
+      "why": "Summarising and predicting in words: talked through at home, not marked."
+    }
+  ],
+  "later": [
+    {
+      "objectiveCode": "G7-T1-03-01",
+      "why": "'Extend to thousandths' (common fractions): the wording is unclear; flagged for a teacher."
+    },
+    {
+      "objectiveCode": "G7-T1-03-04",
+      "why": "Changing mixed numbers to improper fractions needs its own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G7-T1-04-01",
+      "why": "Counting in decimals needs its own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G7-T1-04-08",
+      "why": "Estimating decimal places in an answer needs its own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G7-T2-02-04",
+      "why": "Laws of exponents need their own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G7-T2-03-01",
+      "why": "Counting in integers needs its own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G7-T2-03-04",
+      "why": "Properties of integer addition need their own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G7-T3-03-03",
+      "why": "Similar and congruent figures need their own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G7-T4-01-04",
+      "why": "Answers to 1 decimal place need decimal answers for areas (still to build)."
+    },
+    {
+      "objectiveCode": "G7-T4-01-05",
+      "why": "Converting square units needs its own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G7-T4-02-02",
+      "why": "Comparing surface area and volume needs its own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G7-T4-02-04",
+      "why": "Converting square and cubic units needs its own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G7-T4-02-05",
+      "why": "1 cm³ = 1 mℓ problems need their own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G7-T4-03-03",
+      "why": "Samples and populations need hand-written questions (still to come)."
+    },
+    {
+      "objectiveCode": "G7-T4-03-06",
+      "why": "Grouping data into intervals needs its own question kind (still to build)."
+    }
+  ]
+}

@@ -49,7 +49,12 @@ export function readTemplateFile(path: string) {
     }
     seen.add(e.objectiveCode);
   }
+  const links = new Set<string>();
   for (const q of parsed.questions) {
+    // The same template twice for one objective could never be re-imported safely.
+    const link = `${q.objectiveCode} ${q.templateKey}`;
+    if (links.has(link)) throw new TemplateImportError(`${link} is listed more than once.`);
+    links.add(link);
     if (!isTemplateKey(q.templateKey)) {
       throw new TemplateImportError(`${q.objectiveCode}: unknown template "${q.templateKey}".`);
     }

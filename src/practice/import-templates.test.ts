@@ -58,3 +58,25 @@ describe("readTemplateFile", () => {
     ).toThrow(TemplateImportError);
   });
 });
+
+describe("readTemplateFile: the same link twice", () => {
+  it("refuses one template listed twice for one objective", () => {
+    const dir = mkdtempSync(join(tmpdir(), "tpl-"));
+    const path = join(dir, "f.json");
+    const q = {
+      objectiveCode: "X.1",
+      templateKey: "add",
+      type: "numeric",
+      params: { min: 1, max: 9 },
+      basis: "A made-up test basis.",
+    };
+    writeFileSync(
+      path,
+      JSON.stringify({
+        curriculumVersion: "Test",
+        questions: [q, { ...q, params: { min: 1, max: 5 } }],
+      }),
+    );
+    expect(() => readTemplateFile(path)).toThrow(/listed more than once/);
+  });
+});

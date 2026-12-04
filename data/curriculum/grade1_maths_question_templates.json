@@ -1,0 +1,3053 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "note": "Draft. Links ATP objectives to question templates. Number ranges follow each objective's wording (quoted in 'basis'). Where the ATP gives no range, the choice is marked 'NOT FROM ATP' for a teacher to confirm. 'activities' are done away from the screen (try-this-at-home cards); 'later' still needs a question kind or hand-written questions.",
+  "questions": [
+    {
+      "objectiveCode": "G1-T1-01-01",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 10
+      },
+      "basis": "Count forwards and backwards in 1s, from any number between 1-10 and describe the sequence"
+    },
+    {
+      "objectiveCode": "G1-T1-01-02",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 10
+      },
+      "basis": "Count forwards and backwards in 1s, from any number between 1-10 and describe the sequence: – link addition when counting forwards, add one more and subtraction when counting backwards, make one less"
+    },
+    {
+      "objectiveCode": "G1-T1-01-03",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 20
+      },
+      "basis": "Count forwards and backwards in 1s, from any number between 1-20 and describe the sequence: – link addition when counting forwards, add one more and subtraction when counting backwards, make one less"
+    },
+    {
+      "objectiveCode": "G1-T1-01-04",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 20
+      },
+      "basis": "Count forwards and backwards in 1s, from any number between 1-20 and describe the Sequence: – link addition when counting forwards and subtraction when counting backwards, also add one more, make one less"
+    },
+    {
+      "objectiveCode": "G1-T1-02-01",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 1,
+        "max": 5,
+        "count": 3
+      },
+      "basis": "Order a given set of numbers 1-5: – first, last, in the middle"
+    },
+    {
+      "objectiveCode": "G1-T1-02-01",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 5,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Order a given set of numbers 1-5: – first, last, in the middle"
+    },
+    {
+      "objectiveCode": "G1-T1-02-02",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 5
+      },
+      "basis": "Compare numbers to 5 say which is more, less: – use relationship between adding on, taking away – subitise (immediate recognition of how many objects in a group without counting, e.g. use the dot cards)"
+    },
+    {
+      "objectiveCode": "G1-T1-02-03",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 5
+      },
+      "basis": "Compare numbers to 5 say which is more, less: – use relationship between adding on, taking away – subitise (immediate recognition of how many objects in a group without counting) – big, small"
+    },
+    {
+      "objectiveCode": "G1-T1-02-04",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 5,
+        "asks": [
+          "after",
+          "before",
+          "between",
+          "more",
+          "less"
+        ],
+        "by": [
+          1,
+          2
+        ]
+      },
+      "basis": "Compare numbers to 5 say which is more, less: – use relationship between more & less (+, -) – one more, one less, two more, two less – subitise (immediate recognition of how many objects in a group without counting) – what number comes after, before, between – position: after, before, between"
+    },
+    {
+      "objectiveCode": "G1-T1-02-04",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 5
+      },
+      "basis": "Compare numbers to 5 say which is more, less: – use relationship between more & less (+, -) – one more, one less, two more, two less – subitise (immediate recognition of how many objects in a group without counting) – what number comes after, before, between – position: after, before, between"
+    },
+    {
+      "objectiveCode": "G1-T1-02-05",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 5,
+        "asks": [
+          "after",
+          "before",
+          "between",
+          "more",
+          "less"
+        ],
+        "by": [
+          1,
+          2
+        ]
+      },
+      "basis": "Compare numbers to 5 say which is more, less: – use relationship between more & less (+, -) – one more, one less, two more, two less – what number comes after, before, between – subitise (immediate recognition of how many objects in a group of without counting)"
+    },
+    {
+      "objectiveCode": "G1-T1-02-05",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 5
+      },
+      "basis": "Compare numbers to 5 say which is more, less: – use relationship between more & less (+, -) – one more, one less, two more, two less – what number comes after, before, between – subitise (immediate recognition of how many objects in a group of without counting)"
+    },
+    {
+      "objectiveCode": "G1-T1-03-01",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 10
+      },
+      "basis": "Give a reasonable estimate, check by counting out objects reliably encourage group counting [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T1-04-01",
+      "templateKey": "number-names",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 20,
+        "direction": [
+          "toNumber"
+        ]
+      },
+      "basis": "Recognise, identify, read number symbols from 1-20"
+    },
+    {
+      "objectiveCode": "G1-T1-04-02",
+      "templateKey": "number-names",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "direction": [
+          "toWords",
+          "toNumber"
+        ]
+      },
+      "basis": "Write number symbols and number names to 10"
+    },
+    {
+      "objectiveCode": "G1-T1-05-01",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 5
+      },
+      "basis": "Compare collection of objects according to: – many, fewer; most, least [range 5 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T1-05-02",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 5
+      },
+      "basis": "Order collection of objects from: – most to least and least to most [range 5 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T1-05-03",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 5
+      },
+      "basis": "Compare collection of objects according to: – most, least; more than, less than [range 5 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T1-05-04",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 5
+      },
+      "basis": "Order collection of objects from: – most to least, and least to most [range 5 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T1-05-05",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 5
+      },
+      "basis": "Compare collection of objects according to: – the same as, just as many; different [range 5 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T1-05-06",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 5
+      },
+      "basis": "Order collection of objects according to: – most to least and least to most [range 5 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T1-05-07",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 5
+      },
+      "basis": "Compare collection of objects according to: – more than, less than; [range 5 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T1-06-01",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 5
+      },
+      "basis": "Describe compare numbers: – smaller than, greater than [range 5 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T1-06-02",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 1,
+        "max": 5,
+        "count": 3
+      },
+      "basis": "Order numbers: – smallest to greatest, greatest to smallest [range 5 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T1-06-03",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 5,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          1
+        ]
+      },
+      "basis": "Describe and compare numbers: – more than, less than, 1 more, 1 less [range 5 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T1-06-03",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 5
+      },
+      "basis": "Describe and compare numbers: – more than, less than, 1 more, 1 less [range 5 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T1-06-04",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 1,
+        "max": 5,
+        "count": 3
+      },
+      "basis": "Order numbers: – use the number line 1-5, first, last – greatest to smallest, smallest to greatest [range 5 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T1-06-05",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 5
+      },
+      "basis": "Describe and compare numbers: – greater than, smaller than – more than, less than, is equal to [range 5 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T1-06-06",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 1,
+        "max": 5,
+        "count": 3
+      },
+      "basis": "Order numbers: – before, after, between, in the middle – use the number line, position first and last [range 5 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T1-06-06",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 5,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Order numbers: – before, after, between, in the middle – use the number line, position first and last [range 5 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T1-06-07",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 5,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          1,
+          2
+        ]
+      },
+      "basis": "Describe and compare numbers: – one more, one less – 2 more, 2 less than [range 5 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T1-06-07",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 5
+      },
+      "basis": "Describe and compare numbers: – one more, one less – 2 more, 2 less than [range 5 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T1-06-08",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 1,
+        "max": 5,
+        "count": 3
+      },
+      "basis": "Order numbers: – use the number line, show position – ascending, descending order – link to more and less [range 5 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T1-06-09",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 5,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          1,
+          2
+        ]
+      },
+      "basis": "Compare numbers – which is more, less: – 1, 2 more, 1, 2 less [range 5 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T1-06-09",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 5
+      },
+      "basis": "Compare numbers – which is more, less: – 1, 2 more, 1, 2 less [range 5 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T1-06-10",
+      "templateKey": "number-names",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 5,
+        "direction": [
+          "toWords",
+          "toNumber"
+        ]
+      },
+      "basis": "Identify, read, write numbers symbols and number names up to 5: – on the number line, (1st- 5th)"
+    },
+    {
+      "objectiveCode": "G1-T1-06-11",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 5
+      },
+      "basis": "Describe, compare and order numbers to 5 (use a number line): Describe, compare numbers [range 5 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T1-07-01",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "÷"
+        ],
+        "max": 20,
+        "factorMax": 5
+      },
+      "basis": "Practically solve problems in context and explain solutions to problems involving: – addition and subtraction – equal sharing and grouping that may include remainders [range 20 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G1-T1-08-01",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 3,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Context-free calculations to 5: Addition and subtraction up to 3"
+    },
+    {
+      "objectiveCode": "G1-T1-08-02",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 5
+      },
+      "basis": "Practise number bonds up to 3 (+, -, =, □) [smallest range 5]"
+    },
+    {
+      "objectiveCode": "G1-T1-08-03",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 4,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Context-free calculations to 5: Addition and subtraction up to 4"
+    },
+    {
+      "objectiveCode": "G1-T1-08-04",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 5
+      },
+      "basis": "Practise number bonds up to 4 (+, -, =, □) [smallest range 5]"
+    },
+    {
+      "objectiveCode": "G1-T1-08-05",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 5,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Context-free calculations to 5: Addition and subtraction up to 5"
+    },
+    {
+      "objectiveCode": "G1-T1-08-06",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 5
+      },
+      "basis": "Practise number bonds up to 5 (+, -, =, □)"
+    },
+    {
+      "objectiveCode": "G1-T1-08-07",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 5,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Do context-free calculations up to (+, -, =, □) [range 5 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T1-08-08",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 5
+      },
+      "basis": "Context-free calculations to 5: Practise number bonds up to 5"
+    },
+    {
+      "objectiveCode": "G1-T1-11-02",
+      "templateKey": "read-pictograph",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value"
+        ],
+        "per": [
+          1
+        ],
+        "rows": 3
+      },
+      "basis": "DATA HANDLING (integrates with NOR): Answer questions of sorting process"
+    },
+    {
+      "objectiveCode": "G1-T1-12-02",
+      "templateKey": "calendar",
+      "type": "multiple_choice",
+      "params": {
+        "asks": [
+          "dayAfter",
+          "dayBefore",
+          "monthAfter",
+          "monthBefore"
+        ]
+      },
+      "basis": "Name and sequence days of week, months of year. Vocabulary: Today is, yesterday was, tomorrow will be"
+    },
+    {
+      "objectiveCode": "G1-T1-13-01",
+      "templateKey": "position",
+      "type": "multiple_choice",
+      "params": {
+        "count": 3
+      },
+      "basis": "Describe position of one object in relation to another e.g. right, left, on top of next to, in the middle, up, down"
+    },
+    {
+      "objectiveCode": "G1-T1-14-02",
+      "templateKey": "number-pattern",
+      "type": "numeric",
+      "params": {
+        "kinds": [
+          "difference"
+        ],
+        "max": 50,
+        "steps": [
+          1
+        ]
+      },
+      "basis": "Copy, extend and describe number sequences in 1s to 50 forwards and backwards"
+    },
+    {
+      "objectiveCode": "G1-T1-15-01",
+      "templateKey": "position",
+      "type": "multiple_choice",
+      "params": {
+        "count": 3
+      },
+      "basis": "In front of, behind, left, right, next to, in the middle, up, down"
+    },
+    {
+      "objectiveCode": "G1-T1-15-02",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 20
+      },
+      "basis": "Relevant vocabulary for comparing number. [range 20 from the objective before]"
+    },
+    {
+      "objectiveCode": "G1-T2-01-01",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 20
+      },
+      "basis": "Count forwards and backwards in 1s, from any number between 1-20"
+    },
+    {
+      "objectiveCode": "G1-T2-01-02",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          5
+        ],
+        "max": 20
+      },
+      "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 20"
+    },
+    {
+      "objectiveCode": "G1-T2-01-03",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 20,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          1,
+          2
+        ]
+      },
+      "basis": "Counting – integrate with number patterns and mental maths: see the relationship with addition [range 20 from the objective before]"
+    },
+    {
+      "objectiveCode": "G1-T2-01-04",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 20
+      },
+      "basis": "Counting – integrate with number patterns and mental maths: emphasise more than [range 20 from the objective before]"
+    },
+    {
+      "objectiveCode": "G1-T2-01-05",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 20,
+        "count": 4
+      },
+      "basis": "Counting – integrate with number patterns and mental maths: ascending order [range 20 from the objective before]"
+    },
+    {
+      "objectiveCode": "G1-T2-01-06",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 30
+      },
+      "basis": "Count forwards and backwards in 1s, from any number between 1-30"
+    },
+    {
+      "objectiveCode": "G1-T2-01-07",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          5
+        ],
+        "max": 30
+      },
+      "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 30"
+    },
+    {
+      "objectiveCode": "G1-T2-01-08",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 40
+      },
+      "basis": "Count forwards and backwards in 1s, from any number between 1-40"
+    },
+    {
+      "objectiveCode": "G1-T2-01-09",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          5,
+          10
+        ],
+        "max": 40
+      },
+      "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 40"
+    },
+    {
+      "objectiveCode": "G1-T2-01-10",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 50
+      },
+      "basis": "Count forwards and backwards in 1s, from any number between 1-50"
+    },
+    {
+      "objectiveCode": "G1-T2-01-11",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          5,
+          10
+        ],
+        "max": 50
+      },
+      "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 50"
+    },
+    {
+      "objectiveCode": "G1-T2-02-01",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "count": 3
+      },
+      "basis": "Order a given set of numbers: – smallest to greatest, greatest to smallest [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-02-02",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 5,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Compare numbers to 5 say which is more, less: – use relationship between more & less (+, -) – recognition of dot formation 1-5 – position: after, before, between first, last, in the middle"
+    },
+    {
+      "objectiveCode": "G1-T2-02-02",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 5
+      },
+      "basis": "Compare numbers to 5 say which is more, less: – use relationship between more & less (+, -) – recognition of dot formation 1-5 – position: after, before, between first, last, in the middle"
+    },
+    {
+      "objectiveCode": "G1-T2-02-03",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 7,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Compare numbers to 7 say which is more, less: – use relationship between more and less (+, -) – recognition of dot formation 1-7 – position: after, before, between first, last, in the middle, use number line"
+    },
+    {
+      "objectiveCode": "G1-T2-02-03",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 7
+      },
+      "basis": "Compare numbers to 7 say which is more, less: – use relationship between more and less (+, -) – recognition of dot formation 1-7 – position: after, before, between first, last, in the middle, use number line"
+    },
+    {
+      "objectiveCode": "G1-T2-02-04",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "count": 3
+      },
+      "basis": "Order a given set of numbers: – ascending, descending order, left to right [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-02-05",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 9,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Compare numbers to 9 say which is more, less: – use relationship between more & less (+, -) – recognition of dot formation 1-9 – position: after, before, between, first, last, in the middle, use number line"
+    },
+    {
+      "objectiveCode": "G1-T2-02-05",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 9
+      },
+      "basis": "Compare numbers to 9 say which is more, less: – use relationship between more & less (+, -) – recognition of dot formation 1-9 – position: after, before, between, first, last, in the middle, use number line"
+    },
+    {
+      "objectiveCode": "G1-T2-02-06",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "count": 3
+      },
+      "basis": "Mental maths number range 10: Order a given set of numbers [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-02-07",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Compare numbers to 10 say which is more, less: – use relationship between more & less (+, -) – recognition of dot formation 1-10 – position: after, before, between, first, last, in the middle, left, right, use number line"
+    },
+    {
+      "objectiveCode": "G1-T2-02-07",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 10
+      },
+      "basis": "Compare numbers to 10 say which is more, less: – use relationship between more & less (+, -) – recognition of dot formation 1-10 – position: after, before, between, first, last, in the middle, left, right, use number line"
+    },
+    {
+      "objectiveCode": "G1-T2-02-08",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Compare numbers to 10 say which is more, less – use relationship between more & less (+, -) – recognition of dot formation 1-10 – position: after, before, between, to the left, to the right of, use number line"
+    },
+    {
+      "objectiveCode": "G1-T2-02-08",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 10
+      },
+      "basis": "Compare numbers to 10 say which is more, less – use relationship between more & less (+, -) – recognition of dot formation 1-10 – position: after, before, between, to the left, to the right of, use number line"
+    },
+    {
+      "objectiveCode": "G1-T2-03-01",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 20
+      },
+      "basis": "Give a reasonable estimate, check by counting out objects reliably encourage group counting [range 20 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-04-01",
+      "templateKey": "number-names",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 50,
+        "direction": [
+          "toNumber"
+        ]
+      },
+      "basis": "Recognise, identify, read number symbols from 1-50"
+    },
+    {
+      "objectiveCode": "G1-T2-04-02",
+      "templateKey": "number-names",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "direction": [
+          "toWords",
+          "toNumber"
+        ]
+      },
+      "basis": "Write number symbols and number names to 10"
+    },
+    {
+      "objectiveCode": "G1-T2-05-01",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 10
+      },
+      "basis": "Compare collection of objects according to: – many, fewer; most, least [range 10 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T2-05-02",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 10
+      },
+      "basis": "Order collection of objects from: – most to least and least to most [range 10 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T2-05-03",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 10
+      },
+      "basis": "Compare collection of objects according to: – most, least; more than, less than [range 10 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T2-05-04",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 10
+      },
+      "basis": "Order collection of objects from: – most to least, and least to most [range 10 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T2-05-05",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 10
+      },
+      "basis": "Compare collection of objects according to: – the same as, just as many; different [range 10 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T2-05-06",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 10
+      },
+      "basis": "Order collection of objects according to: – most to least and least to most [range 10 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T2-05-07",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 10
+      },
+      "basis": "Compare collection of objects according to: – more than, less than; [range 10 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T2-06-01",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 10
+      },
+      "basis": "Describe and compare numbers: – smaller than, greater than; is equal to [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-06-02",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "count": 3
+      },
+      "basis": "Order numbers from – smallest to greatest and greatest to smallest [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-06-03",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          1
+        ]
+      },
+      "basis": "Describe and compare numbers: – more than, less than (1 more, 1 less) [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-06-03",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 10
+      },
+      "basis": "Describe and compare numbers: – more than, less than (1 more, 1 less) [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-06-04",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "count": 3
+      },
+      "basis": "Order numbers: – before, after, between/ in the middle – use the number line 1-10 [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-06-04",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Order numbers: – before, after, between/ in the middle – use the number line 1-10 [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-06-05",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          2
+        ]
+      },
+      "basis": "Describe and compare numbers: – greater than, smaller than – more than, less than (2 more, 2 less) – is equal to [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-06-05",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 10
+      },
+      "basis": "Describe and compare numbers: – greater than, smaller than – more than, less than (2 more, 2 less) – is equal to [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-06-06",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "count": 3
+      },
+      "basis": "Order numbers: – before, after, between, in the middle – use the number line [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-06-06",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Order numbers: – before, after, between, in the middle – use the number line [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-06-07",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          2
+        ]
+      },
+      "basis": "Describe and compare numbers: – 2 more, 2 less than [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-06-07",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 10
+      },
+      "basis": "Describe and compare numbers: – 2 more, 2 less than [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-06-08",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "count": 3
+      },
+      "basis": "Order numbers: – before, after, in the middle – use the number line – ascending, descending order [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-06-08",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Order numbers: – before, after, in the middle – use the number line – ascending, descending order [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-06-09",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "asks": [
+          "more",
+          "less"
+        ],
+        "by": [
+          1,
+          2
+        ]
+      },
+      "basis": "Compare numbers- which is more, less: – 1, 2 more, 1, 2 less [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-06-09",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 10
+      },
+      "basis": "Compare numbers- which is more, less: – 1, 2 more, 1, 2 less [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-06-10",
+      "templateKey": "number-names",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "direction": [
+          "toWords",
+          "toNumber"
+        ]
+      },
+      "basis": "Identify, read, write numbers, symbols and number names: – on the number line, (1st-10th) [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-06-11",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Describe, compare numbers – before, after, in the middle [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-06-11",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 10
+      },
+      "basis": "Describe, compare numbers – before, after, in the middle [range 10 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T2-07-01",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "÷"
+        ],
+        "max": 20,
+        "factorMax": 5
+      },
+      "basis": "Solve problems in context and explain own solutions to problems involving: – addition and subtraction – equal sharing and grouping that may include remainders [range 20 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G1-T2-07-02",
+      "templateKey": "money",
+      "type": "numeric",
+      "params": {
+        "max": 20,
+        "change": false
+      },
+      "basis": "Solve problems in context and explain solutions to problems: Recognise SA currency [range 20 from the objective before]"
+    },
+    {
+      "objectiveCode": "G1-T2-07-03",
+      "templateKey": "money",
+      "type": "numeric",
+      "params": {
+        "max": 20,
+        "change": true
+      },
+      "basis": "Solve money problems involving totals, change [range 20 from the objective before]"
+    },
+    {
+      "objectiveCode": "G1-T2-07-04",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "×",
+          "÷"
+        ],
+        "max": 20,
+        "factorMax": 5
+      },
+      "basis": "Solve problems in context and explain own solutions to problems involving: – addition and subtraction – repeated addition – equal sharing and grouping that may include remainders [range 20 from the objective before]"
+    },
+    {
+      "objectiveCode": "G1-T2-08-01",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 6,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Addition and subtraction up to 6 (+, -, =, □)"
+    },
+    {
+      "objectiveCode": "G1-T2-08-02",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 5
+      },
+      "basis": "Context-free calculations to 10: Practise number bonds up to 5"
+    },
+    {
+      "objectiveCode": "G1-T2-08-04",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 7,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Addition and subtraction up to 7 (+, -, =, □)"
+    },
+    {
+      "objectiveCode": "G1-T2-08-05",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 6
+      },
+      "basis": "Context-free calculations to 10: Practise number bonds up to 6"
+    },
+    {
+      "objectiveCode": "G1-T2-08-06",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 8,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Addition and subtraction up to 8 (+, -, =, □)"
+    },
+    {
+      "objectiveCode": "G1-T2-08-07",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 7
+      },
+      "basis": "Context-free calculations to 10: Practise number bonds up to 7"
+    },
+    {
+      "objectiveCode": "G1-T2-08-08",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 9,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Addition and subtraction up to 9 (+, -, =, □)"
+    },
+    {
+      "objectiveCode": "G1-T2-08-09",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 10,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Addition and subtraction up to 10 (+, -, =, □)"
+    },
+    {
+      "objectiveCode": "G1-T2-10-01",
+      "templateKey": "longest-shortest",
+      "type": "multiple_choice",
+      "params": {
+        "count": 2
+      },
+      "basis": "Length: Compare length of objects."
+    },
+    {
+      "objectiveCode": "G1-T2-10-02",
+      "templateKey": "longest-shortest",
+      "type": "multiple_choice",
+      "params": {
+        "count": 2
+      },
+      "basis": "Talk about comparisons: Long, short, longer"
+    },
+    {
+      "objectiveCode": "G1-T2-10-03",
+      "templateKey": "longest-shortest",
+      "type": "multiple_choice",
+      "params": {
+        "count": 2
+      },
+      "basis": "Estimate and compare lengths: Shorter, taller"
+    },
+    {
+      "objectiveCode": "G1-T2-13-02",
+      "templateKey": "name-shape",
+      "type": "multiple_choice",
+      "params": {
+        "shapes": [
+          "circle",
+          "triangle",
+          "square"
+        ]
+      },
+      "basis": "Recognise and name: Circles, triangles, squares"
+    },
+    {
+      "objectiveCode": "G1-T2-14-02",
+      "templateKey": "read-pictograph",
+      "type": "numeric",
+      "params": {
+        "asks": [
+          "value"
+        ],
+        "per": [
+          1
+        ],
+        "rows": 3
+      },
+      "basis": "Answer questions about data in pictograph"
+    },
+    {
+      "objectiveCode": "G1-T3-01-01",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 50
+      },
+      "basis": "Count forwards and backwards in 1s, from any number between 1-50"
+    },
+    {
+      "objectiveCode": "G1-T3-01-02",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          5,
+          10
+        ],
+        "max": 50
+      },
+      "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 50 – see the relationship with addition – emphasise more than – ascending order"
+    },
+    {
+      "objectiveCode": "G1-T3-01-03",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 60
+      },
+      "basis": "Count forwards and backwards in 1s, from any number between 1-60"
+    },
+    {
+      "objectiveCode": "G1-T3-01-04",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          5,
+          10
+        ],
+        "max": 60
+      },
+      "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 60 – see the relationship with addition – emphasise more than – ascending order"
+    },
+    {
+      "objectiveCode": "G1-T3-01-05",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 70
+      },
+      "basis": "Count forwards and backwards in 1s, from any number between 1-70"
+    },
+    {
+      "objectiveCode": "G1-T3-01-06",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          5,
+          10
+        ],
+        "max": 70
+      },
+      "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 70 – see the relationship with addition – emphasise more than – ascending order"
+    },
+    {
+      "objectiveCode": "G1-T3-01-07",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 80
+      },
+      "basis": "Count forwards and backwards in 1s, from any number between 1-80"
+    },
+    {
+      "objectiveCode": "G1-T3-01-08",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          5,
+          10
+        ],
+        "max": 80
+      },
+      "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 80 – see the relationship with addition – emphasise more than – ascending order"
+    },
+    {
+      "objectiveCode": "G1-T3-02-01",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "count": 3
+      },
+      "basis": "Order a given set of numbers 1-10: – smallest to greatest, greatest to smallest"
+    },
+    {
+      "objectiveCode": "G1-T3-02-02",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Compare numbers to 10 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between first, last, in the middle"
+    },
+    {
+      "objectiveCode": "G1-T3-02-02",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 10
+      },
+      "basis": "Compare numbers to 10 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between first, last, in the middle"
+    },
+    {
+      "objectiveCode": "G1-T3-02-03",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 15
+      },
+      "basis": "Mental maths number range 15: Rapid recall of number bonds [range 15 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T3-02-04",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 5,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Practise addition and subtraction facts to 5"
+    },
+    {
+      "objectiveCode": "G1-T3-02-05",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 12,
+        "count": 4
+      },
+      "basis": "Order a given set of numbers 1-12: – smallest to greatest, greatest to smallest"
+    },
+    {
+      "objectiveCode": "G1-T3-02-06",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 12,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Compare numbers to 12 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between first, last, in the middle, use number line"
+    },
+    {
+      "objectiveCode": "G1-T3-02-06",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 12
+      },
+      "basis": "Compare numbers to 12 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between first, last, in the middle, use number line"
+    },
+    {
+      "objectiveCode": "G1-T3-02-07",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 15,
+        "count": 4
+      },
+      "basis": "Order a given set of numbers 1-15: – ascending, descending order"
+    },
+    {
+      "objectiveCode": "G1-T3-02-08",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 15,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Compare numbers to 15 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between, first, last, in the middle, use number line"
+    },
+    {
+      "objectiveCode": "G1-T3-02-08",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 15
+      },
+      "basis": "Compare numbers to 15 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between, first, last, in the middle, use number line"
+    },
+    {
+      "objectiveCode": "G1-T3-02-09",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 5
+      },
+      "basis": "Mental maths number range 15: Rapid recall of number bonds to 5"
+    },
+    {
+      "objectiveCode": "G1-T3-02-10",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 15,
+        "count": 4
+      },
+      "basis": "Mental maths number range 15: Order a given set of numbers 1-15"
+    },
+    {
+      "objectiveCode": "G1-T3-02-11",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 15,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Compare numbers to 15 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between, first, last, in the middle, left, right, use number line"
+    },
+    {
+      "objectiveCode": "G1-T3-02-11",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 15
+      },
+      "basis": "Compare numbers to 15 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between, first, last, in the middle, left, right, use number line"
+    },
+    {
+      "objectiveCode": "G1-T3-02-12",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 15,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Compare numbers to 15 say which is more, less: – use relationship between more and less (+, -) – position: after, before, between, to the left, to the right of…, use number line"
+    },
+    {
+      "objectiveCode": "G1-T3-02-12",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 15
+      },
+      "basis": "Compare numbers to 15 say which is more, less: – use relationship between more and less (+, -) – position: after, before, between, to the left, to the right of…, use number line"
+    },
+    {
+      "objectiveCode": "G1-T3-03-01",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 40
+      },
+      "basis": "Give a reasonable estimate, check by counting out objects reliably encourage group counting [range 40 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T3-04-01",
+      "templateKey": "number-names",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 80,
+        "direction": [
+          "toNumber"
+        ]
+      },
+      "basis": "Recognise, identify, read number symbols from 1-80"
+    },
+    {
+      "objectiveCode": "G1-T3-04-02",
+      "templateKey": "number-names",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 15,
+        "direction": [
+          "toWords",
+          "toNumber"
+        ]
+      },
+      "basis": "Write number symbols and number names to 15"
+    },
+    {
+      "objectiveCode": "G1-T3-05-01",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 15
+      },
+      "basis": "Compare collection of objects according to: – many, fewer; most, least [range 15 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T3-05-02",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 15
+      },
+      "basis": "Order collection of objects from: – most to least and least to most [range 15 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T3-05-03",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 15
+      },
+      "basis": "Compare collection of objects according to: – most, least; more than, less than [range 15 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T3-05-04",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 15
+      },
+      "basis": "Order collection of objects from: – most to least, and least to most [range 15 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T3-05-05",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 15
+      },
+      "basis": "Compare collection of objects according to: – the same as, just as many; different [range 15 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T3-05-06",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 15
+      },
+      "basis": "Order collection of objects according to: – most to least and least to most [range 15 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T3-05-07",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 15
+      },
+      "basis": "Compare collection of objects according to: – more than, less than; [range 15 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T3-06-01",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 15
+      },
+      "basis": "Describe and compare numbers: – smaller than, greater than [range 15 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T3-06-02",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 15,
+        "count": 4
+      },
+      "basis": "Describe and order numbers: – smallest to greatest and greatest to smallest – before, after, in the middle between [range 15 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T3-06-02",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 15,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Describe and order numbers: – smallest to greatest and greatest to smallest – before, after, in the middle between [range 15 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T3-06-03",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 15
+      },
+      "basis": "Describe and compare numbers: – more than, less than; is equal to [range 15 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T3-06-04",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 15,
+        "count": 4
+      },
+      "basis": "Describe and order numbers: – smallest to greatest, greatest to smallest – before, after, in the middle between – use the number line 0-15 [range 15 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T3-06-04",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 15,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Describe and order numbers: – smallest to greatest, greatest to smallest – before, after, in the middle between – use the number line 0-15 [range 15 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T3-06-05",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 15,
+        "count": 4
+      },
+      "basis": "Order numbers: – smallest to greatest, greatest to smallest – before, after, in the middle between – use the number line 0-15 [range 15 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T3-06-05",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 15,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Order numbers: – smallest to greatest, greatest to smallest – before, after, in the middle between – use the number line 0-15 [range 15 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T3-06-06",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 15,
+        "count": 4
+      },
+      "basis": "Order numbers: – before, after, in the middle – use the number line 0-15 [range 15 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T3-06-06",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 15,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Order numbers: – before, after, in the middle – use the number line 0-15 [range 15 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T3-07-01",
+      "templateKey": "expand-number",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 15
+      },
+      "basis": "Decompose 2-digit numbers of multiples of ten and ones e.g. 11 is 10 and 1 [range 15 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T3-07-02",
+      "templateKey": "expand-number",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 15
+      },
+      "basis": "Decompose 2-digit numbers of multiples of ten and ones e.g. 12 is 10 and 2 [range 15 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T3-07-03",
+      "templateKey": "expand-number",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 15
+      },
+      "basis": "Decompose 2-digit numbers of multiples of ten and ones e.g. 13 is 10 and 3 [range 15 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T3-07-04",
+      "templateKey": "expand-number",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 15
+      },
+      "basis": "Decompose 2-digit numbers of multiples of ten and ones e.g. 14 is 10 and 4 [range 15 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T3-07-05",
+      "templateKey": "expand-number",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 15
+      },
+      "basis": "Decompose 2-digit numbers of multiples of ten and ones e.g. 15 is 10 and 5 [range 15 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T3-08-01",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "÷"
+        ],
+        "max": 20,
+        "factorMax": 5
+      },
+      "basis": "Solve problems in context and explain own solutions to problems involving: – addition and subtraction – equal sharing and grouping that may include remainders [range 20 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G1-T3-08-02",
+      "templateKey": "money",
+      "type": "numeric",
+      "params": {
+        "max": 20,
+        "change": true
+      },
+      "basis": "Recognise SA currency: – solve money problems involving totals and change [range 20 from the objective before]"
+    },
+    {
+      "objectiveCode": "G1-T3-09-01",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 10,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Addition and subtraction up to 10 (+, -, =, □)"
+    },
+    {
+      "objectiveCode": "G1-T3-09-02",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 7
+      },
+      "basis": "Context-free calculations to 15: Practise number bonds up to 7"
+    },
+    {
+      "objectiveCode": "G1-T3-09-04",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 8
+      },
+      "basis": "Context-free calculations to 15: Practise number bonds up to 8"
+    },
+    {
+      "objectiveCode": "G1-T3-09-05",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 15,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Addition and subtraction up to 15 (+, -, =, □)"
+    },
+    {
+      "objectiveCode": "G1-T3-09-06",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 9
+      },
+      "basis": "Context-free calculations to 15: Practise number bonds up to 9"
+    },
+    {
+      "objectiveCode": "G1-T3-10-02",
+      "templateKey": "name-shape",
+      "type": "multiple_choice",
+      "params": {
+        "shapes": [
+          "circle",
+          "triangle",
+          "square"
+        ]
+      },
+      "basis": "Recognise & name: circles, triangles, squares"
+    },
+    {
+      "objectiveCode": "G1-T3-13-01",
+      "templateKey": "calendar",
+      "type": "multiple_choice",
+      "params": {
+        "asks": [
+          "dayAfter",
+          "dayBefore",
+          "monthAfter",
+          "monthBefore"
+        ]
+      },
+      "basis": "During whole class teaching time: morning, afternoon, evening; days of the week; a long time, a short time; sequence days of the week; months of the year; place birthdays on the calendar."
+    },
+    {
+      "objectiveCode": "G1-T4-01-01",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 80
+      },
+      "basis": "Count forwards and backwards in 1s, from any number between 1-80: – link to one more, one less (+, -)"
+    },
+    {
+      "objectiveCode": "G1-T4-01-02",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          5,
+          10
+        ],
+        "max": 80
+      },
+      "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 & 80 – see the relationship with addition – emphasise more than – ascending order"
+    },
+    {
+      "objectiveCode": "G1-T4-01-03",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 90
+      },
+      "basis": "Count forwards and backwards in 1s, from any number between 1-90: – link to one more, one less (+, -)"
+    },
+    {
+      "objectiveCode": "G1-T4-01-04",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          5,
+          10
+        ],
+        "max": 90
+      },
+      "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 90 – see the relationship with addition – emphasise more than, less than – ascending order"
+    },
+    {
+      "objectiveCode": "G1-T4-01-05",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          5,
+          10
+        ],
+        "max": 90
+      },
+      "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 & 90 – see the relationship with addition – emphasise more than – ascending order"
+    },
+    {
+      "objectiveCode": "G1-T4-01-06",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          1
+        ],
+        "max": 100
+      },
+      "basis": "Count forwards and backwards in 1s, from any number between 1-100: – link to make one more, one less (+, -)"
+    },
+    {
+      "objectiveCode": "G1-T4-01-07",
+      "templateKey": "count-on",
+      "type": "numeric",
+      "params": {
+        "steps": [
+          2,
+          5,
+          10
+        ],
+        "max": 100
+      },
+      "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 100 – see the relationship with addition – emphasise more than – ascending order"
+    },
+    {
+      "objectiveCode": "G1-T4-02-01",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 16,
+        "count": 4
+      },
+      "basis": "Order a given set of numbers 1-16: – smallest to greatest, greatest to smallest"
+    },
+    {
+      "objectiveCode": "G1-T4-02-02",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 16,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Compare numbers to 16 say which is more, less: – use relationship between more, less – position: after, before, between first, last, in the middle"
+    },
+    {
+      "objectiveCode": "G1-T4-02-02",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 16
+      },
+      "basis": "Compare numbers to 16 say which is more, less: – use relationship between more, less – position: after, before, between first, last, in the middle"
+    },
+    {
+      "objectiveCode": "G1-T4-02-03",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 8
+      },
+      "basis": "Mental maths number range 20: Rapid recall of number bonds to 8"
+    },
+    {
+      "objectiveCode": "G1-T4-02-04",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 8,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Recall addition and subtraction facts to 8"
+    },
+    {
+      "objectiveCode": "G1-T4-02-05",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 17,
+        "count": 4
+      },
+      "basis": "Order a given set of numbers 1-17: – smallest to greatest, greatest to smallest"
+    },
+    {
+      "objectiveCode": "G1-T4-02-06",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 17,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Compare numbers to 17 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between first, last, in the middle, use number line"
+    },
+    {
+      "objectiveCode": "G1-T4-02-06",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 17
+      },
+      "basis": "Compare numbers to 17 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between first, last, in the middle, use number line"
+    },
+    {
+      "objectiveCode": "G1-T4-02-07",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 18,
+        "count": 4
+      },
+      "basis": "Order a given set of numbers 1-18: – ascending, descending order, left to right"
+    },
+    {
+      "objectiveCode": "G1-T4-02-08",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 18,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Compare numbers to 18 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between, first, last, in the middle, use number line"
+    },
+    {
+      "objectiveCode": "G1-T4-02-08",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 18
+      },
+      "basis": "Compare numbers to 18 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between, first, last, in the middle, use number line"
+    },
+    {
+      "objectiveCode": "G1-T4-02-09",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 9
+      },
+      "basis": "Mental maths number range 20: Number bonds to 9"
+    },
+    {
+      "objectiveCode": "G1-T4-02-10",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 9,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Recall addition and subtraction facts to 9"
+    },
+    {
+      "objectiveCode": "G1-T4-02-11",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 20,
+        "count": 4
+      },
+      "basis": "Mental maths number range 20: Order a given set of numbers 1-20"
+    },
+    {
+      "objectiveCode": "G1-T4-02-12",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 15,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Compare numbers to 15 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between, first, last, in the middle, left, right, use number line"
+    },
+    {
+      "objectiveCode": "G1-T4-02-12",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 15
+      },
+      "basis": "Compare numbers to 15 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between, first, last, in the middle, left, right, use number line"
+    },
+    {
+      "objectiveCode": "G1-T4-02-13",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 10
+      },
+      "basis": "Mental maths number range 20: Number bonds to 10"
+    },
+    {
+      "objectiveCode": "G1-T4-02-14",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 10,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Recall addition and subtraction facts to 10"
+    },
+    {
+      "objectiveCode": "G1-T4-02-15",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 15,
+        "count": 4
+      },
+      "basis": "Mental maths number range 20: Order a given set of numbers 1-15"
+    },
+    {
+      "objectiveCode": "G1-T4-02-16",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 15,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Compare numbers to 15 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between, to the left, to the right of…, use number line"
+    },
+    {
+      "objectiveCode": "G1-T4-02-16",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 15
+      },
+      "basis": "Compare numbers to 15 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between, to the left, to the right of…, use number line"
+    },
+    {
+      "objectiveCode": "G1-T4-02-17",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 5
+      },
+      "basis": "Mental maths number range 20: Number bonds to 5"
+    },
+    {
+      "objectiveCode": "G1-T4-03-01",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 50
+      },
+      "basis": "Give a reasonable estimate, check by counting out objects encourage group counting [range 50 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T4-04-01",
+      "templateKey": "number-names",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 100,
+        "direction": [
+          "toNumber"
+        ]
+      },
+      "basis": "Recognise, identify, read number symbols from 1-100"
+    },
+    {
+      "objectiveCode": "G1-T4-04-02",
+      "templateKey": "number-names",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 20,
+        "direction": [
+          "toWords",
+          "toNumber"
+        ]
+      },
+      "basis": "Write number symbols and number names to 20"
+    },
+    {
+      "objectiveCode": "G1-T4-05-01",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 20
+      },
+      "basis": "Compare collection of objects according to: – many, fewer; most, least [range 20 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T4-05-02",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 20
+      },
+      "basis": "Order collection of objects from: – most to least and least to most [range 20 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T4-05-03",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 20
+      },
+      "basis": "Compare collection of objects according to: – most, least; more than, less than [range 20 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T4-05-04",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 20
+      },
+      "basis": "Order collection of objects from: – most to least, and least to most [range 20 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T4-05-05",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 20
+      },
+      "basis": "Compare collection of objects according to: – the same as, just as many; different [range 20 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T4-05-06",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 20
+      },
+      "basis": "Order collection of objects according to: – most to least and least to most [range 20 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T4-05-07",
+      "templateKey": "count-objects",
+      "type": "numeric",
+      "params": {
+        "min": 1,
+        "max": 20
+      },
+      "basis": "Compare collection of objects according to: – more than, less than; [range 20 from the topic heading; the child counts each collection; side-by-side collections still to come]"
+    },
+    {
+      "objectiveCode": "G1-T4-06-01",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 20
+      },
+      "basis": "Describe and compare numbers: – smaller than, greater than [range 20 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T4-06-02",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 20,
+        "count": 4
+      },
+      "basis": "Describe and order numbers: – from smallest to greatest and greatest to smallest [range 20 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T4-06-03",
+      "templateKey": "ordinal",
+      "type": "multiple_choice",
+      "params": {
+        "count": 10
+      },
+      "basis": "Use ordinal numbers to show order, place, position: – position objects in a line from first, second, third… tenth, last"
+    },
+    {
+      "objectiveCode": "G1-T4-06-04",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 20
+      },
+      "basis": "Describe and compare numbers: – more than, less than; is equal to [range 20 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T4-06-05",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 20,
+        "count": 4
+      },
+      "basis": "Describe and order numbers: – before, after, in the middle between – use number line 0-20 [range 20 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T4-06-05",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 20,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Describe and order numbers: – before, after, in the middle between – use number line 0-20 [range 20 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T4-06-06",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 20
+      },
+      "basis": "Describe and compare numbers: – is equal to [range 20 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T4-06-07",
+      "templateKey": "ordinal",
+      "type": "multiple_choice",
+      "params": {
+        "count": 10
+      },
+      "basis": "Use ordinal numbers to show order, place, position: – order numbers from first to tenth 1st- 10th"
+    },
+    {
+      "objectiveCode": "G1-T4-06-08",
+      "templateKey": "compare-symbol",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 20
+      },
+      "basis": "Describe and compare numbers: – more than, less than [range 20 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T4-06-09",
+      "templateKey": "order-numbers",
+      "type": "multiple_choice",
+      "params": {
+        "min": 0,
+        "max": 20,
+        "count": 4
+      },
+      "basis": "Describe and order numbers: – smallest to greatest, greatest to smallest – before, after, in the middle between – use number line 0-20 [range 20 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T4-06-09",
+      "templateKey": "number-neighbours",
+      "type": "numeric",
+      "params": {
+        "min": 0,
+        "max": 20,
+        "asks": [
+          "after",
+          "before",
+          "between"
+        ]
+      },
+      "basis": "Describe and order numbers: – smallest to greatest, greatest to smallest – before, after, in the middle between – use number line 0-20 [range 20 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T4-06-10",
+      "templateKey": "ordinal",
+      "type": "multiple_choice",
+      "params": {
+        "count": 10
+      },
+      "basis": "Use ordinal numbers to show order, place, position: – order numbers from first to tenth 1st-10th"
+    },
+    {
+      "objectiveCode": "G1-T4-07-01",
+      "templateKey": "expand-number",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 20
+      },
+      "basis": "Decompose two-digit numbers into multiples of ten and ones, e.g. 16 is 10 and 6 [range 20 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T4-07-02",
+      "templateKey": "expand-number",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 20
+      },
+      "basis": "Decompose two-digit numbers into multiples of ten and ones, e.g. 17 is 10 and 7 [range 20 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T4-07-03",
+      "templateKey": "expand-number",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 20
+      },
+      "basis": "Decompose two-digit numbers into multiples of ten and ones, e.g. 18 is 10 and 8 [range 20 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T4-07-04",
+      "templateKey": "expand-number",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 20
+      },
+      "basis": "Decompose two-digit numbers into multiples of ten and ones, e.g. 19 is 1 ten and 9 ones [range 20 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T4-07-05",
+      "templateKey": "expand-number",
+      "type": "numeric",
+      "params": {
+        "min": 10,
+        "max": 20
+      },
+      "basis": "Decompose two-digit numbers into multiples of tens and ones, e.g. 20 is 2 ten and 0 ones [range 20 from the topic heading]"
+    },
+    {
+      "objectiveCode": "G1-T4-08-01",
+      "templateKey": "word-problem",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "÷"
+        ],
+        "max": 20,
+        "factorMax": 5
+      },
+      "basis": "Solve problems in context and explain own solutions to problems involving: – addition and subtraction – equal sharing and grouping that may include remainders [range 20 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G1-T4-08-02",
+      "templateKey": "money",
+      "type": "numeric",
+      "params": {
+        "max": 20,
+        "change": true
+      },
+      "basis": "Recognise SA currency: – Solve money problems involving totals and change [range 20 from the objective before]"
+    },
+    {
+      "objectiveCode": "G1-T4-09-01",
+      "templateKey": "add-subtract-within",
+      "type": "numeric",
+      "params": {
+        "max": 16,
+        "ops": [
+          "+",
+          "−"
+        ]
+      },
+      "basis": "Addition and subtraction up to 16 (+, -, =, □)"
+    },
+    {
+      "objectiveCode": "G1-T4-09-02",
+      "templateKey": "missing-number",
+      "type": "numeric",
+      "params": {
+        "ops": [
+          "+"
+        ],
+        "max": 8
+      },
+      "basis": "Context-free calculations to 20: Practise number bonds up to 8"
+    },
+    {
+      "objectiveCode": "G1-T4-12-04",
+      "templateKey": "number-pattern",
+      "type": "numeric",
+      "params": {
+        "kinds": [
+          "difference"
+        ],
+        "max": 100,
+        "steps": [
+          1,
+          2,
+          5,
+          10
+        ]
+      },
+      "basis": "Number patterns are integrated with counting [range 20 from the objective before; steps 1, 2, 5, 10 NOT FROM ATP]"
+    }
+  ],
+  "activities": [
+    {
+      "objectiveCode": "G1-T1-09-01",
+      "why": "Talking about it with a parent (the words of time, position or patterns): not marked."
+    },
+    {
+      "objectiveCode": "G1-T1-09-02",
+      "why": "Talking about it with a parent (the words of time, position or patterns): not marked."
+    },
+    {
+      "objectiveCode": "G1-T1-10-01",
+      "why": "Measured with real things (hands, string, cups, a balance); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G1-T1-10-02",
+      "why": "Measured with real things (hands, string, cups, a balance); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G1-T1-10-03",
+      "why": "Measured with real things (hands, string, cups, a balance); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G1-T1-11-01",
+      "why": "Collecting, sorting and drawing real things at home; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G1-T1-11-03",
+      "why": "Collecting, sorting and drawing real things at home; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G1-T1-12-01",
+      "why": "Talking about it with a parent (the words of time, position or patterns): not marked."
+    },
+    {
+      "objectiveCode": "G1-T1-14-01",
+      "why": "Making, drawing or packing out with real things; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G1-T1-15-03",
+      "why": "Following and giving directions by moving around; done at home, not marked."
+    },
+    {
+      "objectiveCode": "G1-T1-15-04",
+      "why": "Following and giving directions by moving around; done at home, not marked."
+    },
+    {
+      "objectiveCode": "G1-T2-11-02",
+      "why": "Making, drawing or packing out with real things; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G1-T2-12-01",
+      "why": "Making, drawing or packing out with real things; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G1-T2-12-02",
+      "why": "Making, drawing or packing out with real things; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G1-T2-12-03",
+      "why": "Making, drawing or packing out with real things; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G1-T2-13-01",
+      "why": "Following and giving directions by moving around; done at home, not marked."
+    },
+    {
+      "objectiveCode": "G1-T2-14-01",
+      "why": "Collecting, sorting and drawing real things at home; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G1-T3-10-01",
+      "why": "Following and giving directions by moving around; done at home, not marked."
+    },
+    {
+      "objectiveCode": "G1-T3-11-02",
+      "why": "Making, drawing or packing out with real things; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G1-T3-11-03",
+      "why": "Making, drawing or packing out with real things; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G1-T3-11-04",
+      "why": "Making, drawing or packing out with real things; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G1-T3-12-01",
+      "why": "Measured with real things (hands, string, cups, a balance); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G1-T3-12-02",
+      "why": "Measured with real things (hands, string, cups, a balance); a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G1-T4-11-01",
+      "why": "Collecting, sorting and drawing real things at home; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G1-T4-12-01",
+      "why": "Making, drawing or packing out with real things; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G1-T4-12-02",
+      "why": "Making, drawing or packing out with real things; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G1-T4-12-03",
+      "why": "Making, drawing or packing out with real things; a 'try this at home' card."
+    }
+  ],
+  "later": [
+    {
+      "objectiveCode": "G1-T2-08-03",
+      "why": "Repeated addition (2 + 2 + 2) needs its own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G1-T2-11-01",
+      "why": "Copying and extending repeating shape patterns needs its own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G1-T3-09-03",
+      "why": "Repeated addition (2 + 2 + 2) needs its own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G1-T3-11-01",
+      "why": "Copying and extending repeating shape patterns needs its own question kind (still to build)."
+    },
+    {
+      "objectiveCode": "G1-T4-09-03",
+      "why": "Repeated addition (2 + 2 + 2) needs its own question kind (still to build)."
+    }
+  ]
+}
