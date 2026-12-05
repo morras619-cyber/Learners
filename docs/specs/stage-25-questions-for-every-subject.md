@@ -1,6 +1,6 @@
 # Stage 25 onwards: questions for every subject and grade
 
-**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14).**
+**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15).**
 
 ## 1. What the founder decided (5 December 2026)
 
@@ -467,5 +467,59 @@ Grade 4, 26c Grade 5, 26d Grade 7 Natural Sciences, 26e Grade 7 Technology.
      selakant;
    - potensiële en kinetiese energie, geleiding, konveksie, straling, isolator;
    - kanteling, intensiteit, wentelbaan, swaartekrag, getye, springgetye.
+
+   A first-language Afrikaans teacher should read them.
+
+## 15. 26e as built: Grade 7 Technology, Terms 1-4
+
+- **96 questions, 3 for each of 32 Grade 7 Technology objectives**, in English and Afrikaans.
+  The other 5 objectives are revision weeks or the formal test, so they are classroom only;
+  their topics are practised through the other objectives. New file:
+  `data/questions/tech/grade7.json`. Review sheet: `docs/review/questions/tech-grade7.md`.
+  - Term 1, the design process (IDMEC), levers, hydraulics and pneumatics, design brief and
+    fitness for purpose, drawing conventions, the "Jaws of Life" model: 24 questions,
+    8 of 10 objectives.
+  - Term 2, structures (purposes, types, triangulation, stiffening, stability), the cell
+    phone tower project, evaluating designs: 24 questions, 8 of 11 objectives.
+  - Term 3, magnetism, simple circuits, electromagnets, cranks and pulleys, the scrap-metal
+    crane project: 27 questions, 9 objectives.
+  - Term 4, refugees' needs, emergency food, protective clothing, emergency shelters,
+    traditional building materials, textiles: 21 questions, 7 objectives.
+- Most Grade 7 Technology objectives are steps of a class project (a model to make, a sketch
+  to draw). The questions test the ideas behind each step, not the making itself.
+- 17 mix-up codes, each explained for parents in both languages (for example "thinks every
+  lever makes work easier", "thinks all metals stick to a magnet", "judges a design only on
+  how it looks"). The coverage list now includes Grade 7 Technology. No code changes in 26e.
+
+**Flagged for the founder**
+
+1. **Staplers (TECH-G7-T1-02-02).** The ATP calls most office staplers third-class levers.
+   Many sources call a desk stapler second-class, depending on how it is pressed. I wrote no
+   question about staplers. A teacher should check.
+2. **The crank (TECH-G7-T3-04-01).** The questions use the ATP's own words, that a crank is
+   "an adaptation of a second-class lever". A teacher should confirm this is how it is taught.
+3. **"Jaws of Life"** is the ATP's name for the rescue tool. It is also a brand name; the
+   questions use it only as the ATP does.
+4. **Examples not in the ATP text:**
+   - a wheelbarrow (second-class lever), a see-saw, a plank lifting a rock;
+   - an egg, a pylon and a dam wall as shell, frame and solid structures; a bird's nest,
+     tortoise shell and spider's web as natural structures;
+   - landline and mobile phone advantages; desk specifications;
+   - war, floods and drought as causes of refugees; maize meal, dried beans and tinned fish
+     as camp food; the steps for making pap;
+   - reflective strips on firefighters' suits; NSRI clothing that is waterproof and helps
+     rescuers float;
+   - how cotton, nylon and wool burn; mud, thatching grass and wooden poles as traditional
+     building materials.
+5. **Refugees and disasters (Term 4).** This is the ATP's scenario. The questions stay
+   practical (shelter, food, water). The founder may want a teacher to check that the tone
+   suits children who may have lived through such events.
+6. **Afrikaans terms** follow common school use:
+   - steunpunt, las, krag, meganiese voordeel, eersteklas-, tweedeklas- en derdeklashefboom;
+   - hidroulika, pneumatika, spuit;
+   - ontwerpopdrag, spesifikasies, beperkings, ergonomie, estetika;
+   - skuinsprojeksie, werkstekening, konstruksielyne, verborge detail;
+   - dop-, raam- en soliede strukture, triangulering, hoekplate, kruisstutte;
+   - slinger, katrol, elektromagneet, ysterhoudend, geelkoper, seil.
 
    A first-language Afrikaans teacher should read them.

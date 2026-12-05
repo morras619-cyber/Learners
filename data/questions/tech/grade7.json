@@ -1,0 +1,2780 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "TECH",
+  "grade": 7,
+  "note": "Grade 7 Technology, Terms 1-4: 3 questions per objective (Stage 26e). Written by Claude from the objectives' own words. Draft, not teacher-reviewed.",
+  "mixUps": {
+    "MIXES_UP_IDMEC_STEPS": {
+      "en": "Mixes up the order of the design process: investigate, design, make, evaluate, communicate.",
+      "af": "Verwar die volgorde van die ontwerpproses: ondersoek, ontwerp, maak, evalueer, kommunikeer."
+    },
+    "MIXES_UP_LEVER_CLASSES": {
+      "en": "Mixes up first-, second- and third-class levers (where the pivot, load and effort are).",
+      "af": "Verwar eerste-, tweede- en derdeklashefbome (waar die steunpunt, las en krag is)."
+    },
+    "LEVERS_ALWAYS_HELP": {
+      "en": "Thinks every lever makes work easier, but third-class levers never give a mechanical advantage.",
+      "af": "Dink elke hefboom maak werk makliker, maar derdeklashefbome gee nooit 'n meganiese voordeel nie."
+    },
+    "AIR_SQUASHES_LIKE_WATER": {
+      "en": "Thinks air and water pass on a push equally well (air squashes; water hardly does).",
+      "af": "Dink lug en water dra 'n stoot ewe goed oor (lug word saamgedruk; water skaars)."
+    },
+    "MIXES_UP_SYRINGE_SIZES": {
+      "en": "Mixes up which syringe gives the bigger force: pushing a small syringe makes a big one push harder.",
+      "af": "Verwar watter spuit die groter krag gee: om 'n klein spuit te druk, laat 'n groot een harder stoot."
+    },
+    "MIXES_UP_BRIEF_AND_SPECS": {
+      "en": "Mixes up a design brief (a short statement of what to make) with specifications and constraints (the details and limits).",
+      "af": "Verwar 'n ontwerpopdrag ('n kort stelling van wat om te maak) met spesifikasies en beperkings (die besonderhede en grense)."
+    },
+    "JUDGES_ON_LOOKS_ONLY": {
+      "en": "Judges a design only on how it looks, not on whether it does the job, is safe and is affordable.",
+      "af": "Beoordeel 'n ontwerp net op hoe dit lyk, nie of dit die werk doen, veilig is en bekostigbaar is nie."
+    },
+    "MIXES_UP_LINE_TYPES": {
+      "en": "Mixes up drawing lines: dark outlines, faint construction lines and dashed hidden detail.",
+      "af": "Verwar tekenlyne: donker buitelyne, dowwe konstruksielyne en gestippelde verborge detail."
+    },
+    "MIXES_UP_STRUCTURE_TYPES": {
+      "en": "Mixes up shell, frame and solid structures.",
+      "af": "Verwar dop-, raam- en soliede strukture."
+    },
+    "SQUARES_ARE_RIGID": {
+      "en": "Thinks a square frame is as stiff as a triangle; squares can be pushed out of shape.",
+      "af": "Dink 'n vierkantige raam is so styf soos 'n driehoek; vierkante kan uit vorm gedruk word."
+    },
+    "TALL_AND_NARROW_IS_STABLE": {
+      "en": "Thinks a tall structure with a narrow base and high centre of gravity is stable.",
+      "af": "Dink 'n hoë struktuur met 'n smal basis en hoë swaartepunt is stabiel."
+    },
+    "ALL_METALS_ARE_MAGNETIC": {
+      "en": "Thinks all metals stick to a magnet; only ferrous metals like iron and steel do.",
+      "af": "Dink alle metale kleef aan 'n magneet; net ysterhoudende metale soos yster en staal doen."
+    },
+    "CIRCUIT_WORKS_WITH_GAP": {
+      "en": "Thinks a circuit works with a gap or an open switch; it must be a complete loop.",
+      "af": "Dink 'n stroombaan werk met 'n gaping of 'n oop skakelaar; dit moet 'n volledige lus wees."
+    },
+    "ELECTROMAGNET_STAYS_ON": {
+      "en": "Thinks an electromagnet stays magnetic when the current is switched off.",
+      "af": "Dink 'n elektromagneet bly magneties wanneer die stroom afgeskakel word."
+    },
+    "MIXES_UP_CIRCUIT_SYMBOLS": {
+      "en": "Mixes up the symbols for circuit parts (cell, switch, bulb, buzzer).",
+      "af": "Verwar die simbole vir stroombaandele (sel, skakelaar, gloeilamp, zoemer)."
+    },
+    "FOOD_NEEDS_MISSED": {
+      "en": "Plans emergency food that is tasty but not nutritious, or that cannot be stored or cooked in a camp.",
+      "af": "Beplan noodkos wat lekker is, maar nie voedsaam nie, of wat nie in 'n kamp gestoor of gekook kan word nie."
+    },
+    "MIXES_UP_PROTECTIVE_CLOTHING": {
+      "en": "Mixes up what protective clothing must do for each job (fire-resistant for firefighters, waterproof and buoyant at sea).",
+      "af": "Verwar wat beskermende klere vir elke werk moet doen (brandbestand vir brandweerlede, waterdig en dryfvermoë op see)."
+    }
+  },
+  "questions": [
+    {
+      "id": "TECH-G7-T1-01-01-Q1",
+      "objective": "TECH-G7-T1-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does IDMEC stand for?",
+        "options": {
+          "a": "investigate, design, make, evaluate, communicate",
+          "b": "imagine, draw, measure, explain, cut",
+          "c": "invent, decorate, market, earn, compete"
+        },
+        "hint": "The steps of the design process.",
+        "why": "IDMEC: investigate, design, make, evaluate, communicate."
+      },
+      "af": {
+        "prompt": "Waarvoor staan IDMEK (IDMEC)?",
+        "options": {
+          "a": "ondersoek, ontwerp, maak, evalueer, kommunikeer",
+          "b": "verbeel, teken, meet, verduidelik, sny",
+          "c": "uitvind, versier, bemark, verdien, meeding"
+        },
+        "hint": "Die stappe van die ontwerpproses.",
+        "why": "IDMEC: ondersoek, ontwerp, maak, evalueer, kommunikeer."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "TECH-G7-T1-01-01-Q2",
+      "objective": "TECH-G7-T1-01-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps of the design process (IDMEC) in order.",
+        "options": {
+          "a": "investigate",
+          "b": "design",
+          "c": "make",
+          "d": "evaluate",
+          "e": "communicate"
+        },
+        "hint": "I, D, M, E, C.",
+        "why": "First investigate the problem, then design, make, evaluate, and communicate."
+      },
+      "af": {
+        "prompt": "Sit die stappe van die ontwerpproses (IDMEC) in volgorde.",
+        "options": {
+          "a": "ondersoek",
+          "b": "ontwerp",
+          "c": "maak",
+          "d": "evalueer",
+          "e": "kommunikeer"
+        },
+        "hint": "I, D, M, E, C.",
+        "why": "Ondersoek eers die probleem, ontwerp dan, maak, evalueer, en kommunikeer."
+      },
+      "answer": ["a", "b", "c", "d", "e"]
+    },
+    {
+      "id": "TECH-G7-T1-01-01-Q3",
+      "objective": "TECH-G7-T1-01-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Emergency workers use the 'Jaws of Life' to rescue people trapped in crashed cars. What problem does this technology solve?",
+        "options": {
+          "a": "It gives a huge force to cut and open metal to free trapped people.",
+          "b": "It makes cars look better after a crash.",
+          "c": "It stops cars from crashing."
+        },
+        "hint": "Think of a bent car door.",
+        "why": "It gives rescuers a very large force to cut and spread metal, so trapped people can be freed quickly."
+      },
+      "af": {
+        "prompt": "Nooddienswerkers gebruik die 'Kake van die Lewe' om mense te red wat in motorongelukke vasgekeer is. Watter probleem los hierdie tegnologie op?",
+        "options": {
+          "a": "Dit gee 'n groot krag om metaal te sny en oop te maak om vasgekeerde mense te bevry.",
+          "b": "Dit laat motors na 'n ongeluk beter lyk.",
+          "c": "Dit keer dat motors bots."
+        },
+        "hint": "Dink aan 'n gebuigde motordeur.",
+        "why": "Dit gee redders 'n baie groot krag om metaal te sny en oop te sprei, sodat vasgekeerde mense vinnig bevry kan word."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "JUDGES_ON_LOOKS_ONLY",
+        "c": "MIXES_UP_IDMEC_STEPS"
+      }
+    },
+    {
+      "id": "TECH-G7-T1-02-01-Q1",
+      "objective": "TECH-G7-T1-02-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each part of a lever to what it is.",
+        "options": {
+          "a": "fulcrum (pivot)",
+          "b": "load",
+          "c": "effort"
+        },
+        "targets": {
+          "1": "the point it turns on",
+          "2": "what is being moved",
+          "3": "the force you apply"
+        },
+        "hint": "Three parts.",
+        "why": "The fulcrum (pivot) is the point it turns on, the load is what is moved, and the effort is the force you apply."
+      },
+      "af": {
+        "prompt": "Pas elke deel van 'n hefboom by wat dit is.",
+        "options": {
+          "a": "steunpunt (spil)",
+          "b": "las",
+          "c": "krag"
+        },
+        "targets": {
+          "1": "die punt waarom dit draai",
+          "2": "wat beweeg word",
+          "3": "die krag wat jy toepas"
+        },
+        "hint": "Drie dele.",
+        "why": "Die steunpunt (spil) is die punt waarom dit draai, die las is wat beweeg word, en die krag is die krag wat jy toepas."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "TECH-G7-T1-02-01-Q2",
+      "objective": "TECH-G7-T1-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a first-class lever, where is the fulcrum?",
+        "options": {
+          "a": "between the effort and the load",
+          "b": "at one end, with the load in the middle",
+          "c": "at one end, with the effort in the middle"
+        },
+        "hint": "Think of a see-saw.",
+        "why": "In a first-class lever, the fulcrum is between the effort and the load."
+      },
+      "af": {
+        "prompt": "Waar is die steunpunt in 'n eersteklashefboom?",
+        "options": {
+          "a": "tussen die krag en die las",
+          "b": "aan een kant, met die las in die middel",
+          "c": "aan een kant, met die krag in die middel"
+        },
+        "hint": "Dink aan 'n wipplank.",
+        "why": "In 'n eersteklashefboom is die steunpunt tussen die krag en die las."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_LEVER_CLASSES",
+        "c": "MIXES_UP_LEVER_CLASSES"
+      }
+    },
+    {
+      "id": "TECH-G7-T1-02-01-Q3",
+      "objective": "TECH-G7-T1-02-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "You use a long plank as a first-class lever to lift a heavy rock. Where should the pivot be to make lifting easiest?",
+        "options": {
+          "a": "Close to the rock, so your end is far from the pivot.",
+          "b": "Close to you, so the rock is far from the pivot.",
+          "c": "It makes no difference where the pivot is."
+        },
+        "hint": "Your end should be the longer side.",
+        "why": "With the pivot close to the load, the effort is far from the pivot, so the mechanical advantage is more than 1."
+      },
+      "af": {
+        "prompt": "Jy gebruik 'n lang plank as 'n eersteklashefboom om 'n swaar rots op te lig. Waar moet die spil wees om dit die maklikste te maak?",
+        "options": {
+          "a": "Naby die rots, sodat jou kant ver van die spil is.",
+          "b": "Naby jou, sodat die rots ver van die spil is.",
+          "c": "Dit maak geen verskil waar die spil is nie."
+        },
+        "hint": "Jou kant moet die langer kant wees.",
+        "why": "Met die spil naby die las is die krag ver van die spil, so die meganiese voordeel is meer as 1."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LEVERS_ALWAYS_HELP",
+        "c": "LEVERS_ALWAYS_HELP"
+      }
+    },
+    {
+      "id": "TECH-G7-T1-02-02-Q1",
+      "objective": "TECH-G7-T1-02-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each tool to its class of lever.",
+        "options": {
+          "a": "scissors",
+          "b": "nutcracker",
+          "c": "tweezers"
+        },
+        "targets": {
+          "1": "first-class",
+          "2": "second-class",
+          "3": "third-class"
+        },
+        "hint": "Where is the pivot, load and effort?",
+        "why": "Scissors are first-class (pivot in the middle), a nutcracker is second-class (load in the middle), and tweezers are third-class (effort in the middle)."
+      },
+      "af": {
+        "prompt": "Pas elke stuk gereedskap by sy klas hefboom.",
+        "options": {
+          "a": "skêr",
+          "b": "neutkraker",
+          "c": "haartangetjie"
+        },
+        "targets": {
+          "1": "eersteklas",
+          "2": "tweedeklas",
+          "3": "derdeklas"
+        },
+        "hint": "Waar is die spil, las en krag?",
+        "why": "'n Skêr is eersteklas (spil in die middel), 'n neutkraker is tweedeklas (las in die middel), en 'n haartangetjie is derdeklas (krag in die middel)."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "TECH-G7-T1-02-02-Q2",
+      "objective": "TECH-G7-T1-02-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Third-class levers always give a mechanical advantage.",
+        "hint": "The effort is in the middle.",
+        "why": "False: third-class levers never give a mechanical advantage. Second-class levers always do."
+      },
+      "af": {
+        "prompt": "Derdeklashefbome gee altyd 'n meganiese voordeel.",
+        "hint": "Die krag is in die middel.",
+        "why": "Onwaar: derdeklashefbome gee nooit 'n meganiese voordeel nie. Tweedeklashefbome gee altyd een."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "LEVERS_ALWAYS_HELP"
+      }
+    },
+    {
+      "id": "TECH-G7-T1-02-02-Q3",
+      "objective": "TECH-G7-T1-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a wheelbarrow, the load is between the wheel (fulcrum) and your hands (effort). Which class of lever is it?",
+        "options": {
+          "a": "second-class",
+          "b": "first-class",
+          "c": "third-class"
+        },
+        "hint": "Load in the middle.",
+        "why": "With the load between the effort and the fulcrum, a wheelbarrow is a second-class lever."
+      },
+      "af": {
+        "prompt": "In 'n kruiwa is die las tussen die wiel (steunpunt) en jou hande (krag). Watter klas hefboom is dit?",
+        "options": {
+          "a": "tweedeklas",
+          "b": "eersteklas",
+          "c": "derdeklas"
+        },
+        "hint": "Las in die middel.",
+        "why": "Met die las tussen die krag en die steunpunt is 'n kruiwa 'n tweedeklashefboom."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_LEVER_CLASSES",
+        "c": "MIXES_UP_LEVER_CLASSES"
+      }
+    },
+    {
+      "id": "TECH-G7-T1-02-03-Q1",
+      "objective": "TECH-G7-T1-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Two syringes are joined by a tube. Which works better to pass on a push: filling them with water or with air?",
+        "options": {
+          "a": "water",
+          "b": "air"
+        },
+        "hint": "Which one can be squashed?",
+        "why": "Water hardly squashes, so it passes on the push almost fully (hydraulics). Air squashes, so some of the push is lost (pneumatics)."
+      },
+      "af": {
+        "prompt": "Twee spuite word met 'n buis verbind. Wat werk beter om 'n stoot oor te dra: om hulle met water of met lug te vul?",
+        "options": {
+          "a": "water",
+          "b": "lug"
+        },
+        "hint": "Watter een kan saamgedruk word?",
+        "why": "Water word skaars saamgedruk, so dit dra die stoot amper heeltemal oor (hidroulika). Lug word saamgedruk, so 'n deel van die stoot gaan verlore (pneumatika)."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "AIR_SQUASHES_LIKE_WATER"
+      }
+    },
+    {
+      "id": "TECH-G7-T1-02-03-Q2",
+      "objective": "TECH-G7-T1-02-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each word to what it uses.",
+        "options": {
+          "a": "hydraulics",
+          "b": "pneumatics"
+        },
+        "targets": {
+          "1": "liquid, like water or oil",
+          "2": "air or gas"
+        },
+        "hint": "Hydro = water.",
+        "why": "Hydraulic systems use liquid (like water or oil); pneumatic systems use air or gas."
+      },
+      "af": {
+        "prompt": "Pas elke woord by wat dit gebruik.",
+        "options": {
+          "a": "hidroulika",
+          "b": "pneumatika"
+        },
+        "targets": {
+          "1": "vloeistof, soos water of olie",
+          "2": "lug of gas"
+        },
+        "hint": "Hidro = water.",
+        "why": "Hidrouliese stelsels gebruik vloeistof (soos water of olie); pneumatiese stelsels gebruik lug of gas."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2"
+      }
+    },
+    {
+      "id": "TECH-G7-T1-02-03-Q3",
+      "objective": "TECH-G7-T1-02-03",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "A small syringe is joined by a water-filled tube to a large syringe. You push the small one. What happens at the large one?",
+        "options": {
+          "a": "It pushes out with a bigger force but moves a shorter distance.",
+          "b": "It pushes out with a smaller force and moves further.",
+          "c": "It pushes out with exactly the same force."
+        },
+        "hint": "Unequal syringes give a mechanical advantage.",
+        "why": "The large syringe pushes out with a bigger force but moves a shorter distance: a mechanical advantage."
+      },
+      "af": {
+        "prompt": "'n Klein spuit is met 'n buis vol water aan 'n groot spuit verbind. Jy druk die klein een. Wat gebeur by die groot een?",
+        "options": {
+          "a": "Dit stoot met 'n groter krag uit, maar beweeg 'n korter afstand.",
+          "b": "Dit stoot met 'n kleiner krag uit en beweeg verder.",
+          "c": "Dit stoot met presies dieselfde krag uit."
+        },
+        "hint": "Ongelyke spuite gee 'n meganiese voordeel.",
+        "why": "Die groot spuit stoot met 'n groter krag uit, maar beweeg 'n korter afstand: 'n meganiese voordeel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_SYRINGE_SIZES",
+        "c": "MIXES_UP_SYRINGE_SIZES"
+      }
+    },
+    {
+      "id": "TECH-G7-T1-03-01-Q1",
+      "objective": "TECH-G7-T1-03-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each design question to the idea it checks.",
+        "options": {
+          "a": "Is it easy to use?",
+          "b": "Does it look good?",
+          "c": "Is it worth what it costs?"
+        },
+        "targets": {
+          "1": "ergonomics",
+          "2": "aesthetics",
+          "3": "cost effective"
+        },
+        "hint": "Fitness for purpose.",
+        "why": "'Is it easy to use?' is ergonomics, 'Does it look good?' is aesthetics, and 'Is it cost effective?' is about cost."
+      },
+      "af": {
+        "prompt": "Pas elke ontwerpvraag by die idee wat dit toets.",
+        "options": {
+          "a": "Is dit maklik om te gebruik?",
+          "b": "Lyk dit goed?",
+          "c": "Is dit die koste werd?"
+        },
+        "targets": {
+          "1": "ergonomie",
+          "2": "estetika",
+          "3": "koste-effektief"
+        },
+        "hint": "Geskiktheid vir die doel.",
+        "why": "'Is dit maklik om te gebruik?' is ergonomie, 'Lyk dit goed?' is estetika, en 'Is dit koste-effektief?' gaan oor koste."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "TECH-G7-T1-03-01-Q2",
+      "objective": "TECH-G7-T1-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a design brief?",
+        "options": {
+          "a": "a short statement of what will be made and for whom",
+          "b": "a list of the exact sizes, materials and costs",
+          "c": "the finished product"
+        },
+        "hint": "It comes before the details.",
+        "why": "A design brief is a short statement of what is to be designed and made, and for whom."
+      },
+      "af": {
+        "prompt": "Wat is 'n ontwerpopdrag?",
+        "options": {
+          "a": "'n kort stelling van wat gemaak sal word en vir wie",
+          "b": "'n lys van die presiese groottes, materiale en koste",
+          "c": "die voltooide produk"
+        },
+        "hint": "Dit kom voor die besonderhede.",
+        "why": "'n Ontwerpopdrag is 'n kort stelling van wat ontwerp en gemaak moet word, en vir wie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_BRIEF_AND_SPECS",
+        "c": "MIXES_UP_IDMEC_STEPS"
+      }
+    },
+    {
+      "id": "TECH-G7-T1-03-01-Q3",
+      "objective": "TECH-G7-T1-03-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which questions check if a design is fit for purpose? Tap all of them.",
+        "options": {
+          "a": "Who is it for?",
+          "b": "Will it do the job?",
+          "c": "Is it safe?",
+          "d": "Will it affect the environment?",
+          "e": "Is it my favourite colour?"
+        },
+        "hint": "Who, what, will it work, safe, cost.",
+        "why": "Fitness for purpose asks who it is for, whether it will do the job, whether it is safe and whether it affects the environment. The designer's favourite colour is not one of them."
+      },
+      "af": {
+        "prompt": "Watter vrae toets of 'n ontwerp geskik is vir die doel? Tik almal.",
+        "options": {
+          "a": "Vir wie is dit?",
+          "b": "Sal dit die werk doen?",
+          "c": "Is dit veilig?",
+          "d": "Sal dit die omgewing raak?",
+          "e": "Is dit my gunstelingkleur?"
+        },
+        "hint": "Wie, wat, sal dit werk, veilig, koste.",
+        "why": "Geskiktheid vir die doel vra vir wie dit is, of dit die werk sal doen, of dit veilig is en of dit die omgewing raak. Die ontwerper se gunstelingkleur is nie een van hulle nie."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "TECH-G7-T1-04-01-Q1",
+      "objective": "TECH-G7-T1-04-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each line type to what it shows.",
+        "options": {
+          "a": "dark line",
+          "b": "thin, faint line",
+          "c": "dashed line"
+        },
+        "targets": {
+          "1": "outline",
+          "2": "construction line",
+          "3": "hidden detail"
+        },
+        "hint": "Dark, faint, dashed.",
+        "why": "Dark lines are outlines, thin faint lines are construction lines, and dashed lines show hidden detail."
+      },
+      "af": {
+        "prompt": "Pas elke lyntipe by wat dit wys.",
+        "options": {
+          "a": "donker lyn",
+          "b": "dun, dowwe lyn",
+          "c": "gestippelde lyn"
+        },
+        "targets": {
+          "1": "buitelyn",
+          "2": "konstruksielyn",
+          "3": "verborge detail"
+        },
+        "hint": "Donker, dof, gestippel.",
+        "why": "Donker lyne is buitelyne, dun dowwe lyne is konstruksielyne, en gestippelde lyne wys verborge detail."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "TECH-G7-T1-04-01-Q2",
+      "objective": "TECH-G7-T1-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In an oblique drawing, at what angle are the depth lines drawn?",
+        "options": {
+          "a": "45°",
+          "b": "90°",
+          "c": "10°"
+        },
+        "hint": "Half a right angle.",
+        "why": "In 3D oblique, the front view is drawn flat and the depth is drawn at 45°."
+      },
+      "af": {
+        "prompt": "Teen watter hoek word die dieptelyne in 'n skuinsprojeksie geteken?",
+        "options": {
+          "a": "45°",
+          "b": "90°",
+          "c": "10°"
+        },
+        "hint": "Die helfte van 'n regte hoek.",
+        "why": "In 3D-skuinsprojeksie word die vooraansig plat geteken en die diepte teen 45°."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "TECH-G7-T1-04-01-Q3",
+      "objective": "TECH-G7-T1-04-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A working drawing shows one face of an object in 2D, with dimensions and to scale.",
+        "hint": "So it can be made.",
+        "why": "True: a working drawing is a 2D drawing of one face, using line conventions, dimensions and scale."
+      },
+      "af": {
+        "prompt": "'n Werkstekening wys een vlak van 'n voorwerp in 2D, met afmetings en volgens skaal.",
+        "hint": "Sodat dit gemaak kan word.",
+        "why": "Waar: 'n werkstekening is 'n 2D-tekening van een vlak, met lynkonvensies, afmetings en skaal."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "TECH-G7-T1-04-02-Q1",
+      "objective": "TECH-G7-T1-04-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which parts would a hydraulic rescue-device model use? Tap all of them.",
+        "options": {
+          "a": "syringes",
+          "b": "tubing filled with water",
+          "c": "linked levers",
+          "d": "a battery"
+        },
+        "hint": "Syringes push linked levers.",
+        "why": "The model uses syringes, tubing filled with water, and linked levers. It does not need a battery."
+      },
+      "af": {
+        "prompt": "Watter dele sal 'n hidrouliese reddingstoestelmodel gebruik? Tik almal.",
+        "options": {
+          "a": "spuite",
+          "b": "buise vol water",
+          "c": "gekoppelde hefbome",
+          "d": "'n battery"
+        },
+        "hint": "Spuite stoot gekoppelde hefbome.",
+        "why": "Die model gebruik spuite, buise vol water en gekoppelde hefbome. Dit het nie 'n battery nodig nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "TECH-G7-T1-04-02-Q2",
+      "objective": "TECH-G7-T1-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "A drawing that shows the length, width and depth of an idea is a ___ drawing.",
+        "options": {
+          "a": "3D",
+          "b": "2D"
+        },
+        "hint": "Three dimensions.",
+        "why": "A 3D drawing, such as an oblique drawing, shows length, width and depth."
+      },
+      "af": {
+        "prompt": "'n Tekening wat die lengte, breedte en diepte van 'n idee wys, is 'n ___-tekening.",
+        "options": {
+          "a": "3D",
+          "b": "2D"
+        },
+        "hint": "Drie dimensies.",
+        "why": "'n 3D-tekening, soos 'n skuinsprojeksie, wys lengte, breedte en diepte."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "TECH-G7-T1-04-02-Q3",
+      "objective": "TECH-G7-T1-04-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do we draw a 2D working drawing with dimensions after the 3D idea drawing?",
+        "options": {
+          "a": "It gives the exact sizes to scale, so the model can be made.",
+          "b": "It makes the drawing look more attractive.",
+          "c": "It replaces the need to make the model."
+        },
+        "hint": "Someone has to build it.",
+        "why": "The 3D drawing shows what the idea looks like; the 2D working drawing gives exact sizes to scale so it can be made."
+      },
+      "af": {
+        "prompt": "Hoekom teken ons 'n 2D-werkstekening met afmetings ná die 3D-ideetekening?",
+        "options": {
+          "a": "Dit gee die presiese groottes volgens skaal, sodat die model gemaak kan word.",
+          "b": "Dit laat die tekening mooier lyk.",
+          "c": "Dit vervang die behoefte om die model te maak."
+        },
+        "hint": "Iemand moet dit bou.",
+        "why": "Die 3D-tekening wys hoe die idee lyk; die 2D-werkstekening gee presiese groottes volgens skaal sodat dit gemaak kan word."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "JUDGES_ON_LOOKS_ONLY",
+        "c": "MIXES_UP_IDMEC_STEPS"
+      }
+    },
+    {
+      "id": "TECH-G7-T1-05-01-Q1",
+      "objective": "TECH-G7-T1-05-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "A simple 'Jaws of Life' model can be made from which materials? Tap all of them.",
+        "options": {
+          "a": "plastic tubing",
+          "b": "syringes",
+          "c": "cardboard",
+          "d": "thick steel plate"
+        },
+        "hint": "Simple, cheap materials.",
+        "why": "The model can be made with plastic tubing, syringes and cardboard. Steel plate is not needed."
+      },
+      "af": {
+        "prompt": "Van watter materiale kan 'n eenvoudige 'Kake van die Lewe'-model gemaak word? Tik almal.",
+        "options": {
+          "a": "plastiekbuise",
+          "b": "spuite",
+          "c": "karton",
+          "d": "dik staalplaat"
+        },
+        "hint": "Eenvoudige, goedkoop materiale.",
+        "why": "Die model kan met plastiekbuise, spuite en karton gemaak word. Staalplaat is nie nodig nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "TECH-G7-T1-05-01-Q2",
+      "objective": "TECH-G7-T1-05-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put these steps for making the model in order.",
+        "options": {
+          "a": "Read the working drawing.",
+          "b": "Cut out the cardboard levers.",
+          "c": "Join the syringes with tubing.",
+          "d": "Test that the model moves."
+        },
+        "hint": "Plan, cut, join, test.",
+        "why": "Follow the working drawing, cut the cardboard levers, join the syringes with tubing, then test that the model moves."
+      },
+      "af": {
+        "prompt": "Sit hierdie stappe om die model te maak in volgorde.",
+        "options": {
+          "a": "Lees die werkstekening.",
+          "b": "Sny die kartonhefbome uit.",
+          "c": "Verbind die spuite met buise.",
+          "d": "Toets of die model beweeg."
+        },
+        "hint": "Beplan, sny, verbind, toets.",
+        "why": "Volg die werkstekening, sny die kartonhefbome, verbind die spuite met buise, en toets dan of die model beweeg."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "TECH-G7-T1-05-01-Q3",
+      "objective": "TECH-G7-T1-05-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A model of a machine must be the same size as the real machine.",
+        "hint": "A model shows how it works.",
+        "why": "False: a model can be small and made of simple materials; it shows how one machine in the system works."
+      },
+      "af": {
+        "prompt": "'n Model van 'n masjien moet dieselfde grootte as die regte masjien wees.",
+        "hint": "'n Model wys hoe dit werk.",
+        "why": "Onwaar: 'n model kan klein wees en van eenvoudige materiale gemaak word; dit wys hoe een masjien in die stelsel werk."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "TECH-G7-T2-01-01-Q1",
+      "objective": "TECH-G7-T2-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "What are the purposes of structures? Tap all of them.",
+        "options": {
+          "a": "contain",
+          "b": "protect",
+          "c": "support",
+          "d": "span",
+          "e": "make noise"
+        },
+        "hint": "Four purposes.",
+        "why": "Structures contain, protect, support and span. Making noise is not a purpose of a structure."
+      },
+      "af": {
+        "prompt": "Wat is die doele van strukture? Tik almal.",
+        "options": {
+          "a": "bevat",
+          "b": "beskerm",
+          "c": "ondersteun",
+          "d": "oorspan",
+          "e": "geraas maak"
+        },
+        "hint": "Vier doele.",
+        "why": "Strukture bevat, beskerm, ondersteun en oorspan. Om geraas te maak, is nie 'n doel van 'n struktuur nie."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "TECH-G7-T2-01-01-Q2",
+      "objective": "TECH-G7-T2-01-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each structure to its type.",
+        "options": {
+          "a": "egg",
+          "b": "electricity pylon",
+          "c": "dam wall"
+        },
+        "targets": {
+          "1": "shell",
+          "2": "frame",
+          "3": "solid"
+        },
+        "hint": "Shell, frame, solid.",
+        "why": "An egg is a shell structure, a pylon is a frame structure, and a dam wall is a solid structure."
+      },
+      "af": {
+        "prompt": "Pas elke struktuur by sy tipe.",
+        "options": {
+          "a": "eier",
+          "b": "elektrisiteitskragmas",
+          "c": "damwal"
+        },
+        "targets": {
+          "1": "dop",
+          "2": "raam",
+          "3": "solied"
+        },
+        "hint": "Dop, raam, solied.",
+        "why": "'n Eier is 'n dopstruktuur, 'n kragmas is 'n raamstruktuur, en 'n damwal is 'n soliede struktuur."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "TECH-G7-T2-01-01-Q3",
+      "objective": "TECH-G7-T2-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are natural structures? Tap all of them.",
+        "options": {
+          "a": "a bird's nest",
+          "b": "a tortoise shell",
+          "c": "a spider's web",
+          "d": "a bridge"
+        },
+        "hint": "Not made by people.",
+        "why": "A bird's nest, a tortoise shell and a spider's web are natural. A bridge is man-made."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is natuurlike strukture? Tik almal.",
+        "options": {
+          "a": "'n voëlnes",
+          "b": "'n skilpaddop",
+          "c": "'n spinnerak",
+          "d": "'n brug"
+        },
+        "hint": "Nie deur mense gemaak nie.",
+        "why": "'n Voëlnes, 'n skilpaddop en 'n spinnerak is natuurlik. 'n Brug is mensgemaak."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "TECH-G7-T2-02-01-Q1",
+      "objective": "TECH-G7-T2-02-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why are cell phone towers and pylons built from triangles?",
+        "options": {
+          "a": "Triangles keep their shape, making the frame stiff.",
+          "b": "Squares would be just as stiff; triangles only look nicer.",
+          "c": "Triangles use more material, which is the aim."
+        },
+        "hint": "Try pushing a square and a triangle out of shape.",
+        "why": "A triangle cannot change shape without bending a side, so triangulation makes a frame stiff and strong."
+      },
+      "af": {
+        "prompt": "Hoekom word selfoontorings en kragmaste van driehoeke gebou?",
+        "options": {
+          "a": "Driehoeke behou hul vorm en maak die raam styf.",
+          "b": "Vierkante sou net so styf wees; driehoeke lyk net mooier.",
+          "c": "Driehoeke gebruik meer materiaal, wat die doel is."
+        },
+        "hint": "Probeer 'n vierkant en 'n driehoek uit vorm druk.",
+        "why": "'n Driehoek kan nie van vorm verander sonder om 'n sy te buig nie, so triangulering maak 'n raam styf en sterk."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SQUARES_ARE_RIGID",
+        "c": "JUDGES_ON_LOOKS_ONLY"
+      }
+    },
+    {
+      "id": "TECH-G7-T2-02-01-Q2",
+      "objective": "TECH-G7-T2-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which tower is most stable?",
+        "options": {
+          "a": "one with a wide base and a low centre of gravity",
+          "b": "one with a narrow base and a heavy top"
+        },
+        "hint": "Base size and centre of gravity.",
+        "why": "A wide base and a low centre of gravity make a tower more stable."
+      },
+      "af": {
+        "prompt": "Watter toring is die stabielste?",
+        "options": {
+          "a": "een met 'n wye basis en 'n lae swaartepunt",
+          "b": "een met 'n smal basis en 'n swaar bopunt"
+        },
+        "hint": "Basisgrootte en swaartepunt.",
+        "why": "'n Wye basis en 'n lae swaartepunt maak 'n toring meer stabiel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TALL_AND_NARROW_IS_STABLE"
+      }
+    },
+    {
+      "id": "TECH-G7-T2-02-01-Q3",
+      "objective": "TECH-G7-T2-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A cell phone tower that spoils the view of the landscape causes visual pollution.",
+        "hint": "Pollution you can see.",
+        "why": "True: designers must consider visual pollution, stability and the impact on society and the environment."
+      },
+      "af": {
+        "prompt": "'n Selfoontoring wat die uitsig oor die landskap bederf, veroorsaak visuele besoedeling.",
+        "hint": "Besoedeling wat jy kan sien.",
+        "why": "Waar: ontwerpers moet visuele besoedeling, stabiliteit en die impak op die samelewing en die omgewing oorweeg."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "TECH-G7-T2-03-01-Q1",
+      "objective": "TECH-G7-T2-03-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are specifications for a school desk? Tap all of them.",
+        "options": {
+          "a": "the right height for learners",
+          "b": "strong enough to lean on",
+          "c": "easy to clean",
+          "d": "as heavy as possible"
+        },
+        "hint": "Details it must meet.",
+        "why": "A good desk must be the right height for learners, strong enough to lean on and easy to clean. Being as heavy as possible is not a good specification."
+      },
+      "af": {
+        "prompt": "Watter is spesifikasies vir 'n skoolbank? Tik almal.",
+        "options": {
+          "a": "die regte hoogte vir leerders",
+          "b": "sterk genoeg om op te leun",
+          "c": "maklik om skoon te maak",
+          "d": "so swaar as moontlik"
+        },
+        "hint": "Besonderhede waaraan dit moet voldoen.",
+        "why": "'n Goeie bank moet die regte hoogte vir leerders wees, sterk genoeg om op te leun en maklik om skoon te maak. Om so swaar as moontlik te wees, is nie 'n goeie spesifikasie nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "TECH-G7-T2-03-01-Q2",
+      "objective": "TECH-G7-T2-03-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each telephone to one of its advantages.",
+        "options": {
+          "a": "mobile phone",
+          "b": "landline"
+        },
+        "targets": {
+          "1": "can be used almost anywhere",
+          "2": "does not need charging"
+        },
+        "hint": "Landline vs mobile.",
+        "why": "A mobile phone can be used almost anywhere; a landline works in one place but needs no charging."
+      },
+      "af": {
+        "prompt": "Pas elke telefoon by een van sy voordele.",
+        "options": {
+          "a": "selfoon",
+          "b": "landlyn"
+        },
+        "targets": {
+          "1": "kan amper oral gebruik word",
+          "2": "hoef nie gelaai te word nie"
+        },
+        "hint": "Landlyn teenoor selfoon.",
+        "why": "'n Selfoon kan amper oral gebruik word; 'n landlyn werk op een plek, maar hoef nie gelaai te word nie."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2"
+      }
+    },
+    {
+      "id": "TECH-G7-T2-03-01-Q3",
+      "objective": "TECH-G7-T2-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which comes first when you design a new product?",
+        "options": {
+          "a": "examining existing designs",
+          "b": "making the final product",
+          "c": "presenting it to the class"
+        },
+        "hint": "Look at what exists.",
+        "why": "First examine existing designs and their features, then write the design brief with specifications."
+      },
+      "af": {
+        "prompt": "Wat kom eerste wanneer jy 'n nuwe produk ontwerp?",
+        "options": {
+          "a": "bestaande ontwerpe ondersoek",
+          "b": "die finale produk maak",
+          "c": "dit aan die klas aanbied"
+        },
+        "hint": "Kyk na wat bestaan.",
+        "why": "Ondersoek eers bestaande ontwerpe en hul kenmerke, skryf dan die ontwerpopdrag met spesifikasies."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_IDMEC_STEPS",
+        "c": "MIXES_UP_IDMEC_STEPS"
+      }
+    },
+    {
+      "id": "TECH-G7-T2-03-02-Q1",
+      "objective": "TECH-G7-T2-03-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are ways to stiffen a material or structure? Tap all of them.",
+        "options": {
+          "a": "rolling into tubes",
+          "b": "folding",
+          "c": "triangulation",
+          "d": "soaking it in water"
+        },
+        "hint": "Three practical activities.",
+        "why": "Rolling into tubes, folding and triangulation all stiffen materials or frames. Soaking paper in water makes it weaker."
+      },
+      "af": {
+        "prompt": "Watter is maniere om 'n materiaal of struktuur te verstyf? Tik almal.",
+        "options": {
+          "a": "in buise rol",
+          "b": "vou",
+          "c": "triangulering",
+          "d": "dit in water week"
+        },
+        "hint": "Drie praktiese aktiwiteite.",
+        "why": "Om in buise te rol, te vou en triangulering verstyf almal materiale of rame. Om papier in water te week, maak dit swakker."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "TECH-G7-T2-03-02-Q2",
+      "objective": "TECH-G7-T2-03-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "A flat sheet of paper droops, but the same sheet folded like a fan can hold up a book. Why?",
+        "options": {
+          "a": "Folding gives it a stiffer shape.",
+          "b": "Folding makes the paper heavier.",
+          "c": "Folded paper is a different material."
+        },
+        "hint": "Same material, new shape.",
+        "why": "Folding changes the shape, which stiffens the material without adding any more."
+      },
+      "af": {
+        "prompt": "'n Plat vel papier hang af, maar dieselfde vel wat soos 'n waaier gevou is, kan 'n boek dra. Hoekom?",
+        "options": {
+          "a": "Vou gee dit 'n stywer vorm.",
+          "b": "Vou maak die papier swaarder.",
+          "c": "Gevoude papier is 'n ander materiaal."
+        },
+        "hint": "Dieselfde materiaal, nuwe vorm.",
+        "why": "Vou verander die vorm, wat die materiaal verstyf sonder om meer by te voeg."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SQUARES_ARE_RIGID",
+        "c": "MIXES_UP_STRUCTURE_TYPES"
+      }
+    },
+    {
+      "id": "TECH-G7-T2-03-02-Q3",
+      "objective": "TECH-G7-T2-03-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Adding diagonal struts to make triangles in a frame is called ___.",
+        "options": {
+          "a": "triangulation",
+          "b": "insulation"
+        },
+        "hint": "Tri = three.",
+        "why": "Triangulation stiffens a frame structure."
+      },
+      "af": {
+        "prompt": "Om skuins stutte by te voeg om driehoeke in 'n raam te maak, word ___ genoem.",
+        "options": {
+          "a": "triangulering",
+          "b": "isolasie"
+        },
+        "hint": "Tri = drie.",
+        "why": "Triangulering verstyf 'n raamstruktuur."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "TECH-G7-T2-04-01-Q1",
+      "objective": "TECH-G7-T2-04-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which can reinforce a model tower? Tap all of them.",
+        "options": {
+          "a": "triangular webs",
+          "b": "gussets (corner plates)",
+          "c": "internal cross-bracing",
+          "d": "removing struts"
+        },
+        "hint": "Named in the design notes.",
+        "why": "Triangular webs, gussets and internal cross-bracing reinforce a frame. Removing struts weakens it."
+      },
+      "af": {
+        "prompt": "Wat kan 'n modeltoring versterk? Tik almal.",
+        "options": {
+          "a": "driehoekige webbe",
+          "b": "hoekplate",
+          "c": "interne kruisstutte",
+          "d": "stutte verwyder"
+        },
+        "hint": "Genoem in die ontwerpnotas.",
+        "why": "Driehoekige webbe, hoekplate en interne kruisstutte versterk 'n raam. Om stutte te verwyder, verswak dit."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "TECH-G7-T2-04-01-Q2",
+      "objective": "TECH-G7-T2-04-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why might a cell phone tower be disguised as a tree?",
+        "options": {
+          "a": "To blend in and avoid visual pollution.",
+          "b": "To make the signal stronger.",
+          "c": "Because trees are stronger than steel."
+        },
+        "hint": "Visual pollution.",
+        "why": "So that it blends in with the environment and avoids visual pollution."
+      },
+      "af": {
+        "prompt": "Hoekom kan 'n selfoontoring soos 'n boom vermom word?",
+        "options": {
+          "a": "Om in te pas en visuele besoedeling te vermy.",
+          "b": "Om die sein sterker te maak.",
+          "c": "Omdat bome sterker as staal is."
+        },
+        "hint": "Visuele besoedeling.",
+        "why": "Sodat dit by die omgewing inpas en visuele besoedeling vermy."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "JUDGES_ON_LOOKS_ONLY",
+        "c": "MIXES_UP_STRUCTURE_TYPES"
+      }
+    },
+    {
+      "id": "TECH-G7-T2-04-01-Q3",
+      "objective": "TECH-G7-T2-04-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "A short statement of what you will make, for whom and why, is the design ___.",
+        "options": {
+          "a": "brief",
+          "b": "specification"
+        },
+        "hint": "Short and to the point.",
+        "why": "The design brief says what will be made, for whom and why."
+      },
+      "af": {
+        "prompt": "'n Kort stelling van wat jy sal maak, vir wie en hoekom, is die ontwerp___.",
+        "options": {
+          "a": "opdrag",
+          "b": "spesifikasie"
+        },
+        "hint": "Kort en kragtig.",
+        "why": "Die ontwerpopdrag sê wat gemaak sal word, vir wie en hoekom."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_BRIEF_AND_SPECS"
+      }
+    },
+    {
+      "id": "TECH-G7-T2-05-01-Q1",
+      "objective": "TECH-G7-T2-05-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do groups compare everyone's sketches before improving them?",
+        "options": {
+          "a": "To find each design's advantages and disadvantages, then improve.",
+          "b": "To choose the prettiest drawing only.",
+          "c": "To skip the making step."
+        },
+        "hint": "Evaluate.",
+        "why": "Looking at the advantages and disadvantages of each design helps everyone improve their own idea."
+      },
+      "af": {
+        "prompt": "Hoekom vergelyk groepe almal se sketse voordat hulle dit verbeter?",
+        "options": {
+          "a": "Om elke ontwerp se voordele en nadele te vind, en dan te verbeter.",
+          "b": "Om net die mooiste tekening te kies.",
+          "c": "Om die maakstap oor te slaan."
+        },
+        "hint": "Evalueer.",
+        "why": "Om na die voordele en nadele van elke ontwerp te kyk, help almal om hul eie idee te verbeter."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "JUDGES_ON_LOOKS_ONLY",
+        "c": "MIXES_UP_IDMEC_STEPS"
+      }
+    },
+    {
+      "id": "TECH-G7-T2-05-01-Q2",
+      "objective": "TECH-G7-T2-05-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are useful things to say when evaluating a tower design? Tap all of them.",
+        "options": {
+          "a": "The base is too narrow to be stable.",
+          "b": "It needs cross-bracing in the middle.",
+          "c": "It would blend in well with the trees.",
+          "d": "I just don't like it."
+        },
+        "hint": "Fitness for purpose.",
+        "why": "Good evaluation looks at stability, reinforcement and visual impact. 'I don't like it' does not help improve a design."
+      },
+      "af": {
+        "prompt": "Watter is nuttige dinge om te sê wanneer jy 'n toringontwerp evalueer? Tik almal.",
+        "options": {
+          "a": "Die basis is te smal om stabiel te wees.",
+          "b": "Dit het kruisstutte in die middel nodig.",
+          "c": "Dit sal goed by die bome inpas.",
+          "d": "Ek hou net nie daarvan nie."
+        },
+        "hint": "Geskiktheid vir die doel.",
+        "why": "Goeie evaluering kyk na stabiliteit, versterking en visuele impak. 'Ek hou nie daarvan nie' help nie om 'n ontwerp te verbeter nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "TECH-G7-T2-05-01-Q3",
+      "objective": "TECH-G7-T2-05-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps of improving a design in order.",
+        "options": {
+          "a": "Sketch your own ideas.",
+          "b": "Discuss them in a group.",
+          "c": "List advantages and disadvantages.",
+          "d": "Improve your own design."
+        },
+        "hint": "Sketch, discuss, evaluate, improve.",
+        "why": "Each learner sketches, the group discusses the designs, evaluates advantages and disadvantages, and then each learner improves their own idea."
+      },
+      "af": {
+        "prompt": "Sit die stappe om 'n ontwerp te verbeter in volgorde.",
+        "options": {
+          "a": "Skets jou eie idees.",
+          "b": "Bespreek hulle in 'n groep.",
+          "c": "Lys voordele en nadele.",
+          "d": "Verbeter jou eie ontwerp."
+        },
+        "hint": "Skets, bespreek, evalueer, verbeter.",
+        "why": "Elke leerder skets, die groep bespreek die ontwerpe, evalueer voordele en nadele, en dan verbeter elke leerder hul eie idee."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "TECH-G7-T2-06-01-Q1",
+      "objective": "TECH-G7-T2-06-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A working drawing of the cell phone tower shows ...",
+        "options": {
+          "a": "one face in 2D, with dimensions",
+          "b": "a coloured picture of the tower in its setting"
+        },
+        "hint": "2D, one face.",
+        "why": "A working drawing shows one face of the tower in 2D, with dimensions."
+      },
+      "af": {
+        "prompt": "'n Werkstekening van die selfoontoring wys ...",
+        "options": {
+          "a": "een vlak in 2D, met afmetings",
+          "b": "'n gekleurde prent van die toring in sy omgewing"
+        },
+        "hint": "2D, een vlak.",
+        "why": "'n Werkstekening wys een vlak van die toring in 2D, met afmetings."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "JUDGES_ON_LOOKS_ONLY"
+      }
+    },
+    {
+      "id": "TECH-G7-T2-06-01-Q2",
+      "objective": "TECH-G7-T2-06-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which belong on a list of resources for making a model tower? Tap all of them.",
+        "options": {
+          "a": "rolled paper dowels",
+          "b": "glue",
+          "c": "scissors",
+          "d": "the finished tower"
+        },
+        "hint": "Materials and tools.",
+        "why": "Rolled paper dowels, glue and a craft knife or scissors are resources. The finished tower is the product, not a resource."
+      },
+      "af": {
+        "prompt": "Wat hoort op 'n lys hulpbronne om 'n modeltoring te maak? Tik almal.",
+        "options": {
+          "a": "gerolde papierstokkies",
+          "b": "gom",
+          "c": "skêr",
+          "d": "die voltooide toring"
+        },
+        "hint": "Materiale en gereedskap.",
+        "why": "Gerolde papierstokkies, gom en 'n snymes of skêr is hulpbronne. Die voltooide toring is die produk, nie 'n hulpbron nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "TECH-G7-T2-06-01-Q3",
+      "objective": "TECH-G7-T2-06-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Choosing materials and tools is part of the making stage.",
+        "hint": "Before you build.",
+        "why": "True: making includes working drawings and choosing materials and tools."
+      },
+      "af": {
+        "prompt": "Om materiale en gereedskap te kies, is deel van die maakfase.",
+        "hint": "Voordat jy bou.",
+        "why": "Waar: maak sluit werkstekeninge en die keuse van materiale en gereedskap in."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "TECH-G7-T2-08-01-Q1",
+      "objective": "TECH-G7-T2-08-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A frame structure with square sections is stiffer than one braced with triangles.",
+        "hint": "Push on a square corner.",
+        "why": "False: squares can be pushed out of shape; triangles keep their shape, so triangulated frames are stiffer."
+      },
+      "af": {
+        "prompt": "'n Raamstruktuur met vierkantige dele is stywer as een wat met driehoeke gestut is.",
+        "hint": "Druk op 'n vierkantige hoek.",
+        "why": "Onwaar: vierkante kan uit vorm gedruk word; driehoeke behou hul vorm, so trianguleerde rame is stywer."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "SQUARES_ARE_RIGID"
+      }
+    },
+    {
+      "id": "TECH-G7-T2-08-01-Q2",
+      "objective": "TECH-G7-T2-08-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why is a rolled paper tube stiffer than a flat sheet of the same paper?",
+        "options": {
+          "a": "Its tube shape stiffens it.",
+          "b": "It is a different kind of paper."
+        },
+        "hint": "Shape matters.",
+        "why": "Tubing changes the shape of the material, which stiffens it."
+      },
+      "af": {
+        "prompt": "Hoekom is 'n gerolde papierbuis stywer as 'n plat vel van dieselfde papier?",
+        "options": {
+          "a": "Sy buisvorm verstyf dit.",
+          "b": "Dit is 'n ander soort papier."
+        },
+        "hint": "Vorm maak saak.",
+        "why": "Om in 'n buis te rol, verander die vorm van die materiaal, wat dit verstyf."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_STRUCTURE_TYPES"
+      }
+    },
+    {
+      "id": "TECH-G7-T2-08-01-Q3",
+      "objective": "TECH-G7-T2-08-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What kind of structure is made of struts joined together, like a pylon?",
+        "options": {
+          "a": "a frame structure",
+          "b": "a shell structure",
+          "c": "a solid structure"
+        },
+        "hint": "A skeleton of parts.",
+        "why": "A structure of joined struts is a frame structure."
+      },
+      "af": {
+        "prompt": "Watter soort struktuur bestaan uit stutte wat saamgevoeg is, soos 'n kragmas?",
+        "options": {
+          "a": "'n raamstruktuur",
+          "b": "'n dopstruktuur",
+          "c": "'n soliede struktuur"
+        },
+        "hint": "'n Geraamte van dele.",
+        "why": "'n Struktuur van saamgevoegde stutte is 'n raamstruktuur."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_STRUCTURE_TYPES",
+        "c": "MIXES_UP_STRUCTURE_TYPES"
+      }
+    },
+    {
+      "id": "TECH-G7-T3-01-01-Q1",
+      "objective": "TECH-G7-T3-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A scrap-metal dealer uses a crane with a magnet. What does the magnet do?",
+        "options": {
+          "a": "It separates magnetic from non-magnetic metals.",
+          "b": "It picks up all metals.",
+          "c": "It melts the metals."
+        },
+        "hint": "Sorting.",
+        "why": "The magnet picks up magnetic metals, separating them from non-magnetic metals for recycling."
+      },
+      "af": {
+        "prompt": "'n Skrootmetaalhandelaar gebruik 'n hyskraan met 'n magneet. Wat doen die magneet?",
+        "options": {
+          "a": "Dit skei magnetiese van nie-magnetiese metale.",
+          "b": "Dit tel alle metale op.",
+          "c": "Dit smelt die metale."
+        },
+        "hint": "Sorteer.",
+        "why": "Die magneet tel magnetiese metale op en skei hulle van nie-magnetiese metale vir herwinning."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ALL_METALS_ARE_MAGNETIC"
+      }
+    },
+    {
+      "id": "TECH-G7-T3-01-01-Q2",
+      "objective": "TECH-G7-T3-01-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why is a permanent magnet a problem on a scrap-metal crane?",
+        "options": {
+          "a": "It cannot be switched off, so the metal is hard to remove.",
+          "b": "It picks up copper and aluminium too.",
+          "c": "It only works at night."
+        },
+        "hint": "How do you let go?",
+        "why": "A permanent magnet cannot be switched off, so it is hard to remove the metal that sticks to it."
+      },
+      "af": {
+        "prompt": "Hoekom is 'n permanente magneet 'n probleem op 'n skrootmetaalhyskraan?",
+        "options": {
+          "a": "Dit kan nie afgeskakel word nie, so die metaal is moeilik om te verwyder.",
+          "b": "Dit tel ook koper en aluminium op.",
+          "c": "Dit werk net in die nag."
+        },
+        "hint": "Hoe los jy?",
+        "why": "'n Permanente magneet kan nie afgeskakel word nie, so dit is moeilik om die metaal wat daaraan kleef, te verwyder."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ALL_METALS_ARE_MAGNETIC",
+        "c": "ELECTROMAGNET_STAYS_ON"
+      }
+    },
+    {
+      "id": "TECH-G7-T3-01-01-Q3",
+      "objective": "TECH-G7-T3-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Looking at pictures of existing cranes can give you ideas for your own design.",
+        "hint": "Investigate first.",
+        "why": "True: case studies of existing designs give ideas for new designs."
+      },
+      "af": {
+        "prompt": "Om na prente van bestaande hyskrane te kyk, kan jou idees vir jou eie ontwerp gee.",
+        "hint": "Ondersoek eers.",
+        "why": "Waar: gevallestudies van bestaande ontwerpe gee idees vir nuwe ontwerpe."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "TECH-G7-T3-01-02-Q1",
+      "objective": "TECH-G7-T3-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which metals are attracted by a magnet? Tap all of them.",
+        "options": {
+          "a": "iron",
+          "b": "steel",
+          "c": "copper",
+          "d": "aluminium"
+        },
+        "hint": "Ferrous metals.",
+        "why": "Iron and steel are magnetic. Copper and aluminium are not."
+      },
+      "af": {
+        "prompt": "Watter metale word deur 'n magneet aangetrek? Tik almal.",
+        "options": {
+          "a": "yster",
+          "b": "staal",
+          "c": "koper",
+          "d": "aluminium"
+        },
+        "hint": "Ysterhoudende metale.",
+        "why": "Yster en staal is magneties. Koper en aluminium nie."
+      },
+      "answer": ["a", "b"]
+    },
+    {
+      "id": "TECH-G7-T3-01-02-Q2",
+      "objective": "TECH-G7-T3-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each magnet to its shape.",
+        "options": {
+          "a": "bar magnet",
+          "b": "horseshoe magnet"
+        },
+        "targets": {
+          "1": "a straight bar",
+          "2": "a U shape"
+        },
+        "hint": "Two types of permanent magnet.",
+        "why": "A bar magnet is a straight bar; a horseshoe magnet is bent into a U."
+      },
+      "af": {
+        "prompt": "Pas elke magneet by sy vorm.",
+        "options": {
+          "a": "staafmagneet",
+          "b": "hoefystermagneet"
+        },
+        "targets": {
+          "1": "'n reguit staaf",
+          "2": "'n U-vorm"
+        },
+        "hint": "Twee soorte permanente magnete.",
+        "why": "'n Staafmagneet is 'n reguit staaf; 'n hoefystermagneet is in 'n U gebuig."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2"
+      }
+    },
+    {
+      "id": "TECH-G7-T3-01-02-Q3",
+      "objective": "TECH-G7-T3-01-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why is stealing copper telephone wire and steel manhole covers harmful?",
+        "options": {
+          "a": "It cuts services, leaves dangerous holes and harms honest recyclers.",
+          "b": "It is fine because the metal gets recycled anyway.",
+          "c": "It only matters if the metal is magnetic."
+        },
+        "hint": "Who is affected?",
+        "why": "It cuts people's phone lines and leaves dangerous open holes, and it taints the honest work of people who collect scrap metal."
+      },
+      "af": {
+        "prompt": "Hoekom is die diefstal van koper-telefoondraad en staalmangatdeksels skadelik?",
+        "options": {
+          "a": "Dit sny dienste af, laat gevaarlike gate en benadeel eerlike herwinners.",
+          "b": "Dit is reg, want die metaal word in elk geval herwin.",
+          "c": "Dit maak net saak as die metaal magneties is."
+        },
+        "hint": "Wie word geraak?",
+        "why": "Dit sny mense se telefoonlyne af en laat gevaarlike oop gate, en dit bevlek die eerlike werk van mense wat skrootmetaal versamel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "JUDGES_ON_LOOKS_ONLY",
+        "c": "ALL_METALS_ARE_MAGNETIC"
+      }
+    },
+    {
+      "id": "TECH-G7-T3-02-01-Q1",
+      "objective": "TECH-G7-T3-02-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which parts does a simple circuit need? Tap all of them.",
+        "options": {
+          "a": "a cell",
+          "b": "a switch",
+          "c": "conducting wires",
+          "d": "a bulb",
+          "e": "a magnet"
+        },
+        "hint": "Source, switch, conductor, output.",
+        "why": "A simple circuit has a cell (energy source), a switch, conducting wires and a bulb or buzzer. A magnet is not needed."
+      },
+      "af": {
+        "prompt": "Watter dele het 'n eenvoudige stroombaan nodig? Tik almal.",
+        "options": {
+          "a": "'n sel",
+          "b": "'n skakelaar",
+          "c": "geleidende drade",
+          "d": "'n gloeilamp",
+          "e": "'n magneet"
+        },
+        "hint": "Bron, skakelaar, geleier, uitset.",
+        "why": "'n Eenvoudige stroombaan het 'n sel (energiebron), 'n skakelaar, geleidende drade en 'n gloeilamp of zoemer. 'n Magneet is nie nodig nie."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "TECH-G7-T3-02-01-Q2",
+      "objective": "TECH-G7-T3-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A bulb in a circuit lights up when the switch is open.",
+        "hint": "Open = a gap.",
+        "why": "False: an open switch makes a gap, so no current flows. The circuit must be a complete loop."
+      },
+      "af": {
+        "prompt": "'n Gloeilamp in 'n stroombaan brand wanneer die skakelaar oop is.",
+        "hint": "Oop = 'n gaping.",
+        "why": "Onwaar: 'n oop skakelaar maak 'n gaping, so geen stroom vloei nie. Die stroombaan moet 'n volledige lus wees."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "CIRCUIT_WORKS_WITH_GAP"
+      }
+    },
+    {
+      "id": "TECH-G7-T3-02-01-Q3",
+      "objective": "TECH-G7-T3-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why do we draw circuit diagrams with symbols instead of pictures?",
+        "options": {
+          "a": "They are quick to draw and everyone understands them.",
+          "b": "They make the circuit work better."
+        },
+        "hint": "Everyone can read them.",
+        "why": "Symbols are quick to draw and are understood in the same way by everyone."
+      },
+      "af": {
+        "prompt": "Hoekom teken ons stroombaandiagramme met simbole in plaas van prente?",
+        "options": {
+          "a": "Hulle is vinnig om te teken en almal verstaan hulle.",
+          "b": "Hulle laat die stroombaan beter werk."
+        },
+        "hint": "Almal kan hulle lees.",
+        "why": "Simbole is vinnig om te teken en word deur almal op dieselfde manier verstaan."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_CIRCUIT_SYMBOLS"
+      }
+    },
+    {
+      "id": "TECH-G7-T3-03-01-Q1",
+      "objective": "TECH-G7-T3-03-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps for making a simple electromagnet in order.",
+        "options": {
+          "a": "Wind insulated copper wire around an iron nail.",
+          "b": "Connect the wire ends to a cell and a switch.",
+          "c": "Close the switch.",
+          "d": "Pick up paper clips with the nail."
+        },
+        "hint": "Wind, connect, switch on, test.",
+        "why": "Wind insulated copper wire around an iron nail, connect the ends to a cell and switch, switch on, then test it on paper clips."
+      },
+      "af": {
+        "prompt": "Sit die stappe om 'n eenvoudige elektromagneet te maak in volgorde.",
+        "options": {
+          "a": "Draai geïsoleerde koperdraad om 'n ysterspyker.",
+          "b": "Verbind die draadpunte aan 'n sel en 'n skakelaar.",
+          "c": "Maak die skakelaar toe.",
+          "d": "Tel skuifspelde met die spyker op."
+        },
+        "hint": "Draai, verbind, skakel aan, toets.",
+        "why": "Draai geïsoleerde koperdraad om 'n ysterspyker, verbind die punte aan 'n sel en skakelaar, skakel aan, en toets dit dan op skuifspelde."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "TECH-G7-T3-03-01-Q2",
+      "objective": "TECH-G7-T3-03-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "When the current is switched off, the electromagnet's magnetic field fades away.",
+        "hint": "That is why cranes use them.",
+        "why": "True: switching the current off causes the magnetic field to fade away, so the load is released."
+      },
+      "af": {
+        "prompt": "Wanneer die stroom afgeskakel word, verdwyn die elektromagneet se magneetveld.",
+        "hint": "Daarom gebruik hyskrane hulle.",
+        "why": "Waar: om die stroom af te skakel, laat die magneetveld verdwyn, so die las word gelos."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "ELECTROMAGNET_STAYS_ON"
+      }
+    },
+    {
+      "id": "TECH-G7-T3-03-01-Q3",
+      "objective": "TECH-G7-T3-03-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why is the wire in an electromagnet wound around an iron nail?",
+        "options": {
+          "a": "The iron core makes the magnetic field stronger.",
+          "b": "The nail stores electricity like a battery.",
+          "c": "Any core works; a wooden stick would be just as strong."
+        },
+        "hint": "The iron core.",
+        "why": "The current in the coil makes a magnetic field, and the iron core makes it much stronger (amplifies it)."
+      },
+      "af": {
+        "prompt": "Hoekom word die draad in 'n elektromagneet om 'n ysterspyker gedraai?",
+        "options": {
+          "a": "Die ysterkern maak die magneetveld sterker.",
+          "b": "Die spyker stoor elektrisiteit soos 'n battery.",
+          "c": "Enige kern werk; 'n houtstokkie sal net so sterk wees."
+        },
+        "hint": "Die ysterkern.",
+        "why": "Die stroom in die spoel maak 'n magneetveld, en die ysterkern maak dit baie sterker (versterk dit)."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CIRCUIT_WORKS_WITH_GAP",
+        "c": "ALL_METALS_ARE_MAGNETIC"
+      }
+    },
+    {
+      "id": "TECH-G7-T3-04-01-Q1",
+      "objective": "TECH-G7-T3-04-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each mechanism to what it is.",
+        "options": {
+          "a": "crank",
+          "b": "pulley"
+        },
+        "targets": {
+          "1": "an adapted second-class lever",
+          "2": "a type of wheel and axle"
+        },
+        "hint": "From the ATP.",
+        "why": "A crank is an adaptation of a second-class lever, and a pulley is a type of wheel and axle."
+      },
+      "af": {
+        "prompt": "Pas elke meganisme by wat dit is.",
+        "options": {
+          "a": "slinger",
+          "b": "katrol"
+        },
+        "targets": {
+          "1": "'n aangepaste tweedeklashefboom",
+          "2": "'n soort wiel en as"
+        },
+        "hint": "Uit die ATP.",
+        "why": "'n Slinger is 'n aanpassing van 'n tweedeklashefboom, en 'n katrol is 'n soort wiel en as."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2"
+      }
+    },
+    {
+      "id": "TECH-G7-T3-04-01-Q2",
+      "objective": "TECH-G7-T3-04-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Complex machines are made of combinations of simple mechanisms.",
+        "hint": "Levers, pulleys, cranks ...",
+        "why": "True: all complex machinery consists of combinations of simple mechanisms."
+      },
+      "af": {
+        "prompt": "Komplekse masjiene bestaan uit kombinasies van eenvoudige meganismes.",
+        "hint": "Hefbome, katrolle, slingers ...",
+        "why": "Waar: alle komplekse masjinerie bestaan uit kombinasies van eenvoudige meganismes."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "TECH-G7-T3-04-01-Q3",
+      "objective": "TECH-G7-T3-04-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "What does it mean that a machine gives a 'mechanical advantage'?",
+        "options": {
+          "a": "A small effort can move a bigger load.",
+          "b": "The machine makes energy from nothing.",
+          "c": "Every machine makes every job easier."
+        },
+        "hint": "Less effort.",
+        "why": "The machine lets a small effort move a bigger load."
+      },
+      "af": {
+        "prompt": "Wat beteken dit dat 'n masjien 'n 'meganiese voordeel' gee?",
+        "options": {
+          "a": "'n Klein krag kan 'n groter las beweeg.",
+          "b": "Die masjien maak energie uit niks.",
+          "c": "Elke masjien maak elke werk makliker."
+        },
+        "hint": "Minder krag.",
+        "why": "Die masjien laat 'n klein krag 'n groter las beweeg."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LEVERS_ALWAYS_HELP",
+        "c": "LEVERS_ALWAYS_HELP"
+      }
+    },
+    {
+      "id": "TECH-G7-T3-05-01-Q1",
+      "objective": "TECH-G7-T3-05-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put the stages of planning the crane in order.",
+        "options": {
+          "a": "Sketch two ideas.",
+          "b": "Choose the better idea.",
+          "c": "Draw it in oblique on squared paper.",
+          "d": "Write a flow chart for making it."
+        },
+        "hint": "Ideas first, then the chosen drawing, then the making plan.",
+        "why": "Sketch two ideas, choose the best one, draw it in oblique on squared paper, then write a flow chart for making it."
+      },
+      "af": {
+        "prompt": "Sit die fases van die beplanning van die hyskraan in volgorde.",
+        "options": {
+          "a": "Skets twee idees.",
+          "b": "Kies die beter idee.",
+          "c": "Teken dit in skuinsprojeksie op vierkantjiespapier.",
+          "d": "Skryf 'n vloeidiagram om dit te maak."
+        },
+        "hint": "Idees eerste, dan die gekose tekening, dan die maakplan.",
+        "why": "Skets twee idees, kies die beste een, teken dit in skuinsprojeksie op vierkantjiespapier, en skryf dan 'n vloeidiagram om dit te maak."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "TECH-G7-T3-05-01-Q2",
+      "objective": "TECH-G7-T3-05-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does a flow chart for making the crane show?",
+        "options": {
+          "a": "the order of the making steps",
+          "b": "what the crane will look like in 3D",
+          "c": "the circuit symbols"
+        },
+        "hint": "Steps in order.",
+        "why": "A flow chart shows the sequence (order) of the steps of manufacture."
+      },
+      "af": {
+        "prompt": "Wat wys 'n vloeidiagram om die hyskraan te maak?",
+        "options": {
+          "a": "die volgorde van die maakstappe",
+          "b": "hoe die hyskraan in 3D sal lyk",
+          "c": "die stroombaansimbole"
+        },
+        "hint": "Stappe in volgorde.",
+        "why": "'n Vloeidiagram wys die volgorde van die vervaardigingstappe."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_LINE_TYPES",
+        "c": "MIXES_UP_CIRCUIT_SYMBOLS"
+      }
+    },
+    {
+      "id": "TECH-G7-T3-05-01-Q3",
+      "objective": "TECH-G7-T3-05-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Oblique drawings are best drawn on squared paper with a pencil and ruler.",
+        "hint": "The squares guide the 45° lines.",
+        "why": "True: the idea is drawn on squared (quadrant) paper using pencil and ruler."
+      },
+      "af": {
+        "prompt": "Skuinsprojeksies word die beste op vierkantjiespapier met 'n potlood en liniaal geteken.",
+        "hint": "Die vierkantjies lei die 45°-lyne.",
+        "why": "Waar: die idee word op vierkantjiespapier met potlood en liniaal geteken."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "TECH-G7-T3-06-01-Q1",
+      "objective": "TECH-G7-T3-06-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which metals would the crane's electromagnet pick up? Tap all of them.",
+        "options": {
+          "a": "iron",
+          "b": "steel",
+          "c": "copper",
+          "d": "brass",
+          "e": "lead"
+        },
+        "hint": "Ferrous metals contain iron.",
+        "why": "The electromagnet picks up ferrous metals (iron and steel). Copper, aluminium, lead and brass are non-ferrous."
+      },
+      "af": {
+        "prompt": "Watter metale sal die hyskraan se elektromagneet optel? Tik almal.",
+        "options": {
+          "a": "yster",
+          "b": "staal",
+          "c": "koper",
+          "d": "geelkoper",
+          "e": "lood"
+        },
+        "hint": "Ysterhoudende metale bevat yster.",
+        "why": "Die elektromagneet tel ysterhoudende metale (yster en staal) op. Koper, aluminium, lood en geelkoper is nie-ysterhoudend."
+      },
+      "answer": ["a", "b"]
+    },
+    {
+      "id": "TECH-G7-T3-06-01-Q2",
+      "objective": "TECH-G7-T3-06-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which parts does the electromagnet for the crane need? Tap all of them.",
+        "options": {
+          "a": "a cell",
+          "b": "a switch",
+          "c": "a light bulb",
+          "d": "an iron core",
+          "e": "insulated copper wire",
+          "f": "a plastic core"
+        },
+        "hint": "From the making notes.",
+        "why": "It needs a cell, a switch, a light bulb to show it is on, an iron core and a long insulated copper wire. A plastic core does not help."
+      },
+      "af": {
+        "prompt": "Watter dele het die elektromagneet vir die hyskraan nodig? Tik almal.",
+        "options": {
+          "a": "'n sel",
+          "b": "'n skakelaar",
+          "c": "'n gloeilamp",
+          "d": "'n ysterkern",
+          "e": "geïsoleerde koperdraad",
+          "f": "'n plastiekkern"
+        },
+        "hint": "Uit die maaknotas.",
+        "why": "Dit het 'n sel, 'n skakelaar, 'n gloeilamp om te wys dit is aan, 'n ysterkern en 'n lang geïsoleerde koperdraad nodig. 'n Plastiekkern help nie."
+      },
+      "answer": ["a", "b", "c", "d", "e"]
+    },
+    {
+      "id": "TECH-G7-T3-06-01-Q3",
+      "objective": "TECH-G7-T3-06-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which mechanisms should the model crane use to raise and lower its load?",
+        "options": {
+          "a": "a crank and pulley",
+          "b": "a syringe and tube",
+          "c": "a buzzer and switch"
+        },
+        "hint": "Turn a handle; wind a string.",
+        "why": "The model crane uses a crank and pulley system."
+      },
+      "af": {
+        "prompt": "Watter meganismes moet die modelhyskraan gebruik om sy las te lig en te laat sak?",
+        "options": {
+          "a": "'n slinger en katrol",
+          "b": "'n spuit en buis",
+          "c": "'n zoemer en skakelaar"
+        },
+        "hint": "Draai 'n handvatsel; draai 'n tou op.",
+        "why": "Die modelhyskraan gebruik 'n slinger-en-katrolstelsel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "MIXES_UP_CIRCUIT_SYMBOLS"
+      }
+    },
+    {
+      "id": "TECH-G7-T3-06-02-Q1",
+      "objective": "TECH-G7-T3-06-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why does sorting scrap metal into types make it worth more?",
+        "options": {
+          "a": "Sorted metals are easier to recycle, so they sell for more.",
+          "b": "Mixed metals are worth more.",
+          "c": "Sorting makes all the metals magnetic."
+        },
+        "hint": "Recyclers want pure metals.",
+        "why": "Sorted metals can be recycled more easily, so dealers pay more for them."
+      },
+      "af": {
+        "prompt": "Hoekom maak die sortering van skrootmetaal in tipes dit meer werd?",
+        "options": {
+          "a": "Gesorteerde metale is makliker om te herwin, so hulle verkoop vir meer.",
+          "b": "Gemengde metale is meer werd.",
+          "c": "Sortering maak al die metale magneties."
+        },
+        "hint": "Herwinners wil suiwer metale hê.",
+        "why": "Gesorteerde metale kan makliker herwin word, so handelaars betaal meer daarvoor."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ALL_METALS_ARE_MAGNETIC",
+        "c": "ALL_METALS_ARE_MAGNETIC"
+      }
+    },
+    {
+      "id": "TECH-G7-T3-06-02-Q2",
+      "objective": "TECH-G7-T3-06-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "What makes a fair rubric for judging other teams' models? Tap all of them.",
+        "options": {
+          "a": "Does the crane pivot or lift its arm?",
+          "b": "How many paper clips does the magnet pick up?",
+          "c": "Does it let go when switched off?",
+          "d": "Are they my friends?"
+        },
+        "hint": "Objective and fair.",
+        "why": "A fair rubric checks whether the crane works, how strong the electromagnet is and whether it releases the load. Who your friends are must not count."
+      },
+      "af": {
+        "prompt": "Wat maak 'n regverdige rubriek om ander spanne se modelle te beoordeel? Tik almal.",
+        "options": {
+          "a": "Draai die hyskraan of lig dit sy arm?",
+          "b": "Hoeveel skuifspelde tel die magneet op?",
+          "c": "Los dit wanneer dit afgeskakel word?",
+          "d": "Is hulle my vriende?"
+        },
+        "hint": "Objektief en regverdig.",
+        "why": "'n Regverdige rubriek kyk of die hyskraan werk, hoe sterk die elektromagneet is en of dit die las los. Wie jou vriende is, mag nie tel nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "TECH-G7-T3-06-02-Q3",
+      "objective": "TECH-G7-T3-06-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "To show your electromagnet works, you should show that it releases its load when switched off.",
+        "hint": "That is the advantage over a permanent magnet.",
+        "why": "True: teams demonstrate how strong their electromagnet is and show that it releases the load when switched off."
+      },
+      "af": {
+        "prompt": "Om te wys jou elektromagneet werk, moet jy wys dat dit sy las los wanneer dit afgeskakel word.",
+        "hint": "Dit is die voordeel bo 'n permanente magneet.",
+        "why": "Waar: spanne demonstreer hoe sterk hul elektromagneet is en wys dat dit die las los wanneer dit afgeskakel word."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "ELECTROMAGNET_STAYS_ON"
+      }
+    },
+    {
+      "id": "TECH-G7-T3-07-01-Q1",
+      "objective": "TECH-G7-T3-07-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each circuit part to its job.",
+        "options": {
+          "a": "cell",
+          "b": "switch",
+          "c": "wire",
+          "d": "bulb"
+        },
+        "targets": {
+          "1": "gives energy",
+          "2": "opens and closes the circuit",
+          "3": "conducts the current",
+          "4": "gives light"
+        },
+        "hint": "Source, control, path, output.",
+        "why": "The cell gives energy, the switch opens and closes the circuit, the wire conducts, and the bulb gives light."
+      },
+      "af": {
+        "prompt": "Pas elke stroombaandeel by sy werk.",
+        "options": {
+          "a": "sel",
+          "b": "skakelaar",
+          "c": "draad",
+          "d": "gloeilamp"
+        },
+        "targets": {
+          "1": "gee energie",
+          "2": "maak die stroombaan oop en toe",
+          "3": "gelei die stroom",
+          "4": "gee lig"
+        },
+        "hint": "Bron, beheer, pad, uitset.",
+        "why": "Die sel gee energie, die skakelaar maak die stroombaan oop en toe, die draad gelei, en die gloeilamp gee lig."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3",
+        "d": "4"
+      }
+    },
+    {
+      "id": "TECH-G7-T3-07-01-Q2",
+      "objective": "TECH-G7-T3-07-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which lever class always gives a mechanical advantage?",
+        "options": {
+          "a": "second-class",
+          "b": "third-class"
+        },
+        "hint": "Load in the middle.",
+        "why": "Second-class levers always give a mechanical advantage."
+      },
+      "af": {
+        "prompt": "Watter klas hefboom gee altyd 'n meganiese voordeel?",
+        "options": {
+          "a": "tweedeklas",
+          "b": "derdeklas"
+        },
+        "hint": "Las in die middel.",
+        "why": "Tweedeklashefbome gee altyd 'n meganiese voordeel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LEVERS_ALWAYS_HELP"
+      }
+    },
+    {
+      "id": "TECH-G7-T3-07-01-Q3",
+      "objective": "TECH-G7-T3-07-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "All metals are attracted to magnets.",
+        "hint": "Try copper.",
+        "why": "False: only some metals, such as iron and steel, are magnetic."
+      },
+      "af": {
+        "prompt": "Alle metale word deur magnete aangetrek.",
+        "hint": "Probeer koper.",
+        "why": "Onwaar: net sommige metale, soos yster en staal, is magneties."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "ALL_METALS_ARE_MAGNETIC"
+      }
+    },
+    {
+      "id": "TECH-G7-T4-01-01-Q1",
+      "objective": "TECH-G7-T4-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which situations can make people become refugees? Tap all of them.",
+        "options": {
+          "a": "war",
+          "b": "floods",
+          "c": "drought",
+          "d": "a school holiday"
+        },
+        "hint": "Emergencies.",
+        "why": "War, floods and drought can force people to leave their homes. A school holiday does not."
+      },
+      "af": {
+        "prompt": "Watter situasies kan veroorsaak dat mense vlugtelinge word? Tik almal.",
+        "options": {
+          "a": "oorlog",
+          "b": "vloede",
+          "c": "droogte",
+          "d": "'n skoolvakansie"
+        },
+        "hint": "Noodgevalle.",
+        "why": "Oorlog, vloede en droogte kan mense dwing om hul huise te verlaat. 'n Skoolvakansie nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "TECH-G7-T4-01-01-Q2",
+      "objective": "TECH-G7-T4-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "What are the first needs of people in a refugee camp? Tap all of them.",
+        "options": {
+          "a": "shelter",
+          "b": "food",
+          "c": "clean water",
+          "d": "television"
+        },
+        "hint": "Basic needs.",
+        "why": "Refugees first need shelter, food and clean water. Entertainment can wait."
+      },
+      "af": {
+        "prompt": "Wat is die eerste behoeftes van mense in 'n vlugtelingkamp? Tik almal.",
+        "options": {
+          "a": "skuiling",
+          "b": "kos",
+          "c": "skoon water",
+          "d": "televisie"
+        },
+        "hint": "Basiese behoeftes.",
+        "why": "Vlugtelinge het eers skuiling, kos en skoon water nodig. Vermaak kan wag."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "TECH-G7-T4-01-01-Q3",
+      "objective": "TECH-G7-T4-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A refugee camp usually has a mix of people: babies, children, adults, older people and sick people.",
+        "hint": "Whole families flee.",
+        "why": "True: designers must plan for the whole mix of people who will be present."
+      },
+      "af": {
+        "prompt": "'n Vlugtelingkamp het gewoonlik 'n mengsel mense: babas, kinders, volwassenes, ouer mense en siek mense.",
+        "hint": "Hele gesinne vlug.",
+        "why": "Waar: ontwerpers moet beplan vir die hele mengsel mense wat teenwoordig sal wees."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "TECH-G7-T4-02-01-Q1",
+      "objective": "TECH-G7-T4-02-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which foods suit a refugee camp? Tap all of them.",
+        "options": {
+          "a": "maize meal",
+          "b": "dried beans",
+          "c": "tinned fish",
+          "d": "ice cream"
+        },
+        "hint": "Keeps well, easy to cook, nutritious.",
+        "why": "Maize meal, dried beans and tinned fish keep well and are nutritious. Ice cream cannot be stored without a freezer."
+      },
+      "af": {
+        "prompt": "Watter kos is geskik vir 'n vlugtelingkamp? Tik almal.",
+        "options": {
+          "a": "mieliemeel",
+          "b": "droë bone",
+          "c": "ingemaakte vis",
+          "d": "roomys"
+        },
+        "hint": "Hou goed, maklik om te kook, voedsaam.",
+        "why": "Mieliemeel, droë bone en ingemaakte vis hou goed en is voedsaam. Roomys kan nie sonder 'n vrieskas gestoor word nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "TECH-G7-T4-02-01-Q2",
+      "objective": "TECH-G7-T4-02-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why must emergency food be nutritious and not only tasty?",
+        "options": {
+          "a": "People need nutrients to stay healthy.",
+          "b": "Taste is all that matters in an emergency.",
+          "c": "Nutritious food never needs cooking."
+        },
+        "hint": "People must stay healthy.",
+        "why": "People in a camp need energy and nutrients to stay healthy, especially children and sick people."
+      },
+      "af": {
+        "prompt": "Hoekom moet noodkos voedsaam wees en nie net lekker nie?",
+        "options": {
+          "a": "Mense het voedingstowwe nodig om gesond te bly.",
+          "b": "Smaak is al wat in 'n noodgeval saak maak.",
+          "c": "Voedsame kos hoef nooit gekook te word nie."
+        },
+        "hint": "Mense moet gesond bly.",
+        "why": "Mense in 'n kamp het energie en voedingstowwe nodig om gesond te bly, veral kinders en siek mense."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FOOD_NEEDS_MISSED",
+        "c": "FOOD_NEEDS_MISSED"
+      }
+    },
+    {
+      "id": "TECH-G7-T4-02-01-Q3",
+      "objective": "TECH-G7-T4-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A design brief for food for 100 refugees should state ...",
+        "options": {
+          "a": "the types and quantities of food needed",
+          "b": "only the favourite food of the cook"
+        },
+        "hint": "Types and amounts.",
+        "why": "The design brief gives specifications of the types and quantities of food needed."
+      },
+      "af": {
+        "prompt": "'n Ontwerpopdrag vir kos vir 100 vlugtelinge moet sê ...",
+        "options": {
+          "a": "die tipes en hoeveelhede kos wat nodig is",
+          "b": "net die kok se gunstelingkos"
+        },
+        "hint": "Tipes en hoeveelhede.",
+        "why": "Die ontwerpopdrag gee spesifikasies van die tipes en hoeveelhede kos wat nodig is."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FOOD_NEEDS_MISSED"
+      }
+    },
+    {
+      "id": "TECH-G7-T4-03-01-Q1",
+      "objective": "TECH-G7-T4-03-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps for preparing pap in order.",
+        "options": {
+          "a": "Boil water in a pot.",
+          "b": "Slowly add maize meal.",
+          "c": "Stir to remove lumps.",
+          "d": "Cover and cook until done."
+        },
+        "hint": "Boil, add, stir, cook.",
+        "why": "Boil the water, add the maize meal slowly, stir to remove lumps, then cover and cook until done."
+      },
+      "af": {
+        "prompt": "Sit die stappe om pap te maak in volgorde.",
+        "options": {
+          "a": "Kook water in 'n pot.",
+          "b": "Voeg stadig mieliemeel by.",
+          "c": "Roer om klonte te verwyder.",
+          "d": "Maak toe en kook tot gaar."
+        },
+        "hint": "Kook, voeg by, roer, kook gaar.",
+        "why": "Kook die water, voeg die mieliemeel stadig by, roer om klonte te verwyder, en maak dan toe en kook tot gaar."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "TECH-G7-T4-03-01-Q2",
+      "objective": "TECH-G7-T4-03-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "How should you evaluate the food item you prepared? Tap all of them.",
+        "options": {
+          "a": "flavour",
+          "b": "texture",
+          "c": "nutritional value",
+          "d": "the price of the pot"
+        },
+        "hint": "Three things to judge.",
+        "why": "Evaluate the item's flavour, texture and nutritional value. The price of the pot is not part of it."
+      },
+      "af": {
+        "prompt": "Hoe moet jy die kositem wat jy voorberei het, evalueer? Tik almal.",
+        "options": {
+          "a": "geur",
+          "b": "tekstuur",
+          "c": "voedingswaarde",
+          "d": "die prys van die pot"
+        },
+        "hint": "Drie dinge om te beoordeel.",
+        "why": "Evalueer die item se geur, tekstuur en voedingswaarde. Die prys van die pot is nie deel daarvan nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "TECH-G7-T4-03-01-Q3",
+      "objective": "TECH-G7-T4-03-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Writing down the steps for making something, in order, gives the sequence of ___.",
+        "options": {
+          "a": "manufacture",
+          "b": "evaluation"
+        },
+        "hint": "Making = manufacture.",
+        "why": "The steps in order are the sequence of manufacture."
+      },
+      "af": {
+        "prompt": "Om die stappe om iets te maak, in volgorde neer te skryf, gee die volgorde van ___.",
+        "options": {
+          "a": "vervaardiging",
+          "b": "evaluering"
+        },
+        "hint": "Maak = vervaardiging.",
+        "why": "Die stappe in volgorde is die vervaardigingsvolgorde."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_IDMEC_STEPS"
+      }
+    },
+    {
+      "id": "TECH-G7-T4-04-01-Q1",
+      "objective": "TECH-G7-T4-04-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each job to what its clothing must do.",
+        "options": {
+          "a": "firefighter",
+          "b": "NSRI sea rescuer"
+        },
+        "targets": {
+          "1": "resist fire and heat",
+          "2": "keep out water and help them float"
+        },
+        "hint": "Fire or sea?",
+        "why": "Firefighters need fire-resistant clothing; NSRI sea rescuers need waterproof clothing that helps them float."
+      },
+      "af": {
+        "prompt": "Pas elke werk by wat sy klere moet doen.",
+        "options": {
+          "a": "brandweerlid",
+          "b": "NSRI-seereddingswerker"
+        },
+        "targets": {
+          "1": "vuur en hitte weerstaan",
+          "2": "water uithou en hulle help dryf"
+        },
+        "hint": "Vuur of see?",
+        "why": "Brandweerlede het brandbestande klere nodig; NSRI-seereddingswerkers het waterdigte klere nodig wat hulle help dryf."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2"
+      }
+    },
+    {
+      "id": "TECH-G7-T4-04-01-Q2",
+      "objective": "TECH-G7-T4-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why does a firefighter's suit have bright reflective strips?",
+        "options": {
+          "a": "so others can see them in smoke and dark",
+          "b": "to keep them dry at sea"
+        },
+        "hint": "Smoke and darkness.",
+        "why": "Reflective strips help others see the firefighter in smoke and darkness."
+      },
+      "af": {
+        "prompt": "Hoekom het 'n brandweerlid se pak helder weerkaatsende strepe?",
+        "options": {
+          "a": "sodat ander hulle in rook en donker kan sien",
+          "b": "om hulle op see droog te hou"
+        },
+        "hint": "Rook en donkerte.",
+        "why": "Weerkaatsende strepe help ander om die brandweerlid in rook en donkerte te sien."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_PROTECTIVE_CLOTHING"
+      }
+    },
+    {
+      "id": "TECH-G7-T4-04-01-Q3",
+      "objective": "TECH-G7-T4-04-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Firefighters should wear clothing made of textiles that resist fire.",
+        "hint": "Their job.",
+        "why": "True: firefighters' clothing is made from fire-resistant textiles."
+      },
+      "af": {
+        "prompt": "Brandweerlede moet klere dra wat van tekstiele gemaak is wat vuur weerstaan.",
+        "hint": "Hul werk.",
+        "why": "Waar: brandweerlede se klere word van brandbestande tekstiele gemaak."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MIXES_UP_PROTECTIVE_CLOTHING"
+      }
+    },
+    {
+      "id": "TECH-G7-T4-05-01-Q1",
+      "objective": "TECH-G7-T4-05-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "What must the emergency shelter in the scenario be? Tap all of them.",
+        "options": {
+          "a": "sturdy",
+          "b": "waterproof",
+          "c": "easy to erect",
+          "d": "big enough for six people",
+          "e": "beautifully decorated"
+        },
+        "hint": "From the scenario.",
+        "why": "The shelter must be sturdy, waterproof and easy to erect, and house a family of six for a month. It does not need to be decorated."
+      },
+      "af": {
+        "prompt": "Wat moet die noodskuiling in die scenario wees? Tik almal.",
+        "options": {
+          "a": "stewig",
+          "b": "waterdig",
+          "c": "maklik om op te rig",
+          "d": "groot genoeg vir ses mense",
+          "e": "pragtig versier"
+        },
+        "hint": "Uit die scenario.",
+        "why": "Die skuiling moet stewig, waterdig en maklik om op te rig wees, en 'n gesin van ses vir 'n maand huisves. Dit hoef nie versier te wees nie."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "TECH-G7-T4-05-01-Q2",
+      "objective": "TECH-G7-T4-05-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why must an emergency shelter be easy to put up?",
+        "options": {
+          "a": "People need shelter quickly, often without tools.",
+          "b": "So that it looks good in photographs.",
+          "c": "So it can be built over many months."
+        },
+        "hint": "After a disaster.",
+        "why": "Disaster victims need shelter quickly, often without tools or builders."
+      },
+      "af": {
+        "prompt": "Hoekom moet 'n noodskuiling maklik wees om op te rig?",
+        "options": {
+          "a": "Mense het vinnig skuiling nodig, dikwels sonder gereedskap.",
+          "b": "Sodat dit goed op foto's lyk.",
+          "c": "Sodat dit oor baie maande gebou kan word."
+        },
+        "hint": "Ná 'n ramp.",
+        "why": "Rampslagoffers het vinnig skuiling nodig, dikwels sonder gereedskap of bouers."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "JUDGES_ON_LOOKS_ONLY",
+        "c": "FOOD_NEEDS_MISSED"
+      }
+    },
+    {
+      "id": "TECH-G7-T4-05-01-Q3",
+      "objective": "TECH-G7-T4-05-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Health and safety matter when designing a shelter for disaster victims.",
+        "hint": "Think of fire and sickness.",
+        "why": "True: learners must be aware of the importance of health and safety issues."
+      },
+      "af": {
+        "prompt": "Gesondheid en veiligheid maak saak wanneer 'n skuiling vir rampslagoffers ontwerp word.",
+        "hint": "Dink aan vuur en siekte.",
+        "why": "Waar: leerders moet bewus wees van die belangrikheid van gesondheid- en veiligheidskwessies."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "TECH-G7-T4-06-01-Q1",
+      "objective": "TECH-G7-T4-06-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which materials have been used for traditional rural homes in South Africa? Tap all of them.",
+        "options": {
+          "a": "mud",
+          "b": "thatching grass",
+          "c": "wooden poles",
+          "d": "large glass panels"
+        },
+        "hint": "Readily available.",
+        "why": "Mud, thatching grass and wooden poles are readily available and environmentally friendly. Glass panels are not traditional."
+      },
+      "af": {
+        "prompt": "Watter materiale is vir tradisionele landelike huise in Suid-Afrika gebruik? Tik almal.",
+        "options": {
+          "a": "modder",
+          "b": "dekgras",
+          "c": "houtpale",
+          "d": "groot glaspanele"
+        },
+        "hint": "Geredelik beskikbaar.",
+        "why": "Modder, dekgras en houtpale is geredelik beskikbaar en omgewingsvriendelik. Glaspanele is nie tradisioneel nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "TECH-G7-T4-06-01-Q2",
+      "objective": "TECH-G7-T4-06-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which textile is waterproofed to make tents and shelters?",
+        "options": {
+          "a": "canvas",
+          "b": "silk",
+          "c": "paper"
+        },
+        "hint": "Named in the ATP.",
+        "why": "Canvas can be waterproofed with chemicals for tents and shelters."
+      },
+      "af": {
+        "prompt": "Watter tekstiel word waterdig gemaak om tente en skuilings te maak?",
+        "options": {
+          "a": "seil",
+          "b": "sy",
+          "c": "papier"
+        },
+        "hint": "Genoem in die ATP.",
+        "why": "Seil kan met chemikalieë waterdig gemaak word vir tente en skuilings."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "TECH-G7-T4-06-01-Q3",
+      "objective": "TECH-G7-T4-06-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each textile to how it usually burns.",
+        "options": {
+          "a": "cotton",
+          "b": "nylon",
+          "c": "wool"
+        },
+        "targets": {
+          "1": "burns quickly",
+          "2": "melts and drips",
+          "3": "burns slowly"
+        },
+        "hint": "Natural fibres char; synthetics melt.",
+        "why": "Cotton burns quickly, nylon melts and drips, and wool burns slowly and may go out by itself."
+      },
+      "af": {
+        "prompt": "Pas elke tekstiel by hoe dit gewoonlik brand.",
+        "options": {
+          "a": "katoen",
+          "b": "nylon",
+          "c": "wol"
+        },
+        "targets": {
+          "1": "brand vinnig",
+          "2": "smelt en drup",
+          "3": "brand stadig"
+        },
+        "hint": "Natuurlike vesels verkool; sintetiese smelt.",
+        "why": "Katoen brand vinnig, nylon smelt en drup, en wol brand stadig en kan vanself doodgaan."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "TECH-G7-T4-07-01-Q1",
+      "objective": "TECH-G7-T4-07-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which specifications suit a textile for an emergency shelter? Tap all of them.",
+        "options": {
+          "a": "waterproof",
+          "b": "slow to burn",
+          "c": "strong",
+          "d": "light to transport",
+          "e": "see-through"
+        },
+        "hint": "Think of rain, fire and transport.",
+        "why": "The textile should be waterproof, slow to burn, strong and light to transport. See-through fabric gives no privacy or protection."
+      },
+      "af": {
+        "prompt": "Watter spesifikasies pas by 'n tekstiel vir 'n noodskuiling? Tik almal.",
+        "options": {
+          "a": "waterdig",
+          "b": "stadig om te brand",
+          "c": "sterk",
+          "d": "lig om te vervoer",
+          "e": "deurskynend"
+        },
+        "hint": "Dink aan reën, vuur en vervoer.",
+        "why": "Die tekstiel moet waterdig, stadig om te brand, sterk en lig om te vervoer wees. Deurskynende materiaal gee geen privaatheid of beskerming nie."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "TECH-G7-T4-07-01-Q2",
+      "objective": "TECH-G7-T4-07-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why should an emergency shelter be easy to transport?",
+        "options": {
+          "a": "It must be taken to where people have become homeless.",
+          "b": "So that it can be sold in shops.",
+          "c": "Because it only looks good when it is folded."
+        },
+        "hint": "Where will it be used?",
+        "why": "It must be carried to the place where people have become homeless and put up there."
+      },
+      "af": {
+        "prompt": "Hoekom moet 'n noodskuiling maklik wees om te vervoer?",
+        "options": {
+          "a": "Dit moet geneem word na waar mense hawelos geword het.",
+          "b": "Sodat dit in winkels verkoop kan word.",
+          "c": "Omdat dit net goed lyk as dit gevou is."
+        },
+        "hint": "Waar sal dit gebruik word?",
+        "why": "Dit moet gedra word na die plek waar mense hawelos geword het en daar opgerig word."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "JUDGES_ON_LOOKS_ONLY",
+        "c": "JUDGES_ON_LOOKS_ONLY"
+      }
+    },
+    {
+      "id": "TECH-G7-T4-07-01-Q3",
+      "objective": "TECH-G7-T4-07-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which comes first: writing the design brief or sketching design ideas?",
+        "options": {
+          "a": "writing the design brief",
+          "b": "sketching design ideas"
+        },
+        "hint": "Know what you need first.",
+        "why": "First write the design brief with specifications, then sketch design ideas."
+      },
+      "af": {
+        "prompt": "Wat kom eerste: die ontwerpopdrag skryf of ontwerpidees skets?",
+        "options": {
+          "a": "die ontwerpopdrag skryf",
+          "b": "ontwerpidees skets"
+        },
+        "hint": "Weet eers wat jy nodig het.",
+        "why": "Skryf eers die ontwerpopdrag met spesifikasies, en skets dan ontwerpidees."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_IDMEC_STEPS"
+      }
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "TECH-G7-T1-06-01",
+      "why": "Revision week: the class goes over the term's work. The term's topics are practised through their own objectives."
+    },
+    {
+      "objective": "TECH-G7-T1-06-02",
+      "why": "Revision week: the class goes over the term's work. The term's topics are practised through their own objectives."
+    },
+    {
+      "objective": "TECH-G7-T2-07-01",
+      "why": "Revision week: the class goes over the term's work. The term's topics are practised through their own objectives."
+    },
+    {
+      "objective": "TECH-G7-T2-07-02",
+      "why": "Revision week: the class goes over the term's work. The term's topics are practised through their own objectives."
+    },
+    {
+      "objective": "TECH-G7-T2-07-03",
+      "why": "A formal test written in class. The topics it covers are practised through their own objectives."
+    }
+  ]
+}
