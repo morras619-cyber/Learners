@@ -1,6 +1,15 @@
 # Stage 24 specification: the Grade 6 fractions learning loop
 
-**Status: approved by the founder. Parts 24a (skill map and rules), 24b (lessons, mix-up feedback, hints), 24c (re-check question forms, fresh choice, the re-check a week later) and 24d (the full cycle on the child's screens, the extra records) are built; 24e-24g to follow.**
+**Status: approved by the founder. Parts 24a (skill map and rules), 24b (lessons, mix-up feedback, hints), 24c (re-check question forms, fresh choice, the re-check a week later) 24d (the full cycle on the child's screens, the extra records) and 24e (the parent report over time, demo history) are built; 24f-24g to follow.**
+
+**24e as built.** The parent page shows each skill's word (Not checked yet ... Learnt), what it is
+based on, the change after practice (numbers only past the §6.5 thresholds), an overall word and
+"how sure are we" (both first guesses, open question 58), one "what to work on next" with
+"try this together" (a likely mix-up's own text when there is one; otherwise the skill's new
+`workOnNext`/`tryTogether` texts, draft, in the review sheet section 6), "over time" (the days a
+skill's word changed, worked out again from the answers, nothing stored), and the "taking longer
+than usual" note. Demo child Thabo has a made-up four-week history through the real code
+(`src/db/demo-checkup.ts`); an older demo history is replaced once, outside production only.
 
 **24d as built.** Where a skill is in the loop is **worked out each time** from its finished
 sessions (`skillLoop` in `src/diagnosis/progression.ts`), never stored: 4-5 of 5 is learnt for

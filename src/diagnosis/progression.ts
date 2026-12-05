@@ -9,7 +9,14 @@
  * and question forms are content. The rules are FIRST GUESSES for a teacher to review
  * (docs/specs/stage-24-rules.md explains them with example children).
  */
-import { RULES, saDay, type EarlierVerdict, type SkillEvidence } from "./evidence";
+import {
+  RULES,
+  saDay,
+  skillEvidence,
+  type EarlierVerdict,
+  type EvidenceAttempt,
+  type SkillEvidence,
+} from "./evidence";
 
 // ---------------------------------------------------------------------------------------
 // Days
@@ -332,4 +339,95 @@ export function skillLoop(input: {
     return { phase: "go_back", start: last.completedAt, roundsWithoutProgress: rounds };
   }
   return learning("another_way", last.completedAt, rounds);
+}
+
+// ---------------------------------------------------------------------------------------
+// The parent report over time (Stage 24e, spec 5)
+
+export type WordChange = { day: string; word: SkillWord };
+
+/**
+ * The days a skill's word changed, oldest first. Each day with answers is looked at with all
+ * the answers up to the end of that day, as the report would have shown it then. "Not checked"
+ * and "not enough evidence yet" are left out: they are not something a child was.
+ * `passes`: when "show what you learnt" was passed (4+ of 5); `laterRecheck` answers decide
+ * "learnt" or "slipped" as in laterRecheckStatus.
+ */
+export function wordHistory(
+  answers: readonly { attempt: EvidenceAttempt; laterRecheck: boolean }[],
+  passes: readonly Date[],
+): WordChange[] {
+  const sorted = [...answers].sort((a, b) => a.attempt.at.getTime() - b.attempt.at.getTime());
+  const days = [...new Set(sorted.map((a) => saDay(a.attempt.at)))];
+  const out: WordChange[] = [];
+  let last: SkillWord | null = null;
+  for (const day of days) {
+    const upTo = sorted.filter((a) => saDay(a.attempt.at) <= day);
+    const passed = passes
+      .filter((p) => saDay(p) <= day)
+      .sort((a, b) => b.getTime() - a.getTime())[0];
+    let retention: RetentionOutcome | null = null;
+    if (passed) {
+      const later = upTo.filter((a) => a.laterRecheck && a.attempt.at > passed);
+      if (later.length >= RULES.retention.questions) {
+        retention = retentionOutcome(later.filter((a) => a.attempt.correct).length);
+      }
+    }
+    const word = skillWord(skillEvidence(upTo.map((a) => a.attempt)), retention);
+    if (word === "not_checked" || word === "not_enough_evidence") continue;
+    if (word !== last) out.push({ day, word });
+    last = word;
+  }
+  return out;
+}
+
+const WORD_RANK: Record<SkillWord, number> = {
+  not_checked: 0,
+  not_enough_evidence: 0,
+  needs_help: 1,
+  still_developing: 2,
+  strong: 3,
+  learnt: 4,
+};
+
+export type Overall =
+  "not_enough_evidence" | "improving" | "mixed" | "keep_practising" | "doing_well";
+
+/**
+ * One word for the whole topic (a first guess, for the teacher to check):
+ *  - not enough evidence yet: no skill has a word;
+ *  - improving: a skill moved up (its word, or "improved after practice") and none went back;
+ *  - mixed: some went up and some went back;
+ *  - doing well: no change to report, and every skill with a word is strong or learnt;
+ *  - keep practising: otherwise.
+ */
+export function overallWord(
+  skills: readonly { word: SkillWord; change: Change | null; history: readonly WordChange[] }[],
+): Overall {
+  const rated = skills.filter((s) => WORD_RANK[s.word] > 0);
+  if (rated.length === 0) return "not_enough_evidence";
+  const moved = (s: (typeof skills)[number]) => {
+    const h = s.history;
+    const first = h.length > 0 ? WORD_RANK[h[0].word] : 0;
+    const now = WORD_RANK[s.word];
+    if (s.change?.word === "went_back" || (first > 0 && now < first)) return "down";
+    if (s.change?.word === "improved" || (first > 0 && now > first)) return "up";
+    return "same";
+  };
+  const up = rated.some((s) => moved(s) === "up");
+  const down = rated.some((s) => moved(s) === "down");
+  if (up && down) return "mixed";
+  if (up) return "improving";
+  if (rated.every((s) => WORD_RANK[s.word] >= WORD_RANK.strong)) return "doing_well";
+  return "keep_practising";
+}
+
+export type HowSure = "not_sure_yet" | "fairly_sure" | "quite_sure";
+
+/** From all counted answers on the topic, and the days they were given on. */
+export function howSure(answers: number, days: number): HowSure {
+  const r = RULES.howSure;
+  if (answers >= r.quite.answers && days >= r.quite.days) return "quite_sure";
+  if (answers >= r.fairly.answers && days >= r.fairly.days) return "fairly_sure";
+  return "not_sure_yet";
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RULES, type SkillEvidence } from "./evidence";
+import { RULES, type EvidenceAttempt, type SkillEvidence } from "./evidence";
 import {
   changeAfterPractice,
   chooseSkills,
@@ -12,9 +12,14 @@ import {
   retentionDue,
   retentionOutcome,
   skillLoop,
+  howSure,
+  overallWord,
+  wordHistory,
   skillWord,
   type LoopSession,
+  type Change,
   type PlanCandidate,
+  type SkillWord,
 } from "./progression";
 
 const DAY = 24 * 3600_000;
@@ -365,5 +370,82 @@ describe("where a skill is in the loop (Stage 24d)", () => {
   it("never pauses or goes back from one session alone", () => {
     const one = loop([retest(1, 0)], { earlier: "starts_earlier" });
     expect(one.phase).toBe("learning");
+  });
+});
+
+describe("the parent report over time (Stage 24e)", () => {
+  const kinds = ["conceptual", "procedural", "application"] as const;
+  /** n answers on day d, `right` of them right, of 3 kinds. */
+  const answers = (d: number, n: number, right: number, laterRecheck = false) =>
+    Array.from({ length: n }, (_, i) => ({
+      laterRecheck,
+      attempt: {
+        skillCode: "S",
+        itemId: `i${i % 3}`,
+        category: kinds[i % 3],
+        correct: i < right,
+        notSure: false,
+        misconception: null,
+        couldShow: [],
+        multipleChoice: false,
+        at: at(d, 10 + (i % 8)),
+      } satisfies EvidenceAttempt,
+    }));
+
+  it("lists only the days the word changed, never before there is enough evidence", () => {
+    const h = wordHistory(
+      [...answers(0, 4, 1), ...answers(1, 4, 1), ...answers(2, 4, 4), ...answers(3, 8, 8)],
+      [],
+    );
+    expect(h.map((x) => x.word)).toEqual(["needs_help", "still_developing", "strong"]);
+    expect(h[0].day).toBe("2026-11-03");
+  });
+
+  it("'learnt' only after the re-check a week later; slipping shows as still developing", () => {
+    const strong = [...answers(0, 6, 6), ...answers(1, 6, 6), ...answers(2, 6, 6)];
+    const pass = at(2, 12);
+    const learnt = wordHistory([...strong, ...answers(9, 3, 2, true)], [pass]);
+    expect(learnt.map((x) => x.word)).toEqual(["strong", "learnt"]);
+    const slipped = wordHistory([...strong, ...answers(9, 3, 1, true)], [pass]);
+    expect(slipped.at(-1)!.word).toBe("still_developing");
+  });
+
+  it("one word for the topic", () => {
+    const s = (
+      word: SkillWord,
+      history: SkillWord[] = [],
+      change: Change["word"] | null = null,
+    ) => ({
+      word,
+      history: history.map((w) => ({ day: "x", word: w })),
+      change: change && {
+        before: { answers: 6, right: 1 },
+        after: { answers: 6, right: 6 },
+        word: change,
+      },
+    });
+    expect(overallWord([s("not_enough_evidence"), s("not_checked")])).toBe("not_enough_evidence");
+    expect(
+      overallWord([s("strong", ["needs_help", "strong"]), s("needs_help", ["needs_help"])]),
+    ).toBe("improving");
+    expect(
+      overallWord([
+        s("strong", ["needs_help", "strong"]),
+        s("needs_help", ["strong", "needs_help"]),
+      ]),
+    ).toBe("mixed");
+    expect(overallWord([s("strong", ["strong"]), s("learnt", ["strong", "learnt"])])).toBe(
+      "improving",
+    );
+    expect(overallWord([s("strong", ["strong"])])).toBe("doing_well");
+    expect(overallWord([s("needs_help", ["needs_help"])])).toBe("keep_practising");
+    expect(overallWord([s("needs_help", ["needs_help"], "improved")])).toBe("improving");
+  });
+
+  it("how sure: honest about little evidence", () => {
+    expect(howSure(8, 1)).toBe("not_sure_yet");
+    expect(howSure(30, 2)).toBe("not_sure_yet");
+    expect(howSure(20, 3)).toBe("fairly_sure");
+    expect(howSure(46, 6)).toBe("quite_sure");
   });
 });

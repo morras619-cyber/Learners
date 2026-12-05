@@ -72,6 +72,10 @@ export const RULES = {
   change: { before: 6, after: 6, afterDays: 2, improvedBy: 0.2 },
   /** A re-check avoids question forms the child practised this recently. */
   fresh: { avoidDays: 3 },
+
+  // ---- Stage 24e: the parent report (first guesses, like everything here) ----
+  /** "How sure are we?" from all counted answers on the topic. Below "fairly": "not sure yet". */
+  howSure: { fairly: { answers: 15, days: 3 }, quite: { answers: 40, days: 5 } },
 } as const;
 
 export type Confidence = "none" | "low" | "some" | "strong";

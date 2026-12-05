@@ -103,24 +103,62 @@ test("a Grade 6 child does a fractions check-up without marks", async ({ page })
   await page.getByRole("link", { name: /Zola/ }).click();
   await expect(visible(page, /Check-up · \d+ questions/)).toBeVisible();
   await page.getByRole("link", { name: "See what the check-ups show" }).click();
-  await expect(visible(page, /1 check-up on 1 day/)).toBeVisible();
-  await expect(page.getByText("Not enough evidence yet").filter({ visible: true })).toHaveCount(6);
+  await expect(visible(page, "Overall: Not enough evidence yet")).toBeVisible();
+  await expect(
+    visible(page, /How sure are we\? Not sure yet: \d+ answers over 1 day/),
+  ).toBeVisible();
+  await expect(
+    page.getByTestId("skills").getByText("Not enough evidence yet", { exact: true }),
+  ).toHaveCount(6);
+  // One check-up: no numbers before and after, no history yet.
+  await expect(page.getByTestId("over-time")).toHaveCount(0);
+  await expect(visible(page, /Improved after practice|No clear change/)).toHaveCount(0);
   await expect(visible(page, "Needs help")).toHaveCount(0);
 });
 
-test("the demo parent sees Thabo's check-up report", async ({ page }) => {
+test("the demo parent sees Thabo's progress over time, and Thabo his next step", async ({
+  page,
+}) => {
+  test.setTimeout(60_000); // the parent's page, then the child's
   await page.goto("/login");
   await page.getByLabel("Email").fill("demo.parent@example.com");
   await page.getByLabel("Password", { exact: true }).fill("demo-password-123");
   await page.getByRole("button", { name: "Log in" }).click();
   await page.getByRole("link", { name: /Thabo/ }).click();
   await page.getByRole("link", { name: "See what the check-ups show" }).click();
-  await expect(visible(page, /3 check-ups on 3 days/)).toBeVisible();
-  await expect(visible(page, "Needs help")).toBeVisible();
-  await expect(visible(page, /The gap seems to start earlier/)).toBeVisible();
-  await expect(visible(page, "Adds the top numbers and the bottom numbers")).toBeVisible();
-  await expect(visible(page, /Try together:/)).toBeVisible();
-  // Every skill has a lesson since Stage 24b, so the plan starts with it.
-  await expect(visible(page, /Learn it \(a short lesson\) \(next\)/)).toBeVisible();
-  await expect(visible(page, /Practise with hints \(later\)/)).toBeVisible();
+  // Made-up history (src/db/demo-checkup.ts): equivalent fractions learnt, adding nearly there.
+  await expect(visible(page, "Overall: Improving")).toBeVisible();
+  await expect(visible(page, /How sure are we\? (Fairly|Quite) sure/)).toBeVisible();
+  const skills = page.getByTestId("skills");
+  await expect(skills.getByText("Learnt", { exact: true })).toBeVisible();
+  await expect(skills.getByText("Still developing", { exact: true })).toBeVisible();
+  await expect(
+    skills.getByText(/Improved after practice: before \d+ of \d+ right/).first(),
+  ).toBeVisible();
+  await expect(page.getByTestId("over-time")).toContainText(
+    /Equivalent fractions: Needs help \(\d+ \w+\) → Strong \(\d+ \w+\) → Learnt \(\d+ \w+\)/,
+  );
+  const next = page.getByTestId("work-on-next");
+  await expect(next).toContainText("Adding and taking away fractions");
+  await expect(next).toContainText("Try this together");
+  await expect(visible(page, "seems to have grown out of it")).toBeVisible();
+  await expect(visible(page, /Practise on their own \(next\)/)).toBeVisible();
+  // The parent page never shows a percentage.
+  await expect(page.getByRole("main")).not.toContainText("%");
+
+  // Thabo: a short, kind note and the next step.
+  await page.goto("/account");
+  await page.getByRole("button", { name: "Set up this device for my children" }).click();
+  await expect(page).toHaveURL(/\/kids$/);
+  await page.getByRole("link", { name: /Thabo/ }).click();
+  for (const d of "3579") await page.getByRole("button", { name: d, exact: true }).click();
+  await expect(page).toHaveURL(/\/kids\/home$/);
+  await page.getByRole("link", { name: "Mathematics", exact: true }).click();
+  await expect(page).toHaveURL(/subjects/);
+  await page
+    .getByRole("link", { name: /common fractions/i })
+    .first()
+    .click();
+  await expect(visible(page, /Nearly there! Practise on your own once more/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /Practise on my own/ })).toBeVisible();
 });

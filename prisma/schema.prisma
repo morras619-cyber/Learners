@@ -407,6 +407,9 @@ model DiagnosticSkill {
   description         String // for parents and reviewers: what the skill covers
   childName           String // for children, English
   childNameAf         String // for children, Afrikaans (draft wording)
+  /// For parents (Stage 24e): "what to work on next" and "try this together" (household things).
+  workOnNext          String              @default("")
+  tryTogether         String              @default("")
   sortOrder           Int
   status              ContentStatus       @default(draft)
   createdAt           DateTime            @default(now())

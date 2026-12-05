@@ -5,7 +5,7 @@ not edit this page by hand. Curriculum: 2026 ATP, topic G6-T2-05.
 
 What to check: is each lesson correct and the way you would teach it? Is the second
 explanation really a different method? Is the Afrikaans natural for a Grade 6 child? Are
-the mix-up explanations right and kind? Please mark changes on a printout or in a copy.
+the mix-up explanations right and kind? Are the parent texts (section 6) clear? Please mark changes on a printout or in a copy.
 
 ## 1. Skills and the learning order
 
@@ -512,3 +512,22 @@ same skill as the practice forms, in a different way? Is the answer right?
 | Word problem | Which is more? [1/4 of 8 / 1/3 of 6 / They are the same]   | They are the same | Watter een is meer? [1/4 van 8 / 1/3 van 6 / Hulle is ewe veel]   |
 | Word problem | Which is more? [1/4 of 24 / 1/4 of 28 / They are the same] | 1/4 of 28         | Watter een is meer? [1/4 van 24 / 1/4 van 28 / Hulle is ewe veel] |
 | Word problem | Which is more? [1/2 of 8 / 1/3 of 12 / They are the same]  | They are the same | Watter een is meer? [1/2 van 8 / 1/3 van 12 / Hulle is ewe veel]  |
+
+## 6. For parents: what to work on next, and something to try together
+
+Shown on the parent report for the one skill to work on next (when no common mix-up
+explains it better). Please check: is it correct, in plain words, and is the activity easy
+with ordinary household things?
+
+| Skill                                                           | What to work on next                                                                                                                                                   | Try this together                                                                                                                                                             |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Comparing and ordering fractions                                | Comparing fractions: which one is bigger, and why. A bigger bottom number means smaller pieces, so 1/8 is smaller than 1/4.                                            | Fold two sheets of paper the same size: one into 4 strips, one into 8. Colour 1 strip on each. Which coloured part is bigger? Then try 3/4 and 5/8, and ask how they know.    |
+| Equivalent fractions                                            | Equivalent fractions: the same amount written in different ways, like 1/2 = 2/4 = 4/8. Whatever you multiply the bottom number by, you multiply the top number by too. | Cut a slice of bread in half, then cut each half in two, then again. Count the pieces each time: 1 of 2, 2 of 4, 4 of 8. Talk about why it is still the same amount of bread. |
+| Adding and subtracting fractions                                | Adding and taking away fractions: first make the bottom numbers the same, then add or take away the top numbers only.                                                  | Use a measuring jug or cups: pour 1/2 a cup and then 1/4 of a cup. How much is there now? Write it as 2/4 + 1/4 = 3/4 together.                                               |
+| Adding and subtracting mixed numbers                            | Mixed numbers: adding the whole numbers and the fractions, and breaking a whole into parts when there are not enough parts to take away.                               | Use whole and cut-up fruit (or paper circles): show 2 1/4 and take away 3/4. Let them find out they need to cut one whole into quarters first.                                |
+| Fractions of whole numbers                                      | Finding a fraction of an amount, like 3/4 of 20: divide by the bottom number to find one part, then multiply by the top number.                                        | Share 20 sweets, beans or buttons into 4 equal groups. How many in 1 group? In 3 groups? That is 3/4 of 20. Try it with other amounts.                                        |
+| Fractions and percentages                                       | Percentages: a percentage is a fraction out of 100, so 1/4 is 25% and 1/2 is 50%.                                                                                      | Look for percentages on shop signs or food labels. Ask: is 50% off the same as half price? What is 25% off a R40 item?                                                        |
+| Naming and comparing fractions (Grades 4-5)                     | Naming fractions from a picture and comparing simple fractions: the bottom number is how many equal parts, the top number how many are taken.                          | Cut a pizza, roti or paper circle into equal parts. Ask them to name the fraction for 1 piece, 2 pieces, and so on, and say which is more.                                    |
+| Simple equivalent fractions (Grades 4-5)                        | Seeing that fractions like 1/2 and 2/4 are the same amount, with halves, thirds and quarters.                                                                          | Fold a piece of paper in half and colour one half. Fold it again: how many parts now, and how many are coloured? 1/2 and 2/4 show the same amount.                            |
+| Adding and subtracting with the same bottom number (Grades 4-5) | Adding and taking away fractions with the same bottom number: only the top numbers change, the bottom number stays the same.                                           | Cut an orange or paper strip into 5 equal parts. Eat (or take) 2 parts, then 1 more. How many fifths are gone? Notice the parts are still fifths.                             |
+| Simple fractions of whole numbers (Grade 5)                     | Finding a simple fraction of a number, like 1/4 of 12, by sharing into equal groups.                                                                                   | Share 12 spoons, pegs or coins into 4 equal groups. How many in each group? That is 1/4 of 12.                                                                                |

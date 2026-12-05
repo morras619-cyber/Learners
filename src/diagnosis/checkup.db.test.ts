@@ -673,9 +673,11 @@ describe("evidence and the parent report", () => {
 
     d = (await topicDiagnosis(db, L, fractionsId, at(day(3, 30))))!;
     const equiv = d.skills.find((s) => s.code === "FR6-EQUIV")!;
-    expect(equiv.improvement).not.toBeNull();
-    expect(equiv.improvement!.before.right).toBe(0);
-    expect(equiv.improvement!.after.right).toBe(equiv.improvement!.after.answers);
+    expect(equiv.change).toMatchObject({ word: "improved", before: { right: 0 } });
+    expect(equiv.change!.after.right).toBe(equiv.change!.after.answers);
+    // Strong after the retest, but not "learnt" until the re-check a week later.
+    expect(equiv.word).toBe("strong");
+    expect(equiv.history.at(-1)).toMatchObject({ word: "strong" });
     // "Practise with hints" never counts as evidence.
     expect(equiv.evidence.answers).toBe(
       await db.attempt.count({
@@ -881,5 +883,39 @@ describe("the whole loop: once more, another way, a step back, a break (Stage 24
       "guided:true",
       "independent:false",
     ]);
+  });
+
+  it("the parent report: learnt with dates, one thing to work on, how sure (Stage 24e)", async () => {
+    const { child, L } = await struggling(false);
+    let d = await planFor(L, day(3, 30));
+    const equivAt = (x: typeof d) => x.skills.find((s) => s.code === "FR6-EQUIV")!;
+    expect(equivAt(d).word).toBe("needs_help");
+    expect(d.workOnNext).toMatchObject({ skillName: "Equivalent fractions", stepBack: false });
+    expect(d.workOnNext!.tryTogether.length).toBeGreaterThan(20);
+    expect(d.sure.word).not.toBe("not_sure_yet");
+
+    await round(child, L, 4, 5, "right");
+    d = await planFor(L, day(5, 30));
+    expect(equivAt(d).word).toBe("strong");
+    // The re-check a week later, mixed into practice on another skill: 3 of 3 right.
+    const ind = await startSkillSession(db, L, skillIds["FR6-ADDSUB"], "independent", at(day(12)));
+    await play(child.id, (ind as { sessionId: string }).sessionId, () => "right", day(12));
+    d = await planFor(L, day(12, 30));
+    const equiv = equivAt(d);
+    expect(equiv.word).toBe("learnt");
+    expect(equiv.history.map((h) => h.word)).toEqual(
+      expect.arrayContaining(["needs_help", "strong", "learnt"]),
+    );
+    expect(equiv.history.at(-1)!.day).toBe("2026-11-14");
+    expect(d.overall).toBe("improving");
+  });
+
+  it("the parent report says when a skill is taking longer than usual (Stage 24e)", async () => {
+    const { child, L } = await struggling(false);
+    await round(child, L, 4, 1);
+    await round(child, L, 6, 0);
+    expect((await planFor(L, day(7, 30))).resting).toEqual([]);
+    await round(child, L, 8, 2);
+    expect((await planFor(L, day(9, 30))).resting).toEqual(["Equivalent fractions"]);
   });
 });

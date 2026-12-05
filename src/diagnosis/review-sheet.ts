@@ -60,7 +60,7 @@ export function reviewSheet(file: DiagnosticFile, source: string): string {
     "",
     "What to check: is each lesson correct and the way you would teach it? Is the second",
     "explanation really a different method? Is the Afrikaans natural for a Grade 6 child? Are",
-    "the mix-up explanations right and kind? Please mark changes on a printout or in a copy.",
+    "the mix-up explanations right and kind? Are the parent texts (section 6) clear? Please mark changes on a printout or in a copy.",
     "",
     "## 1. Skills and the learning order",
     "",
@@ -163,6 +163,19 @@ export function reviewSheet(file: DiagnosticFile, source: string): string {
       }
     }
     out.push("");
+  }
+  out.push(
+    "## 6. For parents: what to work on next, and something to try together",
+    "",
+    "Shown on the parent report for the one skill to work on next (when no common mix-up",
+    "explains it better). Please check: is it correct, in plain words, and is the activity easy",
+    "with ordinary household things?",
+    "",
+    "| Skill | What to work on next | Try this together |",
+    "| ----- | -------------------- | ----------------- |",
+  );
+  for (const s of file.skills) {
+    out.push(`| ${cell(s.name)} | ${cell(s.workOnNext)} | ${cell(s.tryTogether)} |`);
   }
   return out.join("\n") + "\n";
 }

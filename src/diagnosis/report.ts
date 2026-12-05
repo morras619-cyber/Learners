@@ -11,6 +11,7 @@ import { visibleStatuses } from "@/curriculum/status";
 import { getChild } from "@/lib/learners";
 import { toLanguage } from "@/i18n/languages";
 import {
+  RULES,
   earlierVerdict,
   misconceptionFindings,
   saDay,
@@ -29,7 +30,17 @@ import {
   type Learner,
 } from "./checkup";
 import { GENERATORS, isGeneratorKey } from "./generators";
-import { chooseSkills, skillLoop, type LoopSession, type SkillLoop } from "./progression";
+import {
+  changeAfterPractice,
+  chooseSkills,
+  howSure,
+  overallWord,
+  skillLoop,
+  skillWord,
+  wordHistory,
+  type LoopSession,
+  type SkillLoop,
+} from "./progression";
 
 /** At most this many skills are worked on at once (a short, clear list for the child). */
 export const MAX_SKILLS_IN_PLAN = 2;
@@ -67,6 +78,7 @@ async function evidenceAttempts(db: Db, learnerId: string, topicId: string) {
       notSure: true,
       misconceptionCode: true,
       category: true,
+      laterRecheck: true,
       answeredAt: true,
       diagnosticItemId: true,
       skill: { select: { id: true, code: true } },
@@ -80,6 +92,7 @@ async function evidenceAttempts(db: Db, learnerId: string, topicId: string) {
     return {
       skillId: r.skill!.id,
       kind: r.practiceSession.kind,
+      laterRecheck: r.laterRecheck,
       attempt: {
         skillCode: r.skill!.code,
         itemId: r.diagnosticItemId ?? "",
@@ -123,6 +136,8 @@ export async function topicDiagnosis(
         description: true,
         childName: true,
         childNameAf: true,
+        workOnNext: true,
+        tryTogether: true,
         earlier: { select: { earlierSkillId: true } },
         learnAfter: { select: { firstSkill: { select: { code: true } } } },
         lessons: { where: { status: { in: statuses } }, select: { language: true } },
@@ -167,18 +182,29 @@ export async function topicDiagnosis(
         names: skillRows.filter((r) => ids.includes(r.id)).map((r) => r.name),
       };
     }
-    // Before and after practising: answers before the first "practise with hints", and the
-    // retests after it. Shown only with 3+ answers on each side.
+    // Before and after practising (spec 6.5): counted answers before the first "practise with
+    // hints", and after it. Numbers only with enough on both sides; otherwise words only.
     const firstGuided = sessions.find((x) => x.skillId === s.id && x.kind === "guided");
-    let improvement: { before: Count; after: Count } | null = null;
+    let change: ReturnType<typeof changeAfterPractice> = null;
+    const mine = rows.filter((r) => r.skillId === s.id);
     if (firstGuided) {
-      const mine = rows.filter((r) => r.skillId === s.id);
       const before = count(mine.filter((r) => r.attempt.at < firstGuided.startedAt));
-      const after = count(
-        mine.filter((r) => r.kind === "retest" && r.attempt.at > firstGuided.startedAt),
-      );
-      if (before.answers >= 3 && after.answers >= 3) improvement = { before, after };
+      const afterRows = mine.filter((r) => r.attempt.at > firstGuided.startedAt);
+      change = changeAfterPractice(before, {
+        ...count(afterRows),
+        days: new Set(afterRows.map((r) => saDay(r.attempt.at))).size,
+      });
     }
+    const passes = sessions
+      .filter(
+        (x) =>
+          x.skillId === s.id &&
+          x.kind === "retest" &&
+          x.completedAt &&
+          x.correctCount >= RULES.recheck.passRight,
+      )
+      .map((x) => x.completedAt!);
+    const history = wordHistory(mine, passes);
     return {
       id: s.id,
       code: s.code,
@@ -191,9 +217,12 @@ export async function topicDiagnosis(
       hasLesson: s.lessons.some((l) => l.language === language || l.language === "en"),
       earlierSkillIds: s.earlier.map((e) => e.earlierSkillId),
       learnAfter: s.learnAfter.map((l) => l.firstSkill.code),
+      workOnNext: s.workOnNext,
+      tryTogether: s.tryTogether,
       evidence,
       earlier,
-      improvement,
+      change,
+      history,
     };
   });
 
@@ -222,6 +251,25 @@ export async function topicDiagnosis(
     later.filter((l) => l.outcome === "fell_back").map((l) => [l.skillId, l.lastAnsweredAt!]),
   );
   const { plans, loops } = skillPlans(skills, sessions, now, fellBack);
+  const withLoop = skills.map((s) => {
+    const laterRecheck = later.find((l) => l.skillId === s.id) ?? null;
+    return {
+      ...s,
+      loop: loops.get(s.id)!,
+      laterRecheck,
+      // The word a parent sees (spec 5): "Learnt" needs the re-check a week later too.
+      word: skillWord(s.evidence, laterRecheck?.outcome ?? null),
+    };
+  });
+  const targets = withLoop.filter((s) => s.kind === "target");
+  // "What to work on next": ONE thing, the first skill of the child's next steps. A likely
+  // mix-up on that skill explains it better than the general words.
+  const nextPlan = plans[0];
+  const nextSkill = nextPlan && withLoop.find((s) => s.id === nextPlan.skillId)!;
+  const mixUp =
+    nextSkill && findings.find((f) => f.status === "likely" && f.skills.includes(nextSkill.code));
+  const counted = all.length;
+  const countedDays = new Set(all.map((a) => saDay(a.at))).size;
   return {
     topic,
     showsDraft: content.showsDraft,
@@ -231,11 +279,20 @@ export async function topicDiagnosis(
       unfinished: !!checkups.unfinishedId,
       doneToday: checkups.doneToday,
     },
-    skills: skills.map((s) => ({
-      ...s,
-      loop: loops.get(s.id)!,
-      laterRecheck: later.find((l) => l.skillId === s.id) ?? null,
-    })),
+    skills: withLoop,
+    overall: overallWord(targets),
+    sure: { word: howSure(counted, countedDays), answers: counted, days: countedDays },
+    workOnNext: nextSkill
+      ? {
+          skillName: nextSkill.name,
+          stepBack: nextPlan.stepBackFor !== null,
+          text: nextSkill.workOnNext,
+          mixUp: mixUp ? { name: mixUp.name, text: mixUp.parentText } : null,
+          tryTogether: mixUp?.doTogether ?? nextSkill.tryTogether,
+        }
+      : null,
+    /** Skills resting after 3 rounds without progress: "a teacher could help". */
+    resting: targets.filter((s) => s.loop.phase === "paused").map((s) => s.name),
     findings,
     wordProblems: wordProblemFinding(all) satisfies WordProblemFinding,
     notSure: all.filter((a) => a.notSure).length,

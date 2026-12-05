@@ -93,6 +93,9 @@ export const DiagnosticFileSchema = z.object({
         earlier: z.array(CODE),
         /** Skills of this topic to learn before this one (the learning order). */
         learnAfter: z.array(CODE).default([]),
+        /** For parents (Stage 24e): plain words, and something to do with household things. */
+        workOnNext: z.string().min(20),
+        tryTogether: z.string().min(20),
       }),
     )
     .min(1),
@@ -279,6 +282,8 @@ export async function importDiagnostics(db: Db, file: DiagnosticFile) {
           description: s.description,
           childName: s.childName,
           childNameAf: s.childNameAf,
+          workOnNext: s.workOnNext,
+          tryTogether: s.tryTogether,
           sortOrder: i + 1,
         };
         const objectiveIds = [];
@@ -300,6 +305,16 @@ export async function importDiagnostics(db: Db, file: DiagnosticFile) {
           created++;
         } else {
           skillIds.set(s.code, existing.id);
+          // The parent texts came later (Stage 24e): an empty one is filled in once; after that a
+          // change is a conflict like any other.
+          const fill = {
+            ...(existing.workOnNext === "" && { workOnNext: s.workOnNext }),
+            ...(existing.tryTogether === "" && { tryTogether: s.tryTogether }),
+          };
+          if (Object.keys(fill).length > 0) {
+            await tx.diagnosticSkill.update({ where: { id: existing.id }, data: fill });
+            Object.assign(existing, fill);
+          }
           const same =
             sameJson(pickKeys(existing, data), data) &&
             sameJson(
