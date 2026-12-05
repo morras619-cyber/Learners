@@ -1,0 +1,11 @@
+/**
+ * Which parts of the curriculum have all their practice questions written (Stage 25 onwards).
+ * For each, a test checks that every objective has at least QUESTIONS_PER_OBJECTIVE questions
+ * or is listed as "classroom only" in its question file, and that every topic uses at least
+ * two formats. Add a line here when a stage's questions are finished.
+ */
+export const FINISHED = [
+  { stage: "25b", subject: "NST", grade: 6, term: 1, prefix: "NST-G6-T1-" },
+] as const;
+
+export const QUESTIONS_PER_OBJECTIVE = 3;

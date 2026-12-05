@@ -2,7 +2,7 @@
   "curriculumVersion": "2026 ATP",
   "subject": "NST",
   "grade": 6,
-  "note": "Stage 25a format sampler: one question per tap format, written by Claude from the objectives' own words. Draft, not teacher-reviewed. Stage 25b adds the rest of Term 1.",
+  "note": "Grade 6 Natural Sciences and Technology, Term 1: 3 questions per objective (Stage 25b; the first 7 were the Stage 25a format sampler). Written by Claude from the objectives' own words. Draft, not teacher-reviewed.",
   "mixUps": {
     "PLANTS_FEED_FROM_SOIL": {
       "en": "Thinks plants take their food from the soil, rather than making it themselves using sunlight.",
@@ -23,6 +23,74 @@
     "WATER_IS_THE_FOOD": {
       "en": "Thinks the water a plant takes in is its food.",
       "af": "Dink die water wat 'n plant inneem, is sy kos."
+    },
+    "CONFUSES_LIFE_PROCESSES": {
+      "en": "Mixes up photosynthesis with other life processes, such as breathing or digestion.",
+      "af": "Verwar fotosintese met ander lewensprosesse, soos asemhaling of spysvertering."
+    },
+    "THINKS_ROOTS_MAKE_FOOD": {
+      "en": "Thinks a plant makes its food in its roots, not mainly in its leaves.",
+      "af": "Dink 'n plant maak sy kos in sy wortels, nie hoofsaaklik in sy blare nie."
+    },
+    "MIXES_UP_BREATHING_GASES": {
+      "en": "Mixes up the gases in breathing: thinks people and animals breathe in carbon dioxide and use it.",
+      "af": "Verwar die gasse by asemhaling: dink mense en diere asem koolstofdioksied in en gebruik dit."
+    },
+    "MIXES_UP_NUTRIENT_JOBS": {
+      "en": "Mixes up what the nutrient groups do in the body.",
+      "af": "Verwar wat die voedingstofgroepe in die liggaam doen."
+    },
+    "ONE_FOOD_ONE_NUTRIENT": {
+      "en": "Thinks each food contains only one nutrient group.",
+      "af": "Dink elke kos bevat net een voedingstofgroep."
+    },
+    "MIXES_UP_NATURAL_AND_PROCESSED": {
+      "en": "Mixes up natural foods and processed (manufactured) foods.",
+      "af": "Verwar natuurlike kos en geprosesseerde (vervaardigde) kos."
+    },
+    "DIET_MEANS_SLIMMING": {
+      "en": "Thinks 'diet' only means eating less to lose weight, not all the food we eat every day.",
+      "af": "Dink 'dieet' beteken net om minder te eet om gewig te verloor, nie al die kos wat ons elke dag eet nie."
+    },
+    "BALANCED_MEANS_EQUAL_AMOUNTS": {
+      "en": "Thinks a balanced diet means eating exactly the same amount of every food.",
+      "af": "Dink 'n gebalanseerde dieet beteken om presies dieselfde hoeveelheid van elke kos te eet."
+    },
+    "NOT_ALL_GROUPS": {
+      "en": "Does not yet check that a meal has food from all the nutrient groups.",
+      "af": "Kyk nog nie of 'n ete kos uit al die voedingstofgroepe het nie."
+    },
+    "ALL_DISEASES_FROM_GERMS": {
+      "en": "Thinks all diseases are caught from germs, and none are related to diet.",
+      "af": "Dink alle siektes word deur kieme oorgedra, en geen hou met dieet verband nie."
+    },
+    "MIXES_UP_DIET_DISEASES": {
+      "en": "Mixes up which diseases come from too much, or too little, of a kind of food.",
+      "af": "Verwar watter siektes kom van te veel, of te min, van 'n soort kos."
+    },
+    "ECOSYSTEM_ONLY_LIVING": {
+      "en": "Thinks an ecosystem is only the living things, leaving out non-living things such as water, soil and sunlight.",
+      "af": "Dink 'n ekosisteem is net die lewende dinge, sonder nie-lewende dinge soos water, grond en sonlig."
+    },
+    "ALL_ECOSYSTEMS_SAME": {
+      "en": "Thinks every ecosystem has the same kinds of living things.",
+      "af": "Dink elke ekosisteem het dieselfde soorte lewende dinge."
+    },
+    "MIXES_UP_NON_LIVING_ROLES": {
+      "en": "Mixes up what the non-living things (air, water, sunlight, soil) give living things.",
+      "af": "Verwar wat die nie-lewende dinge (lug, water, sonlig, grond) aan lewende dinge gee."
+    },
+    "ONE_FOOD_EACH": {
+      "en": "Thinks each animal eats only one kind of food.",
+      "af": "Dink elke dier eet net een soort kos."
+    },
+    "FOOD_WEB_SHOWS_PLACES": {
+      "en": "Thinks a food web shows where animals live, not what they eat.",
+      "af": "Dink 'n voedselweb wys waar diere woon, nie wat hulle eet nie."
+    },
+    "MIXES_UP_CONSUMER_TYPES": {
+      "en": "Mixes up herbivores, carnivores and omnivores.",
+      "af": "Verwar herbivore, karnivore en omnivore."
     }
   },
   "questions": [
@@ -51,7 +119,58 @@
         "why": "Plante maak hul eie kos (glukosesuiker) deur 'n proses wat fotosintese genoem word."
       },
       "answer": "a",
-      "mixUps": { "b": "PLANTS_FEED_FROM_SOIL" }
+      "mixUps": {
+        "b": "PLANTS_FEED_FROM_SOIL"
+      }
+    },
+    {
+      "id": "NST-G6-T1-01-01-Q2",
+      "objective": "NST-G6-T1-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Plants take their food in through their roots, from the soil.",
+        "hint": "Think about what plants make with sunlight.",
+        "why": "False: plants make their own food (glucose sugar) by photosynthesis. Roots take up water from the soil, but the food is made by the plant itself."
+      },
+      "af": {
+        "prompt": "Plante neem hul kos deur hul wortels uit die grond in.",
+        "hint": "Dink aan wat plante met sonlig maak.",
+        "why": "Onwaar: plante maak hul eie kos (glukosesuiker) deur fotosintese. Wortels neem water uit die grond op, maar die plant maak self die kos."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "PLANTS_FEED_FROM_SOIL"
+      }
+    },
+    {
+      "id": "NST-G6-T1-01-01-Q3",
+      "objective": "NST-G6-T1-01-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Plants make their own food by a process called ___.",
+        "options": {
+          "a": "photosynthesis",
+          "b": "digestion",
+          "c": "breathing"
+        },
+        "hint": "The word starts with 'photo', which means light.",
+        "why": "Plants make their own food (glucose sugar) by photosynthesis."
+      },
+      "af": {
+        "prompt": "Plante maak hul eie kos deur 'n proses wat ___ genoem word.",
+        "options": {
+          "a": "fotosintese",
+          "b": "spysvertering",
+          "c": "asemhaling"
+        },
+        "hint": "Die woord begin met 'foto', wat lig beteken.",
+        "why": "Plante maak hul eie kos (glukosesuiker) deur fotosintese."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CONFUSES_LIFE_PROCESSES",
+        "c": "CONFUSES_LIFE_PROCESSES"
+      }
     },
     {
       "id": "NST-G6-T1-01-02-Q1",
@@ -117,6 +236,105 @@
       }
     },
     {
+      "id": "NST-G6-T1-01-02-Q3",
+      "objective": "NST-G6-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where in a plant does photosynthesis mainly take place?",
+        "options": {
+          "a": "in the leaves",
+          "b": "in the roots",
+          "c": "in the seeds"
+        },
+        "hint": "Which part of the plant catches the most sunlight?",
+        "why": "Photosynthesis takes place mainly in the leaves."
+      },
+      "af": {
+        "prompt": "Waar in 'n plant vind fotosintese hoofsaaklik plaas?",
+        "options": {
+          "a": "in die blare",
+          "b": "in die wortels",
+          "c": "in die sade"
+        },
+        "hint": "Watter deel van die plant vang die meeste sonlig?",
+        "why": "Fotosintese vind hoofsaaklik in die blare plaas."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "THINKS_ROOTS_MAKE_FOOD"
+      }
+    },
+    {
+      "id": "NST-G6-T1-01-03-Q1",
+      "objective": "NST-G6-T1-01-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Plants store starch in parts of the plant. Which of these can store starch? Tap all of them.",
+        "options": {
+          "a": "roots",
+          "b": "seeds",
+          "c": "fruits",
+          "d": "the soil around the plant"
+        },
+        "hint": "Starch is kept inside the plant's own parts.",
+        "why": "Plants store starch in their leaves, stems, roots, flowers, fruits and seeds, not outside the plant."
+      },
+      "af": {
+        "prompt": "Plante bêre stysel in dele van die plant. Watter van hierdie kan stysel bêre? Tik almal.",
+        "options": {
+          "a": "wortels",
+          "b": "sade",
+          "c": "vrugte",
+          "d": "die grond om die plant"
+        },
+        "hint": "Stysel word binne die plant se eie dele gebêre.",
+        "why": "Plante bêre stysel in hul blare, stingels, wortels, blomme, vrugte en sade, nie buite die plant nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G6-T1-01-03-Q2",
+      "objective": "NST-G6-T1-01-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Plants change some of their glucose sugar into ___, which they store.",
+        "options": {
+          "a": "starch",
+          "b": "oxygen",
+          "c": "soil"
+        },
+        "hint": "It is the stored food in a potato or a mealie.",
+        "why": "Plants change some of the glucose sugar into starch and store it."
+      },
+      "af": {
+        "prompt": "Plante verander van hul glukosesuiker in ___, wat hulle bêre.",
+        "options": {
+          "a": "stysel",
+          "b": "suurstof",
+          "c": "grond"
+        },
+        "hint": "Dit is die gebêrde kos in 'n aartappel of 'n mielie.",
+        "why": "Plante verander van die glukosesuiker in stysel en bêre dit."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G6-T1-01-03-Q3",
+      "objective": "NST-G6-T1-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "A potato stores starch that the plant made.",
+        "hint": "Plants store starch in parts such as stems and roots.",
+        "why": "True: plants change glucose into starch and store it in parts such as stems and roots. A potato is one of these stores."
+      },
+      "af": {
+        "prompt": "'n Aartappel bêre stysel wat die plant gemaak het.",
+        "hint": "Plante bêre stysel in dele soos stingels en wortels.",
+        "why": "Waar: plante verander glukose in stysel en bêre dit in dele soos stingels en wortels. 'n Aartappel is een van dié voorrade."
+      },
+      "answer": "true"
+    },
+    {
       "id": "NST-G6-T1-01-04-Q1",
       "objective": "NST-G6-T1-01-04",
       "format": "true_false",
@@ -131,7 +349,159 @@
         "why": "Waar: die plant gebruik koolstofdioksied uit die lug en gee suurstof af."
       },
       "answer": "true",
-      "mixUps": { "false": "PLANTS_GIVE_OFF_CO2_IN_PHOTOSYNTHESIS" }
+      "mixUps": {
+        "false": "PLANTS_GIVE_OFF_CO2_IN_PHOTOSYNTHESIS"
+      }
+    },
+    {
+      "id": "NST-G6-T1-01-04-Q2",
+      "objective": "NST-G6-T1-01-04",
+      "format": "match",
+      "en": {
+        "prompt": "Match each gas to what happens to it during photosynthesis.",
+        "options": {
+          "a": "carbon dioxide",
+          "b": "oxygen"
+        },
+        "targets": {
+          "1": "taken in from the air",
+          "2": "given off into the air"
+        },
+        "hint": "The plant takes one gas in and gives the other off.",
+        "why": "During photosynthesis the plant takes in carbon dioxide from the air and gives off oxygen into the air."
+      },
+      "af": {
+        "prompt": "Pas elke gas by wat tydens fotosintese daarmee gebeur.",
+        "options": {
+          "a": "koolstofdioksied",
+          "b": "suurstof"
+        },
+        "targets": {
+          "1": "uit die lug ingeneem",
+          "2": "in die lug afgegee"
+        },
+        "hint": "Die plant neem een gas in en gee die ander af.",
+        "why": "Tydens fotosintese neem die plant koolstofdioksied uit die lug in en gee suurstof in die lug af."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2"
+      }
+    },
+    {
+      "id": "NST-G6-T1-01-04-Q3",
+      "objective": "NST-G6-T1-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which gas does a plant take in from the air to make its food?",
+        "options": {
+          "a": "carbon dioxide",
+          "b": "oxygen"
+        },
+        "hint": "It is the gas we breathe out.",
+        "why": "The plant uses carbon dioxide from the air, and gives off oxygen."
+      },
+      "af": {
+        "prompt": "Watter gas neem 'n plant uit die lug in om sy kos te maak?",
+        "options": {
+          "a": "koolstofdioksied",
+          "b": "suurstof"
+        },
+        "hint": "Dit is die gas wat ons uitasem.",
+        "why": "Die plant gebruik koolstofdioksied uit die lug, en gee suurstof af."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PLANTS_GIVE_OFF_CO2_IN_PHOTOSYNTHESIS"
+      }
+    },
+    {
+      "id": "NST-G6-T1-01-05-Q1",
+      "objective": "NST-G6-T1-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which gas from the air do animals and people use for breathing?",
+        "options": {
+          "a": "oxygen",
+          "b": "carbon dioxide"
+        },
+        "hint": "Plants give this gas off during photosynthesis.",
+        "why": "Animals, including people, use oxygen from the air for breathing and give out carbon dioxide."
+      },
+      "af": {
+        "prompt": "Watter gas uit die lug gebruik diere en mense vir asemhaling?",
+        "options": {
+          "a": "suurstof",
+          "b": "koolstofdioksied"
+        },
+        "hint": "Plante gee hierdie gas tydens fotosintese af.",
+        "why": "Diere, ook mense, gebruik suurstof uit die lug vir asemhaling en gee koolstofdioksied uit."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_BREATHING_GASES"
+      }
+    },
+    {
+      "id": "NST-G6-T1-01-05-Q2",
+      "objective": "NST-G6-T1-01-05",
+      "format": "order",
+      "en": {
+        "prompt": "Put these in order to show how the gases move. Start with a person breathing out.",
+        "options": {
+          "a": "A person breathes out carbon dioxide.",
+          "b": "A plant takes in the carbon dioxide.",
+          "c": "The plant gives off oxygen.",
+          "d": "A person breathes in the oxygen."
+        },
+        "hint": "What we breathe out, plants take in.",
+        "why": "People breathe out carbon dioxide, plants use it for photosynthesis and give off oxygen, and people breathe the oxygen in."
+      },
+      "af": {
+        "prompt": "Sit hulle in volgorde om te wys hoe die gasse beweeg. Begin met 'n mens wat uitasem.",
+        "options": {
+          "a": "'n Mens asem koolstofdioksied uit.",
+          "b": "'n Plant neem die koolstofdioksied in.",
+          "c": "Die plant gee suurstof af.",
+          "d": "'n Mens asem die suurstof in."
+        },
+        "hint": "Wat ons uitasem, neem plante in.",
+        "why": "Mense asem koolstofdioksied uit, plante gebruik dit vir fotosintese en gee suurstof af, en mense asem die suurstof in."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "NST-G6-T1-01-05-Q3",
+      "objective": "NST-G6-T1-01-05",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do animals and plants need each other's gases?",
+        "options": {
+          "a": "Animals give out carbon dioxide that plants use, and plants give off oxygen that animals breathe.",
+          "b": "Animals breathe in carbon dioxide, and plants use oxygen to make food.",
+          "c": "Animals give plants their food through the soil.",
+          "d": "Plants need the warmth of animals to make food."
+        },
+        "hint": "Think about what each one gives off.",
+        "why": "Animals give out carbon dioxide, which plants use for photosynthesis. Plants give off oxygen, which animals use for breathing."
+      },
+      "af": {
+        "prompt": "Hoekom het diere en plante mekaar se gasse nodig?",
+        "options": {
+          "a": "Diere gee koolstofdioksied uit wat plante gebruik, en plante gee suurstof af wat diere inasem.",
+          "b": "Diere asem koolstofdioksied in, en plante gebruik suurstof om kos te maak.",
+          "c": "Diere gee plante hul kos deur die grond.",
+          "d": "Plante het die warmte van diere nodig om kos te maak."
+        },
+        "hint": "Dink aan wat elkeen afgee.",
+        "why": "Diere gee koolstofdioksied uit, wat plante vir fotosintese gebruik. Plante gee suurstof af, wat diere vir asemhaling gebruik."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_BREATHING_GASES",
+        "c": "PLANTS_FEED_FROM_SOIL",
+        "d": "WARMTH_NOT_LIGHT"
+      }
     },
     {
       "id": "NST-G6-T1-02-01-Q1",
@@ -167,7 +537,832 @@
         "hint": "Brood gee energie. Vleis en bone help jou groei.",
         "why": "Koolhidrate gee energie, proteïene is vir groei en herstel, en vitamiene en minerale bou bene en tande en hou die immuunstelsel gesond."
       },
-      "answer": { "a": "1", "b": "2", "c": "3" }
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G6-T1-02-01-Q2",
+      "objective": "NST-G6-T1-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which nutrient group gives your body energy?",
+        "options": {
+          "a": "carbohydrates",
+          "b": "proteins",
+          "c": "vitamins and minerals"
+        },
+        "hint": "Think of bread, rice and pap.",
+        "why": "Foods for energy give us carbohydrates."
+      },
+      "af": {
+        "prompt": "Watter voedingstofgroep gee jou liggaam energie?",
+        "options": {
+          "a": "koolhidrate",
+          "b": "proteïene",
+          "c": "vitamiene en minerale"
+        },
+        "hint": "Dink aan brood, rys en pap.",
+        "why": "Kos vir energie gee vir ons koolhidrate."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_NUTRIENT_JOBS",
+        "c": "MIXES_UP_NUTRIENT_JOBS"
+      }
+    },
+    {
+      "id": "NST-G6-T1-02-01-Q3",
+      "objective": "NST-G6-T1-02-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Foods for growth and repair give us ___.",
+        "options": {
+          "a": "proteins",
+          "b": "carbohydrates",
+          "c": "fats and oils"
+        },
+        "hint": "Think of meat, eggs, fish and beans.",
+        "why": "Foods for growth and repair give us proteins."
+      },
+      "af": {
+        "prompt": "Kos vir groei en herstel gee vir ons ___.",
+        "options": {
+          "a": "proteïene",
+          "b": "koolhidrate",
+          "c": "vette en olies"
+        },
+        "hint": "Dink aan vleis, eiers, vis en bone.",
+        "why": "Kos vir groei en herstel gee vir ons proteïene."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_NUTRIENT_JOBS",
+        "c": "MIXES_UP_NUTRIENT_JOBS"
+      }
+    },
+    {
+      "id": "NST-G6-T1-02-02-Q1",
+      "objective": "NST-G6-T1-02-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Most natural foods contain only one nutrient group.",
+        "hint": "Think of an egg: it helps you grow, and it also has fat in it.",
+        "why": "False: most natural foods contain a mixture of more than one nutrient group."
+      },
+      "af": {
+        "prompt": "Die meeste natuurlike kos bevat net een voedingstofgroep.",
+        "hint": "Dink aan 'n eier: dit help jou groei, en dit het ook vet in.",
+        "why": "Onwaar: die meeste natuurlike kos bevat 'n mengsel van meer as een voedingstofgroep."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "ONE_FOOD_ONE_NUTRIENT"
+      }
+    },
+    {
+      "id": "NST-G6-T1-02-02-Q2",
+      "objective": "NST-G6-T1-02-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "An egg contains proteins and also fats. What does this show?",
+        "options": {
+          "a": "Most natural foods contain more than one nutrient group.",
+          "b": "Every food has only one nutrient group.",
+          "c": "Eggs are made in a factory."
+        },
+        "hint": "How many nutrient groups are in the egg?",
+        "why": "Most natural foods, like eggs, contain a mixture of more than one nutrient group."
+      },
+      "af": {
+        "prompt": "'n Eier bevat proteïene en ook vette. Wat wys dit?",
+        "options": {
+          "a": "Die meeste natuurlike kos bevat meer as een voedingstofgroep.",
+          "b": "Elke kos het net een voedingstofgroep.",
+          "c": "Eiers word in 'n fabriek gemaak."
+        },
+        "hint": "Hoeveel voedingstofgroepe is in die eier?",
+        "why": "Die meeste natuurlike kos, soos eiers, bevat 'n mengsel van meer as een voedingstofgroep."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ONE_FOOD_ONE_NUTRIENT",
+        "c": "MIXES_UP_NATURAL_AND_PROCESSED"
+      }
+    },
+    {
+      "id": "NST-G6-T1-02-02-Q3",
+      "objective": "NST-G6-T1-02-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Milk is a natural food. Which of these does milk contain? Tap all of them.",
+        "options": {
+          "a": "proteins",
+          "b": "fats",
+          "c": "minerals such as calcium",
+          "d": "fibre"
+        },
+        "hint": "Milk helps you grow, has cream in it, and helps build strong bones.",
+        "why": "Milk contains proteins, fats, and minerals such as calcium: more than one nutrient group. It has no fibre."
+      },
+      "af": {
+        "prompt": "Melk is natuurlike kos. Watter van hierdie bevat melk? Tik almal.",
+        "options": {
+          "a": "proteïene",
+          "b": "vette",
+          "c": "minerale soos kalsium",
+          "d": "vesel"
+        },
+        "hint": "Melk help jou groei, het room in, en help om sterk bene te bou.",
+        "why": "Melk bevat proteïene, vette, en minerale soos kalsium: meer as een voedingstofgroep. Dit het geen vesel nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G6-T1-02-03-Q1",
+      "objective": "NST-G6-T1-02-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "What is often added to processed (manufactured) foods? Tap all of them.",
+        "options": {
+          "a": "salt",
+          "b": "sugar",
+          "c": "preservatives",
+          "d": "colourings",
+          "e": "sunlight"
+        },
+        "hint": "Read the list of ingredients on a packet of chips.",
+        "why": "Most processed foods have added salt, sugar, preservatives, flavourings and colourings."
+      },
+      "af": {
+        "prompt": "Wat word dikwels by geprosesseerde (vervaardigde) kos gevoeg? Tik almal.",
+        "options": {
+          "a": "sout",
+          "b": "suiker",
+          "c": "preserveermiddels",
+          "d": "kleurmiddels",
+          "e": "sonlig"
+        },
+        "hint": "Lees die lys bestanddele op 'n pakkie skyfies.",
+        "why": "Die meeste geprosesseerde kos het bygevoegde sout, suiker, preserveermiddels, geurmiddels en kleurmiddels."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "NST-G6-T1-02-03-Q2",
+      "objective": "NST-G6-T1-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which of these is a processed (manufactured) food?",
+        "options": {
+          "a": "a packet of chips",
+          "b": "an apple from a tree",
+          "c": "a fresh carrot"
+        },
+        "hint": "Which one was made in a factory?",
+        "why": "A packet of chips is made in a factory, often with added salt, flavourings and preservatives. An apple and a carrot are natural foods."
+      },
+      "af": {
+        "prompt": "Watter een hiervan is geprosesseerde (vervaardigde) kos?",
+        "options": {
+          "a": "'n pakkie skyfies",
+          "b": "'n appel van 'n boom",
+          "c": "'n vars wortel"
+        },
+        "hint": "Watter een is in 'n fabriek gemaak?",
+        "why": "'n Pakkie skyfies word in 'n fabriek gemaak, dikwels met bygevoegde sout, geurmiddels en preserveermiddels. 'n Appel en 'n wortel is natuurlike kos."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_NATURAL_AND_PROCESSED",
+        "c": "MIXES_UP_NATURAL_AND_PROCESSED"
+      }
+    },
+    {
+      "id": "NST-G6-T1-02-03-Q3",
+      "objective": "NST-G6-T1-02-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match what is added to processed food with why it is added.",
+        "options": {
+          "a": "preservatives",
+          "b": "colourings",
+          "c": "flavourings"
+        },
+        "targets": {
+          "1": "make the food last longer",
+          "2": "give the food colour",
+          "3": "give the food more taste"
+        },
+        "hint": "Look at the start of each word: preserve, colour, flavour.",
+        "why": "Preservatives make food last longer, colourings give it colour, and flavourings give it more taste."
+      },
+      "af": {
+        "prompt": "Pas wat by geprosesseerde kos gevoeg word by hoekom dit bygevoeg word.",
+        "options": {
+          "a": "preserveermiddels",
+          "b": "kleurmiddels",
+          "c": "geurmiddels"
+        },
+        "targets": {
+          "1": "laat die kos langer hou",
+          "2": "gee die kos kleur",
+          "3": "gee die kos meer smaak"
+        },
+        "hint": "Kyk na die begin van elke woord: preserveer, kleur, geur.",
+        "why": "Preserveermiddels laat kos langer hou, kleurmiddels gee dit kleur, en geurmiddels gee dit meer smaak."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G6-T1-03-01-Q1",
+      "objective": "NST-G6-T1-03-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The selection of foods we eat every day is called our ___.",
+        "options": {
+          "a": "diet",
+          "b": "ecosystem",
+          "c": "nutrient"
+        },
+        "hint": "It is a short word that starts with d.",
+        "why": "A diet is the selection of foods we eat every day."
+      },
+      "af": {
+        "prompt": "Die keuse van kos wat ons elke dag eet, word ons ___ genoem.",
+        "options": {
+          "a": "dieet",
+          "b": "ekosisteem",
+          "c": "voedingstof"
+        },
+        "hint": "Dit is 'n kort woord wat met d begin.",
+        "why": "'n Dieet is die keuse van kos wat ons elke dag eet."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G6-T1-03-01-Q2",
+      "objective": "NST-G6-T1-03-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Your diet means only the food you eat when you want to lose weight.",
+        "hint": "Does everyone have a diet?",
+        "why": "False: your diet is all the food you choose to eat every day."
+      },
+      "af": {
+        "prompt": "Jou dieet beteken net die kos wat jy eet as jy gewig wil verloor.",
+        "hint": "Het almal 'n dieet?",
+        "why": "Onwaar: jou dieet is al die kos wat jy elke dag kies om te eet."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "DIET_MEANS_SLIMMING"
+      }
+    },
+    {
+      "id": "NST-G6-T1-03-01-Q3",
+      "objective": "NST-G6-T1-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Thandi eats porridge, a sandwich, an apple and stew every day. What do we call all the food she eats every day?",
+        "options": {
+          "a": "her diet",
+          "b": "her food web",
+          "c": "her nutrient group"
+        },
+        "hint": "It is the selection of foods we eat every day.",
+        "why": "All the food Thandi eats every day is her diet."
+      },
+      "af": {
+        "prompt": "Thandi eet elke dag pap, 'n toebroodjie, 'n appel en bredie. Wat noem ons al die kos wat sy elke dag eet?",
+        "options": {
+          "a": "haar dieet",
+          "b": "haar voedselweb",
+          "c": "haar voedingstofgroep"
+        },
+        "hint": "Dit is die keuse van kos wat ons elke dag eet.",
+        "why": "Al die kos wat Thandi elke dag eet, is haar dieet."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G6-T1-03-02-Q1",
+      "objective": "NST-G6-T1-03-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "What does a balanced diet contain? Tap all of them.",
+        "options": {
+          "a": "food from all four nutrient groups",
+          "b": "water",
+          "c": "fibre",
+          "d": "only carbohydrates"
+        },
+        "hint": "Food from the nutrient groups, plus two more things.",
+        "why": "A balanced diet contains enough food from all four nutrient groups, as well as water and fibre."
+      },
+      "af": {
+        "prompt": "Wat bevat 'n gebalanseerde dieet? Tik almal.",
+        "options": {
+          "a": "kos uit al vier voedingstofgroepe",
+          "b": "water",
+          "c": "vesel",
+          "d": "net koolhidrate"
+        },
+        "hint": "Kos uit die voedingstofgroepe, en nog twee dinge.",
+        "why": "'n Gebalanseerde dieet bevat genoeg kos uit al vier voedingstofgroepe, asook water en vesel."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G6-T1-03-02-Q2",
+      "objective": "NST-G6-T1-03-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Sipho eats only white bread and chips every day. Why is this not a balanced diet?",
+        "options": {
+          "a": "He gets mostly carbohydrates and fats, and not enough from the other nutrient groups.",
+          "b": "Bread and chips give no energy at all.",
+          "c": "A balanced diet means eating the same amount of every food.",
+          "d": "He only needs to eat less, not different foods."
+        },
+        "hint": "Which nutrient groups are missing?",
+        "why": "A balanced diet has enough food from all four nutrient groups. Sipho gets mostly carbohydrates and fats, and too little of the others."
+      },
+      "af": {
+        "prompt": "Sipho eet elke dag net witbrood en skyfies. Hoekom is dit nie 'n gebalanseerde dieet nie?",
+        "options": {
+          "a": "Hy kry meestal koolhidrate en vette, en nie genoeg uit die ander voedingstofgroepe nie.",
+          "b": "Brood en skyfies gee glad nie energie nie.",
+          "c": "'n Gebalanseerde dieet beteken om dieselfde hoeveelheid van elke kos te eet.",
+          "d": "Hy moet net minder eet, nie ander kos nie."
+        },
+        "hint": "Watter voedingstofgroepe ontbreek?",
+        "why": "'n Gebalanseerde dieet het genoeg kos uit al vier voedingstofgroepe. Sipho kry meestal koolhidrate en vette, en te min van die ander."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_NUTRIENT_JOBS",
+        "c": "BALANCED_MEANS_EQUAL_AMOUNTS",
+        "d": "DIET_MEANS_SLIMMING"
+      }
+    },
+    {
+      "id": "NST-G6-T1-03-02-Q3",
+      "objective": "NST-G6-T1-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which lunch box is the most balanced?",
+        "options": {
+          "a": "brown bread with egg, an orange and water",
+          "b": "chips, sweets and a cool drink",
+          "c": "two slices of white bread"
+        },
+        "hint": "Look for food from all the nutrient groups, and water.",
+        "why": "Brown bread (carbohydrates and fibre), egg (proteins and fats), an orange (vitamins) and water give food from all four groups."
+      },
+      "af": {
+        "prompt": "Watter kosblik is die beste gebalanseer?",
+        "options": {
+          "a": "bruinbrood met eier, 'n lemoen en water",
+          "b": "skyfies, lekkers en 'n koeldrank",
+          "c": "twee snye witbrood"
+        },
+        "hint": "Soek kos uit al die voedingstofgroepe, en water.",
+        "why": "Bruinbrood (koolhidrate en vesel), eier (proteïene en vette), 'n lemoen (vitamiene) en water gee kos uit al vier groepe."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_ALL_GROUPS",
+        "c": "NOT_ALL_GROUPS"
+      }
+    },
+    {
+      "id": "NST-G6-T1-03-03-Q1",
+      "objective": "NST-G6-T1-03-03",
+      "format": "match",
+      "en": {
+        "prompt": "Some diseases can be related to diet. Match each cause to a disease.",
+        "options": {
+          "a": "too much sugar",
+          "b": "too little protein",
+          "c": "too little vitamin C"
+        },
+        "targets": {
+          "1": "tooth decay",
+          "2": "kwashiorkor",
+          "3": "scurvy"
+        },
+        "hint": "Sugar and teeth go together.",
+        "why": "Too much sugar can lead to tooth decay, too little protein to kwashiorkor, and too little vitamin C to scurvy."
+      },
+      "af": {
+        "prompt": "Sommige siektes kan met dieet verband hou. Pas elke oorsaak by 'n siekte.",
+        "options": {
+          "a": "te veel suiker",
+          "b": "te min proteïen",
+          "c": "te min vitamien C"
+        },
+        "targets": {
+          "1": "tandbederf",
+          "2": "kwashiorkor",
+          "3": "skeurbuik"
+        },
+        "hint": "Suiker en tande hoort bymekaar.",
+        "why": "Te veel suiker kan tot tandbederf lei, te min proteïen tot kwashiorkor, en te min vitamien C tot skeurbuik."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G6-T1-03-03-Q2",
+      "objective": "NST-G6-T1-03-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Eating too much salt for a long time can be related to high blood pressure.",
+        "hint": "Some diseases can be related to diet.",
+        "why": "True: too much salt over a long time is related to high blood pressure."
+      },
+      "af": {
+        "prompt": "Om lank te veel sout te eet, kan met hoë bloeddruk verband hou.",
+        "hint": "Sommige siektes kan met dieet verband hou.",
+        "why": "Waar: te veel sout oor 'n lang tyd hou verband met hoë bloeddruk."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "ALL_DISEASES_FROM_GERMS"
+      }
+    },
+    {
+      "id": "NST-G6-T1-03-03-Q3",
+      "objective": "NST-G6-T1-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which of these can be related to eating too much fatty and sugary food?",
+        "options": {
+          "a": "obesity",
+          "b": "scurvy",
+          "c": "flu"
+        },
+        "hint": "Too much of these foods gives the body more energy than it uses.",
+        "why": "Eating too much fatty and sugary food can lead to obesity (being very overweight)."
+      },
+      "af": {
+        "prompt": "Watter een hiervan kan verband hou met te veel vetterige en soet kos?",
+        "options": {
+          "a": "vetsug",
+          "b": "skeurbuik",
+          "c": "griep"
+        },
+        "hint": "Te veel van hierdie kos gee die liggaam meer energie as wat dit gebruik.",
+        "why": "Te veel vetterige en soet kos kan tot vetsug (baie oorgewig) lei."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_DIET_DISEASES",
+        "c": "ALL_DISEASES_FROM_GERMS"
+      }
+    },
+    {
+      "id": "NST-G6-T1-04-01-Q1",
+      "objective": "NST-G6-T1-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is an ecosystem?",
+        "options": {
+          "a": "an area where living and non-living things depend on each other",
+          "b": "a group of animals of one kind",
+          "c": "only the plants in an area"
+        },
+        "hint": "It has living and non-living things.",
+        "why": "An ecosystem is an area where living and non-living things depend on each other in many different ways."
+      },
+      "af": {
+        "prompt": "Wat is 'n ekosisteem?",
+        "options": {
+          "a": "'n gebied waar lewende en nie-lewende dinge van mekaar afhang",
+          "b": "'n groep diere van een soort",
+          "c": "net die plante in 'n gebied"
+        },
+        "hint": "Dit het lewende en nie-lewende dinge.",
+        "why": "'n Ekosisteem is 'n gebied waar lewende en nie-lewende dinge op baie maniere van mekaar afhang."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ECOSYSTEM_ONLY_LIVING",
+        "c": "ECOSYSTEM_ONLY_LIVING"
+      }
+    },
+    {
+      "id": "NST-G6-T1-04-01-Q2",
+      "objective": "NST-G6-T1-04-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "In an ecosystem, living things depend on non-living things such as water and sunlight.",
+        "hint": "Could plants grow with no water or sunlight?",
+        "why": "True: in an ecosystem living and non-living things depend on each other."
+      },
+      "af": {
+        "prompt": "In 'n ekosisteem hang lewende dinge af van nie-lewende dinge soos water en sonlig.",
+        "hint": "Kan plante sonder water of sonlig groei?",
+        "why": "Waar: in 'n ekosisteem hang lewende en nie-lewende dinge van mekaar af."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "ECOSYSTEM_ONLY_LIVING"
+      }
+    },
+    {
+      "id": "NST-G6-T1-04-01-Q3",
+      "objective": "NST-G6-T1-04-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "A wetland, with its plants, animals, water and mud, is one kind of ___.",
+        "options": {
+          "a": "ecosystem",
+          "b": "nutrient",
+          "c": "producer"
+        },
+        "hint": "Living and non-living things depend on each other there.",
+        "why": "A wetland is an ecosystem: living and non-living things there depend on each other."
+      },
+      "af": {
+        "prompt": "'n Vleiland, met sy plante, diere, water en modder, is een soort ___.",
+        "options": {
+          "a": "ekosisteem",
+          "b": "voedingstof",
+          "c": "produseerder"
+        },
+        "hint": "Lewende en nie-lewende dinge hang daar van mekaar af.",
+        "why": "'n Vleiland is 'n ekosisteem: lewende en nie-lewende dinge daar hang van mekaar af."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G6-T1-04-02-Q1",
+      "objective": "NST-G6-T1-04-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are ecosystems? Tap all of them.",
+        "options": {
+          "a": "a river",
+          "b": "a forest",
+          "c": "a desert",
+          "d": "a rocky shore",
+          "e": "a plastic chair"
+        },
+        "hint": "Where do living and non-living things live together?",
+        "why": "Rivers, forests, deserts and rocky shores are all ecosystems. A plastic chair is not."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is ekosisteme? Tik almal.",
+        "options": {
+          "a": "'n rivier",
+          "b": "'n woud",
+          "c": "'n woestyn",
+          "d": "'n rotsagtige kus",
+          "e": "'n plastiekstoel"
+        },
+        "hint": "Waar leef lewende en nie-lewende dinge saam?",
+        "why": "Riviere, woude, woestyne en rotsagtige kus is almal ekosisteme. 'n Plastiekstoel is nie een nie."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "NST-G6-T1-04-02-Q2",
+      "objective": "NST-G6-T1-04-02",
+      "format": "match",
+      "en": {
+        "prompt": "Different ecosystems support different living things. Match each ecosystem to an animal that lives there.",
+        "options": {
+          "a": "sea",
+          "b": "grassland",
+          "c": "pond"
+        },
+        "targets": {
+          "1": "whale",
+          "2": "zebra",
+          "3": "frog"
+        },
+        "hint": "Which animal needs water to swim in all its life?",
+        "why": "Whales live in the sea, zebras graze in grasslands, and frogs live in and around ponds."
+      },
+      "af": {
+        "prompt": "Verskillende ekosisteme ondersteun verskillende lewende dinge. Pas elke ekosisteem by 'n dier wat daar woon.",
+        "options": {
+          "a": "see",
+          "b": "grasveld",
+          "c": "dam"
+        },
+        "targets": {
+          "1": "walvis",
+          "2": "sebra",
+          "3": "padda"
+        },
+        "hint": "Watter dier het sy hele lewe water nodig om in te swem?",
+        "why": "Walvisse woon in die see, sebras wei in grasvelde, en paddas woon in en om damme."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G6-T1-04-02-Q3",
+      "objective": "NST-G6-T1-04-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Every ecosystem supports exactly the same kinds of living things.",
+        "hint": "Would a fish live in a desert?",
+        "why": "False: different ecosystems, such as deserts, rivers and forests, support different kinds of living things."
+      },
+      "af": {
+        "prompt": "Elke ekosisteem ondersteun presies dieselfde soorte lewende dinge.",
+        "hint": "Sal 'n vis in 'n woestyn woon?",
+        "why": "Onwaar: verskillende ekosisteme, soos woestyne, riviere en woude, ondersteun verskillende soorte lewende dinge."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "ALL_ECOSYSTEMS_SAME"
+      }
+    },
+    {
+      "id": "NST-G6-T1-04-03-Q1",
+      "objective": "NST-G6-T1-04-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are non-living things in an ecosystem? Tap all of them.",
+        "options": {
+          "a": "air",
+          "b": "water",
+          "c": "sunlight",
+          "d": "soil",
+          "e": "grass",
+          "f": "an earthworm"
+        },
+        "hint": "Non-living things do not grow, feed or have young.",
+        "why": "Air, water, sunlight and soil are non-living things. Grass and earthworms are living things."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is nie-lewende dinge in 'n ekosisteem? Tik almal.",
+        "options": {
+          "a": "lug",
+          "b": "water",
+          "c": "sonlig",
+          "d": "grond",
+          "e": "gras",
+          "f": "'n erdwurm"
+        },
+        "hint": "Nie-lewende dinge groei nie, eet nie en kry nie kleintjies nie.",
+        "why": "Lug, water, sonlig en grond is nie-lewende dinge. Gras en erdwurms is lewende dinge."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "NST-G6-T1-04-03-Q2",
+      "objective": "NST-G6-T1-04-03",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do the plants in a grassland need the soil?",
+        "options": {
+          "a": "Their roots take up water and nutrients from the soil.",
+          "b": "They eat the soil as their food.",
+          "c": "The soil gives them sunlight.",
+          "d": "Plants do not need soil; only animals use it."
+        },
+        "hint": "What do roots take up?",
+        "why": "Plants take up water and nutrients from the soil through their roots. They make their own food with sunlight."
+      },
+      "af": {
+        "prompt": "Hoekom het die plante in 'n grasveld die grond nodig?",
+        "options": {
+          "a": "Hul wortels neem water en voedingstowwe uit die grond op.",
+          "b": "Hulle eet die grond as hul kos.",
+          "c": "Die grond gee vir hulle sonlig.",
+          "d": "Plante het nie grond nodig nie; net diere gebruik dit."
+        },
+        "hint": "Wat neem wortels op?",
+        "why": "Plante neem water en voedingstowwe deur hul wortels uit die grond op. Hulle maak hul eie kos met sonlig."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PLANTS_FEED_FROM_SOIL",
+        "c": "MIXES_UP_NON_LIVING_ROLES",
+        "d": "MIXES_UP_NON_LIVING_ROLES"
+      }
+    },
+    {
+      "id": "NST-G6-T1-04-03-Q3",
+      "objective": "NST-G6-T1-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Healthy ecosystems depend on many different kinds of plants and animals (biodiversity). Which wetland is likely to be the healthiest?",
+        "options": {
+          "a": "a wetland with many kinds of plants and animals",
+          "b": "a wetland where only one kind of plant grows",
+          "c": "a wetland with no animals at all"
+        },
+        "hint": "Look for the most different kinds of living things.",
+        "why": "Healthy ecosystems depend on enough biodiversity: many kinds of plants and animals, and their habitats."
+      },
+      "af": {
+        "prompt": "Gesonde ekosisteme hang af van baie verskillende soorte plante en diere (biodiversiteit). Watter vleiland is waarskynlik die gesondste?",
+        "options": {
+          "a": "'n vleiland met baie soorte plante en diere",
+          "b": "'n vleiland waar net een soort plant groei",
+          "c": "'n vleiland met glad geen diere nie"
+        },
+        "hint": "Soek die meeste verskillende soorte lewende dinge.",
+        "why": "Gesonde ekosisteme hang af van genoeg biodiversiteit: baie soorte plante en diere, en hul habitatte."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G6-T1-04-04-Q1",
+      "objective": "NST-G6-T1-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Plants and animals in an ecosystem are connected by their feeding relationships. This is called a food ___.",
+        "options": {
+          "a": "web",
+          "b": "plate",
+          "c": "group"
+        },
+        "hint": "Many links that cross each other, like threads.",
+        "why": "The feeding relationships in an ecosystem are called a food web."
+      },
+      "af": {
+        "prompt": "Plante en diere in 'n ekosisteem is deur hul voedingsverhoudings verbind. Dit word 'n voedsel___ genoem.",
+        "options": {
+          "a": "web",
+          "b": "bord",
+          "c": "groep"
+        },
+        "hint": "Baie skakels wat mekaar kruis, soos drade.",
+        "why": "Die voedingsverhoudings in 'n ekosisteem word 'n voedselweb genoem."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G6-T1-04-04-Q2",
+      "objective": "NST-G6-T1-04-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "A food web shows which living things eat which other living things.",
+        "hint": "A food web is about feeding relationships.",
+        "why": "True: a food web shows how plants and animals in an ecosystem are connected by what eats what."
+      },
+      "af": {
+        "prompt": "'n Voedselweb wys watter lewende dinge watter ander lewende dinge eet.",
+        "hint": "'n Voedselweb gaan oor voedingsverhoudings.",
+        "why": "Waar: 'n voedselweb wys hoe plante en diere in 'n ekosisteem verbind is deur wat wat eet."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "FOOD_WEB_SHOWS_PLACES"
+      }
+    },
+    {
+      "id": "NST-G6-T1-04-04-Q3",
+      "objective": "NST-G6-T1-04-04",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why is it called a food web, and not just one straight line?",
+        "options": {
+          "a": "Most animals eat, and are eaten by, more than one kind of living thing, so the links cross.",
+          "b": "Each animal eats only one kind of food.",
+          "c": "It shows where each animal lives.",
+          "d": "Plants eat the animals in it."
+        },
+        "hint": "Does a bird eat only one kind of food?",
+        "why": "Most animals eat more than one kind of food, and are eaten by more than one kind of animal, so the feeding links cross like a web."
+      },
+      "af": {
+        "prompt": "Hoekom word dit 'n voedselweb genoem, en nie net een reguit lyn nie?",
+        "options": {
+          "a": "Die meeste diere eet, en word geëet deur, meer as een soort lewende ding, so die skakels kruis.",
+          "b": "Elke dier eet net een soort kos.",
+          "c": "Dit wys waar elke dier woon.",
+          "d": "Plante eet die diere daarin."
+        },
+        "hint": "Eet 'n voël net een soort kos?",
+        "why": "Die meeste diere eet meer as een soort kos, en word deur meer as een soort dier geëet, so die voedingskakels kruis soos 'n web."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ONE_FOOD_EACH",
+        "c": "FOOD_WEB_SHOWS_PLACES",
+        "d": "MIXES_UP_FOOD_WEB_ROLES"
+      }
     },
     {
       "id": "NST-G6-T1-04-05-Q1",
@@ -198,6 +1393,84 @@
       "answer": ["a", "b", "c", "d"]
     },
     {
+      "id": "NST-G6-T1-04-05-Q2",
+      "objective": "NST-G6-T1-04-05",
+      "format": "match",
+      "en": {
+        "prompt": "Match each word to its meaning.",
+        "options": {
+          "a": "producer",
+          "b": "herbivore",
+          "c": "carnivore",
+          "d": "omnivore"
+        },
+        "targets": {
+          "1": "makes its own food",
+          "2": "eats plants",
+          "3": "eats animals",
+          "4": "eats plants and animals"
+        },
+        "hint": "Herbi- is for plants, carni- for meat, omni- for all.",
+        "why": "Producers (plants) make their own food; herbivores eat plants, carnivores eat animals, and omnivores eat both."
+      },
+      "af": {
+        "prompt": "Pas elke woord by sy betekenis.",
+        "options": {
+          "a": "produseerder",
+          "b": "herbivoor",
+          "c": "karnivoor",
+          "d": "omnivoor"
+        },
+        "targets": {
+          "1": "maak sy eie kos",
+          "2": "eet plante",
+          "3": "eet diere",
+          "4": "eet plante en diere"
+        },
+        "hint": "Herbi- is vir plante, karni- vir vleis, omni- vir alles.",
+        "why": "Produseerders (plante) maak hul eie kos; herbivore eet plante, karnivore eet diere, en omnivore eet albei."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3",
+        "d": "4"
+      }
+    },
+    {
+      "id": "NST-G6-T1-04-05-Q3",
+      "objective": "NST-G6-T1-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A lion eats zebras and buck. What kind of consumer is a lion?",
+        "options": {
+          "a": "a carnivore",
+          "b": "a herbivore",
+          "c": "an omnivore",
+          "d": "a producer"
+        },
+        "hint": "It eats only other animals.",
+        "why": "A lion eats only animals, so it is a carnivore."
+      },
+      "af": {
+        "prompt": "'n Leeu eet sebras en bokke. Watter soort verbruiker is 'n leeu?",
+        "options": {
+          "a": "'n karnivoor",
+          "b": "'n herbivoor",
+          "c": "'n omnivoor",
+          "d": "'n produseerder"
+        },
+        "hint": "Dit eet net ander diere.",
+        "why": "'n Leeu eet net diere, so dit is 'n karnivoor."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_CONSUMER_TYPES",
+        "c": "MIXES_UP_CONSUMER_TYPES",
+        "d": "MIXES_UP_FOOD_WEB_ROLES"
+      }
+    },
+    {
       "id": "NST-G6-T1-04-06-Q1",
       "objective": "NST-G6-T1-04-06",
       "format": "word_bank",
@@ -222,7 +1495,57 @@
         "why": "Ontbinders breek dooie plant- en dieremateriaal af en gee voedingstowwe terug aan die grond."
       },
       "answer": "a",
-      "mixUps": { "b": "MIXES_UP_FOOD_WEB_ROLES", "c": "MIXES_UP_FOOD_WEB_ROLES" }
+      "mixUps": {
+        "b": "MIXES_UP_FOOD_WEB_ROLES",
+        "c": "MIXES_UP_FOOD_WEB_ROLES"
+      }
+    },
+    {
+      "id": "NST-G6-T1-04-06-Q2",
+      "objective": "NST-G6-T1-04-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Decomposers return nutrients to the soil, and plants can use them again.",
+        "hint": "What happens to a dead leaf over time?",
+        "why": "True: decomposers break down dead plant and animal matter and return nutrients to the soil."
+      },
+      "af": {
+        "prompt": "Ontbinders gee voedingstowwe terug aan die grond, en plante kan dit weer gebruik.",
+        "hint": "Wat gebeur mettertyd met 'n dooie blaar?",
+        "why": "Waar: ontbinders breek dooie plant- en dieremateriaal af en gee voedingstowwe terug aan die grond."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MIXES_UP_FOOD_WEB_ROLES"
+      }
+    },
+    {
+      "id": "NST-G6-T1-04-06-Q3",
+      "objective": "NST-G6-T1-04-06",
+      "format": "order",
+      "en": {
+        "prompt": "Put these in order: what happens to a leaf that falls?",
+        "options": {
+          "a": "A dead leaf falls to the ground.",
+          "b": "Decomposers break down the leaf.",
+          "c": "Nutrients go back into the soil.",
+          "d": "A plant takes up the nutrients through its roots."
+        },
+        "hint": "Decomposers work on dead things.",
+        "why": "The dead leaf is broken down by decomposers, nutrients go back into the soil, and plants take them up through their roots."
+      },
+      "af": {
+        "prompt": "Sit hulle in volgorde: wat gebeur met 'n blaar wat val?",
+        "options": {
+          "a": "'n Dooie blaar val op die grond.",
+          "b": "Ontbinders breek die blaar af.",
+          "c": "Voedingstowwe gaan terug in die grond.",
+          "d": "'n Plant neem die voedingstowwe deur sy wortels op."
+        },
+        "hint": "Ontbinders werk op dooie dinge.",
+        "why": "Die dooie blaar word deur ontbinders afgebreek, voedingstowwe gaan terug in die grond, en plante neem dit deur hul wortels op."
+      },
+      "answer": ["a", "b", "c", "d"]
     }
   ],
   "classroomOnly": []

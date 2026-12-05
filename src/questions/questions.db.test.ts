@@ -13,6 +13,8 @@ import {
   startPractice,
   submitAnswer,
 } from "@/practice/session";
+import { questionFiles } from "@/db/seed";
+import { FINISHED, QUESTIONS_PER_OBJECTIVE } from "./coverage";
 import type { QuestionFile } from "./formats";
 import {
   importQuestionFile,
@@ -126,10 +128,9 @@ describe("practising tap questions", () => {
     }))!;
     expect(id).toBeTruthy();
     const list = await items(id);
-    // Four questions on this topic so far: each once, never repeated to make up 10.
-    expect(list).toHaveLength(4);
-    expect(new Set(list.map((i) => i.authoredKey)).size).toBe(4);
-    expect(list.length).toBeLessThanOrEqual(SESSION_LENGTH);
+    // More than 10 questions on this topic: 10 of them, each once.
+    expect(list).toHaveLength(SESSION_LENGTH);
+    expect(new Set(list.map((i) => i.authoredKey)).size).toBe(SESSION_LENGTH);
     expect(list.every((i) => i.type === "tap" && i.authoredKey)).toBe(true);
     const view = (await practiceView(db, child.id, id))!;
     expect(view.showsDraft).toBe(true);
@@ -244,5 +245,72 @@ describe("practising tap questions", () => {
       reason: "not_found",
     });
     expect(await db.attempt.count({ where: { practiceSessionId: id } })).toBe(0);
+  });
+});
+
+describe("coverage of finished stages", () => {
+  const classroomOnly = new Set(
+    questionFiles().flatMap((p) => readQuestionFile(p).classroomOnly.map((c) => c.objective)),
+  );
+  for (const part of FINISHED) {
+    it(`${part.subject} Grade ${part.grade} Term ${part.term} (Stage ${part.stage}): every objective has questions or is classroom only`, async () => {
+      const objectives = await db.objective.findMany({
+        where: { code: { startsWith: part.prefix } },
+        select: {
+          code: true,
+          topic: { select: { code: true } },
+          questions: { where: { authoredKey: { not: null } }, select: { type: true } },
+        },
+      });
+      expect(objectives.length).toBeGreaterThan(0);
+      const short = objectives
+        .filter((o) => !classroomOnly.has(o.code) && o.questions.length < QUESTIONS_PER_OBJECTIVE)
+        .map((o) => `${o.code}: ${o.questions.length}`);
+      expect(short, "objectives without enough questions").toEqual([]);
+      const formats = new Map<string, Set<string>>();
+      for (const o of objectives) {
+        const set = formats.get(o.topic.code) ?? new Set<string>();
+        for (const q of o.questions) set.add(q.type);
+        formats.set(o.topic.code, set);
+      }
+      for (const [topic, set] of formats) {
+        if (set.size > 0) expect(set.size, `${topic} formats`).toBeGreaterThanOrEqual(2);
+      }
+    });
+  }
+});
+
+describe("the database accepts what the question files allow", () => {
+  it("every mix-up code in every question file can be stored with an answer", async () => {
+    // A wrong tap stores its mix-up code; the database has its own rule for codes, so a code the
+    // file checks allow but the database refuses would crash the child's screen (found in 25b).
+    const codes = [
+      ...new Set(
+        questionFiles().flatMap((p) =>
+          readQuestionFile(p).questions.flatMap((q) => Object.values(q.mixUps ?? {})),
+        ),
+      ),
+    ];
+    expect(codes.length).toBeGreaterThan(0);
+    const child = await makeChild();
+    const objective = await db.objective.findFirstOrThrow({ where: { topicId: photosynthesisId } });
+    for (let i = 0; i < codes.length; i += 10) {
+      const session = await db.practiceSession.create({
+        data: { learnerProfileId: child.id, topicId: photosynthesisId, plan: {} },
+      });
+      await db.attempt.createMany({
+        data: codes.slice(i, i + 10).map((code, j) => ({
+          practiceSessionId: session.id,
+          questionIndex: j,
+          learnerProfileId: child.id,
+          objectiveId: objective.id,
+          shown: {},
+          answerGiven: "b",
+          isCorrect: false,
+          misconceptionCode: code,
+        })),
+      });
+    }
+    expect(await db.attempt.count({ where: { learnerProfileId: child.id } })).toBe(codes.length);
   });
 });

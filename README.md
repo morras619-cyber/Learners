@@ -578,7 +578,8 @@ that is already in the database.
 25. Questions for every other subject - `docs/specs/stage-25-questions-for-every-subject.md`.
     25a tap question formats (choose one, choose all, best explanation, put in order, match,
     word bank, true or false, spell it), a marking plan in English and Afrikaans, the import
-    and review sheets (`npm run review:questions`) - **done**. Next: 25b, Grade 6 Natural
-    Sciences and Technology Term 1.
+    and review sheets (`npm run review:questions`) - **done**. 25b, Grade 6 Natural Sciences
+    and Technology Term 1 (51 questions, drafts) - **done**. Next: Stage 26, the rest of
+    Natural Sciences (and Technology).
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

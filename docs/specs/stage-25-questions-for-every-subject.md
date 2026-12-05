@@ -1,6 +1,6 @@
 # Stage 25 onwards: questions for every subject and grade
 
-**Status: approved plan (5 December 2026). 25a is built (see section 9); 25b onwards not yet.**
+**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 onwards not yet.**
 
 ## 1. What the founder decided (5 December 2026)
 
@@ -212,3 +212,41 @@ by Claude from the objectives' own words. 25b writes the rest of NST Term 1.
 - The review sheets list objective codes, not the objective wording (that lives in the
   curriculum pages). Say if reviewers need the wording on the sheet.
 - 25.1-25.3 in section 8 are still open.
+
+## 10. 25b as built: Grade 6 Natural Sciences and Technology, Term 1
+
+- **51 questions, 3 for each of the 17 objectives** of the four Term 1 topics (photosynthesis,
+  nutrients in food, nutrition, ecosystems and food webs), each in English and Afrikaans. The
+  7 questions from 25a are kept unchanged. Term 1 topics 5 and 6 (revision; formal
+  assessment) have no objectives of their own. No objective here is "classroom only".
+- Every topic uses at least four formats. 18 mix-up codes, each explained for parents in both
+  languages.
+- File: `data/questions/nst/grade6.json`. Review sheet: `docs/review/questions/nst-grade6.md`.
+- **Coverage test:** `src/questions/coverage.ts` lists the finished parts (now NST Grade 6
+  Term 1). A test fails if any of their objectives has fewer than 3 questions (and is not
+  classroom only), or a topic uses fewer than 2 formats.
+
+**A bug found and fixed.** The database only accepted mix-up codes of capitals and
+underscores, while the question files allowed digits. The 25a sample code
+`PLANTS_GIVE_OFF_CO2_IN_PHOTOSYNTHESIS` has a digit, so tapping "False" on that question crashed
+the page. The database now accepts digits too (migration `20270226090000_misconception_code_digits`).
+We did not rename the code, because stored questions are never changed. A new test stores every
+mix-up code from every question file in the real database.
+
+**Flagged for the founder (facts a teacher should confirm)**
+
+1. **NST-G6-T1-03-03 "some diseases can be related to diet"** names no diseases. The questions
+   use common Grade 6 textbook examples: too much sugar and tooth decay, too little protein
+   and kwashiorkor, too little vitamin C and scurvy, too much salt and high blood pressure,
+   too much fatty and sugary food and obesity.
+2. **NST-G6-T1-02-03** lists what is added to processed food but not why. One match question
+   gives the usual reasons (preservatives make food last longer, colourings give colour,
+   flavourings give taste).
+3. **NST-G6-T1-04-03**: the biodiversity sentence ("Healthy ecosystems depend on sufficient
+   biodiversity...") is marked with `*` in our copy of the ATP. One question uses it. Please
+   check that it belongs to the objective.
+4. **Animals named as examples** (whale in the sea, zebra in grassland, frog in a pond; lion
+   as a carnivore; a grass, grasshopper, bird and snake food chain) are not in the ATP text;
+   they are everyday examples.
+5. **Afrikaans** terms follow common school use (fotosintese, koolstofdioksied, voedingstowwe,
+   ontbinders, vetsug, skeurbuik). A first-language Afrikaans teacher should read them.

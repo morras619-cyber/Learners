@@ -90,11 +90,28 @@ async function answer(page: Page, format: string) {
 }
 
 test("a Grade 6 child meets every tap format and finishes each session", async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(300_000);
   await gradeSixChild(page);
+  const ALL = [
+    "best_explanation",
+    "choose_all",
+    "choose_one",
+    "match",
+    "order",
+    "true_false",
+    "word_bank",
+  ];
   const seen = new Set<string>();
-  for (const topic of [/photosynthesis/i, /nutrients/i, /ecosystems|food webs/i]) {
-    await startTopic(page, "NST", topic);
+  // A session picks up to 10 of a topic's questions at random, so keep going through the
+  // Term 1 topics until every format has come up (at most 8 sessions).
+  const topics = [
+    /photosynthesis/i,
+    /nutrients in food/i,
+    /nutrition/i,
+    /ecosystems and food webs/i,
+  ];
+  for (let n = 0; n < 8 && seen.size < ALL.length; n++) {
+    await startTopic(page, "NST", topics[n % topics.length]);
     for (;;) {
       const card = page.locator("[data-format]");
       const finish = page.getByRole("button", { name: "Practise again" });
@@ -113,15 +130,7 @@ test("a Grade 6 child meets every tap format and finishes each session", async (
       await expect(page.locator("[data-result]")).toHaveCount(0);
     }
   }
-  expect([...seen].sort()).toEqual([
-    "best_explanation",
-    "choose_all",
-    "choose_one",
-    "match",
-    "order",
-    "true_false",
-    "word_bank",
-  ]);
+  expect([...seen].sort()).toEqual(ALL);
 });
 
 test("spelling: one word on the letter keyboard, right and not yet", async ({ page }) => {
