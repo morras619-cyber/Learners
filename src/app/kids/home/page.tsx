@@ -98,7 +98,12 @@ async function ChildHome() {
       </header>
 
       <div className="flex w-full flex-col items-start text-left">
-        <p className="text-lg font-bold text-zinc-600">{greeting(t)}</p>
+        <p className="flex w-full items-center justify-between gap-2 text-lg font-bold text-zinc-600">
+          {greeting(t)}
+          <span className="text-brand-teal rounded-full bg-[#dcefe9] px-3 py-1 text-base font-extrabold">
+            {t.grade(learner.gradeNumber)}
+          </span>
+        </p>
         <h1 className="text-brand-teal text-4xl font-black tracking-tight">
           {t.hi(learner.nickname)}
         </h1>
@@ -112,7 +117,7 @@ async function ChildHome() {
           <h2 className="text-xl font-extrabold text-[#1b2540]">{t.continueLearning}</h2>
           <Link
             href={`/kids/topics/${hero.topicId}`}
-            aria-label={`${t.continueBtn}: ${displayTitle(hero.title)}`}
+            aria-label={`${hero.subjectName} ${displayTitle(hero.title)}`}
             className="to-brand-teal relative flex min-h-40 w-full items-center overflow-hidden rounded-[28px] bg-gradient-to-br from-[#1a7a72] p-5 text-white shadow-[0_18px_30px_-16px_rgba(11,63,59,0.8)] transition active:scale-[0.99]"
           >
             <span className="relative z-10 flex max-w-[62%] flex-col items-start gap-1">

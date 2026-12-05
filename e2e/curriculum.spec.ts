@@ -106,7 +106,9 @@ test("a Grade 4 child browses Mathematics and Natural Sciences topics by term, w
   await childLogsIn(page, "Naledi", "1357");
   await expect(banner(page)).toBeVisible();
   await page.getByRole("link", { name: /Mathematics/ }).click();
-  await expect(page.getByRole("link", { name: /^whole numbers: multiplication$/i })).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: "Whole numbers: multiplication", exact: true }),
+  ).toHaveCount(0);
   await page.getByRole("link", { name: "Place value of numbers 11 to 25" }).click();
   await page.getByText("For grown-ups: what this topic covers").click();
   await expect(
@@ -153,7 +155,9 @@ test("a Grade 6 child sees Grade 6 Mathematics, History, Life Skills and English
   }
   // Grade 6 topics, not Grade 4 ones
   await expect(page.getByRole("link", { name: "WHOLE NUMBERS: Division" })).toBeVisible();
-  await expect(page.getByRole("link", { name: /^whole numbers: multiplication$/i })).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: "Whole numbers: multiplication", exact: true }),
+  ).toHaveCount(0);
   await page.getByRole("link", { name: "DECIMAL FRACTIONS" }).click();
   await expect(banner(page)).toBeVisible();
   await page.getByText("For grown-ups: what this topic covers").click();
@@ -280,7 +284,7 @@ test("a child marks what their class is doing now, and the parent can choose it 
   ).toBeVisible();
   await page.goto("/kids/home");
   await expect(
-    page.getByRole("link", { name: /Mathematics\s*WHOLE NUMBERS: MULTIPLICATION/ }),
+    page.getByRole("link", { name: /Mathematics\s*Whole numbers: multiplication/ }),
   ).toBeVisible();
 
   // The parent chooses a Natural Sciences and Technology topic
@@ -311,12 +315,12 @@ test("a child marks what their class is doing now, and the parent can choose it 
   await expect(
     page.getByRole("link", { name: `Natural Sciences and Technology ${nsTitle}` }),
   ).toBeVisible();
-  await page.getByRole("link", { name: /Mathematics\s*WHOLE NUMBERS: MULTIPLICATION/ }).click();
+  await page.getByRole("link", { name: /Mathematics\s*Whole numbers: multiplication/ }).click();
   await page.getByRole("button", { name: "Not in class any more" }).click();
   await expect(page.getByRole("button", { name: /We're doing this in class/ })).toBeVisible();
   await page.goto("/kids/home");
   await expect(
-    page.getByRole("link", { name: /Mathematics\s*WHOLE NUMBERS: MULTIPLICATION/ }),
+    page.getByRole("link", { name: /Mathematics\s*Whole numbers: multiplication/ }),
   ).toHaveCount(0);
 });
 

@@ -177,7 +177,7 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
   await expect(page.getByLabel(/^[1-9]\d* XP$/)).toBeVisible();
 
   // Dress-up: items unlock with XP; locked ones cannot be chosen
-  await page.getByRole("link", { name: "Dress up" }).click();
+  await page.getByRole("link", { name: "Dress up" }).last().click();
   await expect(page.getByRole("button", { name: "Cap, locked until 20 XP" })).toBeDisabled();
   await page.getByRole("button", { name: "Sunshine" }).click();
   await expect(page.getByRole("button", { name: "Sunshine" })).toHaveAttribute(
