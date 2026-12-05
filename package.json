@@ -25,6 +25,7 @@
     "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx scripts/db/seed.ts",
     "review:sheet": "tsx scripts/review/fractions-review-sheet.ts",
+    "review:questions": "tsx scripts/review/question-sheets.ts",
     "admin:grant": "tsx scripts/admin/set-role.ts grant",
     "admin:revoke": "tsx scripts/admin/set-role.ts revoke",
     "db:studio": "prisma studio",

@@ -61,6 +61,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           total={view.total}
           type={view.current.type}
           prompt={view.current.prompt}
+          tap={view.current.tap}
           choices={view.current.choices}
           visual={view.current.visual}
           level={view.current.level}

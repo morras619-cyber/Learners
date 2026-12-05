@@ -2,6 +2,8 @@
  * Seed data: grades 1-7, the Grade 4 topic map, and a made-up DEMO family.
  * Safe to run more than once. Refuses to add the demo family in production.
  */
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
 import { symmetricEncrypt } from "better-auth/crypto";
 import type { Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
@@ -10,6 +12,7 @@ import { importNames, readNamesFile } from "@/curriculum/names";
 import { readTopicMap } from "@/curriculum/topic-map";
 import { importQuestionTemplates, readTemplateFile } from "@/practice/import-templates";
 import { importDiagnostics, readDiagnosticFile } from "@/diagnosis/import";
+import { importQuestionFile, readQuestionFile } from "@/questions/import";
 import { hashPin } from "@/lib/pin";
 import { hashPassword } from "@/lib/password";
 import { PRIVACY_NOTICE_VERSION, TERMS_VERSION } from "@/legal/versions";
@@ -84,6 +87,18 @@ const QUESTION_TEMPLATE_FILES = [1, 2, 3, 4, 5, 6, 7].map(
 );
 /** Check-up content: skills, misconceptions, question kinds and lessons (all draft). */
 export const DIAGNOSTIC_FILES = ["data/diagnostics/grade6_fractions.json"];
+/** Hand-written tap questions, one file per subject and grade (Stage 25; all draft). */
+export const QUESTION_DIR = "data/questions";
+export function questionFiles(dir = QUESTION_DIR) {
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .flatMap((d) =>
+      readdirSync(join(dir, d.name))
+        .filter((f) => /^grade[1-7]\.json$/.test(f))
+        .map((f) => join(dir, d.name, f)),
+    )
+    .sort();
+}
 export const ACTIVE_VERSION = "2026 ATP";
 
 export const DEMO_PARENT_EMAIL = "demo.parent@example.com"; // example.com never delivers mail
@@ -120,6 +135,9 @@ export async function seedCurriculum(db: Db) {
   }
   for (const file of DIAGNOSTIC_FILES) {
     await importDiagnostics(db, readDiagnosticFile(file));
+  }
+  for (const file of questionFiles()) {
+    await importQuestionFile(db, readQuestionFile(file));
   }
   const anyActive = await db.curriculumVersion.findFirst({ where: { isActive: true } });
   if (!anyActive) {

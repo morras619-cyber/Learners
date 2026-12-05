@@ -84,6 +84,16 @@ Notes:
 - `attempts.answerGiven` is a number or the choice tapped. Children cannot type free text
   (a number box only accepts digits; anything else gets "Please type a number." and is not
   stored).
+- **Tap questions (Stage 25a).** For the hand-written questions of other subjects,
+  `attempts.answerGiven` holds the keys of the options tapped (for example `b`, `a,c`, or
+  `a:1,b:3` for matched pairs), never option text. **Spelling** (language subjects only) stores
+  the **one word** the child spelled on the app's own letter keyboard: letters only, at most 20,
+  in lower case, checked on the server; anything else (spaces, digits, signs, more than 20
+  letters) is refused and not stored. It cannot hold a sentence. Purpose: to mark the answer
+  and show the parent what was spelled. `attempts.shown` also records the question's id, its
+  format and the options as shown. A wrong tap on an option that names a common mix-up stores
+  that fixed code in `attempts.misconceptionCode` (as for check-ups; one answer is never enough
+  to tell a parent anything). Open for a lawyer: decision 25.3 (a stored spelled word).
 - Time taken is measured on the device from when the question appears; it is not linked to
   any device or browser details.
 - The parent dashboard and the weekly summary only **read** this data; they add no new

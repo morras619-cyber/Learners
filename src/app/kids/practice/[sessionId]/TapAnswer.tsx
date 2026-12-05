@@ -1,0 +1,382 @@
+"use client";
+
+/**
+ * Answering a hand-written tap question (Stage 25a). Everything is tapping, with big buttons:
+ * no dragging (hard on a small phone) and no typing, except one word in "spell it", which has
+ * its own letter keyboard so the phone's keyboard (and its suggestions) never opens.
+ *
+ * The screen only builds the answer ("b", "a,c", "a:1,b:2", the word); the server marks it.
+ */
+import { useState } from "react";
+import { BTN_CHECK, CHOICE, SOFT_SHADOW } from "@/components/kids/ui";
+
+/**
+ * A tap button that can be "chosen" (picked, or part of a pair). CHOICE has its own white
+ * background and thin ring, which would hide the chosen look, so these set both themselves.
+ */
+const TAP =
+  "min-h-16 w-full rounded-[20px] p-2 font-extrabold text-[#1b2540] transition active:translate-y-0.5";
+const TAP_IDLE = "bg-white ring-1 ring-[#d9d4ec] shadow-[0_4px_0_#d9d4ec]";
+const TAP_CHOSEN = "bg-[#d8f3ef] ring-4 ring-[#16756e] shadow-[0_2px_0_#16756e]";
+import { Backspace, Check } from "@/components/kids/icons";
+import type { TapView } from "@/questions/formats";
+import type { Messages } from "@/i18n";
+
+type Props = {
+  tap: TapView;
+  pending: boolean;
+  onSend: (answer: string) => void;
+  t: Messages["kids"];
+};
+
+/** One colour (and number) per matched pair, so a child sees which two belong together. */
+const PAIR_COLOURS = [
+  { card: "bg-[#d8f3ef] ring-4 ring-[#16756e]", badge: "bg-[#16756e]" },
+  { card: "bg-[#fde7c8] ring-4 ring-[#b36b00]", badge: "bg-[#b36b00]" },
+  { card: "bg-[#e4e0fb] ring-4 ring-[#5b4fc9]", badge: "bg-[#5b4fc9]" },
+  { card: "bg-[#fbdde4] ring-4 ring-[#b8304f]", badge: "bg-[#b8304f]" },
+  { card: "bg-[#dff1d2] ring-4 ring-[#3b7a1e]", badge: "bg-[#3b7a1e]" },
+];
+
+const LETTERS = "abcdefghijklmnopqrstuvwxyz".split("");
+/** Letters Afrikaans words need beyond a-z. */
+const AFRIKAANS_LETTERS = ["é", "è", "ê", "ë", "î", "ï", "ô", "û"];
+
+function CheckButton({ disabled, label }: { disabled: boolean; label: string }) {
+  return (
+    <button type="submit" disabled={disabled} className={`${BTN_CHECK} disabled:opacity-50`}>
+      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#21a03a]">
+        <Check className="h-6 w-6" />
+      </span>
+      {label}
+    </button>
+  );
+}
+
+/** The pairs without the one starting at `left`. */
+function without(pairs: Record<string, string>, left: string) {
+  const next = { ...pairs };
+  delete next[left];
+  return next;
+}
+
+const NOTE = "text-center text-lg font-semibold text-zinc-700";
+
+export function TapAnswer({ tap, pending, onSend, t }: Props) {
+  switch (tap.format) {
+    case "choose_one":
+    case "best_explanation":
+    case "word_bank":
+    case "true_false":
+      return <ChooseOne tap={tap} pending={pending} onSend={onSend} />;
+    case "choose_all":
+      return <ChooseAll tap={tap} pending={pending} onSend={onSend} t={t} />;
+    case "order":
+      return <PutInOrder tap={tap} pending={pending} onSend={onSend} t={t} />;
+    case "match":
+      return <Match tap={tap} pending={pending} onSend={onSend} t={t} />;
+    case "spell":
+      return <Spell tap={tap} pending={pending} onSend={onSend} t={t} />;
+  }
+}
+
+/** One tap answers: choose one, best explanation, word bank, true or false. */
+function ChooseOne({ tap, pending, onSend }: Omit<Props, "t">) {
+  const twoShort = tap.format === "true_false";
+  return (
+    <div
+      className={`grid w-full gap-3 ${twoShort ? "grid-cols-2" : "grid-cols-1"}`}
+      data-testid="choices"
+    >
+      {tap.options.map((o) => (
+        <button
+          key={o.key}
+          type="button"
+          disabled={pending}
+          onClick={() => onSend(o.key)}
+          className={`${CHOICE} px-4 ${twoShort ? "text-3xl" : "text-xl"}`}
+        >
+          {o.text}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function ChooseAll({ tap, pending, onSend, t }: Props) {
+  const [picked, setPicked] = useState<string[]>([]);
+  const toggle = (k: string) =>
+    setPicked((p) => (p.includes(k) ? p.filter((x) => x !== k) : [...p, k]));
+  return (
+    <form
+      className="flex w-full flex-col gap-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSend(picked.join(","));
+      }}
+    >
+      <p className={NOTE}>{t.tapAll}</p>
+      <div className="grid w-full grid-cols-1 gap-3" data-testid="choices">
+        {tap.options.map((o) => {
+          const on = picked.includes(o.key);
+          return (
+            <button
+              key={o.key}
+              type="button"
+              aria-pressed={on}
+              onClick={() => toggle(o.key)}
+              className={`${TAP} flex items-center gap-3 px-4 text-left text-xl ${
+                on ? TAP_CHOSEN : TAP_IDLE
+              }`}
+            >
+              <span
+                aria-hidden
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ring-2 ${
+                  on ? "bg-[#16756e] text-white ring-[#16756e]" : "bg-white ring-[#b9b3d4]"
+                }`}
+              >
+                {on && <Check className="h-5 w-5" />}
+              </span>
+              {o.text}
+            </button>
+          );
+        })}
+      </div>
+      <CheckButton disabled={pending || picked.length === 0} label={t.checkAnswer} />
+    </form>
+  );
+}
+
+function PutInOrder({ tap, pending, onSend, t }: Props) {
+  const [order, setOrder] = useState<string[]>([]);
+  const text = (k: string) => tap.options.find((o) => o.key === k)?.text ?? k;
+  const left = tap.options.filter((o) => !order.includes(o.key));
+  return (
+    <form
+      className="flex w-full flex-col gap-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSend(order.join(","));
+      }}
+    >
+      <p className={NOTE}>{t.tapInOrder}</p>
+      <ol
+        aria-label={t.yourOrder}
+        data-testid="your-order"
+        className={`flex w-full flex-col gap-2 rounded-[22px] bg-white p-3 ring-1 ring-[#d9d4ec] ${SOFT_SHADOW}`}
+      >
+        {tap.options.map((_, i) => {
+          const k = order[i];
+          return (
+            <li key={i} className="flex items-center gap-3">
+              <span
+                aria-hidden
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e4e0fb] text-xl font-extrabold text-[#2d2670]"
+              >
+                {i + 1}
+              </span>
+              {k ? (
+                <button
+                  type="button"
+                  onClick={() => setOrder((o) => o.filter((x) => x !== k))}
+                  className="min-h-12 flex-1 rounded-[16px] bg-[#d8f3ef] px-3 text-left text-xl font-bold text-[#1b2540] ring-2 ring-[#16756e]"
+                >
+                  {text(k)}
+                </button>
+              ) : (
+                <span className="min-h-12 flex-1 rounded-[16px] border-2 border-dashed border-[#d9d4ec]" />
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      {left.length > 0 && (
+        <div className="grid w-full grid-cols-1 gap-3" data-testid="choices">
+          {left.map((o) => (
+            <button
+              key={o.key}
+              type="button"
+              onClick={() => setOrder((x) => [...x, o.key])}
+              className={`${CHOICE} px-4 text-xl`}
+            >
+              {o.text}
+            </button>
+          ))}
+        </div>
+      )}
+      {order.length > 0 && left.length > 0 && (
+        <button
+          type="button"
+          onClick={() => setOrder([])}
+          className="min-h-12 text-lg font-bold text-[#2d2670] underline"
+        >
+          {t.startAgain}
+        </button>
+      )}
+      <CheckButton disabled={pending || left.length > 0} label={t.checkAnswer} />
+    </form>
+  );
+}
+
+function Match({ tap, pending, onSend, t }: Props) {
+  const [pairs, setPairs] = useState<Record<string, string>>({});
+  const [chosen, setChosen] = useState<string | null>(null);
+  const targets = tap.targets ?? [];
+  const pairNumber = (left: string) => Object.keys(pairs).indexOf(left);
+  const leftOf = (right: string) => Object.keys(pairs).find((l) => pairs[l] === right);
+  const done = tap.options.every((o) => pairs[o.key]);
+
+  function tapLeft(k: string) {
+    if (pairs[k]) {
+      // Tapping a matched item undoes that pair.
+      setPairs((p) => without(p, k));
+    }
+    setChosen(k);
+  }
+  function tapRight(r: string) {
+    const holder = leftOf(r);
+    if (!chosen) {
+      if (holder) setPairs((p) => without(p, holder));
+      return;
+    }
+    setPairs((p) => {
+      const next = { ...p };
+      if (holder) delete next[holder];
+      next[chosen] = r;
+      return next;
+    });
+    setChosen(null);
+  }
+  const look = (n: number, chosenNow: boolean) =>
+    n >= 0 ? PAIR_COLOURS[n % PAIR_COLOURS.length].card : chosenNow ? TAP_CHOSEN : TAP_IDLE;
+  const badge = (n: number) =>
+    n >= 0 && (
+      <span
+        aria-hidden
+        className={`absolute -top-2 -left-2 flex h-8 w-8 items-center justify-center rounded-full text-lg font-extrabold text-white ${
+          PAIR_COLOURS[n % PAIR_COLOURS.length].badge
+        }`}
+      >
+        {n + 1}
+      </span>
+    );
+
+  return (
+    <form
+      className="flex w-full flex-col gap-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSend(
+          Object.entries(pairs)
+            .map(([l, r]) => `${l}:${r}`)
+            .join(","),
+        );
+      }}
+    >
+      <p className={NOTE}>{t.tapToMatch}</p>
+      <div className="grid w-full grid-cols-2 gap-3" data-testid="match">
+        <div className="flex flex-col gap-3">
+          {tap.options.map((o) => {
+            const n = pairNumber(o.key);
+            return (
+              <button
+                key={o.key}
+                type="button"
+                aria-pressed={chosen === o.key || n >= 0}
+                onClick={() => tapLeft(o.key)}
+                className={`${TAP} relative px-2 text-lg ${look(n, chosen === o.key)}`}
+              >
+                {badge(n)}
+                {n >= 0 && <span className="sr-only">{n + 1}: </span>}
+                {o.text}
+              </button>
+            );
+          })}
+        </div>
+        <div className="flex flex-col gap-3">
+          {targets.map((o) => {
+            const holder = leftOf(o.key);
+            const n = holder ? pairNumber(holder) : -1;
+            return (
+              <button
+                key={o.key}
+                type="button"
+                aria-pressed={n >= 0}
+                onClick={() => tapRight(o.key)}
+                className={`${TAP} relative px-2 text-lg ${look(n, false)}`}
+              >
+                {badge(n)}
+                {n >= 0 && <span className="sr-only">{n + 1}: </span>}
+                {o.text}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      {Object.keys(pairs).length > 0 && (
+        <button
+          type="button"
+          onClick={() => {
+            setPairs({});
+            setChosen(null);
+          }}
+          className="min-h-12 text-lg font-bold text-[#2d2670] underline"
+        >
+          {t.startAgain}
+        </button>
+      )}
+      <CheckButton disabled={pending || !done} label={t.checkAnswer} />
+    </form>
+  );
+}
+
+function Spell({ tap, pending, onSend, t }: Props) {
+  const [word, setWord] = useState("");
+  const keys = tap.wordLanguage === "af" ? [...LETTERS, ...AFRIKAANS_LETTERS] : LETTERS;
+  return (
+    <form
+      className="flex w-full flex-col gap-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSend(word);
+      }}
+    >
+      <p className={NOTE}>{t.spellIt}</p>
+      <output
+        data-testid="spelled"
+        aria-label={t.yourAnswer}
+        lang={tap.wordLanguage}
+        className="ring-brand-teal flex min-h-16 w-full items-center justify-center rounded-[20px] bg-white text-4xl font-extrabold tracking-wide ring-4"
+      >
+        {word || <span className="text-zinc-300">?</span>}
+      </output>
+      <div
+        role="group"
+        aria-label={t.letters}
+        lang={tap.wordLanguage}
+        className="grid w-full grid-cols-6 gap-2"
+        data-testid="letters"
+      >
+        {keys.map((k) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => setWord((w) => (w.length < 20 ? w + k : w))}
+            className="flex min-h-12 items-center justify-center rounded-[14px] bg-white text-2xl font-extrabold text-[#1b2540] shadow-[0_3px_0_#d9d4ec] ring-1 ring-[#d9d4ec] active:translate-y-0.5"
+          >
+            {k}
+          </button>
+        ))}
+        <button
+          type="button"
+          aria-label={t.deleteKey}
+          onClick={() => setWord((w) => w.slice(0, -1))}
+          className="col-span-2 flex min-h-12 items-center justify-center rounded-[14px] bg-[#f3f1fb] shadow-[0_3px_0_#d9d4ec] ring-1 ring-[#d9d4ec]"
+        >
+          <Backspace className="h-7 w-7" />
+        </button>
+      </div>
+      <CheckButton disabled={pending || word === ""} label={t.checkAnswer} />
+    </form>
+  );
+}

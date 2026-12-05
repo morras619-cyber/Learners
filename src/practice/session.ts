@@ -25,12 +25,24 @@ import { explain, type Step } from "./tutor";
 import { messagesFor } from "@/i18n";
 import { toLanguage, type Language } from "@/i18n/languages";
 import { awardXp, XP_SESSION_COMPLETED, XP_WEAK_TOPIC_IMPROVED } from "./xp";
+import {
+  answerInWords,
+  markAnswer,
+  markKey,
+  rightAnswer,
+  TRUE_FALSE,
+  wrongAnswer,
+  type MarkKey,
+  type TapView,
+} from "@/questions/formats";
+import { fromStored } from "@/questions/import";
 
 export const SESSION_LENGTH = 10;
 
 /** One question as the child sees it, plus its answer (kept on the server). */
 type Variant = {
-  type: "numeric" | "multiple_choice";
+  /** "tap": a hand-written question in one of the tap formats (Stage 25a). */
+  type: "numeric" | "multiple_choice" | "tap";
   prompt: string;
   choices?: string[];
   answer: string; // the number as digits, or the right choice
@@ -38,6 +50,10 @@ type Variant = {
   visual?: Visual;
   /** The numbers behind the question, for the tutor. Server only, like the answer. */
   facts?: Facts;
+  /** Tap questions: what the screen shows (no answer in it). */
+  tap?: TapView;
+  /** Tap questions: the answer key, for marking. Server only. */
+  mark?: MarkKey;
 };
 
 /**
@@ -48,7 +64,10 @@ type Variant = {
 type PlanItem = {
   questionId: string;
   objectiveId: string;
-  templateKey: string;
+  /** Questions made by code. */
+  templateKey?: string;
+  /** Hand-written tap questions (one version only, no levels). */
+  authoredKey?: string;
   variants?: Variant[];
   level?: Level;
 } & Partial<Variant>;
@@ -88,7 +107,8 @@ async function practiceQuestions(db: Db, learner: Learner, topicId: string, allo
   const statuses = visibleStatuses(allowDraft);
   return db.question.findMany({
     where: {
-      source: "template",
+      // Made by code, or hand-written with a marking plan (Stage 25a).
+      OR: [{ source: "template" }, { source: "authored", authoredKey: { not: null } }],
       status: { in: statuses },
       objective: {
         status: { in: statuses },
@@ -138,10 +158,24 @@ export async function startPractice(
   const startLevel = Math.min(...questions.map((q) => reached.get(q.objectiveId) ?? 1)) as Level;
 
   // Spread the 10 questions evenly over the available templates, in a random order.
+  // Hand-written questions have one fixed answer, so asking one twice teaches nothing: a topic
+  // with only those gets up to 10, each once.
+  const length = questions.every((q) => q.source === "authored")
+    ? Math.min(SESSION_LENGTH, questions.length)
+    : SESSION_LENGTH;
   const items: PlanItem[] = [];
-  while (items.length < SESSION_LENGTH) {
+  while (items.length < length) {
     for (const q of shuffle(rng, questions)) {
-      if (items.length === SESSION_LENGTH) break;
+      if (items.length === length) break;
+      if (q.source === "authored") {
+        items.push({
+          questionId: q.id,
+          objectiveId: q.objectiveId,
+          authoredKey: q.authoredKey!,
+          ...tapVariant(q.authoredKey!, q.content, language, rng),
+        });
+        continue;
+      }
       const variants = LEVELS.map((level): Variant => {
         const g = questionAtLevel(q.templateKey!, q.params, level, rng, m);
         return {
@@ -162,7 +196,7 @@ export async function startPractice(
       });
     }
   }
-  items[0].level = startLevel;
+  if (items[0].variants) items[0].level = startLevel;
   const showsDraft = questions.some(
     (q) =>
       q.status !== "approved" ||
@@ -186,6 +220,41 @@ export async function startPractice(
     },
   });
   return session.id;
+}
+
+/**
+ * A hand-written tap question in the child's language: options shuffled (true/false always
+ * "True" then "False"), the answer key kept for marking on the server.
+ */
+function tapVariant(key: string, content: unknown, language: Language, rng: Rng): Variant {
+  const q = fromStored(key, "", content);
+  const block = q[language];
+  const t = messagesFor(language).kids;
+  const entries = (r: Record<string, string> | undefined) =>
+    Object.entries(r ?? {}).map(([k, text]) => ({ key: k, text }));
+  let options: { key: string; text: string }[] =
+    q.format === "true_false"
+      ? TRUE_FALSE.map((k) => ({ key: k, text: k === "true" ? t.trueWord : t.falseWord }))
+      : shuffle(rng, entries(block.options));
+  // "Put in order" never starts in the right order.
+  const inOrder = () => options.map((o) => o.key).join(",") === (q.answer as string[]).join(",");
+  for (let i = 0; q.format === "order" && inOrder() && i < 20; i++) options = shuffle(rng, options);
+  if (q.format === "order" && inOrder()) options = [...options].reverse();
+  return {
+    type: "tap",
+    prompt: block.prompt,
+    answer: answerInWords(q, language, { true: t.trueWord, false: t.falseWord }),
+    workedStep: block.why,
+    tap: {
+      format: q.format,
+      prompt: block.prompt,
+      options,
+      ...(q.format === "match" && { targets: shuffle(rng, entries(block.targets)) }),
+      hint: block.hint,
+      ...(q.wordLanguage && { wordLanguage: q.wordLanguage }),
+    },
+    mark: markKey(q),
+  };
 }
 
 async function ownSession(db: Db, learnerId: string, sessionId: string) {
@@ -227,6 +296,7 @@ export async function practiceView(db: Db, learnerId: string, sessionId: string)
           choices: item.choices,
           visual: item.visual ?? null,
           level: slot?.variants ? (slot.level ?? 1) : null,
+          tap: item.tap ?? null,
         }
       : null,
   };
@@ -245,7 +315,11 @@ export type AnswerResult =
       levelUp: boolean;
       xp?: { earned: number; reachedDailyCap: boolean };
     }
-  | { ok: false; reason: "not_found" | "already_answered" | "not_a_number" | "bad_choice" };
+  | {
+      ok: false;
+      /** cannot_mark: a tap answer the code cannot read (e.g. not finished); never counted. */
+      reason: "not_found" | "already_answered" | "not_a_number" | "bad_choice" | "cannot_mark";
+    };
 
 export async function submitAnswer(
   db: Db,
@@ -264,7 +338,14 @@ export async function submitAnswer(
 
   let answerGiven: string;
   let correct: boolean;
-  if (item.type === "numeric") {
+  let mixUp: string | null = null;
+  if (item.type === "tap") {
+    const r = item.mark ? markAnswer(item.mark, input.answer) : ({ status: "unmarkable" } as const);
+    if (r.status === "unmarkable") return { ok: false, reason: "cannot_mark" };
+    answerGiven = r.given;
+    correct = r.status === "right";
+    mixUp = r.mixUp ?? null;
+  } else if (item.type === "numeric") {
     const n = parseWholeNumber(input.answer);
     if (n === null) return { ok: false, reason: "not_a_number" };
     answerGiven = String(n);
@@ -309,11 +390,19 @@ export async function submitAnswer(
             choices: item.choices ?? null,
             correctAnswer: item.answer,
             workedStep: item.workedStep,
-            templateKey: slot.templateKey,
+            templateKey: slot.templateKey ?? null,
             level: answeredAt,
+            ...(item.tap && {
+              authoredKey: slot.authoredKey,
+              format: item.tap.format,
+              options: item.tap.options,
+              targets: item.tap.targets ?? null,
+            }),
           },
           answerGiven,
           isCorrect: correct,
+          // The mix-up this wrong tap MAY show; one answer is never enough to tell a parent.
+          misconceptionCode: mixUp,
           timeTakenMs,
           answeredAt: now,
         },
@@ -422,6 +511,7 @@ export async function submitAnswer(
 export async function scriptedAnswer(db: Db, sessionId: string, index: number, right: boolean) {
   const s = await db.practiceSession.findUniqueOrThrow({ where: { id: sessionId } });
   const item = served(readPlan(s.plan).items[index]);
+  if (item.type === "tap") return right ? rightAnswer(item.mark!) : wrongAnswer(item.mark!);
   if (item.type === "numeric") return right ? item.answer : String(Number(item.answer) + 1);
   const k = item.choices!.indexOf(item.answer);
   return String(right ? k : (k + 1) % item.choices!.length);

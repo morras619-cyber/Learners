@@ -324,8 +324,16 @@ model CurriculumFlag {
 }
 
 enum QuestionType {
-  multiple_choice
+  multiple_choice // "choose one"
   numeric
+  // Tap formats written by hand (Stage 25a); see src/questions/formats.ts.
+  choose_all
+  best_explanation
+  order
+  match
+  word_bank
+  true_false
+  spell
 
   @@schema("curriculum")
 }
@@ -351,6 +359,11 @@ model Question {
   choices     Json? // for multiple choice (authored)
   answer      String? // for source=authored
   hint        String?
+  /// Hand-written tap questions (Stage 25a): the id in the question file, e.g. "NST-G6-T1-01-Q1".
+  authoredKey String?        @unique
+  /// Hand-written tap questions: the marking plan in both languages (prompt, options with fixed
+  /// keys, answer key, accepted spellings, hint, "why", mix-ups). Never changed by an import.
+  content     Json?
 
   status       ContentStatus @default(draft)
   reviewedById String?       @db.Uuid

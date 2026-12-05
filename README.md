@@ -572,7 +572,13 @@ that is already in the database.
 23. Mathematics questions for every grade: every Grades 1-7 objective has practice
     questions, a "try this at home" activity, or is listed as still to build - **done**
     (drafts, to be reviewed)
-24. In progress: the Grade 6 fractions learning loop (done: 24a skill map and rules; 24b lessons, mix-up feedback and hints) -
-    `docs/specs/stage-24-fractions-learning-loop.md`. Activity cards and other subjects later.
+24. The Grade 6 fractions learning loop: lessons, practice with hints, re-checks, "learn it
+    another way", the parent report over time and acceptance tests - **done** (24a-24f; the
+    teacher review pack, 24g, is on hold) - `docs/specs/stage-24-fractions-learning-loop.md`
+25. Questions for every other subject - `docs/specs/stage-25-questions-for-every-subject.md`.
+    25a tap question formats (choose one, choose all, best explanation, put in order, match,
+    word bank, true or false, spell it), a marking plan in English and Afrikaans, the import
+    and review sheets (`npm run review:questions`) - **done**. Next: 25b, Grade 6 Natural
+    Sciences and Technology Term 1.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

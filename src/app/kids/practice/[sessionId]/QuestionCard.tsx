@@ -11,6 +11,8 @@ import type { Step } from "@/practice/tutor";
 import type { Visual as VisualData } from "@/practice/visuals";
 import { answerAction, tutorExampleAction } from "../actions";
 import { Visual } from "@/components/kids/Visual";
+import type { TapView } from "@/questions/formats";
+import { TapAnswer } from "./TapAnswer";
 import {
   BTN_CHECK,
   BTN_PRIMARY,
@@ -27,8 +29,10 @@ type Props = {
   sessionId: string;
   index: number;
   total: number;
-  type: "numeric" | "multiple_choice";
+  type: "numeric" | "multiple_choice" | "tap";
   prompt: string;
+  /** Hand-written tap questions (Stage 25a): the format and its options, never the answer. */
+  tap: TapView | null;
   choices?: string[];
   visual: VisualData | null;
   level: number | null;
@@ -72,6 +76,7 @@ export function QuestionCard(props: Props) {
   const m = messagesFor(props.language);
   const t = m.kids;
   const [lesson, setLesson] = useState<Lesson | null>(null);
+  const [hintOpen, setHintOpen] = useState(false);
   const [loadingLesson, startLoadingLesson] = useTransition();
   const router = useRouter();
   const [typed, setTyped] = useState("");
@@ -125,6 +130,7 @@ export function QuestionCard(props: Props) {
         // After a mistake the teacher shows how to work it out, after a moment to see the answer.
         if (!r.correct && r.tutor) window.setTimeout(() => showOwn(r), 1200);
       } else if (r.reason === "not_a_number") setMessage(t.typeANumber);
+      else if (r.reason === "cannot_mark") setMessage(t.finishFirst);
       else router.refresh(); // already answered (e.g. another tap) - show the current question
     });
   }
@@ -135,7 +141,7 @@ export function QuestionCard(props: Props) {
   }
 
   return (
-    <div className="flex w-full flex-col items-center gap-3">
+    <div className="flex w-full flex-col items-center gap-3" data-format={props.tap?.format}>
       <StatusRow
         grade={t.grade(props.grade)}
         done={index + (feedback ? 1 : 0)}
@@ -166,12 +172,37 @@ export function QuestionCard(props: Props) {
           </div>
         }
       >
-        <FractionText text={prompt} />
+        {type === "tap" ? <span>{prompt}</span> : <FractionText text={prompt} />}
       </HelperBubble>
 
       {visual && <Visual visual={visual} language={props.language} />}
 
-      {!feedback && (
+      {!feedback && props.tap && (
+        <div className="flex w-full flex-col items-center gap-2">
+          <button
+            type="button"
+            aria-expanded={hintOpen}
+            onClick={() => setHintOpen((o) => !o)}
+            className="flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] px-4 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95"
+          >
+            <BulbIcon className="h-8 w-8" /> {t.hint}
+          </button>
+          {hintOpen && (
+            <p
+              data-testid="hint"
+              className="w-full rounded-[20px] bg-[#fff8e1] p-3 text-center text-xl font-semibold text-[#5c4300] ring-1 ring-[#ffc83d]"
+            >
+              {props.tap.hint}
+            </p>
+          )}
+        </div>
+      )}
+
+      {!feedback && props.tap && (
+        <TapAnswer tap={props.tap} pending={pending} onSend={send} t={t} />
+      )}
+
+      {!feedback && !props.tap && (
         <button
           type="button"
           onClick={showExample}
@@ -264,9 +295,17 @@ export function QuestionCard(props: Props) {
               <span>
                 {feedback.correct
                   ? t.praise[index % t.praise.length]
-                  : `${t.encourage[index % t.encourage.length]} ${t.theAnswerIs(feedback.correctAnswer)}`}
+                  : type === "tap"
+                    ? t.encourage[index % t.encourage.length]
+                    : `${t.encourage[index % t.encourage.length]} ${t.theAnswerIs(feedback.correctAnswer)}`}
               </span>
             </p>
+            {/* Tap answers can be whole sentences: on their own line, not inside "The answer is". */}
+            {!feedback.correct && type === "tap" && (
+              <p className="mt-2 font-bold" data-testid="right-answer">
+                {t.rightAnswerWas} {feedback.correctAnswer}
+              </p>
+            )}
             <p className="mt-2">{feedback.workedStep}</p>
           </div>
           {feedback.tutor && (

@@ -1,0 +1,229 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "NST",
+  "grade": 6,
+  "note": "Stage 25a format sampler: one question per tap format, written by Claude from the objectives' own words. Draft, not teacher-reviewed. Stage 25b adds the rest of Term 1.",
+  "mixUps": {
+    "PLANTS_FEED_FROM_SOIL": {
+      "en": "Thinks plants take their food from the soil, rather than making it themselves using sunlight.",
+      "af": "Dink plante kry hul kos uit die grond, in plaas daarvan dat hulle dit self met sonlig maak."
+    },
+    "PLANTS_GIVE_OFF_CO2_IN_PHOTOSYNTHESIS": {
+      "en": "Mixes up the gases: thinks plants give off carbon dioxide (not oxygen) when they make food.",
+      "af": "Verwar die gasse: dink plante gee koolstofdioksied (nie suurstof nie) af wanneer hulle kos maak."
+    },
+    "MIXES_UP_FOOD_WEB_ROLES": {
+      "en": "Mixes up the roles in a food web: producers, consumers and decomposers.",
+      "af": "Verwar die rolle in 'n voedselweb: produseerders, verbruikers en ontbinders."
+    },
+    "WARMTH_NOT_LIGHT": {
+      "en": "Thinks plants need warmth (not light) to make food.",
+      "af": "Dink plante het warmte (nie lig nie) nodig om kos te maak."
+    },
+    "WATER_IS_THE_FOOD": {
+      "en": "Thinks the water a plant takes in is its food.",
+      "af": "Dink die water wat 'n plant inneem, is sy kos."
+    }
+  },
+  "questions": [
+    {
+      "id": "NST-G6-T1-01-01-Q1",
+      "objective": "NST-G6-T1-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How do plants get their food?",
+        "options": {
+          "a": "They make it themselves by photosynthesis.",
+          "b": "They take it from the soil.",
+          "c": "They catch small insects."
+        },
+        "hint": "Think of the word that means 'making with light'.",
+        "why": "Plants make their own food (glucose sugar) by a process called photosynthesis."
+      },
+      "af": {
+        "prompt": "Hoe kry plante hul kos?",
+        "options": {
+          "a": "Hulle maak dit self deur fotosintese.",
+          "b": "Hulle haal dit uit die grond.",
+          "c": "Hulle vang klein insekte."
+        },
+        "hint": "Dink aan die woord wat 'maak met lig' beteken.",
+        "why": "Plante maak hul eie kos (glukosesuiker) deur 'n proses wat fotosintese genoem word."
+      },
+      "answer": "a",
+      "mixUps": { "b": "PLANTS_FEED_FROM_SOIL" }
+    },
+    {
+      "id": "NST-G6-T1-01-02-Q1",
+      "objective": "NST-G6-T1-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which three things does a plant use to make its food? Tap all of them.",
+        "options": {
+          "a": "sunlight energy",
+          "b": "carbon dioxide from the air",
+          "c": "water",
+          "d": "oxygen",
+          "e": "starch"
+        },
+        "hint": "One comes from the sun, one from the air, and one the roots take up.",
+        "why": "During photosynthesis the plant uses sunlight energy, carbon dioxide from the air and water to make glucose sugar."
+      },
+      "af": {
+        "prompt": "Watter drie dinge gebruik 'n plant om sy kos te maak? Tik al drie.",
+        "options": {
+          "a": "sonlig se energie",
+          "b": "koolstofdioksied uit die lug",
+          "c": "water",
+          "d": "suurstof",
+          "e": "stysel"
+        },
+        "hint": "Een kom van die son, een uit die lug en een neem die wortels op.",
+        "why": "Tydens fotosintese gebruik die plant sonlig se energie, koolstofdioksied uit die lug en water om glukosesuiker te maak."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G6-T1-01-02-Q2",
+      "objective": "NST-G6-T1-01-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "A plant is kept in a dark cupboard for weeks. Why can it not make food?",
+        "options": {
+          "a": "It has no sunlight, and photosynthesis needs sunlight energy.",
+          "b": "It is too warm in the cupboard.",
+          "c": "It has no soil to eat.",
+          "d": "Its water has turned into food already."
+        },
+        "hint": "What does a plant need from the sun?",
+        "why": "Photosynthesis needs sunlight energy. In the dark, the plant cannot make glucose sugar."
+      },
+      "af": {
+        "prompt": "'n Plant staan weke lank in 'n donker kas. Hoekom kan dit nie kos maak nie?",
+        "options": {
+          "a": "Dit het geen sonlig nie, en fotosintese het sonlig se energie nodig.",
+          "b": "Dit is te warm in die kas.",
+          "c": "Dit het geen grond om te eet nie.",
+          "d": "Sy water het reeds in kos verander."
+        },
+        "hint": "Wat het 'n plant van die son nodig?",
+        "why": "Fotosintese het sonlig se energie nodig. In die donker kan die plant nie glukosesuiker maak nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WARMTH_NOT_LIGHT",
+        "c": "PLANTS_FEED_FROM_SOIL",
+        "d": "WATER_IS_THE_FOOD"
+      }
+    },
+    {
+      "id": "NST-G6-T1-01-04-Q1",
+      "objective": "NST-G6-T1-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "During photosynthesis, a plant gives off oxygen into the air.",
+        "hint": "The plant takes in carbon dioxide. What does it give off?",
+        "why": "True: the plant uses carbon dioxide from the air and gives off oxygen."
+      },
+      "af": {
+        "prompt": "Tydens fotosintese gee 'n plant suurstof in die lug af.",
+        "hint": "Die plant neem koolstofdioksied in. Wat gee dit af?",
+        "why": "Waar: die plant gebruik koolstofdioksied uit die lug en gee suurstof af."
+      },
+      "answer": "true",
+      "mixUps": { "false": "PLANTS_GIVE_OFF_CO2_IN_PHOTOSYNTHESIS" }
+    },
+    {
+      "id": "NST-G6-T1-02-01-Q1",
+      "objective": "NST-G6-T1-02-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each nutrient group to what it does in the body.",
+        "options": {
+          "a": "carbohydrates",
+          "b": "proteins",
+          "c": "vitamins and minerals"
+        },
+        "targets": {
+          "1": "give energy",
+          "2": "growth and repair",
+          "3": "build bones and teeth"
+        },
+        "hint": "Bread gives energy. Meat and beans help you grow.",
+        "why": "Carbohydrates give energy, proteins are for growth and repair, and vitamins and minerals build bones and teeth and keep the immune system healthy."
+      },
+      "af": {
+        "prompt": "Pas elke voedingstofgroep by wat dit in die liggaam doen.",
+        "options": {
+          "a": "koolhidrate",
+          "b": "proteïene",
+          "c": "vitamiene en minerale"
+        },
+        "targets": {
+          "1": "gee energie",
+          "2": "groei en herstel",
+          "3": "bou bene en tande"
+        },
+        "hint": "Brood gee energie. Vleis en bone help jou groei.",
+        "why": "Koolhidrate gee energie, proteïene is vir groei en herstel, en vitamiene en minerale bou bene en tande en hou die immuunstelsel gesond."
+      },
+      "answer": { "a": "1", "b": "2", "c": "3" }
+    },
+    {
+      "id": "NST-G6-T1-04-05-Q1",
+      "objective": "NST-G6-T1-04-05",
+      "format": "order",
+      "en": {
+        "prompt": "Put these in order of who eats whom. Start with the plant (the producer).",
+        "options": {
+          "a": "grass",
+          "b": "grasshopper",
+          "c": "bird",
+          "d": "snake"
+        },
+        "hint": "Start with the one that makes its own food.",
+        "why": "Grass (producer) is eaten by the grasshopper (herbivore), which is eaten by the bird, which is eaten by the snake (carnivores)."
+      },
+      "af": {
+        "prompt": "Sit hulle in volgorde van wie wie eet. Begin met die plant (die produseerder).",
+        "options": {
+          "a": "gras",
+          "b": "sprinkaan",
+          "c": "voël",
+          "d": "slang"
+        },
+        "hint": "Begin met die een wat sy eie kos maak.",
+        "why": "Gras (produseerder) word deur die sprinkaan (herbivoor) geëet, wat deur die voël geëet word, wat deur die slang geëet word (karnivore)."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "NST-G6-T1-04-06-Q1",
+      "objective": "NST-G6-T1-04-06",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Microorganisms that break down dead plants and animals are called ___.",
+        "options": {
+          "a": "decomposers",
+          "b": "producers",
+          "c": "consumers"
+        },
+        "hint": "They return nutrients to the soil.",
+        "why": "Decomposers break down dead plant and animal matter and return nutrients to the soil."
+      },
+      "af": {
+        "prompt": "Mikro-organismes wat dooie plante en diere afbreek, word ___ genoem.",
+        "options": {
+          "a": "ontbinders",
+          "b": "produseerders",
+          "c": "verbruikers"
+        },
+        "hint": "Hulle gee voedingstowwe terug aan die grond.",
+        "why": "Ontbinders breek dooie plant- en dieremateriaal af en gee voedingstowwe terug aan die grond."
+      },
+      "answer": "a",
+      "mixUps": { "b": "MIXES_UP_FOOD_WEB_ROLES", "c": "MIXES_UP_FOOD_WEB_ROLES" }
+    }
+  ],
+  "classroomOnly": []
+}

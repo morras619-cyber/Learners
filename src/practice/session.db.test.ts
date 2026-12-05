@@ -138,9 +138,11 @@ describe("starting practice", () => {
       "choices",
       "level",
       "prompt",
+      "tap", // null for maths; hand-written tap questions are checked in src/questions
       "type",
       "visual",
     ]);
+    expect(view!.current!.tap).toBeNull();
     expect(JSON.stringify(view)).not.toContain('"answer"');
     expect(JSON.stringify(view)).not.toContain("workedStep");
   });

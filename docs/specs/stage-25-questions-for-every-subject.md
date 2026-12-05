@@ -1,6 +1,6 @@
 # Stage 25 onwards: questions for every subject and grade
 
-**Status: draft plan for the founder's approval. Nothing in it is built yet.**
+**Status: approved plan (5 December 2026). 25a is built (see section 9); 25b onwards not yet.**
 
 ## 1. What the founder decided (5 December 2026)
 
@@ -144,3 +144,71 @@ and flagged.
   production (a conscious choice; not recommended for real families).
 - **25.3 (for a lawyer)** Spelling stores one typed word from a child. Fine as listed in the
   data inventory?
+
+## 9. 25a as built
+
+**Where things are**
+
+| Part                                              | File                                                                                                 |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Formats, the checks a question must pass, marking | `src/questions/formats.ts`                                                                           |
+| Import (safety rules)                             | `src/questions/import.ts`; run by `npm run db:seed` for every `data/questions/<subject>/gradeN.json` |
+| Review sheets                                     | `npm run review:questions` writes `docs/review/questions/<subject>-gradeN.md`                        |
+| Serving and marking in practice                   | `src/practice/session.ts` (`tapVariant`, `submitAnswer`)                                             |
+| Child screens                                     | `src/app/kids/practice/[sessionId]/TapAnswer.tsx` (one part per format), `QuestionCard.tsx`          |
+| Database                                          | migrations `20270219090000_tap_questions` and `20270219090100_tap_questions_check`                   |
+
+**The question file.** One block per language (`en`, `af`), each with the prompt, the options by
+key, the hint and the "why". The answer key (`answer`), accepted spellings (`accept`) and
+mix-ups (`mixUps`: wrong option key -> code) are stored once, for both languages. The mix-up
+codes are explained for parents at the top of the file. Example: `data/questions/nst/grade6.json`.
+
+**What the checks refuse** (the import stops, nothing is stored): the two languages with
+different options or targets; a key that is not an option; the wrong number of options for the
+format; two options with the same text; "choose all" where every option is right; "put in
+order" that leaves an item out; "match" that pairs two items with one partner; a word-bank
+sentence without exactly one gap `___`; a spelling with anything but lower-case letters; a
+mix-up on the right option, or on a format where the child taps more than once; "best
+explanation" with a wrong reason that names no mix-up; the same id or question twice; a mix-up
+code not explained; an objective that is not of the file's subject and grade; and any change
+to a question already stored.
+
+**Marking** (all on the server). Choose one, best explanation, word bank, true or false: the one
+key tapped. Choose all: the set of keys, any order. Put in order: the keys in order. Match:
+every left item paired once, every partner used once. Spell: the word, ignoring capitals and
+spaces around it, letters only (Afrikaans letters such as ê and ë count), at most 20, the
+stored spelling or a listed alternative. Anything else is "cannot mark": the child sees
+"Finish your answer first, then tap Check." and nothing is stored or counted.
+
+**Decisions taken while building (tell me if you want them different)**
+
+1. **A session of written questions asks each question once**, up to 10. Maths questions made
+   by code are new each time, so maths sessions stay at 10. Written questions have one fixed
+   answer; asking the same one twice in a session teaches nothing. With 3 questions per
+   objective (25b onwards), most topics will have 10 or more.
+2. **A wrong tap answer shows "The right answer:" on its own line**, then the "why". Answers
+   here can be whole sentences, which read badly inside "The answer is ...".
+3. **"Hint" replaces "Show me how"** for written questions: it shows the stored hint. The
+   maths tutor still works as before.
+4. **Options are shuffled** each time (true/false is always True then False; "put in order"
+   never starts in the right order).
+5. **A wrong tap that names a mix-up is recorded** in the answer (as check-ups do). Nothing
+   shows it to parents yet: one answer is never enough, and the parent view for other subjects
+   comes later.
+6. "Choose one" is stored with the existing name `multiple_choice`, so nothing about maths
+   questions changed.
+
+**Sample questions.** 8 questions, one per format, so the formats can be seen and tested:
+7 for Grade 6 Natural Sciences and Technology Term 1 (photosynthesis, nutrients, food webs)
+and 1 spelling question for Grade 6 English Home Language (abstract nouns). All draft, written
+by Claude from the objectives' own words. 25b writes the rest of NST Term 1.
+
+**Flagged for the founder**
+
+- **Language subjects and the child's language.** An English-subject question for a child who
+  uses the app in Afrikaans: the instruction is in Afrikaans, the word to spell stays English.
+  For Stage 28/29 (English and Afrikaans subjects) it may be better to write language-subject
+  questions in the subject's own language only. Decide before Stage 28.
+- The review sheets list objective codes, not the objective wording (that lives in the
+  curriculum pages). Say if reviewers need the wording on the sheet.
+- 25.1-25.3 in section 8 are still open.
