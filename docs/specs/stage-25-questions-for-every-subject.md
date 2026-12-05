@@ -1,6 +1,6 @@
 # Stage 25 onwards: questions for every subject and grade
 
-**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13).**
+**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14).**
 
 ## 1. What the founder decided (5 December 2026)
 
@@ -410,5 +410,62 @@ Grade 4, 26c Grade 5, 26d Grade 7 Natural Sciences, 26e Grade 7 Technology.
    - sedimentêre gesteente, skalie, kalksteen;
    - liggaamsfossiele, spoorfossiele, selakant;
    - Wieg van die Mensdom.
+
+   A first-language Afrikaans teacher should read them.
+
+## 14. 26d as built: Grade 7 Natural Sciences, Terms 1-4
+
+- **387 questions, 3 for each of 129 Grade 7 objectives**, in English and Afrikaans. The other
+  11 objectives (human reproduction) are classroom only for now; see flag 1. New file:
+  `data/questions/ns/grade7.json`. Review sheet: `docs/review/questions/ns-grade7.md`.
+  - Term 1, Life and living (the biosphere, biodiversity and classification, sexual
+    reproduction in plants, variation): 114 questions, 38 of 49 objectives.
+  - Term 2, Matter and materials (properties of materials, the periodic table, separating
+    mixtures, waste and recycling, acids and bases, indicators): 81 questions, 27 objectives.
+  - Term 3, Energy and change (energy sources, potential and kinetic energy, heat transfer,
+    insulation, useful and "wasted" energy): 102 questions, 34 objectives.
+  - Term 4, Planet Earth and beyond (seasons, solar energy and life, fossil fuels, the Moon,
+    gravity, tides): 90 questions, 30 objectives.
+- Every topic uses at least four formats. 40 mix-up codes, each explained for parents in both
+  languages (for example "thinks seasons come from the Earth's distance from the Sun",
+  "thinks cold flows into warm things", "thinks tides are caused by wind"). The coverage list
+  now includes Grade 7 Natural Sciences. No code changes in 26d.
+
+**Flagged for the founder**
+
+1. **Human reproduction is classroom only (NS-G7-T1-03-13 to 03-23, 11 objectives).** These
+   cover puberty, the reproductive organs, menstruation, fertilisation, pregnancy,
+   contraception and HIV. They are part of CAPS, but children use the app alone at home, and
+   parents may want a say. I wrote no questions for them. Please decide: leave them for the
+   classroom, write plain factual questions that a parent can switch on, or write them for
+   everyone. This may also need a teacher's and a lawyer's view (children's data and
+   sensitive topics).
+2. **Classification order (NS-G7-T1).** The ATP lists the levels as "Phyla/Divisions, then
+   Classes, then Families, then Orders, then Genera". Standard science puts Orders before
+   Families. I wrote no question on the order of the levels. A teacher should check the ATP
+   wording.
+3. **Acids "feel rough on the skin" (NS-G7-T2).** That is the ATP's wording. The questions
+   instead stress never tasting or touching unknown chemicals. Please have a teacher confirm.
+4. **Examples not in the ATP text:**
+   - element symbols (O, Fe, Au), tungsten in light bulbs, hydrogen's atomic number 1,
+     silicon as a semi-metal, copper being cheaper than gold for wiring;
+   - everyday waste examples;
+   - monocot and dicot leaf veins and seed leaves;
+   - sunbirds and bats as pollinators; blackjacks, dandelions and coconuts for seed
+     dispersal; a Great Dane and a Chihuahua for variation;
+   - a catapult, dominoes, a fan, a kettle and a bicycle dynamo for energy transfer;
+   - car sunshades, solar water heater panels, geyser blankets, ceiling insulation, a
+     thatched rondavel with thick mud walls;
+   - a phone charger, drill, hair dryer, candle and engine for "wasted" energy;
+   - a lion, zebra and grass for energy from the Sun; astronauts on the Moon; mussels,
+     anemones and starfish in rock pools.
+5. **Seasons.** The questions follow the ATP (tilt, intensity, day length) and say clearly
+   that seasons are not caused by the Earth's distance from the Sun, a very common
+   misunderstanding.
+6. **Afrikaans terms** follow common school use:
+   - Mendelejef, broodboom (cycad), eensaadlobbige and tweesaadlobbige, lakmoes, Swamme,
+     selakant;
+   - potensiële en kinetiese energie, geleiding, konveksie, straling, isolator;
+   - kanteling, intensiteit, wentelbaan, swaartekrag, getye, springgetye.
 
    A first-language Afrikaans teacher should read them.
