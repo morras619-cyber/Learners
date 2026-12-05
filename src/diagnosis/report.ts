@@ -26,6 +26,7 @@ import {
   checkupStatus,
   EVIDENCE_KINDS,
   laterRecheckStatus,
+  startSkillSession,
   topicContent,
   type Learner,
 } from "./checkup";
@@ -508,4 +509,38 @@ export async function parentDiagnosis(
     if (d) topics.push(d);
   }
   return { child, topics };
+}
+
+export type PlannedStep =
+  | { ok: true; kind: "lesson"; skillId: string; explanation: 1 | 2 }
+  | { ok: true; kind: "session"; sessionId: string }
+  | { ok: false; reason: "not_next" | "not_available" };
+
+/**
+ * Open the child's NEXT step for a skill (spec 6.3: steps open in order, checked on the
+ * server). Only a step the child's plan offers as "next" right now can be started: not a later
+ * step, not "show what you learnt" on the same day as practising, not another child's skill.
+ * A lesson is only opened (the page records it when read to the end).
+ */
+export async function startPlannedStep(
+  db: Db,
+  learner: Learner,
+  topicId: string,
+  skillId: string,
+  kind: StepKind,
+  opts: { allowDraftContent: boolean; now?: Date; rng?: () => number },
+): Promise<PlannedStep> {
+  const d = await topicDiagnosis(db, learner, topicId, opts);
+  const plan = d?.plans.find((p) => p.skillId === skillId);
+  const step = plan?.steps.find((s) => s.kind === kind);
+  if (!plan || step?.status !== "next") return { ok: false, reason: "not_next" };
+  if (kind === "lesson")
+    return { ok: true, kind: "lesson", skillId, explanation: plan.explanation };
+  const r = await startSkillSession(db, learner, skillId, kind, {
+    ...opts,
+    earlierSkillIds: plan.earlierSkillIds,
+  });
+  return r.ok
+    ? { ok: true, kind: "session", sessionId: r.sessionId }
+    : { ok: false, reason: "not_available" };
 }

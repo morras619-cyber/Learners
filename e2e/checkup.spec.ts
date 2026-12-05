@@ -3,6 +3,7 @@
  * one check-up a day. One check-up never labels the child. The parent sees an honest report,
  * and the made-up demo child Thabo shows what a report looks like with enough evidence.
  */
+import { execFileSync } from "node:child_process";
 import { expect, test, type Page } from "@playwright/test";
 import { freshVisitor, logIn, signUpConfirmedParent, uniqueEmail } from "./helpers";
 
@@ -161,4 +162,84 @@ test("the demo parent sees Thabo's progress over time, and Thabo his next step",
     .click();
   await expect(visible(page, /Nearly there! Practise on your own once more/)).toBeVisible();
   await expect(page.getByRole("button", { name: /Practise on my own/ })).toBeVisible();
+});
+
+test("acceptance 1, the screens: a child works through one round of steps in order", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  const email = uniqueEmail("loop");
+  await signUpConfirmedParent(page, email);
+  await addChild(page, "Lindi", "6", "3690");
+  // Three check-ups on the last three days (made up, through the real code): wrong on
+  // equivalent fractions. Days cannot pass in a browser test; the later days are in
+  // src/diagnosis/acceptance.db.test.ts.
+  execFileSync("npx", ["tsx", "e2e/seed-history.ts", email, "Lindi"], { stdio: "inherit" });
+
+  await page.getByRole("button", { name: "Set up this device for my children" }).click();
+  await expect(page).toHaveURL(/\/kids$/);
+  await childLogsIn(page, "Lindi", "3690");
+  await page.getByRole("link", { name: "Mathematics", exact: true }).click();
+  await expect(page).toHaveURL(/subjects/);
+  await page
+    .getByRole("link", { name: "COMMON FRACTIONS" })
+    .filter({ visible: true })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/kids\/topics\//);
+  const topicUrl = page.url();
+
+  // Only the first step can be opened.
+  await expect(visible(page, "My next steps")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Practise with hints/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Show what you learnt/ })).toHaveCount(0);
+
+  // 1. Learn it: screen by screen to "I've got it!".
+  await page.getByRole("button", { name: /^Learn it/ }).click();
+  await expect(page).toHaveURL(/\/kids\/lesson\//);
+  for (let i = 0; i < 10; i++) {
+    const done = page.getByRole("button", { name: "I've got it!" });
+    if (await done.isVisible()) break;
+    await page.getByRole("button", { name: /^Next/ }).click();
+  }
+  await page.getByRole("button", { name: "I've got it!" }).click();
+  await expect(page).toHaveURL(topicUrl);
+
+  // 2 and 3. Practise with hints (open a hint), then on my own.
+  async function finishSession() {
+    const finished = page.getByRole("link", { name: "My next steps" });
+    for (let i = 0; i < 20; i++) {
+      const notSure = page.getByRole("button", { name: "I'm not sure yet" });
+      await expect(notSure.or(finished)).toBeVisible();
+      if (await finished.isVisible()) break;
+      await notSure.click();
+      await page.getByRole("button", { name: /^(Next|See my results)$/ }).click();
+    }
+    await expect(finished).toBeVisible();
+    await page.getByRole("link", { name: "My next steps" }).click();
+  }
+  await page.getByRole("button", { name: /Practise with hints/ }).click();
+  await expect(page).toHaveURL(/\/kids\/checkup\//);
+  await page.getByRole("button", { name: "Hint" }).click();
+  await expect(page.getByTestId("hint").filter({ visible: true })).toBeVisible();
+  await finishSession();
+  await page.getByRole("button", { name: /Practise on my own/ }).click();
+  await expect(page.getByRole("button", { name: "Hint" })).toHaveCount(0);
+  await finishSession();
+
+  // 4. Show what you learnt: not today, from tomorrow.
+  await expect(visible(page, "Show what you learnt (tomorrow)")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Show what you learnt/ })).toHaveCount(0);
+
+  // The parent sees the same plan, honestly.
+  await freshVisitor(page);
+  await logIn(page, email);
+  await page.getByRole("link", { name: /Lindi/ }).click();
+  await page.getByRole("link", { name: "See what the check-ups show" }).click();
+  await expect(
+    page.getByTestId("skills").getByText("Needs help", { exact: true }).first(),
+  ).toBeVisible();
+  await expect(
+    visible(page, /Show what they learnt \(a short retest\) \(from tomorrow\)/),
+  ).toBeVisible();
 });

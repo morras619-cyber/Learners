@@ -5,14 +5,8 @@ import { z } from "zod";
 import { getDb } from "@/db/client";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
-import {
-  completeLesson,
-  startCheckup,
-  startSkillSession,
-  submitDx,
-  type DxAnswerResult,
-} from "@/diagnosis/checkup";
-import { topicDiagnosis, type StepKind } from "@/diagnosis/report";
+import { completeLesson, startCheckup, submitDx, type DxAnswerResult } from "@/diagnosis/checkup";
+import { startPlannedStep, type StepKind } from "@/diagnosis/report";
 
 /** Start (or carry on) today's check-up for a topic. */
 export async function startCheckupAction(topicId: string) {
@@ -35,19 +29,12 @@ export async function startStepAction(topicId: string, skillId: string, kind: St
   const { learner } = await requireChild();
   const input = StepInput.safeParse({ topicId, skillId, kind });
   if (!input.success) notFound();
-  const { allowDraftContent } = getConfig();
-  const d = await topicDiagnosis(getDb(), learner, input.data.topicId, { allowDraftContent });
-  const plan = d?.plans.find((p) => p.skillId === input.data.skillId);
-  const step = plan?.steps.find((s) => s.kind === input.data.kind);
-  if (!plan || step?.status !== "next") redirect(`/kids/topics/${input.data.topicId}`);
-  if (input.data.kind === "lesson") {
-    redirect(`/kids/lesson/${input.data.skillId}${plan.explanation === 2 ? "?way=2" : ""}`);
-  }
-  const r = await startSkillSession(getDb(), learner, input.data.skillId, input.data.kind, {
-    allowDraftContent,
-    earlierSkillIds: plan.earlierSkillIds,
+  const { topicId: t, skillId: id } = input.data;
+  const r = await startPlannedStep(getDb(), learner, t, id, input.data.kind, {
+    allowDraftContent: getConfig().allowDraftContent,
   });
-  if (!r.ok) redirect(`/kids/topics/${input.data.topicId}`);
+  if (!r.ok) redirect(`/kids/topics/${t}`);
+  if (r.kind === "lesson") redirect(`/kids/lesson/${id}${r.explanation === 2 ? "?way=2" : ""}`);
   redirect(`/kids/checkup/${r.sessionId}`);
 }
 

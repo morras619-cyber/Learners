@@ -1,6 +1,15 @@
 # Stage 24 specification: the Grade 6 fractions learning loop
 
-**Status: approved by the founder. Parts 24a (skill map and rules), 24b (lessons, mix-up feedback, hints), 24c (re-check question forms, fresh choice, the re-check a week later) 24d (the full cycle on the child's screens, the extra records) and 24e (the parent report over time, demo history) are built; 24f-24g to follow.**
+**Status: approved by the founder. Parts 24a (skill map and rules), 24b (lessons, mix-up feedback, hints), 24c (re-check question forms, fresh choice, the re-check a week later) 24d (the full cycle on the child's screens, the extra records) 24e (the parent report over time, demo history) and 24f (the acceptance tests) are built; 24g to follow.**
+
+**24f as built.** The acceptance tests of section 10 are in `src/diagnosis/acceptance.db.test.ts`
+(1-10, each named by its number) and `src/diagnosis/acceptance.test.ts` (11-12), with one browser
+test of a round's screens in `e2e/checkup.spec.ts` (days cannot pass in a browser test; the later
+days are in the database test). Question forms are now tried 200 times each. "Steps open in
+order" is now one server function (`startPlannedStep`) that the child's button uses. The tests
+found three things for the founder and the teacher (open question 60): 11 missing practice forms,
+mostly for the Grades 4-5 skills; one lesson sentence saying "something went wrong"; and that two
+re-checks close together may share re-check forms (the spec only rules out practice forms).
 
 **24e as built.** The parent page shows each skill's word (Not checked yet ... Learnt), what it is
 based on, the change after practice (numbers only past the §6.5 thresholds), an overall word and

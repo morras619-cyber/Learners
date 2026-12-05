@@ -19,7 +19,7 @@ describe("check-up questions (every question kind in the content file)", () => {
       expect(isGeneratorKey(item.generator)).toBe(true);
       const reveals: readonly string[] =
         GENERATORS[item.generator as keyof typeof GENERATORS].reveals;
-      for (let seed = 1; seed <= 80; seed++) {
+      for (let seed = 1; seed <= 200; seed++) {
         const q = generateDx(item.generator, item.params, seededRng(seed), en);
         const a = generateDx(item.generator, item.params, seededRng(seed), af);
 
