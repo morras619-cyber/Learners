@@ -1,6 +1,6 @@
 # Stage 25 onwards: questions for every subject and grade
 
-**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 onwards not yet.**
+**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11).**
 
 ## 1. What the founder decided (5 December 2026)
 
@@ -250,3 +250,52 @@ mix-up code from every question file in the real database.
    they are everyday examples.
 5. **Afrikaans** terms follow common school use (fotosintese, koolstofdioksied, voedingstowwe,
    ontbinders, vetsug, skeurbuik). A first-language Afrikaans teacher should read them.
+
+## 11. 26a as built: Grade 6 Natural Sciences and Technology, Terms 2-4
+
+Stage 26 is built in parts, with a report and approval after each: 26a Grade 6 (rest), 26b
+Grade 4, 26c Grade 5, 26d Grade 7 Natural Sciences, 26e Grade 7 Technology.
+
+- **183 new questions, 3 for each of the 61 objectives** in Terms 2-4, each in English and
+  Afrikaans. With Term 1, Grade 6 NST now has 234 questions, and every Grade 6 objective has
+  practice questions.
+  - Term 2, Matter and materials (solids, liquids and gases; mixtures; solutions; dissolving;
+    water resources; cleaning water): 72 questions, 24 objectives. Topics 7 and 8 (revision;
+    formal assessment) have no objectives.
+  - Term 3, Energy and change (simple circuits; conductors and insulators; circuits that solve
+    problems; mains electricity): 60 questions, 20 objectives.
+  - Term 4, Planet Earth and beyond (the Solar System; movements of the Earth; the Moon;
+    telescopes; exploring the Moon and Mars): 51 questions, 17 objectives.
+- Every topic uses at least four formats. 30 new mix-up codes (48 in the file), each explained
+  for parents in both languages. No objective is "classroom only".
+- The coverage list (`src/questions/coverage.ts`) now includes Grade 6 Terms 2, 3 and 4, so
+  the test fails if any of their objectives drops below 3 questions.
+- No code changes in 26a: only the question file, its review sheet, the coverage list and docs.
+
+**Flagged for the founder (facts a teacher should confirm)**
+
+1. **Examples not in the ATP text.** The objectives give the idea; the questions add everyday
+   examples. In Term 2: sugar, salt, sand and oil for mixtures and solutions, and soap and
+   fertiliser as soluble substances that pollute water. In Term 3: metal and plastic objects,
+   which toys use which part, and coal mines, pylons and substations. In Term 4: which planets
+   have no moons (Mercury, Venus) and that the farther planets take longer to go round the
+   Sun.
+2. **Water cleaning order (NST-G6-T2-06-02, -06-03).** One question orders the steps for
+   making muddy water safer (let it settle, pour it off, filter it, boil it). Another orders
+   the journey of municipal water (taken from a dam, cleaned at a treatment works, used at
+   home, cleaned again). The ATP names the methods but not an order.
+3. **Rocky and gas planets (NST-G6-T4-01-03).** The questions follow the ATP's two groups:
+   Mercury, Venus, Earth and Mars are rocky; Jupiter, Saturn, Uranus and Neptune are gas.
+   Some books call Uranus and Neptune "ice giants". The questions never use that name.
+4. **Moon timings.** The ATP gives about 28 days for both the Moon's rotation and its trip
+   around the Earth, and the questions use 28. Some textbooks say about 27 or 29½ days.
+5. **South African telescopes (NST-G6-T4-04-02).** The ATP names no telescope. Two questions
+   name SALT in Sutherland (Northern Cape) as an example.
+6. **"Renewable" examples (NST-G6-T3-04-10).** The ATP says only that people are looking for
+   renewable ways to make electricity. The questions give sunlight, wind and moving water as
+   examples.
+7. **Afrikaans terms** follow common school use: stroombaan, geleier, isolator, skakelaar,
+   fossielbrandstowwe, nie-hernubaar, kragmaste, wentelbaan, omwenteling, asteroïdegordel. For
+   "Moon Rover" and "Mars Rover" we chose the plain **maanvoertuig** and **Marsvoertuig**,
+   because we could not confirm the word the Afrikaans ATP or textbooks use. A first-language
+   Afrikaans teacher should confirm these.

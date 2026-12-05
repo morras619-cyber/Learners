@@ -579,7 +579,9 @@ that is already in the database.
     25a tap question formats (choose one, choose all, best explanation, put in order, match,
     word bank, true or false, spell it), a marking plan in English and Afrikaans, the import
     and review sheets (`npm run review:questions`) - **done**. 25b, Grade 6 Natural Sciences
-    and Technology Term 1 (51 questions, drafts) - **done**. Next: Stage 26, the rest of
-    Natural Sciences (and Technology).
+    and Technology Term 1 (51 questions, drafts) - **done**.
+26. The rest of Natural Sciences (and Technology), one grade at a time. 26a, Grade 6 Terms
+    2-4 (183 questions, drafts; every Grade 6 NST objective now has questions) - **done**.
+    Next: 26b Grade 4, 26c Grade 5, 26d Grade 7 Natural Sciences, 26e Grade 7 Technology.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

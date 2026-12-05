@@ -6,6 +6,9 @@
  */
 export const FINISHED = [
   { stage: "25b", subject: "NST", grade: 6, term: 1, prefix: "NST-G6-T1-" },
+  { stage: "26a", subject: "NST", grade: 6, term: 2, prefix: "NST-G6-T2-" },
+  { stage: "26a", subject: "NST", grade: 6, term: 3, prefix: "NST-G6-T3-" },
+  { stage: "26a", subject: "NST", grade: 6, term: 4, prefix: "NST-G6-T4-" },
 ] as const;
 
 export const QUESTIONS_PER_OBJECTIVE = 3;
