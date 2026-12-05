@@ -145,11 +145,17 @@ export const FRACTION_TEMPLATES = {
         facts: {
           kind: "steps",
           steps: [
-            step(m.mq.equivalentIdea),
-            step(
-              m.mq.equivalentStep(f(k), `${n}/${d} = ${n * k}/${d * k}`),
-              `${n} × ${k} = ${n * k}\n${d} × ${k} = ${d * k}`,
-            ),
+            {
+              ...step(m.mq.equivalentIdea),
+              anim: { kind: "equivalent", n, d, k, missing: top ? "top" : "bottom", phase: 1 },
+            },
+            {
+              ...step(
+                m.mq.equivalentStep(f(k), `${n}/${d} = ${n * k}/${d * k}`),
+                `${n} × ${k} = ${n * k}\n${d} × ${k} = ${d * k}`,
+              ),
+              anim: { kind: "equivalent", n, d, k, missing: top ? "top" : "bottom", phase: 2 },
+            },
           ],
         },
       };

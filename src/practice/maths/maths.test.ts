@@ -396,6 +396,17 @@ describe("specific answers", () => {
   const all = (key: Key, p: unknown, n = 300) =>
     Array.from({ length: n }, (_, i) => generateQuestion(key, p, seededRng(i + 1), en));
 
+  it("equivalent fractions: the moving picture shows the code's answer", () => {
+    for (const q of all("equivalent-fraction", SAMPLES["equivalent-fraction"][1])) {
+      const steps = explain(q.facts, en).steps;
+      const anims = steps.flatMap((st) => (st.scene.kind === "anim" ? [st.scene.anim] : []));
+      expect(anims.map((a) => a.phase)).toEqual([1, 2]);
+      const a = anims[1];
+      expect(q.prompt).toContain(`${a.n}/${a.d} = `);
+      expect(q.answer).toBe(a.missing === "top" ? a.n * a.k : a.d * a.k);
+    }
+  });
+
   it("times tables: product or quotient is right", () => {
     for (const q of all("times-table", { tables: [7], upTo: 12, divide: true })) {
       const [a, op, b] = q.prompt.split(" ");

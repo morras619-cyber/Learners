@@ -13,6 +13,7 @@ import { formatNumber as f } from "@/practice/numbers";
 import type { Scene, Step, Token, Tone } from "@/practice/tutor";
 import { Buddy } from "./Buddy";
 import { Visual } from "./Visual";
+import { EquivalentAnim } from "./anim/EquivalentAnim";
 import { ArrowRight, BulbIcon, Close } from "./icons";
 import { BTN_DONE, BTN_PRIMARY, BTN_QUIET, FractionText, Mascot, SOFT_SHADOW } from "./ui";
 
@@ -317,6 +318,8 @@ function ScenePicture({
       return <Area scene={scene} />;
     case "bar":
       return <Bar scene={scene} />;
+    case "anim":
+      return <EquivalentAnim {...scene.anim} />;
   }
 }
 
@@ -402,15 +405,17 @@ export function Tutor({
             </p>
           </div>
 
-          {/* The picture for this step */}
-          <div
-            key={`scene-${round}-${i}`}
-            aria-hidden
-            className={`flex min-h-48 w-full items-center justify-center rounded-[28px] bg-white p-3 ring-1 ring-black/5 ${SOFT_SHADOW}`}
-            data-testid="tutor-scene"
-          >
-            <ScenePicture scene={step.scene} headings={m.placeShort} language={language} />
-          </div>
+          {/* The picture for this step (none when a step is only words) */}
+          {!(step.scene.kind === "lines" && step.scene.lines.length === 0) && (
+            <div
+              key={`scene-${round}-${i}`}
+              aria-hidden
+              className={`flex min-h-48 w-full items-center justify-center rounded-[28px] bg-white p-3 ring-1 ring-black/5 ${SOFT_SHADOW}`}
+              data-testid="tutor-scene"
+            >
+              <ScenePicture scene={step.scene} headings={m.placeShort} language={language} />
+            </div>
+          )}
 
           <div className="flex items-center gap-3">
             <Buddy {...buddy} mood={last ? "happy" : (step.mood ?? "idle")} size="sm" />

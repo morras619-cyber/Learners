@@ -83,3 +83,22 @@ Not copied from the examples, on purpose (see open questions 54-55):
   yet.
 - **A photo of a child as the avatar:** children only have animal avatars (privacy rule).
 - **Handwritten headline font:** a second font costs more data.
+
+## Moving pictures in "Show me how" (Stage 24, founder request)
+
+The founder asked for motion that shows exactly how an answer is worked out. First example
+(prototype, for approval before the rest): the equivalent-fractions question
+("3/4 = 6/□").
+
+- Step 1: the fraction as a bar, an empty bar below it, and the sum with a dashed "?" box.
+- Step 2: each part of the bar is cut into smaller parts, the coloured parts are counted
+  1, 2, 3... on the second bar, "× 2" appears on the top and the bottom, and the answer pops
+  into the box. "Watch again" replays it.
+- Built with plain SVG and CSS animation (`src/components/kids/anim/`): no video files, no
+  animation library, nothing extra to download. Every number comes from the question's
+  code-computed facts.
+- Phones set to "reduce motion" see the finished picture straight away.
+- A tutor step with no picture no longer shows an empty white box.
+- Video: `docs/screenshots/stage24-motion-equivalent.mp4`; mid-way:
+  `docs/screenshots/stage24-motion-equivalent-mid.png`; end state:
+  `docs/screenshots/stage24-motion-equivalent-end.png`.

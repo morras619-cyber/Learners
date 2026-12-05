@@ -8,8 +8,19 @@ import { shuffle } from "./numbers";
 import type { Visual } from "./visuals";
 import type { Messages } from "@/i18n/en";
 
-/** One step of a simple "Show me how": a sentence, optionally a sum or a picture. */
-export type TutorLine = { say: string; show?: string; visual?: Visual };
+/**
+ * A moving picture for one "Show me how" step (src/components/kids/anim/). Each kind is drawn
+ * from these numbers alone, and plays when the step opens.
+ */
+export type Anim =
+  /**
+   * Equivalent fractions: n/d, each part cut into k smaller parts, so n/d = (n*k)/(d*k).
+   * Phase 1 shows the question; phase 2 cuts the parts, counts them and fills the box.
+   */
+  { kind: "equivalent"; n: number; d: number; k: number; missing: "top" | "bottom"; phase: 1 | 2 };
+
+/** One step of a simple "Show me how": a sentence, optionally a sum, a picture or a motion. */
+export type TutorLine = { say: string; show?: string; visual?: Visual; anim?: Anim };
 
 /**
  * The numbers behind a question, so the tutor (tutor.ts) can show how to work it out. Kept on

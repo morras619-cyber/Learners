@@ -421,7 +421,7 @@ export function HelperBubble({
 // ---- Fractions written as in a book --------------------------------------------------------
 
 /** "3/4" or "2 3/4" (with a normal or non-breaking space) inside ordinary text. */
-const FRACTION = /(\d+)(?:[  ](\d+)\/(\d+)|\/(\d+))/g;
+const FRACTION = /(\d+|□)(?:[  ](\d+)\/(\d+)|\/(\d+|□))/g;
 
 function Stacked({ top, bottom }: { top: string; bottom: string }) {
   // The text is still "3/4" (the slash is only hidden), so copying, searching and screen
