@@ -102,7 +102,12 @@ Notes:
   `ADDS_TOPS_AND_BOTTOMS`, never free text) and `attempts.notSure` (the child tapped "I'm not
   sure yet"; then the answer is stored as `?`). Since Stage 24c, `attempts.laterRecheck` (yes/no)
   marks the few questions mixed in about a week after a skill was learnt, to see whether it
-  stuck; the child sees nothing different. Purpose: to work out, from several answers over
+  stuck; the child sees nothing different. Since Stage 24d, `attempts.hintShown` (yes/no) says
+  whether the child opened the hint in "practise with hints" before answering, and a lesson's
+  `practice_sessions.plan` holds only which explanation was read (1, or 2 for "learn it another
+  way"); which step an answer came from is `practice_sessions.kind`. The round a skill is in
+  (first, once more, another way, a step back, a break) is not stored: it is worked out from
+  these sessions each time. Purpose: to work out, from several answers over
   several days, which part of a topic is hard and why, and to suggest next steps to the child
   and parent. **No label about the child is stored**: "needs help", "strong" and "likely
   misunderstanding" are worked out from these answers each time a page is shown, so deleting the

@@ -25,9 +25,12 @@ export function LessonSteps({
   title,
   steps,
   language,
+  explanation,
 }: {
   skillId: string;
   title: string;
+  /** 2 = "Learn it another way". */
+  explanation: 1 | 2;
   steps: LessonScreen[];
   language: string;
 }) {
@@ -48,7 +51,12 @@ export function LessonSteps({
         <IconTile tone="sky">
           <BookIcon className="h-9 w-9" />
         </IconTile>
-        <h1 className="text-brand-teal text-3xl leading-tight font-black">{title}</h1>
+        <h1 className="text-brand-teal text-3xl leading-tight font-black">
+          {title}
+          {explanation === 2 && (
+            <span className="block text-lg font-bold text-zinc-600">{dx.learnOtherWay}</span>
+          )}
+        </h1>
       </div>
       <HelperBubble testId="lesson-step">
         <FractionText text={step.text} />
@@ -59,7 +67,7 @@ export function LessonSteps({
         </div>
       )}
       {last ? (
-        <form action={finishLessonAction.bind(null, skillId)} className="w-full">
+        <form action={finishLessonAction.bind(null, skillId, explanation)} className="w-full">
           <button type="submit" className={BTN_DONE}>
             <Check className="h-7 w-7" /> {dx.lessonDone}
           </button>

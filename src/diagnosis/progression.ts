@@ -237,3 +237,99 @@ export function recentForms(
   }
   return out;
 }
+
+// ---------------------------------------------------------------------------------------
+// Where one skill is in the loop (Stage 24d): put the rules above together
+
+export type LoopSession = {
+  kind: "lesson" | "guided" | "independent" | "retest";
+  completedAt: Date;
+  /** Right answers (re-checks only). */
+  right?: number;
+};
+
+export type SkillLoop =
+  /** Working through a round of steps from `start`. */
+  | {
+      phase: "learning";
+      /** Why this round: the first one; "nearly" (3 of 5); a new round after not yet; or the
+       * re-check a week later showed it slipped. */
+      why: "first" | "once_more" | "another_way" | "fell_back";
+      start: Date;
+      /** Practise on my own and a re-check only (no lesson, no hints). */
+      short: boolean;
+      /** Which explanation the lesson step shows (2 = "Learn it another way"). */
+      explanation: 1 | 2;
+      roundsWithoutProgress: number;
+    }
+  /** Passed "show what you learnt"; the re-check a week later is to come or went well. */
+  | { phase: "learnt"; since: Date }
+  /** The earlier-grade skill comes first (from `start`, until it is learnt). */
+  | { phase: "go_back"; start: Date; roundsWithoutProgress: number }
+  /** No more rounds for a while; the parent is told a teacher could help. */
+  | { phase: "paused"; since: Date; until: Date; roundsWithoutProgress: number };
+
+/**
+ * One skill's place in the loop, from its finished sessions (any order) and, if the re-check a
+ * week later went badly, when that was. Spec 6.3 and 6.4.
+ */
+export function skillLoop(input: {
+  sessions: readonly LoopSession[];
+  state: SkillEvidence["state"];
+  earlier: EarlierVerdict;
+  /** When the re-check a week later showed the skill slipped (null if not). */
+  fellBackAt: Date | null;
+  now: Date;
+}): SkillLoop {
+  const retests = input.sessions
+    .filter((s) => s.kind === "retest")
+    .sort((a, b) => a.completedAt.getTime() - b.completedAt.getTime());
+  const last = retests[retests.length - 1];
+  const learning = (
+    why: Extract<SkillLoop, { phase: "learning" }>["why"],
+    start: Date,
+    roundsWithoutProgress = 0,
+  ): SkillLoop => ({
+    phase: "learning",
+    why,
+    start,
+    short: why === "once_more" || why === "fell_back",
+    explanation: why === "another_way" ? 2 : 1,
+    roundsWithoutProgress,
+  });
+  if (!last) return learning("first", new Date(0));
+
+  const outcome = recheckOutcome(last.right ?? 0);
+  if (outcome === "learnt_for_now") {
+    if (input.fellBackAt && input.fellBackAt > last.completedAt) {
+      return learning("fell_back", input.fellBackAt);
+    }
+    return { phase: "learnt", since: last.completedAt };
+  }
+  if (outcome === "practise_once_more") return learning("once_more", last.completedAt);
+
+  // Not yet: count the rounds since the skill was last learnt that ended this way.
+  let rounds = 0;
+  for (let i = retests.length - 1; i >= 0; i--) {
+    const o = recheckOutcome(retests[i].right ?? 0);
+    if (o === "learnt_for_now") break;
+    if (o === "new_round") rounds++;
+  }
+  const next = nextRound({
+    roundsWithoutProgress: rounds,
+    state: input.state,
+    earlier: input.earlier,
+  });
+  if (next === "pause_and_tell_parent" && isPaused(last.completedAt, input.now)) {
+    return {
+      phase: "paused",
+      since: last.completedAt,
+      until: pausedUntil(last.completedAt),
+      roundsWithoutProgress: rounds,
+    };
+  }
+  if (next === "go_back_a_step") {
+    return { phase: "go_back", start: last.completedAt, roundsWithoutProgress: rounds };
+  }
+  return learning("another_way", last.completedAt, rounds);
+}

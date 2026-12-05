@@ -220,5 +220,16 @@ export const dxAf: DxMessages = {
     mixUpTitle: "Kyk weer:",
     learnOtherWay: "Leer dit op 'n ander manier",
     backToTopic: "Terug",
+    // Stage 24d: why this round (a short note above the steps), and the end of "show what you learnt".
+    whyOnceMore: "Amper daar! Oefen nog een keer op jou eie, en wys dan wat jy geleer het.",
+    whyAnotherWay: "Kom ons leer dit hierdie keer op 'n ander manier.",
+    whyFellBack: "Kom ons oefen hierdie een weer sodat dit sterk bly.",
+    whyGoBack: (name: string) => `Eers 'n tree terug. Dit help met: ${name}`,
+    retestLearnt: "Jy het dit geleer! Mooi so.",
+    retestTitleNotYet: "Mooi probeer!",
+    retestNearly: "Amper daar! Nog 'n bietjie oefen en jy het dit.",
+    retestAnotherWay: "Nog nie, en dis reg so. Volgende keer leer ons dit op 'n ander manier.",
+    retestGoBack: "Nog nie, en dis reg so. Eers oefen ons iets wat help.",
+    retestBreak: "Kom ons laat hierdie een eers rus en kom later terug.",
   },
 };

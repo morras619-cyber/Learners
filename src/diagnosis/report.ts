@@ -21,9 +21,15 @@ import {
   type SkillEvidence,
   type WordProblemFinding,
 } from "./evidence";
-import { checkupStatus, EVIDENCE_KINDS, topicContent, type Learner } from "./checkup";
+import {
+  checkupStatus,
+  EVIDENCE_KINDS,
+  laterRecheckStatus,
+  topicContent,
+  type Learner,
+} from "./checkup";
 import { GENERATORS, isGeneratorKey } from "./generators";
-import { chooseSkills } from "./progression";
+import { chooseSkills, skillLoop, type LoopSession, type SkillLoop } from "./progression";
 
 /** At most this many skills are worked on at once (a short, clear list for the child). */
 export const MAX_SKILLS_IN_PLAN = 2;
@@ -40,6 +46,12 @@ export type SkillPlan = {
   steps: PlanStep[];
   /** Earlier-grade skills to warm up with in "practise with hints". */
   earlierSkillIds: string[];
+  /** Which explanation the lesson step opens (2 = "Learn it another way"). */
+  explanation: 1 | 2;
+  /** Why this round, for a short kind note to the child. */
+  why: "first" | "once_more" | "another_way" | "fell_back" | "go_back";
+  /** "Go back a step": the skill this earlier skill is the step back for. */
+  stepBackFor: { childName: string; childNameAf: string } | null;
 };
 
 async function evidenceAttempts(db: Db, learnerId: string, topicId: string) {
@@ -124,7 +136,13 @@ export async function topicDiagnosis(
         kind: { in: ["lesson", "guided", "independent", "retest"] },
       },
       orderBy: { startedAt: "asc" },
-      select: { kind: true, skillId: true, startedAt: true, completedAt: true },
+      select: {
+        kind: true,
+        skillId: true,
+        startedAt: true,
+        completedAt: true,
+        correctCount: true,
+      },
     }),
     checkupStatus(db, learner.id, topicId, now),
     db.misconception.findMany({ where: { status: { in: statuses } } }),
@@ -194,7 +212,16 @@ export async function topicDiagnosis(
       };
     });
 
-  const plans = skillPlans(skills, sessions, now);
+  const later = await laterRecheckStatus(
+    db,
+    learner.id,
+    skills.filter((s) => s.kind === "target").map((s) => s.id),
+    now,
+  );
+  const fellBack = new Map(
+    later.filter((l) => l.outcome === "fell_back").map((l) => [l.skillId, l.lastAnsweredAt!]),
+  );
+  const { plans, loops } = skillPlans(skills, sessions, now, fellBack);
   return {
     topic,
     showsDraft: content.showsDraft,
@@ -204,7 +231,11 @@ export async function topicDiagnosis(
       unfinished: !!checkups.unfinishedId,
       doneToday: checkups.doneToday,
     },
-    skills,
+    skills: skills.map((s) => ({
+      ...s,
+      loop: loops.get(s.id)!,
+      laterRecheck: later.find((l) => l.skillId === s.id) ?? null,
+    })),
     findings,
     wordProblems: wordProblemFinding(all) satisfies WordProblemFinding,
     notSure: all.filter((a) => a.notSure).length,
@@ -235,47 +266,73 @@ type SkillSummary = {
   earlier: { verdict: EarlierVerdict } | null;
 };
 
+type PlanSession = {
+  kind: string;
+  skillId: string | null;
+  startedAt: Date;
+  completedAt: Date | null;
+  correctCount: number;
+};
+
 /**
- * The child's next steps: for at most 2 skills that need help (then still learning), chosen
- * by chooseSkills (progression.ts: the learning order comes first), in order: learn it (if there is a lesson), practise with hints, practise on my own, then show
- * what you learnt (from the next day, so it shows what stuck). Steps count from the last
- * retest of that skill, so a skill that still needs help after a retest starts a new round.
+ * The child's next steps (Stage 24d), at most 2 skills:
+ *  1. skills already in a round (after a "show what you learnt"), in the learning order. A skill
+ *     whose round is "go back a step" shows its earlier-grade skill instead, until that one is
+ *     learnt;
+ *  2. then skills chosen by chooseSkills (progression.ts), leaving out skills learnt for now and
+ *     paused skills.
+ * A round's steps: learn it (the second explanation after "not yet"), practise with hints,
+ * practise on my own, then show what you learnt (from the next day). "Nearly" (3 of 5) and a
+ * slip at the re-check a week later give a short round: practise on my own, then show again.
  */
 export function skillPlans(
   skills: SkillSummary[],
-  sessions: { kind: string; skillId: string | null; startedAt: Date; completedAt: Date | null }[],
+  sessions: PlanSession[],
   now: Date,
-): SkillPlan[] {
-  const chosen = chooseSkills(
-    skills.map((s) => ({ ...s, state: s.evidence.state })),
-    MAX_SKILLS_IN_PLAN,
+  fellBack: ReadonlyMap<string, Date> = new Map(),
+): { plans: SkillPlan[]; loops: Map<string, SkillLoop> } {
+  const done = (id: string) =>
+    sessions.filter(
+      (x): x is PlanSession & { completedAt: Date } => x.skillId === id && !!x.completedAt,
+    );
+  const loops = new Map<string, SkillLoop>(
+    skills.map((s) => [
+      s.id,
+      skillLoop({
+        sessions: done(s.id).map((x): LoopSession => ({
+          kind: x.kind as LoopSession["kind"],
+          completedAt: x.completedAt,
+          right: x.correctCount,
+        })),
+        state: s.evidence.state,
+        earlier: s.earlier?.verdict ?? "unknown",
+        fellBackAt: fellBack.get(s.id) ?? null,
+        now,
+      }),
+    ]),
   );
+  const byId = new Map(skills.map((s) => [s.id, s]));
 
-  return chosen.map((s) => {
-    const mine = sessions.filter((x) => x.skillId === s.id && x.completedAt);
-    const lastRetest = [...mine].reverse().find((x) => x.kind === "retest");
-    const since = lastRetest?.completedAt ?? new Date(0);
-    const doneSince = (kind: string) =>
-      mine.filter((x) => x.kind === kind && x.completedAt! > since);
-    const lesson = doneSince("lesson").length > 0;
-    const guided = doneSince("guided").length > 0;
-    const independent = doneSince("independent");
-    const kinds: StepKind[] = s.hasLesson
-      ? ["lesson", "guided", "independent", "retest"]
-      : ["guided", "independent", "retest"];
-    const done: Record<StepKind, boolean> = {
-      lesson,
-      guided,
-      independent: independent.length > 0,
-      retest: false,
-    };
+  const plan = (
+    s: SkillSummary,
+    loop: Extract<SkillLoop, { phase: "learning" }>,
+    stepBackFor: SkillSummary | null = null,
+  ): SkillPlan => {
+    const mine = done(s.id).filter((x) => x.completedAt > loop.start);
+    const doneKind = (kind: string) => mine.filter((x) => x.kind === kind);
+    const kinds: StepKind[] = loop.short
+      ? ["independent", "retest"]
+      : s.hasLesson
+        ? ["lesson", "guided", "independent", "retest"]
+        : ["guided", "independent", "retest"];
+    const independent = doneKind("independent");
     let nextGiven = false;
     const steps = kinds.map((kind): PlanStep => {
-      if (done[kind]) return { kind, status: "done" };
+      if (kind !== "retest" && doneKind(kind).length > 0) return { kind, status: "done" };
       if (nextGiven) return { kind, status: "later" };
       nextGiven = true;
       if (kind === "retest") {
-        const lastPractice = independent[independent.length - 1].completedAt!;
+        const lastPractice = independent[independent.length - 1].completedAt;
         if (saDay(lastPractice) === saDay(now)) return { kind, status: "tomorrow" };
       }
       return { kind, status: "next" };
@@ -287,9 +344,76 @@ export function skillPlans(
       childName: s.childName,
       childNameAf: s.childNameAf,
       steps,
-      earlierSkillIds: s.earlier?.verdict === "starts_earlier" ? s.earlierSkillIds : [],
+      earlierSkillIds:
+        !stepBackFor && s.earlier?.verdict === "starts_earlier" ? s.earlierSkillIds : [],
+      explanation: loop.explanation,
+      why: stepBackFor ? "go_back" : loop.why,
+      stepBackFor: stepBackFor
+        ? { childName: stepBackFor.childName, childNameAf: stepBackFor.childNameAf }
+        : null,
     };
+  };
+
+  const out: SkillPlan[] = [];
+  const taken = new Set<string>();
+  const firstRound = (start: Date): Extract<SkillLoop, { phase: "learning" }> => ({
+    phase: "learning",
+    why: "first",
+    start,
+    short: false,
+    explanation: 1,
+    roundsWithoutProgress: 0,
   });
+  for (const t of skills.filter((s) => s.kind === "target")) {
+    const loop = loops.get(t.id)!;
+    if (loop.phase === "learning" && loop.why !== "first") {
+      out.push(plan(t, loop));
+      taken.add(t.id);
+    } else if (loop.phase === "go_back") {
+      taken.add(t.id);
+      // The earlier skill first, until it has been learnt since the step back.
+      const earlier = t.earlierSkillIds
+        .map((id) => byId.get(id))
+        .filter((e): e is SkillSummary => !!e);
+      const todo = earlier.find((e) => {
+        const l = loops.get(e.id)!;
+        return !(l.phase === "learnt" && l.since > loop.start) && l.phase !== "paused";
+      });
+      if (todo) {
+        const l = loops.get(todo.id)!;
+        out.push(plan(todo, l.phase === "learning" ? l : firstRound(loop.start), t));
+        taken.add(todo.id);
+      } else {
+        // Back from the step back: try the skill again, the other way.
+        const since = Math.max(
+          ...earlier.map((e) => {
+            const l = loops.get(e.id)!;
+            return l.phase === "learnt" ? l.since.getTime() : loop.start.getTime();
+          }),
+        );
+        out.push(
+          plan(t, {
+            ...firstRound(new Date(since)),
+            why: "another_way",
+            explanation: 2,
+            roundsWithoutProgress: loop.roundsWithoutProgress,
+          }),
+        );
+      }
+    }
+  }
+
+  const paused = new Set(
+    skills.filter((s) => loops.get(s.id)!.phase === "paused").map((s) => s.code),
+  );
+  const rest = skills.filter((s) => !taken.has(s.id) && loops.get(s.id)!.phase !== "learnt");
+  const chosen = chooseSkills(
+    rest.map((s) => ({ ...s, state: s.evidence.state })),
+    Math.max(0, MAX_SKILLS_IN_PLAN - out.length),
+    paused,
+  );
+  for (const s of chosen) out.push(plan(s, firstRound(new Date(0))));
+  return { plans: out.slice(0, MAX_SKILLS_IN_PLAN), loops };
 }
 
 /** Topics of the child's grade that have check-ups (visible content only). */

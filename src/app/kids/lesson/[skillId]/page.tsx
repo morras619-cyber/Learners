@@ -50,6 +50,7 @@ async function Lesson({
           title={lesson.title}
           steps={lesson.steps}
           language={lesson.english ? "en" : learner.language}
+          explanation={lesson.explanation === 2 ? 2 : 1}
         />
       </div>
     </div>

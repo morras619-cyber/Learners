@@ -323,6 +323,8 @@ export type LaterRecheck = {
   due: boolean;
   answered: number;
   right: number;
+  /** When the last of its questions was answered (null if none yet). */
+  lastAnsweredAt: Date | null;
   /** Once all its questions are answered. */
   outcome: RetentionOutcome | null;
 };
@@ -360,7 +362,8 @@ export async function laterRecheckStatus(
         laterRecheck: true,
         answeredAt: { gt: learntAt },
       },
-      select: { isCorrect: true },
+      orderBy: { answeredAt: "asc" },
+      select: { isCorrect: true, answeredAt: true },
     });
     const right = later.filter((a) => a.isCorrect).length;
     const complete = later.length >= RULES.retention.questions;
@@ -370,6 +373,7 @@ export async function laterRecheckStatus(
       due: later.length === 0 && retentionDue(learntAt, now),
       answered: later.length,
       right,
+      lastAnsweredAt: later.length ? later[later.length - 1].answeredAt : null,
       outcome: complete ? retentionOutcome(right) : null,
     });
   }
@@ -460,7 +464,8 @@ export async function startSkillSession(
     where: { id: skillId },
     select: { topicId: true, kind: true },
   });
-  if (!row || row.kind !== "target") return { ok: false, reason: "not_available" };
+  // Earlier-grade skills too: "go back a step" (Stage 24d). The caller checks the plan offers it.
+  if (!row) return { ok: false, reason: "not_available" };
   const content = await topicContent(db, learner, row.topicId, opts.allowDraftContent);
   const skill = content?.skills.find((s) => s.id === skillId);
   if (!content || !skill) return { ok: false, reason: "not_available" };
@@ -526,8 +531,13 @@ export async function startSkillSession(
 }
 
 /** The child read a lesson to the end. */
-export async function completeLesson(db: Db, learner: Learner, skillId: string, opts: Opts) {
-  const lesson = await lessonFor(db, learner, skillId, opts.allowDraftContent);
+export async function completeLesson(
+  db: Db,
+  learner: Learner,
+  skillId: string,
+  opts: Opts & { explanation?: 1 | 2 },
+) {
+  const lesson = await lessonFor(db, learner, skillId, opts.allowDraftContent, opts.explanation);
   if (!lesson) return false;
   const now = opts.now ?? new Date();
   await db.practiceSession.create({
@@ -538,7 +548,8 @@ export async function completeLesson(db: Db, learner: Learner, skillId: string, 
       kind: "lesson",
       startedAt: now,
       completedAt: now,
-      plan: {},
+      // Which explanation the child read (2 = "Learn it another way"; Stage 24d).
+      plan: { explanation: lesson.explanation },
     },
   });
   return true;
@@ -671,7 +682,13 @@ export type DxAnswerResult =
 export async function submitDx(
   db: Db,
   learnerId: string,
-  input: { sessionId: string; index: number; answer: string; notSure?: boolean },
+  input: {
+    sessionId: string;
+    index: number;
+    answer: string;
+    notSure?: boolean;
+    hintShown?: boolean;
+  },
   opts: { allowDraftContent: boolean; now?: Date; rng?: Rng },
 ): Promise<DxAnswerResult> {
   const now = opts.now ?? new Date();
@@ -737,6 +754,8 @@ export async function submitDx(
           misconceptionCode: misconception,
           notSure: !!input.notSure,
           laterRecheck: !!item.laterRecheck,
+          // Only "practise with hints" has a hint to open.
+          hintShown: s.kind === "guided" && !!q.hint && !!input.hintShown,
           answeredAt: now,
         },
       });

@@ -7,6 +7,7 @@ import { Buddy } from "@/components/kids/Buddy";
 import { getDb } from "@/db/client";
 import { requireChild } from "@/lib/child-session";
 import { dxView } from "@/diagnosis/checkup";
+import { topicDiagnosis } from "@/diagnosis/report";
 import { messagesFor } from "@/i18n";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { KidsPage } from "../../KidsPage";
@@ -45,6 +46,30 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
   const xp = await totalXp(getDb(), learner.id);
   const topicHref = `/kids/topics/${view.topic.id}`;
 
+  // After "show what you learnt": what happens next for this skill (Stage 24d). Kind words
+  // only; the child never sees a score or a label.
+  let retestLine: string | null = null;
+  let notYet = false;
+  if (!view.current && view.kind === "retest" && view.skillId) {
+    const d = await topicDiagnosis(getDb(), learner, view.topic.id, {
+      allowDraftContent: getConfig().allowDraftContent,
+    });
+    const skill = d?.skills.find((s) => s.id === view.skillId);
+    const loop = skill?.loop;
+    notYet = !!loop && loop.phase !== "learnt";
+    retestLine = !loop
+      ? null
+      : loop.phase === "learnt"
+        ? dx.retestLearnt
+        : loop.phase === "paused"
+          ? dx.retestBreak
+          : loop.phase === "go_back"
+            ? dx.retestGoBack
+            : loop.why === "once_more"
+              ? dx.retestNearly
+              : dx.retestAnotherWay;
+  }
+
   return (
     <div lang={htmlLang(learner.language)} className="contents">
       <ActivityHeader
@@ -72,8 +97,11 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
         />
       ) : (
         <FinishCard
-          title={m.kids.greatWork}
-          lines={[dx.checkupFinished, ...(view.kind === "checkup" ? [dx.checkupThanks] : [])]}
+          title={notYet ? dx.retestTitleNotYet : m.kids.greatWork}
+          lines={[
+            retestLine ?? dx.checkupFinished,
+            ...(view.kind === "checkup" ? [dx.checkupThanks] : []),
+          ]}
           earnedLabel={m.kids.youEarned}
           xpEarned={view.xpEarned}
           buddy={<Buddy {...buddy} mood="happy" size="md" />}

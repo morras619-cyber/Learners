@@ -714,3 +714,172 @@ describe("evidence and the parent report", () => {
     });
   });
 });
+
+describe("the whole loop: once more, another way, a step back, a break (Stage 24d)", () => {
+  const at = (d: Date) => ({ ...DRAFTS, now: d, rng: seededRng(d.getTime() % 997) });
+  /** Equivalent fractions wrong in 4 check-ups; the Grade 5 skill wrong too, or not. */
+  async function struggling(earlierToo: boolean) {
+    const child = await makeChild();
+    const how = (it: Item): How =>
+      it.skillCode === "FR6-EQUIV" || (earlierToo && it.skillCode === "FR5-EQUIV")
+        ? "wrong"
+        : "right";
+    for (const n of [0, 1, 2, 3]) await checkup(child.id, day(n), how);
+    return { child, L: learnerOf(child) };
+  }
+  const planFor = async (L: ReturnType<typeof learnerOf>, d: Date) =>
+    (await topicDiagnosis(db, L, fractionsId, at(d)))!;
+
+  /**
+   * Do the plan's steps for the first skill on day n (practice answers as `practice`), then
+   * "show what you learnt" on day n+1 with `right` of 5 right. Returns the plan that was done.
+   */
+  async function round(
+    child: { id: string },
+    L: ReturnType<typeof learnerOf>,
+    n: number,
+    right: number,
+    practice: "right" | "wrong" = "wrong",
+  ) {
+    const plan = (await planFor(L, day(n))).plans[0];
+    let minute = 0;
+    for (const step of plan.steps) {
+      const when = day(n, (minute += 10));
+      if (step.kind === "lesson") {
+        expect(
+          await completeLesson(db, L, plan.skillId, { ...at(when), explanation: plan.explanation }),
+        ).toBe(true);
+      } else if (step.kind !== "retest") {
+        const r = await startSkillSession(db, L, plan.skillId, step.kind, at(when));
+        await play(child.id, (r as { sessionId: string }).sessionId, () => practice, when);
+      }
+    }
+    const re = await startSkillSession(db, L, plan.skillId, "retest", at(day(n + 1)));
+    expect(re.ok).toBe(true);
+    await play(
+      child.id,
+      (re as { sessionId: string }).sessionId,
+      (_, i) => (i < right ? "right" : "wrong"),
+      day(n + 1),
+    );
+    return plan;
+  }
+  const loopOf = async (L: ReturnType<typeof learnerOf>, d: Date, code = "FR6-EQUIV") =>
+    (await planFor(L, d)).skills.find((s) => s.code === code)!.loop;
+
+  it("3 of 5: practise on my own once more, then show again; 4 of 5 means learnt", async () => {
+    const { child, L } = await struggling(false);
+    const first = await round(child, L, 4, 3, "right");
+    expect(first).toMatchObject({ code: "FR6-EQUIV", why: "first", explanation: 1 });
+    const d = await planFor(L, day(5, 30));
+    expect(d.plans[0]).toMatchObject({ code: "FR6-EQUIV", why: "once_more" });
+    expect(d.plans[0].steps).toEqual([
+      { kind: "independent", status: "next" },
+      { kind: "retest", status: "later" },
+    ]);
+    await round(child, L, 6, 4, "right");
+    expect(await loopOf(L, day(7, 30))).toMatchObject({ phase: "learnt" });
+    expect((await planFor(L, day(7, 30))).plans.map((p) => p.code)).not.toContain("FR6-EQUIV");
+  });
+
+  it("2 or fewer: a new round, which starts with the other explanation, steps in order", async () => {
+    const { child, L } = await struggling(false);
+    await round(child, L, 4, 1);
+    const p = (await planFor(L, day(5, 30))).plans[0];
+    expect(p).toMatchObject({ code: "FR6-EQUIV", why: "another_way", explanation: 2 });
+    expect(p.steps.map((s) => `${s.kind}:${s.status}`)).toEqual([
+      "lesson:next",
+      "guided:later",
+      "independent:later",
+      "retest:later",
+    ]);
+    const lesson = (await lessonFor(db, L, p.skillId, true, 2))!;
+    expect(lesson.explanation).toBe(2);
+    expect(await completeLesson(db, L, p.skillId, { ...at(day(6)), explanation: 2 })).toBe(true);
+    const read = await db.practiceSession.findFirstOrThrow({
+      where: { learnerProfileId: child.id, kind: "lesson" },
+      orderBy: { startedAt: "desc" },
+    });
+    expect(read.plan).toEqual({ explanation: 2 });
+    // The new round's own steps: the lesson is done, practice with hints is next.
+    const after = (await planFor(L, day(6, 5))).plans[0];
+    expect(after.steps.map((s) => s.status)).toEqual(["done", "next", "later", "later"]);
+  });
+
+  it("after 2 rounds, goes back a step when the Grade 5 skill is the reason, then returns", async () => {
+    const { child, L } = await struggling(true);
+    expect(
+      (await planFor(L, day(3, 30))).skills.find((s) => s.code === "FR6-EQUIV")!.earlier,
+    ).toMatchObject({ verdict: "starts_earlier" });
+    await round(child, L, 4, 1);
+    await round(child, L, 6, 2);
+    expect(await loopOf(L, day(7, 30))).toMatchObject({ phase: "go_back" });
+    const back = (await planFor(L, day(7, 30))).plans[0];
+    expect(back).toMatchObject({
+      code: "FR5-EQUIV",
+      why: "go_back",
+      stepBackFor: { childName: expect.any(String) },
+    });
+    // The Grade 5 skill can be practised, and learnt.
+    await round(child, L, 8, 5, "right");
+    expect(await loopOf(L, day(9, 30), "FR5-EQUIV")).toMatchObject({ phase: "learnt" });
+    // Then back to the Grade 6 skill, the other way.
+    const again = (await planFor(L, day(9, 30))).plans[0];
+    expect(again).toMatchObject({ code: "FR6-EQUIV", why: "another_way", explanation: 2 });
+    expect(again.steps[0]).toEqual({ kind: "lesson", status: "next" });
+  });
+
+  it("after 3 rounds without progress, rests the skill for 14 days (never after one)", async () => {
+    const { child, L } = await struggling(false);
+    await round(child, L, 4, 1);
+    expect(await loopOf(L, day(5, 30))).toMatchObject({ phase: "learning" });
+    await round(child, L, 6, 0);
+    expect(await loopOf(L, day(7, 30))).toMatchObject({ phase: "learning", why: "another_way" });
+    await round(child, L, 8, 2);
+    expect(await loopOf(L, day(9, 30))).toMatchObject({ phase: "paused" });
+    expect((await planFor(L, day(9, 30))).plans.map((p) => p.code)).not.toContain("FR6-EQUIV");
+    // 14 days after that last try it is offered again.
+    expect((await planFor(L, day(23, 30))).plans[0]).toMatchObject({
+      code: "FR6-EQUIV",
+      why: "another_way",
+    });
+  });
+
+  it("slipped on the re-check a week later: a short round of practice and a re-check", async () => {
+    const { child, L } = await struggling(false);
+    await round(child, L, 4, 5, "right");
+    expect(await loopOf(L, day(5, 30))).toMatchObject({ phase: "learnt" });
+    const ind = await startSkillSession(db, L, skillIds["FR6-ADDSUB"], "independent", at(day(12)));
+    await play(
+      child.id,
+      (ind as { sessionId: string }).sessionId,
+      (it) => (it.laterRecheck ? "wrong" : "right"),
+      day(12),
+    );
+    const p = (await planFor(L, day(12, 30))).plans.find((x) => x.code === "FR6-EQUIV")!;
+    expect(p).toMatchObject({ why: "fell_back" });
+    expect(p.steps.map((s) => s.kind)).toEqual(["independent", "retest"]);
+  });
+
+  it("records whether the hint was opened, only in practice with hints", async () => {
+    const { child, L } = await struggling(false);
+    const id = skillIds["FR6-EQUIV"];
+    for (const kind of ["guided", "independent"] as const) {
+      const r = await startSkillSession(db, L, id, kind, at(day(4)));
+      const sessionId = (r as { sessionId: string }).sessionId;
+      const answer = await scriptedDxAnswer(db, sessionId, 0, "right");
+      await submitDx(db, child.id, { sessionId, index: 0, answer, hintShown: true }, at(day(4)));
+    }
+    const rows = await db.attempt.findMany({
+      where: {
+        learnerProfileId: child.id,
+        practiceSession: { kind: { in: ["guided", "independent"] } },
+      },
+      select: { hintShown: true, practiceSession: { select: { kind: true } } },
+    });
+    expect(rows.map((r) => `${r.practiceSession.kind}:${r.hintShown}`).sort()).toEqual([
+      "guided:true",
+      "independent:false",
+    ]);
+  });
+});

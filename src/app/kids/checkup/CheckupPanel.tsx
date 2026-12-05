@@ -3,7 +3,7 @@ import { getConfig } from "@/lib/config";
 import { messagesFor } from "@/i18n";
 import { toLanguage } from "@/i18n/languages";
 import type { Learner } from "@/diagnosis/checkup";
-import { topicDiagnosis, type StepKind } from "@/diagnosis/report";
+import { topicDiagnosis, type SkillPlan, type StepKind } from "@/diagnosis/report";
 import { startCheckupAction, startStepAction } from "./actions";
 import { BTN_PRIMARY, BTN_QUIET, IconTile, SOFT_SHADOW, type Tone } from "@/components/kids/ui";
 import {
@@ -49,9 +49,11 @@ export async function CheckupPanel({
   if (!d) return null;
   const language = toLanguage(learner.language);
   const t = messagesFor(language).dx.ui;
-  const stepLabel = (kind: StepKind, status: string) =>
+  const stepLabel = (kind: StepKind, status: string, explanation: 1 | 2) =>
     kind === "lesson"
-      ? t.stepLesson
+      ? explanation === 2
+        ? t.learnOtherWay
+        : t.stepLesson
       : kind === "guided"
         ? t.stepGuided
         : kind === "independent"
@@ -59,6 +61,18 @@ export async function CheckupPanel({
           : status === "tomorrow"
             ? t.stepRetestTomorrow
             : t.stepRetest;
+
+  // A short, kind note on why this round (Stage 24d). Never "you failed" or a label.
+  const whyNote = (p: SkillPlan) =>
+    p.why === "once_more"
+      ? t.whyOnceMore
+      : p.why === "another_way"
+        ? t.whyAnotherWay
+        : p.why === "fell_back"
+          ? t.whyFellBack
+          : p.why === "go_back" && p.stepBackFor
+            ? t.whyGoBack(language === "af" ? p.stepBackFor.childNameAf : p.stepBackFor.childName)
+            : null;
 
   const hasNext = d.plans.some((p) => p.steps.some((s) => s.status === "next"));
 
@@ -99,6 +113,11 @@ export async function CheckupPanel({
               <p className="text-lg font-bold text-zinc-600">
                 {language === "af" ? p.childNameAf : p.childName}
               </p>
+              {whyNote(p) && (
+                <p className="rounded-2xl bg-[#fff6df] px-3 py-2 text-lg font-semibold text-[#1b2540]">
+                  {whyNote(p)}
+                </p>
+              )}
               <ol className="relative flex flex-col gap-2">
                 <span
                   className="absolute top-7 bottom-7 left-7 w-1 -translate-x-1/2 rounded-full bg-[#ece6d8]"
@@ -106,7 +125,7 @@ export async function CheckupPanel({
                 />
                 {p.steps.map((s) => {
                   const Icon = STEP_ICON[s.kind];
-                  const label = stepLabel(s.kind, s.status);
+                  const label = stepLabel(s.kind, s.status, p.explanation);
                   const tile = (
                     <span className="relative">
                       <IconTile tone={STEP_TONE[s.kind]}>

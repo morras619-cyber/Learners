@@ -221,6 +221,17 @@ export const dxEn = {
     mixUpTitle: "Look again:",
     learnOtherWay: "Learn it another way",
     backToTopic: "Back",
+    // Stage 24d: why this round (a short note above the steps), and the end of "show what you learnt".
+    whyOnceMore: "Nearly there! Practise on your own once more, then show what you learnt.",
+    whyAnotherWay: "Let's learn it a different way this time.",
+    whyFellBack: "Let's practise this one again to keep it strong.",
+    whyGoBack: (name: string) => `First, a step back. It helps with: ${name}`,
+    retestLearnt: "You've learnt it! Well done.",
+    retestTitleNotYet: "Good effort!",
+    retestNearly: "Nearly there! A little more practice and you'll have it.",
+    retestAnotherWay: "Not yet, and that's OK. Next we'll learn it a different way.",
+    retestGoBack: "Not yet, and that's OK. First we'll practise something that helps.",
+    retestBreak: "Let's rest this one for now and come back to it later.",
   },
 };
 

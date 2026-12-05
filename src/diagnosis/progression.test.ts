@@ -11,7 +11,9 @@ import {
   recheckOutcome,
   retentionDue,
   retentionOutcome,
+  skillLoop,
   skillWord,
+  type LoopSession,
   type PlanCandidate,
 } from "./progression";
 
@@ -270,5 +272,98 @@ describe("example children (docs/specs/stage-24-rules.md)", () => {
     expect(RULES.change).toEqual({ before: 6, after: 6, afterDays: 2, improvedBy: 0.2 });
     expect(RULES.fresh).toEqual({ avoidDays: 3 });
     expect(DAY).toBe(86_400_000);
+  });
+});
+
+describe("where a skill is in the loop (Stage 24d)", () => {
+  const retest = (day: number, right: number): LoopSession => ({
+    kind: "retest",
+    completedAt: at(day),
+    right,
+  });
+  const loop = (
+    sessions: LoopSession[],
+    opts: Partial<{
+      state: SkillEvidence["state"];
+      earlier: "starts_earlier" | "earlier_fine" | "unknown";
+      fellBackAt: Date | null;
+      now: Date;
+    }> = {},
+  ) =>
+    skillLoop({
+      sessions,
+      state: opts.state ?? "needs_help",
+      earlier: opts.earlier ?? "unknown",
+      fellBackAt: opts.fellBackAt ?? null,
+      now: opts.now ?? at(30),
+    });
+
+  it("starts with the first round, with the first explanation and every step", () => {
+    const l = loop([{ kind: "lesson", completedAt: at(0) }]);
+    expect(l).toMatchObject({ phase: "learning", why: "first", short: false, explanation: 1 });
+  });
+
+  it("4 or 5 of 5 right: learnt for now", () => {
+    expect(loop([retest(1, 4)])).toEqual({ phase: "learnt", since: at(1) });
+    expect(loop([retest(1, 5)]).phase).toBe("learnt");
+  });
+
+  it("3 of 5 right: practise once more on my own, then the re-check (a short round)", () => {
+    const l = loop([retest(1, 3)]);
+    expect(l).toMatchObject({ phase: "learning", why: "once_more", short: true, start: at(1) });
+  });
+
+  it("2 or fewer right: a new round with the other explanation", () => {
+    const l = loop([retest(1, 2)]);
+    expect(l).toMatchObject({
+      phase: "learning",
+      why: "another_way",
+      short: false,
+      explanation: 2,
+      start: at(1),
+      roundsWithoutProgress: 1,
+    });
+  });
+
+  it("goes back a step after 2 rounds only if the earlier skill looks like the reason", () => {
+    const two = [retest(1, 1), retest(3, 2)];
+    expect(loop(two, { earlier: "starts_earlier" })).toEqual({
+      phase: "go_back",
+      start: at(3),
+      roundsWithoutProgress: 2,
+    });
+    expect(loop(two, { earlier: "earlier_fine" }).phase).toBe("learning");
+    expect(loop(two, { earlier: "starts_earlier", state: "still_learning" }).phase).toBe(
+      "learning",
+    );
+  });
+
+  it("pauses after 3 rounds without progress, and offers it again 14 days later", () => {
+    const three = [retest(1, 1), retest(3, 2), retest(5, 0)];
+    const paused = loop(three, { now: at(10) });
+    expect(paused).toMatchObject({ phase: "paused", since: at(5), roundsWithoutProgress: 3 });
+    if (paused.phase === "paused") expect(daysBetween(at(5), paused.until)).toBe(14);
+    expect(loop(three, { now: at(19) }).phase).toBe("learning");
+  });
+
+  it("only counts rounds since the skill was last learnt; 'nearly' rounds do not count", () => {
+    const l = loop([retest(1, 1), retest(2, 1), retest(3, 5), retest(20, 3), retest(21, 2)]);
+    expect(l).toMatchObject({ why: "another_way", roundsWithoutProgress: 1 });
+  });
+
+  it("order of the sessions given does not matter", () => {
+    expect(loop([retest(3, 5), retest(1, 1)]).phase).toBe("learnt");
+  });
+
+  it("slipped on the re-check a week later: a short round from that day", () => {
+    const l = loop([retest(1, 5)], { fellBackAt: at(8) });
+    expect(l).toMatchObject({ phase: "learning", why: "fell_back", short: true, start: at(8) });
+    // An older slip, before the skill was learnt again, does not count.
+    expect(loop([retest(10, 5)], { fellBackAt: at(8) }).phase).toBe("learnt");
+  });
+
+  it("never pauses or goes back from one session alone", () => {
+    const one = loop([retest(1, 0)], { earlier: "starts_earlier" });
+    expect(one.phase).toBe("learning");
   });
 });

@@ -137,7 +137,7 @@ export function DxCard({ sessionId, kind, index, total, question, language, grad
     if (pending || done) return;
     setMessage(null);
     startTransition(async () => {
-      const r = await dxAnswerAction({ sessionId, index, answer, notSure });
+      const r = await dxAnswerAction({ sessionId, index, answer, notSure, hintShown: showHint });
       if (r.ok) {
         setDone({ ...r, notSure });
         if (r.feedback) {

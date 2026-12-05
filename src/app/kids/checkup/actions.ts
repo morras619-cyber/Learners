@@ -40,7 +40,9 @@ export async function startStepAction(topicId: string, skillId: string, kind: St
   const plan = d?.plans.find((p) => p.skillId === input.data.skillId);
   const step = plan?.steps.find((s) => s.kind === input.data.kind);
   if (!plan || step?.status !== "next") redirect(`/kids/topics/${input.data.topicId}`);
-  if (input.data.kind === "lesson") redirect(`/kids/lesson/${input.data.skillId}`);
+  if (input.data.kind === "lesson") {
+    redirect(`/kids/lesson/${input.data.skillId}${plan.explanation === 2 ? "?way=2" : ""}`);
+  }
   const r = await startSkillSession(getDb(), learner, input.data.skillId, input.data.kind, {
     allowDraftContent,
     earlierSkillIds: plan.earlierSkillIds,
@@ -50,12 +52,13 @@ export async function startStepAction(topicId: string, skillId: string, kind: St
 }
 
 /** The child read the lesson to the end. */
-export async function finishLessonAction(skillId: string) {
+export async function finishLessonAction(skillId: string, explanation: number) {
   const { learner } = await requireChild();
   if (!z.uuid().safeParse(skillId).success) notFound();
   const db = getDb();
   const ok = await completeLesson(db, learner, skillId, {
     allowDraftContent: getConfig().allowDraftContent,
+    explanation: explanation === 2 ? 2 : 1,
   });
   if (!ok) notFound();
   const skill = await db.diagnosticSkill.findUniqueOrThrow({
@@ -71,6 +74,7 @@ const AnswerInput = z.object({
   // Numbers, a fraction like "2 3/4", or a choice key: never free text (checked again when marked).
   answer: z.string().max(50),
   notSure: z.boolean().optional(),
+  hintShown: z.boolean().optional(),
 });
 
 export async function dxAnswerAction(input: z.infer<typeof AnswerInput>): Promise<DxAnswerResult> {

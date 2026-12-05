@@ -1,6 +1,18 @@
 # Stage 24 specification: the Grade 6 fractions learning loop
 
-**Status: approved by the founder. Parts 24a (skill map and rules), 24b (lessons, mix-up feedback, hints) and 24c (re-check question forms, fresh choice, the re-check a week later) are built; 24d-24g to follow.**
+**Status: approved by the founder. Parts 24a (skill map and rules), 24b (lessons, mix-up feedback, hints), 24c (re-check question forms, fresh choice, the re-check a week later) and 24d (the full cycle on the child's screens, the extra records) are built; 24e-24g to follow.**
+
+**24d as built.** Where a skill is in the loop is **worked out each time** from its finished
+sessions (`skillLoop` in `src/diagnosis/progression.ts`), never stored: 4-5 of 5 is learnt for
+now; 3 of 5 gives a short round (practise on my own, then show again); 2 or fewer gives a new
+round that starts with the second explanation ("Learn it another way"); after 2 such rounds, if
+the earlier-grade skill looks like the reason, the earlier skill comes first ("First, a step
+back") and the skill returns, the other way, once that is learnt; after 3 rounds the skill rests
+for 14 days. A slip on the re-check a week later gives a short round. Rounds count only since the
+skill was last learnt; a "nearly" round does not count. The child sees a short kind note above
+the steps and a message after "show what you learnt" (never a score or a label). New records:
+`attempts.hintShown` (practice with hints only) and, for a lesson, which explanation was read
+(`practice_sessions.plan`); which step an answer came from was already `practice_sessions.kind`.
 
 **24c as built.** Every skill (also the earlier-grade ones) has 3 re-check question forms of its
 own (30 in all, 18 new kinds of question), marked `"use": "recheck"` in the content file; the
