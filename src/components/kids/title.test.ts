@@ -12,8 +12,8 @@ describe("displayTitle", () => {
     expect(displayTitle("HIV AND AIDS")).toBe("HIV and AIDS");
     expect(displayTitle("TEST: JUNE")).toBe("Test: June");
   });
-  it("leaves names that are not all capitals alone", () => {
-    expect(displayTitle("WHOLE NUMBERS: Division")).toBe("WHOLE NUMBERS: Division");
+  it("lowers words in capitals inside mixed names, and leaves normal names alone", () => {
+    expect(displayTitle("WHOLE NUMBERS: Division")).toBe("Whole numbers: Division");
     expect(displayTitle("Place value of numbers 11 to 25")).toBe("Place value of numbers 11 to 25");
   });
 });

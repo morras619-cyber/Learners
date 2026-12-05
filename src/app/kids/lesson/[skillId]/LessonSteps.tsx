@@ -5,14 +5,15 @@ import { messagesFor } from "@/i18n";
 import type { LessonScreen } from "@/diagnosis/import";
 import { Visual } from "@/components/kids/Visual";
 import {
-  BackButton,
   BTN_DONE,
   BTN_PRIMARY,
   FractionText,
   HelperBubble,
+  IconTile,
   ProgressBar,
-  TopBar,
+  SOFT_SHADOW,
 } from "@/components/kids/ui";
+import { ArrowRight, BookIcon, Check } from "@/components/kids/icons";
 import { finishLessonAction } from "../../checkup/actions";
 
 /**
@@ -22,13 +23,11 @@ import { finishLessonAction } from "../../checkup/actions";
 export function LessonSteps({
   skillId,
   title,
-  backHref,
   steps,
   language,
 }: {
   skillId: string;
   title: string;
-  backHref: string;
   steps: LessonScreen[];
   language: string;
 }) {
@@ -39,30 +38,35 @@ export function LessonSteps({
   const last = i === steps.length - 1;
   return (
     <div className="flex w-full flex-col items-center gap-5">
-      <TopBar back={<BackButton href={backHref} label={dx.backToTopic} />}>
-        <ProgressBar
-          done={i + 1}
-          total={steps.length}
-          text={dx.lessonOf(i + 1, steps.length)}
-          label={m.kids.progress}
-        />
-      </TopBar>
-      <h1 className="text-3xl font-extrabold text-zinc-900">
-        <span aria-hidden>📖</span> {title}
-      </h1>
+      <ProgressBar
+        done={i + 1}
+        total={steps.length}
+        text={dx.lessonOf(i + 1, steps.length)}
+        label={m.kids.progress}
+      />
+      <div className="flex w-full items-center gap-3 text-left">
+        <IconTile tone="sky">
+          <BookIcon className="h-9 w-9" />
+        </IconTile>
+        <h1 className="text-brand-teal text-3xl leading-tight font-black">{title}</h1>
+      </div>
       <HelperBubble testId="lesson-step">
         <FractionText text={step.text} />
       </HelperBubble>
-      {step.visual && <Visual visual={step.visual} language={language} />}
+      {step.visual && (
+        <div className={`w-full rounded-[28px] bg-white p-4 ring-1 ring-black/5 ${SOFT_SHADOW}`}>
+          <Visual visual={step.visual} language={language} />
+        </div>
+      )}
       {last ? (
         <form action={finishLessonAction.bind(null, skillId)} className="w-full">
           <button type="submit" className={BTN_DONE}>
-            {dx.lessonDone}
+            <Check className="h-7 w-7" /> {dx.lessonDone}
           </button>
         </form>
       ) : (
         <button type="button" autoFocus onClick={() => setI(i + 1)} className={BTN_PRIMARY}>
-          {dx.lessonNext}
+          {dx.lessonNext} <ArrowRight className="h-7 w-7" />
         </button>
       )}
     </div>

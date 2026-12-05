@@ -7,9 +7,26 @@ import { avatarFor } from "@/lib/avatars";
 import { getChildToken, getDeviceToken } from "@/lib/child-session";
 import { childrenForDevice, findLearnerSession } from "@/lib/family-device";
 import { KidsPage } from "./KidsPage";
-import { BrandHeader, cardClass, type Accent } from "@/components/kids/ui";
+import { BTN_PRIMARY, Mascot, SOFT_SHADOW } from "@/components/kids/ui";
+import { Logo } from "@/components/kids/icons";
 
-const PICKER_ACCENTS: Accent[] = ["teal", "lavender", "yellow", "coral"];
+const CIRCLES = ["bg-[#e3f6f3]", "bg-[#eeecfc]", "bg-[#fff1d6]", "bg-[#fde8e4]", "bg-[#e4f1fb]"];
+
+/** Logo, helper and the brand line, on the screens before a child is chosen. */
+function Welcome() {
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <Logo className="origin-center scale-125" />
+      <div className="relative mt-2">
+        <div className="absolute inset-3 rounded-full bg-[#ffe1a8]" aria-hidden />
+        <Mascot className="relative h-32 w-32" />
+      </div>
+      <p className="text-brand-teal max-w-xs text-xl leading-snug font-extrabold">
+        Learn with confidence, one step at a time.
+      </p>
+    </div>
+  );
+}
 
 export const metadata: Metadata = { title: "Who is learning? - Learners" };
 
@@ -21,19 +38,20 @@ async function Picker() {
   if (children === null) {
     return (
       <>
-        <BrandHeader />
-        <p className="text-xl">Ask a grown-up to set up this phone for you.</p>
-        <p className="text-xl" lang="af">
-          Vra &apos;n grootmens om hierdie foon vir jou op te stel.
-        </p>
-        <p className="text-base text-zinc-700">
-          Parents: log in, then tap &quot;Set up this device for my children&quot; on your account
-          page.
-        </p>
-        <Link
-          href="/login"
-          className="inline-flex min-h-12 items-center text-lg text-blue-700 underline"
+        <Welcome />
+        <div
+          className={`flex w-full flex-col gap-2 rounded-[28px] bg-white p-5 ring-1 ring-black/5 ${SOFT_SHADOW}`}
         >
+          <p className="text-xl font-bold">Ask a grown-up to set up this phone for you.</p>
+          <p className="text-xl font-bold text-zinc-600" lang="af">
+            Vra &apos;n grootmens om hierdie foon vir jou op te stel.
+          </p>
+          <p className="mt-2 text-base text-zinc-700">
+            Parents: log in, then tap &quot;Set up this device for my children&quot; on your account
+            page.
+          </p>
+        </div>
+        <Link href="/login" className={BTN_PRIMARY}>
           Parent log in
         </Link>
       </>
@@ -43,22 +61,27 @@ async function Picker() {
   return (
     <>
       {/* Before a child is chosen we do not know their language: say it in both. */}
-      <BrandHeader />
-      <h1 className="text-3xl font-extrabold">Who is learning?</h1>
-      <p className="-mt-4 text-2xl font-semibold text-zinc-700" lang="af">
-        Wie leer nou?
-      </p>
+      <Welcome />
+      <div>
+        <h1 className="text-3xl font-black text-[#1b2540]">Who is learning?</h1>
+        <p className="text-2xl font-bold text-zinc-500" lang="af">
+          Wie leer nou?
+        </p>
+      </div>
       <ul className="grid w-full grid-cols-2 gap-4">
         {children.map((c, i) => (
           <li key={c.id}>
             <Link
               href={`/kids/${c.id}`}
-              className={`${cardClass(PICKER_ACCENTS[i % PICKER_ACCENTS.length])} min-h-36 flex-col justify-center`}
+              className={`flex min-h-40 w-full flex-col items-center justify-center gap-2 rounded-[28px] bg-white p-3 ring-1 ring-black/5 transition active:scale-[0.98] ${SOFT_SHADOW}`}
             >
-              <span className="text-6xl" aria-hidden>
+              <span
+                className={`flex h-20 w-20 items-center justify-center rounded-full text-5xl ${CIRCLES[i % CIRCLES.length]}`}
+                aria-hidden
+              >
                 {avatarFor(c.avatarKey).emoji}
               </span>
-              <span className="text-2xl font-bold">{c.nickname}</span>
+              <span className="text-2xl font-extrabold text-[#1b2540]">{c.nickname}</span>
             </Link>
           </li>
         ))}

@@ -13,6 +13,8 @@ import { formatNumber as f } from "@/practice/numbers";
 import type { Scene, Step, Token, Tone } from "@/practice/tutor";
 import { Buddy } from "./Buddy";
 import { Visual } from "./Visual";
+import { ArrowRight, BulbIcon, Close } from "./icons";
+import { BTN_DONE, BTN_PRIMARY, BTN_QUIET, FractionText, Mascot, SOFT_SHADOW } from "./ui";
 
 /** Colours for the place value parts, the same on every picture. */
 const TONE_TEXT: Record<Tone, string> = {
@@ -353,116 +355,121 @@ export function Tutor({
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  const button = "min-h-14 flex-1 rounded-2xl text-xl font-bold active:scale-95";
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="tutor-title"
-      className="fixed inset-0 z-50 flex justify-center overflow-y-auto bg-zinc-900/60 p-2"
+      className="fixed inset-0 z-50 flex justify-center overflow-y-auto bg-[#0b3f3b]/60 p-2 backdrop-blur-[2px]"
     >
-      <div className="flex min-h-full w-full max-w-md flex-col gap-3 rounded-3xl bg-white p-4 shadow-xl">
-        <div className="flex items-start justify-between gap-2">
+      <div className="bg-brand-cream flex min-h-full w-full max-w-md flex-col gap-4 overflow-hidden rounded-[32px] shadow-2xl">
+        <div className="bg-brand-teal flex items-start justify-between gap-2 px-4 pt-4 pb-4 text-white">
           <div>
-            <h2 id="tutor-title" className="text-2xl font-bold">
-              {ui.title}
+            <h2 id="tutor-title" className="flex items-center gap-2 text-2xl font-black">
+              <BulbIcon className="h-8 w-8" /> {ui.title}
             </h2>
-            <p className="text-lg text-zinc-700">
-              {heading}: <span className="font-bold whitespace-pre-line">{prompt}</span>
+            <p className="mt-1 text-lg text-white/85">
+              {heading}:{" "}
+              <span className="font-extrabold whitespace-pre-line text-white">
+                <FractionText text={prompt} />
+              </span>
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label={ui.close}
-            className="flex min-h-12 min-w-12 items-center justify-center rounded-full bg-zinc-100 text-2xl"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/30 active:bg-white/20"
           >
-            ✕
+            <Close className="h-6 w-6" />
           </button>
         </div>
 
-        {/* The teacher and what they say */}
-        <div className="flex items-start gap-2">
-          <span className="text-6xl leading-none" aria-hidden>
-            🧑🏾‍🏫
-          </span>
-          <p
-            key={`say-${round}-${i}`}
-            aria-live="polite"
-            className="tutor-pop relative flex-1 rounded-2xl border-4 border-blue-200 bg-blue-50 p-3 text-xl font-semibold"
-            data-testid="tutor-says"
+        <div className="flex flex-1 flex-col gap-4 px-4 pb-4">
+          {/* The helper and what they say */}
+          <div className="flex items-center gap-1">
+            <div className="relative shrink-0 self-end">
+              <div className="absolute inset-1 rounded-full bg-[#ffe1a8]" aria-hidden />
+              <Mascot className="relative h-16 w-16" />
+            </div>
+            <p
+              key={`say-${round}-${i}`}
+              aria-live="polite"
+              className={`tutor-pop relative flex-1 rounded-[24px] bg-white p-3 text-left text-xl font-semibold text-[#1b2540] ring-1 ring-black/5 ${SOFT_SHADOW}`}
+              data-testid="tutor-says"
+            >
+              {step.say}
+            </p>
+          </div>
+
+          {/* The picture for this step */}
+          <div
+            key={`scene-${round}-${i}`}
+            aria-hidden
+            className={`flex min-h-48 w-full items-center justify-center rounded-[28px] bg-white p-3 ring-1 ring-black/5 ${SOFT_SHADOW}`}
+            data-testid="tutor-scene"
           >
-            {step.say}
-          </p>
-        </div>
+            <ScenePicture scene={step.scene} headings={m.placeShort} language={language} />
+          </div>
 
-        {/* The picture for this step */}
-        <div
-          key={`scene-${round}-${i}`}
-          aria-hidden
-          className="flex min-h-48 w-full items-center justify-center rounded-2xl bg-zinc-50 p-3"
-          data-testid="tutor-scene"
-        >
-          <ScenePicture scene={step.scene} headings={m.placeShort} language={language} />
-        </div>
+          <div className="flex items-center gap-3">
+            <Buddy {...buddy} mood={last ? "happy" : (step.mood ?? "idle")} size="sm" />
+            <div className="flex flex-1 flex-col gap-1.5">
+              <p
+                className="text-right text-base font-extrabold text-[#1b2540]"
+                data-testid="tutor-step"
+              >
+                {ui.stepOf(i + 1, steps.length)}
+              </p>
+              <div className="flex h-3 gap-1" aria-hidden>
+                {steps.map((_, k) => (
+                  <span
+                    key={k}
+                    className={`flex-1 rounded-full ${k <= i ? "bg-brand-teal" : "bg-[#e6e0d2]"}`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
 
-        <div className="flex items-center justify-between">
-          <Buddy {...buddy} mood={last ? "happy" : (step.mood ?? "idle")} size="sm" />
-          <p className="text-lg text-zinc-600" data-testid="tutor-step">
-            {ui.stepOf(i + 1, steps.length)}
-          </p>
-        </div>
-        <div className="flex gap-1" aria-hidden>
-          {steps.map((_, k) => (
-            <span
-              key={k}
-              className={`h-2 flex-1 rounded-full ${k <= i ? "bg-blue-600" : "bg-zinc-200"}`}
-            />
-          ))}
-        </div>
-
-        <div className="mt-auto flex gap-2">
-          {last ? (
-            <>
-              <button
-                type="button"
-                onClick={() => {
-                  setI(0);
-                  setRound((r) => r + 1);
-                }}
-                className={`${button} border-4 border-zinc-300`}
-              >
-                {ui.again}
-              </button>
-              <button
-                ref={nextRef}
-                type="button"
-                onClick={onClose}
-                className={`${button} bg-green-600 text-white`}
-              >
-                {ui.done}
-              </button>
-            </>
-          ) : (
-            <>
-              <button
-                type="button"
-                onClick={() => setI((n) => Math.max(0, n - 1))}
-                disabled={i === 0}
-                className={`${button} border-4 border-zinc-300 disabled:opacity-40`}
-              >
-                {ui.back}
-              </button>
-              <button
-                ref={nextRef}
-                type="button"
-                onClick={() => setI((n) => n + 1)}
-                className={`${button} bg-blue-700 text-white`}
-              >
-                {ui.next} ▶
-              </button>
-            </>
-          )}
+          <div className="mt-auto grid grid-cols-2 gap-3">
+            {last ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setI(0);
+                    setRound((r) => r + 1);
+                  }}
+                  className={BTN_QUIET}
+                >
+                  {ui.again}
+                </button>
+                <button ref={nextRef} type="button" onClick={onClose} className={BTN_DONE}>
+                  {ui.done}
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setI((n) => Math.max(0, n - 1))}
+                  disabled={i === 0}
+                  className={BTN_QUIET}
+                >
+                  {ui.back}
+                </button>
+                <button
+                  ref={nextRef}
+                  type="button"
+                  onClick={() => setI((n) => n + 1)}
+                  className={BTN_PRIMARY}
+                >
+                  {ui.next} <ArrowRight className="h-6 w-6" />
+                </button>
+              </>
+            )}
+          </div>
         </div>
       </div>
     </div>

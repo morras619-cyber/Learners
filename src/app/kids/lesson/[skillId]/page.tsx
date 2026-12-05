@@ -9,6 +9,9 @@ import { lessonFor } from "@/diagnosis/checkup";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { KidsPage } from "../../KidsPage";
 import { LessonSteps } from "./LessonSteps";
+import { ActivityHeader } from "@/components/kids/ui";
+import { learnerOptions, topicForLearner } from "@/curriculum/browse";
+import { messagesFor } from "@/i18n";
 
 export const metadata: Metadata = { title: "Lesson - Learners" };
 
@@ -25,14 +28,26 @@ async function Lesson({
   const way = (await searchParams).way === "2" ? 2 : 1;
   const lesson = await lessonFor(getDb(), learner, skillId, getConfig().allowDraftContent, way);
   if (!lesson) notFound();
+  const { allowDraftContent } = getConfig();
+  const topic = await topicForLearner(
+    getDb(),
+    lesson.topicId,
+    learnerOptions(learner, allowDraftContent),
+  );
+  const m = messagesFor(learner.language);
   return (
     <div lang={htmlLang(learner.language)} className="contents">
+      <ActivityHeader
+        subject={topic?.subject.name}
+        subjectCode={topic?.subject.code}
+        closeHref={`/kids/topics/${lesson.topicId}`}
+        closeLabel={m.dx.ui.backToTopic}
+      />
       {lesson.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
       <div lang={lesson.english ? "en" : undefined} className="contents">
         <LessonSteps
           skillId={lesson.skillId}
           title={lesson.title}
-          backHref={`/kids/topics/${lesson.topicId}`}
           steps={lesson.steps}
           language={lesson.english ? "en" : learner.language}
         />
@@ -43,7 +58,7 @@ async function Lesson({
 
 export default function LessonPage({ params, searchParams }: PageProps<"/kids/lesson/[skillId]">) {
   return (
-    <KidsPage>
+    <KidsPage compact>
       <Suspense fallback={<p className="text-xl">Loading...</p>}>
         <Lesson params={params} searchParams={searchParams} />
       </Suspense>

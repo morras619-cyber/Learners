@@ -59,8 +59,9 @@ Colours are Tailwind tokens in `src/app/globals.css` (`bg-brand-cream`, `text-br
 ## The premium pass (after the founder's examples)
 
 - **Own icon set** (`src/components/kids/icons.tsx`): every subject, step and control has a
-  drawn icon in one style. No emoji on the redesigned screens (the dress-up hats still use
-  emoji until we have artwork).
+  drawn icon in one style. Emoji remain only where they are the content itself until we have
+  artwork: the animal avatars, the dress-up hats and the counting pictures in questions
+  (apples, balls).
 - **Teal for the main action**, green only for "Check answer". Soft, layered shadows instead of
   thick borders. One corner size family (20-28px).
 - **Home:** logo, XP, the child's animal; greeting; XP card with the next dress-up item; one
@@ -68,8 +69,12 @@ Colours are Tailwind tokens in `src/app/globals.css` (`bg-brand-cream`, `text-br
 - **Questions:** teal top band (logo, subject, close), grade + one segment per question + XP,
   the helper (check-up) or the child's animal (practice) "asking" the question in a speech
   bubble, hint pill, big white answer keys, "Your answers are saved as you go".
+- **Every child screen** now uses this look: start, PIN, home, subject list, topic, lesson,
+  check-up and practice questions, "Show me how", the end card and dress-up. Screenshots:
+  `docs/screenshots/stage24-style-*.png`.
 - **Topic names** in ALL CAPITALS are shown in sentence case on child screens
-  (`displayTitle`); the stored curriculum wording is unchanged.
+  (`displayTitle`), including capital words inside mixed names ("WHOLE NUMBERS: Division"
+  shows as "Whole numbers: Division"); the stored curriculum wording is unchanged.
 
 Not copied from the examples, on purpose (see open questions 54-55):
 

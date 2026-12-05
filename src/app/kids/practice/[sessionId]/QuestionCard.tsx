@@ -275,7 +275,7 @@ export function QuestionCard(props: Props) {
               onClick={() => showOwn(feedback)}
               className={`flex min-h-14 items-center justify-center gap-2 rounded-[22px] bg-white text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/50 ${SOFT_SHADOW}`}
             >
-              <span aria-hidden>🧑🏾‍🏫</span>{" "}
+              <BulbIcon className="h-7 w-7" />{" "}
               {feedback.correct ? m.tutorUi.smartWay : m.tutorUi.showAgain}
             </button>
           )}

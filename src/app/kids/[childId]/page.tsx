@@ -11,6 +11,7 @@ import { KidsPage } from "../KidsPage";
 import { PinPad } from "./PinPad";
 import { htmlLang } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
+import { Logo } from "@/components/kids/icons";
 
 export const metadata: Metadata = { title: "Type your PIN - Learners" };
 
@@ -22,14 +23,15 @@ async function PinScreen({ params }: { params: Promise<{ childId: string }> }) {
   const t = messagesFor(child.language).kids;
   return (
     <div lang={htmlLang(child.language)} className="contents">
+      <Logo />
       <span
-        className="border-brand-mint flex h-32 w-32 items-center justify-center rounded-full border-b-[6px] bg-white text-7xl shadow-md"
+        className="flex h-32 w-32 items-center justify-center rounded-full bg-[#e3f6f3] text-7xl shadow-[0_14px_30px_-14px_rgba(16,91,86,0.5)] ring-8 ring-white"
         aria-hidden
       >
         {avatarFor(child.avatarKey).emoji}
       </span>
-      <h1 className="text-3xl font-extrabold">{t.hi(child.nickname)}</h1>
-      <p className="text-xl">{t.typePin}</p>
+      <h1 className="text-brand-teal text-4xl font-black">{t.hi(child.nickname)}</h1>
+      <p className="text-xl font-bold text-zinc-600">{t.typePin}</p>
       <PinPad action={pinLoginAction.bind(null, child.id)} language={child.language} />
       <Link
         href="/kids"

@@ -3,6 +3,7 @@
 import { startTransition, useActionState, useState } from "react";
 import type { PinState } from "../actions";
 import { messagesFor } from "@/i18n";
+import { Backspace } from "@/components/kids/icons";
 
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "back", "0"] as const;
 
@@ -51,13 +52,11 @@ export function PinPad({
             onClick={() => press(k)}
             disabled={pending || (state?.locked ?? false)}
             aria-label={k === "back" ? t.deleteKey : k}
-            className={`min-h-16 rounded-3xl border-2 border-b-[6px] text-3xl font-extrabold transition active:translate-y-1 active:border-b-2 disabled:opacity-50 ${
-              k === "back"
-                ? "border-zinc-300 bg-zinc-100"
-                : "border-blue-300 bg-white text-blue-950"
+            className={`flex min-h-16 items-center justify-center rounded-[20px] text-3xl font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-1 ring-[#d9d4ec] transition active:translate-y-0.5 active:shadow-[0_1px_0_#d9d4ec] disabled:opacity-50 ${
+              k === "back" ? "bg-[#f3f1fb]" : "bg-white"
             } ${k === "0" ? "col-start-2" : ""}`}
           >
-            {k === "back" ? "⌫" : k}
+            {k === "back" ? <Backspace className="h-8 w-8" /> : k}
           </button>
         ))}
       </div>

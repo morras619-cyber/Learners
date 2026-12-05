@@ -460,8 +460,3 @@ export function FractionText({ text }: { text: string }) {
   if (last < text.length) out.push(text.slice(last));
   return <>{out}</>;
 }
-
-/** "Learners" with the logo, on the screens before a child is chosen. */
-export function BrandHeader() {
-  return <Logo className="scale-125 py-2" />;
-}
