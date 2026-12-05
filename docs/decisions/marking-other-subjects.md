@@ -1,16 +1,21 @@
 # Decision: how answers are marked in subjects other than maths
 
-**Status: partly decided by the founder (5 December 2026). The rest is open (open questions 56
-and 57).**
+**Status: decided by the founder (5 December 2026). Plan: `docs/specs/stage-25-questions-for-every-subject.md`.**
 
 ## Decided
 
 1. **No AI marking.** Children's answers are never sent to an AI service to be marked. Answers
    are marked by our own code against an answer key a teacher has approved, as maths is today.
-2. **Order of work:** finish the Grade 6 fractions learning loop (Stage 24c to 24g) first, on
-   the shared marking code, before other subjects get questions.
+2. **Order of work:** finish the Grade 6 fractions learning loop first (done, Stage 24c-24f; the
+   teacher review, 24g, is not needed for now). Then questions for every other subject and
+   grade; the full learning loop for more maths topics after that.
+3. **Children answer by tapping**, plus one typed word for spelling in language subjects. No typed
+   sentences.
+4. **Claude drafts the non-maths questions** and answer keys from the CAPS/ATP objectives, marked
+   draft, with no teacher review for now.
+5. **English and Afrikaans together** for every question.
 
-## Proposed, not yet decided
+## How (as proposed, now the plan)
 
 - **Tap-based answers for children** in every subject: choose one, "choose all that apply",
   "choose the best explanation" (the wrong options are the known mix-ups), put in order,
