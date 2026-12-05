@@ -1,6 +1,6 @@
 # Stage 25 onwards: questions for every subject and grade
 
-**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11).**
+**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12).**
 
 ## 1. What the founder decided (5 December 2026)
 
@@ -299,3 +299,56 @@ Grade 4, 26c Grade 5, 26d Grade 7 Natural Sciences, 26e Grade 7 Technology.
    "Moon Rover" and "Mars Rover" we chose the plain **maanvoertuig** and **Marsvoertuig**,
    because we could not confirm the word the Afrikaans ATP or textbooks use. A first-language
    Afrikaans teacher should confirm these.
+
+## 12. 26b as built: Grade 4 Natural Sciences and Technology, Terms 1-4
+
+- **180 questions for 60 of the 61 Grade 4 objectives, 3 each**, in English and Afrikaans.
+  New file: `data/questions/nst/grade4.json`. Review sheet: `docs/review/questions/nst-grade4.md`.
+  - Term 1, Life and living (living and non-living things, plant and animal structure, what
+    plants need to grow, habitats, animal shelters): 51 questions, 17 objectives.
+  - Term 2, Matter and materials (solids, liquids and gases, changes of state, the water
+    cycle, raw materials, properties, strengthening paper, struts and frames, traditional
+    homes): 30 questions, 10 objectives.
+  - Term 3, Energy and change (energy for life, input and output energy, musical
+    instruments, vibrations, volume and pitch, noise pollution): 48 questions, 16 objectives.
+  - Term 4, Planet Earth and beyond (the Earth, the Sun, the orbit, the Moon and its phases,
+    rockets): 51 questions, 17 objectives, plus one classroom only.
+- **One objective is "classroom only": NST-G4-T4-04-03, Moon stories.** The ATP asks for
+  cultural stories about the Moon. They differ by culture and family, and we should not
+  write our own versions and test children on them.
+- Sentences are shorter and simpler than in Grade 6. Every topic uses at least three formats.
+  25 mix-up codes, each explained for parents in both languages.
+- The coverage list now includes Grade 4 Terms 1-4. No code changes in 26b.
+
+**Flagged for the founder**
+
+1. **Two ATP numbers that differ between grades.** The Grade 4 ATP says the Moon's phases
+   repeat every **29½ days**. The Grade 6 ATP says the Moon takes **about 28 days** to go
+   around the Earth. Both are right, because they measure different things, but a child who
+   meets both may be confused. Each grade's questions use that grade's own number. A teacher
+   may want one sentence explaining the difference.
+2. **Moon stories (NST-G4-T4-04-03) are classroom only** (see above). Please confirm, or tell
+   us which stories to use if you want questions on them.
+3. **Examples not in the ATP text.** These were added as everyday examples:
+   - animals and their habitats (a dolphin in the sea, a zebra in grassland, a monkey in a
+     forest, a crocodile in a river);
+   - body coverings (feathers, scales, wool);
+   - instruments (flute, drum, guitar, marimba);
+   - machines and their input and output energy (bicycle, car, television, heater, radio,
+     fan, lamp, torch);
+   - kinds of noise pollution;
+   - that clouds form when water vapour condenses;
+   - that sound cannot travel through empty space;
+   - that a rocket moves the opposite way to its gases;
+   - that South Africa is on the continent of Africa.
+4. **Traditional homes.** The names and spellings come from the ATP: Zulu uguqa, Xhosa
+   rontabile, Nama matjieshuis. We did not use "ungqu-phantsi", because we could not check
+   its spelling. Someone who knows these homes should read the questions about them.
+5. **Afrikaans terms** follow common school use:
+   - the seven life processes: voeding, groei, voortplanting, asemhaling, uitskeiding,
+     waarneming, beweging;
+   - other terms: steggies, ontkieming, stutte, dakkappe, toonhoogte, geraasbesoedeling,
+     gehoorapparate, vuurpyl, uitlaatgasse, dryf.
+
+   "Fabrics" appears as "materiale (stof)", which is clumsy. A first-language Afrikaans
+   teacher should read them.

@@ -1,0 +1,4885 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "NST",
+  "grade": 4,
+  "note": "Grade 4 Natural Sciences and Technology, Terms 1-4: 3 questions per objective (Stage 26b). Written by Claude from the objectives' own words. Draft, not teacher-reviewed.",
+  "mixUps": {
+    "MOVING_MEANS_ALIVE": {
+      "en": "Thinks anything that moves (a car, the wind) must be alive.",
+      "af": "Dink enigiets wat beweeg ('n motor, die wind) moet lewend wees."
+    },
+    "STILL_MEANS_NOT_ALIVE": {
+      "en": "Thinks things that look still, like a plant or a dry seed, are not living.",
+      "af": "Dink dinge wat stil lyk, soos 'n plant of 'n droë saad, is nie lewend nie."
+    },
+    "DEAD_AND_NEVER_ALIVE_SAME": {
+      "en": "Does not tell apart things that were once alive (dead wood) and things that were never alive (a stone).",
+      "af": "Onderskei nie tussen dinge wat eens gelewe het (dooie hout) en dinge wat nooit gelewe het nie ('n klip)."
+    },
+    "MIXES_UP_PLANT_PARTS": {
+      "en": "Mixes up the parts of a plant (roots, stem, leaves, flowers, fruits, seeds).",
+      "af": "Verwar die dele van 'n plant (wortels, stam, blare, blomme, vrugte, sade)."
+    },
+    "PLANTS_NEED_ONLY_WATER": {
+      "en": "Thinks plants need only water to grow, and forgets light and air.",
+      "af": "Dink plante het net water nodig om te groei, en vergeet van lig en lug."
+    },
+    "SEEDS_NEED_LIGHT_TO_START": {
+      "en": "Thinks a seed needs light to start growing (it needs water and warmth).",
+      "af": "Dink 'n saad het lig nodig om te begin groei (dit het water en warmte nodig)."
+    },
+    "HABITAT_IS_ONLY_A_HOME": {
+      "en": "Thinks a habitat is only a place to sleep, not also where an animal finds food and water.",
+      "af": "Dink 'n habitat is net 'n slaapplek, nie ook waar 'n dier kos en water kry nie."
+    },
+    "GASES_ARE_NOT_MATERIALS": {
+      "en": "Thinks gases such as air are not materials (nothing is there).",
+      "af": "Dink gasse soos lug is nie materiale nie (daar is niks)."
+    },
+    "MIXES_UP_STATES_OF_MATTER": {
+      "en": "Mixes up the properties of solids, liquids and gases.",
+      "af": "Verwar die eienskappe van vaste stowwe, vloeistowwe en gasse."
+    },
+    "MIXES_UP_HEATING_AND_COOLING": {
+      "en": "Mixes up which changes need heating (melting, evaporating) and which need cooling (condensing, freezing).",
+      "af": "Verwar watter veranderinge verhitting (smelt, verdamp) en watter afkoeling (kondenseer, vries) nodig het."
+    },
+    "MIXES_UP_RAW_MATERIALS": {
+      "en": "Mixes up which raw material is used to make which material.",
+      "af": "Verwar watter grondstof gebruik word om watter materiaal te maak."
+    },
+    "SQUARES_ARE_STRONGEST": {
+      "en": "Thinks squares make a frame stronger than triangles do.",
+      "af": "Dink vierkante maak 'n raam sterker as driehoeke."
+    },
+    "FOOD_ENERGY_NOT_FROM_SUN": {
+      "en": "Does not link the energy in food back to the Sun.",
+      "af": "Verbind nie die energie in kos met die Son nie."
+    },
+    "ENERGY_CHAIN_BACKWARDS": {
+      "en": "Puts an energy chain the other way round (energy flows from the Sun to plants to animals).",
+      "af": "Sit 'n energieketting andersom (energie vloei van die Son na plante na diere)."
+    },
+    "MIXES_UP_INPUT_AND_OUTPUT": {
+      "en": "Mixes up the input energy a machine needs and the output energy it gives.",
+      "af": "Verwar die insetenergie wat 'n masjien nodig het en die uitsetenergie wat dit gee."
+    },
+    "MIXES_UP_VOLUME_AND_PITCH": {
+      "en": "Mixes up loud and soft (volume) with high and low (pitch).",
+      "af": "Verwar hard en sag (volume) met hoog en laag (toonhoogte)."
+    },
+    "SOUND_ONLY_IN_AIR": {
+      "en": "Thinks sound can only travel through air.",
+      "af": "Dink klank kan net deur lug beweeg."
+    },
+    "EARTH_IS_FLAT": {
+      "en": "Thinks the Earth is flat rather than round like a ball.",
+      "af": "Dink die Aarde is plat eerder as rond soos 'n bal."
+    },
+    "MOSTLY_LAND": {
+      "en": "Thinks most of the Earth's surface is land, not water.",
+      "af": "Dink die grootste deel van die Aarde se oppervlak is land, nie water nie."
+    },
+    "SUN_IS_NOT_A_STAR": {
+      "en": "Does not know that the Sun is a star.",
+      "af": "Weet nie dat die Son 'n ster is nie."
+    },
+    "SUN_IS_SMALL": {
+      "en": "Thinks the Sun is small because it looks small in the sky.",
+      "af": "Dink die Son is klein omdat dit klein lyk in die lug."
+    },
+    "EARTH_AT_THE_CENTRE": {
+      "en": "Thinks the Earth, not the Sun, is at the centre of the solar system.",
+      "af": "Dink die Aarde, nie die Son nie, is in die middel van die sonnestelsel."
+    },
+    "MOON_MAKES_ITS_OWN_LIGHT": {
+      "en": "Thinks the Moon gives out its own light, rather than sunlight shining on it.",
+      "af": "Dink die Maan gee sy eie lig af, eerder as dat sonlig daarop skyn."
+    },
+    "MOON_CHANGES_SHAPE": {
+      "en": "Thinks the Moon itself changes shape, rather than us seeing a different sunlit part.",
+      "af": "Dink die Maan self verander van vorm, eerder as dat ons 'n ander sonverligte deel sien."
+    },
+    "ROCKET_PUSHES_ON_AIR": {
+      "en": "Thinks a rocket moves by pushing on the air or the ground, not by pushing gases out of its back.",
+      "af": "Dink 'n vuurpyl beweeg deur teen die lug of die grond te druk, nie deur gasse by sy agterkant uit te stoot nie."
+    }
+  },
+  "questions": [
+    {
+      "id": "NST-G4-T1-01-01-Q1",
+      "objective": "NST-G4-T1-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "There are many different kinds of living things.",
+        "hint": "Think of plants, animals and people.",
+        "why": "True: there are many different kinds of living things, like trees, insects, birds and people."
+      },
+      "af": {
+        "prompt": "Daar is baie verskillende soorte lewende dinge.",
+        "hint": "Dink aan plante, diere en mense.",
+        "why": "Waar: daar is baie verskillende soorte lewende dinge, soos bome, insekte, voëls en mense."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NST-G4-T1-01-01-Q2",
+      "objective": "NST-G4-T1-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are living things? Tap all of them.",
+        "options": {
+          "a": "a tree",
+          "b": "a frog",
+          "c": "a mushroom",
+          "d": "a rock"
+        },
+        "hint": "Living things feed, grow and have young.",
+        "why": "A tree, a frog and a mushroom are living things. A rock is not living."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is lewende dinge? Tik almal.",
+        "options": {
+          "a": "'n boom",
+          "b": "'n padda",
+          "c": "'n sampioen",
+          "d": "'n rots"
+        },
+        "hint": "Lewende dinge voed, groei en kry kleintjies.",
+        "why": "'n Boom, 'n padda en 'n sampioen is lewende dinge. 'n Rots lewe nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T1-01-01-Q3",
+      "objective": "NST-G4-T1-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which of these is a living thing?",
+        "options": {
+          "a": "a beetle",
+          "b": "a car",
+          "c": "a cloud"
+        },
+        "hint": "It grows and needs food.",
+        "why": "A beetle is a living thing: it feeds, grows and moves."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is 'n lewende ding?",
+        "options": {
+          "a": "'n kewer",
+          "b": "'n motor",
+          "c": "'n wolk"
+        },
+        "hint": "Dit groei en het kos nodig.",
+        "why": "'n Kewer is 'n lewende ding: dit voed, groei en beweeg."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MOVING_MEANS_ALIVE",
+        "c": "MOVING_MEANS_ALIVE"
+      }
+    },
+    {
+      "id": "NST-G4-T1-01-02-Q1",
+      "objective": "NST-G4-T1-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are life processes? Tap all of them.",
+        "options": {
+          "a": "feeding",
+          "b": "growing",
+          "c": "breathing",
+          "d": "shining"
+        },
+        "hint": "There are seven: feeding, growing, reproducing, breathing, excreting, sensing, moving.",
+        "why": "Feeding, growing and breathing are life processes. Shining is not."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is lewensprosesse? Tik almal.",
+        "options": {
+          "a": "voeding",
+          "b": "groei",
+          "c": "asemhaling",
+          "d": "skyn"
+        },
+        "hint": "Daar is sewe: voeding, groei, voortplanting, asemhaling, uitskeiding, waarneming, beweging.",
+        "why": "Voeding, groei en asemhaling is lewensprosesse. Skyn is nie een nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T1-01-02-Q2",
+      "objective": "NST-G4-T1-01-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Living plants and animals can carry out all ___ life processes.",
+        "options": {
+          "a": "seven",
+          "b": "three",
+          "c": "ten"
+        },
+        "hint": "Count: feeding, growing, reproducing, breathing, excreting, sensing, moving.",
+        "why": "There are seven life processes."
+      },
+      "af": {
+        "prompt": "Lewende plante en diere kan al ___ lewensprosesse uitvoer.",
+        "options": {
+          "a": "sewe",
+          "b": "drie",
+          "c": "tien"
+        },
+        "hint": "Tel: voeding, groei, voortplanting, asemhaling, uitskeiding, waarneming, beweging.",
+        "why": "Daar is sewe lewensprosesse."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T1-01-02-Q3",
+      "objective": "NST-G4-T1-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each life process to what it means.",
+        "options": {
+          "a": "reproducing",
+          "b": "excreting",
+          "c": "sensing"
+        },
+        "targets": {
+          "1": "having young",
+          "2": "getting rid of waste",
+          "3": "noticing things around you"
+        },
+        "hint": "Think of what your body does.",
+        "why": "Reproducing is having young, excreting is getting rid of waste, and sensing is noticing things around you."
+      },
+      "af": {
+        "prompt": "Pas elke lewensproses by wat dit beteken.",
+        "options": {
+          "a": "voortplanting",
+          "b": "uitskeiding",
+          "c": "waarneming"
+        },
+        "targets": {
+          "1": "kleintjies kry",
+          "2": "van afval ontslae raak",
+          "3": "dinge om jou raaksien"
+        },
+        "hint": "Dink aan wat jou liggaam doen.",
+        "why": "Voortplanting is om kleintjies te kry, uitskeiding is om van afval ontslae te raak, en waarneming is om dinge om jou raak te sien."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G4-T1-01-03-Q1",
+      "objective": "NST-G4-T1-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "A dried bean is not living and can never grow.",
+        "hint": "What happens if you plant it in wet soil?",
+        "why": "False: a dried bean looks not living, but it grows when it gets the right conditions."
+      },
+      "af": {
+        "prompt": "'n Gedroogde boontjie lewe nie en kan nooit groei nie.",
+        "hint": "Wat gebeur as jy dit in nat grond plant?",
+        "why": "Onwaar: 'n gedroogde boontjie lyk nie lewend nie, maar dit groei as dit die regte toestande kry."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "STILL_MEANS_NOT_ALIVE"
+      }
+    },
+    {
+      "id": "NST-G4-T1-01-03-Q2",
+      "objective": "NST-G4-T1-01-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these look not living, but carry on living in the right conditions? Tap all of them.",
+        "options": {
+          "a": "dried beans",
+          "b": "dried yeast",
+          "c": "a fertilised bird egg",
+          "d": "a plastic bead"
+        },
+        "hint": "Think of things that can wake up.",
+        "why": "Dried beans, dried yeast and a fertilised bird egg can carry on living. A plastic bead cannot."
+      },
+      "af": {
+        "prompt": "Watter van hierdie lyk nie lewend nie, maar lewe verder in die regte toestande? Tik almal.",
+        "options": {
+          "a": "gedroogde boontjies",
+          "b": "droë gis",
+          "c": "'n bevrugte voëleier",
+          "d": "'n plastiekkraal"
+        },
+        "hint": "Dink aan dinge wat kan wakker word.",
+        "why": "Gedroogde boontjies, droë gis en 'n bevrugte voëleier kan verder lewe. 'n Plastiekkraal kan nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T1-01-03-Q3",
+      "objective": "NST-G4-T1-01-03",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Dried yeast looks like dust. Why do we say it is still living?",
+        "options": {
+          "a": "In the right conditions it becomes active and grows.",
+          "b": "It moves around in the packet.",
+          "c": "Everything that looks like dust is living."
+        },
+        "hint": "What happens when you add warm water and sugar?",
+        "why": "Given the right conditions, like warm water and sugar, the yeast becomes active and grows."
+      },
+      "af": {
+        "prompt": "Droë gis lyk soos stof. Hoekom sê ons dit lewe nog?",
+        "options": {
+          "a": "In die regte toestande word dit aktief en groei dit.",
+          "b": "Dit beweeg in die pakkie rond.",
+          "c": "Alles wat soos stof lyk, lewe."
+        },
+        "hint": "Wat gebeur as jy warm water en suiker byvoeg?",
+        "why": "In die regte toestande, soos warm water en suiker, word die gis aktief en groei dit."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MOVING_MEANS_ALIVE",
+        "c": "STILL_MEANS_NOT_ALIVE"
+      }
+    },
+    {
+      "id": "NST-G4-T1-01-04-Q1",
+      "objective": "NST-G4-T1-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Non-living things cannot carry out all seven life processes.",
+        "hint": "Can a stone feed or grow?",
+        "why": "True: non-living things cannot carry out all seven life processes."
+      },
+      "af": {
+        "prompt": "Nie-lewende dinge kan nie al sewe lewensprosesse uitvoer nie.",
+        "hint": "Kan 'n klip voed of groei?",
+        "why": "Waar: nie-lewende dinge kan nie al sewe lewensprosesse uitvoer nie."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NST-G4-T1-01-04-Q2",
+      "objective": "NST-G4-T1-01-04",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "A toy car can move. Why is it not a living thing?",
+        "options": {
+          "a": "It cannot carry out all seven life processes.",
+          "b": "It is living, because it moves.",
+          "c": "It is too small to be living."
+        },
+        "hint": "Can it feed, grow or have young?",
+        "why": "A toy car can move, but it cannot feed, grow, breathe or reproduce, so it is not living."
+      },
+      "af": {
+        "prompt": "'n Speelgoedmotor kan beweeg. Hoekom is dit nie 'n lewende ding nie?",
+        "options": {
+          "a": "Dit kan nie al sewe lewensprosesse uitvoer nie.",
+          "b": "Dit lewe, omdat dit beweeg.",
+          "c": "Dit is te klein om te lewe."
+        },
+        "hint": "Kan dit voed, groei of kleintjies kry?",
+        "why": "'n Speelgoedmotor kan beweeg, maar dit kan nie voed, groei, asemhaal of voortplant nie, so dit lewe nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MOVING_MEANS_ALIVE",
+        "c": "MOVING_MEANS_ALIVE"
+      }
+    },
+    {
+      "id": "NST-G4-T1-01-04-Q3",
+      "objective": "NST-G4-T1-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which of these is a non-living thing?",
+        "options": {
+          "a": "a stone",
+          "b": "a cat",
+          "c": "a tree"
+        },
+        "hint": "It cannot feed or grow.",
+        "why": "A stone cannot carry out the life processes, so it is non-living."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is 'n nie-lewende ding?",
+        "options": {
+          "a": "'n klip",
+          "b": "'n kat",
+          "c": "'n boom"
+        },
+        "hint": "Dit kan nie voed of groei nie.",
+        "why": "'n Klip kan nie die lewensprosesse uitvoer nie, so dit is nie-lewend."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "STILL_MEANS_NOT_ALIVE"
+      }
+    },
+    {
+      "id": "NST-G4-T1-01-05-Q1",
+      "objective": "NST-G4-T1-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which of these was once living but is now dead?",
+        "options": {
+          "a": "a dry leaf",
+          "b": "a glass bottle",
+          "c": "a stone"
+        },
+        "hint": "It came from a tree.",
+        "why": "A dry leaf was part of a living tree and is now dead."
+      },
+      "af": {
+        "prompt": "Watter van hierdie het eens gelewe maar is nou dood?",
+        "options": {
+          "a": "'n droë blaar",
+          "b": "'n glasbottel",
+          "c": "'n klip"
+        },
+        "hint": "Dit kom van 'n boom.",
+        "why": "'n Droë blaar was deel van 'n lewende boom en is nou dood."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DEAD_AND_NEVER_ALIVE_SAME",
+        "c": "DEAD_AND_NEVER_ALIVE_SAME"
+      }
+    },
+    {
+      "id": "NST-G4-T1-01-05-Q2",
+      "objective": "NST-G4-T1-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "Dead wood was once living.",
+        "hint": "Where does wood come from?",
+        "why": "True: dead wood comes from a tree that was living."
+      },
+      "af": {
+        "prompt": "Dooie hout het eens gelewe.",
+        "hint": "Waar kom hout vandaan?",
+        "why": "Waar: dooie hout kom van 'n boom wat gelewe het."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "DEAD_AND_NEVER_ALIVE_SAME"
+      }
+    },
+    {
+      "id": "NST-G4-T1-01-05-Q3",
+      "objective": "NST-G4-T1-01-05",
+      "format": "match",
+      "en": {
+        "prompt": "Match each thing to its group.",
+        "options": {
+          "a": "a bird",
+          "b": "dead wood",
+          "c": "a metal spoon"
+        },
+        "targets": {
+          "1": "living",
+          "2": "was living, now dead",
+          "3": "never living"
+        },
+        "hint": "Was it ever alive?",
+        "why": "A bird is living. Dead wood was living and is now dead. A metal spoon was never living."
+      },
+      "af": {
+        "prompt": "Pas elke ding by sy groep.",
+        "options": {
+          "a": "'n voël",
+          "b": "dooie hout",
+          "c": "'n metaallepel"
+        },
+        "targets": {
+          "1": "lewend",
+          "2": "het gelewe, nou dood",
+          "3": "nooit gelewe nie"
+        },
+        "hint": "Het dit ooit gelewe?",
+        "why": "'n Voël lewe. Dooie hout het gelewe en is nou dood. 'n Metaallepel het nooit gelewe nie."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G4-T1-02-01-Q1",
+      "objective": "NST-G4-T1-02-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each plant part to what it is.",
+        "options": {
+          "a": "roots",
+          "b": "stem",
+          "c": "seeds"
+        },
+        "targets": {
+          "1": "grow in the soil",
+          "2": "holds the plant up",
+          "3": "can grow into new plants"
+        },
+        "hint": "Start from the ground up.",
+        "why": "Roots grow in the soil, the stem holds the plant up, and seeds can grow into new plants."
+      },
+      "af": {
+        "prompt": "Pas elke plantdeel by wat dit is.",
+        "options": {
+          "a": "wortels",
+          "b": "stam",
+          "c": "sade"
+        },
+        "targets": {
+          "1": "groei in die grond",
+          "2": "hou die plant regop",
+          "3": "kan nuwe plante word"
+        },
+        "hint": "Begin van die grond af boontoe.",
+        "why": "Wortels groei in die grond, die stam hou die plant regop, en sade kan nuwe plante word."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G4-T1-02-01-Q2",
+      "objective": "NST-G4-T1-02-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are parts of a plant? Tap all of them.",
+        "options": {
+          "a": "roots",
+          "b": "leaves",
+          "c": "flowers",
+          "d": "a tail"
+        },
+        "hint": "Roots, stems, leaves, flowers, fruits, seeds.",
+        "why": "Roots, leaves and flowers are plant parts. A tail is an animal part."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is dele van 'n plant? Tik almal.",
+        "options": {
+          "a": "wortels",
+          "b": "blare",
+          "c": "blomme",
+          "d": "'n stert"
+        },
+        "hint": "Wortels, stamme, blare, blomme, vrugte, sade.",
+        "why": "Wortels, blare en blomme is plantdele. 'n Stert is 'n dierdeel."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T1-02-01-Q3",
+      "objective": "NST-G4-T1-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which part of a plant grows under the ground?",
+        "options": {
+          "a": "the roots",
+          "b": "the flowers",
+          "c": "the leaves"
+        },
+        "hint": "It takes in water from the soil.",
+        "why": "The roots grow under the ground."
+      },
+      "af": {
+        "prompt": "Watter deel van 'n plant groei onder die grond?",
+        "options": {
+          "a": "die wortels",
+          "b": "die blomme",
+          "c": "die blare"
+        },
+        "hint": "Dit neem water uit die grond op.",
+        "why": "Die wortels groei onder die grond."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_PLANT_PARTS",
+        "c": "MIXES_UP_PLANT_PARTS"
+      }
+    },
+    {
+      "id": "NST-G4-T1-02-02-Q1",
+      "objective": "NST-G4-T1-02-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "All plants have leaves of the same size and shape.",
+        "hint": "Compare a grass leaf and a pumpkin leaf.",
+        "why": "False: plants differ in the size, shape and colour of their parts."
+      },
+      "af": {
+        "prompt": "Alle plante het blare van dieselfde grootte en vorm.",
+        "hint": "Vergelyk 'n grasblaar en 'n pampoenblaar.",
+        "why": "Onwaar: plante verskil in die grootte, vorm en kleur van hul dele."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "NST-G4-T1-02-02-Q2",
+      "objective": "NST-G4-T1-02-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "In which ways can plants look different from each other? Tap all of them.",
+        "options": {
+          "a": "size",
+          "b": "shape",
+          "c": "colour",
+          "d": "fur"
+        },
+        "hint": "Look at a plant's parts.",
+        "why": "Plants can differ in the size, shape and colour of their roots, stems, leaves, flowers, fruits and seeds. They do not have fur."
+      },
+      "af": {
+        "prompt": "Op watter maniere kan plante van mekaar verskil? Tik almal.",
+        "options": {
+          "a": "grootte",
+          "b": "vorm",
+          "c": "kleur",
+          "d": "pels"
+        },
+        "hint": "Kyk na 'n plant se dele.",
+        "why": "Plante kan verskil in die grootte, vorm en kleur van hul wortels, stamme, blare, blomme, vrugte en sade. Hulle het nie pels nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T1-02-02-Q3",
+      "objective": "NST-G4-T1-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A thorn tree and a mealie plant both have stems. How do their stems differ?",
+        "options": {
+          "a": "They differ in size and shape.",
+          "b": "They are exactly the same.",
+          "c": "A mealie plant has no stem."
+        },
+        "hint": "Think of a trunk and a soft stalk.",
+        "why": "Plants differ in the size and shape of their parts: a tree's stem is thick and woody, a mealie's is thinner."
+      },
+      "af": {
+        "prompt": "'n Doringboom en 'n mielieplant het albei stamme. Hoe verskil hul stamme?",
+        "options": {
+          "a": "Hulle verskil in grootte en vorm.",
+          "b": "Hulle is presies dieselfde.",
+          "c": "'n Mielieplant het geen stam nie."
+        },
+        "hint": "Dink aan 'n boomstam en 'n sagte stingel.",
+        "why": "Plante verskil in die grootte en vorm van hul dele: 'n boom se stam is dik en houterig, 'n mielie s'n dunner."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "MIXES_UP_PLANT_PARTS"
+      }
+    },
+    {
+      "id": "NST-G4-T1-02-03-Q1",
+      "objective": "NST-G4-T1-02-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are parts of an animal's body? Tap all of them.",
+        "options": {
+          "a": "a head",
+          "b": "limbs",
+          "c": "a tail",
+          "d": "roots"
+        },
+        "hint": "Head, tail, body, limbs, sense organs.",
+        "why": "A head, limbs and a tail are animal parts. Roots belong to plants."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is dele van 'n dier se liggaam? Tik almal.",
+        "options": {
+          "a": "'n kop",
+          "b": "ledemate",
+          "c": "'n stert",
+          "d": "wortels"
+        },
+        "hint": "Kop, stert, lyf, ledemate, sintuie.",
+        "why": "'n Kop, ledemate en 'n stert is dierdele. Wortels behoort aan plante."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T1-02-03-Q2",
+      "objective": "NST-G4-T1-02-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each animal part to an example.",
+        "options": {
+          "a": "limbs",
+          "b": "sense organs",
+          "c": "tail"
+        },
+        "targets": {
+          "1": "a dog's legs",
+          "2": "a dog's eyes",
+          "3": "a dog's tail"
+        },
+        "hint": "Limbs are legs, arms, wings or fins.",
+        "why": "A dog's legs are limbs, its eyes are sense organs, and its tail is at the back of its body."
+      },
+      "af": {
+        "prompt": "Pas elke dierdeel by 'n voorbeeld.",
+        "options": {
+          "a": "ledemate",
+          "b": "sintuie",
+          "c": "stert"
+        },
+        "targets": {
+          "1": "'n hond se bene",
+          "2": "'n hond se oë",
+          "3": "'n hond se stert"
+        },
+        "hint": "Ledemate is bene, arms, vlerke of vinne.",
+        "why": "'n Hond se bene is ledemate, sy oë is sintuie, en sy stert is agter aan sy lyf."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G4-T1-02-03-Q3",
+      "objective": "NST-G4-T1-02-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Eyes, ears and a nose are ___ organs.",
+        "options": {
+          "a": "sense",
+          "b": "limb"
+        },
+        "hint": "They help an animal notice the world.",
+        "why": "Eyes, ears and noses are sense organs."
+      },
+      "af": {
+        "prompt": "Oë, ore en 'n neus is ___.",
+        "options": {
+          "a": "sintuie",
+          "b": "ledemate"
+        },
+        "hint": "Hulle help 'n dier om die wêreld raak te sien.",
+        "why": "Oë, ore en neuse is sintuie."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T1-02-04-Q1",
+      "objective": "NST-G4-T1-02-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "In which ways can animals look different from each other? Tap all of them.",
+        "options": {
+          "a": "size",
+          "b": "body covering",
+          "c": "sense organs",
+          "d": "petals"
+        },
+        "hint": "Think of a fish, a bird and an elephant.",
+        "why": "Animals differ in size, shape, body covering and sense organs. Animals do not have petals."
+      },
+      "af": {
+        "prompt": "Op watter maniere kan diere van mekaar verskil? Tik almal.",
+        "options": {
+          "a": "grootte",
+          "b": "liggaamsbedekking",
+          "c": "sintuie",
+          "d": "blomblare"
+        },
+        "hint": "Dink aan 'n vis, 'n voël en 'n olifant.",
+        "why": "Diere verskil in grootte, vorm, liggaamsbedekking en sintuie. Diere het nie blomblare nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T1-02-04-Q2",
+      "objective": "NST-G4-T1-02-04",
+      "format": "match",
+      "en": {
+        "prompt": "Match each animal to its body covering.",
+        "options": {
+          "a": "bird",
+          "b": "fish",
+          "c": "sheep"
+        },
+        "targets": {
+          "1": "feathers",
+          "2": "scales",
+          "3": "wool"
+        },
+        "hint": "What would you feel if you touched it?",
+        "why": "A bird has feathers, a fish has scales, and a sheep has wool."
+      },
+      "af": {
+        "prompt": "Pas elke dier by sy liggaamsbedekking.",
+        "options": {
+          "a": "voël",
+          "b": "vis",
+          "c": "skaap"
+        },
+        "targets": {
+          "1": "vere",
+          "2": "skubbe",
+          "3": "wol"
+        },
+        "hint": "Wat sal jy voel as jy daaraan raak?",
+        "why": "'n Voël het vere, 'n vis het skubbe, en 'n skaap het wol."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G4-T1-02-04-Q3",
+      "objective": "NST-G4-T1-02-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "All animals have the same body covering.",
+        "hint": "Compare a snake and a dog.",
+        "why": "False: body coverings differ, such as scales, feathers, fur and skin."
+      },
+      "af": {
+        "prompt": "Alle diere het dieselfde liggaamsbedekking.",
+        "hint": "Vergelyk 'n slang en 'n hond.",
+        "why": "Onwaar: liggaamsbedekkings verskil, soos skubbe, vere, pels en vel."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "NST-G4-T1-03-01-Q1",
+      "objective": "NST-G4-T1-03-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "What do plants need to grow? Tap all of them.",
+        "options": {
+          "a": "light",
+          "b": "water",
+          "c": "air",
+          "d": "sweets"
+        },
+        "hint": "There are three.",
+        "why": "Plants need light, water and air to grow. They do not need sweets."
+      },
+      "af": {
+        "prompt": "Wat het plante nodig om te groei? Tik almal.",
+        "options": {
+          "a": "lig",
+          "b": "water",
+          "c": "lug",
+          "d": "lekkers"
+        },
+        "hint": "Daar is drie.",
+        "why": "Plante het lig, water en lug nodig om te groei. Hulle het nie lekkers nodig nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T1-03-01-Q2",
+      "objective": "NST-G4-T1-03-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A plant kept in a dark cupboard will grow well if it gets water.",
+        "hint": "What else does a plant need?",
+        "why": "False: plants need light, water and air to grow. In the dark it gets no light."
+      },
+      "af": {
+        "prompt": "'n Plant in 'n donker kas sal goed groei as dit water kry.",
+        "hint": "Wat anders het 'n plant nodig?",
+        "why": "Onwaar: plante het lig, water en lug nodig om te groei. In die donker kry dit geen lig nie."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "PLANTS_NEED_ONLY_WATER"
+      }
+    },
+    {
+      "id": "NST-G4-T1-03-01-Q3",
+      "objective": "NST-G4-T1-03-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Two plants get the same water. One is on a sunny windowsill and one is in a dark box. Which grows better, and why?",
+        "options": {
+          "a": "The one on the windowsill, because plants need light.",
+          "b": "They grow the same, because water is all a plant needs.",
+          "c": "The one in the box, because plants grow best in the dark."
+        },
+        "hint": "Think of the three things plants need.",
+        "why": "The plant on the windowsill grows better, because plants need light as well as water and air."
+      },
+      "af": {
+        "prompt": "Twee plante kry dieselfde water. Een is op 'n sonnige vensterbank en een in 'n donker boks. Watter groei beter, en hoekom?",
+        "options": {
+          "a": "Die een op die vensterbank, want plante het lig nodig.",
+          "b": "Hulle groei ewe veel, want water is al wat 'n plant nodig het.",
+          "c": "Die een in die boks, want plante groei die beste in die donker."
+        },
+        "hint": "Dink aan die drie dinge wat plante nodig het.",
+        "why": "Die plant op die vensterbank groei beter, want plante het lig sowel as water en lug nodig."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PLANTS_NEED_ONLY_WATER",
+        "c": "PLANTS_NEED_ONLY_WATER"
+      }
+    },
+    {
+      "id": "NST-G4-T1-03-02-Q1",
+      "objective": "NST-G4-T1-03-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "New plants can grow from which of these? Tap all of them.",
+        "options": {
+          "a": "seeds",
+          "b": "cuttings",
+          "c": "stones"
+        },
+        "hint": "There are two in the list.",
+        "why": "New plants can grow from seeds and from cuttings. They cannot grow from stones."
+      },
+      "af": {
+        "prompt": "Nuwe plante kan uit watter van hierdie groei? Tik almal.",
+        "options": {
+          "a": "sade",
+          "b": "steggies",
+          "c": "klippe"
+        },
+        "hint": "Daar is twee in die lys.",
+        "why": "Nuwe plante kan uit sade en steggies groei. Hulle kan nie uit klippe groei nie."
+      },
+      "answer": ["a", "b"]
+    },
+    {
+      "id": "NST-G4-T1-03-02-Q2",
+      "objective": "NST-G4-T1-03-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "A piece cut from a plant that can grow into a new plant is called a ___.",
+        "options": {
+          "a": "cutting",
+          "b": "seed"
+        },
+        "hint": "You cut it off.",
+        "why": "A cutting can grow into a new plant."
+      },
+      "af": {
+        "prompt": "'n Stuk wat van 'n plant afgesny is en 'n nuwe plant kan word, word 'n ___ genoem.",
+        "options": {
+          "a": "steggie",
+          "b": "saad"
+        },
+        "hint": "Jy sny dit af.",
+        "why": "'n Steggie kan 'n nuwe plant word."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T1-03-02-Q3",
+      "objective": "NST-G4-T1-03-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "New plants can only grow from seeds.",
+        "hint": "What about a piece of a plant in water?",
+        "why": "False: new plants can grow from seeds and from cuttings."
+      },
+      "af": {
+        "prompt": "Nuwe plante kan net uit sade groei.",
+        "hint": "Wat van 'n stukkie plant in water?",
+        "why": "Onwaar: nuwe plante kan uit sade en steggies groei."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "NST-G4-T1-03-03-Q1",
+      "objective": "NST-G4-T1-03-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "What do seeds need to start growing? Tap all of them.",
+        "options": {
+          "a": "water",
+          "b": "warmth",
+          "c": "salt"
+        },
+        "hint": "There are two.",
+        "why": "Seeds need water and warmth to start growing (germinate)."
+      },
+      "af": {
+        "prompt": "Wat het sade nodig om te begin groei? Tik almal.",
+        "options": {
+          "a": "water",
+          "b": "warmte",
+          "c": "sout"
+        },
+        "hint": "Daar is twee.",
+        "why": "Sade het water en warmte nodig om te begin groei (ontkiem)."
+      },
+      "answer": ["a", "b"]
+    },
+    {
+      "id": "NST-G4-T1-03-03-Q2",
+      "objective": "NST-G4-T1-03-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "When a seed starts to grow, we call it ___.",
+        "options": {
+          "a": "germination",
+          "b": "melting",
+          "c": "flowering"
+        },
+        "hint": "It starts with 'g'.",
+        "why": "When a seed starts to grow, it germinates. This is called germination."
+      },
+      "af": {
+        "prompt": "Wanneer 'n saad begin groei, noem ons dit ___.",
+        "options": {
+          "a": "ontkieming",
+          "b": "smelting",
+          "c": "blom"
+        },
+        "hint": "Dit begin met 'o'.",
+        "why": "Wanneer 'n saad begin groei, ontkiem dit. Dit word ontkieming genoem."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T1-03-03-Q3",
+      "objective": "NST-G4-T1-03-03",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Bean seeds in dry soil do not grow, but seeds in damp, warm soil do. Why?",
+        "options": {
+          "a": "Seeds need water and warmth to start growing.",
+          "b": "Seeds need bright light to start growing.",
+          "c": "The seeds in dry soil are not living."
+        },
+        "hint": "What do seeds need to germinate?",
+        "why": "Seeds need water and warmth to germinate. Dry soil has no water."
+      },
+      "af": {
+        "prompt": "Boontjiesade in droë grond groei nie, maar sade in klam, warm grond wel. Hoekom?",
+        "options": {
+          "a": "Sade het water en warmte nodig om te begin groei.",
+          "b": "Sade het helder lig nodig om te begin groei.",
+          "c": "Die sade in droë grond lewe nie."
+        },
+        "hint": "Wat het sade nodig om te ontkiem?",
+        "why": "Sade het water en warmte nodig om te ontkiem. Droë grond het geen water nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SEEDS_NEED_LIGHT_TO_START",
+        "c": "STILL_MEANS_NOT_ALIVE"
+      }
+    },
+    {
+      "id": "NST-G4-T1-04-01-Q1",
+      "objective": "NST-G4-T1-04-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The place where a plant or animal lives is called its ___.",
+        "options": {
+          "a": "habitat",
+          "b": "shelter",
+          "c": "food"
+        },
+        "hint": "It starts with 'h'.",
+        "why": "A habitat is the place where a plant or animal lives."
+      },
+      "af": {
+        "prompt": "Die plek waar 'n plant of dier woon, word sy ___ genoem.",
+        "options": {
+          "a": "habitat",
+          "b": "skuiling",
+          "c": "kos"
+        },
+        "hint": "Dit begin met 'h'.",
+        "why": "'n Habitat is die plek waar 'n plant of dier woon."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HABITAT_IS_ONLY_A_HOME"
+      }
+    },
+    {
+      "id": "NST-G4-T1-04-01-Q2",
+      "objective": "NST-G4-T1-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a habitat?",
+        "options": {
+          "a": "the place where a plant or animal lives",
+          "b": "the food an animal eats",
+          "c": "a kind of animal"
+        },
+        "hint": "Think of where a frog lives.",
+        "why": "A habitat is the place where a plant or animal lives."
+      },
+      "af": {
+        "prompt": "Wat is 'n habitat?",
+        "options": {
+          "a": "die plek waar 'n plant of dier woon",
+          "b": "die kos wat 'n dier eet",
+          "c": "'n soort dier"
+        },
+        "hint": "Dink aan waar 'n padda woon.",
+        "why": "'n Habitat is die plek waar 'n plant of dier woon."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T1-04-01-Q3",
+      "objective": "NST-G4-T1-04-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A fish's habitat is the water where it lives.",
+        "hint": "Where does a fish live?",
+        "why": "True: a habitat is the place where a plant or animal lives."
+      },
+      "af": {
+        "prompt": "'n Vis se habitat is die water waarin dit woon.",
+        "hint": "Waar woon 'n vis?",
+        "why": "Waar: 'n habitat is die plek waar 'n plant of dier woon."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NST-G4-T1-04-02-Q1",
+      "objective": "NST-G4-T1-04-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each animal to its habitat.",
+        "options": {
+          "a": "dolphin",
+          "b": "zebra",
+          "c": "monkey"
+        },
+        "targets": {
+          "1": "sea",
+          "2": "grassland",
+          "3": "forest"
+        },
+        "hint": "Where could each find food?",
+        "why": "A dolphin lives in the sea, a zebra in grassland, and a monkey in a forest."
+      },
+      "af": {
+        "prompt": "Pas elke dier by sy habitat.",
+        "options": {
+          "a": "dolfyn",
+          "b": "sebra",
+          "c": "aap"
+        },
+        "targets": {
+          "1": "see",
+          "2": "grasveld",
+          "3": "woud"
+        },
+        "hint": "Waar kan elkeen kos kry?",
+        "why": "'n Dolfyn woon in die see, 'n sebra in grasveld, en 'n aap in 'n woud."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G4-T1-04-02-Q2",
+      "objective": "NST-G4-T1-04-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are kinds of habitats? Tap all of them.",
+        "options": {
+          "a": "grassland",
+          "b": "forest",
+          "c": "river",
+          "d": "sea",
+          "e": "a cupboard"
+        },
+        "hint": "Places where living things live in nature.",
+        "why": "Grassland, forest, river and sea are habitats. A cupboard is not a natural habitat."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is soorte habitats? Tik almal.",
+        "options": {
+          "a": "grasveld",
+          "b": "woud",
+          "c": "rivier",
+          "d": "see",
+          "e": "'n kas"
+        },
+        "hint": "Plekke in die natuur waar lewende dinge woon.",
+        "why": "Grasveld, woud, rivier en see is habitats. 'n Kas is nie 'n natuurlike habitat nie."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "NST-G4-T1-04-02-Q3",
+      "objective": "NST-G4-T1-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which habitat is home to a crocodile?",
+        "options": {
+          "a": "a river",
+          "b": "a forest",
+          "c": "a desert"
+        },
+        "hint": "It swims and lies on the bank.",
+        "why": "A crocodile lives in a river habitat."
+      },
+      "af": {
+        "prompt": "Watter habitat is die tuiste van 'n krokodil?",
+        "options": {
+          "a": "'n rivier",
+          "b": "'n woud",
+          "c": "'n woestyn"
+        },
+        "hint": "Dit swem en lê op die wal.",
+        "why": "'n Krokodil woon in 'n rivierhabitat."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T1-04-03-Q1",
+      "objective": "NST-G4-T1-04-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Why do animals need a habitat? Tap all the reasons.",
+        "options": {
+          "a": "to find food",
+          "b": "to find water",
+          "c": "to shelter and have babies",
+          "d": "to watch television"
+        },
+        "hint": "Food, water, shelter, babies, safety.",
+        "why": "A habitat gives animals food, water, shelter, a place to have babies and a way to escape from danger."
+      },
+      "af": {
+        "prompt": "Hoekom het diere 'n habitat nodig? Tik al die redes.",
+        "options": {
+          "a": "om kos te kry",
+          "b": "om water te kry",
+          "c": "om te skuil en kleintjies te kry",
+          "d": "om televisie te kyk"
+        },
+        "hint": "Kos, water, skuiling, kleintjies, veiligheid.",
+        "why": "'n Habitat gee diere kos, water, skuiling, 'n plek om kleintjies te kry en 'n manier om van gevaar te ontsnap."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T1-04-03-Q2",
+      "objective": "NST-G4-T1-04-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "An animal's habitat is only a place for it to sleep.",
+        "hint": "Where does it find food and water?",
+        "why": "False: a habitat also gives food, water, a place to have babies and to escape from danger."
+      },
+      "af": {
+        "prompt": "'n Dier se habitat is net 'n plek om te slaap.",
+        "hint": "Waar kry dit kos en water?",
+        "why": "Onwaar: 'n habitat gee ook kos, water, 'n plek om kleintjies te kry en om van gevaar te ontsnap."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "HABITAT_IS_ONLY_A_HOME"
+      }
+    },
+    {
+      "id": "NST-G4-T1-04-03-Q3",
+      "objective": "NST-G4-T1-04-03",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "A bird builds its nest in a thick, thorny bush. How does this help it?",
+        "options": {
+          "a": "It gives shelter and keeps its babies safe from danger.",
+          "b": "Birds eat thorns for food.",
+          "c": "A habitat is only for sleeping, so it does not matter where."
+        },
+        "hint": "Think of animals that might eat its eggs.",
+        "why": "The thorny bush gives shelter and keeps the eggs and chicks safe from danger."
+      },
+      "af": {
+        "prompt": "'n Voël bou sy nes in 'n digte doringbos. Hoe help dit hom?",
+        "options": {
+          "a": "Dit gee skuiling en hou sy kleintjies veilig teen gevaar.",
+          "b": "Voëls eet dorings as kos.",
+          "c": "'n Habitat is net om te slaap, so dit maak nie saak waar nie."
+        },
+        "hint": "Dink aan diere wat sy eiers kan eet.",
+        "why": "Die doringbos gee skuiling en hou die eiers en kuikens veilig teen gevaar."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HABITAT_IS_ONLY_A_HOME",
+        "c": "HABITAT_IS_ONLY_A_HOME"
+      }
+    },
+    {
+      "id": "NST-G4-T1-05-01-Q1",
+      "objective": "NST-G4-T1-05-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each animal to its shelter.",
+        "options": {
+          "a": "bird",
+          "b": "dog",
+          "c": "cattle"
+        },
+        "targets": {
+          "1": "nest",
+          "2": "kennel",
+          "3": "kraal"
+        },
+        "hint": "Some are natural, some are made by people.",
+        "why": "A bird uses a nest, a dog a kennel, and cattle a kraal."
+      },
+      "af": {
+        "prompt": "Pas elke dier by sy skuiling.",
+        "options": {
+          "a": "voël",
+          "b": "hond",
+          "c": "beeste"
+        },
+        "targets": {
+          "1": "nes",
+          "2": "hondehok",
+          "3": "kraal"
+        },
+        "hint": "Sommige is natuurlik, sommige deur mense gemaak.",
+        "why": "'n Voël gebruik 'n nes, 'n hond 'n hondehok, en beeste 'n kraal."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G4-T1-05-01-Q2",
+      "objective": "NST-G4-T1-05-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these shelters are made by people? Tap all of them.",
+        "options": {
+          "a": "a dog kennel",
+          "b": "a stable",
+          "c": "a kraal",
+          "d": "a hollow tree"
+        },
+        "hint": "People build them for animals they keep.",
+        "why": "Dog kennels, stables and kraals are made by people. A hollow tree is a natural shelter."
+      },
+      "af": {
+        "prompt": "Watter van hierdie skuilings is deur mense gemaak? Tik almal.",
+        "options": {
+          "a": "'n hondehok",
+          "b": "'n stal",
+          "c": "'n kraal",
+          "d": "'n hol boom"
+        },
+        "hint": "Mense bou dit vir diere wat hulle aanhou.",
+        "why": "Hondehokke, stalle en krale is deur mense gemaak. 'n Hol boom is 'n natuurlike skuiling."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T1-05-01-Q3",
+      "objective": "NST-G4-T1-05-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which of these is a natural animal shelter?",
+        "options": {
+          "a": "a wasp nest",
+          "b": "a cage",
+          "c": "a stable"
+        },
+        "hint": "No person built it.",
+        "why": "A wasp nest is made by wasps, so it is a natural shelter."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is 'n natuurlike dierskuiling?",
+        "options": {
+          "a": "'n perdebynes",
+          "b": "'n hok",
+          "c": "'n stal"
+        },
+        "hint": "Geen mens het dit gebou nie.",
+        "why": "'n Perdebynes is deur perdebye gemaak, so dit is 'n natuurlike skuiling."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T1-05-02-Q1",
+      "objective": "NST-G4-T1-05-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Animal shelters are all the same shape and size.",
+        "hint": "Compare a bird's nest and a stable.",
+        "why": "False: animal shelters have different shapes and sizes and are made from different materials."
+      },
+      "af": {
+        "prompt": "Dierskuilings is almal dieselfde vorm en grootte.",
+        "hint": "Vergelyk 'n voëlnes en 'n stal.",
+        "why": "Onwaar: dierskuilings het verskillende vorms en groottes en is van verskillende materiale gemaak."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "NST-G4-T1-05-02-Q2",
+      "objective": "NST-G4-T1-05-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each shelter to the kind of structure it is.",
+        "options": {
+          "a": "a snail's shell",
+          "b": "a kraal of wooden poles"
+        },
+        "targets": {
+          "1": "shell structure",
+          "2": "frame structure"
+        },
+        "hint": "A shell is solid all round; a frame has a skeleton of parts.",
+        "why": "A snail's shell is a shell structure. A kraal of poles is a frame structure."
+      },
+      "af": {
+        "prompt": "Pas elke skuiling by die soort struktuur wat dit is.",
+        "options": {
+          "a": "'n slak se dop",
+          "b": "'n kraal van houtpale"
+        },
+        "targets": {
+          "1": "dopstruktuur",
+          "2": "raamstruktuur"
+        },
+        "hint": "'n Dop is heeltemal solied; 'n raam het 'n geraamte van dele.",
+        "why": "'n Slak se dop is 'n dopstruktuur. 'n Kraal van pale is 'n raamstruktuur."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2"
+      }
+    },
+    {
+      "id": "NST-G4-T1-05-02-Q3",
+      "objective": "NST-G4-T1-05-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which materials can animal shelters be made from? Tap all of them.",
+        "options": {
+          "a": "grass and twigs",
+          "b": "wood",
+          "c": "mud",
+          "d": "ice cream"
+        },
+        "hint": "Think of nests, kennels and stables.",
+        "why": "Shelters can be made from grass and twigs, wood, mud and many other materials. Ice cream melts."
+      },
+      "af": {
+        "prompt": "Van watter materiale kan dierskuilings gemaak word? Tik almal.",
+        "options": {
+          "a": "gras en takkies",
+          "b": "hout",
+          "c": "modder",
+          "d": "roomys"
+        },
+        "hint": "Dink aan neste, hondehokke en stalle.",
+        "why": "Skuilings kan van gras en takkies, hout, modder en baie ander materiale gemaak word. Roomys smelt."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T2-01-01-Q1",
+      "objective": "NST-G4-T2-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are materials? Tap all of them.",
+        "options": {
+          "a": "a stone",
+          "b": "milk",
+          "c": "air",
+          "d": "a dream"
+        },
+        "hint": "Solids, liquids and gases make up all materials.",
+        "why": "A stone is a solid, milk is a liquid and air is a gas: all are materials. A dream is not a material."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is materiale? Tik almal.",
+        "options": {
+          "a": "'n klip",
+          "b": "melk",
+          "c": "lug",
+          "d": "'n droom"
+        },
+        "hint": "Vaste stowwe, vloeistowwe en gasse vorm alle materiale.",
+        "why": "'n Klip is 'n vaste stof, melk is 'n vloeistof en lug is 'n gas: almal is materiale. 'n Droom is nie 'n materiaal nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T2-01-01-Q2",
+      "objective": "NST-G4-T2-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Air is not a material, because we cannot see it.",
+        "hint": "Air is a gas.",
+        "why": "False: solids, liquids and gases, like air, make up all the materials around us."
+      },
+      "af": {
+        "prompt": "Lug is nie 'n materiaal nie, omdat ons dit nie kan sien nie.",
+        "hint": "Lug is 'n gas.",
+        "why": "Onwaar: vaste stowwe, vloeistowwe en gasse, soos lug, vorm al die materiale om ons."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "GASES_ARE_NOT_MATERIALS"
+      }
+    },
+    {
+      "id": "NST-G4-T2-01-01-Q3",
+      "objective": "NST-G4-T2-01-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each material to its group.",
+        "options": {
+          "a": "wood",
+          "b": "juice",
+          "c": "steam"
+        },
+        "targets": {
+          "1": "solid",
+          "2": "liquid",
+          "3": "gas"
+        },
+        "hint": "Can you pour it? Does it spread out?",
+        "why": "Wood is a solid, juice is a liquid, and steam is a gas."
+      },
+      "af": {
+        "prompt": "Pas elke materiaal by sy groep.",
+        "options": {
+          "a": "hout",
+          "b": "sap",
+          "c": "stoom"
+        },
+        "targets": {
+          "1": "vaste stof",
+          "2": "vloeistof",
+          "3": "gas"
+        },
+        "hint": "Kan jy dit gooi? Versprei dit?",
+        "why": "Hout is 'n vaste stof, sap is 'n vloeistof, en stoom is 'n gas."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G4-T2-01-02-Q1",
+      "objective": "NST-G4-T2-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each state to what it does.",
+        "options": {
+          "a": "solid",
+          "b": "liquid",
+          "c": "gas"
+        },
+        "targets": {
+          "1": "keeps its shape",
+          "2": "flows and takes the shape of its container",
+          "3": "spreads out, with no shape of its own"
+        },
+        "hint": "Think of a brick, water and air.",
+        "why": "Solids keep their shape, liquids flow and take the shape of their container, and gases spread out."
+      },
+      "af": {
+        "prompt": "Pas elke toestand by wat dit doen.",
+        "options": {
+          "a": "vaste stof",
+          "b": "vloeistof",
+          "c": "gas"
+        },
+        "targets": {
+          "1": "behou sy vorm",
+          "2": "vloei en neem die vorm van sy houer aan",
+          "3": "versprei, sonder 'n eie vorm"
+        },
+        "hint": "Dink aan 'n baksteen, water en lug.",
+        "why": "Vaste stowwe behou hul vorm, vloeistowwe vloei en neem die vorm van hul houer aan, en gasse versprei."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G4-T2-01-02-Q2",
+      "objective": "NST-G4-T2-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "You pour water from a jug into a glass. What happens to its shape?",
+        "options": {
+          "a": "It takes the shape of the glass.",
+          "b": "It keeps the shape of the jug.",
+          "c": "It spreads out and fills the room."
+        },
+        "hint": "Liquids flow.",
+        "why": "A liquid flows and takes the shape of its container, so the water takes the glass's shape."
+      },
+      "af": {
+        "prompt": "Jy gooi water uit 'n beker in 'n glas. Wat gebeur met sy vorm?",
+        "options": {
+          "a": "Dit neem die vorm van die glas aan.",
+          "b": "Dit behou die vorm van die beker.",
+          "c": "Dit versprei en vul die kamer."
+        },
+        "hint": "Vloeistowwe vloei.",
+        "why": "'n Vloeistof vloei en neem die vorm van sy houer aan, so die water neem die glas se vorm aan."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_STATES_OF_MATTER",
+        "c": "MIXES_UP_STATES_OF_MATTER"
+      }
+    },
+    {
+      "id": "NST-G4-T2-01-02-Q3",
+      "objective": "NST-G4-T2-01-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do we need a balloon to hold air?",
+        "options": {
+          "a": "Air spreads out unless something holds it in.",
+          "b": "Air keeps its own shape, like a stone.",
+          "c": "Air is not a material, so it needs a cover."
+        },
+        "hint": "What does a gas do when nothing holds it?",
+        "why": "A gas has no shape of its own and spreads out, but it can be contained, like in a balloon."
+      },
+      "af": {
+        "prompt": "Hoekom het ons 'n ballon nodig om lug te hou?",
+        "options": {
+          "a": "Lug versprei tensy iets dit inhou.",
+          "b": "Lug behou sy eie vorm, soos 'n klip.",
+          "c": "Lug is nie 'n materiaal nie, so dit het 'n bedekking nodig."
+        },
+        "hint": "Wat doen 'n gas as niks dit hou nie?",
+        "why": "'n Gas het nie 'n eie vorm nie en versprei, maar dit kan ingehou word, soos in 'n ballon."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_STATES_OF_MATTER",
+        "c": "GASES_ARE_NOT_MATERIALS"
+      }
+    },
+    {
+      "id": "NST-G4-T2-01-03-Q1",
+      "objective": "NST-G4-T2-01-03",
+      "format": "order",
+      "en": {
+        "prompt": "Ice is heated. Put the changes in order.",
+        "options": {
+          "a": "ice (solid)",
+          "b": "melting",
+          "c": "water (liquid)",
+          "d": "evaporating",
+          "e": "water vapour (gas)"
+        },
+        "hint": "Solid, then liquid, then gas.",
+        "why": "When heated, ice melts into water, and on more heating the water evaporates into water vapour."
+      },
+      "af": {
+        "prompt": "Ys word verhit. Sit die veranderinge in volgorde.",
+        "options": {
+          "a": "ys (vaste stof)",
+          "b": "smelt",
+          "c": "water (vloeistof)",
+          "d": "verdamp",
+          "e": "waterdamp (gas)"
+        },
+        "hint": "Vaste stof, dan vloeistof, dan gas.",
+        "why": "As dit verhit word, smelt ys tot water, en met meer verhitting verdamp die water tot waterdamp."
+      },
+      "answer": ["a", "b", "c", "d", "e"]
+    },
+    {
+      "id": "NST-G4-T2-01-03-Q2",
+      "objective": "NST-G4-T2-01-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each change of state to what it is.",
+        "options": {
+          "a": "melting",
+          "b": "evaporating",
+          "c": "condensing",
+          "d": "freezing"
+        },
+        "targets": {
+          "1": "solid to liquid",
+          "2": "liquid to gas",
+          "3": "gas to liquid",
+          "4": "liquid to solid"
+        },
+        "hint": "Melting and evaporating need heat; condensing and freezing need cooling.",
+        "why": "Melting is solid to liquid, evaporating is liquid to gas, condensing is gas to liquid, and freezing is liquid to solid."
+      },
+      "af": {
+        "prompt": "Pas elke toestandsverandering by wat dit is.",
+        "options": {
+          "a": "smelt",
+          "b": "verdamp",
+          "c": "kondenseer",
+          "d": "vries"
+        },
+        "targets": {
+          "1": "vaste stof na vloeistof",
+          "2": "vloeistof na gas",
+          "3": "gas na vloeistof",
+          "4": "vloeistof na vaste stof"
+        },
+        "hint": "Smelt en verdamp het hitte nodig; kondenseer en vries het afkoeling nodig.",
+        "why": "Smelt is vaste stof na vloeistof, verdamp is vloeistof na gas, kondenseer is gas na vloeistof, en vries is vloeistof na vaste stof."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3",
+        "d": "4"
+      }
+    },
+    {
+      "id": "NST-G4-T2-01-03-Q3",
+      "objective": "NST-G4-T2-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What must happen to water to make it freeze?",
+        "options": {
+          "a": "It must be cooled.",
+          "b": "It must be heated."
+        },
+        "hint": "Think of a freezer.",
+        "why": "A liquid changes to a solid (freezes) when it is cooled."
+      },
+      "af": {
+        "prompt": "Wat moet met water gebeur om dit te laat vries?",
+        "options": {
+          "a": "Dit moet afgekoel word.",
+          "b": "Dit moet verhit word."
+        },
+        "hint": "Dink aan 'n vrieskas.",
+        "why": "'n Vloeistof verander na 'n vaste stof (vries) as dit afgekoel word."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_HEATING_AND_COOLING"
+      }
+    },
+    {
+      "id": "NST-G4-T2-01-04-Q1",
+      "objective": "NST-G4-T2-01-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which changes happen to water in the water cycle? Tap all of them.",
+        "options": {
+          "a": "evaporates",
+          "b": "condenses",
+          "c": "freezes",
+          "d": "melts",
+          "e": "burns"
+        },
+        "hint": "There are four.",
+        "why": "In the water cycle, water evaporates, condenses, freezes and melts. It does not burn."
+      },
+      "af": {
+        "prompt": "Watter veranderinge gebeur met water in die waterkringloop? Tik almal.",
+        "options": {
+          "a": "verdamp",
+          "b": "kondenseer",
+          "c": "vries",
+          "d": "smelt",
+          "e": "brand"
+        },
+        "hint": "Daar is vier.",
+        "why": "In die waterkringloop verdamp, kondenseer, vries en smelt water. Dit brand nie."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "NST-G4-T2-01-04-Q2",
+      "objective": "NST-G4-T2-01-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The Sun heats a puddle and the water ___ into the air.",
+        "options": {
+          "a": "evaporates",
+          "b": "freezes",
+          "c": "melts"
+        },
+        "hint": "Liquid changes to gas.",
+        "why": "Heated water evaporates: it changes to water vapour, a gas, in the air."
+      },
+      "af": {
+        "prompt": "Die Son verhit 'n plas en die water ___ in die lug in.",
+        "options": {
+          "a": "verdamp",
+          "b": "vries",
+          "c": "smelt"
+        },
+        "hint": "Vloeistof verander na gas.",
+        "why": "Verhitte water verdamp: dit verander na waterdamp, 'n gas, in die lug."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_HEATING_AND_COOLING",
+        "c": "MIXES_UP_HEATING_AND_COOLING"
+      }
+    },
+    {
+      "id": "NST-G4-T2-01-04-Q3",
+      "objective": "NST-G4-T2-01-04",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "How do clouds form in the water cycle?",
+        "options": {
+          "a": "Water vapour cools and condenses into tiny drops.",
+          "b": "Water vapour is heated and melts.",
+          "c": "Ice in the sky evaporates."
+        },
+        "hint": "Water vapour rises and cools.",
+        "why": "Water vapour high in the air cools and condenses into tiny drops of water, which make clouds."
+      },
+      "af": {
+        "prompt": "Hoe vorm wolke in die waterkringloop?",
+        "options": {
+          "a": "Waterdamp koel af en kondenseer tot klein druppeltjies.",
+          "b": "Waterdamp word verhit en smelt.",
+          "c": "Ys in die lug verdamp."
+        },
+        "hint": "Waterdamp styg op en koel af.",
+        "why": "Waterdamp hoog in die lug koel af en kondenseer tot klein waterdruppeltjies, wat wolke vorm."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_HEATING_AND_COOLING",
+        "c": "MIXES_UP_HEATING_AND_COOLING"
+      }
+    },
+    {
+      "id": "NST-G4-T2-02-01-Q1",
+      "objective": "NST-G4-T2-02-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each raw material to what is made from it.",
+        "options": {
+          "a": "sand",
+          "b": "clay",
+          "c": "wood"
+        },
+        "targets": {
+          "1": "glass",
+          "2": "ceramics",
+          "3": "paper"
+        },
+        "hint": "Think of a window, a cup and a book.",
+        "why": "Sand is used to make glass, clay to make ceramics, and wood to make paper."
+      },
+      "af": {
+        "prompt": "Pas elke grondstof by wat daarvan gemaak word.",
+        "options": {
+          "a": "sand",
+          "b": "klei",
+          "c": "hout"
+        },
+        "targets": {
+          "1": "glas",
+          "2": "keramiek",
+          "3": "papier"
+        },
+        "hint": "Dink aan 'n venster, 'n beker en 'n boek.",
+        "why": "Sand word gebruik om glas te maak, klei om keramiek te maak, en hout om papier te maak."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G4-T2-02-01-Q2",
+      "objective": "NST-G4-T2-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which raw material is used to make leather?",
+        "options": {
+          "a": "animal hide",
+          "b": "sand",
+          "c": "clay"
+        },
+        "hint": "It comes from an animal.",
+        "why": "Leather is made from animal hide (skin)."
+      },
+      "af": {
+        "prompt": "Watter grondstof word gebruik om leer te maak?",
+        "options": {
+          "a": "dierevel",
+          "b": "sand",
+          "c": "klei"
+        },
+        "hint": "Dit kom van 'n dier af.",
+        "why": "Leer word van dierevel gemaak."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_RAW_MATERIALS",
+        "c": "MIXES_UP_RAW_MATERIALS"
+      }
+    },
+    {
+      "id": "NST-G4-T2-02-01-Q3",
+      "objective": "NST-G4-T2-02-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are made from coal and oil? Tap all of them.",
+        "options": {
+          "a": "plastics",
+          "b": "paints",
+          "c": "fabrics",
+          "d": "glass"
+        },
+        "hint": "There are three.",
+        "why": "Coal and oil are used to make plastics, paints and some fabrics. Glass is made from sand."
+      },
+      "af": {
+        "prompt": "Watter van hierdie word van steenkool en olie gemaak? Tik almal.",
+        "options": {
+          "a": "plastiek",
+          "b": "verf",
+          "c": "materiale (stof)",
+          "d": "glas"
+        },
+        "hint": "Daar is drie.",
+        "why": "Steenkool en olie word gebruik om plastiek, verf en sommige materiale te maak. Glas word van sand gemaak."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T2-02-02-Q1",
+      "objective": "NST-G4-T2-02-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Raw and manufactured materials have their own properties.",
+        "hint": "Think of how glass and wool are different.",
+        "why": "True: every material has specific properties, like being hard, soft or waterproof."
+      },
+      "af": {
+        "prompt": "Grondstowwe en vervaardigde materiale het hul eie eienskappe.",
+        "hint": "Dink aan hoe glas en wol verskil.",
+        "why": "Waar: elke materiaal het spesifieke eienskappe, soos hard, sag of waterdig wees."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NST-G4-T2-02-02-Q2",
+      "objective": "NST-G4-T2-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a property of a material?",
+        "options": {
+          "a": "what the material is like, such as hard or soft",
+          "b": "the price of the material",
+          "c": "who made the material"
+        },
+        "hint": "Hard, soft, stiff, flexible...",
+        "why": "A property tells us what a material is like, such as hard, soft or waterproof."
+      },
+      "af": {
+        "prompt": "Wat is 'n eienskap van 'n materiaal?",
+        "options": {
+          "a": "hoe die materiaal is, soos hard of sag",
+          "b": "die prys van die materiaal",
+          "c": "wie die materiaal gemaak het"
+        },
+        "hint": "Hard, sag, styf, buigsaam...",
+        "why": "'n Eienskap vertel ons hoe 'n materiaal is, soos hard, sag of waterdig."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T2-02-02-Q3",
+      "objective": "NST-G4-T2-02-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Glass is hard and you can see through it. These are its ___.",
+        "options": {
+          "a": "properties",
+          "b": "raw materials"
+        },
+        "hint": "What a material is like.",
+        "why": "What a material is like, such as hard or see-through, are its properties."
+      },
+      "af": {
+        "prompt": "Glas is hard en jy kan daardeur sien. Dit is sy ___.",
+        "options": {
+          "a": "eienskappe",
+          "b": "grondstowwe"
+        },
+        "hint": "Hoe 'n materiaal is.",
+        "why": "Hoe 'n materiaal is, soos hard of deursigtig, is sy eienskappe."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T2-02-03-Q1",
+      "objective": "NST-G4-T2-02-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each material to one of its properties.",
+        "options": {
+          "a": "raincoat",
+          "b": "sponge",
+          "c": "rubber band"
+        },
+        "targets": {
+          "1": "waterproof",
+          "2": "absorbent",
+          "3": "flexible"
+        },
+        "hint": "Feel each one in your mind.",
+        "why": "A raincoat is waterproof, a sponge is absorbent, and a rubber band is flexible."
+      },
+      "af": {
+        "prompt": "Pas elke materiaal by een van sy eienskappe.",
+        "options": {
+          "a": "reënjas",
+          "b": "spons",
+          "c": "rekkie"
+        },
+        "targets": {
+          "1": "waterdig",
+          "2": "absorberend",
+          "3": "buigsaam"
+        },
+        "hint": "Voel elkeen in jou gedagtes.",
+        "why": "'n Reënjas is waterdig, 'n spons is absorberend, en 'n rekkie is buigsaam."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G4-T2-02-03-Q2",
+      "objective": "NST-G4-T2-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which property must a roof material have?",
+        "options": {
+          "a": "waterproof",
+          "b": "absorbent",
+          "c": "soft"
+        },
+        "hint": "It keeps the rain out.",
+        "why": "A roof must be waterproof to keep rain out."
+      },
+      "af": {
+        "prompt": "Watter eienskap moet 'n dakmateriaal hê?",
+        "options": {
+          "a": "waterdig",
+          "b": "absorberend",
+          "c": "sag"
+        },
+        "hint": "Dit hou die reën uit.",
+        "why": "'n Dak moet waterdig wees om reën uit te hou."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T2-02-03-Q3",
+      "objective": "NST-G4-T2-02-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which words describe properties of materials? Tap all of them.",
+        "options": {
+          "a": "hard",
+          "b": "flexible",
+          "c": "heavy",
+          "d": "hungry"
+        },
+        "hint": "Hard or soft, stiff or flexible, light or heavy.",
+        "why": "Hard, flexible and heavy are properties. Hungry describes a living thing, not a material."
+      },
+      "af": {
+        "prompt": "Watter woorde beskryf eienskappe van materiale? Tik almal.",
+        "options": {
+          "a": "hard",
+          "b": "buigsaam",
+          "c": "swaar",
+          "d": "honger"
+        },
+        "hint": "Hard of sag, styf of buigsaam, lig of swaar.",
+        "why": "Hard, buigsaam en swaar is eienskappe. Honger beskryf 'n lewende ding, nie 'n materiaal nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T2-03-01-Q1",
+      "objective": "NST-G4-T2-03-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which shapes can paper be folded into to make strong hollow pillars? Tap all of them.",
+        "options": {
+          "a": "circular",
+          "b": "triangular",
+          "c": "square",
+          "d": "flat sheet"
+        },
+        "hint": "Three shapes were named.",
+        "why": "Paper can be folded into hollow pillars that are circular, triangular or square."
+      },
+      "af": {
+        "prompt": "In watter vorms kan papier gevou word om sterk hol pilare te maak? Tik almal.",
+        "options": {
+          "a": "rond",
+          "b": "driehoekig",
+          "c": "vierkantig",
+          "d": "plat vel"
+        },
+        "hint": "Drie vorms is genoem.",
+        "why": "Papier kan in hol pilare gevou word wat rond, driehoekig of vierkantig is."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T2-03-01-Q2",
+      "objective": "NST-G4-T2-03-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "A long, thin tube of rolled paper is called a ___.",
+        "options": {
+          "a": "strut",
+          "b": "pillar"
+        },
+        "hint": "It starts with 'str'.",
+        "why": "A long thin tube of rolled paper is called a strut."
+      },
+      "af": {
+        "prompt": "'n Lang, dun buis van opgerolde papier word 'n ___ genoem.",
+        "options": {
+          "a": "stut",
+          "b": "pilaar"
+        },
+        "hint": "Dit begin met 'st'.",
+        "why": "'n Lang dun buis van opgerolde papier word 'n stut genoem."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T2-03-01-Q3",
+      "objective": "NST-G4-T2-03-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A flat sheet of paper can hold up a book better than the same paper rolled into a tube.",
+        "hint": "Try it at home.",
+        "why": "False: folding or rolling paper into pillars and tubes makes it much stronger."
+      },
+      "af": {
+        "prompt": "'n Plat vel papier kan 'n boek beter dra as dieselfde papier wat in 'n buis gerol is.",
+        "hint": "Probeer dit by die huis.",
+        "why": "Onwaar: om papier in pilare en buise te vou of te rol, maak dit baie sterker."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "NST-G4-T2-04-01-Q1",
+      "objective": "NST-G4-T2-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which shape makes a frame of struts strong and stable?",
+        "options": {
+          "a": "triangles",
+          "b": "squares",
+          "c": "circles"
+        },
+        "hint": "Look at a roof truss.",
+        "why": "Struts joined into triangles make a strong, stable structure."
+      },
+      "af": {
+        "prompt": "Watter vorm maak 'n raam van stutte sterk en stewig?",
+        "options": {
+          "a": "driehoeke",
+          "b": "vierkante",
+          "c": "sirkels"
+        },
+        "hint": "Kyk na 'n dakkap.",
+        "why": "Stutte wat in driehoeke verbind is, maak 'n sterk, stewige struktuur."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SQUARES_ARE_STRONGEST"
+      }
+    },
+    {
+      "id": "NST-G4-T2-04-01-Q2",
+      "objective": "NST-G4-T2-04-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these use struts joined in triangles? Tap all of them.",
+        "options": {
+          "a": "roof trusses",
+          "b": "bridges",
+          "c": "cranes",
+          "d": "pylons",
+          "e": "a soccer ball"
+        },
+        "hint": "Look for frames.",
+        "why": "Roof trusses, bridges, cranes and pylons use struts in triangles. A soccer ball does not."
+      },
+      "af": {
+        "prompt": "Watter van hierdie gebruik stutte wat in driehoeke verbind is? Tik almal.",
+        "options": {
+          "a": "dakkappe",
+          "b": "brûe",
+          "c": "hyskrane",
+          "d": "kragmaste",
+          "e": "'n sokkerbal"
+        },
+        "hint": "Soek rame.",
+        "why": "Dakkappe, brûe, hyskrane en kragmaste gebruik stutte in driehoeke. 'n Sokkerbal nie."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "NST-G4-T2-04-01-Q3",
+      "objective": "NST-G4-T2-04-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "The bones in your arms and legs act like struts.",
+        "hint": "A skeleton is a frame.",
+        "why": "True: limb bones are struts in the skeleton's frame."
+      },
+      "af": {
+        "prompt": "Die bene in jou arms en bene werk soos stutte.",
+        "hint": "'n Geraamte is 'n raam.",
+        "why": "Waar: ledemaatbene is stutte in die geraamte se raam."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NST-G4-T2-04-02-Q1",
+      "objective": "NST-G4-T2-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a Nama matjieshuis built on?",
+        "options": {
+          "a": "a framework of branches",
+          "b": "a solid block of stone",
+          "c": "a steel crane"
+        },
+        "hint": "Branches are bent and tied together.",
+        "why": "A matjieshuis is built on a framework of struts such as branches, covered with mats."
+      },
+      "af": {
+        "prompt": "Waarop word 'n Nama-matjieshuis gebou?",
+        "options": {
+          "a": "'n raamwerk van takke",
+          "b": "'n soliede blok klip",
+          "c": "'n staalhyskraan"
+        },
+        "hint": "Takke word gebuig en vasgemaak.",
+        "why": "'n Matjieshuis word op 'n raamwerk van stutte soos takke gebou, en met matte bedek."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T2-04-02-Q2",
+      "objective": "NST-G4-T2-04-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these traditional homes use a framework of struts? Tap all of them.",
+        "options": {
+          "a": "a Zulu hut (uguqa)",
+          "b": "a Xhosa rontabile",
+          "c": "a Nama matjieshuis",
+          "d": "a glass jar"
+        },
+        "hint": "All the traditional homes named in class.",
+        "why": "A Zulu uguqa, a Xhosa rontabile and a Nama matjieshuis all use a framework of struts such as branches. A glass jar is not a home."
+      },
+      "af": {
+        "prompt": "Watter van hierdie tradisionele huise gebruik 'n raamwerk van stutte? Tik almal.",
+        "options": {
+          "a": "'n Zulu-hut (uguqa)",
+          "b": "'n Xhosa-rontabile",
+          "c": "'n Nama-matjieshuis",
+          "d": "'n glasfles"
+        },
+        "hint": "Al die tradisionele huise wat in die klas genoem is.",
+        "why": "'n Zulu-uguqa, 'n Xhosa-rontabile en 'n Nama-matjieshuis gebruik almal 'n raamwerk van stutte soos takke. 'n Glasfles is nie 'n huis nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T2-04-02-Q3",
+      "objective": "NST-G4-T2-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Traditional homes like the matjieshuis use a framework of ___, such as branches.",
+        "options": {
+          "a": "struts",
+          "b": "bricks"
+        },
+        "hint": "Long thin parts joined together.",
+        "why": "These homes use a framework of struts, such as branches."
+      },
+      "af": {
+        "prompt": "Tradisionele huise soos die matjieshuis gebruik 'n raamwerk van ___, soos takke.",
+        "options": {
+          "a": "stutte",
+          "b": "bakstene"
+        },
+        "hint": "Lang dun dele wat verbind is.",
+        "why": "Hierdie huise gebruik 'n raamwerk van stutte, soos takke."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T3-01-01-Q1",
+      "objective": "NST-G4-T3-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "We use energy for everything we do.",
+        "hint": "Even when you sleep.",
+        "why": "True: we use energy for everything we do, like running, thinking and growing."
+      },
+      "af": {
+        "prompt": "Ons gebruik energie vir alles wat ons doen.",
+        "hint": "Selfs wanneer jy slaap.",
+        "why": "Waar: ons gebruik energie vir alles wat ons doen, soos hardloop, dink en groei."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NST-G4-T3-01-01-Q2",
+      "objective": "NST-G4-T3-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these use energy? Tap all of them.",
+        "options": {
+          "a": "running",
+          "b": "reading",
+          "c": "sleeping",
+          "d": "a stone lying still"
+        },
+        "hint": "Everything we do uses energy.",
+        "why": "Running, reading and sleeping all use energy, because we use energy for everything we do."
+      },
+      "af": {
+        "prompt": "Watter van hierdie gebruik energie? Tik almal.",
+        "options": {
+          "a": "hardloop",
+          "b": "lees",
+          "c": "slaap",
+          "d": "'n klip wat stil lê"
+        },
+        "hint": "Alles wat ons doen, gebruik energie.",
+        "why": "Hardloop, lees en slaap gebruik almal energie, want ons gebruik energie vir alles wat ons doen."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T3-01-01-Q3",
+      "objective": "NST-G4-T3-01-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "We use ___ for everything we do.",
+        "options": {
+          "a": "energy",
+          "b": "sand"
+        },
+        "hint": "We get it from food.",
+        "why": "We use energy for everything we do."
+      },
+      "af": {
+        "prompt": "Ons gebruik ___ vir alles wat ons doen.",
+        "options": {
+          "a": "energie",
+          "b": "sand"
+        },
+        "hint": "Ons kry dit uit kos.",
+        "why": "Ons gebruik energie vir alles wat ons doen."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T3-01-02-Q1",
+      "objective": "NST-G4-T3-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where do we get our energy from?",
+        "options": {
+          "a": "from food",
+          "b": "from our clothes",
+          "c": "from our shoes"
+        },
+        "hint": "You eat it.",
+        "why": "We get our energy from food."
+      },
+      "af": {
+        "prompt": "Waar kry ons ons energie vandaan?",
+        "options": {
+          "a": "uit kos",
+          "b": "uit ons klere",
+          "c": "uit ons skoene"
+        },
+        "hint": "Jy eet dit.",
+        "why": "Ons kry ons energie uit kos."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T3-01-02-Q2",
+      "objective": "NST-G4-T3-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "We get our energy from the food we eat.",
+        "hint": "Why do you feel tired when you are hungry?",
+        "why": "True: we get our energy from food."
+      },
+      "af": {
+        "prompt": "Ons kry ons energie uit die kos wat ons eet.",
+        "hint": "Hoekom voel jy moeg as jy honger is?",
+        "why": "Waar: ons kry ons energie uit kos."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NST-G4-T3-01-02-Q3",
+      "objective": "NST-G4-T3-01-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do athletes eat before a long race?",
+        "options": {
+          "a": "Food gives them the energy they need to run.",
+          "b": "Food makes them heavier so they run faster.",
+          "c": "Running uses no energy, so it does not matter."
+        },
+        "hint": "What does food give us?",
+        "why": "Food gives us energy, and running a race uses a lot of energy."
+      },
+      "af": {
+        "prompt": "Hoekom eet atlete voor 'n lang wedloop?",
+        "options": {
+          "a": "Kos gee hulle die energie wat hulle nodig het om te hardloop.",
+          "b": "Kos maak hulle swaarder sodat hulle vinniger hardloop.",
+          "c": "Hardloop gebruik geen energie nie, so dit maak nie saak nie."
+        },
+        "hint": "Wat gee kos vir ons?",
+        "why": "Kos gee ons energie, en om 'n wedloop te hardloop, gebruik baie energie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FOOD_ENERGY_NOT_FROM_SUN",
+        "c": "FOOD_ENERGY_NOT_FROM_SUN"
+      }
+    },
+    {
+      "id": "NST-G4-T3-01-03-Q1",
+      "objective": "NST-G4-T3-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where does the energy in our food come from first?",
+        "options": {
+          "a": "the Sun",
+          "b": "the shop",
+          "c": "the fridge"
+        },
+        "hint": "Plants use it to make food.",
+        "why": "Plants use energy from the Sun to make food for themselves, for animals and for people."
+      },
+      "af": {
+        "prompt": "Waar kom die energie in ons kos eerste vandaan?",
+        "options": {
+          "a": "die Son",
+          "b": "die winkel",
+          "c": "die yskas"
+        },
+        "hint": "Plante gebruik dit om kos te maak.",
+        "why": "Plante gebruik energie van die Son om kos te maak vir hulself, vir diere en vir mense."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FOOD_ENERGY_NOT_FROM_SUN",
+        "c": "FOOD_ENERGY_NOT_FROM_SUN"
+      }
+    },
+    {
+      "id": "NST-G4-T3-01-03-Q2",
+      "objective": "NST-G4-T3-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Plants use energy from the Sun to make food.",
+        "hint": "Plants need light.",
+        "why": "True: plants use the Sun's energy to make food for themselves and for animals and people."
+      },
+      "af": {
+        "prompt": "Plante gebruik energie van die Son om kos te maak.",
+        "hint": "Plante het lig nodig.",
+        "why": "Waar: plante gebruik die Son se energie om kos te maak vir hulself en vir diere en mense."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "FOOD_ENERGY_NOT_FROM_SUN"
+      }
+    },
+    {
+      "id": "NST-G4-T3-01-03-Q3",
+      "objective": "NST-G4-T3-01-03",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "You eat an apple. Why can we say you got energy from the Sun?",
+        "options": {
+          "a": "The apple tree used the Sun's energy to make the apple.",
+          "b": "The apple was warm from lying in the sun.",
+          "c": "Apples make their own energy without the Sun."
+        },
+        "hint": "Where did the apple tree get its energy?",
+        "why": "The apple tree used energy from the Sun to make the food in the apple."
+      },
+      "af": {
+        "prompt": "Jy eet 'n appel. Hoekom kan ons sê jy het energie van die Son gekry?",
+        "options": {
+          "a": "Die appelboom het die Son se energie gebruik om die appel te maak.",
+          "b": "Die appel was warm van in die son lê.",
+          "c": "Appels maak hul eie energie sonder die Son."
+        },
+        "hint": "Waar het die appelboom sy energie gekry?",
+        "why": "Die appelboom het energie van die Son gebruik om die kos in die appel te maak."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FOOD_ENERGY_NOT_FROM_SUN",
+        "c": "FOOD_ENERGY_NOT_FROM_SUN"
+      }
+    },
+    {
+      "id": "NST-G4-T3-01-04-Q1",
+      "objective": "NST-G4-T3-01-04",
+      "format": "order",
+      "en": {
+        "prompt": "Put this energy chain in order.",
+        "options": {
+          "a": "the Sun",
+          "b": "grass",
+          "c": "a cow",
+          "d": "a person"
+        },
+        "hint": "Start with where all the energy comes from.",
+        "why": "Energy goes from the Sun to the grass, from the grass to the cow, and from the cow to the person."
+      },
+      "af": {
+        "prompt": "Sit hierdie energieketting in volgorde.",
+        "options": {
+          "a": "die Son",
+          "b": "gras",
+          "c": "'n koei",
+          "d": "'n mens"
+        },
+        "hint": "Begin met waar al die energie vandaan kom.",
+        "why": "Energie gaan van die Son na die gras, van die gras na die koei, en van die koei na die mens."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "NST-G4-T3-01-04-Q2",
+      "objective": "NST-G4-T3-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a food chain, what comes straight after the Sun?",
+        "options": {
+          "a": "a plant",
+          "b": "a lion",
+          "c": "a person"
+        },
+        "hint": "It uses sunlight to make food.",
+        "why": "Energy goes from the Sun to plants first, then to animals."
+      },
+      "af": {
+        "prompt": "Wat kom in 'n voedselketting direk ná die Son?",
+        "options": {
+          "a": "'n plant",
+          "b": "'n leeu",
+          "c": "'n mens"
+        },
+        "hint": "Dit gebruik sonlig om kos te maak.",
+        "why": "Energie gaan eers van die Son na plante, dan na diere."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ENERGY_CHAIN_BACKWARDS",
+        "c": "ENERGY_CHAIN_BACKWARDS"
+      }
+    },
+    {
+      "id": "NST-G4-T3-01-04-Q3",
+      "objective": "NST-G4-T3-01-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Energy passing from the Sun, to plants, to animals is called an energy chain or a food ___.",
+        "options": {
+          "a": "chain",
+          "b": "cycle"
+        },
+        "hint": "Like links joined together.",
+        "why": "This sequence is called an energy chain or a food chain."
+      },
+      "af": {
+        "prompt": "Energie wat van die Son na plante na diere gaan, word 'n energieketting of 'n voedsel___ genoem.",
+        "options": {
+          "a": "ketting",
+          "b": "kringloop"
+        },
+        "hint": "Soos skakels wat aanmekaar is.",
+        "why": "Hierdie volgorde word 'n energieketting of 'n voedselketting genoem."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T3-02-01-Q1",
+      "objective": "NST-G4-T3-02-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are kinds of energy around us? Tap all of them.",
+        "options": {
+          "a": "movement",
+          "b": "heat",
+          "c": "light",
+          "d": "sound",
+          "e": "a shadow"
+        },
+        "hint": "Movement, heat, light, sound.",
+        "why": "Movement, heat, light and sound are energy we are aware of around us. A shadow is not energy."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is soorte energie om ons? Tik almal.",
+        "options": {
+          "a": "beweging",
+          "b": "hitte",
+          "c": "lig",
+          "d": "klank",
+          "e": "'n skaduwee"
+        },
+        "hint": "Beweging, hitte, lig, klank.",
+        "why": "Beweging, hitte, lig en klank is energie waarvan ons om ons bewus is. 'n Skaduwee is nie energie nie."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "NST-G4-T3-02-01-Q2",
+      "objective": "NST-G4-T3-02-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "In which of these is energy stored? Tap all of them.",
+        "options": {
+          "a": "food",
+          "b": "wood",
+          "c": "coal",
+          "d": "natural gas",
+          "e": "a glass of water"
+        },
+        "hint": "Things we can eat or burn.",
+        "why": "Energy is stored in food, wood, coal and natural gas. A glass of water is not an energy store."
+      },
+      "af": {
+        "prompt": "In watter van hierdie word energie gestoor? Tik almal.",
+        "options": {
+          "a": "kos",
+          "b": "hout",
+          "c": "steenkool",
+          "d": "aardgas",
+          "e": "'n glas water"
+        },
+        "hint": "Dinge wat ons kan eet of brand.",
+        "why": "Energie word in kos, hout, steenkool en aardgas gestoor. 'n Glas water is nie 'n energiestoor nie."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "NST-G4-T3-02-01-Q3",
+      "objective": "NST-G4-T3-02-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each thing to the energy it gives out.",
+        "options": {
+          "a": "a fire",
+          "b": "a torch",
+          "c": "a drum"
+        },
+        "targets": {
+          "1": "heat",
+          "2": "light",
+          "3": "sound"
+        },
+        "hint": "What do you notice: heat, light or sound?",
+        "why": "A fire gives heat, a torch gives light, and a drum gives sound."
+      },
+      "af": {
+        "prompt": "Pas elke ding by die energie wat dit afgee.",
+        "options": {
+          "a": "'n vuur",
+          "b": "'n flits",
+          "c": "'n drom"
+        },
+        "targets": {
+          "1": "hitte",
+          "2": "lig",
+          "3": "klank"
+        },
+        "hint": "Wat merk jy op: hitte, lig of klank?",
+        "why": "'n Vuur gee hitte, 'n flits gee lig, en 'n drom gee klank."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G4-T3-02-02-Q1",
+      "objective": "NST-G4-T3-02-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Energy can be moved from a source to where it is needed.",
+        "hint": "Think of a stove heating a pot.",
+        "why": "True: energy can be transferred from a source to where it is needed."
+      },
+      "af": {
+        "prompt": "Energie kan van 'n bron oorgedra word na waar dit nodig is.",
+        "hint": "Dink aan 'n stoof wat 'n pot verhit.",
+        "why": "Waar: energie kan van 'n bron oorgedra word na waar dit nodig is."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NST-G4-T3-02-02-Q2",
+      "objective": "NST-G4-T3-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A fire heats a pot of water. Where is energy transferred to?",
+        "options": {
+          "a": "to the pot of water",
+          "b": "from the water to the fire"
+        },
+        "hint": "The fire is the source.",
+        "why": "Heat energy is transferred from the fire (the source) to the pot of water, where it is needed."
+      },
+      "af": {
+        "prompt": "'n Vuur verhit 'n pot water. Waarheen word energie oorgedra?",
+        "options": {
+          "a": "na die pot water",
+          "b": "van die water na die vuur"
+        },
+        "hint": "Die vuur is die bron.",
+        "why": "Hitte-energie word van die vuur (die bron) oorgedra na die pot water, waar dit nodig is."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ENERGY_CHAIN_BACKWARDS"
+      }
+    },
+    {
+      "id": "NST-G4-T3-02-02-Q3",
+      "objective": "NST-G4-T3-02-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why does a solar panel on a roof help to light a house?",
+        "options": {
+          "a": "It transfers energy from the Sun to where it is needed.",
+          "b": "It makes energy out of nothing.",
+          "c": "It stores the house's light during the day."
+        },
+        "hint": "The Sun is the source.",
+        "why": "Energy is transferred from the Sun, through the panel, to the lights where it is needed."
+      },
+      "af": {
+        "prompt": "Hoekom help 'n sonpaneel op 'n dak om 'n huis te verlig?",
+        "options": {
+          "a": "Dit dra energie van die Son oor na waar dit nodig is.",
+          "b": "Dit maak energie uit niks.",
+          "c": "Dit stoor die huis se lig gedurende die dag."
+        },
+        "hint": "Die Son is die bron.",
+        "why": "Energie word van die Son, deur die paneel, oorgedra na die ligte waar dit nodig is."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_INPUT_AND_OUTPUT",
+        "c": "MIXES_UP_INPUT_AND_OUTPUT"
+      }
+    },
+    {
+      "id": "NST-G4-T3-02-03-Q1",
+      "objective": "NST-G4-T3-02-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "A kettle needs an input of energy to make it work.",
+        "hint": "What happens if you unplug it?",
+        "why": "True: machines and appliances need an input of energy, such as electricity, to work."
+      },
+      "af": {
+        "prompt": "'n Ketel het 'n inset van energie nodig om dit te laat werk.",
+        "hint": "Wat gebeur as jy die prop uittrek?",
+        "why": "Waar: masjiene en toestelle het 'n inset van energie nodig, soos elektrisiteit, om te werk."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MIXES_UP_INPUT_AND_OUTPUT"
+      }
+    },
+    {
+      "id": "NST-G4-T3-02-03-Q2",
+      "objective": "NST-G4-T3-02-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each machine to its input energy.",
+        "options": {
+          "a": "bicycle",
+          "b": "car",
+          "c": "television"
+        },
+        "targets": {
+          "1": "movement of your legs",
+          "2": "petrol",
+          "3": "electricity"
+        },
+        "hint": "What makes it go?",
+        "why": "A bicycle needs your leg movement, a car needs fuel (petrol), and a television needs electricity."
+      },
+      "af": {
+        "prompt": "Pas elke masjien by sy insetenergie.",
+        "options": {
+          "a": "fiets",
+          "b": "motor",
+          "c": "televisie"
+        },
+        "targets": {
+          "1": "beweging van jou bene",
+          "2": "petrol",
+          "3": "elektrisiteit"
+        },
+        "hint": "Wat laat dit werk?",
+        "why": "'n Fiets het jou beenbeweging nodig, 'n motor het brandstof (petrol) nodig, en 'n televisie het elektrisiteit nodig."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G4-T3-02-03-Q3",
+      "objective": "NST-G4-T3-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the input energy for a torch?",
+        "options": {
+          "a": "electricity from the batteries",
+          "b": "light"
+        },
+        "hint": "It goes in to make the torch work.",
+        "why": "A torch needs an input of electrical energy from its batteries."
+      },
+      "af": {
+        "prompt": "Wat is die insetenergie vir 'n flits?",
+        "options": {
+          "a": "elektrisiteit uit die batterye",
+          "b": "lig"
+        },
+        "hint": "Dit gaan in om die flits te laat werk.",
+        "why": "'n Flits het 'n inset van elektriese energie uit sy batterye nodig."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_INPUT_AND_OUTPUT"
+      }
+    },
+    {
+      "id": "NST-G4-T3-02-04-Q1",
+      "objective": "NST-G4-T3-02-04",
+      "format": "match",
+      "en": {
+        "prompt": "Match each appliance to its useful output energy.",
+        "options": {
+          "a": "heater",
+          "b": "radio",
+          "c": "fan"
+        },
+        "targets": {
+          "1": "heat",
+          "2": "sound",
+          "3": "movement"
+        },
+        "hint": "What does it give us?",
+        "why": "A heater gives heat, a radio gives sound, and a fan gives movement."
+      },
+      "af": {
+        "prompt": "Pas elke toestel by sy nuttige uitsetenergie.",
+        "options": {
+          "a": "verwarmer",
+          "b": "radio",
+          "c": "waaier"
+        },
+        "targets": {
+          "1": "hitte",
+          "2": "klank",
+          "3": "beweging"
+        },
+        "hint": "Wat gee dit vir ons?",
+        "why": "'n Verwarmer gee hitte, 'n radio gee klank, en 'n waaier gee beweging."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G4-T3-02-04-Q2",
+      "objective": "NST-G4-T3-02-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the useful output energy of a lamp?",
+        "options": {
+          "a": "light",
+          "b": "electricity",
+          "c": "sound"
+        },
+        "hint": "Why do we switch it on?",
+        "why": "A lamp's useful output energy is light."
+      },
+      "af": {
+        "prompt": "Wat is die nuttige uitsetenergie van 'n lamp?",
+        "options": {
+          "a": "lig",
+          "b": "elektrisiteit",
+          "c": "klank"
+        },
+        "hint": "Hoekom skakel ons dit aan?",
+        "why": "'n Lamp se nuttige uitsetenergie is lig."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_INPUT_AND_OUTPUT"
+      }
+    },
+    {
+      "id": "NST-G4-T3-02-04-Q3",
+      "objective": "NST-G4-T3-02-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "The output energy of a machine is the useful energy we get from it.",
+        "hint": "Output means what comes out.",
+        "why": "True: machines and appliances give an output of energy that is useful to us."
+      },
+      "af": {
+        "prompt": "Die uitsetenergie van 'n masjien is die nuttige energie wat ons daaruit kry.",
+        "hint": "Uitset beteken wat uitkom.",
+        "why": "Waar: masjiene en toestelle gee 'n uitset van energie wat vir ons nuttig is."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MIXES_UP_INPUT_AND_OUTPUT"
+      }
+    },
+    {
+      "id": "NST-G4-T3-03-01-Q1",
+      "objective": "NST-G4-T3-03-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each instrument to how you give it energy.",
+        "options": {
+          "a": "flute",
+          "b": "drum",
+          "c": "guitar"
+        },
+        "targets": {
+          "1": "blowing",
+          "2": "beating",
+          "3": "plucking"
+        },
+        "hint": "Blowing, beating or plucking.",
+        "why": "You blow a flute, beat a drum, and pluck a guitar."
+      },
+      "af": {
+        "prompt": "Pas elke instrument by hoe jy energie daaraan gee.",
+        "options": {
+          "a": "fluit",
+          "b": "drom",
+          "c": "kitaar"
+        },
+        "targets": {
+          "1": "blaas",
+          "2": "slaan",
+          "3": "tokkel"
+        },
+        "hint": "Blaas, slaan of tokkel.",
+        "why": "Jy blaas 'n fluit, slaan 'n drom, en tokkel 'n kitaar."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G4-T3-03-01-Q2",
+      "objective": "NST-G4-T3-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What kind of input energy does a drum need?",
+        "options": {
+          "a": "movement (beating)",
+          "b": "electricity",
+          "c": "light"
+        },
+        "hint": "You hit it.",
+        "why": "A drum uses movement input energy: you beat it."
+      },
+      "af": {
+        "prompt": "Watter soort insetenergie het 'n drom nodig?",
+        "options": {
+          "a": "beweging (slaan)",
+          "b": "elektrisiteit",
+          "c": "lig"
+        },
+        "hint": "Jy slaan dit.",
+        "why": "'n Drom gebruik bewegingsinsetenergie: jy slaan dit."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_INPUT_AND_OUTPUT",
+        "c": "MIXES_UP_INPUT_AND_OUTPUT"
+      }
+    },
+    {
+      "id": "NST-G4-T3-03-01-Q3",
+      "objective": "NST-G4-T3-03-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Many musical instruments use movement, such as blowing, beating and plucking, to make them work.",
+        "hint": "Think of how you play them.",
+        "why": "True: many instruments use movement input energy."
+      },
+      "af": {
+        "prompt": "Baie musiekinstrumente gebruik beweging, soos blaas, slaan en tokkel, om hulle te laat werk.",
+        "hint": "Dink aan hoe jy hulle speel.",
+        "why": "Waar: baie instrumente gebruik bewegingsinsetenergie."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NST-G4-T3-03-02-Q1",
+      "objective": "NST-G4-T3-03-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Many musical instruments have parts that can move or vibrate.",
+        "hint": "Look at a guitar string after you pluck it.",
+        "why": "True: many instruments have parts, like strings and drum skins, that move or vibrate."
+      },
+      "af": {
+        "prompt": "Baie musiekinstrumente het dele wat kan beweeg of vibreer.",
+        "hint": "Kyk na 'n kitaarsnaar nadat jy dit getokkel het.",
+        "why": "Waar: baie instrumente het dele, soos snare en tromvelle, wat beweeg of vibreer."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NST-G4-T3-03-02-Q2",
+      "objective": "NST-G4-T3-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which part of a guitar vibrates when you play it?",
+        "options": {
+          "a": "the strings",
+          "b": "the case it is kept in"
+        },
+        "hint": "You pluck it.",
+        "why": "The strings of a guitar vibrate when they are plucked."
+      },
+      "af": {
+        "prompt": "Watter deel van 'n kitaar vibreer wanneer jy dit speel?",
+        "options": {
+          "a": "die snare",
+          "b": "die tas waarin dit gebêre word"
+        },
+        "hint": "Jy tokkel dit.",
+        "why": "Die snare van 'n kitaar vibreer wanneer hulle getokkel word."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T3-03-02-Q3",
+      "objective": "NST-G4-T3-03-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "When you beat a drum, its skin moves quickly up and down. We say it ___.",
+        "options": {
+          "a": "vibrates",
+          "b": "melts"
+        },
+        "hint": "A quick to-and-fro movement.",
+        "why": "The drum skin vibrates."
+      },
+      "af": {
+        "prompt": "Wanneer jy 'n drom slaan, beweeg sy vel vinnig op en af. Ons sê dit ___.",
+        "options": {
+          "a": "vibreer",
+          "b": "smelt"
+        },
+        "hint": "'n Vinnige heen-en-weer beweging.",
+        "why": "Die tromvel vibreer."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T3-03-03-Q1",
+      "objective": "NST-G4-T3-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the main output energy of a musical instrument?",
+        "options": {
+          "a": "sound",
+          "b": "light",
+          "c": "heat"
+        },
+        "hint": "What do you hear?",
+        "why": "Musical instruments produce sound as the main output energy."
+      },
+      "af": {
+        "prompt": "Wat is die hoof-uitsetenergie van 'n musiekinstrument?",
+        "options": {
+          "a": "klank",
+          "b": "lig",
+          "c": "hitte"
+        },
+        "hint": "Wat hoor jy?",
+        "why": "Musiekinstrumente lewer klank as die hoof-uitsetenergie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_INPUT_AND_OUTPUT",
+        "c": "MIXES_UP_INPUT_AND_OUTPUT"
+      }
+    },
+    {
+      "id": "NST-G4-T3-03-03-Q2",
+      "objective": "NST-G4-T3-03-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "A marimba's main output energy is ___.",
+        "options": {
+          "a": "sound",
+          "b": "movement"
+        },
+        "hint": "You hear it.",
+        "why": "A marimba is a musical instrument, so its main output energy is sound."
+      },
+      "af": {
+        "prompt": "'n Marimba se hoof-uitsetenergie is ___.",
+        "options": {
+          "a": "klank",
+          "b": "beweging"
+        },
+        "hint": "Jy hoor dit.",
+        "why": "'n Marimba is 'n musiekinstrument, so sy hoof-uitsetenergie is klank."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_INPUT_AND_OUTPUT"
+      }
+    },
+    {
+      "id": "NST-G4-T3-03-03-Q3",
+      "objective": "NST-G4-T3-03-03",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps in order for a guitar.",
+        "options": {
+          "a": "You pluck a string.",
+          "b": "The string vibrates.",
+          "c": "We hear a sound."
+        },
+        "hint": "Input first, output last.",
+        "why": "You pluck the string (input), the string vibrates, and sound comes out (output)."
+      },
+      "af": {
+        "prompt": "Sit die stappe vir 'n kitaar in volgorde.",
+        "options": {
+          "a": "Jy tokkel 'n snaar.",
+          "b": "Die snaar vibreer.",
+          "c": "Ons hoor 'n klank."
+        },
+        "hint": "Inset eerste, uitset laaste.",
+        "why": "Jy tokkel die snaar (inset), die snaar vibreer, en klank kom uit (uitset)."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T3-04-01-Q1",
+      "objective": "NST-G4-T3-04-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Sound can travel through water and wood, not only through air.",
+        "hint": "Put your ear on a table and tap it.",
+        "why": "True: vibrations travel through materials such as air, water, plastic, metal and wood."
+      },
+      "af": {
+        "prompt": "Klank kan deur water en hout beweeg, nie net deur lug nie.",
+        "hint": "Sit jou oor op 'n tafel en tik daarop.",
+        "why": "Waar: vibrasies beweeg deur materiale soos lug, water, plastiek, metaal en hout."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "SOUND_ONLY_IN_AIR"
+      }
+    },
+    {
+      "id": "NST-G4-T3-04-01-Q2",
+      "objective": "NST-G4-T3-04-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these can sound vibrations travel through? Tap all of them.",
+        "options": {
+          "a": "air",
+          "b": "water",
+          "c": "metal",
+          "d": "wood",
+          "e": "empty space with nothing in it"
+        },
+        "hint": "Air is one.",
+        "why": "Vibrations travel through air, water, plastic, metal and wood."
+      },
+      "af": {
+        "prompt": "Waardeur kan klankvibrasies beweeg? Tik almal.",
+        "options": {
+          "a": "lug",
+          "b": "water",
+          "c": "metaal",
+          "d": "hout",
+          "e": "leë ruimte met niks daarin nie"
+        },
+        "hint": "Lug is een.",
+        "why": "Vibrasies beweeg deur lug, water, plastiek, metaal en hout."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "NST-G4-T3-04-01-Q3",
+      "objective": "NST-G4-T3-04-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "How do musical instruments make sounds?",
+        "options": {
+          "a": "A part vibrates and the vibrations move outwards.",
+          "b": "Sound only travels through air, so the air makes the music.",
+          "c": "Instruments store sound and let it out."
+        },
+        "hint": "Touch a drum after you hit it.",
+        "why": "Instruments make sound through vibrations, which move outwards from the vibrating part."
+      },
+      "af": {
+        "prompt": "Hoe maak musiekinstrumente klanke?",
+        "options": {
+          "a": "'n Deel vibreer en die vibrasies beweeg uitwaarts.",
+          "b": "Klank beweeg net deur lug, so die lug maak die musiek.",
+          "c": "Instrumente stoor klank en laat dit uit."
+        },
+        "hint": "Raak aan 'n drom nadat jy dit geslaan het.",
+        "why": "Instrumente maak klank deur vibrasies, wat uitwaarts beweeg van die deel wat vibreer."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOUND_ONLY_IN_AIR",
+        "c": "MIXES_UP_INPUT_AND_OUTPUT"
+      }
+    },
+    {
+      "id": "NST-G4-T3-04-02-Q1",
+      "objective": "NST-G4-T3-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "How loud or soft a sound is, is called its ___.",
+        "options": {
+          "a": "volume",
+          "b": "pitch"
+        },
+        "hint": "You turn it up on a radio.",
+        "why": "How loud or soft a sound is, is its volume."
+      },
+      "af": {
+        "prompt": "Hoe hard of sag 'n klank is, word sy ___ genoem.",
+        "options": {
+          "a": "volume",
+          "b": "toonhoogte"
+        },
+        "hint": "Jy draai dit op 'n radio op.",
+        "why": "Hoe hard of sag 'n klank is, is sy volume."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_VOLUME_AND_PITCH"
+      }
+    },
+    {
+      "id": "NST-G4-T3-04-02-Q2",
+      "objective": "NST-G4-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "You hit a drum harder. What changes?",
+        "options": {
+          "a": "The sound gets louder.",
+          "b": "The sound gets higher."
+        },
+        "hint": "Harder hits, bigger vibrations.",
+        "why": "Hitting harder makes the sound louder: the volume changes."
+      },
+      "af": {
+        "prompt": "Jy slaan 'n drom harder. Wat verander?",
+        "options": {
+          "a": "Die klank word harder.",
+          "b": "Die klank word hoër."
+        },
+        "hint": "Harder slae, groter vibrasies.",
+        "why": "Om harder te slaan maak die klank harder: die volume verander."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_VOLUME_AND_PITCH"
+      }
+    },
+    {
+      "id": "NST-G4-T3-04-02-Q3",
+      "objective": "NST-G4-T3-04-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Sounds can be made loud or soft.",
+        "hint": "Think of whispering and shouting.",
+        "why": "True: sounds can be made loud or soft. This is volume."
+      },
+      "af": {
+        "prompt": "Klanke kan hard of sag gemaak word.",
+        "hint": "Dink aan fluister en skree.",
+        "why": "Waar: klanke kan hard of sag gemaak word. Dit is volume."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NST-G4-T3-04-03-Q1",
+      "objective": "NST-G4-T3-04-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "How high or low a sound is, is called its ___.",
+        "options": {
+          "a": "pitch",
+          "b": "volume"
+        },
+        "hint": "A bird's song and a lion's roar.",
+        "why": "How high or low a sound is, is its pitch."
+      },
+      "af": {
+        "prompt": "Hoe hoog of laag 'n klank is, word sy ___ genoem.",
+        "options": {
+          "a": "toonhoogte",
+          "b": "volume"
+        },
+        "hint": "'n Voël se lied en 'n leeu se brul.",
+        "why": "Hoe hoog of laag 'n klank is, is sy toonhoogte."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_VOLUME_AND_PITCH"
+      }
+    },
+    {
+      "id": "NST-G4-T3-04-03-Q2",
+      "objective": "NST-G4-T3-04-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each sound to the word that describes it.",
+        "options": {
+          "a": "a whistle",
+          "b": "a big drum",
+          "c": "a shout",
+          "d": "a whisper"
+        },
+        "targets": {
+          "1": "high",
+          "2": "low",
+          "3": "loud",
+          "4": "soft"
+        },
+        "hint": "Volume is loud or soft; pitch is high or low.",
+        "why": "A whistle is high, a big drum is low, a shout is loud, and a whisper is soft."
+      },
+      "af": {
+        "prompt": "Pas elke klank by die woord wat dit beskryf.",
+        "options": {
+          "a": "'n fluitjie",
+          "b": "'n groot drom",
+          "c": "'n skree",
+          "d": "'n fluistering"
+        },
+        "targets": {
+          "1": "hoog",
+          "2": "laag",
+          "3": "hard",
+          "4": "sag"
+        },
+        "hint": "Volume is hard of sag; toonhoogte is hoog of laag.",
+        "why": "'n Fluitjie is hoog, 'n groot drom is laag, 'n skree is hard, en 'n fluistering is sag."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3",
+        "d": "4"
+      }
+    },
+    {
+      "id": "NST-G4-T3-04-03-Q3",
+      "objective": "NST-G4-T3-04-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "High and low sounds describe the pitch of a sound.",
+        "hint": "Pitch or volume?",
+        "why": "True: how high or low a sound is, is its pitch."
+      },
+      "af": {
+        "prompt": "Hoë en lae klanke beskryf die toonhoogte van 'n klank.",
+        "hint": "Toonhoogte of volume?",
+        "why": "Waar: hoe hoog of laag 'n klank is, is sy toonhoogte."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MIXES_UP_VOLUME_AND_PITCH"
+      }
+    },
+    {
+      "id": "NST-G4-T3-04-04-Q1",
+      "objective": "NST-G4-T3-04-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these can be noise pollution? Tap all of them.",
+        "options": {
+          "a": "a loud drill all day",
+          "b": "very loud music all night",
+          "c": "loud factory machines",
+          "d": "soft birdsong"
+        },
+        "hint": "Loud, unpleasant and going on for a long time.",
+        "why": "A loud drill all day, loud music all night and loud factory machines are noise pollution. Soft birdsong is not."
+      },
+      "af": {
+        "prompt": "Watter van hierdie kan geraasbesoedeling wees? Tik almal.",
+        "options": {
+          "a": "'n harde boor die hele dag",
+          "b": "baie harde musiek die hele nag",
+          "c": "harde fabrieksmasjiene",
+          "d": "sagte voëlgesang"
+        },
+        "hint": "Hard, onaangenaam en duur lank.",
+        "why": "'n Harde boor die hele dag, harde musiek die hele nag en harde fabrieksmasjiene is geraasbesoedeling. Sagte voëlgesang nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T3-04-04-Q2",
+      "objective": "NST-G4-T3-04-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is noise pollution?",
+        "options": {
+          "a": "loud, unpleasant sound that goes on for a long time",
+          "b": "a soft song",
+          "c": "dirty water"
+        },
+        "hint": "It is loud and goes on for a long time.",
+        "why": "Noise pollution is sound that is loud, unpleasant or harmful to our ears, and continues for a long time."
+      },
+      "af": {
+        "prompt": "Wat is geraasbesoedeling?",
+        "options": {
+          "a": "harde, onaangename klank wat lank aanhou",
+          "b": "'n sagte liedjie",
+          "c": "vuil water"
+        },
+        "hint": "Dit is hard en duur lank.",
+        "why": "Geraasbesoedeling is klank wat hard, onaangenaam of skadelik vir ons ore is, en lank aanhou."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T3-04-04-Q3",
+      "objective": "NST-G4-T3-04-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "A short, soft sound is noise pollution.",
+        "hint": "Noise pollution is loud and long.",
+        "why": "False: noise pollution is loud, unpleasant or harmful and continues for a long time."
+      },
+      "af": {
+        "prompt": "'n Kort, sagte klank is geraasbesoedeling.",
+        "hint": "Geraasbesoedeling is hard en lank.",
+        "why": "Onwaar: geraasbesoedeling is hard, onaangenaam of skadelik en hou lank aan."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "NST-G4-T3-04-05-Q1",
+      "objective": "NST-G4-T3-04-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "Noise pollution can damage hearing forever.",
+        "hint": "Why do workers wear ear protection?",
+        "why": "True: noise pollution can cause permanent damage to hearing."
+      },
+      "af": {
+        "prompt": "Geraasbesoedeling kan gehoor vir altyd beskadig.",
+        "hint": "Hoekom dra werkers oorbeskerming?",
+        "why": "Waar: geraasbesoedeling kan permanente gehoorskade veroorsaak."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NST-G4-T3-04-05-Q2",
+      "objective": "NST-G4-T3-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What can help people who are hearing-impaired?",
+        "options": {
+          "a": "hearing aids",
+          "b": "louder music",
+          "c": "sunglasses"
+        },
+        "hint": "It is worn in or behind the ear.",
+        "why": "Hearing aids can help people who are hearing-impaired."
+      },
+      "af": {
+        "prompt": "Wat kan mense help wat gehoorgestremd is?",
+        "options": {
+          "a": "gehoorapparate",
+          "b": "harder musiek",
+          "c": "sonbrille"
+        },
+        "hint": "Dit word in of agter die oor gedra.",
+        "why": "Gehoorapparate kan mense help wat gehoorgestremd is."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T3-04-05-Q3",
+      "objective": "NST-G4-T3-04-05",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why should you not listen to very loud music through earphones for hours?",
+        "options": {
+          "a": "It can damage your hearing for good.",
+          "b": "It makes the pitch of the music go up.",
+          "c": "Sound cannot travel through earphones."
+        },
+        "hint": "What can long, loud sound do to ears?",
+        "why": "Loud sound for a long time can cause permanent damage to your hearing."
+      },
+      "af": {
+        "prompt": "Hoekom moet jy nie ure lank na baie harde musiek deur oorfone luister nie?",
+        "options": {
+          "a": "Dit kan jou gehoor vir altyd beskadig.",
+          "b": "Dit laat die toonhoogte van die musiek styg.",
+          "c": "Klank kan nie deur oorfone beweeg nie."
+        },
+        "hint": "Wat kan lang, harde klank aan ore doen?",
+        "why": "Harde klank vir 'n lang tyd kan jou gehoor permanent beskadig."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_VOLUME_AND_PITCH",
+        "c": "SOUND_ONLY_IN_AIR"
+      }
+    },
+    {
+      "id": "NST-G4-T4-01-01-Q1",
+      "objective": "NST-G4-T4-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What shape is the Earth?",
+        "options": {
+          "a": "round like a ball",
+          "b": "flat like a plate",
+          "c": "square like a box"
+        },
+        "hint": "Like a ball.",
+        "why": "The Earth is round like a ball (a sphere)."
+      },
+      "af": {
+        "prompt": "Watter vorm het die Aarde?",
+        "options": {
+          "a": "rond soos 'n bal",
+          "b": "plat soos 'n bord",
+          "c": "vierkantig soos 'n boks"
+        },
+        "hint": "Soos 'n bal.",
+        "why": "Die Aarde is rond soos 'n bal ('n sfeer)."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "EARTH_IS_FLAT",
+        "c": "EARTH_IS_FLAT"
+      }
+    },
+    {
+      "id": "NST-G4-T4-01-01-Q2",
+      "objective": "NST-G4-T4-01-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The Earth is a sphere made of ___.",
+        "options": {
+          "a": "rock",
+          "b": "gas",
+          "c": "ice cream"
+        },
+        "hint": "Think of mountains and stones.",
+        "why": "The Earth is round like a ball and is made of rock."
+      },
+      "af": {
+        "prompt": "Die Aarde is 'n sfeer wat van ___ gemaak is.",
+        "options": {
+          "a": "rots",
+          "b": "gas",
+          "c": "roomys"
+        },
+        "hint": "Dink aan berge en klippe.",
+        "why": "Die Aarde is rond soos 'n bal en is van rots gemaak."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T4-01-01-Q3",
+      "objective": "NST-G4-T4-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "The Earth is flat.",
+        "hint": "Look at a globe.",
+        "why": "False: the Earth is round like a ball (a sphere)."
+      },
+      "af": {
+        "prompt": "Die Aarde is plat.",
+        "hint": "Kyk na 'n aardbol.",
+        "why": "Onwaar: die Aarde is rond soos 'n bal ('n sfeer)."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "EARTH_IS_FLAT"
+      }
+    },
+    {
+      "id": "NST-G4-T4-01-02-Q1",
+      "objective": "NST-G4-T4-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "What are the main surface features of the Earth? Tap all of them.",
+        "options": {
+          "a": "land",
+          "b": "water",
+          "c": "air",
+          "d": "stars"
+        },
+        "hint": "There are three.",
+        "why": "The main surface features of the Earth are land (rocks and soil), water and air."
+      },
+      "af": {
+        "prompt": "Wat is die vernaamste oppervlakkenmerke van die Aarde? Tik almal.",
+        "options": {
+          "a": "land",
+          "b": "water",
+          "c": "lug",
+          "d": "sterre"
+        },
+        "hint": "Daar is drie.",
+        "why": "Die vernaamste oppervlakkenmerke van die Aarde is land (rotse en grond), water en lug."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T4-01-02-Q2",
+      "objective": "NST-G4-T4-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each surface feature to an example.",
+        "options": {
+          "a": "land",
+          "b": "water",
+          "c": "air"
+        },
+        "targets": {
+          "1": "rocks and soil",
+          "2": "oceans and rivers",
+          "3": "what we breathe"
+        },
+        "hint": "What can you stand on, swim in, or breathe?",
+        "why": "Land is rocks and soil, water is oceans and rivers, and air is all around us."
+      },
+      "af": {
+        "prompt": "Pas elke oppervlakkenmerk by 'n voorbeeld.",
+        "options": {
+          "a": "land",
+          "b": "water",
+          "c": "lug"
+        },
+        "targets": {
+          "1": "rotse en grond",
+          "2": "oseane en riviere",
+          "3": "wat ons inasem"
+        },
+        "hint": "Waarop kan jy staan, waarin kan jy swem, of wat kan jy inasem?",
+        "why": "Land is rotse en grond, water is oseane en riviere, en lug is oral om ons."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G4-T4-01-02-Q3",
+      "objective": "NST-G4-T4-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Land, water and air are the main surface features of the Earth.",
+        "hint": "Look out of a window at the ground, a river and the sky.",
+        "why": "True: the main surface features are land, water and air."
+      },
+      "af": {
+        "prompt": "Land, water en lug is die vernaamste oppervlakkenmerke van die Aarde.",
+        "hint": "Kyk by 'n venster uit na die grond, 'n rivier en die lug.",
+        "why": "Waar: die vernaamste oppervlakkenmerke is land, water en lug."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NST-G4-T4-01-03-Q1",
+      "objective": "NST-G4-T4-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What covers most of the Earth's surface?",
+        "options": {
+          "a": "water",
+          "b": "land",
+          "c": "ice cream"
+        },
+        "hint": "Look at all the blue on a globe.",
+        "why": "Most of the Earth's surface is covered with water: oceans and seas."
+      },
+      "af": {
+        "prompt": "Wat bedek die grootste deel van die Aarde se oppervlak?",
+        "options": {
+          "a": "water",
+          "b": "land",
+          "c": "roomys"
+        },
+        "hint": "Kyk na al die blou op 'n aardbol.",
+        "why": "Die grootste deel van die Aarde se oppervlak is met water bedek: oseane en see."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MOSTLY_LAND"
+      }
+    },
+    {
+      "id": "NST-G4-T4-01-03-Q2",
+      "objective": "NST-G4-T4-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Most of the Earth's surface is land.",
+        "hint": "Oceans and seas are very big.",
+        "why": "False: most of the Earth's surface is covered with water (oceans and seas)."
+      },
+      "af": {
+        "prompt": "Die grootste deel van die Aarde se oppervlak is land.",
+        "hint": "Oseane en see is baie groot.",
+        "why": "Onwaar: die grootste deel van die Aarde se oppervlak is met water bedek (oseane en see)."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "MOSTLY_LAND"
+      }
+    },
+    {
+      "id": "NST-G4-T4-01-03-Q3",
+      "objective": "NST-G4-T4-01-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Most of the Earth's surface is covered by oceans and ___.",
+        "options": {
+          "a": "seas",
+          "b": "deserts"
+        },
+        "hint": "Salty water, like at the beach.",
+        "why": "Most of the Earth's surface is covered with oceans and seas."
+      },
+      "af": {
+        "prompt": "Die grootste deel van die Aarde se oppervlak is deur oseane en ___ bedek.",
+        "options": {
+          "a": "see",
+          "b": "woestyne"
+        },
+        "hint": "Sout water, soos by die strand.",
+        "why": "Die grootste deel van die Aarde se oppervlak is met oseane en see bedek."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MOSTLY_LAND"
+      }
+    },
+    {
+      "id": "NST-G4-T4-01-04-Q1",
+      "objective": "NST-G4-T4-01-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "What is the land we can see made up of? Tap all of them.",
+        "options": {
+          "a": "continents",
+          "b": "islands",
+          "c": "oceans"
+        },
+        "hint": "Big pieces and small pieces of land.",
+        "why": "The land is made up of continents (big pieces) and islands (smaller pieces surrounded by water)."
+      },
+      "af": {
+        "prompt": "Waaruit bestaan die land wat ons kan sien? Tik almal.",
+        "options": {
+          "a": "vastelande",
+          "b": "eilande",
+          "c": "oseane"
+        },
+        "hint": "Groot stukke en klein stukke land.",
+        "why": "Die land bestaan uit vastelande (groot stukke) en eilande (kleiner stukke met water rondom)."
+      },
+      "answer": ["a", "b"]
+    },
+    {
+      "id": "NST-G4-T4-01-04-Q2",
+      "objective": "NST-G4-T4-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "South Africa is part of which continent?",
+        "options": {
+          "a": "Africa",
+          "b": "Europe",
+          "c": "Asia"
+        },
+        "hint": "Its name is in our country's name.",
+        "why": "South Africa is on the continent of Africa."
+      },
+      "af": {
+        "prompt": "Suid-Afrika is deel van watter vasteland?",
+        "options": {
+          "a": "Afrika",
+          "b": "Europa",
+          "c": "Asië"
+        },
+        "hint": "Sy naam is in ons land se naam.",
+        "why": "Suid-Afrika is op die vasteland Afrika."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T4-01-04-Q3",
+      "objective": "NST-G4-T4-01-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "A piece of land with water all around it is an ___.",
+        "options": {
+          "a": "island",
+          "b": "ocean"
+        },
+        "hint": "Robben Island is one.",
+        "why": "A piece of land surrounded by water is an island."
+      },
+      "af": {
+        "prompt": "'n Stuk land met water rondom is 'n ___.",
+        "options": {
+          "a": "eiland",
+          "b": "oseaan"
+        },
+        "hint": "Robbeneiland is een.",
+        "why": "'n Stuk land met water rondom is 'n eiland."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T4-01-05-Q1",
+      "objective": "NST-G4-T4-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "There is a thin layer of air around the Earth.",
+        "hint": "We breathe it.",
+        "why": "True: a thin layer of air surrounds the Earth."
+      },
+      "af": {
+        "prompt": "Daar is 'n dun lagie lug om die Aarde.",
+        "hint": "Ons asem dit in.",
+        "why": "Waar: 'n dun lagie lug omring die Aarde."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NST-G4-T4-01-05-Q2",
+      "objective": "NST-G4-T4-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What surrounds the Earth?",
+        "options": {
+          "a": "a thin layer of air",
+          "b": "a thick layer of water",
+          "c": "nothing at all"
+        },
+        "hint": "We breathe it.",
+        "why": "A thin layer of air surrounds the Earth."
+      },
+      "af": {
+        "prompt": "Wat omring die Aarde?",
+        "options": {
+          "a": "'n dun lagie lug",
+          "b": "'n dik lagie water",
+          "c": "glad niks nie"
+        },
+        "hint": "Ons asem dit in.",
+        "why": "'n Dun lagie lug omring die Aarde."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T4-01-05-Q3",
+      "objective": "NST-G4-T4-01-05",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why is the layer of air around the Earth important for living things?",
+        "options": {
+          "a": "Living things need air to breathe.",
+          "b": "The air makes the Earth flat.",
+          "c": "The air covers most of the Earth like the oceans."
+        },
+        "hint": "What do you do with air?",
+        "why": "Living things need air to breathe, and the thin layer of air around the Earth gives them that."
+      },
+      "af": {
+        "prompt": "Hoekom is die lagie lug om die Aarde belangrik vir lewende dinge?",
+        "options": {
+          "a": "Lewende dinge het lug nodig om asem te haal.",
+          "b": "Die lug maak die Aarde plat.",
+          "c": "Die lug bedek die meeste van die Aarde soos die oseane."
+        },
+        "hint": "Wat doen jy met lug?",
+        "why": "Lewende dinge het lug nodig om asem te haal, en die dun lagie lug om die Aarde gee dit vir hulle."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "EARTH_IS_FLAT",
+        "c": "MOSTLY_LAND"
+      }
+    },
+    {
+      "id": "NST-G4-T4-01-06-Q1",
+      "objective": "NST-G4-T4-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "The Earth has many different habitats for living things.",
+        "hint": "Forests, rivers, grasslands, seas.",
+        "why": "True: the Earth has many different habitats for living things."
+      },
+      "af": {
+        "prompt": "Die Aarde het baie verskillende habitats vir lewende dinge.",
+        "hint": "Woude, riviere, grasvelde, see.",
+        "why": "Waar: die Aarde het baie verskillende habitats vir lewende dinge."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NST-G4-T4-01-06-Q2",
+      "objective": "NST-G4-T4-01-06",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are habitats on Earth? Tap all of them.",
+        "options": {
+          "a": "forests",
+          "b": "oceans",
+          "c": "deserts",
+          "d": "the Sun"
+        },
+        "hint": "Places where living things live.",
+        "why": "Forests, oceans and deserts are all habitats on Earth. The Sun is not."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is habitats op Aarde? Tik almal.",
+        "options": {
+          "a": "woude",
+          "b": "oseane",
+          "c": "woestyne",
+          "d": "die Son"
+        },
+        "hint": "Plekke waar lewende dinge woon.",
+        "why": "Woude, oseane en woestyne is almal habitats op Aarde. Die Son is nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T4-01-06-Q3",
+      "objective": "NST-G4-T4-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A penguin, a camel and a fish live in different places. What does this show?",
+        "options": {
+          "a": "The Earth has many different habitats.",
+          "b": "All animals live in the same habitat."
+        },
+        "hint": "Think of the word 'habitat'.",
+        "why": "It shows that the Earth has many different habitats for living things."
+      },
+      "af": {
+        "prompt": "'n Pikkewyn, 'n kameel en 'n vis woon op verskillende plekke. Wat wys dit?",
+        "options": {
+          "a": "Die Aarde het baie verskillende habitats.",
+          "b": "Alle diere woon in dieselfde habitat."
+        },
+        "hint": "Dink aan die woord 'habitat'.",
+        "why": "Dit wys dat die Aarde baie verskillende habitats vir lewende dinge het."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T4-01-07-Q1",
+      "objective": "NST-G4-T4-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "The Earth is a planet in space.",
+        "hint": "It moves around the Sun.",
+        "why": "True: the Earth is a planet in space."
+      },
+      "af": {
+        "prompt": "Die Aarde is 'n planeet in die ruimte.",
+        "hint": "Dit beweeg om die Son.",
+        "why": "Waar: die Aarde is 'n planeet in die ruimte."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NST-G4-T4-01-07-Q2",
+      "objective": "NST-G4-T4-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the Earth?",
+        "options": {
+          "a": "a planet",
+          "b": "a star",
+          "c": "a moon"
+        },
+        "hint": "It moves around the Sun.",
+        "why": "The Earth is a planet in space."
+      },
+      "af": {
+        "prompt": "Wat is die Aarde?",
+        "options": {
+          "a": "'n planeet",
+          "b": "'n ster",
+          "c": "'n maan"
+        },
+        "hint": "Dit beweeg om die Son.",
+        "why": "Die Aarde is 'n planeet in die ruimte."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SUN_IS_NOT_A_STAR"
+      }
+    },
+    {
+      "id": "NST-G4-T4-01-07-Q3",
+      "objective": "NST-G4-T4-01-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The Earth is a ___ in space.",
+        "options": {
+          "a": "planet",
+          "b": "star"
+        },
+        "hint": "Mars is one too.",
+        "why": "The Earth is a planet in space."
+      },
+      "af": {
+        "prompt": "Die Aarde is 'n ___ in die ruimte.",
+        "options": {
+          "a": "planeet",
+          "b": "ster"
+        },
+        "hint": "Mars is ook een.",
+        "why": "Die Aarde is 'n planeet in die ruimte."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T4-01-08-Q1",
+      "objective": "NST-G4-T4-01-08",
+      "format": "choose_all",
+      "en": {
+        "prompt": "What can we see from the Earth? Tap all of them.",
+        "options": {
+          "a": "the Sun",
+          "b": "the Moon",
+          "c": "stars",
+          "d": "the other side of the Earth"
+        },
+        "hint": "Look up in the day and at night.",
+        "why": "From the Earth we can see the Sun, the Moon and stars."
+      },
+      "af": {
+        "prompt": "Wat kan ons van die Aarde af sien? Tik almal.",
+        "options": {
+          "a": "die Son",
+          "b": "die Maan",
+          "c": "sterre",
+          "d": "die ander kant van die Aarde"
+        },
+        "hint": "Kyk op in die dag en in die nag.",
+        "why": "Van die Aarde af kan ons die Son, die Maan en sterre sien."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T4-01-08-Q2",
+      "objective": "NST-G4-T4-01-08",
+      "format": "true_false",
+      "en": {
+        "prompt": "We can see stars from the Earth at night.",
+        "hint": "Look up on a clear night.",
+        "why": "True: from the Earth we can see the Sun, Moon and stars."
+      },
+      "af": {
+        "prompt": "Ons kan in die nag sterre van die Aarde af sien.",
+        "hint": "Kyk op op 'n helder nag.",
+        "why": "Waar: van die Aarde af kan ons die Son, Maan en sterre sien."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NST-G4-T4-01-08-Q3",
+      "objective": "NST-G4-T4-01-08",
+      "format": "match",
+      "en": {
+        "prompt": "Match each thing in the sky to when we usually see it.",
+        "options": {
+          "a": "the Sun",
+          "b": "the stars"
+        },
+        "targets": {
+          "1": "in the day",
+          "2": "at night"
+        },
+        "hint": "One is only in the day; one only at night.",
+        "why": "We see the Sun in the day and stars at night."
+      },
+      "af": {
+        "prompt": "Pas elke ding in die lug by wanneer ons dit gewoonlik sien.",
+        "options": {
+          "a": "die Son",
+          "b": "die sterre"
+        },
+        "targets": {
+          "1": "in die dag",
+          "2": "in die nag"
+        },
+        "hint": "Een is net in die dag; een net in die nag.",
+        "why": "Ons sien die Son in die dag en sterre in die nag."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2"
+      }
+    },
+    {
+      "id": "NST-G4-T4-02-01-Q1",
+      "objective": "NST-G4-T4-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "The Sun is a star.",
+        "hint": "It gives out its own heat and light.",
+        "why": "True: the Sun is a star, made of hot gas."
+      },
+      "af": {
+        "prompt": "Die Son is 'n ster.",
+        "hint": "Dit gee sy eie hitte en lig af.",
+        "why": "Waar: die Son is 'n ster, gemaak van warm gas."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "SUN_IS_NOT_A_STAR"
+      }
+    },
+    {
+      "id": "NST-G4-T4-02-01-Q2",
+      "objective": "NST-G4-T4-02-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are true about the Sun? Tap all of them.",
+        "options": {
+          "a": "It is made of hot gas.",
+          "b": "It gives out heat and light.",
+          "c": "It is much bigger than the Earth.",
+          "d": "It is the closest star to the Earth.",
+          "e": "It is smaller than the Earth."
+        },
+        "hint": "Four are true.",
+        "why": "The Sun is made of hot gas, gives out heat and light, is much bigger than the Earth, and is the closest star to the Earth. It is not small."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is waar oor die Son? Tik almal.",
+        "options": {
+          "a": "Dit is van warm gas gemaak.",
+          "b": "Dit gee hitte en lig af.",
+          "c": "Dit is baie groter as die Aarde.",
+          "d": "Dit is die naaste ster aan die Aarde.",
+          "e": "Dit is kleiner as die Aarde."
+        },
+        "hint": "Vier is waar.",
+        "why": "Die Son is van warm gas gemaak, gee hitte en lig af, is baie groter as die Aarde, en is die naaste ster aan die Aarde. Dit is nie klein nie."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "NST-G4-T4-02-01-Q3",
+      "objective": "NST-G4-T4-02-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "The Sun looks small in the sky. Why?",
+        "options": {
+          "a": "It is very far away, so it looks small.",
+          "b": "It really is smaller than the Earth.",
+          "c": "It is not a star, only a small light."
+        },
+        "hint": "How far away is it?",
+        "why": "The Sun is very big, much bigger than the Earth, but it is very far away, so it looks small."
+      },
+      "af": {
+        "prompt": "Die Son lyk klein in die lug. Hoekom?",
+        "options": {
+          "a": "Dit is baie ver weg, so dit lyk klein.",
+          "b": "Dit is regtig kleiner as die Aarde.",
+          "c": "Dit is nie 'n ster nie, net 'n klein liggie."
+        },
+        "hint": "Hoe ver weg is dit?",
+        "why": "Die Son is baie groot, baie groter as die Aarde, maar dit is baie ver weg, so dit lyk klein."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SUN_IS_SMALL",
+        "c": "SUN_IS_NOT_A_STAR"
+      }
+    },
+    {
+      "id": "NST-G4-T4-02-02-Q1",
+      "objective": "NST-G4-T4-02-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "What does the Sun give to the Earth for living things? Tap all of them.",
+        "options": {
+          "a": "heat",
+          "b": "light",
+          "c": "rain"
+        },
+        "hint": "You feel one and see the other.",
+        "why": "The Sun gives the Earth heat and light for living things."
+      },
+      "af": {
+        "prompt": "Wat gee die Son aan die Aarde vir lewende dinge? Tik almal.",
+        "options": {
+          "a": "hitte",
+          "b": "lig",
+          "c": "reën"
+        },
+        "hint": "Jy voel een en sien die ander.",
+        "why": "Die Son gee die Aarde hitte en lig vir lewende dinge."
+      },
+      "answer": ["a", "b"]
+    },
+    {
+      "id": "NST-G4-T4-02-02-Q2",
+      "objective": "NST-G4-T4-02-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Living things on Earth need heat and light from the Sun.",
+        "hint": "Plants need light to grow.",
+        "why": "True: the Sun provides heat and light to the Earth for living things."
+      },
+      "af": {
+        "prompt": "Lewende dinge op Aarde het hitte en lig van die Son nodig.",
+        "hint": "Plante het lig nodig om te groei.",
+        "why": "Waar: die Son voorsien hitte en lig aan die Aarde vir lewende dinge."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NST-G4-T4-02-02-Q3",
+      "objective": "NST-G4-T4-02-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "What would happen to plants if the Sun stopped shining?",
+        "options": {
+          "a": "They would die, because they need its light and heat.",
+          "b": "Nothing: plants only need water.",
+          "c": "They would grow faster in the dark."
+        },
+        "hint": "What do plants need from the Sun?",
+        "why": "Plants need the Sun's light and heat to live and grow, so without it they would die."
+      },
+      "af": {
+        "prompt": "Wat sou met plante gebeur as die Son ophou skyn?",
+        "options": {
+          "a": "Hulle sou doodgaan, want hulle het sy lig en hitte nodig.",
+          "b": "Niks nie: plante het net water nodig.",
+          "c": "Hulle sou vinniger in die donker groei."
+        },
+        "hint": "Wat het plante van die Son nodig?",
+        "why": "Plante het die Son se lig en hitte nodig om te lewe en te groei, so sonder dit sou hulle doodgaan."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SUN_IS_SMALL",
+        "c": "SUN_IS_SMALL"
+      }
+    },
+    {
+      "id": "NST-G4-T4-03-01-Q1",
+      "objective": "NST-G4-T4-03-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The Earth moves around the Sun in a pathway called its ___.",
+        "options": {
+          "a": "orbit",
+          "b": "axis"
+        },
+        "hint": "A path in space.",
+        "why": "The Earth moves around the Sun in a pathway called the orbit."
+      },
+      "af": {
+        "prompt": "Die Aarde beweeg om die Son in 'n pad wat sy ___ genoem word.",
+        "options": {
+          "a": "wentelbaan",
+          "b": "as"
+        },
+        "hint": "'n Pad in die ruimte.",
+        "why": "Die Aarde beweeg om die Son in 'n pad wat die wentelbaan genoem word."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T4-03-01-Q2",
+      "objective": "NST-G4-T4-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is at the centre of the solar system?",
+        "options": {
+          "a": "the Sun",
+          "b": "the Earth",
+          "c": "the Moon"
+        },
+        "hint": "It is a star.",
+        "why": "The Sun is a star and is at the centre of the solar system."
+      },
+      "af": {
+        "prompt": "Wat is in die middel van die sonnestelsel?",
+        "options": {
+          "a": "die Son",
+          "b": "die Aarde",
+          "c": "die Maan"
+        },
+        "hint": "Dit is 'n ster.",
+        "why": "Die Son is 'n ster en is in die middel van die sonnestelsel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "EARTH_AT_THE_CENTRE",
+        "c": "EARTH_AT_THE_CENTRE"
+      }
+    },
+    {
+      "id": "NST-G4-T4-03-01-Q3",
+      "objective": "NST-G4-T4-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How many planets are there in the solar system?",
+        "options": {
+          "a": "eight",
+          "b": "two",
+          "c": "twenty"
+        },
+        "hint": "The Earth is one of them.",
+        "why": "The Earth is one of eight planets in the solar system."
+      },
+      "af": {
+        "prompt": "Hoeveel planete is daar in die sonnestelsel?",
+        "options": {
+          "a": "agt",
+          "b": "twee",
+          "c": "twintig"
+        },
+        "hint": "Die Aarde is een van hulle.",
+        "why": "Die Aarde is een van agt planete in die sonnestelsel."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T4-03-02-Q1",
+      "objective": "NST-G4-T4-03-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "The Earth gets the right amount of light and heat from the Sun to support life.",
+        "hint": "Not too hot and not too cold.",
+        "why": "True: the Earth gets the right amount of light and heat from the Sun for life."
+      },
+      "af": {
+        "prompt": "Die Aarde kry die regte hoeveelheid lig en hitte van die Son om lewe te onderhou.",
+        "hint": "Nie te warm nie en nie te koud nie.",
+        "why": "Waar: die Aarde kry die regte hoeveelheid lig en hitte van die Son vir lewe."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NST-G4-T4-03-02-Q2",
+      "objective": "NST-G4-T4-03-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why can plants and animals live on Earth?",
+        "options": {
+          "a": "It gets the right amount of light and heat from the Sun.",
+          "b": "It is at the centre of the solar system.",
+          "c": "It gets no heat from the Sun at all."
+        },
+        "hint": "Think of the Sun's light and heat.",
+        "why": "The Earth gets just the right amount of light and heat from the Sun to support life."
+      },
+      "af": {
+        "prompt": "Hoekom kan plante en diere op Aarde lewe?",
+        "options": {
+          "a": "Dit kry die regte hoeveelheid lig en hitte van die Son.",
+          "b": "Dit is in die middel van die sonnestelsel.",
+          "c": "Dit kry glad nie hitte van die Son nie."
+        },
+        "hint": "Dink aan die Son se lig en hitte.",
+        "why": "Die Aarde kry net die regte hoeveelheid lig en hitte van die Son om lewe te onderhou."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "EARTH_AT_THE_CENTRE",
+        "c": "SUN_IS_SMALL"
+      }
+    },
+    {
+      "id": "NST-G4-T4-03-02-Q3",
+      "objective": "NST-G4-T4-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What would happen if the Earth got much more heat from the Sun?",
+        "options": {
+          "a": "It would be too hot for living things.",
+          "b": "Living things would grow better."
+        },
+        "hint": "Too much is a problem.",
+        "why": "It would be too hot for life. The Earth gets the right amount, not too much and not too little."
+      },
+      "af": {
+        "prompt": "Wat sou gebeur as die Aarde baie meer hitte van die Son kry?",
+        "options": {
+          "a": "Dit sou te warm wees vir lewende dinge.",
+          "b": "Lewende dinge sou beter groei."
+        },
+        "hint": "Te veel is 'n probleem.",
+        "why": "Dit sou te warm wees vir lewe. Die Aarde kry die regte hoeveelheid, nie te veel nie en nie te min nie."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T4-04-01-Q1",
+      "objective": "NST-G4-T4-04-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are true about the Moon? Tap all of them.",
+        "options": {
+          "a": "It is a ball of rock.",
+          "b": "It has no air or water.",
+          "c": "It is smaller than the Earth.",
+          "d": "It has rivers and seas of water."
+        },
+        "hint": "Think about rock, air and water.",
+        "why": "The Moon is a ball of rock, has no air or water, and is smaller than the Earth."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is waar oor die Maan? Tik almal.",
+        "options": {
+          "a": "Dit is 'n bal van rots.",
+          "b": "Dit het geen lug of water nie.",
+          "c": "Dit is kleiner as die Aarde.",
+          "d": "Dit het riviere en see van water."
+        },
+        "hint": "Dink aan rots, lug en water.",
+        "why": "Die Maan is 'n bal van rots, het geen lug of water nie, en is kleiner as die Aarde."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T4-04-01-Q2",
+      "objective": "NST-G4-T4-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is closer to the Earth?",
+        "options": {
+          "a": "the Moon",
+          "b": "the Sun"
+        },
+        "hint": "One takes a few days to reach by rocket.",
+        "why": "The Moon is closer to the Earth than the Sun."
+      },
+      "af": {
+        "prompt": "Watter is nader aan die Aarde?",
+        "options": {
+          "a": "die Maan",
+          "b": "die Son"
+        },
+        "hint": "Een neem 'n paar dae om per vuurpyl te bereik.",
+        "why": "Die Maan is nader aan die Aarde as die Son."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T4-04-01-Q3",
+      "objective": "NST-G4-T4-04-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "There is air and water on the Moon.",
+        "hint": "Astronauts took air with them.",
+        "why": "False: there is no air and water on the Moon."
+      },
+      "af": {
+        "prompt": "Daar is lug en water op die Maan.",
+        "hint": "Ruimtevaarders het lug saamgeneem.",
+        "why": "Onwaar: daar is geen lug en water op die Maan nie."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "NST-G4-T4-04-02-Q1",
+      "objective": "NST-G4-T4-04-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "We can see the Moon because the Sun's light shines on it.",
+        "hint": "The Moon does not make its own light.",
+        "why": "True: the Sun's light shines onto the Moon, and we see the part that is lit."
+      },
+      "af": {
+        "prompt": "Ons kan die Maan sien omdat die Son se lig daarop skyn.",
+        "hint": "Die Maan maak nie sy eie lig nie.",
+        "why": "Waar: die Son se lig skyn op die Maan, en ons sien die deel wat verlig is."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MOON_MAKES_ITS_OWN_LIGHT"
+      }
+    },
+    {
+      "id": "NST-G4-T4-04-02-Q2",
+      "objective": "NST-G4-T4-04-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why does the Moon seem to change shape during the month?",
+        "options": {
+          "a": "We see a different sunlit part of it.",
+          "b": "The Moon really grows and shrinks.",
+          "c": "The Moon turns its own light on and off."
+        },
+        "hint": "Which part do we see?",
+        "why": "We only see the part of the Moon that sunlight shines on, and that changes. These are the phases of the Moon."
+      },
+      "af": {
+        "prompt": "Hoekom lyk dit of die Maan gedurende die maand van vorm verander?",
+        "options": {
+          "a": "Ons sien 'n ander sonverligte deel daarvan.",
+          "b": "Die Maan groei en krimp regtig.",
+          "c": "Die Maan skakel sy eie lig aan en af."
+        },
+        "hint": "Watter deel sien ons?",
+        "why": "Ons sien net die deel van die Maan waarop sonlig skyn, en dit verander. Dit is die fases van die Maan."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MOON_CHANGES_SHAPE",
+        "c": "MOON_MAKES_ITS_OWN_LIGHT"
+      }
+    },
+    {
+      "id": "NST-G4-T4-04-02-Q3",
+      "objective": "NST-G4-T4-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The pattern of the Moon's phases repeats about every ___.",
+        "options": {
+          "a": "month",
+          "b": "day",
+          "c": "year"
+        },
+        "hint": "29 ½ days.",
+        "why": "The pattern of the phases repeats every 29 ½ days, about a month."
+      },
+      "af": {
+        "prompt": "Die patroon van die Maan se fases herhaal omtrent elke ___.",
+        "options": {
+          "a": "maand",
+          "b": "dag",
+          "c": "jaar"
+        },
+        "hint": "29 ½ dae.",
+        "why": "Die patroon van die fases herhaal elke 29 ½ dae, omtrent 'n maand."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T4-05-01-Q1",
+      "objective": "NST-G4-T4-05-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "People have used rockets to go into space and to travel to the Moon.",
+        "hint": "How did astronauts get to the Moon?",
+        "why": "True: people have used rockets to go into space and to the Moon."
+      },
+      "af": {
+        "prompt": "Mense het vuurpyle gebruik om die ruimte in te gaan en na die Maan te reis.",
+        "hint": "Hoe het ruimtevaarders by die Maan uitgekom?",
+        "why": "Waar: mense het vuurpyle gebruik om die ruimte in te gaan en na die Maan."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NST-G4-T4-05-01-Q2",
+      "objective": "NST-G4-T4-05-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What have people used to travel to the Moon?",
+        "options": {
+          "a": "a rocket",
+          "b": "an aeroplane",
+          "c": "a hot-air balloon"
+        },
+        "hint": "It blasts off with fire and gases.",
+        "why": "People have used rockets to go into space and to travel to the Moon."
+      },
+      "af": {
+        "prompt": "Wat het mense gebruik om na die Maan te reis?",
+        "options": {
+          "a": "'n vuurpyl",
+          "b": "'n vliegtuig",
+          "c": "'n warmlugballon"
+        },
+        "hint": "Dit skiet op met vuur en gasse.",
+        "why": "Mense het vuurpyle gebruik om die ruimte in te gaan en na die Maan te reis."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T4-05-01-Q3",
+      "objective": "NST-G4-T4-05-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "People have used ___ to go into space.",
+        "options": {
+          "a": "rockets",
+          "b": "bicycles"
+        },
+        "hint": "They are tall and blast off.",
+        "why": "People have used rockets to go into space."
+      },
+      "af": {
+        "prompt": "Mense het ___ gebruik om die ruimte in te gaan.",
+        "options": {
+          "a": "vuurpyle",
+          "b": "fietse"
+        },
+        "hint": "Hulle is lank en skiet op.",
+        "why": "Mense het vuurpyle gebruik om die ruimte in te gaan."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T4-05-02-Q1",
+      "objective": "NST-G4-T4-05-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a rocket?",
+        "options": {
+          "a": "a system that pushes vehicles into space",
+          "b": "a kind of star",
+          "c": "a telescope"
+        },
+        "hint": "It pushes vehicles up.",
+        "why": "A rocket is a system used to propel (push) vehicles into space."
+      },
+      "af": {
+        "prompt": "Wat is 'n vuurpyl?",
+        "options": {
+          "a": "'n stelsel wat voertuie die ruimte in stoot",
+          "b": "'n soort ster",
+          "c": "'n teleskoop"
+        },
+        "hint": "Dit stoot voertuie op.",
+        "why": "'n Vuurpyl is 'n stelsel wat gebruik word om voertuie die ruimte in te dryf (stoot)."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T4-05-02-Q2",
+      "objective": "NST-G4-T4-05-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "A rocket is a system used to propel vehicles into space.",
+        "hint": "Propel means push forward.",
+        "why": "True: a rocket is a system used to propel vehicles into space."
+      },
+      "af": {
+        "prompt": "'n Vuurpyl is 'n stelsel wat gebruik word om voertuie die ruimte in te dryf.",
+        "hint": "Dryf beteken vorentoe stoot.",
+        "why": "Waar: 'n vuurpyl is 'n stelsel wat gebruik word om voertuie die ruimte in te dryf."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NST-G4-T4-05-02-Q3",
+      "objective": "NST-G4-T4-05-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "A rocket is a system used to ___ vehicles into space.",
+        "options": {
+          "a": "propel",
+          "b": "pull back"
+        },
+        "hint": "It means to push forward.",
+        "why": "A rocket propels (pushes) vehicles into space."
+      },
+      "af": {
+        "prompt": "'n Vuurpyl is 'n stelsel wat gebruik word om voertuie die ruimte in te ___.",
+        "options": {
+          "a": "dryf",
+          "b": "terugtrek"
+        },
+        "hint": "Dit beteken om vorentoe te stoot.",
+        "why": "'n Vuurpyl dryf (stoot) voertuie die ruimte in."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G4-T4-05-03-Q1",
+      "objective": "NST-G4-T4-05-03",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "How does a rocket move upwards?",
+        "options": {
+          "a": "It pushes exhaust gases out of its back end.",
+          "b": "It pushes against the ground with legs.",
+          "c": "Wings flap and push on the air."
+        },
+        "hint": "Look at the back end.",
+        "why": "A rocket moves by pushing exhaust gases out through its back end."
+      },
+      "af": {
+        "prompt": "Hoe beweeg 'n vuurpyl opwaarts?",
+        "options": {
+          "a": "Dit stoot uitlaatgasse by sy agterkant uit.",
+          "b": "Dit stoot met bene teen die grond.",
+          "c": "Vlerke klap en stoot teen die lug."
+        },
+        "hint": "Kyk na die agterkant.",
+        "why": "'n Vuurpyl beweeg deur uitlaatgasse by sy agterkant uit te stoot."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ROCKET_PUSHES_ON_AIR",
+        "c": "ROCKET_PUSHES_ON_AIR"
+      }
+    },
+    {
+      "id": "NST-G4-T4-05-03-Q2",
+      "objective": "NST-G4-T4-05-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "A rocket moves by pushing gases out of its back end.",
+        "hint": "Think of a balloon you let go of.",
+        "why": "True: a rocket moves by pushing exhaust gases out through its back end."
+      },
+      "af": {
+        "prompt": "'n Vuurpyl beweeg deur gasse by sy agterkant uit te stoot.",
+        "hint": "Dink aan 'n ballon wat jy los.",
+        "why": "Waar: 'n vuurpyl beweeg deur uitlaatgasse by sy agterkant uit te stoot."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "ROCKET_PUSHES_ON_AIR"
+      }
+    },
+    {
+      "id": "NST-G4-T4-05-03-Q3",
+      "objective": "NST-G4-T4-05-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Gases rush out of the back of a rocket. Which way does the rocket go?",
+        "options": {
+          "a": "forward, away from the gases",
+          "b": "backward, with the gases"
+        },
+        "hint": "The opposite way to the gases.",
+        "why": "The gases push out of the back, so the rocket moves forward, the opposite way."
+      },
+      "af": {
+        "prompt": "Gasse jaag by die agterkant van 'n vuurpyl uit. In watter rigting gaan die vuurpyl?",
+        "options": {
+          "a": "vorentoe, weg van die gasse af",
+          "b": "agtertoe, saam met die gasse"
+        },
+        "hint": "Die teenoorgestelde rigting as die gasse.",
+        "why": "Die gasse stoot by die agterkant uit, so die vuurpyl beweeg vorentoe, die teenoorgestelde rigting."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ROCKET_PUSHES_ON_AIR"
+      }
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "NST-G4-T4-04-03",
+      "why": "Moon stories differ from culture to culture and family to family. Children hear and share them in class and at home; we do not write our own versions to test."
+    }
+  ]
+}

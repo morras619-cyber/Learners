@@ -582,6 +582,7 @@ that is already in the database.
     and Technology Term 1 (51 questions, drafts) - **done**.
 26. The rest of Natural Sciences (and Technology), one grade at a time. 26a, Grade 6 Terms
     2-4 (183 questions, drafts; every Grade 6 NST objective now has questions) - **done**.
-    Next: 26b Grade 4, 26c Grade 5, 26d Grade 7 Natural Sciences, 26e Grade 7 Technology.
+    26b, Grade 4 Terms 1-4 (180 questions, drafts; one objective classroom only) - **done**.
+    Next: 26c Grade 5, 26d Grade 7 Natural Sciences, 26e Grade 7 Technology.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
