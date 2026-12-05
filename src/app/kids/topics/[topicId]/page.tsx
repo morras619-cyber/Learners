@@ -15,7 +15,17 @@ import { markInClassAction, unmarkInClassAction } from "../actions";
 import { classTopicIds } from "@/lib/class-topics";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
-import { BackButton, BTN_PRIMARY, cardClass, HelperBubble, TopBar } from "@/components/kids/ui";
+import {
+  BackButton,
+  BTN_PRIMARY,
+  cardClass,
+  HelperBubble,
+  IconTile,
+  SOFT_SHADOW,
+  TopBar,
+} from "@/components/kids/ui";
+import { PinIcon, SubjectIcon } from "@/components/kids/icons";
+import { displayTitle } from "@/components/kids/title";
 
 export const metadata: Metadata = { title: "Topic - Learners" };
 
@@ -34,11 +44,14 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
     <div lang={htmlLang(learner.language)} className="contents">
       {topic.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
       <TopBar back={<BackButton href={`/kids/subjects/${topic.subject.code}`} label={t.back} />}>
-        <p className="flex-1 text-left text-lg font-semibold text-zinc-600">
+        <p className="flex flex-1 items-center gap-2 text-left text-lg font-bold text-zinc-600">
+          <SubjectIcon code={topic.subject.code} className="h-8 w-8" />
           {topic.subject.name} · {t.term(topic.term.number)}
         </p>
       </TopBar>
-      <h1 className="text-3xl font-extrabold">{topic.title}</h1>
+      <h1 className="text-brand-teal w-full text-left text-4xl leading-tight font-black">
+        {displayTitle(topic.title)}
+      </h1>
       {canPractise ? (
         <form action={startPracticeAction.bind(null, topic.id)} className="w-full">
           <button type="submit" className={`${BTN_PRIMARY} min-h-20`}>
@@ -52,10 +65,10 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
       {inClass ? (
         <form
           action={unmarkInClassAction.bind(null, topic.id)}
-          className="flex w-full flex-col items-center gap-2 rounded-3xl border-2 border-b-[6px] border-green-500 bg-white p-3"
+          className={`flex w-full flex-col items-center gap-1 rounded-[24px] bg-white p-3 ring-2 ring-green-500/70 ${SOFT_SHADOW}`}
         >
-          <p className="text-2xl font-bold">
-            <span aria-hidden>📌</span> {t.inClassNow}
+          <p className="flex items-center gap-2 text-2xl font-extrabold">
+            <PinIcon className="h-7 w-7" /> {t.inClassNow}
           </p>
           <button
             type="submit"
@@ -66,12 +79,15 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
         </form>
       ) : (
         <form action={markInClassAction.bind(null, topic.id)} className="w-full">
-          <button type="submit" className={`${cardClass("green")} justify-center`}>
-            <span aria-hidden>📌</span> {t.markInClass}
+          <button type="submit" className={cardClass()}>
+            <IconTile tone="coral">
+              <PinIcon className="h-8 w-8" />
+            </IconTile>
+            <span className="flex-1">{t.markInClass}</span>
           </button>
         </form>
       )}
-      <details className="w-full rounded-3xl border-2 border-zinc-200 bg-white p-3 text-left">
+      <details className="w-full rounded-[24px] bg-white/70 px-4 py-1 text-left ring-1 ring-black/5">
         <summary className="min-h-12 cursor-pointer py-3 text-base font-semibold">
           {t.forGrownUps}
         </summary>

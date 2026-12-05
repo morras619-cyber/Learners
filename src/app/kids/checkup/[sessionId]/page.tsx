@@ -11,7 +11,10 @@ import { messagesFor } from "@/i18n";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { KidsPage } from "../../KidsPage";
 import { DxCard } from "./DxCard";
-import { BTN_PRIMARY } from "@/components/kids/ui";
+import { ActivityHeader, BTN_PRIMARY, FinishCard } from "@/components/kids/ui";
+import { learnerOptions, topicForLearner } from "@/curriculum/browse";
+import { getConfig } from "@/lib/config";
+import { totalXp } from "@/practice/session";
 
 export const metadata: Metadata = { title: "Check-up - Learners" };
 
@@ -37,10 +40,21 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
           ? dx.stepIndependent
           : dx.stepRetest;
 
+  const opts = learnerOptions(learner, getConfig().allowDraftContent);
+  const topic = await topicForLearner(getDb(), view.topic.id, opts);
+  const xp = await totalXp(getDb(), learner.id);
+  const topicHref = `/kids/topics/${view.topic.id}`;
+
   return (
     <div lang={htmlLang(learner.language)} className="contents">
+      <ActivityHeader
+        subject={topic?.subject.name}
+        subjectCode={view.topic.subject.code}
+        closeHref={topicHref}
+        closeLabel={m.kids.close}
+      />
       {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
-      <h1 className="text-brand-teal w-full text-left text-xl leading-snug font-extrabold">
+      <h1 className="text-brand-teal w-full text-left text-lg leading-snug font-extrabold">
         {heading}
         {view.skillName && <span className="font-semibold"> · {view.skillName}</span>}
       </h1>
@@ -53,17 +67,21 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
           total={view.total}
           question={view.current}
           language={learner.language}
+          grade={learner.gradeNumber}
+          xp={xp}
         />
       ) : (
-        <>
-          <Buddy {...buddy} mood="happy" size="lg" />
-          <p className="text-3xl font-bold">{dx.checkupFinished}</p>
-          {view.kind === "checkup" && <p className="text-xl">{dx.checkupThanks}</p>}
-          {view.xpEarned > 0 && <p className="text-2xl font-semibold">⭐ +{view.xpEarned} XP</p>}
-          <Link href={`/kids/topics/${view.topic.id}`} className={BTN_PRIMARY}>
+        <FinishCard
+          title={m.kids.greatWork}
+          lines={[dx.checkupFinished, ...(view.kind === "checkup" ? [dx.checkupThanks] : [])]}
+          earnedLabel={m.kids.youEarned}
+          xpEarned={view.xpEarned}
+          buddy={<Buddy {...buddy} mood="happy" size="md" />}
+        >
+          <Link href={topicHref} className={BTN_PRIMARY}>
             {dx.nextSteps}
           </Link>
-        </>
+        </FinishCard>
       )}
     </div>
   );

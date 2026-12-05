@@ -5,13 +5,28 @@ import { toLanguage } from "@/i18n/languages";
 import type { Learner } from "@/diagnosis/checkup";
 import { topicDiagnosis, type StepKind } from "@/diagnosis/report";
 import { startCheckupAction, startStepAction } from "./actions";
-import { BTN_DONE, BTN_PRIMARY } from "@/components/kids/ui";
+import { BTN_PRIMARY, BTN_QUIET, IconTile, SOFT_SHADOW, type Tone } from "@/components/kids/ui";
+import {
+  BookIcon,
+  BulbIcon,
+  Check,
+  Chevron,
+  FlagIcon,
+  PencilIcon,
+  TargetIcon,
+} from "@/components/kids/icons";
 
-const STEP_EMOJI: Record<StepKind, string> = {
-  lesson: "📖",
-  guided: "💡",
-  independent: "✏️",
-  retest: "🏁",
+const STEP_ICON: Record<StepKind, typeof BookIcon> = {
+  lesson: BookIcon,
+  guided: BulbIcon,
+  independent: PencilIcon,
+  retest: FlagIcon,
+};
+const STEP_TONE: Record<StepKind, Tone> = {
+  lesson: "sky",
+  guided: "lavender",
+  independent: "yellow",
+  retest: "mint",
 };
 
 /**
@@ -45,24 +60,31 @@ export async function CheckupPanel({
             ? t.stepRetestTomorrow
             : t.stepRetest;
 
+  const hasNext = d.plans.some((p) => p.steps.some((s) => s.status === "next"));
+
   return (
     <section
-      className="border-brand-mint flex w-full flex-col gap-3 rounded-3xl border-2 border-b-[6px] bg-white p-4 text-left shadow-sm"
+      className={`flex w-full flex-col gap-4 rounded-[28px] bg-white p-4 text-left ring-1 ring-black/5 ${SOFT_SHADOW}`}
       aria-labelledby={`checkup-${topicId}`}
     >
-      <h2 id={`checkup-${topicId}`} className="text-brand-teal text-2xl font-extrabold">
-        <span aria-hidden>🔍</span> {t.checkupTitle}
-        {showTitle && <span className="block text-lg font-semibold">{showTitle}</span>}
-      </h2>
+      <div className="flex items-center gap-3">
+        <IconTile tone="coral">
+          <TargetIcon className="h-9 w-9" />
+        </IconTile>
+        <h2 id={`checkup-${topicId}`} className="text-2xl font-black text-[#1b2540]">
+          {t.checkupTitle}
+          {showTitle && <span className="block text-lg font-semibold">{showTitle}</span>}
+        </h2>
+      </div>
       {d.checkups.doneToday && !d.checkups.unfinished ? (
-        <p className="text-xl">{t.checkupDoneToday}</p>
+        <p className="text-lg font-semibold text-zinc-600">{t.checkupDoneToday}</p>
       ) : (
         <>
           {d.checkups.finished === 0 && !d.checkups.unfinished && (
-            <p className="text-lg">{t.checkupIntro}</p>
+            <p className="text-lg text-zinc-700">{t.checkupIntro}</p>
           )}
           <form action={startCheckupAction.bind(null, topicId)} className="w-full">
-            <button type="submit" className={BTN_DONE}>
+            <button type="submit" className={hasNext ? BTN_QUIET : BTN_PRIMARY}>
               {d.checkups.unfinished ? t.continueCheckup : t.startCheckup}
             </button>
           </form>
@@ -71,36 +93,60 @@ export async function CheckupPanel({
 
       {d.plans.length > 0 && (
         <div className="flex flex-col gap-3">
-          <h3 className="text-xl font-extrabold">{t.nextSteps}</h3>
+          <h3 className="text-xl font-extrabold text-[#1b2540]">{t.nextSteps}</h3>
           {d.plans.map((p) => (
             <div key={p.skillId} className="flex flex-col gap-2">
-              <p className="text-lg font-semibold">
+              <p className="text-lg font-bold text-zinc-600">
                 {language === "af" ? p.childNameAf : p.childName}
               </p>
-              <ol className="flex flex-col gap-2">
-                {p.steps.map((s) => (
-                  <li key={s.kind}>
-                    {s.status === "next" ? (
-                      <form action={startStepAction.bind(null, topicId, p.skillId, s.kind)}>
-                        <button type="submit" className={`${BTN_PRIMARY} justify-start text-xl`}>
-                          <span aria-hidden>{STEP_EMOJI[s.kind]}</span>
-                          {stepLabel(s.kind, s.status)}
-                        </button>
-                      </form>
-                    ) : (
-                      <p
-                        className={`flex min-h-12 items-center gap-3 rounded-3xl border-2 px-4 text-lg font-semibold ${
-                          s.status === "done"
-                            ? "border-green-400 bg-green-50 text-green-950"
-                            : "border-zinc-200 bg-zinc-50 text-zinc-700"
-                        }`}
-                      >
-                        <span aria-hidden>{s.status === "done" ? "✅" : STEP_EMOJI[s.kind]}</span>
-                        {stepLabel(s.kind, s.status)}
-                      </p>
-                    )}
-                  </li>
-                ))}
+              <ol className="relative flex flex-col gap-2">
+                <span
+                  className="absolute top-7 bottom-7 left-7 w-1 -translate-x-1/2 rounded-full bg-[#ece6d8]"
+                  aria-hidden
+                />
+                {p.steps.map((s) => {
+                  const Icon = STEP_ICON[s.kind];
+                  const label = stepLabel(s.kind, s.status);
+                  const tile = (
+                    <span className="relative">
+                      <IconTile tone={STEP_TONE[s.kind]}>
+                        <Icon className="h-8 w-8" />
+                      </IconTile>
+                      {s.status === "done" && (
+                        <span className="absolute -right-1 -bottom-1 flex h-6 w-6 items-center justify-center rounded-full bg-green-500 text-white ring-2 ring-white">
+                          <Check className="h-4 w-4" />
+                        </span>
+                      )}
+                    </span>
+                  );
+                  return (
+                    <li key={s.kind} className="relative">
+                      {s.status === "next" ? (
+                        <form action={startStepAction.bind(null, topicId, p.skillId, s.kind)}>
+                          <button
+                            type="submit"
+                            className={`ring-brand-teal flex min-h-16 w-full items-center gap-3 rounded-[22px] bg-white pr-3 text-left text-xl font-extrabold text-[#1b2540] ring-2 transition active:scale-[0.99] ${SOFT_SHADOW}`}
+                          >
+                            {tile}
+                            <span className="flex-1">{label}</span>
+                            <span className="bg-brand-teal flex h-10 w-10 items-center justify-center rounded-full text-white">
+                              <Chevron className="h-6 w-6" />
+                            </span>
+                          </button>
+                        </form>
+                      ) : (
+                        <p
+                          className={`flex min-h-16 items-center gap-3 text-lg font-bold ${
+                            s.status === "done" ? "text-zinc-700" : "text-zinc-500 opacity-70"
+                          }`}
+                        >
+                          {tile}
+                          {label}
+                        </p>
+                      )}
+                    </li>
+                  );
+                })}
               </ol>
             </div>
           ))}

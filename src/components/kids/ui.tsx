@@ -7,65 +7,100 @@
  */
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ArrowLeft, Close, Lock, Logo, StarIcon, SubjectIcon } from "./icons";
 
 // ---- Buttons and cards (class names, so links, buttons and forms share them) --------------
 
-const PRESS = "transition active:translate-y-1 active:border-b-2 disabled:opacity-50";
+const PRESS =
+  "transition duration-150 active:translate-y-0.5 active:scale-[0.99] disabled:opacity-50 disabled:active:translate-y-0";
+/** A soft, layered shadow, tinted teal, used on every raised surface. */
+export const SOFT_SHADOW =
+  "shadow-[0_1px_2px_rgba(16,91,86,0.08),0_10px_24px_-10px_rgba(16,91,86,0.30)]";
 
-/** The main action: Next, Start, Check. */
-export const BTN_PRIMARY = `flex min-h-16 w-full items-center justify-center gap-2 rounded-3xl border-b-[6px] border-blue-900 bg-blue-700 px-4 text-2xl font-extrabold text-white ${PRESS}`;
+/** The main action: Next, Start, Continue. Deep teal. */
+export const BTN_PRIMARY = `flex min-h-16 w-full items-center justify-center gap-3 rounded-[22px] bg-gradient-to-b from-[#16756e] to-brand-teal px-5 text-2xl font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_6px_0_#0b3f3b,0_14px_24px_-10px_rgba(11,63,59,0.6)] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_2px_0_#0b3f3b] ${PRESS}`;
+/** "Check answer": green, with a tick. */
+export const BTN_CHECK = `flex min-h-16 w-full items-center justify-center gap-3 rounded-[22px] bg-gradient-to-b from-[#3cc152] to-[#21a03a] px-5 text-2xl font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_6px_0_#16782a,0_14px_24px_-10px_rgba(22,120,42,0.6)] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_2px_0_#16782a] ${PRESS}`;
 /** Finishing something well: "I've got it!". */
-export const BTN_DONE = `flex min-h-16 w-full items-center justify-center gap-2 rounded-3xl border-b-[6px] border-brand-teal-dark bg-brand-teal px-4 text-2xl font-extrabold text-white ${PRESS}`;
+export const BTN_DONE = BTN_PRIMARY;
 /** A quieter choice: log out, back to the list. */
-export const BTN_QUIET = `flex min-h-14 w-full items-center justify-center gap-2 rounded-3xl border-2 border-b-[6px] border-zinc-300 bg-white px-4 text-xl font-bold text-zinc-800 ${PRESS}`;
+export const BTN_QUIET = `flex min-h-14 w-full items-center justify-center gap-2 rounded-[22px] bg-white px-4 text-xl font-bold text-brand-teal ring-1 ring-brand-teal/10 ${SOFT_SHADOW} ${PRESS}`;
 
 const ACCENTS = {
-  teal: "border-brand-mint",
-  lavender: "border-brand-lavender",
-  yellow: "border-brand-yellow",
-  coral: "border-brand-coral",
-  green: "border-green-500",
+  teal: "",
+  lavender: "",
+  yellow: "",
+  coral: "",
+  green: "ring-2 ring-green-500/70",
 } as const;
 export type Accent = keyof typeof ACCENTS;
 
-/** A big tappable card (subjects, topics, next steps), white with a coloured edge. */
+/** A big tappable card (subjects, topics, next steps): white, softly raised. */
 export function cardClass(accent: Accent = "teal") {
-  return `flex min-h-16 w-full items-center gap-3 rounded-3xl border-2 border-b-[6px] bg-white px-4 py-3 text-left text-xl font-bold text-zinc-900 shadow-sm ${ACCENTS[accent]} ${PRESS}`;
+  return `flex min-h-16 w-full items-center gap-3 rounded-[24px] bg-white px-4 py-3 text-left text-xl font-bold text-zinc-900 ring-1 ring-black/5 ${SOFT_SHADOW} ${ACCENTS[accent]} ${PRESS}`;
 }
 
-/** An answer choice. */
-export const CHOICE = `min-h-16 w-full rounded-3xl border-2 border-b-[6px] border-blue-300 bg-white p-2 text-2xl font-bold text-zinc-900 ${PRESS}`;
+/** An answer choice: a big white key. */
+export const CHOICE = `min-h-16 w-full rounded-[20px] bg-white p-2 text-2xl font-extrabold text-[#1b2540] ring-1 ring-[#d9d4ec] shadow-[0_4px_0_#d9d4ec,0_10px_18px_-10px_rgba(27,37,64,0.35)] active:shadow-[0_1px_0_#d9d4ec] ${PRESS}`;
+
+/** A coloured square behind an icon. */
+export function IconTile({ children, tone = "mint" }: { children: ReactNode; tone?: Tone }) {
+  return (
+    <span
+      className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${TONES[tone]}`}
+    >
+      {children}
+    </span>
+  );
+}
+const TONES = {
+  mint: "bg-[#e3f6f3]",
+  lavender: "bg-[#eeecfc]",
+  yellow: "bg-[#fff1d6]",
+  coral: "bg-[#fde8e4]",
+  sky: "bg-[#e4f1fb]",
+} as const;
+export type Tone = keyof typeof TONES;
+export const TONE_CYCLE: Tone[] = ["mint", "lavender", "yellow", "coral", "sky"];
 
 // ---- The page frame ------------------------------------------------------------------------
 
-/** The cream background behind every child screen. */
+/** The cream page behind every child screen, with soft hills at the bottom. */
 export function KidsBackground({ children }: { children: ReactNode }) {
-  return <div className="bg-brand-cream flex w-full flex-1 flex-col">{children}</div>;
+  return (
+    <div className="bg-brand-cream relative isolate flex w-full flex-1 flex-col overflow-hidden">
+      <svg
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 w-full"
+        viewBox="0 0 400 160"
+        preserveAspectRatio="none"
+        aria-hidden
+      >
+        <path d="M0 90 C 80 50, 160 60, 230 85 S 360 110, 400 70 V160 H0z" fill="#d8efe6" />
+        <path d="M0 120 C 90 95, 170 110, 250 120 S 360 130, 400 110 V160 H0z" fill="#c4e6d8" />
+      </svg>
+      <div
+        className="pointer-events-none absolute -top-24 -right-24 -z-10 h-72 w-72 rounded-full bg-[#ffe7bd] opacity-60 blur-3xl"
+        aria-hidden
+      />
+      {children}
+    </div>
+  );
 }
 
-/** Back (top left): a rounded square with an arrow. */
+/** Back (top left): a round white button with an arrow. */
 export function BackButton({ href, label }: { href: string; label: string }) {
   return (
     <Link
       href={href}
       aria-label={label}
-      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-b-4 border-zinc-200 bg-white text-zinc-800 shadow-md active:translate-y-0.5"
+      className={`text-brand-teal flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-black/5 ${SOFT_SHADOW} active:translate-y-0.5`}
     >
-      <svg viewBox="0 0 24 24" className="h-7 w-7" aria-hidden>
-        <path
-          d="M15 5l-7 7 7 7"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      <ArrowLeft className="h-6 w-6" />
     </Link>
   );
 }
 
-/** How far through: a teal bar over yellow, with "4 of 7". */
+/** How far through: one segment per question, with "4 of 7" above. */
 export function ProgressBar({
   done,
   total,
@@ -79,23 +114,37 @@ export function ProgressBar({
   /** For screen readers: "Progress". */
   label: string;
 }) {
+  const segments = total > 0 && total <= 15;
   const share = total > 0 ? Math.min(1, done / total) : 0;
   return (
-    <div className="flex min-h-14 w-full flex-1 items-center gap-3 rounded-full bg-white px-3 shadow-md">
+    <div className="flex w-full flex-1 flex-col items-center gap-1">
+      <span className="text-base font-extrabold text-[#1b2540]">{text}</span>
       <div
-        className="bg-brand-yellow h-5 flex-1 overflow-hidden rounded-full"
+        className="flex h-3 w-full gap-1"
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={done}
         aria-label={label}
       >
-        <div
-          className="bg-brand-mint h-full rounded-full transition-all"
-          style={{ width: `${share * 100}%` }}
-        />
+        {segments ? (
+          Array.from({ length: total }, (_, i) => (
+            <span
+              key={i}
+              className={`h-full flex-1 rounded-full transition-colors duration-300 ${
+                i < done ? "bg-brand-teal" : i === done ? "bg-brand-mint/70" : "bg-[#e6e0d2]"
+              }`}
+            />
+          ))
+        ) : (
+          <span className="h-full flex-1 overflow-hidden rounded-full bg-[#e6e0d2]">
+            <span
+              className="bg-brand-teal block h-full rounded-full transition-all"
+              style={{ width: `${share * 100}%` }}
+            />
+          </span>
+        )}
       </div>
-      <span className="shrink-0 text-base font-bold text-zinc-600">{text}</span>
     </div>
   );
 }
@@ -110,43 +159,261 @@ export function TopBar({ back, children }: { back?: ReactNode; children?: ReactN
   );
 }
 
+/**
+ * The teal band at the top of an activity (question, lesson): logo, the subject in a pill, and
+ * a close button back to the topic. Curved bottom edge.
+ */
+export function ActivityHeader({
+  subject,
+  subjectCode,
+  closeHref,
+  closeLabel,
+}: {
+  subject?: string;
+  subjectCode?: string;
+  closeHref: string;
+  closeLabel: string;
+}) {
+  return (
+    <div className="relative -mx-4 -mt-4 mb-6 self-stretch">
+      <div className="bg-brand-teal flex items-center gap-2 px-4 pt-4 pb-3">
+        <Logo light className="mr-auto" />
+        {subject && (
+          <span className="flex min-h-11 items-center gap-1.5 rounded-full bg-white/10 px-3 text-base font-bold text-white ring-1 ring-white/25">
+            {subjectCode && <SubjectIcon code={subjectCode} className="h-6 w-6" />}
+            <span className="max-w-28 truncate">{subject}</span>
+          </span>
+        )}
+        <Link
+          href={closeHref}
+          aria-label={closeLabel}
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/30 active:bg-white/20"
+        >
+          <Close className="h-6 w-6" />
+        </Link>
+      </div>
+      <svg
+        viewBox="0 0 400 24"
+        preserveAspectRatio="none"
+        className="absolute inset-x-0 top-full -mt-px h-6 w-full"
+        aria-hidden
+      >
+        <path d="M0 0 H400 V6 C 300 30, 120 -6, 0 18z" fill="#105b56" />
+      </svg>
+    </div>
+  );
+}
+
+/** A small rounded label: "Grade 5", "30 XP". */
+export function Chip({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <span
+      className={`flex min-h-9 shrink-0 items-center gap-1 rounded-full px-3 text-base font-extrabold ${className}`}
+    >
+      {children}
+    </span>
+  );
+}
+
+/** The child's XP with a star. */
+export function XpBadge({ xp, label }: { xp: number; label: string }) {
+  return (
+    <Chip className="text-[#1b2540]">
+      <StarIcon className="h-7 w-7" />
+      <span aria-label={label}>{xp}</span>
+    </Chip>
+  );
+}
+
+/** Under the top band: grade, the progress bar and the child's XP. */
+export function StatusRow({
+  grade,
+  done,
+  total,
+  text,
+  label,
+  xp,
+  right,
+}: {
+  grade: string;
+  done: number;
+  total: number;
+  text: string;
+  label: string;
+  xp?: number;
+  /** Shown on the right instead of the XP. */
+  right?: ReactNode;
+}) {
+  return (
+    <div className="flex w-full items-end gap-2">
+      <Chip className="text-brand-teal bg-[#dcefe9]">{grade}</Chip>
+      <ProgressBar done={done} total={total} text={text} label={label} />
+      {right ?? (xp !== undefined && <XpBadge xp={xp} label={`${xp} XP`} />)}
+    </div>
+  );
+}
+
+/** "Your answers are saved as you go", with a small lock. */
+export function SavedNote({ text }: { text: string }) {
+  return (
+    <p className="flex items-center gap-1.5 text-base font-semibold text-zinc-500">
+      <Lock className="h-4 w-4" /> {text}
+    </p>
+  );
+}
+
+/** The end of a session: the buddy, "Great work!", the XP earned, then what to do next. */
+export function FinishCard({
+  title,
+  heading,
+  lines,
+  earnedLabel,
+  xpEarned,
+  buddy,
+  children,
+}: {
+  title: string;
+  /** The page's main heading, e.g. "You got 9 out of 10!". */
+  heading?: string;
+  lines: string[];
+  earnedLabel: string;
+  xpEarned: number;
+  buddy: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className={`relative mt-6 flex w-full flex-col items-center gap-3 rounded-[32px] bg-white px-5 pt-16 pb-5 ring-1 ring-black/5 ${SOFT_SHADOW}`}
+    >
+      <div className="absolute -top-12 rounded-full bg-white p-1.5 shadow-md">{buddy}</div>
+      <Confetti />
+      <p className="text-brand-teal text-4xl font-black">{title}</p>
+      {heading && <h1 className="text-2xl font-extrabold text-[#1b2540]">{heading}</h1>}
+      {lines.map((l) => (
+        <p key={l} className="text-xl font-semibold text-zinc-700">
+          {l}
+        </p>
+      ))}
+      {xpEarned > 0 && (
+        <div className="flex flex-col items-center gap-1">
+          <span className="text-lg font-semibold text-zinc-600">{earnedLabel}</span>
+          <span className="flex items-center gap-2 rounded-full bg-[#fff1d6] px-5 py-2 text-3xl font-black text-[#1b2540]">
+            <StarIcon className="h-9 w-9" />
+            <span>+{xpEarned} XP</span>
+          </span>
+        </div>
+      )}
+      <div className="mt-2 flex w-full flex-col gap-3">{children}</div>
+    </div>
+  );
+}
+
+/** A few still pieces of confetti (decoration). */
+function Confetti() {
+  const bits = [
+    ["8%", "18%", "#ffb84d", -30],
+    ["18%", "8%", "#8b80e8", 20],
+    ["84%", "12%", "#e98270", 35],
+    ["92%", "26%", "#2ec4b6", -20],
+    ["12%", "34%", "#2ec4b6", 50],
+    ["78%", "4%", "#ffb84d", -50],
+  ] as const;
+  return (
+    <span className="pointer-events-none absolute inset-0" aria-hidden>
+      {bits.map(([left, top, colour, rot], i) => (
+        <span
+          key={i}
+          className="absolute h-2.5 w-5 rounded-full"
+          style={{ left, top, background: colour, transform: `rotate(${rot}deg)` }}
+        />
+      ))}
+    </span>
+  );
+}
+
 // ---- The helper character ------------------------------------------------------------------
 
 /**
  * PLACEHOLDER helper character, drawn in code (no download), until the founder has final
- * artwork (open question 51). A round teal friend with a leaf.
+ * artwork (open question 51). A round teal friend with a leaf sprout, as on the brand sheet.
  */
 export function Mascot({ className = "h-14 w-14" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 100 100" className={className} aria-hidden>
-      <path d="M50 22 C 44 6, 58 2, 64 8 C 60 14, 56 18, 50 22 Z" fill="#105b56" />
-      <path d="M50 22 C 46 12, 36 10, 32 16 C 38 20, 44 22, 50 22 Z" fill="#2ec4b6" />
-      <circle cx="50" cy="58" r="36" fill="#3fb9ab" />
-      <ellipse cx="50" cy="64" rx="24" ry="20" fill="#5fcbbe" />
-      <circle cx="37" cy="52" r="9" fill="#fff" />
-      <circle cx="63" cy="52" r="9" fill="#fff" />
-      <circle cx="39" cy="54" r="5" fill="#1f2937" />
-      <circle cx="61" cy="54" r="5" fill="#1f2937" />
-      <circle cx="41" cy="52" r="1.6" fill="#fff" />
-      <circle cx="63" cy="52" r="1.6" fill="#fff" />
-      <circle cx="28" cy="66" r="5" fill="#ffb84d" opacity="0.7" />
-      <circle cx="72" cy="66" r="5" fill="#ffb84d" opacity="0.7" />
-      <path d="M40 68 Q 50 80 60 68 Z" fill="#e98270" />
+    <svg viewBox="0 0 100 100" className={className} aria-hidden focusable="false">
+      <defs>
+        <radialGradient id="mascot-body" cx="38%" cy="32%" r="75%">
+          <stop offset="0" stopColor="#5fd6c8" />
+          <stop offset="0.6" stopColor="#25a99b" />
+          <stop offset="1" stopColor="#13807a" />
+        </radialGradient>
+      </defs>
+      <path d="M50 24 C 47 12, 54 5, 64 6 C 63 15, 57 21, 50 24 Z" fill="#2e9e5b" />
+      <path d="M50 24 C 46 15, 38 12, 31 15 C 35 22, 43 25, 50 24 Z" fill="#4cc07a" />
+      <ellipse cx="50" cy="92" rx="26" ry="4" fill="#0b3f3b" opacity="0.12" />
+      <circle cx="50" cy="58" r="34" fill="url(#mascot-body)" />
+      <ellipse
+        cx="38"
+        cy="40"
+        rx="9"
+        ry="5"
+        fill="#fff"
+        opacity="0.25"
+        transform="rotate(-25 38 40)"
+      />
+      <ellipse cx="38" cy="55" rx="9.5" ry="10.5" fill="#fff" />
+      <ellipse cx="62" cy="55" rx="9.5" ry="10.5" fill="#fff" />
+      <circle cx="40" cy="57" r="6" fill="#1b2540" />
+      <circle cx="60" cy="57" r="6" fill="#1b2540" />
+      <circle cx="42.5" cy="54" r="2.2" fill="#fff" />
+      <circle cx="62.5" cy="54" r="2.2" fill="#fff" />
+      <ellipse cx="27" cy="68" rx="5" ry="3.2" fill="#ffb84d" opacity="0.75" />
+      <ellipse cx="73" cy="68" rx="5" ry="3.2" fill="#ffb84d" opacity="0.75" />
+      <path d="M41 70 Q 50 81 59 70 Q 50 74 41 70 Z" fill="#c0392b" />
+      <path d="M45 73.5 Q 50 77 55 73.5 Q 50 79 45 73.5 Z" fill="#e98270" />
     </svg>
   );
 }
 
-/** The helper "says" something: one short sentence in a soft bubble. */
-export function HelperBubble({ children, testId }: { children: ReactNode; testId?: string }) {
+/** The helper "says" something: the character beside a speech bubble with a tail. */
+export function HelperBubble({
+  children,
+  testId,
+  big = false,
+  character,
+}: {
+  children: ReactNode;
+  testId?: string;
+  /** The question itself: larger, bolder text. */
+  big?: boolean;
+  /** Who is speaking, if not the helper (e.g. the child's animal). */
+  character?: ReactNode;
+}) {
   return (
-    <div className="flex w-full items-center gap-3 rounded-3xl bg-gradient-to-r from-sky-50 to-amber-50 p-3 text-left shadow-sm">
-      <Mascot className="h-16 w-16 shrink-0" />
-      <p
-        className="flex-1 text-xl leading-snug font-semibold whitespace-pre-line text-zinc-900"
-        data-testid={testId}
+    <div className="flex w-full items-center gap-1">
+      <div className="relative shrink-0 self-end">
+        {character ?? (
+          <>
+            <div className="absolute inset-1 rounded-full bg-[#ffe1a8]" aria-hidden />
+            <Mascot className="relative h-20 w-20" />
+          </>
+        )}
+      </div>
+      <div
+        className={`relative flex-1 rounded-[26px] bg-white p-4 text-left ring-1 ring-black/5 ${SOFT_SHADOW}`}
       >
-        {children}
-      </p>
+        <span
+          className="absolute bottom-6 -left-2 h-5 w-5 rotate-45 rounded-sm bg-white ring-1 ring-black/5 [clip-path:polygon(0_0,0_100%,100%_100%)]"
+          aria-hidden
+        />
+        <p
+          className={`leading-snug whitespace-pre-line text-[#1b2540] ${
+            big ? "text-[1.7rem] font-extrabold" : "text-xl font-semibold"
+          }`}
+          data-testid={testId}
+        >
+          {children}
+        </p>
+      </div>
     </div>
   );
 }
@@ -194,12 +461,7 @@ export function FractionText({ text }: { text: string }) {
   return <>{out}</>;
 }
 
-/** "Learners" with the helper, on the screens before a child is chosen. */
+/** "Learners" with the logo, on the screens before a child is chosen. */
 export function BrandHeader() {
-  return (
-    <div className="flex items-center gap-2">
-      <Mascot className="h-14 w-14" />
-      <span className="text-brand-teal text-4xl font-extrabold tracking-tight">Learners</span>
-    </div>
-  );
+  return <Logo className="scale-125 py-2" />;
 }

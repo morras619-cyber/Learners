@@ -13,6 +13,7 @@ import { classTopicIds } from "@/lib/class-topics";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
 import { BackButton, cardClass, TopBar, type Accent } from "@/components/kids/ui";
+import { displayTitle } from "@/components/kids/title";
 
 const TERM_ACCENTS: Accent[] = ["teal", "lavender", "yellow", "coral"];
 
@@ -44,7 +45,7 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
             <span aria-hidden>📌</span> {t.inClassNow}
           </h2>
           <Link href={`/kids/topics/${inClass.id}`} className={cardClass("green")}>
-            {inClass.title}
+            {displayTitle(inClass.title)}
           </Link>
         </section>
       )}
@@ -63,7 +64,7 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
                   )}
                 >
                   {topic.id === marked && <span aria-label={t.inClassNow}>📌</span>}
-                  {topic.title}
+                  {displayTitle(topic.title)}
                 </Link>
               </li>
             ))}

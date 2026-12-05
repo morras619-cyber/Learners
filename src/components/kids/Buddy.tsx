@@ -9,6 +9,7 @@ import { backgroundFor, hatFor } from "@/lib/outfits";
 export type BuddyMood = "idle" | "happy" | "thinking";
 
 const SIZES = {
+  xs: { box: "h-12 w-12", animal: "text-3xl", hat: "text-xl -top-3" },
   sm: { box: "h-20 w-20", animal: "text-5xl", hat: "text-3xl -top-4" },
   md: { box: "h-24 w-24", animal: "text-6xl", hat: "text-4xl -top-5" },
   lg: { box: "h-36 w-36", animal: "text-8xl", hat: "text-6xl -top-8" },

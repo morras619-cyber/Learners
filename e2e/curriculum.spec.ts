@@ -106,9 +106,7 @@ test("a Grade 4 child browses Mathematics and Natural Sciences topics by term, w
   await childLogsIn(page, "Naledi", "1357");
   await expect(banner(page)).toBeVisible();
   await page.getByRole("link", { name: /Mathematics/ }).click();
-  await expect(
-    page.getByRole("link", { name: "WHOLE NUMBERS: MULTIPLICATION", exact: true }),
-  ).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /^whole numbers: multiplication$/i })).toHaveCount(0);
   await page.getByRole("link", { name: "Place value of numbers 11 to 25" }).click();
   await page.getByText("For grown-ups: what this topic covers").click();
   await expect(
@@ -155,9 +153,7 @@ test("a Grade 6 child sees Grade 6 Mathematics, History, Life Skills and English
   }
   // Grade 6 topics, not Grade 4 ones
   await expect(page.getByRole("link", { name: "WHOLE NUMBERS: Division" })).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "WHOLE NUMBERS: MULTIPLICATION", exact: true }),
-  ).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /^whole numbers: multiplication$/i })).toHaveCount(0);
   await page.getByRole("link", { name: "DECIMAL FRACTIONS" }).click();
   await expect(banner(page)).toBeVisible();
   await page.getByText("For grown-ups: what this topic covers").click();

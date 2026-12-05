@@ -7,7 +7,18 @@ import { messagesFor } from "@/i18n";
 import type { DxAnswerResult, DxKind, DxScreenQuestion } from "@/diagnosis/checkup";
 import { dxAnswerAction } from "../actions";
 import { Visual } from "@/components/kids/Visual";
-import { BTN_PRIMARY, BTN_QUIET, CHOICE, FractionText, ProgressBar } from "@/components/kids/ui";
+import {
+  BTN_CHECK,
+  BTN_PRIMARY,
+  BTN_QUIET,
+  CHOICE,
+  FractionText,
+  HelperBubble,
+  SOFT_SHADOW,
+  StatusRow,
+  SavedNote,
+} from "@/components/kids/ui";
+import { ArrowDown, Backspace, BulbIcon, Check, Chevron } from "@/components/kids/icons";
 
 type Props = {
   sessionId: string;
@@ -16,6 +27,8 @@ type Props = {
   total: number;
   question: DxScreenQuestion;
   language: string;
+  grade: number;
+  xp: number;
 };
 
 type Done = Extract<DxAnswerResult, { ok: true }> & { notSure: boolean };
@@ -39,11 +52,11 @@ function Box({
       aria-label={`${label}: ${value || "-"}`}
       aria-pressed={active}
       className={`flex min-h-14 w-24 items-center justify-center rounded-2xl bg-white text-4xl font-extrabold ${
-        active ? "border-4 border-blue-600 shadow-md" : "border-2 border-zinc-300"
+        active ? "ring-brand-teal shadow-md ring-4" : "ring-2 ring-[#d9d4ec]"
       }`}
     >
       {value}
-      {active && <span className="ml-0.5 h-9 w-1 animate-pulse bg-blue-600" aria-hidden />}
+      {active && <span className="bg-brand-teal ml-0.5 h-9 w-1 animate-pulse" aria-hidden />}
     </button>
   );
 }
@@ -67,13 +80,11 @@ function NumberPad({
           type="button"
           onClick={() => onKey(k)}
           aria-label={k === "delete" ? deleteLabel : k}
-          className={`min-h-14 rounded-2xl border-b-4 text-3xl font-extrabold transition active:translate-y-0.5 active:border-b-0 ${
-            k === "delete"
-              ? "border-zinc-300 bg-zinc-100 text-zinc-800"
-              : "border-zinc-200 bg-white text-zinc-900 shadow-sm"
+          className={`flex min-h-14 items-center justify-center rounded-[18px] text-3xl font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-1 ring-[#d9d4ec] transition active:translate-y-0.5 active:shadow-[0_1px_0_#d9d4ec] ${
+            k === "delete" ? "bg-[#f3f1fb]" : "bg-white"
           }`}
         >
-          {k === "delete" ? "⌫" : k}
+          {k === "delete" ? <Backspace className="h-8 w-8" /> : k}
         </button>
       ))}
       {next && (
@@ -82,9 +93,9 @@ function NumberPad({
           onClick={next.onPress}
           disabled={next.disabled}
           aria-label={next.label}
-          className="min-h-14 rounded-2xl border-b-4 border-blue-900 bg-blue-700 text-3xl font-extrabold text-white transition active:translate-y-0.5 active:border-b-0 disabled:border-zinc-300 disabled:bg-zinc-200 disabled:text-zinc-500"
+          className="bg-brand-teal flex min-h-14 items-center justify-center rounded-[18px] text-white shadow-[0_4px_0_#0b3f3b] transition active:translate-y-0.5 active:shadow-[0_1px_0_#0b3f3b] disabled:bg-zinc-200 disabled:text-zinc-400 disabled:shadow-none"
         >
-          ⬇
+          <ArrowDown className="h-7 w-7" />
         </button>
       )}
     </div>
@@ -97,7 +108,7 @@ type Field = "whole" | "top" | "bottom";
  * A check-up or practice question. In a check-up or "show what you learnt" the child is never
  * told right or wrong (we are finding out, not marking); in practice they see the worked step.
  */
-export function DxCard({ sessionId, kind, index, total, question, language }: Props) {
+export function DxCard({ sessionId, kind, index, total, question, language, grade, xp }: Props) {
   const m = messagesFor(language);
   const t = m.kids;
   const dx = m.dx.ui;
@@ -162,20 +173,19 @@ export function DxCard({ sessionId, kind, index, total, question, language }: Pr
       : values.whole !== "";
 
   return (
-    <div className="flex w-full flex-col items-center gap-2">
-      <ProgressBar
+    <div className="flex w-full flex-col items-center gap-4">
+      <StatusRow
+        grade={t.grade(grade)}
         done={index + (done ? 1 : 0)}
         total={total}
         text={t.questionOf(index + 1, total)}
         label={t.progress}
+        xp={xp}
       />
 
-      <p
-        className="w-full rounded-3xl bg-white p-4 text-3xl leading-snug font-extrabold whitespace-pre-line shadow-sm"
-        data-testid="prompt"
-      >
+      <HelperBubble big testId="prompt">
         <FractionText text={question.prompt} />
-      </p>
+      </HelperBubble>
 
       {question.visual && <Visual visual={question.visual} language={language} />}
 
@@ -183,25 +193,34 @@ export function DxCard({ sessionId, kind, index, total, question, language }: Pr
         <div className="w-full">
           {showHint ? (
             <p
-              className="border-brand-lavender rounded-3xl border-2 bg-violet-50 p-3 text-left text-xl text-violet-950"
+              className="flex items-start gap-2 rounded-[22px] bg-[#efedfd] p-3 text-left text-xl text-[#3d3480] ring-1 ring-[#8b80e8]/40"
               data-testid="hint"
             >
-              <span aria-hidden>💡</span> <FractionText text={question.hint} />
+              <BulbIcon className="h-8 w-8 shrink-0" />
+              <span>
+                <FractionText text={question.hint} />
+              </span>
             </p>
           ) : (
             <button
               type="button"
               onClick={() => setShowHint(true)}
-              className="border-brand-lavender min-h-12 rounded-full border-2 border-b-4 bg-white px-4 text-xl font-bold text-violet-900"
+              className="mx-auto flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] pr-4 pl-3 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95"
             >
-              <span aria-hidden>💡</span> {dx.hint}
+              <BulbIcon className="h-8 w-8" /> {t.needHint}
+              <Chevron className="h-5 w-5" />
             </button>
           )}
         </div>
       )}
 
       {!done && question.type === "multiple_choice" && (
-        <div className="grid w-full grid-cols-1 gap-3" data-testid="choices">
+        <div
+          className={`grid w-full gap-3 ${
+            question.choices?.every((c) => c.label.length <= 7) ? "grid-cols-2" : "grid-cols-1"
+          }`}
+          data-testid="choices"
+        >
           {question.choices?.map((c) => (
             <button
               key={c.key}
@@ -262,7 +281,7 @@ export function DxCard({ sessionId, kind, index, total, question, language }: Pr
                     active={field === "top"}
                     onSelect={() => setField("top")}
                   />
-                  <div className="h-1 w-24 rounded bg-zinc-800" aria-hidden />
+                  <div className="h-1.5 w-24 rounded-full bg-[#1b2540]" aria-hidden />
                   <Box
                     label={dx.bottomBox}
                     value={values.bottom}
@@ -274,7 +293,7 @@ export function DxCard({ sessionId, kind, index, total, question, language }: Pr
             </>
           ) : (
             <p
-              className="min-h-14 w-full rounded-2xl border-4 border-blue-600 bg-white text-center text-4xl font-extrabold"
+              className="ring-brand-teal min-h-16 w-full rounded-[20px] bg-white text-center text-4xl leading-[4rem] font-extrabold ring-4"
               data-testid="typed"
               aria-live="polite"
             >
@@ -294,23 +313,20 @@ export function DxCard({ sessionId, kind, index, total, question, language }: Pr
                 : undefined
             }
           />
-          <div className="grid w-full grid-cols-2 gap-2">
-            <button
-              type="button"
-              disabled={pending}
-              onClick={() => send("?", true)}
-              className={`${BTN_QUIET} px-1 text-lg leading-tight`}
-            >
-              {dx.notSure}
-            </button>
-            <button
-              type="submit"
-              disabled={pending || !canSend}
-              className={`${BTN_PRIMARY} min-h-14`}
-            >
-              {t.check}
-            </button>
-          </div>
+          <button type="submit" disabled={pending || !canSend} className={BTN_CHECK}>
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#21a03a]">
+              <Check className="h-6 w-6" />
+            </span>
+            {t.checkAnswer}
+          </button>
+          <button
+            type="button"
+            disabled={pending}
+            onClick={() => send("?", true)}
+            className={BTN_QUIET}
+          >
+            {dx.notSure}
+          </button>
         </form>
       )}
 
@@ -336,18 +352,34 @@ export function DxCard({ sessionId, kind, index, total, question, language }: Pr
           {practice && done.feedback ? (
             <div
               data-result={done.feedback.correct ? "right" : "wrong"}
-              className={`rounded-3xl border-2 border-b-[6px] bg-white p-4 text-left text-xl text-zinc-900 ${
-                done.feedback.correct ? "border-green-500" : "border-brand-coral"
+              className={`rounded-[24px] bg-white p-4 text-left text-xl text-zinc-900 ring-2 ${SOFT_SHADOW} ${
+                done.feedback.correct ? "ring-green-500" : "ring-brand-coral"
               }`}
             >
-              <p className="text-2xl font-bold">
-                {done.feedback.correct
-                  ? `✅ ${t.praise[index % t.praise.length]}`
-                  : `${t.encourage[index % t.encourage.length]} ${t.theAnswerIs(done.feedback.correctAnswer)}`}
+              <p className="flex items-center gap-2 text-2xl font-extrabold">
+                <span
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white ${
+                    done.feedback.correct ? "bg-green-500" : "bg-brand-coral"
+                  }`}
+                  aria-hidden
+                >
+                  {done.feedback.correct ? <Check className="h-6 w-6" /> : "!"}
+                </span>
+                <span>
+                  {done.feedback.correct
+                    ? t.praise[index % t.praise.length]
+                    : `${t.encourage[index % t.encourage.length]} ${t.theAnswerIs(done.feedback.correctAnswer)}`}
+                </span>
               </p>
               {done.feedback.mixUp && (
-                <p className="mt-2 rounded-2xl bg-orange-50 p-2 font-semibold" data-testid="mix-up">
-                  💡 {dx.mixUpTitle} <FractionText text={done.feedback.mixUp} />
+                <p
+                  className="mt-3 flex items-start gap-2 rounded-2xl bg-[#fff1d6] p-3 font-semibold"
+                  data-testid="mix-up"
+                >
+                  <BulbIcon className="h-7 w-7 shrink-0" />
+                  <span>
+                    {dx.mixUpTitle} <FractionText text={done.feedback.mixUp} />
+                  </span>
                 </p>
               )}
               <p className="mt-2">
@@ -356,7 +388,7 @@ export function DxCard({ sessionId, kind, index, total, question, language }: Pr
             </div>
           ) : (
             <p
-              className="border-brand-mint rounded-3xl border-2 border-b-[6px] bg-white p-4 text-2xl font-bold"
+              className={`rounded-[24px] bg-white p-4 text-2xl font-bold ring-1 ring-black/5 ${SOFT_SHADOW}`}
               data-result="saved"
             >
               {done.notSure ? dx.savedNotSure : dx.saved}
@@ -367,6 +399,7 @@ export function DxCard({ sessionId, kind, index, total, question, language }: Pr
           </button>
         </div>
       )}
+      <SavedNote text={t.progressSaved} />
     </div>
   );
 }

@@ -16,82 +16,160 @@ import { getConfig } from "@/lib/config";
 import { switchChildAction } from "../actions";
 import { totalXp } from "@/practice/session";
 import { KidsPage } from "../KidsPage";
-import { subjectEmoji } from "../subjects";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
 import { checkupTopicIds, topicDiagnosis } from "@/diagnosis/report";
-import { BTN_QUIET, cardClass, type Accent } from "@/components/kids/ui";
-
-const SUBJECT_ACCENTS: Accent[] = ["teal", "lavender", "yellow", "coral"];
+import { BTN_QUIET, cardClass, IconTile, SOFT_SHADOW, type Accent } from "@/components/kids/ui";
+import {
+  ArrowRight,
+  Chevron,
+  ClipboardIcon,
+  Logo,
+  PinIcon,
+  ShirtIcon,
+  StarIcon,
+  SubjectIcon,
+} from "@/components/kids/icons";
+import { FractionPies } from "@/components/kids/FractionPies";
+import { BACKGROUNDS, HATS, nextUnlock } from "@/lib/outfits";
+import type { ReactNode } from "react";
+import { displayTitle } from "@/components/kids/title";
 
 export const metadata: Metadata = { title: "Your subjects - Learners" };
 
+/** Morning, afternoon or evening in South Africa. */
+function greeting(t: ReturnType<typeof messagesFor>["kids"]) {
+  const hour = Number(
+    new Intl.DateTimeFormat("en-ZA", {
+      hour: "numeric",
+      hourCycle: "h23",
+      timeZone: "Africa/Johannesburg",
+    }).format(new Date()),
+  );
+  return hour < 12 ? t.goodMorning : hour < 17 ? t.goodAfternoon : t.goodEvening;
+}
+
+type Learner = Awaited<ReturnType<typeof requireChild>>["learner"];
+type Item = { topicId: string; title: string; subjectName: string; subjectCode: string };
+
 async function ChildHome() {
   const { learner } = await requireChild();
-  const t = messagesFor(learner.language).kids;
+  const m = messagesFor(learner.language);
+  const t = m.kids;
   const xp = await totalXp(getDb(), learner.id);
   const opts = learnerOptions(learner, getConfig().allowDraftContent);
   const { subjects, showsDraft } = await subjectsForGrade(getDb(), opts);
   const inClass = await classTopicsForLearner(getDb(), learner.id, opts);
+  const nextSteps = await nextStepTopics(learner);
+  // The one big "carry on" card: a check-up topic with a next step, else a topic from class.
+  const hero: Item | undefined =
+    nextSteps[0] ??
+    (inClass[0] && {
+      topicId: inClass[0].topicId,
+      title: inClass[0].title,
+      subjectName: inClass[0].subjectName,
+      subjectCode: inClass[0].subjectCode,
+    });
+  const moreSteps = nextSteps.slice(1);
+  const moreInClass = inClass.filter((c) => c.topicId !== hero?.topicId);
+
   return (
     <div lang={htmlLang(learner.language)} className="contents">
       {showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
-      <Buddy
-        avatarKey={learner.avatarKey}
-        hat={learner.outfitHat}
-        background={learner.outfitBackground}
-        size="lg"
-      />
-      <h1 className="text-4xl font-extrabold">{t.hi(learner.nickname)}</h1>
-      <p className="flex items-center gap-2 rounded-full bg-white px-5 py-2 text-xl font-bold shadow-sm">
-        {t.grade(learner.gradeNumber)} ·{" "}
-        <span aria-label={`${xp} XP`} className="text-orange-800">
-          ⭐ {xp} XP
+
+      <header className="flex w-full items-center gap-2">
+        <Logo className="mr-auto" />
+        <span className="flex min-h-11 items-center gap-1 rounded-full bg-[#fff1d6] px-3 text-lg font-extrabold text-[#8a4b00] ring-1 ring-[#ffb84d]/40">
+          <StarIcon className="h-6 w-6" />
+          <span aria-label={`${xp} XP`}>{xp} XP</span>
         </span>
-      </p>
-      {inClass.length > 0 && (
-        <section className="flex w-full flex-col gap-2">
-          <h2 className="text-left text-2xl font-extrabold">
-            <span aria-hidden>📌</span> {t.inClassNow}
-          </h2>
-          <ul className="flex flex-col gap-2">
-            {inClass.map((c) => (
-              <li key={c.topicId}>
-                <Link href={`/kids/topics/${c.topicId}`} className={cardClass("green")}>
-                  <span aria-hidden>{subjectEmoji(c.subjectCode)}</span>
-                  <span>
-                    <span className="block text-base font-semibold text-zinc-600">
-                      {c.subjectName}
-                    </span>
-                    {c.title}
-                  </span>
+        <Link
+          href="/kids/dress-up"
+          aria-label={t.dressUp}
+          className={`rounded-full bg-white p-0.5 ring-2 ring-white ${SOFT_SHADOW}`}
+        >
+          <Buddy
+            avatarKey={learner.avatarKey}
+            hat={learner.outfitHat}
+            background={learner.outfitBackground}
+            size="xs"
+          />
+        </Link>
+      </header>
+
+      <div className="flex w-full flex-col items-start text-left">
+        <p className="text-lg font-bold text-zinc-600">{greeting(t)}</p>
+        <h1 className="text-brand-teal text-4xl font-black tracking-tight">
+          {t.hi(learner.nickname)}
+        </h1>
+        <p className="text-2xl leading-tight font-extrabold text-[#1b2540]">{t.readyToLearn}</p>
+      </div>
+
+      <XpCard xp={xp} m={m} />
+
+      {hero && (
+        <section className="flex w-full flex-col gap-3 text-left">
+          <h2 className="text-xl font-extrabold text-[#1b2540]">{t.continueLearning}</h2>
+          <Link
+            href={`/kids/topics/${hero.topicId}`}
+            aria-label={`${t.continueBtn}: ${displayTitle(hero.title)}`}
+            className="to-brand-teal relative flex min-h-40 w-full items-center overflow-hidden rounded-[28px] bg-gradient-to-br from-[#1a7a72] p-5 text-white shadow-[0_18px_30px_-16px_rgba(11,63,59,0.8)] transition active:scale-[0.99]"
+          >
+            <span className="relative z-10 flex max-w-[62%] flex-col items-start gap-1">
+              <span className="text-base font-bold text-white/80">{hero.subjectName}</span>
+              <span className="text-2xl leading-tight font-black">{displayTitle(hero.title)}</span>
+              <span className="text-brand-teal mt-3 flex min-h-11 items-center gap-1.5 rounded-full bg-white px-4 text-lg font-extrabold shadow-md">
+                {t.continueBtn} <ArrowRight className="h-5 w-5" />
+              </span>
+            </span>
+            <FractionPies className="absolute -right-3 bottom-2 h-32 w-36" />
+          </Link>
+        </section>
+      )}
+
+      {moreInClass.length > 0 && (
+        <ListSection title={t.inClassNow} icon={<PinIcon className="h-7 w-7" />}>
+          {moreInClass.map((c) => (
+            <TopicRow key={c.topicId} item={c} accent="green" />
+          ))}
+        </ListSection>
+      )}
+
+      {moreSteps.length > 0 && (
+        <ListSection title={m.dx.ui.nextSteps} icon={<ClipboardIcon className="h-7 w-7" />}>
+          {moreSteps.map((i) => (
+            <TopicRow key={i.topicId} item={i} />
+          ))}
+        </ListSection>
+      )}
+
+      <section className="flex w-full flex-col gap-3 text-left">
+        <h2 className="text-xl font-extrabold text-[#1b2540]">{t.whatToLearn}</h2>
+        {subjects.length === 0 ? (
+          <p className="rounded-2xl bg-amber-100 p-4 text-xl">{t.nothingForGrade}</p>
+        ) : (
+          <ul className="grid w-full grid-cols-2 gap-3">
+            {subjects.map((s) => (
+              <li key={s.id} className="flex">
+                <Link
+                  href={`/kids/subjects/${s.code}`}
+                  className={`flex min-h-32 w-full flex-col items-center justify-center gap-2 rounded-[24px] bg-white p-3 text-center text-lg leading-tight font-extrabold text-[#1b2540] ring-1 ring-black/5 transition active:scale-[0.98] ${SOFT_SHADOW}`}
+                >
+                  <SubjectIcon code={s.code} className="h-14 w-14" />
+                  <span>{s.name}</span>
                 </Link>
               </li>
             ))}
           </ul>
-        </section>
-      )}
-      <NextSteps learner={learner} />
-      {subjects.length === 0 ? (
-        <p className="rounded-2xl bg-amber-100 p-4 text-xl">{t.nothingForGrade}</p>
-      ) : (
-        <ul className="flex w-full flex-col gap-3">
-          {subjects.map((s, i) => (
-            <li key={s.id}>
-              <Link
-                href={`/kids/subjects/${s.code}`}
-                className={`${cardClass(SUBJECT_ACCENTS[i % SUBJECT_ACCENTS.length])} min-h-20 justify-center text-2xl`}
-              >
-                <span aria-hidden>{subjectEmoji(s.code)}</span>
-                {/* Long names wrap as one centred block next to the picture */}
-                <span className="text-center">{s.name}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-      <Link href="/kids/dress-up" className={`${cardClass("lavender")} justify-center text-2xl`}>
-        <span aria-hidden>👒</span> {t.dressUp}
+        )}
+      </section>
+
+      <Link href="/kids/dress-up" className={cardClass("lavender")}>
+        <IconTile tone="lavender">
+          <ShirtIcon className="h-9 w-9" />
+        </IconTile>
+        <span className="flex-1">{t.dressUp}</span>
+        <Chevron className="h-6 w-6 text-zinc-400" />
       </Link>
       <SoundToggle language={learner.language} />
       <form action={switchChildAction} className="w-full">
@@ -103,40 +181,93 @@ async function ChildHome() {
   );
 }
 
-/** "My next steps": check-up topics where the child has something to do next. */
-async function NextSteps({
-  learner,
+/** XP so far and how close the next dress-up item is (cosmetic only). */
+function XpCard({ xp, m }: { xp: number; m: ReturnType<typeof messagesFor> }) {
+  const t = m.kids;
+  const next = nextUnlock(xp);
+  const prev = [...HATS, ...BACKGROUNDS]
+    .filter((i) => i.xp <= xp)
+    .reduce((top, i) => Math.max(top, i.xp), 0);
+  const share = next ? (xp - prev) / Math.max(1, next.xp - prev) : 1;
+  return (
+    <div
+      className={`w-full rounded-[24px] bg-white p-4 text-left ring-1 ring-black/5 ${SOFT_SHADOW}`}
+    >
+      <div className="flex items-center justify-between">
+        <span className="text-lg font-extrabold text-[#1b2540]">{t.yourProgress}</span>
+        <span className="flex items-center gap-1 text-lg font-extrabold text-[#1b2540]">
+          <StarIcon className="h-6 w-6" />
+          {xp} XP
+        </span>
+      </div>
+      <div className="mt-3 h-3.5 w-full overflow-hidden rounded-full bg-[#ece6d8]" aria-hidden>
+        <div
+          className="bg-brand-teal h-full rounded-full"
+          style={{ width: `${Math.max(4, share * 100)}%` }}
+        />
+      </div>
+      <p className="mt-2 text-base font-semibold text-zinc-600">
+        {next ? t.nextUnlockAt(m.names[next.key] ?? next.key, next.xp) : t.allUnlocked}
+      </p>
+    </div>
+  );
+}
+
+function ListSection({
+  title,
+  icon,
+  children,
 }: {
-  learner: Awaited<ReturnType<typeof requireChild>>["learner"];
+  title: string;
+  icon: ReactNode;
+  children: ReactNode;
 }) {
+  return (
+    <section className="flex w-full flex-col gap-3 text-left">
+      <h2 className="flex items-center gap-2 text-xl font-extrabold text-[#1b2540]">
+        {icon} {title}
+      </h2>
+      <ul className="flex flex-col gap-3">{children}</ul>
+    </section>
+  );
+}
+
+function TopicRow({ item, accent }: { item: Item; accent?: Accent }) {
+  return (
+    <li>
+      <Link href={`/kids/topics/${item.topicId}`} className={cardClass(accent)}>
+        <IconTile>
+          <SubjectIcon code={item.subjectCode} className="h-9 w-9" />
+        </IconTile>
+        <span className="flex-1">
+          <span className="block text-base font-semibold text-zinc-500">{item.subjectName}</span>
+          {displayTitle(item.title)}
+        </span>
+        <Chevron className="h-6 w-6 text-zinc-400" />
+      </Link>
+    </li>
+  );
+}
+
+/** Check-up topics where the child has something to do next. */
+async function nextStepTopics(learner: Learner): Promise<Item[]> {
   const db = getDb();
   const { allowDraftContent } = getConfig();
-  const dx = messagesFor(learner.language).dx.ui;
-  const items: { topicId: string; title: string }[] = [];
+  const items: Item[] = [];
   for (const id of await checkupTopicIds(db, learner, allowDraftContent)) {
     const d = await topicDiagnosis(db, learner, id, { allowDraftContent });
     const hasNext = d?.plans.some((p) => p.steps.some((s) => s.status === "next"));
     if (!d || !hasNext) continue;
     const topic = await topicForLearner(db, id, learnerOptions(learner, allowDraftContent));
-    if (topic) items.push({ topicId: id, title: topic.title });
+    if (topic)
+      items.push({
+        topicId: id,
+        title: topic.title,
+        subjectName: topic.subject.name,
+        subjectCode: topic.subject.code,
+      });
   }
-  if (items.length === 0) return null;
-  return (
-    <section className="flex w-full flex-col gap-2">
-      <h2 className="text-left text-2xl font-extrabold">
-        <span aria-hidden>🔍</span> {dx.nextSteps}
-      </h2>
-      <ul className="flex flex-col gap-2">
-        {items.map((i) => (
-          <li key={i.topicId}>
-            <Link href={`/kids/topics/${i.topicId}`} className={cardClass("yellow")}>
-              {i.title}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
+  return items;
 }
 
 export default function KidsHomePage() {

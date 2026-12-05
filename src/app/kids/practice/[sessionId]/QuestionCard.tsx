@@ -11,7 +11,17 @@ import type { Step } from "@/practice/tutor";
 import type { Visual as VisualData } from "@/practice/visuals";
 import { answerAction, tutorExampleAction } from "../actions";
 import { Visual } from "@/components/kids/Visual";
-import { BTN_PRIMARY, CHOICE, ProgressBar } from "@/components/kids/ui";
+import {
+  BTN_CHECK,
+  BTN_PRIMARY,
+  CHOICE,
+  FractionText,
+  HelperBubble,
+  SavedNote,
+  SOFT_SHADOW,
+  StatusRow,
+} from "@/components/kids/ui";
+import { Backspace, BulbIcon, Check } from "@/components/kids/icons";
 
 type Props = {
   sessionId: string;
@@ -27,6 +37,7 @@ type Props = {
   language: string;
   /** Open the tutor's example straight away (first question on a new topic). */
   startWithTutor?: boolean;
+  grade: number;
 };
 
 type Lesson = { heading: string; prompt: string; steps: Step[] };
@@ -44,13 +55,11 @@ function NumberPad({ onKey, deleteLabel }: { onKey: (key: string) => void; delet
           type="button"
           onClick={() => onKey(k)}
           aria-label={k === "delete" ? deleteLabel : k}
-          className={`min-h-14 rounded-2xl border-b-4 text-3xl font-extrabold transition active:translate-y-0.5 active:border-b-0 ${
-            k === "delete"
-              ? "border-zinc-300 bg-zinc-100 text-zinc-800"
-              : "border-zinc-200 bg-white text-zinc-900 shadow-sm"
+          className={`flex min-h-14 items-center justify-center rounded-[18px] text-3xl font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-1 ring-[#d9d4ec] transition active:translate-y-0.5 active:shadow-[0_1px_0_#d9d4ec] ${
+            k === "delete" ? "bg-[#f3f1fb]" : "bg-white"
           }`}
         >
-          {k === "delete" ? "⌫" : k}
+          {k === "delete" ? <Backspace className="h-8 w-8" /> : k}
         </button>
       ))}
     </div>
@@ -127,36 +136,38 @@ export function QuestionCard(props: Props) {
 
   return (
     <div className="flex w-full flex-col items-center gap-3">
-      <div className="flex w-full items-center gap-2">
-        <ProgressBar
-          done={index + (feedback ? 1 : 0)}
-          total={total}
-          text={t.questionOf(index + 1, total)}
-          label={t.progress}
-        />
-        {level !== null && (
-          <p
-            role="img"
-            aria-label={t.levelOf(level)}
-            className="flex min-h-14 shrink-0 items-center rounded-full bg-white px-3 text-xl tracking-wider text-amber-500 shadow-md"
-          >
-            {"★".repeat(level)}
-            <span className="text-zinc-300">{"★".repeat(3 - level)}</span>
-          </p>
-        )}
-      </div>
+      <StatusRow
+        grade={t.grade(props.grade)}
+        done={index + (feedback ? 1 : 0)}
+        total={total}
+        text={t.questionOf(index + 1, total)}
+        label={t.progress}
+        right={
+          level !== null && (
+            <p
+              role="img"
+              aria-label={t.levelOf(level)}
+              className="flex min-h-9 shrink-0 items-center text-2xl tracking-tight text-[#ffc83d]"
+            >
+              {"★".repeat(level)}
+              <span className="text-[#e6e0d2]">{"★".repeat(3 - level)}</span>
+            </p>
+          )
+        }
+      />
 
-      <div className="relative">
-        <Buddy {...buddy} mood={mood} size="sm" />
-        {feedback?.correct && <StarBurst />}
-      </div>
-
-      <p
-        className="w-full rounded-3xl bg-white p-4 text-3xl leading-snug font-extrabold whitespace-pre-line shadow-sm"
-        data-testid="prompt"
+      <HelperBubble
+        big
+        testId="prompt"
+        character={
+          <div className="relative">
+            <Buddy {...buddy} mood={mood} size="sm" />
+            {feedback?.correct && <StarBurst />}
+          </div>
+        }
       >
-        {prompt}
-      </p>
+        <FractionText text={prompt} />
+      </HelperBubble>
 
       {visual && <Visual visual={visual} language={props.language} />}
 
@@ -165,9 +176,9 @@ export function QuestionCard(props: Props) {
           type="button"
           onClick={showExample}
           disabled={loadingLesson}
-          className="border-brand-lavender flex min-h-12 items-center gap-2 rounded-full border-2 border-b-4 bg-white px-4 text-xl font-bold text-violet-900 disabled:opacity-60"
+          className="flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] px-4 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95 disabled:opacity-60"
         >
-          <span aria-hidden>🧑🏾‍🏫</span> {m.tutorUi.showMeHow}
+          <BulbIcon className="h-8 w-8" /> {m.tutorUi.showMeHow}
         </button>
       )}
 
@@ -191,11 +202,14 @@ export function QuestionCard(props: Props) {
             maxLength={12}
             autoFocus
             placeholder="?"
-            className="min-h-14 w-full rounded-2xl border-4 border-blue-600 bg-white text-center text-4xl font-extrabold placeholder:text-zinc-300"
+            className="ring-brand-teal min-h-16 w-full rounded-[20px] bg-white text-center text-4xl font-extrabold ring-4 outline-none placeholder:text-zinc-300"
           />
           <NumberPad onKey={pressKey} deleteLabel={t.deleteKey} />
-          <button type="submit" disabled={pending || typed.trim() === ""} className={BTN_PRIMARY}>
-            {t.check}
+          <button type="submit" disabled={pending || typed.trim() === ""} className={BTN_CHECK}>
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#21a03a]">
+              <Check className="h-6 w-6" />
+            </span>
+            {t.checkAnswer}
           </button>
         </form>
       )}
@@ -213,7 +227,7 @@ export function QuestionCard(props: Props) {
               onClick={() => send(String(i))}
               className={`${CHOICE} text-3xl`}
             >
-              {c}
+              <FractionText text={c} />
             </button>
           ))}
         </div>
@@ -228,20 +242,30 @@ export function QuestionCard(props: Props) {
       {feedback && (
         <div className="flex w-full flex-col gap-4" role="status">
           {feedback.levelUp && (
-            <p className="border-brand-lavender rounded-3xl border-2 bg-violet-50 p-3 text-2xl font-bold text-violet-950">
+            <p className="rounded-[22px] bg-[#efedfd] p-3 text-2xl font-extrabold text-[#2d2670] ring-1 ring-[#8b80e8]/40">
               {t.levelUp}
             </p>
           )}
           <div
             data-result={feedback.correct ? "right" : "wrong"}
-            className={`rounded-3xl border-2 border-b-[6px] bg-white p-4 text-left text-xl text-zinc-900 ${
-              feedback.correct ? "border-green-500" : "border-brand-coral"
+            className={`rounded-[24px] bg-white p-4 text-left text-xl text-zinc-900 ring-2 ${SOFT_SHADOW} ${
+              feedback.correct ? "ring-green-500" : "ring-brand-coral"
             }`}
           >
-            <p className="text-2xl font-bold">
-              {feedback.correct
-                ? `✅ ${t.praise[index % t.praise.length]}`
-                : `${t.encourage[index % t.encourage.length]} ${t.theAnswerIs(feedback.correctAnswer)}`}
+            <p className="flex items-center gap-2 text-2xl font-extrabold">
+              <span
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white ${
+                  feedback.correct ? "bg-green-500" : "bg-brand-coral"
+                }`}
+                aria-hidden
+              >
+                {feedback.correct ? <Check className="h-6 w-6" /> : "!"}
+              </span>
+              <span>
+                {feedback.correct
+                  ? t.praise[index % t.praise.length]
+                  : `${t.encourage[index % t.encourage.length]} ${t.theAnswerIs(feedback.correctAnswer)}`}
+              </span>
             </p>
             <p className="mt-2">{feedback.workedStep}</p>
           </div>
@@ -249,7 +273,7 @@ export function QuestionCard(props: Props) {
             <button
               type="button"
               onClick={() => showOwn(feedback)}
-              className="border-brand-lavender flex min-h-14 items-center justify-center gap-2 rounded-3xl border-2 border-b-[6px] bg-white text-xl font-bold text-violet-900"
+              className={`flex min-h-14 items-center justify-center gap-2 rounded-[22px] bg-white text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/50 ${SOFT_SHADOW}`}
             >
               <span aria-hidden>🧑🏾‍🏫</span>{" "}
               {feedback.correct ? m.tutorUi.smartWay : m.tutorUi.showAgain}
@@ -265,6 +289,8 @@ export function QuestionCard(props: Props) {
           </button>
         </div>
       )}
+
+      <SavedNote text={t.progressSaved} />
 
       {lesson && (
         <Tutor

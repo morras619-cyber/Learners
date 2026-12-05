@@ -13,7 +13,15 @@ import { XP_DAILY_CAP } from "@/practice/xp";
 import { KidsPage } from "../../KidsPage";
 import { startPracticeAction } from "../actions";
 import { QuestionCard } from "./QuestionCard";
-import { BTN_PRIMARY, BTN_QUIET, cardClass } from "@/components/kids/ui";
+import {
+  ActivityHeader,
+  BTN_PRIMARY,
+  BTN_QUIET,
+  cardClass,
+  FinishCard,
+} from "@/components/kids/ui";
+import { learnerOptions, topicForLearner } from "@/curriculum/browse";
+import { getConfig } from "@/lib/config";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor, type Messages } from "@/i18n";
 
@@ -33,8 +41,17 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
     background: learner.outfitBackground,
   };
 
+  const opts = learnerOptions(learner, getConfig().allowDraftContent);
+  const topic = await topicForLearner(getDb(), view.topic.id, opts);
+
   return (
     <div lang={htmlLang(learner.language)} className="contents">
+      <ActivityHeader
+        subject={topic?.subject.name}
+        subjectCode={view.topic.subject.code}
+        closeHref={`/kids/topics/${view.topic.id}`}
+        closeLabel={t.close}
+      />
       {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
       {view.current ? (
         <QuestionCard
@@ -50,16 +67,17 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           buddy={buddy}
           language={learner.language}
           startWithTutor={view.startWithTutor}
+          grade={learner.gradeNumber}
         />
       ) : (
-        <>
-          <Buddy {...buddy} mood="happy" size="lg" />
-          <h1 className="text-3xl font-extrabold">{t.youGot(view.correctCount, view.total)}</h1>
-          {view.xpEarned > 0 ? (
-            <p className="text-2xl font-semibold">⭐ +{view.xpEarned} XP</p>
-          ) : (
-            <p className="text-xl">{t.dailyCapReached(XP_DAILY_CAP)}</p>
-          )}
+        <FinishCard
+          title={t.greatWork}
+          heading={t.youGot(view.correctCount, view.total)}
+          lines={view.xpEarned > 0 ? [] : [t.dailyCapReached(XP_DAILY_CAP)]}
+          earnedLabel={t.youEarned}
+          xpEarned={view.xpEarned}
+          buddy={<Buddy {...buddy} mood="happy" size="md" />}
+        >
           <Unlocks learnerId={learner.id} earned={view.xpEarned} m={m} />
           <form action={startPracticeAction.bind(null, view.topic.id)} className="w-full">
             <button type="submit" className={BTN_PRIMARY}>
@@ -70,7 +88,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
             {t.chooseAnotherTopic}
           </Link>
           <SoundToggle language={learner.language} />
-        </>
+        </FinishCard>
       )}
     </div>
   );
@@ -109,7 +127,7 @@ async function Unlocks({
 
 export default function PracticePage({ params }: PageProps<"/kids/practice/[sessionId]">) {
   return (
-    <KidsPage>
+    <KidsPage compact>
       <Suspense fallback={<p className="text-xl">Loading...</p>}>
         <Practice params={params} />
       </Suspense>

@@ -75,7 +75,7 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
   await page.getByRole("button", { name: "Set up this device for my children" }).click();
   await expect(page).toHaveURL(/\/kids$/);
   await childLogsIn(page, "Sipho", "2580");
-  await expect(visible(page, "⭐ 0 XP")).toBeVisible();
+  await expect(page.getByLabel("0 XP", { exact: true })).toBeVisible();
 
   // A topic whose objectives are all done away from the screen (shapes and tessellations)
   // has no questions, and says so
@@ -169,12 +169,12 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
   // Right answers in a row climbed to bigger numbers, typed on the number pad.
   expect(typedAnswers).toBeGreaterThan(0);
   await expect(page.getByRole("heading", { name: "You got 9 out of 10!" })).toBeVisible();
-  await expect(visible(page, /^⭐ \+\d+ XP$/)).toBeVisible();
+  await expect(visible(page, /^\+\d+ XP$/)).toBeVisible();
 
   await expect(visible(page, "10 more XP to unlock the cap.")).toBeVisible();
 
   await page.goto("/kids/home");
-  await expect(visible(page, /⭐ [1-9]\d* XP/)).toBeVisible();
+  await expect(page.getByLabel(/^[1-9]\d* XP$/)).toBeVisible();
 
   // Dress-up: items unlock with XP; locked ones cannot be chosen
   await page.getByRole("link", { name: "Dress up" }).click();

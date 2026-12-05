@@ -83,7 +83,7 @@ test("a Grade 6 child does a fractions check-up without marks", async ({ page })
     await page.getByRole("button", { name: /^(Next|See my results)$/ }).click();
   }
   await expect(finished).toBeVisible();
-  await expect(visible(page, /^⭐ \+\d+ XP$/)).toBeVisible();
+  await expect(visible(page, /^\+\d+ XP$/)).toBeVisible();
 
   // One check-up a day.
   await page.getByRole("link", { name: "My next steps" }).click();

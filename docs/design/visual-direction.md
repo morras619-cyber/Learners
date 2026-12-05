@@ -4,6 +4,8 @@ The founder's reference images, to guide every screen from now on:
 
 - `founder-brand-sheet.jpg`: logo, tagline, mascot, colours, typeface, design principles.
 - `founder-mockup-lesson-screen.jpg`: how a lesson screen should look and feel.
+- `founder-example-home-and-screens.jpg` and `founder-example-question-screen.jpg`: the "premium"
+  standard to aim for (home, question, result screens).
 
 ## Brand
 
@@ -53,3 +55,26 @@ progress bar ("4 of 7"), the helper speech bubble, big rounded "3D" buttons and 
 (`BTN_PRIMARY`, `BTN_DONE`, `BTN_QUIET`, `CHOICE`, `cardClass`), and `FractionText`, which
 writes fractions stacked (the text underneath is still "3/4" for screen readers and copying).
 Colours are Tailwind tokens in `src/app/globals.css` (`bg-brand-cream`, `text-brand-teal`, ...).
+
+## The premium pass (after the founder's examples)
+
+- **Own icon set** (`src/components/kids/icons.tsx`): every subject, step and control has a
+  drawn icon in one style. No emoji on the redesigned screens (the dress-up hats still use
+  emoji until we have artwork).
+- **Teal for the main action**, green only for "Check answer". Soft, layered shadows instead of
+  thick borders. One corner size family (20-28px).
+- **Home:** logo, XP, the child's animal; greeting; XP card with the next dress-up item; one
+  big "Continue learning" card; subject tiles with icons.
+- **Questions:** teal top band (logo, subject, close), grade + one segment per question + XP,
+  the helper (check-up) or the child's animal (practice) "asking" the question in a speech
+  bubble, hint pill, big white answer keys, "Your answers are saved as you go".
+- **Topic names** in ALL CAPITALS are shown in sentence case on child screens
+  (`displayTitle`); the stored curriculum wording is unchanged.
+
+Not copied from the examples, on purpose (see open questions 54-55):
+
+- **"12 day streak":** project rule, no loss-based streaks.
+- **Bottom tab bar (Home, Learn, Goals, Progress):** the Goals and Progress screens do not exist
+  yet.
+- **A photo of a child as the avatar:** children only have animal avatars (privacy rule).
+- **Handwritten headline font:** a second font costs more data.
