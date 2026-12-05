@@ -1,6 +1,6 @@
 # Stage 25 onwards: questions for every subject and grade
 
-**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12).**
+**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13).**
 
 ## 1. What the founder decided (5 December 2026)
 
@@ -352,3 +352,63 @@ Grade 4, 26c Grade 5, 26d Grade 7 Natural Sciences, 26e Grade 7 Technology.
 
    "Fabrics" appears as "materiale (stof)", which is clumsy. A first-language Afrikaans
    teacher should read them.
+
+## 13. 26c as built: Grade 5 Natural Sciences and Technology, Terms 1-4
+
+- **222 questions, 3 for each of the 74 Grade 5 objectives**, in English and Afrikaans. No
+  objective is classroom only. New file: `data/questions/nst/grade5.json`. Review sheet:
+  `docs/review/questions/nst-grade5.md`.
+  - Term 1, Life and living (South African plants and animals, interdependence, vertebrates and
+    invertebrates, skeletons and movement, food and food chains, life cycles): 69 questions,
+    23 objectives.
+  - Term 2, Matter and materials (metals and non-metals, magnetism and rust, uses of metals,
+    combining materials, processed materials): 33 questions, 11 objectives.
+  - Term 3, Energy and change (fuels, burning, fire safety, cells and batteries, mains
+    electricity, electrical safety, elastic and springs): 45 questions, 15 objectives.
+  - Term 4, Planet Earth and beyond (day and year, rocks and soil, soil types, sedimentary
+    rock, fossils, South African fossils): 75 questions, 25 objectives.
+- Every topic uses at least four formats. 26 mix-up codes, each explained for parents in both
+  languages. The coverage list now includes Grade 5. No code changes in 26c.
+
+**Flagged for the founder**
+
+1. **Safety advice (NST-G5-T3-01-06, NST-G5-T3-02-06).** The ATP only says that fires can be a
+   threat and that safety precautions should be taken. The questions give specific advice:
+   - keep candles away from curtains;
+   - never leave a stove on alone;
+   - do not sleep with a paraffin heater burning;
+   - for a pot of burning oil, turn off the stove, cover it with a lid, never use water, and
+     call an adult;
+   - use dry hands on switches and pull a plug by the plug, not the cord;
+   - keep away from fallen power lines, and do not try to get a kite off one;
+   - no hair dryer in the bath.
+
+   This is standard safety advice. Because it is safety, please have a teacher (or a fire
+   safety source) confirm it.
+
+2. **"Only iron rusts" (NST-G5-T2-02-01).** The questions use the ATP's own words. Steel also
+   rusts, because it is mostly iron. A teacher may want to add that.
+3. **The Coelacanth (NST-G5-T4-04-07).** The ATP lists it as an important South African
+   fossil, but it is also a living fish, found off our coast in 1938. The questions say only
+   that it is a fish and is one of the important fossils linked to South Africa. A teacher
+   should check this wording.
+4. **Examples not in the ATP text:**
+   - fynbos, springbok and African penguins as indigenous living things;
+   - the frog and bean-plant life cycles;
+   - grass, locust and bird, and seaweed, small fish, big fish and seal, as food chains;
+   - a catapult (kettie) and a jack-in-the-box;
+   - firefighters' suits;
+   - air bubbles in soil;
+   - planting and not overgrazing to save topsoil;
+   - a fossil bird, fish and fern.
+5. **Afrikaans terms** follow common school use:
+   - werweldiere, ongewerwelde diere, gewrigte, rugmurg;
+   - herbivoor, karnivoor, omnivoor;
+   - smeebaar, rekbaar, bros, verdof;
+   - gips (plaster of Paris), brandbestand;
+   - bogrond, ondergrond, leemgrond, humus;
+   - sedimentêre gesteente, skalie, kalksteen;
+   - liggaamsfossiele, spoorfossiele, selakant;
+   - Wieg van die Mensdom.
+
+   A first-language Afrikaans teacher should read them.
