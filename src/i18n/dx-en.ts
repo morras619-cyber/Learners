@@ -50,6 +50,33 @@ export const dxEn = {
     claimPercent: (a: S, p: S) => `${a} is the same as ${p}%.`,
     yes: "Yes, that's right",
     no: "No, that's not right",
+    // ---- Stage 24c: re-check question forms ----
+    whichSign: (a: S, b: S) => `Which sign goes in the box?\n${a} □ ${b}`,
+    whichBiggest: "Which fraction is the biggest?",
+    walkedFurther: (p: S, a: S, q: S, b: S) =>
+      `${p} walked ${a} km to school. ${q} walked ${b} km to school. Who walked further?`,
+    sameDistance: "They walked the same distance",
+    notSameAs: (a: S) => `Which fraction is NOT the same as ${a}?`,
+    simplest: (a: S) => `Write ${a} in its simplest form.`,
+    cakePieces: (p: S, d: S, n: S, q: S, dk: S) =>
+      `${p} cut a cake into ${d} equal pieces and ate ${n} of them. ${q} cut a cake of the same size into ${dk} equal pieces. How many pieces must ${q} eat to eat the same amount?`,
+    missingPart: (a: S, t: S) => `What is missing?\n${a} + ? = ${t}`,
+    moreOrLessOne: (a: S, b: S) => `Is ${a} + ${b} more than 1, less than 1, or exactly 1?`,
+    moreThanOne: "More than 1",
+    lessThanOne: "Less than 1",
+    exactlyOne: "Exactly 1",
+    howMuchFurther: (p: S, a: S, q: S, b: S) =>
+      `${p} walked ${a} km. ${q} walked ${b} km. How many km further did ${p} walk than ${q}?`,
+    noWhole: (a: S) => `Write ${a} as a fraction with no whole number.`,
+    mixedSameAs: (a: S) => `Which mixed number is the same as ${a}?`,
+    whichMore: "Which is more?",
+    sameSize: "They are the same",
+    ofWhatNumber: (a: S, x: S) => `${a} of a number is ${x}. What is the number?`,
+    ofDots: (n: S, d: S, a: S) => `There are ${n} dots in ${d} equal rows. What is ${a} of ${n}?`,
+    ofLabel: (a: S, n: S) => `${a} of ${n}`,
+    percentLabel: (p: S, n: S) => `${p}% of ${n}`,
+    fractionForPercent: (p: S) => `Which fraction is the same as ${p}%?`,
+    percentWhatNumber: (p: S, x: S) => `${p}% of a number is ${x}. What is the number?`,
   },
 
   /** Short hints (guided practice only) and worked steps (after answering, in practice). */
@@ -94,6 +121,33 @@ export const dxEn = {
     claimHint: "Picture it, or try it with real things, before you decide.",
     claimRight: "Yes, that is right.",
     claimWrong: (why: S) => `No. ${why}`,
+    // ---- Stage 24c ----
+    signIs: (a: S, s: S, b: S) => `${a} ${s} ${b}`,
+    biggestCommon: (list: S, big: S) =>
+      `Make all the bottom numbers the same: ${list}. Now compare the top numbers: ${big} is the biggest.`,
+    simplest: (a: S, k: S, b: S) =>
+      `Divide the top AND the bottom by ${k}: ${a} = ${b}. No other number divides both, so ${b} is the simplest form.`,
+    simplestHint: "Find a number that divides the top and the bottom exactly.",
+    cakePieces: (a: S, k: S, b: S) =>
+      `The pieces are ${k} times smaller, so eat ${k} times as many: ${a} = ${b}.`,
+    missingPart: (t: S, a: S, ans: S) =>
+      `Take away to find the missing part: ${t} − ${a} = ${ans}.`,
+    missingPartHint: "Missing part = the total take away the part you know.",
+    compareToOne: (sum: S, answer: S) => `Work it out: ${sum}. ${answer}.`,
+    compareToOneHint: "Is each fraction more or less than a half?",
+    toImproper: (a: S, d: S, wd: S, total: S, ans: S) =>
+      `Each whole has ${d} parts, so the wholes give ${wd} parts. With the extra parts that is ${total}: ${a} = ${ans}.`,
+    toMixed: (a: S, q: S, r: S, ans: S) =>
+      `How many wholes fit? ${q}, with ${r} parts left over. So ${a} = ${ans}.`,
+    toMixedHint: "How many times does the bottom number fit into the top number?",
+    compareMixed: (a: S, a2: S, verdict: S) => `${a} = ${a2}. ${verdict}`,
+    ofWhatNumber: (a: S, x: S, d: S, one: S, n: S) =>
+      `${a} is ${x}, so one part is ${one}. All ${d} parts: ${d} × ${one} = ${n}.`,
+    ofWhatNumberHint: "First find ONE part. Then how many parts make the whole?",
+    ofCompare: (a: S, x: S, b: S, y: S, verdict: S) => `${a} = ${x} and ${b} = ${y}. ${verdict}`,
+    percentFraction: (p: S, f100: S, f: S) => `${p}% = ${f100} = ${f}.`,
+    percentWhatNumber: (p: S, x: S, n: S) =>
+      `${p}% is ${x}. 100% is ${n} (100% is the whole number).`,
   },
 
   /** Check-up and next-steps screens. */

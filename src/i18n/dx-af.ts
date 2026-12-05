@@ -51,6 +51,34 @@ export const dxAf: DxMessages = {
     claimPercent: (a: S, p: S) => `${a} is dieselfde as ${p}%.`,
     yes: "Ja, dis reg",
     no: "Nee, dis nie reg nie",
+    // ---- Stage 24c: herkontrole-vrae ----
+    whichSign: (a: S, b: S) => `Watter teken pas in die blokkie?\n${a} □ ${b}`,
+    whichBiggest: "Watter breuk is die grootste?",
+    walkedFurther: (p: S, a: S, q: S, b: S) =>
+      `${p} het ${a} km skool toe geloop. ${q} het ${b} km skool toe geloop. Wie het verder geloop?`,
+    sameDistance: "Hulle het ewe ver geloop",
+    notSameAs: (a: S) => `Watter breuk is NIE dieselfde as ${a} nie?`,
+    simplest: (a: S) => `Skryf ${a} in sy eenvoudigste vorm.`,
+    cakePieces: (p: S, d: S, n: S, q: S, dk: S) =>
+      `${p} het 'n koek in ${d} gelyke stukke gesny en ${n} daarvan geëet. ${q} het 'n ewe groot koek in ${dk} gelyke stukke gesny. Hoeveel stukke moet ${q} eet om ewe veel te eet?`,
+    missingPart: (a: S, t: S) => `Wat ontbreek?\n${a} + ? = ${t}`,
+    moreOrLessOne: (a: S, b: S) => `Is ${a} + ${b} meer as 1, minder as 1, of presies 1?`,
+    moreThanOne: "Meer as 1",
+    lessThanOne: "Minder as 1",
+    exactlyOne: "Presies 1",
+    howMuchFurther: (p: S, a: S, q: S, b: S) =>
+      `${p} het ${a} km geloop. ${q} het ${b} km geloop. Hoeveel km verder as ${q} het ${p} geloop?`,
+    noWhole: (a: S) => `Skryf ${a} as 'n breuk sonder 'n heelgetal.`,
+    mixedSameAs: (a: S) => `Watter gemengde getal is dieselfde as ${a}?`,
+    whichMore: "Watter een is meer?",
+    sameSize: "Hulle is ewe veel",
+    ofWhatNumber: (a: S, x: S) => `${a} van 'n getal is ${x}. Wat is die getal?`,
+    ofDots: (n: S, d: S, a: S) =>
+      `Daar is ${n} kolletjies in ${d} gelyke rye. Wat is ${a} van ${n}?`,
+    ofLabel: (a: S, n: S) => `${a} van ${n}`,
+    percentLabel: (p: S, n: S) => `${p}% van ${n}`,
+    fractionForPercent: (p: S) => `Watter breuk is dieselfde as ${p}%?`,
+    percentWhatNumber: (p: S, x: S) => `${p}% van 'n getal is ${x}. Wat is die getal?`,
   },
 
   step: {
@@ -93,6 +121,33 @@ export const dxAf: DxMessages = {
     claimHint: "Dink aan 'n prentjie, of probeer dit met regte goed, voor jy besluit.",
     claimRight: "Ja, dis reg.",
     claimWrong: (why: S) => `Nee. ${why}`,
+    // ---- Stage 24c ----
+    signIs: (a: S, s: S, b: S) => `${a} ${s} ${b}`,
+    biggestCommon: (list: S, big: S) =>
+      `Maak al die onderste getalle dieselfde: ${list}. Vergelyk nou die boonste getalle: ${big} is die grootste.`,
+    simplest: (a: S, k: S, b: S) =>
+      `Deel die boonste EN die onderste getal deur ${k}: ${a} = ${b}. Geen ander getal deel albei nie, so ${b} is die eenvoudigste vorm.`,
+    simplestHint: "Soek 'n getal wat die boonste en die onderste getal presies deel.",
+    cakePieces: (a: S, k: S, b: S) =>
+      `Die stukke is ${k} keer kleiner, so eet ${k} keer soveel: ${a} = ${b}.`,
+    missingPart: (t: S, a: S, ans: S) =>
+      `Trek af om die deel te kry wat ontbreek: ${t} − ${a} = ${ans}.`,
+    missingPartHint: "Deel wat ontbreek = die totaal min die deel wat jy ken.",
+    compareToOne: (sum: S, answer: S) => `Werk dit uit: ${sum}. ${answer}.`,
+    compareToOneHint: "Is elke breuk meer of minder as 'n half?",
+    toImproper: (a: S, d: S, wd: S, total: S, ans: S) =>
+      `Elke heel het ${d} dele, so die hele gee ${wd} dele. Met die ekstra dele is dit ${total}: ${a} = ${ans}.`,
+    toMixed: (a: S, q: S, r: S, ans: S) =>
+      `Hoeveel hele pas in? ${q}, met ${r} dele oor. So ${a} = ${ans}.`,
+    toMixedHint: "Hoeveel keer pas die onderste getal in die boonste getal?",
+    compareMixed: (a: S, a2: S, verdict: S) => `${a} = ${a2}. ${verdict}`,
+    ofWhatNumber: (a: S, x: S, d: S, one: S, n: S) =>
+      `${a} is ${x}, so een deel is ${one}. Al ${d} dele: ${d} × ${one} = ${n}.`,
+    ofWhatNumberHint: "Kry eers EEN deel. Hoeveel dele maak dan die heel?",
+    ofCompare: (a: S, x: S, b: S, y: S, verdict: S) => `${a} = ${x} en ${b} = ${y}. ${verdict}`,
+    percentFraction: (p: S, f100: S, f: S) => `${p}% = ${f100} = ${f}.`,
+    percentWhatNumber: (p: S, x: S, n: S) =>
+      `${p}% is ${x}. 100% is ${n} (100% is die hele getal).`,
   },
 
   /** Vir die kind ná 'n verkeerde antwoord wat by 'n algemene verwarring pas (oefen met wenke). */

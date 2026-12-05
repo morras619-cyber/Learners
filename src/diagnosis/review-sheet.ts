@@ -8,7 +8,7 @@
 import { af } from "@/i18n/af";
 import { en } from "@/i18n/en";
 import { seededRng } from "@/practice/numbers";
-import { generateDx, MISCONCEPTIONS } from "./generators";
+import { generateDx, MISCONCEPTIONS, type DxQuestion } from "./generators";
 import type { DiagnosticFile, LessonStep } from "./import";
 
 const cell = (t: string) => t.replace(/\|/g, "\\|").replace(/\n/g, " ");
@@ -25,6 +25,20 @@ function picture(v: LessonStep["visual"]): string {
     case "pie":
       return `Circle cut into ${v.slices.reduce((s, x) => s + x.parts, 0)} equal parts`;
   }
+}
+
+const USE = { practice: "Practice", recheck: "Re-check" } as const;
+
+/** The right answer as the child would see it (the label for a tapped choice). */
+function answerText(q: DxQuestion): string {
+  if (q.type === "multiple_choice") return q.choices.find((c) => c.key === q.answer)?.label ?? "";
+  return q.answer;
+}
+
+/** The question, and the choices to tap when there are some. */
+function withChoices(q: DxQuestion): string {
+  if (q.type !== "multiple_choice") return q.prompt;
+  return `${q.prompt} [${q.choices.map((c) => c.label).join(" / ")}]`;
 }
 
 const CATEGORY = {
@@ -108,16 +122,47 @@ export function reviewSheet(file: DiagnosticFile, source: string): string {
     "Numbers change every time (code makes them and works out the answer); one example is shown.",
     'The hint is shown only in "practise with hints".',
     "",
-    "| Skill | Kind | Example question | Hint (English) | Hint (Afrikaans) |",
-    "| ----- | ---- | ---------------- | -------------- | ---------------- |",
+    "| Skill | Used for | Kind | Example question | Hint (English) | Hint (Afrikaans) |",
+    "| ----- | -------- | ---- | ---------------- | -------------- | ---------------- |",
   );
   for (const item of file.items) {
     const [qEn, qAf] = [en, af].map((m) =>
       generateDx(item.generator, item.params, seededRng(7), m),
     );
     out.push(
-      `| ${cell(skillName(item.skill))} | ${CATEGORY[item.category]} | ${cell(qEn.prompt)} | ${cell(qEn.hint)} | ${cell(qAf.hint)} |`,
+      `| ${cell(skillName(item.skill))} | ${USE[item.use]} | ${CATEGORY[item.category]} | ${cell(qEn.prompt)} | ${cell(qEn.hint)} | ${cell(qAf.hint)} |`,
     );
+  }
+  out.push(
+    "",
+    "## 5. Re-check question forms: samples",
+    "",
+    'Used only for "show what you learnt" and the re-check about a week later, never for',
+    "practice, so a re-check shows what stuck rather than what was just repeated. Three",
+    "examples of each, with the answer code works out. Please check: does each form test the",
+    "same skill as the practice forms, in a different way? Is the answer right?",
+    "",
+  );
+  for (const s of file.skills) {
+    const forms = file.items.filter((i) => i.skill === s.code && i.use === "recheck");
+    if (forms.length === 0) continue;
+    out.push(
+      `### ${s.name} (${s.code})`,
+      "",
+      "| Kind | Question (English) | Answer | Question (Afrikaans) |",
+      "| ---- | ------------------ | ------ | -------------------- |",
+    );
+    for (const item of forms) {
+      for (const seed of [3, 11, 29]) {
+        const [qEn, qAf] = [en, af].map((m) =>
+          generateDx(item.generator, item.params, seededRng(seed), m),
+        );
+        out.push(
+          `| ${CATEGORY[item.category]} | ${cell(withChoices(qEn))} | ${cell(answerText(qEn))} | ${cell(withChoices(qAf))} |`,
+        );
+      }
+    }
+    out.push("");
   }
   return out.join("\n") + "\n";
 }

@@ -535,6 +535,354 @@
       "objectiveCode": "G5-T2-03-05",
       "generator": "of-whole",
       "params": { "denominators": [2, 3, 4, 5], "maxWhole": 40, "unitOnly": true }
+    },
+    {
+      "skill": "FR6-COMPARE",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-01",
+      "generator": "compare-symbol",
+      "params": {
+        "mode": "related",
+        "pairs": [
+          [2, 4],
+          [3, 6],
+          [4, 8],
+          [3, 9],
+          [5, 10],
+          [4, 12],
+          [10, 100]
+        ],
+        "allowEqual": true
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-COMPARE",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-01",
+      "generator": "biggest-of-three",
+      "params": { "denominators": [2, 3, 4, 6, 8, 12], "unitOnly": false },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-COMPARE",
+      "category": "application",
+      "objectiveCode": "G6-T2-05-05",
+      "generator": "compare-story",
+      "params": {
+        "mode": "related",
+        "pairs": [
+          [2, 4],
+          [3, 6],
+          [4, 8],
+          [5, 10]
+        ],
+        "allowEqual": true
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-EQUIV",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-07",
+      "generator": "equiv-odd-one-out",
+      "params": {
+        "fractions": ["1/2", "1/3", "2/3", "1/4", "3/4", "2/5", "3/5", "5/6", "3/10"],
+        "maxMultiplier": 5
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-EQUIV",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-07",
+      "generator": "simplify",
+      "params": {
+        "fractions": ["1/2", "1/3", "2/3", "1/4", "3/4", "2/5", "3/5", "5/6", "3/10"],
+        "maxMultiplier": 6
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-EQUIV",
+      "category": "application",
+      "objectiveCode": "G6-T2-05-05",
+      "generator": "equiv-story",
+      "params": { "fractions": ["1/2", "1/3", "2/3", "1/4", "3/4", "2/5"], "maxMultiplier": 4 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-ADDSUB",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-02",
+      "generator": "add-estimate",
+      "params": {
+        "pairs": [
+          [2, 4],
+          [2, 6],
+          [3, 6],
+          [2, 8],
+          [4, 8],
+          [3, 9],
+          [5, 10],
+          [3, 12],
+          [4, 12],
+          [6, 12]
+        ]
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-ADDSUB",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-02",
+      "generator": "add-missing",
+      "params": {
+        "pairs": [
+          [2, 4],
+          [2, 6],
+          [3, 6],
+          [2, 8],
+          [4, 8],
+          [3, 9],
+          [5, 10],
+          [3, 12],
+          [4, 12],
+          [6, 12]
+        ]
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-ADDSUB",
+      "category": "application",
+      "objectiveCode": "G6-T2-05-05",
+      "generator": "difference-story",
+      "params": {
+        "pairs": [
+          [2, 4],
+          [3, 6],
+          [4, 8],
+          [2, 8],
+          [5, 10]
+        ]
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-MIXED",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-03",
+      "generator": "mixed-compare",
+      "params": { "denominators": [3, 4, 5, 6, 8], "maxWhole": 4 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-MIXED",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-03",
+      "generator": "mixed-to-improper",
+      "params": { "denominators": [2, 3, 4, 5, 6, 8], "maxWhole": 5 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-MIXED",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-03",
+      "generator": "improper-to-mixed",
+      "params": { "denominators": [3, 4, 5, 6, 8, 10], "maxWhole": 6 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-OF",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-04",
+      "generator": "of-compare",
+      "params": { "denominators": [2, 3, 4, 5, 10], "maxWhole": 120 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-OF",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-04",
+      "generator": "of-dots",
+      "params": { "denominators": [2, 3, 4, 5, 6], "maxWhole": 36 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-OF",
+      "category": "application",
+      "objectiveCode": "G6-T2-05-05",
+      "generator": "of-missing-whole",
+      "params": { "denominators": [2, 3, 4, 5, 10], "maxWhole": 200 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-PERCENT",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-08",
+      "generator": "percent-to-fraction",
+      "params": {
+        "fractions": [
+          "1/2",
+          "1/4",
+          "3/4",
+          "1/5",
+          "2/5",
+          "3/5",
+          "4/5",
+          "1/10",
+          "3/10",
+          "7/10",
+          "1/20",
+          "1/25",
+          "1/50"
+        ]
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-PERCENT",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-06",
+      "generator": "percent-compare",
+      "params": {
+        "percents": [10, 20, 25, 50, 75],
+        "fractions": ["1/2", "1/4", "3/4", "1/5", "1/10"],
+        "maxWhole": 400
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-PERCENT",
+      "category": "application",
+      "objectiveCode": "G6-T2-05-06",
+      "generator": "percent-missing-whole",
+      "params": { "percents": [10, 20, 25, 50], "maxWhole": 500 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-COMPARE",
+      "category": "conceptual",
+      "objectiveCode": "G5-T2-03-02",
+      "generator": "compare-symbol",
+      "params": { "mode": "same-bottom", "denominators": [3, 4, 5, 6, 7, 8, 10, 12] },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-COMPARE",
+      "category": "procedural",
+      "objectiveCode": "G4-T3-02-01",
+      "generator": "biggest-of-three",
+      "params": { "denominators": [2, 3, 4, 5, 6, 8, 10], "unitOnly": true },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-COMPARE",
+      "category": "application",
+      "objectiveCode": "G4-T3-02-01",
+      "generator": "compare-story",
+      "params": { "mode": "same-top", "denominators": [2, 3, 4, 5, 6, 8] },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-EQUIV",
+      "category": "conceptual",
+      "objectiveCode": "G5-T2-03-08",
+      "generator": "equiv-odd-one-out",
+      "params": { "fractions": ["1/2", "1/3", "1/4", "1/5"], "maxMultiplier": 4 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-EQUIV",
+      "category": "application",
+      "objectiveCode": "G4-T3-02-06",
+      "generator": "equiv-same-amount",
+      "params": { "fractions": ["1/2", "1/3", "1/4"], "maxMultiplier": 4 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-EQUIV",
+      "category": "application",
+      "objectiveCode": "G4-T3-02-06",
+      "generator": "equiv-story",
+      "params": { "fractions": ["1/2", "1/3", "1/4"], "maxMultiplier": 4 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-ADDSUB",
+      "category": "conceptual",
+      "objectiveCode": "G5-T2-03-03",
+      "generator": "add-estimate",
+      "params": {
+        "pairs": [
+          [3, 3],
+          [4, 4],
+          [5, 5],
+          [6, 6],
+          [8, 8],
+          [10, 10]
+        ]
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-ADDSUB",
+      "category": "procedural",
+      "objectiveCode": "G5-T2-03-03",
+      "generator": "add-missing",
+      "params": {
+        "pairs": [
+          [3, 3],
+          [4, 4],
+          [5, 5],
+          [6, 6],
+          [8, 8],
+          [10, 10]
+        ]
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-ADDSUB",
+      "category": "application",
+      "objectiveCode": "G5-T2-03-03",
+      "generator": "difference-story",
+      "params": {
+        "pairs": [
+          [3, 3],
+          [4, 4],
+          [5, 5],
+          [6, 6],
+          [8, 8],
+          [10, 10]
+        ]
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-OF",
+      "category": "conceptual",
+      "objectiveCode": "G5-T2-03-05",
+      "generator": "of-dots",
+      "params": { "denominators": [2, 3, 4, 5], "maxWhole": 24, "unitOnly": true },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-OF",
+      "category": "procedural",
+      "objectiveCode": "G5-T2-03-05",
+      "generator": "of-missing-whole",
+      "params": { "denominators": [2, 3, 4, 5], "maxWhole": 40, "unitOnly": true },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-OF",
+      "category": "application",
+      "objectiveCode": "G5-T2-03-05",
+      "generator": "of-compare",
+      "params": { "denominators": [2, 3, 4, 5], "maxWhole": 40, "unitOnly": true },
+      "use": "recheck"
     }
   ],
   "lessons": [

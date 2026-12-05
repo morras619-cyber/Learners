@@ -24,10 +24,17 @@ import { visibleStatuses } from "@/curriculum/status";
 import { Prisma } from "@/generated/prisma/client";
 import { messagesFor, type Messages } from "@/i18n";
 import { toLanguage, type Language } from "@/i18n/languages";
-import { pick, shuffle, type Rng } from "@/practice/numbers";
+import { pick, randomInt, shuffle, type Rng } from "@/practice/numbers";
 import { awardXp, XP_SESSION_COMPLETED } from "@/practice/xp";
 import type { Visual } from "@/practice/visuals";
-import { saDay, type Category } from "./evidence";
+import { RULES, saDay, type Category } from "./evidence";
+import {
+  freshForms,
+  recentForms,
+  retentionDue,
+  retentionOutcome,
+  type RetentionOutcome,
+} from "./progression";
 import {
   GENERATORS,
   generateDx,
@@ -65,6 +72,8 @@ type PlanItem = {
   generatorKey: string;
   q: DxQuestion;
   followUp?: true;
+  /** One of the questions mixed in about a week after the skill was learnt (Stage 24c). */
+  laterRecheck?: true;
 };
 
 type DxPlan = {
@@ -76,6 +85,8 @@ type DxPlan = {
   /** Earlier-grade skills already asked about in this check-up. */
   askedEarlier: string[];
   followUps: number;
+  /** A re-check had to use a form practised in the last few days (none fresh were left). */
+  reusedForms?: true;
 };
 
 const readPlan = (json: Prisma.JsonValue) => json as unknown as DxPlan;
@@ -117,6 +128,7 @@ export async function topicContent(db: Db, learner: Learner, topicId: string, al
           category: true,
           generatorKey: true,
           params: true,
+          use: true,
           objectiveId: true,
           status: true,
           objective: { select: { status: true } },
@@ -141,12 +153,18 @@ type Content = NonNullable<Awaited<ReturnType<typeof topicContent>>>;
 type SkillRow = Content["skills"][number];
 type ItemRow = SkillRow["items"][number];
 
+/** Question forms for check-ups and practice. */
+const practiceItems = (skill: SkillRow) => skill.items.filter((i) => i.use === "practice");
+/** Question forms kept for re-checks, so a re-check shows what stuck (Stage 24c). */
+const recheckItems = (skill: SkillRow) => skill.items.filter((i) => i.use === "recheck");
+
 function makeItem(
   skill: SkillRow,
   item: ItemRow,
   rng: Rng,
   m: Messages,
   followUp = false,
+  laterRecheck = false,
 ): PlanItem {
   return {
     itemId: item.id,
@@ -157,6 +175,7 @@ function makeItem(
     generatorKey: item.generatorKey,
     q: generateDx(item.generatorKey, item.params, rng, m),
     ...(followUp && { followUp: true as const }),
+    ...(laterRecheck && { laterRecheck: true as const }),
   };
 }
 
@@ -177,8 +196,13 @@ async function answeredCounts(db: Db, learnerId: string, skillIds: string[]) {
 }
 
 /** Items of one skill, least-answered kinds first (random among equals). */
-function rankItems(skill: SkillRow, count: (s: string, c: string) => number, rng: Rng) {
-  return shuffle(rng, skill.items).sort(
+function rankItems(
+  skill: SkillRow,
+  items: ItemRow[],
+  count: (s: string, c: string) => number,
+  rng: Rng,
+) {
+  return shuffle(rng, items).sort(
     (a, b) => count(skill.id, a.category) - count(skill.id, b.category),
   );
 }
@@ -212,7 +236,7 @@ export async function startCheckup(
   );
   const rounds: PlanItem[][] = Array.from({ length: QUESTIONS_PER_SKILL }, () => []);
   for (const skill of targets) {
-    const ranked = rankItems(skill, count, rng);
+    const ranked = rankItems(skill, practiceItems(skill), count, rng);
     // Different kinds of question for the same skill where possible.
     const chosen: ItemRow[] = [];
     for (const item of ranked) {
@@ -225,8 +249,10 @@ export async function startCheckup(
     }
     chosen.forEach((item, i) => rounds[i].push(makeItem(skill, item, rng, m)));
   }
+  const checkupItems = rounds.flatMap((r) => shuffle(rng, r));
+  await mixInLaterRecheck(db, learner.id, content, checkupItems, rng, m, now);
   const plan: DxPlan = {
-    items: rounds.flatMap((r) => shuffle(rng, r)),
+    items: checkupItems,
     language,
     showsDraft: content.showsDraft,
     askedCodes: [],
@@ -243,6 +269,164 @@ export async function startCheckup(
     },
   });
   return { ok: true, sessionId: session.id };
+}
+
+/** Practice attempts that make a question form "not fresh" for a re-check (spec 6.7). */
+async function recentPractice(db: Db, learnerId: string, skill: SkillRow, now: Date) {
+  const since = new Date(now.getTime() - (RULES.fresh.avoidDays + 1) * 24 * 3600_000);
+  const rows = await db.attempt.findMany({
+    where: {
+      learnerProfileId: learnerId,
+      diagnosticItemId: { in: skill.items.map((i) => i.id) },
+      practiceSession: { kind: { in: ["guided", "independent"] } },
+      answeredAt: { gte: since },
+    },
+    select: { diagnosticItemId: true, answeredAt: true },
+  });
+  return rows.map((r) => ({ form: r.diagnosticItemId!, at: r.answeredAt }));
+}
+
+/**
+ * The question forms for a re-check of one skill: its own re-check forms (never used in
+ * practice), least-answered first. Forms practised in the last few days are avoided; only if
+ * none is left is the longest-ago one used, and \`reused\` says so.
+ */
+async function freshRecheckForms(
+  db: Db,
+  learnerId: string,
+  skill: SkillRow,
+  count: (s: string, c: string) => number,
+  rng: Rng,
+  now: Date,
+  wanted: number,
+): Promise<{ items: ItemRow[]; reused: boolean }> {
+  const own = recheckItems(skill);
+  const candidates = rankItems(skill, own.length > 0 ? own : practiceItems(skill), count, rng);
+  const practised = await recentPractice(db, learnerId, skill, now);
+  const recent = recentForms(practised, now);
+  const fresh = candidates.filter((i) => !recent.has(i.id));
+  if (fresh.length > 0) return { items: fresh, reused: false };
+  const { forms } = freshForms(
+    candidates.map((i) => i.id),
+    practised,
+    now,
+    Math.max(1, Math.min(wanted, candidates.length)),
+  );
+  return { items: forms.map((id) => candidates.find((i) => i.id === id)!), reused: true };
+}
+
+export type LaterRecheck = {
+  skillId: string;
+  /** When the skill was last counted as learnt (a passed "show what you learnt"). */
+  learntAt: Date;
+  /** The re-check about a week later can be mixed in now. */
+  due: boolean;
+  answered: number;
+  right: number;
+  /** Once all its questions are answered. */
+  outcome: RetentionOutcome | null;
+};
+
+/**
+ * The re-check about a week later (spec 6.4), per skill of a topic that has been learnt for
+ * now. Worked out from the stored sessions and answers every time.
+ */
+export async function laterRecheckStatus(
+  db: Db,
+  learnerId: string,
+  skillIds: string[],
+  now = new Date(),
+): Promise<LaterRecheck[]> {
+  const passed = await db.practiceSession.findMany({
+    where: {
+      learnerProfileId: learnerId,
+      skillId: { in: skillIds },
+      kind: "retest",
+      completedAt: { not: null },
+      correctCount: { gte: RULES.recheck.passRight },
+    },
+    orderBy: { completedAt: "desc" },
+    select: { skillId: true, completedAt: true },
+  });
+  const out: LaterRecheck[] = [];
+  for (const id of skillIds) {
+    const last = passed.find((p) => p.skillId === id);
+    if (!last) continue;
+    const learntAt = last.completedAt!;
+    const later = await db.attempt.findMany({
+      where: {
+        learnerProfileId: learnerId,
+        skillId: id,
+        laterRecheck: true,
+        answeredAt: { gt: learntAt },
+      },
+      select: { isCorrect: true },
+    });
+    const right = later.filter((a) => a.isCorrect).length;
+    const complete = later.length >= RULES.retention.questions;
+    out.push({
+      skillId: id,
+      learntAt,
+      due: later.length === 0 && retentionDue(learntAt, now),
+      answered: later.length,
+      right,
+      outcome: complete ? retentionOutcome(right) : null,
+    });
+  }
+  return out;
+}
+
+/**
+ * Mix the re-check about a week later into a new check-up or "practise on my own": a few
+ * questions on ONE learnt skill that is due (the longest-learnt first), at random places but
+ * never first. The child sees nothing special. Skipped if those questions already wait in an
+ * unfinished session.
+ */
+async function mixInLaterRecheck(
+  db: Db,
+  learnerId: string,
+  content: Content,
+  items: PlanItem[],
+  rng: Rng,
+  m: Messages,
+  now: Date,
+  exceptSkillId?: string,
+) {
+  const targets = content.skills.filter((s) => s.kind === "target" && s.id !== exceptSkillId);
+  const status = await laterRecheckStatus(
+    db,
+    learnerId,
+    targets.map((s) => s.id),
+    now,
+  );
+  const due = status.filter((x) => x.due).sort((a, b) => +a.learntAt - +b.learntAt);
+  if (due.length === 0) return;
+  const open = await db.practiceSession.findMany({
+    where: { learnerProfileId: learnerId, topicId: content.topicId, completedAt: null },
+    select: { plan: true },
+  });
+  const waiting = new Set(
+    open.flatMap((o) =>
+      (readPlan(o.plan).items ?? []).filter((i) => i.laterRecheck).map((i) => i.skillId),
+    ),
+  );
+  const pickSkill = due.find((d) => !waiting.has(d.skillId));
+  if (!pickSkill) return;
+  const skill = targets.find((s) => s.id === pickSkill.skillId)!;
+  const count = await answeredCounts(db, learnerId, [skill.id]);
+  const { items: forms } = await freshRecheckForms(
+    db,
+    learnerId,
+    skill,
+    count,
+    rng,
+    now,
+    RULES.retention.questions,
+  );
+  for (let i = 0; i < RULES.retention.questions; i++) {
+    const item = makeItem(skill, forms[i % forms.length], rng, m, false, true);
+    items.splice(randomInt(rng, 1, items.length), 0, item);
+  }
 }
 
 /** Is there a check-up to carry on, or was one finished today (South African time)? */
@@ -294,16 +478,30 @@ export async function startSkillSession(
     // When the gap seems to start earlier, begin with a little of the earlier skill.
     for (const id of opts.earlierSkillIds ?? []) {
       const earlier = content.skills.find((s) => s.id === id);
-      if (earlier) items.push(makeItem(earlier, pick(rng, earlier.items), rng, m));
+      if (earlier) items.push(makeItem(earlier, pick(rng, practiceItems(earlier)), rng, m));
     }
   }
   const length = kind === "retest" ? RETEST_LENGTH : SKILL_PRACTICE_LENGTH;
   const count = await answeredCounts(db, learner.id, [skill.id]);
-  let ranked = rankItems(skill, count, rng);
-  // A spread of kinds of question, in turn.
+  let reusedForms = false;
+  let forms: ItemRow[];
+  if (kind === "retest") {
+    // "Show what you learnt": forms the child has not just practised (spec 6.7).
+    const fresh = await freshRecheckForms(db, learner.id, skill, count, rng, now, length);
+    forms = fresh.items;
+    reusedForms = fresh.reused;
+  } else {
+    forms = rankItems(skill, practiceItems(skill), count, rng);
+  }
+  // A spread of kinds of question, in turn; the same form again gets new numbers.
+  let ranked = [...forms];
   while (items.length < length + (kind === "guided" ? (opts.earlierSkillIds?.length ?? 0) : 0)) {
-    if (ranked.length === 0) ranked = shuffle(rng, skill.items);
+    if (ranked.length === 0) ranked = shuffle(rng, forms);
     items.push(makeItem(skill, ranked.shift()!, rng, m));
+  }
+  // The re-check about a week later rides along with practising on my own.
+  if (kind === "independent") {
+    await mixInLaterRecheck(db, learner.id, content, items, rng, m, now, skill.id);
   }
   const plan: DxPlan = {
     items,
@@ -312,6 +510,7 @@ export async function startSkillSession(
     askedCodes: [],
     askedEarlier: [],
     followUps: 0,
+    ...(reusedForms && { reusedForms: true }),
   };
   const session = await db.practiceSession.create({
     data: {
@@ -537,6 +736,7 @@ export async function submitDx(
           isCorrect: correct,
           misconceptionCode: misconception,
           notSure: !!input.notSure,
+          laterRecheck: !!item.laterRecheck,
           answeredAt: now,
         },
       });
@@ -602,7 +802,7 @@ function followUpFor(
   // 1. A possible misunderstanding: ask a DIFFERENT kind of question that could show it.
   if (misconception && !plan.askedCodes.includes(misconception)) {
     const candidates = content.skills.flatMap((s) =>
-      s.items
+      practiceItems(s)
         .filter(
           (i) =>
             i.id !== item.itemId &&
@@ -632,7 +832,7 @@ function followUpFor(
     const earlier = content.skills.find((s) => s.id === earlierSkillId);
     if (!earlier) continue;
     plan.askedEarlier.push(earlierSkillId);
-    return makeItem(earlier, pick(rng, earlier.items), rng, m, true);
+    return makeItem(earlier, pick(rng, practiceItems(earlier)), rng, m, true);
   }
   return null;
 }

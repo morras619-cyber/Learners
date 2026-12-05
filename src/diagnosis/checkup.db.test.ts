@@ -10,6 +10,7 @@ import { seededRng } from "@/practice/numbers";
 import {
   checkupStatus,
   completeLesson,
+  laterRecheckStatus,
   dxView,
   lessonFor,
   MAX_FOLLOW_UPS,
@@ -52,9 +53,12 @@ const learnerOf = (c: { id: string; gradeNumber: number }) => ({
 });
 
 type Item = {
+  itemId: string;
+  skillId: string;
   skillCode: string;
   category: string;
   followUp?: boolean;
+  laterRecheck?: boolean;
   q: { wrong: Record<string, string> };
 };
 async function items(sessionId: string): Promise<Item[]> {
@@ -148,6 +152,17 @@ describe("check-up content", () => {
     const bad3 = structuredClone(file);
     bad3.misconceptions = bad3.misconceptions.filter((m) => m.code !== "ADDS_TOPS_AND_BOTTOMS");
     expect(() => checkDiagnosticFile(bad3)).toThrow(/not described/);
+  });
+
+  it("refuses a skill without 3 re-check forms of its own (Stage 24c)", () => {
+    const file = readDiagnosticFile(DIAGNOSTIC_FILES[0]);
+    const few = structuredClone(file);
+    const i = few.items.findIndex((x) => x.skill === "FR6-OF" && x.use === "recheck");
+    few.items.splice(i, 1);
+    expect(() => checkDiagnosticFile(few)).toThrow(/FR6-OF: needs at least 3/);
+    const same = structuredClone(file);
+    same.items.push({ ...same.items[0], category: "application", use: "recheck" });
+    expect(() => checkDiagnosticFile(same)).toThrow(/also a practice form/);
   });
 
   it("stores the learning order, and refuses circles or links to other kinds of skill", async () => {
@@ -349,6 +364,143 @@ describe("answering a check-up", () => {
       reason: "already_answered",
     });
     expect(q).toBeTruthy();
+  });
+});
+
+describe("re-checks: their own question forms, and a re-check a week later (Stage 24c)", () => {
+  const at = (d: Date, rng = 5) => ({ ...DRAFTS, now: d, rng: seededRng(rng) });
+  const recheckIds = async (code: string) =>
+    new Set(
+      (
+        await db.diagnosticItem.findMany({
+          where: { skillId: skillIds[code], use: "recheck" },
+          select: { id: true },
+        })
+      ).map((i) => i.id),
+    );
+  const allRecheck = async () =>
+    new Set(
+      (await db.diagnosticItem.findMany({ where: { use: "recheck" }, select: { id: true } })).map(
+        (i) => i.id,
+      ),
+    );
+
+  /** A child who practised equivalent fractions on day 2 and passed the re-check on day 3. */
+  async function learntEquiv(retestRight = 5) {
+    const child = await makeChild();
+    const L = learnerOf(child);
+    const id = skillIds["FR6-EQUIV"];
+    for (const kind of ["guided", "independent"] as const) {
+      const r = await startSkillSession(db, L, id, kind, at(day(2, kind === "guided" ? 0 : 20)));
+      await play(child.id, (r as { sessionId: string }).sessionId, () => "right", day(2, 21));
+    }
+    const re = await startSkillSession(db, L, id, "retest", at(day(3)));
+    const rid = (re as { sessionId: string }).sessionId;
+    await play(child.id, rid, (_, i) => (i < retestRight ? "right" : "wrong"), day(3, 1));
+    return { child, L, id, rid };
+  }
+
+  it("check-ups and practice never use re-check forms", async () => {
+    const child = await makeChild();
+    const L = learnerOf(child);
+    const reserved = await allRecheck();
+    expect(reserved.size).toBe(30);
+    const c = await startCheckup(db, L, fractionsId, at(day(0)));
+    const g = await startSkillSession(db, L, skillIds["FR6-ADDSUB"], "guided", {
+      ...at(day(0)),
+      earlierSkillIds: [skillIds["FR5-ADDSUB"]],
+    });
+    const i = await startSkillSession(db, L, skillIds["FR6-ADDSUB"], "independent", at(day(0)));
+    for (const r of [c, g, i]) {
+      for (const it of await items((r as { sessionId: string }).sessionId)) {
+        expect(reserved.has(it.itemId), it.skillCode).toBe(false);
+      }
+    }
+  });
+
+  it("'show what you learnt' uses only the skill's re-check forms, several of them", async () => {
+    const { rid } = await learntEquiv();
+    const own = await recheckIds("FR6-EQUIV");
+    const list = await items(rid);
+    expect(list).toHaveLength(5);
+    for (const it of list) expect(own.has(it.itemId)).toBe(true);
+    expect(new Set(list.map((it) => it.itemId)).size).toBe(own.size);
+    const plan = (await db.practiceSession.findUniqueOrThrow({ where: { id: rid } })).plan;
+    expect((plan as { reusedForms?: boolean }).reusedForms).toBeUndefined();
+  });
+
+  it("the re-check a week later is not due before 6 days, then mixed into the next check-up", async () => {
+    const { child, L, id } = await learntEquiv();
+    expect((await laterRecheckStatus(db, child.id, [id], day(8)))[0]).toMatchObject({
+      due: false,
+      answered: 0,
+    });
+    const early = await startCheckup(db, L, fractionsId, at(day(8)));
+    const earlyItems = await items((early as { sessionId: string }).sessionId);
+    expect(earlyItems.some((it) => it.laterRecheck)).toBe(false);
+    await play(child.id, (early as { sessionId: string }).sessionId, () => "right", day(8));
+
+    expect((await laterRecheckStatus(db, child.id, [id], day(9)))[0].due).toBe(true);
+    const r = await startCheckup(db, L, fractionsId, at(day(9)));
+    const sid = (r as { sessionId: string }).sessionId;
+    const list = await items(sid);
+    const later = list.filter((it) => it.laterRecheck);
+    expect(later).toHaveLength(3);
+    expect(list[0].laterRecheck).toBeFalsy(); // never first
+    const own = await recheckIds("FR6-EQUIV");
+    for (const it of later) {
+      expect(it.skillCode).toBe("FR6-EQUIV");
+      expect(own.has(it.itemId)).toBe(true);
+    }
+    // It waits in the unfinished check-up: practising on my own does not add it again.
+    const ind = await startSkillSession(db, L, skillIds["FR6-ADDSUB"], "independent", at(day(9)));
+    const indItems = await items((ind as { sessionId: string }).sessionId);
+    expect(indItems.some((it) => it.laterRecheck)).toBe(false);
+
+    // The child sees nothing special; the answers are recorded as the later re-check.
+    await play(child.id, sid, (it) => (it.laterRecheck ? "right" : "wrong"), day(9));
+    expect(
+      await db.attempt.count({ where: { learnerProfileId: child.id, laterRecheck: true } }),
+    ).toBe(3);
+    expect((await laterRecheckStatus(db, child.id, [id], day(10)))[0]).toMatchObject({
+      due: false,
+      answered: 3,
+      right: 3,
+      outcome: "learnt",
+    });
+    // Done: the next check-up does not ask it again.
+    const next = await startCheckup(db, L, fractionsId, at(day(10)));
+    expect(
+      (await items((next as { sessionId: string }).sessionId)).some((it) => it.laterRecheck),
+    ).toBe(false);
+  });
+
+  it("can also come with practising on my own, and 1 of 3 right means it fell back", async () => {
+    const { child, L, id } = await learntEquiv();
+    const ind = await startSkillSession(db, L, skillIds["FR6-ADDSUB"], "independent", at(day(10)));
+    const sid = (ind as { sessionId: string }).sessionId;
+    const list = await items(sid);
+    expect(list.filter((it) => it.laterRecheck)).toHaveLength(3);
+    expect(list.filter((it) => !it.laterRecheck).every((it) => it.skillCode === "FR6-ADDSUB")).toBe(
+      true,
+    );
+    let n = 0;
+    await play(
+      child.id,
+      sid,
+      (it) => (it.laterRecheck ? (n++ === 0 ? "right" : "wrong") : "right"),
+      day(10),
+    );
+    expect((await laterRecheckStatus(db, child.id, [id], day(11)))[0]).toMatchObject({
+      answered: 3,
+      right: 1,
+      outcome: "fell_back",
+    });
+  });
+
+  it("a re-check that was not passed books no later re-check", async () => {
+    const { child, id } = await learntEquiv(3);
+    expect(await laterRecheckStatus(db, child.id, [id], day(12))).toEqual([]);
   });
 });
 

@@ -1,6 +1,19 @@
 # Stage 24 specification: the Grade 6 fractions learning loop
 
-**Status: approved by the founder. Parts 24a (skill map and rules) and 24b (lessons, mix-up feedback, hints) are built; 24c-24g to follow.**
+**Status: approved by the founder. Parts 24a (skill map and rules), 24b (lessons, mix-up feedback, hints) and 24c (re-check question forms, fresh choice, the re-check a week later) are built; 24d-24g to follow.**
+
+**24c as built.** Every skill (also the earlier-grade ones) has 3 re-check question forms of its
+own (30 in all, 18 new kinds of question), marked `"use": "recheck"` in the content file; the
+import refuses a skill with fewer than 3, or a re-check form that is also one of its practice
+forms. Check-ups and practice never use them. "Show what you learnt" uses only them, avoiding
+any form practised in the last 3 days (if none were left, the oldest is used and the session
+records `reusedForms`). The re-check a week later: from 6 days after a passed "show what you
+learnt", 3 questions on that skill are mixed into the next check-up or "practise on my own"
+(never first; one skill at a time; not twice while some wait in an unfinished session); the
+answers are stored with `attempts.laterRecheck`. When it is due and its result are **worked out
+from the stored sessions and answers** each time (`laterRecheckStatus`), not stored separately,
+so §8's "when the later re-check is due" needs no new field. Samples: section 5 of
+`docs/review/fractions-loop-content.md`.
 
 The aim of this stage is one complete, honest, testable learning cycle for one topic:
 

@@ -206,19 +206,34 @@ export function freshForms(
   now: Date,
   wanted: number,
 ): { forms: string[]; reused: boolean } {
-  const last = new Map<string, Date>();
-  for (const p of practised) {
-    const seen = last.get(p.form);
-    if (!seen || p.at > seen) last.set(p.form, p.at);
-  }
-  const recent = (f: string) => {
-    const at = last.get(f);
-    return !!at && daysBetween(at, now) < RULES.fresh.avoidDays;
-  };
+  const last = lastPractised(practised);
+  const recentSet = recentForms(practised, now);
+  const recent = (f: string) => recentSet.has(f);
   const fresh = forms.filter((f) => !recent(f));
   const stale = forms
     .filter(recent)
     .sort((a, b) => last.get(a)!.getTime() - last.get(b)!.getTime());
   const chosen = [...fresh, ...stale].slice(0, wanted);
   return { forms: chosen, reused: chosen.some(recent) };
+}
+
+function lastPractised(practised: readonly { form: string; at: Date }[]) {
+  const last = new Map<string, Date>();
+  for (const p of practised) {
+    const seen = last.get(p.form);
+    if (!seen || p.at > seen) last.set(p.form, p.at);
+  }
+  return last;
+}
+
+/** The question forms practised too recently to use in a re-check (spec 6.7). */
+export function recentForms(
+  practised: readonly { form: string; at: Date }[],
+  now: Date,
+): Set<string> {
+  const out = new Set<string>();
+  for (const [form, at] of lastPractised(practised)) {
+    if (daysBetween(at, now) < RULES.fresh.avoidDays) out.add(form);
+  }
+  return out;
 }

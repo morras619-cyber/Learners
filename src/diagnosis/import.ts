@@ -111,6 +111,11 @@ export const DiagnosticFileSchema = z.object({
       objectiveCode: z.string().min(1),
       generator: z.string().min(1),
       params: z.record(z.string(), z.unknown()),
+      /**
+       * "practice" (the default): check-ups and practice. "recheck": only "show what you
+       * learnt" and the re-check a week later (Stage 24c).
+       */
+      use: z.enum(["practice", "recheck"]).default("practice"),
     }),
   ),
   lessons: z.array(
@@ -126,6 +131,9 @@ export const DiagnosticFileSchema = z.object({
 export type DiagnosticFile = z.infer<typeof DiagnosticFileSchema>;
 
 export class DiagnosticImportError extends Error {}
+
+/** Every skill needs at least this many re-check question forms of its own. */
+export const MIN_RECHECK_FORMS = 3;
 
 /** Read and check a file; throws DiagnosticImportError with a plain reason. */
 export function readDiagnosticFile(path: string): DiagnosticFile {
@@ -186,8 +194,24 @@ export function checkDiagnosticFile(json: unknown): DiagnosticFile {
     for (const c of GENERATORS[item.generator].reveals) usedCodes.add(c);
   }
   for (const s of file.skills) {
-    if (!file.items.some((i) => i.skill === s.code)) {
-      throw new DiagnosticImportError(`${s.code}: has no questions.`);
+    const mine = file.items.filter((i) => i.skill === s.code);
+    const practice = mine.filter((i) => i.use === "practice");
+    const recheck = mine.filter((i) => i.use === "recheck");
+    if (practice.length === 0) {
+      throw new DiagnosticImportError(`${s.code}: has no practice questions.`);
+    }
+    // Re-checks show what stuck, so they need their own question forms (spec 6.7).
+    if (new Set(recheck.map((i) => i.generator)).size < MIN_RECHECK_FORMS) {
+      throw new DiagnosticImportError(
+        `${s.code}: needs at least ${MIN_RECHECK_FORMS} different re-check question forms.`,
+      );
+    }
+    for (const r of recheck) {
+      if (practice.some((p) => p.generator === r.generator)) {
+        throw new DiagnosticImportError(
+          `${s.code}: re-check form ${r.generator} is also a practice form for this skill.`,
+        );
+      }
     }
   }
   const described = new Set<string>(file.misconceptions.map((m) => m.code));
@@ -328,10 +352,15 @@ export async function importDiagnostics(db: Db, file: DiagnosticFile) {
               category: item.category,
               generatorKey: item.generator,
               params: item.params as Prisma.InputJsonValue,
+              use: item.use,
             },
           });
           created++;
-        } else if (!sameJson(existing.params, item.params) || existing.objectiveId !== objId) {
+        } else if (
+          !sameJson(existing.params, item.params) ||
+          existing.objectiveId !== objId ||
+          existing.use !== item.use
+        ) {
           conflicts.push(`question ${item.skill} ${item.category} ${item.generator}`);
         }
       }

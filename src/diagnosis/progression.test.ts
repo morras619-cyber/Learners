@@ -6,6 +6,7 @@ import {
   daysBetween,
   freshForms,
   isPaused,
+  recentForms,
   nextRound,
   recheckOutcome,
   retentionDue,
@@ -176,6 +177,16 @@ describe("before and after practice", () => {
 });
 
 describe("fresh question forms for a re-check", () => {
+  it("counts a form as too recent for 3 days, by South African day", () => {
+    const practised = [
+      { form: "A", at: at(2) },
+      { form: "B", at: at(1) },
+      { form: "A", at: at(0) },
+    ];
+    expect([...recentForms(practised, at(4))]).toEqual(["A"]);
+    expect([...recentForms(practised, at(5))]).toEqual([]);
+  });
+
   it("avoids forms practised in the last 3 days", () => {
     const practised = [
       { form: "A", at: at(4) },

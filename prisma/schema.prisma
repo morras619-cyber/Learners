@@ -375,6 +375,14 @@ enum DiagnosticSkillKind {
   @@schema("curriculum")
 }
 
+/// Which sessions a check-up question form is for (Stage 24c).
+enum DiagnosticItemUse {
+  practice
+  recheck
+
+  @@schema("curriculum")
+}
+
 enum DiagnosticCategory {
   conceptual // does the child understand the idea?
   procedural // can the child do the calculation?
@@ -483,6 +491,9 @@ model DiagnosticItem {
   category     DiagnosticCategory
   generatorKey String
   params       Json
+  /// practice: check-ups and practice; recheck: only "show what you learnt" and the re-check
+  /// a week later, so those show what stuck rather than what was just practised (Stage 24c).
+  use          DiagnosticItemUse  @default(practice)
   status       ContentStatus      @default(draft)
   createdAt    DateTime           @default(now())
   updatedAt    DateTime           @updatedAt
@@ -821,6 +832,9 @@ model Attempt {
   misconceptionCode String?
   /// The child tapped "I'm not sure yet" (answerGiven is then "?").
   notSure           Boolean             @default(false)
+  /// One of the few questions mixed in about a week after a skill was learnt, to see whether
+  /// it stuck (Stage 24c; the child sees nothing special).
+  laterRecheck      Boolean             @default(false)
 
   @@unique([practiceSessionId, questionIndex])
   @@index([learnerProfileId, answeredAt])

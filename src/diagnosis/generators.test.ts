@@ -52,10 +52,11 @@ describe("check-up questions (every question kind in the content file)", () => {
           const f = parseFraction(q.answer)!;
           expect(f).not.toBeNull();
           expect(improper(f).n).toBeGreaterThan(0);
-          // The same amount written another way is also right (e.g. 1/2 as 2/4).
+          // The same amount written another way is also right (e.g. 1/2 as 2/4), except
+          // where the question asks for one way of writing it ("simplest form").
           const { n, d } = improper(f);
           const doubled = markDx(q, formatFraction({ w: 0, n: n * 2, d: d * 2 }));
-          expect(doubled.ok && doubled.correct).toBe(true);
+          expect(doubled.ok && doubled.correct).toBe(q.form !== "exact");
           // Wrong fractions are never the same amount as the answer.
           for (const k of Object.keys(q.wrong)) {
             const g = improper(parseFraction(k)!);

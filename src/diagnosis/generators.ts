@@ -19,10 +19,12 @@ import {
   compareFractions,
   formatFraction as F,
   frac,
+  gcd,
   isPositive,
   mixed,
   parseFraction,
   sameValue,
+  simplest,
   type Fraction,
 } from "./fractions";
 
@@ -65,7 +67,17 @@ type Base = {
 export type DxQuestion =
   | (Base & { type: "multiple_choice"; choices: DxChoice[]; answer: string /* a key */ })
   | (Base & { type: "numeric"; answer: string /* digits */ })
-  | (Base & { type: "fraction"; answer: string /* as written */; allowWhole: boolean });
+  | (Base & {
+      type: "fraction";
+      answer: string /* as written */;
+      allowWhole: boolean;
+      /**
+       * Which ways of writing the right amount count as right. By default any (2/4 for 1/2).
+       * "exact": only the answer as written (for "simplest form"). "noWhole": any fraction of
+       * the same amount with no whole number (for "write 2 1/3 as a fraction").
+       */
+      form?: "exact" | "noWhole";
+    });
 
 /** Made-up South African first names for word problems (no real children). */
 const NAMES = [
@@ -191,6 +203,64 @@ function fractionSumMistakes(X: Fraction, Y: Fraction, op: "+" | "-", d2: number
     list.push([frac(tops, d1), "NO_COMMON_DENOMINATOR"]);
   }
   return list;
+}
+
+/** Settings shared by the "compare two fractions" re-check forms. */
+const comparePairParams = z.object({
+  mode: z.enum(["same-bottom", "same-top", "related"]),
+  denominators: ints.optional(),
+  pairs: pairs.optional(),
+  /** "related" only: about 1 in 4 pairs are the same amount (2/3 and 4/6). */
+  allowEqual: z.boolean().optional(),
+});
+
+/**
+ * Two fractions to compare. `fooled` is the one a child would choose as bigger by looking at
+ * the bigger numbers ("whole number thinking"), when that choice would be wrong; otherwise null.
+ */
+function comparePair(
+  p: z.infer<typeof comparePairParams>,
+  rng: Rng,
+): { A: Fraction; B: Fraction; fooled: "A" | "B" | null } {
+  const ds = [...new Set(p.denominators ?? [3, 4, 5, 6, 8, 10])];
+  let A: Fraction;
+  let B: Fraction;
+  let fooled: Fraction | null = null;
+  if (p.mode === "same-bottom") {
+    const d = pick(rng, ds.filter((x) => x >= 3).length ? ds.filter((x) => x >= 3) : [5]);
+    const [a, b] = shuffle(
+      rng,
+      Array.from({ length: d - 1 }, (_, i) => i + 1),
+    );
+    A = frac(a, d);
+    B = frac(b, d);
+  } else if (p.mode === "same-top") {
+    const [x, y] = shuffle(rng, ds);
+    const small = Math.min(x, y);
+    const t = randomInt(rng, 1, Math.min(3, small - 1));
+    A = frac(t, x);
+    B = frac(t, y);
+    fooled = x > y ? A : B; // bigger bottom number, smaller amount
+  } else {
+    const [d1, d2] = pick(rng, p.pairs ?? [[2, 4]]);
+    const k = d2 / d1;
+    const a = randomInt(rng, 1, d1 - 1);
+    let small = frac(a, d1);
+    let other = frac(a * k, d2);
+    if (!(p.allowEqual && rng() < 0.25)) {
+      const lo = a * k + 1;
+      const hi = d2 - 1;
+      // Prefer more parts but a smaller amount (e.g. 3/8 against 1/2), so the numbers mislead.
+      const fewer = Array.from({ length: a * k - 1 }, (_, i) => i + 1).filter((b) => b > a);
+      if (fewer.length > 0 && rng() < 0.7) other = frac(pick(rng, fewer), d2);
+      else if (lo <= hi) other = frac(randomInt(rng, lo, hi), d2);
+      else other = frac(randomInt(rng, 1, a * k - 1), d2);
+    }
+    small = frac(a, d1);
+    if (compareFractions(other, small) <= 0) fooled = other;
+    [A, B] = rng() < 0.5 ? [small, other] : [other, small];
+  }
+  return { A, B, fooled: fooled === null ? null : fooled === A ? "A" : "B" };
 }
 
 const sym = (op: "+" | "-") => (op === "+" ? "+" : "−");
@@ -892,6 +962,628 @@ export const GENERATORS = {
       };
     },
   }),
+  // ---------------------------------------------------------------------------------------
+  // Stage 24c: RE-CHECK question forms. Each skill gets forms that are different from the
+  // ones it is practised with, so "show what you learnt" shows what stuck, not what was just
+  // repeated. They are ordinary generators; the content file says which forms are re-check
+  // forms for which skill ("use": "recheck").
+
+  "compare-symbol": define({
+    type: "multiple_choice",
+    description:
+      "Which sign goes between two fractions: <, > or =? Same bottom number, same top number, or one bottom number a multiple of the other (sometimes equal).",
+    params: comparePairParams,
+    reveals: ["WHOLE_NUMBER_THINKING"],
+    generate: (p, rng, m) => {
+      const { A, B, fooled } = comparePair(p, rng);
+      const sign = (x: Fraction, y: Fraction) => ["<", "=", ">"][compareFractions(x, y) + 1];
+      const right = sign(A, B);
+      const wrong: Record<string, Misconception> = {};
+      // Choosing by the bigger numbers: "the fraction with bigger numbers is bigger".
+      if (fooled) wrong[fooled === "A" ? ">" : "<"] = "WHOLE_NUMBER_THINKING";
+      if (wrong[right]) delete wrong[right];
+      return {
+        type: "multiple_choice",
+        prompt: m.dx.q.whichSign(F(A), F(B)),
+        choices: ["<", "=", ">"].map((s) => ({ key: s, label: s })),
+        answer: right,
+        wrong,
+        hint: p.mode === "same-top" ? m.dx.step.morePiecesHint : m.dx.step.sameBottomHint,
+        workedStep: m.dx.step.signIs(F(A), right, F(B)),
+      };
+    },
+  }),
+
+  "biggest-of-three": define({
+    type: "multiple_choice",
+    description:
+      "Which of three fractions is the biggest? Unit fractions (top number 1), or bottom numbers that all divide the biggest one.",
+    params: z.object({ denominators: ints.min(3), unitOnly: z.boolean() }),
+    reveals: ["WHOLE_NUMBER_THINKING"],
+    generate: ({ denominators, unitOnly }, rng, m) => {
+      const ds = shuffle(rng, [...new Set(denominators)]).slice(0, 3);
+      const L = ds.reduce((a, b) => (a * b) / gcd(a, b));
+      let fr = ds.map((d) => frac(1, d));
+      if (!unitOnly) {
+        for (let tries = 0; tries < 50; tries++) {
+          fr = ds.map((d) => frac(randomInt(rng, 1, d - 1), d));
+          const values = new Set(fr.map((f) => (f.n * L) / f.d));
+          if (values.size === 3) break;
+        }
+      }
+      const sorted = [...fr].sort(compareFractions);
+      const big = sorted[2];
+      if (sameValue(sorted[1], big)) fr = ds.map((d) => frac(1, d)); // never two "biggest"
+      const answer = [...fr].sort(compareFractions)[2];
+      // The fraction with the biggest numbers is the "whole number thinking" choice.
+      const byNumbers = [...fr].sort((x, y) => x.d - y.d || x.n - y.n)[2];
+      const wrongs = fr
+        .filter((f) => f !== answer)
+        .map((f) => ({
+          choice: fc(f),
+          code: f === byNumbers ? ("WHOLE_NUMBER_THINKING" as const) : undefined,
+        }));
+      const r = mc(rng, fc(answer), wrongs, 3);
+      const common = fr.map((f) => `${F(f)} = ${F(frac((f.n * L) / f.d, L))}`).join(", ");
+      return {
+        type: "multiple_choice",
+        prompt: m.dx.q.whichBiggest,
+        ...r,
+        hint: fr.every((f) => f.n === 1) ? m.dx.step.morePiecesHint : m.dx.step.sameBottomHint,
+        workedStep: fr.every((f) => f.n === 1)
+          ? m.dx.step.morePieces(F(answer))
+          : m.dx.step.biggestCommon(common, F(answer)),
+      };
+    },
+  }),
+
+  "compare-story": define({
+    type: "multiple_choice",
+    description: "Word problem: two children walk a fraction of a km. Who walked further?",
+    params: comparePairParams,
+    reveals: ["WHOLE_NUMBER_THINKING"],
+    generate: (p, rng, m) => {
+      const { A, B, fooled } = comparePair(p, rng);
+      const [a, b] = twoNames(rng);
+      const c = compareFractions(A, B);
+      const answer = c > 0 ? "first" : c < 0 ? "second" : "same";
+      const wrong: Record<string, Misconception> = {};
+      if (fooled) {
+        const k = fooled === "A" ? "first" : "second";
+        if (k !== answer) wrong[k] = "WHOLE_NUMBER_THINKING";
+      }
+      const verdict = c === 0 ? m.dx.q.sameDistance : c > 0 ? a : b;
+      return {
+        type: "multiple_choice",
+        prompt: m.dx.q.walkedFurther(a, F(A), b, F(B)),
+        choices: [
+          { key: "first", label: a },
+          { key: "second", label: b },
+          { key: "same", label: m.dx.q.sameDistance },
+        ],
+        answer,
+        wrong,
+        hint: p.mode === "same-top" ? m.dx.step.morePiecesHint : m.dx.step.sameBottomHint,
+        workedStep: `${m.dx.step.signIs(F(A), ["<", "=", ">"][c + 1], F(B))}: ${verdict}.`,
+      };
+    },
+  }),
+
+  "equiv-odd-one-out": define({
+    type: "multiple_choice",
+    description:
+      "Which fraction is NOT the same as a/b? Three are equivalent; the odd one out adds the same number to the top and bottom.",
+    params: z.object({ fractions: fractionList, maxMultiplier: z.number().int().min(3).max(10) }),
+    reveals: [],
+    generate: ({ fractions, maxMultiplier }, rng, m) => {
+      const f = pick(rng, parseList(fractions));
+      const ks = shuffle(
+        rng,
+        Array.from({ length: maxMultiplier - 1 }, (_, i) => i + 2),
+      ).slice(0, 3);
+      const same = ks.map((k) => frac(f.n * k, f.d * k));
+      const k = ks[0];
+      const odd = frac(f.n + k, f.d + k);
+      const r = mc(
+        rng,
+        fc(odd),
+        same.map((g) => ({ choice: fc(g) })),
+        4,
+      );
+      return {
+        type: "multiple_choice",
+        prompt: m.dx.q.notSameAs(F(f)),
+        ...r,
+        hint: m.dx.step.timesBothHint,
+        workedStep: m.dx.mixUp.EQUIV_ADDS_SAME_NUMBER,
+      };
+    },
+  }),
+
+  simplify: define({
+    type: "fraction",
+    description:
+      "Write a fraction in its simplest form (only the simplest form is right: 2/4 is not accepted for 1/2).",
+    params: z.object({ fractions: fractionList, maxMultiplier: z.number().int().min(2).max(10) }),
+    reveals: ["EQUIV_CHANGES_ONE_PART", "EQUIV_ADDS_SAME_NUMBER"],
+    generate: ({ fractions, maxMultiplier }, rng, m) => {
+      const f = pick(
+        rng,
+        parseList(fractions).filter((x) => gcd(x.n, x.d) === 1),
+      );
+      const k = randomInt(rng, 2, maxMultiplier);
+      const g = frac(f.n * k, f.d * k);
+      const list: [Fraction, Misconception][] = [
+        [frac(f.n, g.d), "EQUIV_CHANGES_ONE_PART"],
+        [frac(g.n, f.d), "EQUIV_CHANGES_ONE_PART"],
+      ];
+      // Taking the same number off the top and the bottom.
+      const less = g.n - f.n;
+      if (g.d - less > 0) list.push([frac(f.n, g.d - less), "EQUIV_ADDS_SAME_NUMBER"]);
+      return {
+        type: "fraction",
+        prompt: m.dx.q.simplest(F(g)),
+        answer: F(f),
+        allowWhole: false,
+        form: "exact",
+        wrong: cleanWrong(f, list),
+        hint: m.dx.step.simplestHint,
+        workedStep: m.dx.step.simplest(F(g), String(k), F(f)),
+      };
+    },
+  }),
+
+  "equiv-story": define({
+    type: "numeric",
+    description:
+      "Word problem: two cakes of the same size cut into different numbers of pieces. How many pieces make the same amount?",
+    params: z.object({ fractions: fractionList, maxMultiplier: z.number().int().min(2).max(10) }),
+    reveals: ["EQUIV_ADDS_SAME_NUMBER", "EQUIV_CHANGES_ONE_PART"],
+    generate: ({ fractions, maxMultiplier }, rng, m) => {
+      const f = pick(rng, parseList(fractions));
+      const k = randomInt(rng, 2, maxMultiplier);
+      const [a, b] = twoNames(rng);
+      const answer = f.n * k;
+      return {
+        type: "numeric",
+        prompt: m.dx.q.cakePieces(a, String(f.d), String(f.n), b, String(f.d * k)),
+        answer: String(answer),
+        wrong: cleanNumbers(answer, [
+          [f.n + (f.d * k - f.d), "EQUIV_ADDS_SAME_NUMBER"],
+          [f.n, "EQUIV_CHANGES_ONE_PART"],
+        ]),
+        hint: m.dx.step.timesBothHint,
+        workedStep: m.dx.step.cakePieces(F(f), String(k), F(frac(answer, f.d * k))),
+      };
+    },
+  }),
+
+  "add-missing": define({
+    type: "fraction",
+    description:
+      "A fraction plus a missing fraction makes a total (bottom numbers the same, or one a multiple of the other).",
+    params: z.object({ pairs }),
+    reveals: ["NO_COMMON_DENOMINATOR", "ADDS_TOPS_AND_BOTTOMS"],
+    generate: ({ pairs: ps }, rng, m) => {
+      const [d1, d2] = pick(rng, ps);
+      const k = d2 / d1;
+      const xs = Array.from({ length: d1 - 1 }, (_, i) => i + 1).filter((x) => x * k + 1 <= d2 - 1);
+      let X = frac(1, d1);
+      let T: Fraction = { w: 1, n: 0, d: 1 }; // "1/2 + ? = 1" when the bottom numbers are tiny
+      if (xs.length > 0) {
+        const x = pick(rng, xs);
+        X = frac(x, d1);
+        T = frac(randomInt(rng, x * k + 1, d2 - 1), d2);
+      }
+      const answer = addFractions(T, X, -1, d2);
+      const list: [Fraction, Misconception][] = [];
+      if (d1 !== d2) list.push([frac(T.n - X.n, d2), "NO_COMMON_DENOMINATOR"]);
+      if (T.n - X.n > 0 && T.d - X.d > 0)
+        list.push([frac(T.n - X.n, T.d - X.d), "ADDS_TOPS_AND_BOTTOMS"]);
+      return {
+        type: "fraction",
+        prompt: m.dx.q.missingPart(F(X), F(T)),
+        answer: F(answer),
+        allowWhole: false,
+        wrong: cleanWrong(answer, list),
+        hint: m.dx.step.missingPartHint,
+        workedStep:
+          d1 === d2
+            ? m.dx.step.missingPart(F(T), F(X), F(answer))
+            : m.dx.step.secondStep(
+                `${F(X)} = ${F(frac(X.n * k, d2))}`,
+                `${F(T)} − ${F(frac(X.n * k, d2))} = ${F(answer)}`,
+              ),
+      };
+    },
+  }),
+
+  "add-estimate": define({
+    type: "multiple_choice",
+    description:
+      "Is the sum of two fractions more than 1, less than 1 or exactly 1? Adding tops and bottoms always gives less than 1.",
+    params: z.object({ pairs }),
+    reveals: ["ADDS_TOPS_AND_BOTTOMS"],
+    generate: ({ pairs: ps }, rng, m) => {
+      const target = pick(rng, [1, 1, 0, -1] as const);
+      let X = frac(1, 2);
+      let Y = frac(1, 2);
+      for (let tries = 0; tries < 80; tries++) {
+        const [d1, d2] = pick(rng, ps);
+        const a = frac(randomInt(rng, 1, d1 - 1), d1);
+        const b = frac(randomInt(rng, 1, d2 - 1), d2);
+        const c = compareFractions(addFractions(a, b, 1), frac(1, 1));
+        [X, Y] = rng() < 0.5 ? [a, b] : [b, a];
+        if (c === target) break;
+      }
+      const sum = addFractions(X, Y, 1);
+      const c = compareFractions(sum, frac(1, 1));
+      const answer = c > 0 ? "more" : c < 0 ? "less" : "one";
+      const labels = { more: m.dx.q.moreThanOne, less: m.dx.q.lessThanOne, one: m.dx.q.exactlyOne };
+      return {
+        type: "multiple_choice",
+        prompt: m.dx.q.moreOrLessOne(F(X), F(Y)),
+        choices: (["more", "less", "one"] as const).map((k) => ({ key: k, label: labels[k] })),
+        answer,
+        wrong: answer === "less" ? {} : { less: "ADDS_TOPS_AND_BOTTOMS" },
+        hint: m.dx.step.compareToOneHint,
+        workedStep: m.dx.step.compareToOne(
+          `${F(X)} + ${F(Y)} = ${F(simplest(sum))}`,
+          labels[answer],
+        ),
+      };
+    },
+  }),
+
+  "difference-story": define({
+    type: "fraction",
+    description: "Word problem: how much further did one child walk than another?",
+    params: z.object({ pairs }),
+    reveals: ["ADDS_TOPS_AND_BOTTOMS", "NO_COMMON_DENOMINATOR", "WRONG_OPERATION"],
+    generate: ({ pairs: ps }, rng, m) => {
+      const { X, Y, d1, d2 } = relatedPair(rng, ps, "-");
+      const answer = addFractions(X, Y, -1, d2);
+      const [a, b] = twoNames(rng);
+      const list = fractionSumMistakes(X, Y, "-", d2, d1);
+      list.push([addFractions(X, Y, 1, d2), "WRONG_OPERATION"]);
+      return {
+        type: "fraction",
+        prompt: m.dx.q.howMuchFurther(a, F(X), b, F(Y)),
+        answer: F(answer),
+        allowWhole: false,
+        wrong: cleanWrong(answer, list),
+        hint: m.dx.step.addSameBottomHint,
+        workedStep: sumStep(m, X, Y, "-", d1, d2, answer),
+      };
+    },
+  }),
+
+  "mixed-to-improper": define({
+    type: "fraction",
+    description:
+      "Write a mixed number as a fraction with no whole number (any fraction of the same amount with no whole number is right).",
+    params: z.object({ denominators: ints, maxWhole: z.number().int().min(1).max(10) }),
+    reveals: ["MIXED_CONVERSION"],
+    generate: ({ denominators, maxWhole }, rng, m) => {
+      const d = pick(rng, denominators);
+      const w = randomInt(rng, 1, maxWhole);
+      const n = pick(
+        rng,
+        Array.from({ length: d - 1 }, (_, i) => i + 1).filter((x) => gcd(x, d) === 1),
+      ); // 1 3/4, never 1 2/4
+      const A = mixed(w, n, d);
+      const answer = frac(w * d + n, d);
+      return {
+        type: "fraction",
+        prompt: m.dx.q.noWhole(F(A)),
+        answer: F(answer),
+        allowWhole: false,
+        form: "noWhole",
+        wrong: cleanWrong(answer, [
+          [frac(w * n + d, d), "MIXED_CONVERSION"],
+          [frac(w + n, d), "MIXED_CONVERSION"],
+          [frac(Number(`${w}${n}`), d), "MIXED_CONVERSION"],
+        ]),
+        hint: m.dx.step.countPartsHint,
+        workedStep: m.dx.step.toImproper(
+          F(A),
+          String(d),
+          String(w * d),
+          String(w * d + n),
+          F(answer),
+        ),
+      };
+    },
+  }),
+
+  "improper-to-mixed": define({
+    type: "multiple_choice",
+    description: "Which mixed number is the same as an improper fraction?",
+    params: z.object({ denominators: ints, maxWhole: z.number().int().min(2).max(10) }),
+    reveals: ["MIXED_CONVERSION"],
+    generate: ({ denominators, maxWhole }, rng, m) => {
+      const d = pick(
+        rng,
+        denominators.filter((x) => x >= 3).length ? denominators.filter((x) => x >= 3) : [3],
+      );
+      const w = randomInt(rng, 1, maxWhole);
+      const n = pick(
+        rng,
+        Array.from({ length: d - 1 }, (_, i) => i + 1).filter((x) => gcd(x, d) === 1),
+      ); // 1 3/4, never 1 2/4
+      const imp = frac(w * d + n, d);
+      const answer = mixed(w, n, d);
+      const options: { choice: DxChoice; code?: Misconception }[] = [];
+      const add = (g: Fraction, code?: Misconception) => {
+        if (g.n > 0 && g.n < g.d && g.w > 0 && !sameValue(g, answer))
+          options.push({ choice: fc(g), code });
+      };
+      // The wholes and the parts left over swapped round.
+      add(mixed(n, w, d), "MIXED_CONVERSION");
+      add(mixed(w + 1, n, d));
+      add(mixed(w, d - n, d));
+      add(mixed(Math.max(1, w - 1), n, d));
+      const r = mc(rng, fc(answer), options);
+      return {
+        type: "multiple_choice",
+        prompt: m.dx.q.mixedSameAs(F(imp)),
+        ...r,
+        hint: m.dx.step.toMixedHint,
+        workedStep: m.dx.step.toMixed(F(imp), String(w), String(n), F(answer)),
+      };
+    },
+  }),
+
+  "mixed-compare": define({
+    type: "multiple_choice",
+    description:
+      "Which is more: a mixed number or a fraction bigger than 1 (same bottom number)? Sometimes they are the same.",
+    params: z.object({ denominators: ints, maxWhole: z.number().int().min(1).max(6) }),
+    reveals: ["MIXED_CONVERSION"],
+    generate: ({ denominators, maxWhole }, rng, m) => {
+      const d = pick(
+        rng,
+        denominators.filter((x) => x >= 3).length ? denominators.filter((x) => x >= 3) : [3],
+      );
+      const w = randomInt(rng, 1, maxWhole);
+      const n = pick(
+        rng,
+        Array.from({ length: d - 1 }, (_, i) => i + 1).filter((x) => gcd(x, d) === 1),
+      ); // 1 3/4, never 1 2/4
+      const A = mixed(w, n, d);
+      const value = w * d + n;
+      const top = Math.max(d + 1, value + pick(rng, [0, 0, -1, 1, -2, 2]));
+      const B = frac(top, d);
+      const firstA = rng() < 0.5;
+      const [P, Q] = firstA ? [A, B] : [B, A];
+      const c = compareFractions(P, Q);
+      const answer = c > 0 ? "first" : c < 0 ? "second" : "same";
+      // Thinking the fraction with the big top number must be more than the mixed number.
+      const wrong: Record<string, Misconception> = {};
+      if (compareFractions(B, A) < 0) wrong[firstA ? "second" : "first"] = "MIXED_CONVERSION";
+      const sign = ["<", "=", ">"][compareFractions(frac(value, d), B) + 1];
+      const verdict = m.dx.step.signIs(F(frac(value, d)), sign, F(B));
+      return {
+        type: "multiple_choice",
+        prompt: m.dx.q.whichMore,
+        choices: [
+          { key: "first", label: F(P) },
+          { key: "second", label: F(Q) },
+          { key: "same", label: m.dx.q.sameSize },
+        ],
+        answer,
+        wrong,
+        hint: m.dx.step.countPartsHint,
+        workedStep: m.dx.step.compareMixed(F(A), F(frac(value, d)), verdict),
+      };
+    },
+  }),
+
+  "of-missing-whole": define({
+    type: "numeric",
+    description: "A fraction of a number is given. What is the whole number?",
+    params: z.object({
+      denominators: ints,
+      maxWhole: z.number().int().min(4).max(1000),
+      unitOnly: z.boolean().optional(),
+    }),
+    reveals: ["OF_DIVIDES_ONLY"],
+    generate: (p, rng, m) => {
+      const { f, N, answer: x } = ofWhole(p, rng);
+      const one = x / f.n;
+      const list: [number, Misconception][] = [];
+      if (x % f.d === 0) list.push([x / f.d, "OF_DIVIDES_ONLY"]);
+      return {
+        type: "numeric",
+        prompt: m.dx.q.ofWhatNumber(F(f), formatNumber(x)),
+        answer: String(N),
+        wrong: cleanNumbers(N, list),
+        hint: m.dx.step.ofWhatNumberHint,
+        workedStep: m.dx.step.ofWhatNumber(
+          F(f),
+          formatNumber(x),
+          String(f.d),
+          formatNumber(one),
+          formatNumber(N),
+        ),
+      };
+    },
+  }),
+
+  "of-compare": define({
+    type: "multiple_choice",
+    description:
+      "Which is more: a fraction of one number or a fraction of another? Dividing only (forgetting the top number) often gives the other choice.",
+    params: z.object({
+      denominators: ints,
+      maxWhole: z.number().int().min(4).max(1000),
+      unitOnly: z.boolean().optional(),
+    }),
+    reveals: ["OF_DIVIDES_ONLY"],
+    generate: (p, rng, m) => {
+      let a = ofWhole(p, rng);
+      let b = ofWhole(p, rng);
+      for (let tries = 0; tries < 30 && a.answer === b.answer && a.N === b.N; tries++) {
+        a = ofWhole(p, rng);
+        b = ofWhole(p, rng);
+      }
+      const c = Math.sign(a.answer - b.answer);
+      const answer = c > 0 ? "first" : c < 0 ? "second" : "same";
+      // Dividing only: compare N/d instead of the real amounts.
+      const only = Math.sign(a.N / a.f.d - b.N / b.f.d);
+      const onlyKey = only > 0 ? "first" : only < 0 ? "second" : "same";
+      const wrong: Record<string, Misconception> =
+        onlyKey !== answer ? { [onlyKey]: "OF_DIVIDES_ONLY" } : {};
+      const la = m.dx.q.ofLabel(F(a.f), formatNumber(a.N));
+      const lb = m.dx.q.ofLabel(F(b.f), formatNumber(b.N));
+      return {
+        type: "multiple_choice",
+        prompt: m.dx.q.whichMore,
+        choices: [
+          { key: "first", label: la },
+          { key: "second", label: lb },
+          { key: "same", label: m.dx.q.sameSize },
+        ],
+        answer,
+        wrong,
+        hint: m.dx.step.ofWholeHint,
+        workedStep: m.dx.step.ofCompare(
+          la,
+          formatNumber(a.answer),
+          lb,
+          formatNumber(b.answer),
+          c === 0 ? m.dx.q.sameSize : c > 0 ? la : lb,
+        ),
+      };
+    },
+  }),
+
+  "of-dots": define({
+    type: "numeric",
+    description:
+      "A fraction of a whole number, with the dots drawn in equal rows (one row per part).",
+    params: z.object({
+      denominators: ints,
+      maxWhole: z.number().int().min(4).max(60),
+      unitOnly: z.boolean().optional(),
+    }),
+    reveals: ["OF_DIVIDES_ONLY", "OF_MULTIPLIES_BY_BOTTOM", "OF_SWAPS_NUMBERS"],
+    generate: (p, rng, m) => {
+      const { f, N, answer, wrong } = ofWhole(p, rng);
+      return {
+        type: "numeric",
+        prompt: m.dx.q.ofDots(formatNumber(N), String(f.d), F(f)),
+        answer: String(answer),
+        wrong,
+        visual: { kind: "dots", rows: f.d, cols: N / f.d },
+        hint: m.dx.step.ofWholeHint,
+        workedStep: ofStep(m, f, N),
+      };
+    },
+  }),
+
+  "percent-to-fraction": define({
+    type: "multiple_choice",
+    description: "Which fraction (in simplest form) is the same as a percentage?",
+    params: z.object({ fractions: fractionList }),
+    reveals: ["PERCENT_FROM_DIGITS"],
+    generate: ({ fractions }, rng, m) => {
+      const f = pick(
+        rng,
+        parseList(fractions).filter((x) => 100 % x.d === 0 && gcd(x.n, x.d) === 1),
+      );
+      const pct = (f.n * 100) / f.d;
+      const options: { choice: DxChoice; code?: Misconception }[] = [];
+      const add = (g: Fraction, code?: Misconception) => {
+        if (g.n > 0 && g.d > 1 && g.n < g.d && !sameValue(g, f))
+          options.push({ choice: fc(g), code });
+      };
+      const digits = String(pct);
+      if (digits.length === 2)
+        add(frac(Number(digits[0]), Number(digits[1])), "PERCENT_FROM_DIGITS");
+      add(frac(1, pct), "PERCENT_FROM_DIGITS");
+      add(frac(f.n, f.d * 2));
+      add(frac(f.d - f.n, f.d));
+      const r = mc(rng, fc(f), options);
+      return {
+        type: "multiple_choice",
+        prompt: m.dx.q.fractionForPercent(String(pct)),
+        ...r,
+        hint: m.dx.step.percentHint,
+        workedStep: m.dx.step.percentFraction(String(pct), F(frac(pct, 100)), F(f)),
+      };
+    },
+  }),
+
+  "percent-compare": define({
+    type: "multiple_choice",
+    description:
+      "Which is more: a percentage of a number or a fraction of another number? Sometimes they are the same.",
+    params: z.object({
+      percents: z.array(z.number().int().min(1).max(99)).min(1),
+      fractions: fractionList,
+      maxWhole: z.number().int().min(10).max(10000),
+    }),
+    reveals: ["PERCENT_AS_PLAIN_NUMBER"],
+    generate: (p, rng, m) => {
+      const { pct, N, answer: x } = percentOf(p, rng);
+      const f = pick(rng, parseList(p.fractions));
+      // A fraction of a number near the same size, sometimes exactly the same amount.
+      const each = Math.max(1, Math.round((x + pick(rng, [0, 0, -1, 1, -2, 2]) * f.n) / f.n));
+      const M = each * f.d;
+      const y = each * f.n;
+      const c = Math.sign(x - y);
+      const answer = c > 0 ? "first" : c < 0 ? "second" : "same";
+      // Reading the percentage as an amount of its own (25% "is 25").
+      const plain = Math.sign(pct - y);
+      const plainKey = plain > 0 ? "first" : plain < 0 ? "second" : "same";
+      const wrong: Record<string, Misconception> =
+        plainKey !== answer ? { [plainKey]: "PERCENT_AS_PLAIN_NUMBER" } : {};
+      const la = m.dx.q.percentLabel(String(pct), formatNumber(N));
+      const lb = m.dx.q.ofLabel(F(f), formatNumber(M));
+      return {
+        type: "multiple_choice",
+        prompt: m.dx.q.whichMore,
+        choices: [
+          { key: "first", label: la },
+          { key: "second", label: lb },
+          { key: "same", label: m.dx.q.sameSize },
+        ],
+        answer,
+        wrong,
+        hint: m.dx.step.percentOfHint,
+        workedStep: m.dx.step.ofCompare(
+          la,
+          formatNumber(x),
+          lb,
+          formatNumber(y),
+          c === 0 ? m.dx.q.sameSize : c > 0 ? la : lb,
+        ),
+      };
+    },
+  }),
+
+  "percent-missing-whole": define({
+    type: "numeric",
+    description: "A percentage of a number is given. What is the whole number?",
+    params: z.object({
+      percents: z.array(z.number().int().min(1).max(99)).min(1),
+      maxWhole: z.number().int().min(10).max(10000),
+    }),
+    reveals: ["PERCENT_AS_PLAIN_NUMBER"],
+    generate: (p, rng, m) => {
+      const { pct, N, answer: x } = percentOf(p, rng);
+      return {
+        type: "numeric",
+        prompt: m.dx.q.percentWhatNumber(String(pct), formatNumber(x)),
+        answer: String(N),
+        // Adding the percentage on as if it were a number.
+        wrong: cleanNumbers(N, [[x + pct, "PERCENT_AS_PLAIN_NUMBER"]]),
+        hint: m.dx.step.percentOfHint,
+        workedStep: m.dx.step.percentWhatNumber(String(pct), formatNumber(x), formatNumber(N)),
+      };
+    },
+  }),
 } as const;
 
 export type GeneratorKey = keyof typeof GENERATORS;
@@ -946,7 +1638,10 @@ export function markDx(q: DxQuestion, raw: string): Marked {
   const f = parseFraction(text);
   if (!f) return { ok: false, reason: "not_a_fraction" };
   const given = F(f);
-  const correct = sameValue(f, parseFraction(q.answer)!);
+  const correct =
+    sameValue(f, parseFraction(q.answer)!) &&
+    (q.form !== "exact" || given === q.answer) &&
+    (q.form !== "noWhole" || f.w === 0);
   if (correct) return { ok: true, answerGiven: given, correct, misconception: null };
   // The exact predicted answer, or the same amount written another way (2/6 or 1/3).
   let misconception = q.wrong[given] ?? null;
@@ -1048,7 +1743,9 @@ function ofWhole(
   rng: Rng,
 ) {
   const d = pick(rng, denominators);
-  const a = unitOnly || d === 2 ? 1 : randomInt(rng, 1, d - 1);
+  // In simplest form (3/4 of 20, never 2/4 of 20).
+  const tops = Array.from({ length: d - 1 }, (_, i) => i + 1).filter((x) => gcd(x, d) === 1);
+  const a = unitOnly || d === 2 ? 1 : pick(rng, tops);
   const N = d * randomInt(rng, 2, Math.max(2, Math.floor(maxWhole / d)));
   const answer = (N / d) * a;
   const list: [number, Misconception][] = [
