@@ -13,6 +13,8 @@ import { studyPlanForParent } from "@/lib/study";
 import type { PlanDay } from "@/lib/study-plan";
 import { saveStudyTimesAction, studyDayAction } from "../actions";
 import { StudyTimesForm } from "../StudyTimesForm";
+import { missionsOn } from "@/missions/mission";
+import { MissionsSwitch } from "@/app/account/children/[childId]/missions/MissionsSwitch";
 
 export const metadata: Metadata = { title: "Study plan - Learners" };
 
@@ -198,6 +200,21 @@ async function Plan({
         <StudyTimesForm
           action={saveStudyTimesAction.bind(null, p.child.id)}
           initial={p.availability}
+        />
+      </section>
+
+      <section className="flex flex-col gap-2" aria-labelledby="daily-missions">
+        <h2 id="daily-missions" className="text-xl font-bold">
+          Daily missions
+        </h2>
+        <p className="text-sm text-zinc-700">
+          The study times also set how long {p.child.nickname}&apos;s daily mission is.
+        </p>
+        <MissionsSwitch
+          childId={p.child.id}
+          nickname={p.child.nickname}
+          on={await missionsOn(getDb(), p.child.id)}
+          from="plan"
         />
       </section>
     </>

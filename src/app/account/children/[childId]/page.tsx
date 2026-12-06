@@ -15,6 +15,8 @@ import { avatarFor } from "@/lib/avatars";
 import { ChildNotFoundError } from "@/lib/learners";
 import { requireParent } from "@/lib/session";
 import { checkupTopicIds } from "@/diagnosis/report";
+import { missionsOn } from "@/missions/mission";
+import { MissionsSwitch } from "./missions/MissionsSwitch";
 
 export const metadata: Metadata = { title: "Progress - Learners" };
 
@@ -47,6 +49,7 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
   const hasCheckups =
     (await checkupTopicIds(getDb(), child, getConfig().allowDraftContent)).length > 0;
   const editHref = `/account/children/${child.id}/edit`;
+  const missionsOff = !(await missionsOn(getDb(), child.id));
   const inClass = await classTopicsForLearner(getDb(), child.id, {
     ...learnerOptions(child, getConfig().allowDraftContent),
     language: undefined, // parent screens are in English
@@ -240,6 +243,24 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
           className="flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 text-lg font-semibold"
         >
           Choose what {child.nickname} is doing in class
+        </Link>
+      </section>
+
+      <section className="flex flex-col gap-2" aria-labelledby="daily-missions">
+        <h2 id="daily-missions" className="text-xl font-bold">
+          Daily missions
+        </h2>
+        <MissionsSwitch
+          childId={child.id}
+          nickname={child.nickname}
+          on={!missionsOff}
+          from="progress"
+        />
+        <Link
+          href={`/account/children/${child.id}/missions`}
+          className="flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 text-lg font-semibold"
+        >
+          Today&apos;s mission and the last 14 days
         </Link>
       </section>
 

@@ -39,6 +39,7 @@ import { displayTitle } from "@/components/kids/title";
 import { addDays, childCalendar, isReminderDue, todayInSA } from "@/lib/calendar";
 import { EventCard, whenWords } from "../calendar/EventCard";
 import { todaysSession } from "@/lib/study";
+import { todaysMission, type MissionView } from "@/missions/mission";
 
 export const metadata: Metadata = { title: "Your subjects - Learners" };
 
@@ -84,6 +85,11 @@ async function ChildHome() {
   const { session: study, rounds } = await todaysSession(getDb(), learner, {
     allowDraftContent: getConfig().allowDraftContent,
   });
+  // Today's adventure (Stage 32); with missions off (null), Today's session as before.
+  const mission = await todaysMission(getDb(), learner, {
+    allowDraftContent: getConfig().allowDraftContent,
+  });
+  const showMission = mission !== null && mission.steps.length > 0;
   const soon = (due.length > 0 ? due : week.filter((e) => e.day <= addDays(today, 2))).slice(0, 3);
 
   return (
@@ -125,7 +131,23 @@ async function ChildHome() {
 
       <XpCard xp={xp} m={m} />
 
-      {study && (
+      {showMission && (
+        <MissionCard
+          mission={mission}
+          m={m}
+          buddy={
+            <Buddy
+              avatarKey={learner.avatarKey}
+              hat={learner.outfitHat}
+              background={learner.outfitBackground}
+              mood={mission.done ? "happy" : "idle"}
+              size="sm"
+            />
+          }
+        />
+      )}
+
+      {study && !showMission && (
         <Link href="/kids/study" className={cardClass(study.done ? "green" : "yellow")}>
           <IconTile tone="yellow">
             {study.done ? (
@@ -252,6 +274,49 @@ async function ChildHome() {
         </button>
       </form>
     </div>
+  );
+}
+
+/** "Today's adventure": the steps, about how long, how many are done. */
+function MissionCard({
+  mission,
+  m,
+  buddy,
+}: {
+  mission: MissionView;
+  m: ReturnType<typeof messagesFor>;
+  buddy: ReactNode;
+}) {
+  const t = m.mission;
+  const done = mission.steps.filter((s) => s.done).length;
+  const started = done > 0 || mission.steps.some((s) => s.progress);
+  return (
+    <Link
+      href="/kids/mission"
+      className={`flex w-full flex-col gap-3 rounded-[28px] p-5 text-left ring-1 transition active:scale-[0.99] ${SOFT_SHADOW} ${
+        mission.done ? "bg-[#e3f6f3] ring-[#2a9d8f]/30" : "bg-[#fff1d6] ring-[#ffb84d]/40"
+      }`}
+    >
+      <span className="flex items-center gap-3">
+        <span className="shrink-0">{buddy}</span>
+        <span className="flex-1">
+          <span className="block text-2xl leading-tight font-black text-[#1b2540]">
+            {mission.done ? t.end.title : t.title}
+          </span>
+          <span className="block text-lg font-bold text-zinc-600">
+            {t.steps(mission.steps.length)} · {t.about(mission.minutes)}
+          </span>
+          <span className="block text-lg font-bold text-zinc-600">
+            {t.doneOf(done, mission.steps.length)}
+          </span>
+        </span>
+      </span>
+      {!mission.done && (
+        <span className="bg-brand-teal flex min-h-14 items-center justify-center gap-2 rounded-[22px] text-2xl font-extrabold text-white">
+          {started ? t.carryOn : t.letsGo} <ArrowRight className="h-6 w-6" />
+        </span>
+      )}
+    </Link>
   );
 }
 

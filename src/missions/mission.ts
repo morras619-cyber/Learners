@@ -506,9 +506,14 @@ async function missionView(db: Db, learnerId: string, row: Row) {
     orderBy: { startedAt: "desc" },
     select: { id: true, topicId: true, plan: true, _count: { select: { attempts: true } } },
   });
+  // Any step on a topic no teacher has approved yet: the screen shows the prototype banner.
+  const draftTopics = await db.topic.count({
+    where: { id: { in: steps.map((s) => s.topic.id) }, status: { not: "approved" } },
+  });
   return {
     id: row.id,
     day,
+    showsDraft: draftTopics > 0,
     done: row.completedAt !== null,
     minutes: steps.reduce((s, x) => s + x.minutes, 0),
     steps: steps.map((s, index) => {
@@ -529,6 +534,73 @@ async function missionView(db: Db, learnerId: string, row: Row) {
       };
     }),
   };
+}
+
+/**
+ * Did this finished round tick a step of today's mission? (Ticks first; never makes a mission.)
+ * For the "Back to my adventure" button at the end of a round.
+ */
+export async function roundInMission(
+  db: Db,
+  learnerId: string,
+  sessionId: string,
+  now = new Date(),
+) {
+  if (!(await missionsOn(db, learnerId))) return false;
+  const row = await ownTodaysRow(db, learnerId, now);
+  if (!row) return false;
+  const ticked = await tick(db, learnerId, row, now);
+  return stepsOf(ticked).some((s) => s.doneBy === sessionId);
+}
+
+export type Reaction = "finished" | "better" | "level_up" | "tricky";
+
+/**
+ * The animal's short line after a step, from what actually happened in that round: moved up a
+ * level, did better than last time on this topic, found it hard (fewer than half right), or
+ * just finished. Null unless it is this child's own round that ticked a step today.
+ */
+export async function stepReaction(
+  db: Db,
+  learnerId: string,
+  sessionId: unknown,
+  now = new Date(),
+): Promise<Reaction | null> {
+  const id = z.uuid().safeParse(sessionId);
+  if (!id.success) return null;
+  const row = await ownTodaysRow(db, learnerId, now);
+  if (!row || !stepsOf(row).some((s) => s.doneBy === id.data)) return null;
+  const s = await db.practiceSession.findFirst({
+    where: { id: id.data, learnerProfileId: learnerId, completedAt: { not: null } },
+    select: {
+      topicId: true,
+      kind: true,
+      startedAt: true,
+      plan: true,
+      questionCount: true,
+      correctCount: true,
+    },
+  });
+  if (!s) return null;
+  if (s.kind !== "practice" || s.questionCount === 0) return "finished";
+  const improved = (s.plan as { improvedObjectiveIds?: unknown[] }).improvedObjectiveIds ?? [];
+  if (improved.length > 0) return "level_up";
+  const share = s.correctCount / s.questionCount;
+  const before = await db.practiceSession.findFirst({
+    where: {
+      learnerProfileId: learnerId,
+      topicId: s.topicId,
+      kind: "practice",
+      completedAt: { not: null },
+      startedAt: { lt: s.startedAt },
+      questionCount: { gt: 0 },
+    },
+    orderBy: { startedAt: "desc" },
+    select: { questionCount: true, correctCount: true },
+  });
+  if (before && share > before.correctCount / before.questionCount) return "better";
+  if (share < 0.5) return "tricky";
+  return "finished";
 }
 
 /** The child's own mission for today (no new one is made). */

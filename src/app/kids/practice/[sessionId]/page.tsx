@@ -9,6 +9,7 @@ import { Buddy } from "@/components/kids/Buddy";
 import { SoundToggle } from "@/components/kids/SoundToggle";
 import { newlyUnlocked, nextUnlock } from "@/lib/outfits";
 import { practiceView, totalXp } from "@/practice/session";
+import { roundInMission } from "@/missions/mission";
 import { XP_DAILY_CAP } from "@/practice/xp";
 import { KidsPage } from "../../KidsPage";
 import { startPracticeAction } from "../actions";
@@ -43,6 +44,8 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
 
   const opts = learnerOptions(learner, getConfig().allowDraftContent);
   const topic = await topicForLearner(getDb(), view.topic.id, opts);
+  // A finished round that did a step of today's adventure leads back to it.
+  const inMission = !view.current && (await roundInMission(getDb(), learner.id, view.sessionId));
 
   return (
     <div lang={htmlLang(learner.language)} className="contents">
@@ -80,8 +83,13 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           buddy={<Buddy {...buddy} mood="happy" size="md" />}
         >
           <Unlocks learnerId={learner.id} earned={view.xpEarned} m={m} />
+          {inMission && (
+            <Link href={`/kids/mission?after=${view.sessionId}`} className={BTN_PRIMARY}>
+              {m.mission.backToAdventure}
+            </Link>
+          )}
           <form action={startPracticeAction.bind(null, view.topic.id)} className="w-full">
-            <button type="submit" className={BTN_PRIMARY}>
+            <button type="submit" className={inMission ? BTN_QUIET : BTN_PRIMARY}>
               {t.practiseAgain}
             </button>
           </form>
