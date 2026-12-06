@@ -32,6 +32,11 @@ data. Every topic and objective in the database cites one of these (document, ve
 | `KABV_IF_Sosiale_Wetenskappe_Gr4-6_2011.pdf`               | KABV Sosiale Wetenskappe, Intermediêre fase, Graad 4-6 (Afrikaans CAPS; printed page = PDF page - 5)                                                              | © 2011 DBE                  | 62             |
 | `KABV_SF_Sosiale_Wetenskappe_Gr7-9_2011.pdf`               | KABV Sosiale Wetenskappe, Senior fase, Graad 7-9 (Afrikaans CAPS; printed page = PDF page - 5)                                                                    | © 2011 DBE                  | 62             |
 | `KABV_SF_Wiskunde_Gr7-9_2011.pdf`                          | KABV Wiskunde, Senior fase, Graad 7-9 (Afrikaans CAPS; printed page = PDF page - 5)                                                                               | © 2011 DBE                  | 174            |
+| `KABV_SF_Lewensorientering_Gr7-9_2011.pdf`                 | KABV Lewensoriëntering, Senior fase, Graad 7-9 (Afrikaans CAPS; printed page = PDF page - 5)                                                                      | © 2011 DBE                  | 38             |
+| `KABV_SF_Ekonomiese_en_Bestuurswetenskappe_Gr7-9_2011.pdf` | KABV Ekonomiese en bestuurswetenskappe, Senior fase, Graad 7-9 (Afrikaans CAPS)                                                                                   | © 2011 DBE                  | 40             |
+| `KABV_SF_Skeppende_Kunste_Gr7-9_2011.pdf`                  | KABV Skeppende Kunste, Senior fase, Graad 7-9 (Afrikaans CAPS; printed page = PDF page - 5)                                                                       | © 2011 DBE                  | 94             |
+| `KABV_GF_Wiskunde_Gr1-3_2011.pdf`                          | KABV Wiskunde, Grondslagfase, Graad 1-3 (Afrikaans CAPS; printed page = PDF page - 5)                                                                             | © 2011 DBE                  | 522            |
+| `KABV_GF_Lewensvaardigheid_GrR-3_2011.pdf`                 | KABV Lewensvaardigheid, Grondslagfase, Graad R-3 (Afrikaans CAPS; printed page = PDF page - 5)                                                                    | © 2011 DBE                  | 78             |
 | `2023-24_ATP_English_HL_Grade_4.pdf`                       | 2023/24 Annual Teaching Plan: English Home Language: Grade 4 (no 2026 plan published)                                                                             | 2023/24 ATP                 | 22 (Terms 1-4) |
 | `2023-24_ATP_English_HL_Grade_5.pdf`                       | 2023/24 Annual Teaching Plan: English Home Language: Grade 5 (no 2026 plan published)                                                                             | 2023/24 ATP                 | 22 (Terms 1-4) |
 | `2023-24_ATP_English_HL_Grade_6.pdf`                       | 2023/24 Annual Teaching Plan: English Home Language: Grade 6 (no 2026 plan published)                                                                             | 2023/24 ATP                 | 23 (Terms 1-4) |
@@ -126,5 +131,5 @@ Music, Visual Arts) Grade 7 were downloaded in December 2026 from the Senior Pha
 When the ATP and CAPS disagree (e.g. which term a topic is taught in), the difference is
 recorded and flagged to the founder; it is never resolved silently.
 
-The Stage 27 KABV files (Afrikaans CAPS: Natuurwetenskappe, Tegnologie, Sosiale Wetenskappe, Wiskunde SF) are kept
+The Stage 27 KABV files (Afrikaans CAPS for every non-language subject) are kept
 locally and not committed; each names file in `scripts/curriculum/afrikaans-names/` gives the download page.

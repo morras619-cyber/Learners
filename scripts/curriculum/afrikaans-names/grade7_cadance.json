@@ -1,0 +1,250 @@
+{
+ "key": "grade7_cadance",
+ "title": "Grade 7 Creative Arts (Dance)",
+ "source": {
+  "language": "af",
+  "curriculumVersion": "2026 ATP",
+  "documentName": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Skeppende Kunste, Senior fase, Graad 7-9",
+  "documentVersion": "KABV 2011",
+  "documentYear": 2011,
+  "documentFile": "docs/sources/KABV_SF_Skeppende_Kunste_Gr7-9_2011.pdf",
+  "documentUrl": "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSSenior.aspx (Nonlanguages in Afrikaans: Skeppende Kunste)"
+ },
+ "subject": {
+  "code": "CADANCE",
+  "en": "Creative Arts (Dance)",
+  "af": "Skeppende Kunste (Dans)",
+  "page": "cover"
+ },
+ "topics": [
+  {
+   "code": "CADANCE-G7-T1-01",
+   "en": "Dance Performance; Dance Theory and Literacy",
+   "af": "Dansuitvoering; Dansteorie en -geletterdheid",
+   "page": "24",
+   "note": "The ATP lists several CAPS topics separated by ';'. Each part is the KABV topic name, in the same order."
+  },
+  {
+   "code": "CADANCE-G7-T1-02",
+   "en": "Dance Performance; Dance Improvisation and Composition; Dance Theory and Literacy",
+   "af": "Dansuitvoering; Dansimprovisasie en -komposisie; Dansteorie en -geletterdheid",
+   "page": "24",
+   "note": "The ATP lists several CAPS topics separated by ';'. Each part is the KABV topic name, in the same order."
+  },
+  {
+   "code": "CADANCE-G7-T1-03",
+   "en": "Dance Performance; Dance Improvisation and Composition",
+   "af": "Dansuitvoering; Dansimprovisasie en -komposisie",
+   "page": "24",
+   "note": "The ATP lists several CAPS topics separated by ';'. Each part is the KABV topic name, in the same order."
+  },
+  {
+   "code": "CADANCE-G7-T1-04",
+   "en": "Dance Performance; Dance Improvisation and Composition; Dance Theory and Literacy",
+   "af": "Dansuitvoering; Dansimprovisasie en -komposisie; Dansteorie en -geletterdheid",
+   "page": "24",
+   "note": "The ATP lists several CAPS topics separated by ';'. Each part is the KABV topic name, in the same order."
+  },
+  {
+   "code": "CADANCE-G7-T1-05",
+   "en": "Dance Performance; Dance Improvisation and Composition",
+   "af": "Dansuitvoering; Dansimprovisasie en -komposisie",
+   "page": "24",
+   "note": "The ATP lists several CAPS topics separated by ';'. Each part is the KABV topic name, in the same order."
+  },
+  {
+   "code": "CADANCE-G7-T2-01",
+   "en": "Dance Performance; Dance Theory and Literacy",
+   "af": "Dansuitvoering; Dansteorie en -geletterdheid",
+   "page": "24",
+   "note": "The ATP lists several CAPS topics separated by ';'. Each part is the KABV topic name, in the same order."
+  },
+  {
+   "code": "CADANCE-G7-T2-02",
+   "en": "Dance Performance; Dance Improvisation and Composition; Dance Theory and Literacy",
+   "af": "Dansuitvoering; Dansimprovisasie en -komposisie; Dansteorie en -geletterdheid",
+   "page": "24",
+   "note": "The ATP lists several CAPS topics separated by ';'. Each part is the KABV topic name, in the same order."
+  },
+  {
+   "code": "CADANCE-G7-T3-01",
+   "en": "Dance Performance; Dance Theory and Literacy",
+   "af": "Dansuitvoering; Dansteorie en -geletterdheid",
+   "page": "24",
+   "note": "The ATP lists several CAPS topics separated by ';'. Each part is the KABV topic name, in the same order."
+  },
+  {
+   "code": "CADANCE-G7-T3-02",
+   "en": "Dance Performance; Dance Improvisation and Composition; Dance Theory and Literacy",
+   "af": "Dansuitvoering; Dansimprovisasie en -komposisie; Dansteorie en -geletterdheid",
+   "page": "24",
+   "note": "The ATP lists several CAPS topics separated by ';'. Each part is the KABV topic name, in the same order."
+  },
+  {
+   "code": "CADANCE-G7-T3-03",
+   "en": "Dance Performance; Dance Improvisation and Composition",
+   "af": "Dansuitvoering; Dansimprovisasie en -komposisie",
+   "page": "24",
+   "note": "The ATP lists several CAPS topics separated by ';'. Each part is the KABV topic name, in the same order."
+  },
+  {
+   "code": "CADANCE-G7-T4-01",
+   "en": "Dance Performance; Dance Improvisation and Composition; Dance Theory and Literacy",
+   "af": "Dansuitvoering; Dansimprovisasie en -komposisie; Dansteorie en -geletterdheid",
+   "page": "24",
+   "note": "The ATP lists several CAPS topics separated by ';'. Each part is the KABV topic name, in the same order."
+  }
+ ],
+ "objectives": [
+  {
+   "code": "CADANCE-G7-T1-01-01",
+   "en": "Dance Performance\nDance Theory and Literacy\nBaseline assessment using various activities:\n– Knowledge and understanding of safe environment and code of conduct\n– Understanding concepts of locomotor/non-locomotor exercises and examples of each\n– Describing good posture and alignment\n– Basic dance vocabulary\n– Dance elements of space, levels, shape and direction\n– Movement sentences, individually/groups\n– Movement games\n– Group discussions as reflection\n– Educational games\n– Worksheets",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T1-01-02",
+   "en": "Dance Performance\nDance Conventions: Setting a safe environment, conventions for entering, leaving and greeting, code of conduct and dress code for a dance class\nIntroduction to principles of posture and alignment\n1. Warm up: Walks and runs, interspersed with freezes\n2. Introduction to floor work for core stability, strength and flexibility – flexing and stretching the feet\n3. Cooling down with focus on posture and alignment\nDance Theory and Literacy\nImportance of warm-up",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T1-02-01",
+   "en": "Dance Performance\nDance Conventions: Continue with appropriate use of space, respect and trust\n1. Warm up: Continues with focus on principles of posture and alignment\n2. Floor work: Continues, adding rounding and lengthening of the spine with focus\n3. Cooling down safely\nDance Improvisation and Composition\nExploring elements of dance: Use of space, time and energy\nDance Theory and Literacy\n– Dance terminology\n– Importance of good posture and alignment",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T1-03-01",
+   "en": "Dance Performance\n1. Warm up: Continues by exploring variations of shapes\n2. Joint mobility: Knee bends, rises in parallel\n3. Small jumps: Preparation for safe landing from movements of elevation/aerial movements (toe-ball-heel-bend), small jumps off two feet\n4. Cooling down with slow stretches\nDance Improvisation and Composition\nContinues, add exploring with relationships",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T1-04-01",
+   "en": "Dance Performance\n1. Warm up: Continues by exploring various levels\n2. Joint mobility: Add outward rotation\n3. Small jumps: Add simple locomotor movements across the space\n4. Cooling down with safe, slow stretching\nDance Improvisation and Composition\nContinue exploring elements of dance – use of space: Shape, dimension, levels, direction and pathways\nDance Theory and Literacy\n– Dance terminology\n– Dance elements of space and time",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T1-04-02",
+   "en": "Dance Performance\n1. Warm up: Continues by exploring various directions\n2. Floor work: Continues, with focus on posture and alignment\n3. Joint mobility: Add transfer of weight from side to side\n4. Small jumps: With simple locomotor combinations\n5. Cooling down with safe, slow stretching\nDance Improvisation and Composition\nContinue exploring elements of dance – focus on time: duration tempo, accents, phrasing using body percussion, stamps, claps\nDance Theory and Literacy\n– Dance terminology\n– Elements of dance as explored in Dance Improvisation and Composition",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T1-05-01",
+   "en": "Dance Performance\nPreparation towards the FAT (Formal Assessment Task). Practise practical class work for the Formal Assessment Task.\n1. Warm up\n2. Floor work\n3. Joint mobility (with transfer of weight)\n4. Small jumps (with simple locomotor combinations)\n5. Cooling down\nDance Improvisation and Composition\nExploring the elements of time and space",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T1-05-02",
+   "en": "Formal Practical Assessment Task (FAT)\nDance performance\nExplore practical class work:\n1. Warm up\n2. Floor work\n3. Joint mobility (with transfer of weight)\n4. Small jumps (with simple locomotor combinations)\n5. Cooling down\nDance Improvisation and Composition\nExploring the elements of time and space\n25 marks assessed with a rubric",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T2-01-01",
+   "en": "Dance Performance\nConsolidation of term 1 work\n1. Warm up: Focus on posture and alignment\n2. Floor work: Continue from previous term, focusing on core stability, flexibility and strength – flexing and stretching of feet\n3. Jumps: Continue from term 1, small jumps off two feet, focusing on safe landing\n4. Cooling down with safe, slow stretching\nDance Theory and Literacy\nDance terminology\nImportance of cooling down",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T2-02-01",
+   "en": "Dance Performance\n1. Warm up: Use locomotor movements with freezes and incorporate use of direction, space and levels\n2. Floor work: Add inward and outward rotation from the hips and transference of weight – backwards and forwards\n3. Jumps: Add arm movements to develop mobility, coordination and control\n4. Cooling down continue with focus on breathing and using good posture and alignment\nDance Improvisation and Composition\nImprovise using element of force – flow of energy\nDance Theory and Literacy\nDance terminology\nElement of force and energy",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T2-02-02",
+   "en": "Dance Performance\n1. Warm up: Gradually develop warm-up routine and focus on posture and alignment\n2. Floor work: Continues with strengthening and mobility exercises for feet, legs and hips\n3. Jumps: Add change of direction\n4. Turns: Introduce turning movements\n5. Cooling down with stretching, focusing on relaxation and breathing\nDance Improvisation and Composition\nImprovise using element of force – opposites (smooth and jerky movements)\nDance Theory and Literacy\nDance terminology\nImportance of spotting during turning movements",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T2-02-03",
+   "en": "Dance Performance\n1. Warm up: Add arm movements to develop control and mobility\n2. Floor work: Continues with strengthening of abdominal and spinal muscles\n3. Turns: Introduce spotting during turning movements\n4. Short movement sequence using travelling/locomotor steps and small jumps\n5. Cooling down through relaxation and slow stretching while sitting\nDance Improvisation and Composition\nImprovisation with focus on relationships to the floor, other dancers and props\nDance Theory and Literacy\nDance terminology\nReflect on working with others",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T2-02-04",
+   "en": "Dance Performance\nPreparation towards the FAT\n(Formal Assessment Task)\nPractise practical class work for the Formal Assessment Task\n1. Warm up\n2. Floor work\n3. Turns\n4. Jumps\n5. Short movement sequence\n6. Cooling down\nDance Improvisation and Composition\nExploring the elements of time, space and force (as covered in term 1 to 2)\nDance Theory and Literacy\nConsolidate and complete all work covered in term 1 to 2, in preparation of written assessment",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T2-02-05",
+   "en": "Practical and written formal assessment\nPractical Formal Assessment\nDance Performance\nExplore practical class work:\n1. Warm up\n2. Floor work\n3. Turns\n4. Jumps\n5. Short movement sequence\n6. Cooling down\n25 marks assessed with a rubric Written Formal Assessment\n(Work from term 1 and 2)\nDance Performance\nDance Improvisation and Composition\nDance Theory and Literacy\n– Dance conventions\n– Terminology\n– Elements of Dance\n– Dance literacy\n– Self-reflection\nCognitive levels:\nLower order: 30%\nMiddle order: 40%\nHigher order: 30%\n25 marks assessed with a memorandum",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T3-01-01",
+   "en": "Dance Performance\nConsolidation of term 1 and 2 work\nDance Conventions should be established.\n1. Warm up: Reflect on term 2, focus on using locomotor movements to explore space, direction and levels\n2. Floor work: Focus on core stability, flexibility and articulation of the feet\n3. Turns: Revise turning movement while spotting\n4. Small jumps: Off two feet with focus on safe landing\n5. Combination of locomotor movements with coordinating arms\n6. Cooling down as in term 2, focus on breathing and stretching while sitting\nDance Theory and Literacy\nDance terminology\nDiscussion on how movements convey meaning",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T3-01-02",
+   "en": "Dance Performance\nWarm up: Add knee bends and rises on two feet\n1. Floor work: Continue and increase the mobility of the ankles, knee and hip joint, as well as strengthening of the feet and legs\n2. Turns: Half turns while spotting, exploring the importance of eye focus and eye contact\n3. Small jumps: Off two feet landing safely on one foot\n4. Cooling down through breathing techniques for relaxation and stretches\nDance Theory and Literacy\nDance terminology – new words\nStudy two different dance styles, e.g. hip hop/ ballroom/ African/ ballet and discuss the differences and similarities",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T3-02-01",
+   "en": "Dance Performance\n1. Warm up: Add arm coordination\n2. Floor work: Continues by adding strengthening exercises for the feet and legs\n3. Turns: Add full turns while spotting\n4. Small jumps: Jumping off one foot, landing on one foot\nLearning a short South African dance, e.g. gumboot, nama stap, amapiano, pantsula, etc.\n5. Cooling down with focus on breathing and leg stretches while lying down\nDance Improvisation and Composition\nLearners respond to different stimuli: Themes, ideas, stories, pictures, etc. using eye contact/focus\nDance Theory and Literacy\nDance terminology\nSelf-reflection on response to stimuli",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T3-02-02",
+   "en": "Dance Performance\n1. Warm up: Add good use of posture and alignment\n2. Floor work: Strengthening of abdominal and spinal muscles\n3. Turns: Half and full turns while spotting, using eye contact and focus\n4. Jumps: With focus on safe landing\n5. Learning a short South African dance, e.g. gumboot dance, nama stap, amapiano, pantsula, etc.\n6. Cooling down with focus on breathing and relaxing while stretching\nDance Improvisation and Composition\nUse pictures – explore moods/ emotions\nLearners improvise in groups using stimuli: Themes, ideas, stories, pictures, etc. using eye contact/focus",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T3-03-01",
+   "en": "Dance Performance\nPreparation towards the FAT (Formal Assessment Task).\nDance Improvisation and Composition\nComposition of movement sequence based on stimulus",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T3-03-02",
+   "en": "Formal Practical Assessment Task (FAT)\nDance Performance\nDance Improvisation and Composition\nComposition of movement sequence based on stimulus\n25 marks assessed with a rubric",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T4-01-01",
+   "en": "Dance Performance\nConsolidation of work done in Term 1 to 3.\nRevise practical classwork as taught in term 1 to 3 by reflecting on the term 3 Formal Practical Assessment Task.\nDance Theory and Literacy\nRevision of dance theory and literacy from term 1 to 3.",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T4-01-02",
+   "en": "Dance Performance\nMastery of the dance technique from the previous terms.\nMastery and performance of a short group/individual dance.\nDance Theory and Literacy\nReflect on the short dance performance in topic 1.",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T4-01-03",
+   "en": "Dance Performance\nMastery of dance technique.\nDance Improvisation and Composition\nComposition in small groups (3 to 4 dancers/individuals) of a short dance sequence based on a South African picture, photograph or theme.\nDance Theory and Literacy\nReflection on own dance experiences.",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T4-01-04",
+   "en": "Dance Performance\nMastery of dance technique in preparation of the Formal Practical Assessment. Mastery and performance of a short group/individual dance.\nDance Improvisation and Composition\nComposition in small groups (3 to 4 dancers/individual) of a short dance sequence based on a South African picture, photograph or theme.\nDance Theory and Literacy\nDance theory and dance terminology covered from term 1 to 3 in preparation of Formal Written Assessment.",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CADANCE-G7-T4-01-05",
+   "en": "Practical and Written Formal Assessment: Examination\nPractical Formal Assessment\nIndividual/Dance group performance – improvisation and composition: Mastery and performance of a short dance sequence based on a South African picture, photograph or theme\n25 marks assessed with a rubric\nWritten Formal Assessment\n(Work from term 3 and 4)\nDance Performance\nDance Improvisation and Composition\nDance Theory and Literacy\n– Dance conventions\n– Terminology\n– Elements of dance\n– Dance styles\n– Dance literacy\n– Self-reflection\nCognitive levels:\nLower order: 30%\nMiddle order: 40%\nHigher order: 30%\n25 marks assessed with a memorandum",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Dance) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  }
+ ]
+}

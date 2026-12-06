@@ -1,0 +1,278 @@
+{
+ "key": "grade7_camusic",
+ "title": "Grade 7 Creative Arts (Music)",
+ "source": {
+  "language": "af",
+  "curriculumVersion": "2026 ATP",
+  "documentName": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Skeppende Kunste, Senior fase, Graad 7-9",
+  "documentVersion": "KABV 2011",
+  "documentYear": 2011,
+  "documentFile": "docs/sources/KABV_SF_Skeppende_Kunste_Gr7-9_2011.pdf",
+  "documentUrl": "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSSenior.aspx (Nonlanguages in Afrikaans: Skeppende Kunste)"
+ },
+ "subject": {
+  "code": "CAMUSIC",
+  "en": "Creative Arts (Music)",
+  "af": "Skeppende Kunste (Musiek)",
+  "page": "cover"
+ },
+ "topics": [
+  {
+   "code": "CAMUSIC-G7-T1-01",
+   "en": "Baseline assessment",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "CAMUSIC-G7-T1-02",
+   "en": "Music literacy",
+   "af": "Musiekgeletterdheid",
+   "page": "49"
+  },
+  {
+   "code": "CAMUSIC-G7-T1-03",
+   "en": "Music literacy; Music listening; Performing and creating music",
+   "af": "Musiekgeletterdheid; Musiekbeluistering; Voordrag en skep van musiek",
+   "page": "49",
+   "note": "The ATP lists several CAPS topics separated by ';'. Each part is the KABV topic name, in the same order."
+  },
+  {
+   "code": "CAMUSIC-G7-T1-04",
+   "en": "Formal practical assessment",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "CAMUSIC-G7-T2-01",
+   "en": "Music literacy; Music listening; Performing and creating music",
+   "af": "Musiekgeletterdheid; Musiekbeluistering; Voordrag en skep van musiek",
+   "page": "49",
+   "note": "The ATP lists several CAPS topics separated by ';'. Each part is the KABV topic name, in the same order."
+  },
+  {
+   "code": "CAMUSIC-G7-T2-02",
+   "en": "Formal practical and written assessment",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "CAMUSIC-G7-T3-01",
+   "en": "Music literacy; Music listening; Performing and creating music",
+   "af": "Musiekgeletterdheid; Musiekbeluistering; Voordrag en skep van musiek",
+   "page": "49",
+   "note": "The ATP lists several CAPS topics separated by ';'. Each part is the KABV topic name, in the same order."
+  },
+  {
+   "code": "CAMUSIC-G7-T3-02",
+   "en": "Formal practical assessment",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "CAMUSIC-G7-T4-01",
+   "en": "Music literacy; Music listening; Performing and creating music",
+   "af": "Musiekgeletterdheid; Musiekbeluistering; Voordrag en skep van musiek",
+   "page": "49",
+   "note": "The ATP lists several CAPS topics separated by ';'. Each part is the KABV topic name, in the same order."
+  },
+  {
+   "code": "CAMUSIC-G7-T4-02",
+   "en": "GUIDELINES FOR END-OF-YEAR EXAMINATION",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  }
+ ],
+ "objectives": [
+  {
+   "code": "CAMUSIC-G7-T1-01-01",
+   "en": "– Treble clef\n– Letter names of notes on the treble clef\nDuration –concepts of all note values:\nSemibreve\nMinim\nCrotchet\nQuaver\nSemi-quaver\n– Clapping or drumming short rhythmic phrases that use crotchets, minims and quavers",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T1-02-01",
+   "en": "– Treble clef\n– Letter names of notes on the treble clef\n– Duration – Concepts of all note values:\nSemibreve\nMinim\nCrotchet\nQuaver\nSemi-quaver\n– Clapping or drumming short rhythmic phrases that use crotchets, minims and quavers\n– Pitch\nSight singing melodic phrases from known and unknown songs using tonic sol-fa",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T1-03-01",
+   "en": "– Listening to performed music and identify or describe the meter of the music as duple (two beats), triple (three beats) or quadruple time (four beats)\n– Pitch:\nSight singing melodic phrases from known and unknown songs using tonic sol-fa (do, re, mi, fa, so, la, ti, do).\n– Following simple musical scores while listening to music\n– Active listening to a variety of recorded or live music by clapping or humming and/or moving",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T1-03-02",
+   "en": "– Listening to performed music and identify or describe the story that the music is telling (sad/happy, recognising a dance, a march, etc.) and the instruments used in the performance\n– Following simple musical scores while listening to music\n– Active listening to a variety of recorded or live music by clapping or humming and/or moving",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T1-03-03",
+   "en": "– Accompanying songs with body percussion, found or self-made instruments, traditional instruments, Orff instruments\n– Playing music from graphic scores\n– Creating instrumental music in group and solo context using:\n- Rhythmic repetition through clapping or drumming\n- Rhythmic question and answer through clapping or drumming",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T1-04-01",
+   "en": "Formal assessment task\nPractical Music Performance\n25 marks assessed with a rubric:\nPractical performance by individual and/or groups\nGroup and solo performances of music created including all concepts covered during first term.",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T2-01-01",
+   "en": "– Duration: Introduction of the dotted note, also in relation to: crotchets, quavers, minims, semibreves, dotted minim\n– Active listening to a variety of recorded or live music by clapping or humming or moving along\n– Listening to a variety of recorded or live music and describing the meter of the music as duple (2 beats) or triple (3 beats) or quadruple\n(4 beats) time",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T2-01-02",
+   "en": "– Clapping or drumming short rhythmic phrases that use crotchets, minims and quavers\n– Active listening to a variety of recorded or live music by clapping or humming or moving along\n– Listening to a variety of recorded or live music and describing the tempo (fast/slow; faster/slower)\n– Follow musical scores while listening to music",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T2-01-03",
+   "en": "– Sight singing melodic phrases from known and unknown songs using tonic sol-fa\n– Active listening to a variety of recorded or live music by clapping or humming or moving along\n– Listening to a variety of recorded or live music and describing the dynamics (soft/loud, softer/louder)\n– Follow musical scores while listening to music",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T2-01-04",
+   "en": "– Active listening to a variety of recorded or live music by clapping or humming or moving along\n– Listening to a variety of recorded or live music and describing the meaning or story of the music\n– Follow musical scores while listening to music\n– Accompanying songs with body percussion, found or self-made instruments, traditional instruments, African drumming, Orff instruments including instruments that learners are studying",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T2-01-05",
+   "en": "– Active listening to a variety of recorded or live music by clapping or humming or moving along\n– Listening to a variety of recorded or live music and describing the lyrics of the music\n– Follow musical scores while listening to music\n– Accompanying songs with body percussion, found or self-made instruments, traditional instruments, African drumming, Orff instruments including instruments that learners are studying",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T2-01-06",
+   "en": "– Accompanying songs with body percussion, found or self-made instruments, traditional instruments, African drumming, Orff instruments including instruments that learners are studying\n– Performing and composing music that uses non-conventional notation, e.g. graphic scores",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T2-01-07",
+   "en": "– Creating own vocal and instrumental music in group and solo context: Melodic repetition (vocal or instrumental), melodic question and answer (vocal or instrumental), rhythmic improvisation on African drums",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T2-01-08",
+   "en": "Creating own vocal and instrumental music in group and solo context: Melodic repetition (vocal or instrumental), melodic question and answer (vocal or instrumental), rhythmic improvisation on African drums",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T2-02-01",
+   "en": "GUIDELINES FOR MID-YEAR TESTS\nContent is made up of notes, reflections, activities in learners’ workbooks (Music Literacy) based on all the practical and theoretical work done during term 1 and 2.\nNB: Classroom discussion and critical reflection using music terminology, sharing ideas on individual and group performances.\nAppreciation for polished performance and skills acquired.\nRehearsal towards polished performance during past 8 weeks.\nPerformance skills, audience behaviour, theatre etiquette.\nFormal practical performance: Individual and /or groups\n25 marks\nFormal written assessment focussing on music literacy covered during term 1 and 2\n25 marks\nCognitive levels:\nLower order: 30%\nMiddle order: 40%\nHigher order: 30%\nEqual weighting between practical and written assessment.\nRecommendation: Test slot on timetable to assess practical and theory test",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T3-01-01",
+   "en": "– Treble and bass clef\n– Letter names of notes on the treble and bass clef\n– Pitch: Sight singing melodic phrases from known and unknown songs using tonic sol-fa\n– Listen to a variety of recorded or live music and describe the meter (duple or triple or quadruple time, the tempo (fast/slow) and the dynamics (soft/loud) of the music",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T3-01-02",
+   "en": "– Duration: Consolidation of content learned\n– Pitch: Sight singing melodic phrases from known and unknown songs using tonic sol-fa\n– Clapping or drumming rhythms that use crotchets, minims, quavers, dotted minims and semibreves\n– Listening to a variety of recorded or live music and describing the meaning or story, the lyrics and the texture of the music",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T3-01-03",
+   "en": "– Clapping or drumming rhythms that use crotchets, minims, quavers, dotted minims and semibreves\n– Introducing the concept of polyrhythm",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T3-01-04",
+   "en": "– Create a graphic score (sound picture) of a musical piece listened to or based on a story or poem, e.g. storm, rain, etc.\n– Performing music that uses non-conventional notation, e.g. graphic scores\n– African drumming",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T3-01-05",
+   "en": "(Continuing from previous week)\n– Create a graphic score (sound picture) of a musical piece listened to or based on a story or poem, e.g. storm, rain, etc.\n– Performing music that uses non-conventional notation, e.g. graphic scores\n– African drumming",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T3-01-06",
+   "en": "Create own vocal and instrumental music in group and solo context including some of the following:\n– Melodic repetition\n– Melodic question and answer\n– Rhythmic improvisation on an ostinato or riff by clapping or drumming\nVocal or melodic improvisation on an ostinato or riff",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T3-01-07",
+   "en": "Create own vocal and instrumental music in group and solo context including some of the following:\n– Melodic repetition\n– Melodic question and answer\n– Rhythmic improvisation on an ostinato or riff by clapping or drumming\nVocal or melodic improvisation on an ostinato or riff",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T3-02-01",
+   "en": "Formal assessment task:\nPractical music performance\n25 marks assessed with a rubric:\nPractical performance by individual and/or groups\nGroup and solo performances of music created including all concepts covered during first term",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T4-01-01",
+   "en": "– Treble and bass clef\n– Letter names of notes on the treble and bass clef\n– Pitch: Sight singing melodic phrases from known and unknown songs using tonic sol-fa\n– Listening to a variety of recorded or live music and describing the meter (duple or triple or quadruple time, the tempo (fast/slow) and the dynamics (soft/loud) of the music",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T4-01-02",
+   "en": "– Duration: Consolidation of content learned\n– Pitch: Sight singing melodic phrases from known and unknown songs using tonic sol-fa\n– Clapping or drumming rhythms that use crotchets, minims, quavers, dotted minims and semibreves\n– Listening to a variety of recorded or live music and describing the meaning or story, the lyrics and the texture of the music",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T4-01-03",
+   "en": "– Clapping or drumming polyrhythmic phrases\n– Clapping or drumming short rhythmic phrases that use crotchets, minims, semibreves, quavers and semiquavers\n– Pitch: Sight singing melodic phrases from known and unknown songs using tonic sol-fa",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T4-01-04",
+   "en": "– Creating a graphic score (sound picture) of a musical piece listened to or based on a story or poem, e.g. storm, rain\n– Performing music that uses non-conventional notation, e.g. graphic scores\n– African drumming",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T4-01-05",
+   "en": "– Create own vocal and instrumental music in group and solo context including the following:\n– Rhythmic and melodic improvisation on an ostinato or riff\n– Sound pictures based on a story or poem using the voice or instruments\n– Writing own four-line song lyrics and melody based on a social issue",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T4-01-06",
+   "en": "(Continuing from previous week)\n– Create own vocal and instrumental music in group and solo context including the following:\n– Rhythmic and melodic improvisation on an ostinato or riff\n– Sound pictures based on a story or poem using the voice or instruments\n– Writing own four-line song lyrics and melody based on a social issue",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T4-01-07",
+   "en": "(Continuing from previous week)\n– Create own vocal and instrumental music in group and solo context including the following:\n– Rhythmic and melodic improvisation on an ostinato or riff\n– Sound pictures based on a story or poem using the voice or instruments\n– Writing own four-line song lyrics and melody based on a social issue",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAMUSIC-G7-T4-02-01",
+   "en": "Content is made up of notes, reflections, activities in learners’ workbooks (Music Literacy) based on all the practical and theoretical work done during term 3 and 4.\nNB: Classroom discussion and critical reflection using music terminology, sharing ideas on individual and group performances.\nAppreciation for polished performance and skills acquired.\nRehearsal towards polished performance during past 8 weeks.\nPerformance skills, audience behaviour, theatre etiquette.\nFormal practical performance: individual and /or groups\n25 marks\nFormal written assessment focussing on music literacy covered during term 3 and 4.\n25 marks\nCognitive levels:\nLower order: 30%\nMiddle order: 40%\nHigher order: 30%\nEqual weighting between practical and written assessment\nRecommendation: Exam slot on timetable to assess practical and theory test",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Music) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  }
+ ]
+}

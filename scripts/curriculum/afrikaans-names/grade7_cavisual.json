@@ -1,0 +1,420 @@
+{
+ "key": "grade7_cavisual",
+ "title": "Grade 7 Creative Arts (Visual Arts)",
+ "source": {
+  "language": "af",
+  "curriculumVersion": "2026 ATP",
+  "documentName": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Skeppende Kunste, Senior fase, Graad 7-9",
+  "documentVersion": "KABV 2011",
+  "documentYear": 2011,
+  "documentFile": "docs/sources/KABV_SF_Skeppende_Kunste_Gr7-9_2011.pdf",
+  "documentUrl": "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSSenior.aspx (Nonlanguages in Afrikaans: Skeppende Kunste)"
+ },
+ "subject": {
+  "code": "CAVISUAL",
+  "en": "Creative Arts (Visual Arts)",
+  "af": "Skeppende Kunste (Visuele Kunste)",
+  "page": "cover"
+ },
+ "topics": [
+  {
+   "code": "CAVISUAL-G7-T1-01",
+   "en": "Visual literacy; Create in 2D & 3D (Baseline & orientation)",
+   "af": null,
+   "page": null,
+   "note": "At least one part of this ATP heading is not a CAPS topic name (the ATP words it differently), so there is no official Afrikaans wording."
+  },
+  {
+   "code": "CAVISUAL-G7-T1-02",
+   "en": "Create in 2D",
+   "af": "Skep in 2D",
+   "page": "61"
+  },
+  {
+   "code": "CAVISUAL-G7-T1-03",
+   "en": "Visual literacy",
+   "af": "Visuele geletterdheid",
+   "page": "61"
+  },
+  {
+   "code": "CAVISUAL-G7-T1-04",
+   "en": "Create in 2D",
+   "af": "Skep in 2D",
+   "page": "61"
+  },
+  {
+   "code": "CAVISUAL-G7-T1-05",
+   "en": "Visual literacy; Formal Practical Assessment (2D)",
+   "af": null,
+   "page": null,
+   "note": "At least one part of this ATP heading is not a CAPS topic name (the ATP words it differently), so there is no official Afrikaans wording."
+  },
+  {
+   "code": "CAVISUAL-G7-T1-06",
+   "en": "Create in 3D",
+   "af": "Skep in 3D",
+   "page": "61"
+  },
+  {
+   "code": "CAVISUAL-G7-T1-07",
+   "en": "Visual literacy",
+   "af": "Visuele geletterdheid",
+   "page": "61"
+  },
+  {
+   "code": "CAVISUAL-G7-T1-08",
+   "en": "Create in 3D",
+   "af": "Skep in 3D",
+   "page": "61"
+  },
+  {
+   "code": "CAVISUAL-G7-T1-09",
+   "en": "Visual literacy; Formal Practical Assessment (3D)",
+   "af": null,
+   "page": null,
+   "note": "At least one part of this ATP heading is not a CAPS topic name (the ATP words it differently), so there is no official Afrikaans wording."
+  },
+  {
+   "code": "CAVISUAL-G7-T2-01",
+   "en": "Visual literacy; Create in 2D & 3D (Reflection & recap)",
+   "af": null,
+   "page": null,
+   "note": "At least one part of this ATP heading is not a CAPS topic name (the ATP words it differently), so there is no official Afrikaans wording."
+  },
+  {
+   "code": "CAVISUAL-G7-T2-02",
+   "en": "Create in 2D; Visual literacy",
+   "af": "Skep in 2D; Visuele geletterdheid",
+   "page": "61",
+   "note": "The ATP lists several CAPS topics separated by ';'. Each part is the KABV topic name, in the same order."
+  },
+  {
+   "code": "CAVISUAL-G7-T2-03",
+   "en": "Practical and written tests",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "CAVISUAL-G7-T3-01",
+   "en": "Visual literacy; Create in 2D & 3D (Reflection & recap)",
+   "af": null,
+   "page": null,
+   "note": "At least one part of this ATP heading is not a CAPS topic name (the ATP words it differently), so there is no official Afrikaans wording."
+  },
+  {
+   "code": "CAVISUAL-G7-T3-02",
+   "en": "Create in 3D; Visual literacy",
+   "af": "Skep in 3D; Visuele geletterdheid",
+   "page": "61",
+   "note": "The ATP lists several CAPS topics separated by ';'. Each part is the KABV topic name, in the same order."
+  },
+  {
+   "code": "CAVISUAL-G7-T3-03",
+   "en": "Create in 2D; Visual literacy",
+   "af": "Skep in 2D; Visuele geletterdheid",
+   "page": "61",
+   "note": "The ATP lists several CAPS topics separated by ';'. Each part is the KABV topic name, in the same order."
+  },
+  {
+   "code": "CAVISUAL-G7-T3-04",
+   "en": "Visual literacy",
+   "af": "Visuele geletterdheid",
+   "page": "61"
+  },
+  {
+   "code": "CAVISUAL-G7-T4-01",
+   "en": "Visual literacy; Create in 2D & 3D (Reflection & recap)",
+   "af": null,
+   "page": null,
+   "note": "At least one part of this ATP heading is not a CAPS topic name (the ATP words it differently), so there is no official Afrikaans wording."
+  },
+  {
+   "code": "CAVISUAL-G7-T4-02",
+   "en": "Create in 2D; Visual literacy",
+   "af": "Skep in 2D; Visuele geletterdheid",
+   "page": "61",
+   "note": "The ATP lists several CAPS topics separated by ';'. Each part is the KABV topic name, in the same order."
+  },
+  {
+   "code": "CAVISUAL-G7-T4-03",
+   "en": "Create in 3D; Visual literacy",
+   "af": "Skep in 3D; Visuele geletterdheid",
+   "page": "61",
+   "note": "The ATP lists several CAPS topics separated by ';'. Each part is the KABV topic name, in the same order."
+  },
+  {
+   "code": "CAVISUAL-G7-T4-04",
+   "en": "Practical and written exams",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  }
+ ],
+ "objectives": [
+  {
+   "code": "CAVISUAL-G7-T1-01-01",
+   "en": "Do a baseline assessment: could include, but not limited to any of the following activities:\n– Practical art activities (exercises) exploring different art elements and design principles\n– Classroom discussion (verbal question and answer, group discussions) on basic art elements and design principles by referring to various age-appropriate artworks\n– A quiz, online game/competition\n– Create a 2D/3D artwork focusing on drawing and/or colour media, and design principles – in one lesson\n– Worksheets",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T1-01-02",
+   "en": "Consolidation and introductory activities to prepare for creative work in term 1:\nVisual literacy:\n– Observe and discuss visual stimuli like photographs and real objects to identify and name contrast, balance, and emphasis in compositions.\nCreate in 2D & 3D, simple paper construction:\n– Drawing and/or colour media: Exploring a variety of media and techniques\n– Art elements: Line, tone, mark-making, and texture used in own lettering and/or pattern-making, drawing, cutting and sticking shapes in series\n– Design principles: Balance, contrast, emphasis",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T1-02-01",
+   "en": "Drawing and painting: Exploring a variety of media and techniques\n– Line, tone, texture, mark-making\n– Art elements: Line, tone, texture, shape\n– Observational projects (small objects and still life arrangements)\n– Variation of paper size and format",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T1-03-01",
+   "en": "– Art elements: Description of artworks – shape, line, tone, texture, colour\n– Personal expression and interpretation of local craft\n– Similarities and differences, respect and understanding of self and community, the arts as heritage, crafts",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T1-04-01",
+   "en": "Drawing and painting: Exploring a variety of media and techniques\n– Art elements: Line, tone, texture, mark-making\n– Design principles: Balance, contrast, emphasis\n– Observational projects (small objects and still life arrangements)\n– Variation of paper size and format",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T1-05-01",
+   "en": "– Art elements: Description of artworks – shape, line, tone, texture, colour\n– Design principles: Description of artworks – balance, proportion, emphasis, and contrast\n– Personal expression and interpretation of local craft\n– Similarities and differences, respect and understanding of self and community, the arts as heritage, crafts",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T1-06-01",
+   "en": "Creating and constructing artwork based on local craft: Exploring a variety of media and construction techniques\n– Art elements: Shape, line, tone, texture, monochromatic colour.\n– Design principles: Proportion, emphasis, contrast\n– Good craftsmanship: Pasting, wrapping, tying, constructing, joining\n– Concern for the environment: Use of recyclable materials\n– Sharing resources",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T1-07-01",
+   "en": "– Art elements: Use in description of artworks – shape, line, tone, texture, colour – monochromatic colour\n– Design principles: Use in description of artworks – balance, proportion, emphasis, contrast\n– Good craftsmanship: Pasting, wrapping, tying, constructing, joining\n– Concern for the environment: Use of recyclable materials\n– Sharing resources\n– Emphasis on learners’ personal expression and interpretation of local craft\n– Similarities and differences, respect and understanding of self and community, the arts as heritage, crafts",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T1-08-01",
+   "en": "Creating and constructing artwork based on local craft: Exploring a variety of media and construction techniques\n– Art elements: Shape/form, texture\n– Design principles: Balance, proportion, emphasis, contrast\n– Modelling techniques: Pinching, rolling, joining techniques, surface texture",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T1-09-01",
+   "en": "– Art elements: Description of artworks (shape, line, tone, texture, colour)\n– Design principles description of artworks: Proportion, harmony, rhythm, emphasis, contrast\n– Personal expression and interpretation\n– Communication: Express, identify/ name, question and reflect through looking, talking, listening, and writing about the visual world: Interpret, analyse, and recognise symbolic language with reference to groups of figures\n– Create in 3D: Earthenware (or any other 3D-making materials available): Figures, e.g. groups of musicians",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T2-01-01",
+   "en": "Do reflection & recap of previous term’s concepts/skills: Including any of the following activities:\n– Practical art activities (exercises) exploring different art elements and design principles\n– Classroom discussion (verbal question and answer, group discussions) on basic art elements and design principles by referring to various age-appropriate artworks\n– A quiz/ online quiz, etc.\n– Create a 2D/3D artwork focusing on drawing and/or colour media, and design principles – in one lesson\n– Worksheets",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T2-02-01",
+   "en": "Create in 2D, e.g. (but not limited to) still life artwork: Local interpretation\n– Art elements: Shape, line, tone, texture\n– Design principles: Contrast, proportion, emphasis\nSimple etching techniques: Etching, drawing, scratching\nThe focus should be more on drawing and not on etching and scratching as not all schools have the resources.",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T2-02-02",
+   "en": "Create in 2D, e.g. (but not limited to) still life artwork: local interpretation\n– Art elements: Shape, line, tone, texture\n– Design principles: Contrast, proportion, emphasis\nSimple etching techniques: Etching, drawing, scratching\nThe focus should be more on drawing and not on etching and scratching as not all schools have the resources.",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T2-02-03",
+   "en": "Create in 2D, e.g. (but not limited to) still life artwork: Local interpretation\n– Art elements: Shape, line, tone, texture, complementary colour\n– Design principles: Contrast, proportion, emphasis\nPainting: Colour-mixing: Tonal range, shades, and tints\nThe focus should be more on colour-mixing using any media as not all schools have paint",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T2-02-04",
+   "en": "Create in 2D, e.g. (but not limited to) still life artwork: Local interpretation\n– Art elements: Shape, line, tone, texture, complementary colour (cont.)\n– Design principles: Contrast, proportion, emphasis (cont.) Painting: Colour-mixing: tonal range, shades, and tints.\nThe focus should be more on colour-mixing using any media as not all schools have paint",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T2-02-05",
+   "en": "Create in 2D, e.g. (but not limited to) still life artwork: Local interpretation\n– Art elements: Shape, line, tone, texture, complementary colour (cont.)\n– Design principles: Contrast, proportion, emphasis (cont.) Painting: Colour-mixing: tonal range, shades, and tints\nThe focus should be more on colour-mixing using any media as not all schools have paint",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T2-02-06",
+   "en": "Create in 2D, e.g. (but not limited to) still life artwork: Local interpretation\n– Art elements: Shape, line, tone, texture, complementary colour (cont.)\n– Design principles: Contrast, proportion, emphasis (cont.) Painting: Colour-mixing: tonal range, shades, and tints\nThe focus should be more on colour-mixing using any media as not all schools have paint",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T2-02-07",
+   "en": "Create in 2D, e.g. (but not limited to) still life artwork: Local interpretation\n– Art elements: Consolidate the elements used\n– Design principles: Unity\nPainting: Colour-mixing: Tonal range, shades, and tints\nThe focus should be more on colour-mixing using any media as not all schools have paint",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T2-02-08",
+   "en": "Create in 2D, e.g. (but not limited to) still life artwork: Local interpretation\n– Finalise artwork for formal assessment",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T2-02-09",
+   "en": "Visual literacy\n– Description of artworks: Art elements: line, tone, texture, shape, colour; Design principles: Use in description of artworks – balance, proportion, harmony, emphasis, contrast\n– Interpret, analyse, and recognise symbolic language with reference to still life; Express, identify/name, question, reflect through looking, talking, listening, and writing, e.g. still life.",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T2-02-10",
+   "en": "Visual literacy\n– Express, identify/name, question and reflect through looking, talking, listening, and writing about the visual world",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T2-02-11",
+   "en": "Visual literacy\n– Identifying art elements and design principles in examples of local craft\n– Research: Investigation of local crafter/artist/artwork/style using various sources: Books, libraries, internet, etc.; Formal written response or class presentation (can be group work)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T2-03-01",
+   "en": "Create in 2D, e.g. (but not limited to) still life artwork: Local interpretation\n– Complete and exhibit artwork for formative assessment\nPractical test: Individual 2D artwork: e.g. still life\n25 marks\nWritten test:\n– Terminology\n– Art elements\n– Design principles\n– Symbolic language in art\n– Local crafter/ artist/artwork/style\n– Reflection\n25 marks\nCognitive levels:\nLower order: 30%\nMiddle order: 40%\nHigher order: 30%",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T3-01-01",
+   "en": "Do reflection & recap of previous term’s concepts/ skills: Including any of the following activities:\n– Practical art activities (exercises) exploring different art elements and design principles\n– Classroom discussion (verbal question and answer, group discussions) on basic art elements and design principles by referring to various age-appropriate artworks\n– A quiz, etc.\n– Create a 2D/3D artwork focusing on drawing and/or colour media, and design principles – in one lesson\n– Worksheets",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T3-02-01",
+   "en": "Create in 3D: E.g. buildings or craftwork (or similar themes)\n– Art elements: shape, line, tone, texture, shape, colour\n– Design principles: Proportion, emphasis, contrast (construction and modelling techniques)\n– Craftsmanship – pasting, cutting, wrapping, tying, stitching using a variety of materials",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T3-02-02",
+   "en": "Create in 3D: E.g. buildings or craftwork (or similar themes)\n– Art elements: Shape, line, tone, texture, shape, colour\n– Design principles: Proportion, emphasis, contrast (construction and modelling techniques)\n– Craftsmanship – pasting, cutting, wrapping, tying, stitching using a variety of materials",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T3-02-03",
+   "en": "Create in 3D: E.g. buildings or craftwork (or similar themes)\n– Art elements: shape, line, tone, texture, shape, colour.\n– Design principles: proportion, emphasis, contrast (construction and modelling techniques).\n– Craftsmanship – pasting, cutting, wrapping, tying, stitching using a variety of materials.\n– Patternmaking as surface decoration; repeat pattern.",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T3-02-04",
+   "en": "Create in 3D: E.g. buildings or craftwork (or similar themes)\n– Art elements: Shape, line, tone, texture, shape, colour\n– Design principles: Proportion, emphasis, contrast (construction and modelling techniques)\n– Craftsmanship – pasting, cutting, wrapping, tying, stitching using a variety of materials\n– Patternmaking as surface decoration, repeat pattern",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T3-02-05",
+   "en": "Create in 3D: E.g. buildings or craftwork (or similar themes)\n– Art elements: Shape, line, tone, texture, shape, colour\n– Design principles: Proportion, emphasis, contrast (construction and modelling techniques)\n– Craftsmanship – pasting, cutting, wrapping, tying, stitching using a variety of materials\n– Patternmaking as surface decoration, repeat pattern",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T3-03-01",
+   "en": "Create in 2D, e.g. paper-cut collage of buildings as heritage or other identifiable real objects\n– Art elements: Shape, geometric and organic, line, tone, texture (colour to include monochromatic)\n– Design principles: Balance, contrast, harmony, proportion\n– Patternmaking: in collages, designs (exploration of various repeat methods)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T3-03-02",
+   "en": "Create in 2D, e.g. paper-cut collage of buildings as heritage or other identifiable real objects\n– Art elements: Shape, geometric and organic, line, tone, texture (colour to include monochromatic)\n– Design principles: Balance, contrast, harmony, proportion\n– Patternmaking: in collages, designs (exploration of various repeat methods)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T3-03-03",
+   "en": "Create in 2D, e.g. paper-cut collage of buildings as heritage or other identifiable real objects\n– Art elements: Shape, geometric and organic, line, tone, texture (colour to include monochromatic)\n– Design principles: Balance, contrast, harmony, proportion\n– Patternmaking: in collages, designs (exploration of various repeat methods)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T3-03-04",
+   "en": "Create in 2D, e.g. paper-cut collage of buildings as heritage or other identifiable real objects\n– Complete and exhibit artwork for formative assessment",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T3-04-01",
+   "en": "The role of the artist in society: Role of artist as contributor to society\nArt elements and design principles: Use in the description of artworks (e.g. buildings / craftwork)\nEmphasis on learners’ personal expression and interpretation of architecture/craftwork\nSocial development: Similarities and differences, respect and understanding of self and community\nThe arts as heritage\nValues development: Respect for the opinions of others, investigate and understand the contribution of the arts to heritage,\nCommunication skills: Express, identify/name, question and reflect: Looking, talking, listening, and writing about buildings/craftwork",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T4-01-01",
+   "en": "Do reflection & recap of previous term’s concepts/ skills: including any of the following activities:\n– Practical art activities (exercises) exploring different art elements and design principles\n– Classroom discussion (verbal question and answer, group discussions) on basic art elements and design principles by referring to various age-appropriate artworks\n– A quiz, etc.\n– Create a 2D/3D artwork focusing on drawing and/or colour media, and design principles – in one lesson\n– worksheets",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T4-02-01",
+   "en": "Create in 2D\nDrawing: Life drawing on large scale in line only, e.g. model draped in shawl/sheet/ blanket or a model in motion\n– Art elements: Shape, line, tone, texture, shape, colour\n– Design principles: Contrast, proportion, balance, emphasis, direction",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T4-02-02",
+   "en": "Create in 2D\nDrawing: Life drawing on large scale in line only, e.g. model draped in shawl/sheet/ blanket or a model in motion\n– Art elements: Shape, line, tone, texture, shape, colour\n– Design principles: Contrast, proportion, balance, emphasis, direction",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T4-02-03",
+   "en": "Create in 2D\nDrawing: Life drawing on large scale in line only, e.g. model draped in shawl / sheet / blanket or a model in motion\n– Art elements: Shape, line, tone, texture, shape, colour\n– Design Principles: Contrast, proportion, balance, emphasis, direction.",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T4-03-01",
+   "en": "Create in 3D:\nMetamorphosis of a common recyclable object, e.g. to create a Marquette of the figure drawing done in previous weeks\n– Design: Experiment with art elements and design principles\n– Spatial awareness: Work with shapes in the construction process\n– Craft skills: Good craftsmanship, unfamiliar and familiar techniques (pasting, cutting, modelling, wrapping, tying, stitching, joining, scoring and other)\n– Concern for the environment: Use of recyclable materials",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T4-03-02",
+   "en": "Create in 3D:\nMetamorphosis of a common recyclable object, e.g. to create a Marquette of the figure drawing done previously\n– Design: Experiment with art elements and design principles\n– Spatial awareness: Work with shapes in the construction process\n– Craft skills: Good craftsmanship, unfamiliar and familiar techniques (pasting, cutting, modelling, wrapping, tying, stitching, joining, scoring and other)\n– Concern for the environment: Use of recyclable materials",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T4-03-03",
+   "en": "Create in 3D:\nMetamorphosis of a common recyclable object, e.g. to create a Marquette of the figure drawing done previously\n– Design: Experiment with art elements and design principles.\n– Spatial awareness: Work with shapes in the construction process\n– Craft skills: Good craftsmanship, unfamiliar and familiar techniques (pasting, cutting, modelling, wrapping, tying, stitching, joining, scoring and other)\n– Concern for the environment: Use of recyclable materials",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T4-03-04",
+   "en": "Create in 2D, e.g. paper-cut collage of buildings as heritage or other identifiable real objects\n– Continue as in previous weeks and finalise artwork for formal assessment\n– Design: Experiment with art elements and design principles\n– Spatial awareness: Work with shapes in the construction process\n– Craft skills: Good craftsmanship, unfamiliar and familiar techniques (pasting, cutting, modelling, wrapping, tying, stitching, joining, scoring and other)\n– Concern for the environment: Use of recyclable materials",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T4-04-01",
+   "en": "Create in 3D, e.g. still-life artwork: local Interpretation (but not limited to)\n– Complete and exhibit artwork for formative assessment Practical exam: Individual\n2D artwork: E.g. life drawing\n3D artwork: E.g. metamorphosis of a common recyclable object\n25 marks",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "CAVISUAL-G7-T4-04-02",
+   "en": "Written test:\n– Terminology\n– Art elements\n– Design principles\n– Symbolic language in art\n– Role of the artist in society\n– Visual literacy\n– Reflection\n25 marks Cognitive levels:\nLower order: 30%\nMiddle order: 40%\nHigher order: 30%",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Visual Arts) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  }
+ ]
+}

@@ -1,0 +1,325 @@
+{
+ "key": "grade7_lo",
+ "title": "Grade 7 Life Orientation",
+ "source": {
+  "language": "af",
+  "curriculumVersion": "2026 ATP",
+  "documentName": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Lewensoriëntering, Senior fase, Graad 7-9",
+  "documentVersion": "KABV 2011",
+  "documentYear": 2011,
+  "documentFile": "docs/sources/KABV_SF_Lewensorientering_Gr7-9_2011.pdf",
+  "documentUrl": "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSSenior.aspx (Nonlanguages in Afrikaans: Lewensoriëntering)"
+ },
+ "subject": {
+  "code": "LO",
+  "en": "Life Orientation",
+  "af": "Lewensoriëntering",
+  "page": "cover"
+ },
+ "topics": [
+  {
+   "code": "LO-G7-T1-01",
+   "en": "Development of the self in society",
+   "af": "Selfontwikkeling in die samelewing",
+   "page": "7"
+  },
+  {
+   "code": "LO-G7-T1-02",
+   "en": "World of work",
+   "af": "Wêreld van werk",
+   "page": "7"
+  },
+  {
+   "code": "LO-G7-T1-03",
+   "en": "Physical Education",
+   "af": "Liggaamsopvoeding",
+   "page": "7",
+   "note": "The KABV list of topics (page 7) says 'Liggaamsopvoeding'; elsewhere it also prints 'Liggaamlike Opvoeding'. The topic list is given."
+  },
+  {
+   "code": "LO-G7-T2-01",
+   "en": "Constitutional rights and responsibilities",
+   "af": "Grondwetlike regte en verantwoordelikhede",
+   "page": "7"
+  },
+  {
+   "code": "LO-G7-T2-02",
+   "en": "World of work",
+   "af": "Wêreld van werk",
+   "page": "7"
+  },
+  {
+   "code": "LO-G7-T2-03",
+   "en": "Formal assessment",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "LO-G7-T2-04",
+   "en": "Physical Education",
+   "af": "Liggaamsopvoeding",
+   "page": "7",
+   "note": "The KABV list of topics (page 7) says 'Liggaamsopvoeding'; elsewhere it also prints 'Liggaamlike Opvoeding'. The topic list is given."
+  },
+  {
+   "code": "LO-G7-T3-01",
+   "en": "Health and social and environmental responsibility",
+   "af": "Gesondheids-, sosiale en omgewingsverantwoordelikheid",
+   "page": "7",
+   "note": "The ATP writes 'Health and social and environmental responsibility'; CAPS writes 'Health, social and environmental responsibility'."
+  },
+  {
+   "code": "LO-G7-T3-02",
+   "en": "World of work",
+   "af": "Wêreld van werk",
+   "page": "7"
+  },
+  {
+   "code": "LO-G7-T3-03",
+   "en": "Physical Education",
+   "af": "Liggaamsopvoeding",
+   "page": "7",
+   "note": "The KABV list of topics (page 7) says 'Liggaamsopvoeding'; elsewhere it also prints 'Liggaamlike Opvoeding'. The topic list is given."
+  },
+  {
+   "code": "LO-G7-T4-01",
+   "en": "Development of the self in society",
+   "af": "Selfontwikkeling in die samelewing",
+   "page": "7"
+  },
+  {
+   "code": "LO-G7-T4-02",
+   "en": "Health and social and environmental responsibility",
+   "af": "Gesondheids-, sosiale en omgewingsverantwoordelikheid",
+   "page": "7",
+   "note": "The ATP writes 'Health and social and environmental responsibility'; CAPS writes 'Health, social and environmental responsibility'."
+  },
+  {
+   "code": "LO-G7-T4-03",
+   "en": "Constitutional rights and responsibilities",
+   "af": "Grondwetlike regte en verantwoordelikhede",
+   "page": "7"
+  },
+  {
+   "code": "LO-G7-T4-04",
+   "en": "Formal assessment",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "LO-G7-T4-05",
+   "en": "Physical Education",
+   "af": "Liggaamsopvoeding",
+   "page": "7",
+   "note": "The KABV list of topics (page 7) says 'Liggaamsopvoeding'; elsewhere it also prints 'Liggaamlike Opvoeding'. The topic list is given."
+  }
+ ],
+ "objectives": [
+  {
+   "code": "LO-G7-T1-01-01",
+   "en": "Basic hygiene principles\nConcept: Self-image\n– Identify and reflect on positive personal qualities: Relationship with self, family and friends\n– Strategies to enhance self-image through positive actions: Respect for self\n– Personal interests, abilities and potential\n– Strategies to enhance others’ self-image through positive actions: Respect for others and respect for diversity",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T1-01-02",
+   "en": "– Changes in boys and girls: Puberty and gender constructs\n– Physical and emotional changes\n– Understanding the changes and how these impact relationships\n– Respect for own and others’ body changes and emotions\n– Appreciation and acceptance of the self and others",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T1-01-03",
+   "en": "– Peer pressure: Effects of peer pressure\n– How peer pressure may influence an individual:\n◦ Use of substances\n◦ Crime\n◦ Unhealthy sexual behaviour\n◦ Bullying\n◦ Rebellious behavior\n– Appropriate responses to pressure: Assertiveness and coping skills\n– Negotiation skills: Ability to disagree in constructive ways\n– Where to find help",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T1-02-01",
+   "en": "– Importance of reading and studying: Reading for enjoyment and reading with understanding\n– Skills to develop memory: Ability to recall",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T1-03-01",
+   "en": "– Participation in a fitness programme\n– Safety issues relating to fitness activities",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T1-03-02",
+   "en": "– Participation in a fitness programme\n– Participation and movement performance in a fitness programme",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T1-03-03",
+   "en": "Participation in a fitness programme",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T1-03-04",
+   "en": "– Participation in a fitness programme\n– Participation and movement performance in a fitness programme",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T2-01-01",
+   "en": "Basic hygiene principles\n– Human rights as stipulated in the South African Constitution:\n◦ Application of human rights\n◦ Application of responsibilities in relation to human rights\n– Fair play in a variety of athletic and sport activities: Role of values, trust and respect for difference",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T2-01-02",
+   "en": "– Dealing with abuse in different contexts: Between adults and children and between peers\n– Identify threatening and risky situations\n– Effects of abuse on personal and social health and relationships\n– Importance of communication to promote healthy and non-violent relationships\n– How to protect oneself from threatening and risky situations\n– Places of protection and safety for victims of abuse: Where to find help",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T2-02-01",
+   "en": "Career fields:\n– Qualities relating to each field: Interests and abilities\n– School subjects related to each career field\n– Work environment and activities in each career field\n– Opportunities within each career field\n– Challenges within each career field\n– Level of schooling: Requirements for each career field\n– Duration of study for each career field\n– Services and sources for career fields and study information",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T2-03-01",
+   "en": "– The form of assessment at the end of Term 2 will be a controlled test and Physical Education task (PET) based on Term 1 and Term 2’s work\n– Notes and guidelines for the controlled test are as follows:",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T2-03-02",
+   "en": "All questions are compulsory\nA source or case study may be used to contextualise the questions\nThe questions should be a combination of three or more types of questions: List, what, why, multiple choice, matching columns and missing words\nQuestions will test understanding and factual knowledge\nResponses should be short and direct and range from one word to a phrase or a full sentence",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T2-03-03",
+   "en": "All questions are compulsory\nQuestions may be short and open-ended, scenario-based, source-based or case study questions\nQuestions should be knowledge based, i.e. include information that learners have acquired from the Life Orientation class\nLearners should display, present and apply knowledge and skills gained. Learners will display an understanding of real-life issues affecting the youth and society at large and advise on possible solutions and demonstrate goal-setting and decision-making skills\nLearners should provide direct responses, full sentences in point form and extended writing in short paragraphs",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T2-03-04",
+   "en": "Three 10-mark questions will be set, of which learners will be expected to answer TWO\nQuestions will predominantly focus on the application of knowledge and skills\nLearners will solve problems, make decisions and give advice. They will provide few direct responses and extended writing ranging from descriptive paragraphs to short essays that state or examine an issue\nEach question will focus on the specific information or the integration of content\nA short text/diagram/data/graph/ cartoon can be provided as stimulus",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T2-04-01",
+   "en": "– Playing community or indigenous games that include the concept of invasion\n– Safety issues relating to participation in invasion games",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T2-04-02",
+   "en": "– Playing community or indigenous games that include the concept of invasion\n– Participation and movement performance in community or indigenous games that include the concept of invasion",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T2-04-03",
+   "en": "– Playing community or indigenous games that include the concept of invasion\n– Participation and movement performance in community or indigenous games that include the concept of invasion",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T3-01-01",
+   "en": "Basic hygiene principles\nSubstance abuse:\n– Types/forms of substance abuse\n– -Symptoms of substance abuse\n– Personal factors that contribute to substance abuse: Intrapersonal and interpersonal\n– Protective factors that reduce the likelihood of substance abuse\n– Prevention measures: Early detection",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T3-01-02",
+   "en": "Concept: Environmental health:\n– Local environmental health problems\n– Community and individual projects and strategies to prevent and deal with environmental health problems\n– Problem-solving skills: An action plan to address an environmental health problem and formulate environmentally sound choices and actions",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T3-02-01",
+   "en": "– Simulation of career-related activities: Name of career, who is the employer\n– Dress code for the career\n– Tools or working equipment for the career\n– Activities related to work environment\n– Place or institution of employment\n– Personality characteristics\n– Requirements for this career: School subjects and level of schooling\n– Where to study and duration of study\n– Related careers\n– Value and importance of work in fulfilling personal needs and potential\nFORMAL ASSESSMENT\nProject\nPET",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T3-03-01",
+   "en": "– Performing a sequence of physical activities including rotation, balance, elevation and rhythmic movements\n– Safety issues relating to movement activities",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T3-03-02",
+   "en": "– Performing a sequence of physical activities including rotation, balance, elevation and rhythmic movements\n– Participation and movement performance of a sequence of physical activities including rotation, balance, elevation and rhythmic movements",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T3-03-03",
+   "en": "– Performing a sequence of physical activities including rotation, balance, elevation and rhythmic movements\n– Participation and movement performance of a sequence of physical activities including rotation, balance, elevation and rhythmic movements",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T4-01-01",
+   "en": "Basic hygiene principles\nConcepts: Personal diet and nutrition\n– Factors that influence choice of personal diet:\n◦ Ecological factors\n◦ Social factors\n◦ Economic factors\n◦ Cultural factors\n◦ Political factors\n– Ways to improve nutritional value of own personal diet: A plan for healthy eating habits",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T4-02-01",
+   "en": "– Common diseases:\n◦ Tuberculosis\n◦ Diabetes\n◦ Epilepsy\n◦ Obesity\n◦ Anorexia\n◦ HIV and AIDS\n◦ COVID-19\n– Causes of diseases: Social, economic and environmental factors including use of alcohol and tobacco, poor eating habits and physical inactivity\n– Treatment options, care and support\n– Resources on health information and health services\n– Strategies for living with tuberculosis, diabetes, epilepsy, HIV and AIDS and COVID-19\n– Dealing with grief, trauma, loss and crises",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T4-03-01",
+   "en": "Role of oral traditions and scriptures in major religions in South Africa:\n– Judaism\n– Christianity\n– Islam\n– Hinduism\n– Buddhism\n– Baháʼí faith\n– African religion",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T4-04-01",
+   "en": "– The form of assessment at the end of Term 2 will be a controlled test and Physical Education task (PET) based on Term 1 and Term 2’s work\n– Notes and guidelines for the controlled test are as follows:",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T4-04-02",
+   "en": "All questions are compulsory\nA source or case study may be used to contextualise the questions\nThe questions should be a combination of three or more types of questions: List, what, why, multiple choice, matching columns and missing words\nQuestions will test understanding and factual knowledge\nResponses should be short and direct and range from one word to a phrase or a full sentence",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T4-04-03",
+   "en": "All questions are compulsory\nQuestions may be short and open-ended, scenario-based, source-based or case study questions\nQuestions should be knowledge based, i.e. include information that learners have acquired from the Life Orientation class\nLearners should display, present and apply knowledge and skills gained. Learners will display an understanding of real-life issues affecting the youth and society at large and advise on possible solutions and demonstrate goal-setting and decision-making skills\nLearners should provide direct responses, full sentences in point form and extended writing in short paragraphs",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T4-04-04",
+   "en": "Three 10-mark questions will be set, of which learners will be expected to answer TWO\nQuestions will predominantly focus on the application of knowledge and skills\nLearners will solve problems, make decisions and give advice. They will provide few direct responses and extended writing ranging from descriptive paragraphs to short essays that state or examine an issue\nEach question will focus on the specific information or the integration of content\nA short text/diagram/data/graph/ cartoon can be provided as stimulus",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T4-05-01",
+   "en": "– Participation in an outdoor recreational programme\n– Safety issues relating to outdoor recreational activities",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T4-05-02",
+   "en": "– Participation in an outdoor recreational programme\n– Participation and movement performance in an outdoor recreational programme",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  },
+  {
+   "code": "LO-G7-T4-05-03",
+   "en": "– Participation in an outdoor recreational programme\n– Participation and movement performance in an outdoor recreational programme",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Grade 7 Life Orientation topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+  }
+ ]
+}
