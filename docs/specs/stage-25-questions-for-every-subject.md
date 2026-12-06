@@ -681,3 +681,39 @@ Classroom only: listening and speaking, and writing whole texts (as in 28a).
    vocabulary in context for a sample topic (endangered animals).
 4. **Borrowed words.** The question says "indaba" comes from isiZulu; it is also used in
    isiXhosa.
+
+## 20. 28e as built: English First Additional Language Grade 4, Terms 1-4
+
+Built the same way as the Home Language files (sections 16-19), but in simpler English: short
+sentences, everyday words and short passages, because English is the child's second language.
+
+**What was written.** 104 questions on 33 objectives, and 16 passages written for the app: a
+class-pet table, a novelette extract, two short stories, a recipe, a poster, a poem about rain,
+a weather chart, a dialogue at a shop, road-safety instructions, a myth, research notes on
+poems, a poem about a cat, an advertisement, a short play and a newspaper article.
+
+| Strand                              | Objectives | Questions | Classroom only |
+| ----------------------------------- | ---------- | --------- | -------------- |
+| Listening and speaking              | 17         | 0         | 17             |
+| Reading and viewing                 | 17         | 49        | 1              |
+| Writing and presenting              | 17         | 0         | 17             |
+| Language structures and conventions | 17         | 55        | 0              |
+
+Classroom only: listening and speaking, writing whole texts (as in 28a), and Term 3 reading
+objective 02-03 (creative writing project: the rubric and writing frame).
+
+**For the founder to decide:**
+
+1. **Hints and explanations are in English.** Since Stage 27c a language subject is practised
+   in its own language only, so a child whose home language is Afrikaans sees the English FAL
+   hints and "why" explanations in English too. That is good practice for a second language,
+   but a struggling child may not understand the help. An Afrikaans hint next to the English
+   one is possible later; it needs your decision (and a teacher's view). This is open question
+   64 in `docs/open-questions.md`.
+
+**For a teacher to check:**
+
+1. **Level of English.** The passages and questions were kept short and simple. A FAL teacher
+   should say whether they suit Grade 4 FAL learners.
+2. **The Sun and Moon myth (Term 3)** retells, in new words, a story told in West Africa; a
+   teacher may prefer a South African myth.
