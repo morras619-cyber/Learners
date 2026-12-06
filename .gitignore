@@ -46,3 +46,6 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /src/generated/
+
+# Official Afrikaans CAPS (KABV) PDFs: kept locally for transcription, never committed (Stage 27).
+docs/sources/KABV_*.pdf
