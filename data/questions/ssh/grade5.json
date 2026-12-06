@@ -1,0 +1,2241 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "SSH",
+  "grade": 5,
+  "note": "Grade 5 Social Sciences (History), Terms 1-4: 3 or more questions per objective (Stage 29b). Written by Claude from the objectives' own words; Afrikaans uses the KABV Sosiale Wetenskappe terms. Draft, not teacher-reviewed.",
+  "mixUps": {
+    "EGYPT_ROLE_MIXED": {
+      "en": "Mixes up the parts of ancient Egyptian society (pharaoh, priests, scribes, farmers).",
+      "af": "Verwar die dele van die antieke Egiptiese samelewing (farao, priesters, skrywers, boere)."
+    },
+    "HERDER_FARMER_MIXED": {
+      "en": "Mixes up herders, who kept animals, and the first farmers, who also grew crops and worked iron.",
+      "af": "Verwar herders, wat diere aangehou het, en die eerste landbouers, wat ook gewasse verbou en yster bewerk het."
+    },
+    "HERITAGE_TYPE_MIXED": {
+      "en": "Mixes up kinds of heritage (places, objects, people, names, art, nature).",
+      "af": "Verwar soorte erfenis (plekke, voorwerpe, mense, name, kuns, natuur)."
+    },
+    "HUNTER_HERDER_MIXED": {
+      "en": "Mixes up hunter-gatherers (the San) and herders (the Khoikhoi).",
+      "af": "Verwar jagter-versamelaars (die San) en herders (die Khoikhoi)."
+    },
+    "SOURCE_TYPE_MIXED": {
+      "en": "Mixes up kinds of sources (stories, objects, rock paintings, books).",
+      "af": "Verwar soorte bronne (stories, voorwerpe, rotstekeninge, boeke)."
+    },
+    "STATIC_SOCIETY": {
+      "en": "Thinks societies long ago never changed or were less clever than people today.",
+      "af": "Dink samelewings van lank gelede het nooit verander nie of was minder slim as mense vandag."
+    },
+    "TOMB_FACT_MIXED": {
+      "en": "Mixes up who found Tutankhamun's tomb, when, or what was in it.",
+      "af": "Verwar wie Tutankhamen se graf gevind het, wanneer, of wat daarin was."
+    }
+  },
+  "questions": [
+    {
+      "id": "SSH-G5-T1-01-02-Q1",
+      "objective": "SSH-G5-T1-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the sources that tell us about the San long ago.",
+        "options": {
+          "a": "stories",
+          "b": "objects such as stone tools",
+          "c": "rock paintings",
+          "d": "television news"
+        },
+        "hint": "Which one is from today?",
+        "why": "Stories, objects and rock paintings tell us about the San long ago. TV news is about today."
+      },
+      "af": {
+        "prompt": "Kies AL die bronne wat ons van die San lank gelede vertel.",
+        "options": {
+          "a": "stories",
+          "b": "voorwerpe soos klipgereedskap",
+          "c": "rotstekeninge",
+          "d": "televisienuus"
+        },
+        "hint": "Watter een is van vandag?",
+        "why": "Stories, voorwerpe en rotstekeninge vertel ons van die San lank gelede. TV-nuus gaan oor vandag."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G5-T1-01-02-Q2",
+      "objective": "SSH-G5-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Archaeologists find stone arrowheads in a cave. What kind of source is this?",
+        "options": {
+          "a": "an object",
+          "b": "a story",
+          "c": "a book",
+          "d": "a rock painting"
+        },
+        "hint": "You can hold it.",
+        "why": "Arrowheads are objects people made and used long ago."
+      },
+      "af": {
+        "prompt": "Argeoloë vind klip-pylpunte in 'n grot. Watter soort bron is dit?",
+        "options": {
+          "a": "'n voorwerp",
+          "b": "'n storie",
+          "c": "'n boek",
+          "d": "'n rotstekening"
+        },
+        "hint": "Jy kan dit vashou.",
+        "why": "Pylpunte is voorwerpe wat mense lank gelede gemaak en gebruik het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOURCE_TYPE_MIXED",
+        "c": "SOURCE_TYPE_MIXED",
+        "d": "SOURCE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T1-01-02-Q3",
+      "objective": "SSH-G5-T1-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Rock paintings show us some of the animals and activities that were important to the San.",
+        "hint": "What did the San paint?",
+        "why": "True: rock paintings show animals such as the eland, and people hunting and dancing."
+      },
+      "af": {
+        "prompt": "Rotstekeninge wys ons van die diere en aktiwiteite wat vir die San belangrik was.",
+        "hint": "Wat het die San geverf?",
+        "why": "Waar: rotstekeninge wys diere soos die eland, en mense wat jag en dans."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T1-01-03-Q1",
+      "objective": "SSH-G5-T1-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is ethnography?",
+        "options": {
+          "a": "learning about a group by observing how living people in it live",
+          "b": "digging up old bones",
+          "c": "reading old maps",
+          "d": "painting on rocks"
+        },
+        "hint": "It is about living societies today.",
+        "why": "Ethnography means studying a society by watching and talking to the people who live in it."
+      },
+      "af": {
+        "prompt": "Wat is etnografie?",
+        "options": {
+          "a": "om oor 'n groep te leer deur waar te neem hoe lewende mense daarin leef",
+          "b": "om ou bene op te grawe",
+          "c": "om ou kaarte te lees",
+          "d": "om op rotse te verf"
+        },
+        "hint": "Dit gaan oor lewende samelewings vandag.",
+        "why": "Etnografie beteken om 'n samelewing te bestudeer deur die mense wat daarin leef dop te hou en met hulle te praat."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOURCE_TYPE_MIXED",
+        "d": "SOURCE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T1-01-03-Q2",
+      "objective": "SSH-G5-T1-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Books written by people who visited the San long ago are one source of information about them.",
+        "hint": "Books are written sources.",
+        "why": "True: books and notes by visitors and researchers are a written source about the San."
+      },
+      "af": {
+        "prompt": "Boeke wat geskryf is deur mense wat die San lank gelede besoek het, is een bron van inligting oor hulle.",
+        "hint": "Boeke is geskrewe bronne.",
+        "why": "Waar: boeke en notas van besoekers en navorsers is 'n geskrewe bron oor die San."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T1-01-03-Q3",
+      "objective": "SSH-G5-T1-01-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each source to how we use it.",
+        "options": {
+          "a": "a book",
+          "b": "a living society",
+          "c": "a stone tool"
+        },
+        "targets": {
+          "1": "we study the object",
+          "2": "we read it",
+          "3": "we observe it"
+        },
+        "hint": "Read, observe or study?",
+        "why": "We read books, observe living societies, and study objects."
+      },
+      "af": {
+        "prompt": "Pas elke bron by hoe ons dit gebruik.",
+        "options": {
+          "a": "'n boek",
+          "b": "'n lewende samelewing",
+          "c": "'n klipwerktuig"
+        },
+        "targets": {
+          "1": "ons bestudeer die voorwerp",
+          "2": "ons lees dit",
+          "3": "ons neem dit waar"
+        },
+        "hint": "Lees, waarneem of bestudeer?",
+        "why": "Ons lees boeke, neem lewende samelewings waar, en bestudeer voorwerpe."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSH-G5-T1-01-04-Q1",
+      "objective": "SSH-G5-T1-01-04",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why did the San move from place to place during the year?",
+        "options": {
+          "a": "To be where wild food and water were available in each season",
+          "b": "Because they had no knowledge of the land",
+          "c": "To look after their cattle"
+        },
+        "hint": "They knew the land very well.",
+        "why": "The San knew when plants and animals were available in each season and moved to be there."
+      },
+      "af": {
+        "prompt": "Waarom het die San gedurende die jaar van plek tot plek getrek?",
+        "options": {
+          "a": "Om te wees waar wilde voedsel en water in elke seisoen beskikbaar was",
+          "b": "Omdat hulle geen kennis van die land gehad het nie",
+          "c": "Om na hul beeste te kyk"
+        },
+        "hint": "Hulle het die land baie goed geken.",
+        "why": "Die San het geweet wanneer plante en diere in elke seisoen beskikbaar was en het getrek om daar te wees."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "STATIC_SOCIETY",
+        "c": "HUNTER_HERDER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T1-01-04-Q2",
+      "objective": "SSH-G5-T1-01-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the ways the San got food.",
+        "options": {
+          "a": "hunting wild animals",
+          "b": "gathering plants, roots and berries",
+          "c": "collecting honey and eggs",
+          "d": "buying it in shops"
+        },
+        "hint": "They were hunter-gatherers.",
+        "why": "The San hunted and gathered food from the environment. There were no shops."
+      },
+      "af": {
+        "prompt": "Kies AL die maniere waarop die San voedsel gekry het.",
+        "options": {
+          "a": "jag op wilde diere",
+          "b": "plante, wortels en bessies versamel",
+          "c": "heuning en eiers versamel",
+          "d": "dit in winkels koop"
+        },
+        "hint": "Hulle was jagter-versamelaars.",
+        "why": "Die San het gejag en voedsel uit die omgewing versamel. Daar was geen winkels nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G5-T1-01-04-Q3",
+      "objective": "SSH-G5-T1-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "The San had a deep knowledge of plants and animals in their environment.",
+        "hint": "How did they survive?",
+        "why": "True: they knew which plants could be eaten or used as medicine and how animals behaved."
+      },
+      "af": {
+        "prompt": "Die San het 'n grondige kennis van plante en diere in hul omgewing gehad.",
+        "hint": "Hoe het hulle oorleef?",
+        "why": "Waar: hulle het geweet watter plante geëet of as medisyne gebruik kon word en hoe diere optree."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T1-01-05-Q1",
+      "objective": "SSH-G5-T1-01-05",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "How did the bow and arrow help the San?",
+        "options": {
+          "a": "They could hunt animals from further away, more safely",
+          "b": "It helped them grow crops",
+          "c": "It was used to herd cattle"
+        },
+        "hint": "Think about hunting big animals.",
+        "why": "With a bow and arrow, hunters could shoot from a distance, which was safer and more effective."
+      },
+      "af": {
+        "prompt": "Hoe het die pyl en boog die San gehelp?",
+        "options": {
+          "a": "Hulle kon diere van verder af, meer veilig, jag",
+          "b": "Dit het hulle gehelp om gewasse te verbou",
+          "c": "Dit is gebruik om beeste op te pas"
+        },
+        "hint": "Dink aan die jag van groot diere.",
+        "why": "Met 'n pyl en boog kon jagters van 'n afstand af skiet, wat veiliger en meer doeltreffend was."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HERDER_FARMER_MIXED",
+        "c": "HUNTER_HERDER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T1-01-05-Q2",
+      "objective": "SSH-G5-T1-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "San hunters put poison on the tips of their arrows.",
+        "hint": "A small arrow had to stop a big animal.",
+        "why": "True: the poison slowly weakened the animal, and the hunters followed its tracks."
+      },
+      "af": {
+        "prompt": "San-jagters het gif op die punte van hul pyle gesit.",
+        "hint": "'n Klein pyl moes 'n groot dier stop.",
+        "why": "Waar: die gif het die dier stadig verswak, en die jagters het sy spore gevolg."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T1-01-05-Q3",
+      "objective": "SSH-G5-T1-01-05",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps of a San hunt in order.",
+        "options": {
+          "a": "Follow the animal until it falls",
+          "b": "Find the animal's tracks",
+          "c": "Creep close quietly",
+          "d": "Shoot a poisoned arrow"
+        },
+        "hint": "Tracking comes first.",
+        "why": "Hunters tracked the animal, crept close, shot a poisoned arrow, and then followed it."
+      },
+      "af": {
+        "prompt": "Rangskik die stappe van 'n San-jag in volgorde.",
+        "options": {
+          "a": "Volg die dier totdat dit val",
+          "b": "Soek die dier se spore",
+          "c": "Sluip stil nader",
+          "d": "Skiet 'n gifpyl"
+        },
+        "hint": "Spoorsny kom eerste.",
+        "why": "Jagters het die dier se spoor gevolg, nader gesluip, 'n gifpyl geskiet, en dit dan gevolg."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSH-G5-T1-01-06-Q1",
+      "objective": "SSH-G5-T1-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A San hunter brought home an eland. What happened to the meat?",
+        "options": {
+          "a": "It was shared with everyone in the group",
+          "b": "The hunter kept it all",
+          "c": "It was sold at a market",
+          "d": "It was given to the chief only"
+        },
+        "hint": "Everything was meant to be shared equally.",
+        "why": "In San groups, everything was shared equally so that everyone had enough."
+      },
+      "af": {
+        "prompt": "'n San-jagter het 'n eland huis toe gebring. Wat het met die vleis gebeur?",
+        "options": {
+          "a": "Dit is met almal in die groep gedeel",
+          "b": "Die jagter het dit alles gehou",
+          "c": "Dit is by 'n mark verkoop",
+          "d": "Dit is net aan die opperhoof gegee"
+        },
+        "hint": "Alles was bedoel om gelykop verdeel te word.",
+        "why": "In San-groepe is alles gelykop verdeel sodat almal genoeg gehad het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "d": "HERDER_FARMER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T1-01-06-Q2",
+      "objective": "SSH-G5-T1-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "The eland was a very important animal in San beliefs.",
+        "hint": "It appears in many rock paintings.",
+        "why": "True: the eland was special to the San and is painted more than any other animal."
+      },
+      "af": {
+        "prompt": "Die eland was 'n baie belangrike dier in San-gelowe.",
+        "hint": "Dit verskyn in baie rotstekeninge.",
+        "why": "Waar: die eland was spesiaal vir die San en word meer as enige ander dier geverf."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T1-01-06-Q3",
+      "objective": "SSH-G5-T1-01-06",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why was sharing so important to San groups?",
+        "options": {
+          "a": "It helped everyone survive when food was hard to find",
+          "b": "They had too much food",
+          "c": "A king ordered them to"
+        },
+        "hint": "Not every hunt was successful.",
+        "why": "Sharing meant that nobody went hungry, even if their own hunt was unsuccessful."
+      },
+      "af": {
+        "prompt": "Waarom was deel so belangrik vir San-groepe?",
+        "options": {
+          "a": "Dit het almal gehelp oorleef wanneer voedsel moeilik was om te kry",
+          "b": "Hulle het te veel voedsel gehad",
+          "c": "'n Koning het hulle beveel"
+        },
+        "hint": "Nie elke jag was suksesvol nie.",
+        "why": "Deel het beteken dat niemand honger gaan nie, al was hul eie jag onsuksesvol."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "STATIC_SOCIETY",
+        "c": "HERDER_FARMER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T1-01-07-Q1",
+      "objective": "SSH-G5-T1-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What did the San use to make paint?",
+        "options": {
+          "a": "ground-up coloured rocks (ochre) mixed with things like fat or blood",
+          "b": "paint bought in tins",
+          "c": "plastic",
+          "d": "chalk from a school"
+        },
+        "hint": "They used what nature gave them.",
+        "why": "The San ground coloured rocks into powder and mixed it with fat, blood or plant juices."
+      },
+      "af": {
+        "prompt": "Wat het die San gebruik om verf te maak?",
+        "options": {
+          "a": "fyngemaalde gekleurde rotse (oker) gemeng met dinge soos vet of bloed",
+          "b": "verf wat in blikke gekoop is",
+          "c": "plastiek",
+          "d": "kryt van 'n skool"
+        },
+        "hint": "Hulle het gebruik wat die natuur hulle gegee het.",
+        "why": "Die San het gekleurde rotse fyngemaal en dit met vet, bloed of plantsappe gemeng."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G5-T1-01-07-Q2",
+      "objective": "SSH-G5-T1-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "The figures on South Africa's coat of arms come from the Linton rock art panel.",
+        "hint": "Look at the two people in the middle of the coat of arms.",
+        "why": "True: the two human figures on the coat of arms are based on San rock art from the Linton panel."
+      },
+      "af": {
+        "prompt": "Die figure op Suid-Afrika se landswapen kom van die Linton-rotskunspaneel.",
+        "hint": "Kyk na die twee mense in die middel van die landswapen.",
+        "why": "Waar: die twee mensfigure op die landswapen is gebaseer op San-rotskuns van die Linton-paneel."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T1-01-07-Q3",
+      "objective": "SSH-G5-T1-01-07",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the places where San rock art is found.",
+        "options": {
+          "a": "in rock shelters",
+          "b": "in caves",
+          "c": "on rocks in the Drakensberg",
+          "d": "in shopping malls"
+        },
+        "hint": "Where did the San live and shelter?",
+        "why": "Rock art is found in rock shelters, caves and on rocks, especially in the Drakensberg."
+      },
+      "af": {
+        "prompt": "Kies AL die plekke waar San-rotskuns gevind word.",
+        "options": {
+          "a": "in rotsskuilings",
+          "b": "in grotte",
+          "c": "op rotse in die Drakensberg",
+          "d": "in winkelsentrums"
+        },
+        "hint": "Waar het die San gewoon en skuiling gesoek?",
+        "why": "Rotskuns word in rotsskuilings, grotte en op rotse gevind, veral in die Drakensberg."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G5-T1-01-08-Q1",
+      "objective": "SSH-G5-T1-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How was the Khoikhoi way of life different from the San way of life?",
+        "options": {
+          "a": "The Khoikhoi kept herds of sheep and cattle",
+          "b": "The Khoikhoi only hunted",
+          "c": "The Khoikhoi lived in big cities",
+          "d": "The Khoikhoi never moved"
+        },
+        "hint": "They were herders.",
+        "why": "The Khoikhoi were herders who kept sheep and cattle. The San were hunter-gatherers."
+      },
+      "af": {
+        "prompt": "Hoe was die Khoikhoi se leefwyse anders as die San se leefwyse?",
+        "options": {
+          "a": "Die Khoikhoi het troppe skape en beeste aangehou",
+          "b": "Die Khoikhoi het net gejag",
+          "c": "Die Khoikhoi het in groot stede gewoon",
+          "d": "Die Khoikhoi het nooit getrek nie"
+        },
+        "hint": "Hulle was herders.",
+        "why": "Die Khoikhoi was herders wat skape en beeste aangehou het. Die San was jagter-versamelaars."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HUNTER_HERDER_MIXED",
+        "d": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G5-T1-01-08-Q2",
+      "objective": "SSH-G5-T1-01-08",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why did the Khoikhoi move from place to place?",
+        "options": {
+          "a": "To find fresh grazing and water for their animals",
+          "b": "To find shops",
+          "c": "To hunt for gold"
+        },
+        "hint": "Animals need grass and water.",
+        "why": "Herders moved with the seasons to find grass and water for their sheep and cattle."
+      },
+      "af": {
+        "prompt": "Waarom het die Khoikhoi van plek tot plek getrek?",
+        "options": {
+          "a": "Om vars weiding en water vir hul diere te kry",
+          "b": "Om winkels te kry",
+          "c": "Om na goud te soek"
+        },
+        "hint": "Diere het gras en water nodig.",
+        "why": "Herders het met die seisoene getrek om gras en water vir hul skape en beeste te kry."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "STATIC_SOCIETY",
+        "c": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G5-T1-01-08-Q3",
+      "objective": "SSH-G5-T1-01-08",
+      "format": "true_false",
+      "en": {
+        "prompt": "The San and the Khoikhoi shared the same landscape and sometimes traded with each other.",
+        "hint": "They lived in the same areas.",
+        "why": "True: they shared the land; some San worked for Khoikhoi herders, and they exchanged goods."
+      },
+      "af": {
+        "prompt": "Die San en die Khoikhoi het dieselfde landskap gedeel en soms met mekaar handel gedryf.",
+        "hint": "Hulle het in dieselfde gebiede gewoon.",
+        "why": "Waar: hulle het die land gedeel; sommige San het vir Khoikhoi-herders gewerk, en hulle het goedere uitgeruil."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T2-01-02-Q1",
+      "objective": "SSH-G5-T2-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "To the first farmers, who did the land belong to?",
+        "options": {
+          "a": "the whole community, and the chief gave people land to use",
+          "b": "one rich person who could sell it",
+          "c": "nobody could use the land",
+          "d": "the government in Pretoria"
+        },
+        "hint": "Land was not bought and sold.",
+        "why": "Land belonged to the community. The chief gave families land to live on and farm."
+      },
+      "af": {
+        "prompt": "Aan wie het die grond, vir die eerste landbouers, behoort?",
+        "options": {
+          "a": "die hele gemeenskap, en die opperhoof het mense grond gegee om te gebruik",
+          "b": "een ryk persoon wat dit kon verkoop",
+          "c": "niemand kon die grond gebruik nie",
+          "d": "die regering in Pretoria"
+        },
+        "hint": "Grond is nie gekoop en verkoop nie.",
+        "why": "Grond het aan die gemeenskap behoort. Die opperhoof het gesinne grond gegee om op te woon en te boer."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G5-T2-01-02-Q2",
+      "objective": "SSH-G5-T2-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "The first farmers bought and sold land the way people do today.",
+        "hint": "Who shared the land?",
+        "why": "False: land was shared by the community and given out by the chief, not bought and sold."
+      },
+      "af": {
+        "prompt": "Die eerste landbouers het grond gekoop en verkoop soos mense vandag doen.",
+        "hint": "Wie het die grond gedeel?",
+        "why": "Onwaar: grond is deur die gemeenskap gedeel en deur die opperhoof uitgegee, nie gekoop en verkoop nie."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "SSH-G5-T2-01-02-Q3",
+      "objective": "SSH-G5-T2-01-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why did the first farmers choose land carefully?",
+        "options": {
+          "a": "They needed good soil, water and grazing for crops and cattle",
+          "b": "They wanted to be near shopping centres",
+          "c": "They only hunted wild animals"
+        },
+        "hint": "Think about farming.",
+        "why": "Farmers needed fertile soil, water and grass, so they settled in places that had them."
+      },
+      "af": {
+        "prompt": "Waarom het die eerste landbouers grond versigtig gekies?",
+        "options": {
+          "a": "Hulle het goeie grond, water en weiding vir gewasse en beeste nodig gehad",
+          "b": "Hulle wou naby winkelsentrums wees",
+          "c": "Hulle het net wilde diere gejag"
+        },
+        "hint": "Dink aan boerdery.",
+        "why": "Boere het vrugbare grond, water en gras nodig gehad, dus het hulle hulle gevestig op plekke wat dit gehad het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "STATIC_SOCIETY",
+        "c": "HUNTER_HERDER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T2-01-03-Q1",
+      "objective": "SSH-G5-T2-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Some click sounds in Nguni languages, such as isiXhosa and isiZulu, came from Khoisan languages.",
+        "hint": "The people lived together and shared words.",
+        "why": "True: the clicks show how closely the farmers and the Khoisan lived together."
+      },
+      "af": {
+        "prompt": "Sommige klikklanke in Nguni-tale, soos isiXhosa en isiZulu, kom van die Khoisan-tale.",
+        "hint": "Die mense het saam gewoon en woorde gedeel.",
+        "why": "Waar: die klikke wys hoe nou die landbouers en die Khoisan saam gewoon het."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T2-01-03-Q2",
+      "objective": "SSH-G5-T2-01-03",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why was it important for a leader in an Iron Age society to accept strangers?",
+        "options": {
+          "a": "More followers made the leader and the chiefdom stronger",
+          "b": "Strangers paid money to enter",
+          "c": "Leaders did not want any followers"
+        },
+        "hint": "A leader's power came from people.",
+        "why": "A leader with more people was more powerful, so welcoming strangers and including them mattered."
+      },
+      "af": {
+        "prompt": "Waarom was dit vir 'n leier in 'n Ystertydperksamelewing belangrik om vreemdelinge te aanvaar?",
+        "options": {
+          "a": "Meer volgelinge het die leier en die opperhoofskap sterker gemaak",
+          "b": "Vreemdelinge het geld betaal om in te kom",
+          "c": "Leiers wou geen volgelinge hê nie"
+        },
+        "hint": "'n Leier se mag het van mense gekom.",
+        "why": "'n Leier met meer mense was magtiger, dus was dit belangrik om vreemdelinge te verwelkom en in te sluit."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "STATIC_SOCIETY",
+        "c": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G5-T2-01-03-Q3",
+      "objective": "SSH-G5-T2-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How did the first farmers and the Khoisan mostly get along?",
+        "options": {
+          "a": "They lived side by side, traded and some married each other",
+          "b": "They never met",
+          "c": "The farmers chased all the Khoisan away",
+          "d": "They spoke no languages"
+        },
+        "hint": "Think about the clicks in Nguni languages.",
+        "why": "The farmers and the Khoisan shared the land for a long time, traded, and some married each other."
+      },
+      "af": {
+        "prompt": "Hoe het die eerste landbouers en die Khoisan meestal met mekaar klaargekom?",
+        "options": {
+          "a": "Hulle het langs mekaar gewoon, handel gedryf en sommige het met mekaar getrou",
+          "b": "Hulle het nooit ontmoet nie",
+          "c": "Die landbouers het al die Khoisan weggejaag",
+          "d": "Hulle het geen tale gepraat nie"
+        },
+        "hint": "Dink aan die klikke in Nguni-tale.",
+        "why": "Die landbouers en die Khoisan het die land lank gedeel, handel gedryf, en sommige het met mekaar getrou."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G5-T2-01-04-Q1",
+      "objective": "SSH-G5-T2-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a homestead of the first farmers, what was usually in the centre?",
+        "options": {
+          "a": "the cattle kraal",
+          "b": "a shop",
+          "c": "a church",
+          "d": "a school"
+        },
+        "hint": "Cattle were very important.",
+        "why": "The cattle kraal was in the centre, with the houses in a circle around it."
+      },
+      "af": {
+        "prompt": "In 'n plaasopstal van die eerste landbouers, wat was gewoonlik in die middel?",
+        "options": {
+          "a": "die beeskraal",
+          "b": "'n winkel",
+          "c": "'n kerk",
+          "d": "'n skool"
+        },
+        "hint": "Beeste was baie belangrik.",
+        "why": "Die beeskraal was in die middel, met die huise in 'n kring daarom."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G5-T2-01-04-Q2",
+      "objective": "SSH-G5-T2-01-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the materials the first farmers used to build their homes.",
+        "options": {
+          "a": "poles",
+          "b": "mud",
+          "c": "grass for thatching",
+          "d": "bricks from a factory"
+        },
+        "hint": "They used what they found nearby.",
+        "why": "Homes were made of wooden poles, mud and grass thatch. There were no factories."
+      },
+      "af": {
+        "prompt": "Kies AL die materiale wat die eerste landbouers gebruik het om hul huise te bou.",
+        "options": {
+          "a": "pale",
+          "b": "modder",
+          "c": "gras vir dekwerk",
+          "d": "stene van 'n fabriek"
+        },
+        "hint": "Hulle het gebruik wat hulle naby gekry het.",
+        "why": "Huise is van houtpale, modder en grasdak gemaak. Daar was geen fabrieke nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G5-T2-01-04-Q3",
+      "objective": "SSH-G5-T2-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Several homesteads close together formed a village.",
+        "hint": "A homestead is one family's home.",
+        "why": "True: a group of homesteads close together made a village."
+      },
+      "af": {
+        "prompt": "Verskeie plaasopstalle naby mekaar het 'n boeredorpie gevorm.",
+        "hint": "'n Plaasopstal is een gesin se tuiste.",
+        "why": "Waar: 'n groep plaasopstalle naby mekaar het 'n boeredorpie gevorm."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T2-01-05-Q1",
+      "objective": "SSH-G5-T2-01-05",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the things the first farmers grew or kept.",
+        "options": {
+          "a": "sorghum",
+          "b": "cattle",
+          "c": "goats",
+          "d": "wheat for bread from a bakery"
+        },
+        "hint": "They grew crops and kept livestock.",
+        "why": "They grew crops like sorghum and millet and kept cattle, sheep and goats."
+      },
+      "af": {
+        "prompt": "Kies AL die dinge wat die eerste landbouers verbou of aangehou het.",
+        "options": {
+          "a": "sorghum",
+          "b": "beeste",
+          "c": "bokke",
+          "d": "koring vir brood van 'n bakkery"
+        },
+        "hint": "Hulle het gesaaides verbou en lewende hawe aangehou.",
+        "why": "Hulle het gesaaides soos sorghum en manna verbou en beeste, skape en bokke aangehou."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G5-T2-01-05-Q2",
+      "objective": "SSH-G5-T2-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How were the first farmers different from the San?",
+        "options": {
+          "a": "They grew crops, kept livestock and made iron tools",
+          "b": "They only hunted and gathered",
+          "c": "They had no animals",
+          "d": "They lived in cities"
+        },
+        "hint": "Think about the word 'farmer'.",
+        "why": "The first farmers grew crops, kept animals and worked iron. The San were hunter-gatherers."
+      },
+      "af": {
+        "prompt": "Hoe was die eerste landbouers anders as die San?",
+        "options": {
+          "a": "Hulle het gesaaides verbou, lewende hawe aangehou en ystergereedskap gemaak",
+          "b": "Hulle het net gejag en versamel",
+          "c": "Hulle het geen diere gehad nie",
+          "d": "Hulle het in stede gewoon"
+        },
+        "hint": "Dink aan die woord 'landbouer'.",
+        "why": "Die eerste landbouers het gesaaides verbou, diere aangehou en yster bewerk. Die San was jagter-versamelaars."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HERDER_FARMER_MIXED",
+        "c": "HERDER_FARMER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T2-01-05-Q3",
+      "objective": "SSH-G5-T2-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "The first farmers used iron hoes to dig their fields.",
+        "hint": "This is why the time is called the Iron Age.",
+        "why": "True: they made iron tools such as hoes for farming."
+      },
+      "af": {
+        "prompt": "Die eerste landbouers het ysterpikke gebruik om hul lande om te spit.",
+        "hint": "Dit is waarom die tyd die Ystertydperk genoem word.",
+        "why": "Waar: hulle het ystergereedskap soos pikke vir boerdery gemaak."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T2-01-06-Q1",
+      "objective": "SSH-G5-T2-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who was the leader of a chiefdom?",
+        "options": {
+          "a": "the chief",
+          "b": "the pharaoh",
+          "c": "the president",
+          "d": "the youngest child"
+        },
+        "hint": "The word is in the name: chiefdom.",
+        "why": "A chiefdom was led by a chief, with advisers to help."
+      },
+      "af": {
+        "prompt": "Wie was die leier van 'n opperhoofskap?",
+        "options": {
+          "a": "die opperhoof",
+          "b": "die farao",
+          "c": "die president",
+          "d": "die jongste kind"
+        },
+        "hint": "Die woord is in die naam: opperhoofskap.",
+        "why": "'n Opperhoofskap is deur 'n opperhoof gelei, met raadgewers om te help."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "EGYPT_ROLE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T2-01-06-Q2",
+      "objective": "SSH-G5-T2-01-06",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the ways people in a chiefdom worked together.",
+        "options": {
+          "a": "work parties to help plough fields",
+          "b": "lending calves to a newcomer",
+          "c": "sharing food at gatherings",
+          "d": "keeping all the food for one person"
+        },
+        "hint": "They had a culture of co-operation.",
+        "why": "Work parties, lending calves and sharing food helped the whole community."
+      },
+      "af": {
+        "prompt": "Kies AL die maniere waarop mense in 'n opperhoofskap saamgewerk het.",
+        "options": {
+          "a": "werkspartye om te help om lande te ploeg",
+          "b": "kalwers aan 'n nuweling leen",
+          "c": "voedsel by byeenkomste deel",
+          "d": "al die voedsel vir een persoon hou"
+        },
+        "hint": "Hulle het 'n kultuur van samewerking gehad.",
+        "why": "Werkspartye, kalwers leen en voedsel deel het die hele gemeenskap gehelp."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G5-T2-01-06-Q3",
+      "objective": "SSH-G5-T2-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Chiefdoms could grow, change and split over time.",
+        "hint": "People could move if they were unhappy.",
+        "why": "True: chiefdoms were flexible. People could move to another chief, so chiefdoms changed over time."
+      },
+      "af": {
+        "prompt": "Opperhoofskappe kon oor tyd groei, verander en verdeel.",
+        "hint": "Mense kon trek as hulle ongelukkig was.",
+        "why": "Waar: opperhoofskappe was buigsaam. Mense kon na 'n ander opperhoof trek, dus het opperhoofskappe oor tyd verander."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G5-T2-01-07-Q1",
+      "objective": "SSH-G5-T2-01-07",
+      "format": "match",
+      "en": {
+        "prompt": "Match each person to a job they often did.",
+        "options": {
+          "a": "men",
+          "b": "women",
+          "c": "boys",
+          "d": "girls"
+        },
+        "targets": {
+          "1": "fetching water and helping in the fields",
+          "2": "looking after cattle and working iron",
+          "3": "growing crops and making pots",
+          "4": "herding goats and calves"
+        },
+        "hint": "Everyone had a role.",
+        "why": "Men cared for cattle and worked iron, women farmed and made pots, boys herded, and girls fetched water and helped in the fields."
+      },
+      "af": {
+        "prompt": "Pas elke persoon by 'n werk wat hulle dikwels gedoen het.",
+        "options": {
+          "a": "mans",
+          "b": "vroue",
+          "c": "seuns",
+          "d": "dogters"
+        },
+        "targets": {
+          "1": "water haal en op die lande help",
+          "2": "na beeste kyk en yster bewerk",
+          "3": "gesaaides verbou en potte maak",
+          "4": "bokke en kalwers oppas"
+        },
+        "hint": "Almal het 'n rol gehad.",
+        "why": "Mans het na beeste gekyk en yster bewerk, vroue het geboer en potte gemaak, seuns het opgepas, en dogters het water gehaal en op die lande gehelp."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "4",
+        "d": "1"
+      }
+    },
+    {
+      "id": "SSH-G5-T2-01-07-Q2",
+      "objective": "SSH-G5-T2-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "Children in farming communities helped their families from a young age.",
+        "hint": "They took pride in helping.",
+        "why": "True: children helped with work from early on and were proud to contribute to the community."
+      },
+      "af": {
+        "prompt": "Kinders in boeregemeenskappe het hul gesinne van jongs af gehelp.",
+        "hint": "Hulle was trots daarop om te help.",
+        "why": "Waar: kinders het van vroeg af met werk gehelp en was trots om tot die gemeenskap by te dra."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T2-01-07-Q3",
+      "objective": "SSH-G5-T2-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What happened when young people reached their teens?",
+        "options": {
+          "a": "They were initiated and taught the responsibilities of adults",
+          "b": "They left the community for ever",
+          "c": "They stopped working",
+          "d": "They became chiefs"
+        },
+        "hint": "They were getting ready to be adults.",
+        "why": "In their teens, young people were initiated and taught what adults must do."
+      },
+      "af": {
+        "prompt": "Wat het gebeur wanneer jong mense hul tienerjare bereik het?",
+        "options": {
+          "a": "Hulle is geïnisieer en die verantwoordelikhede van volwassenes geleer",
+          "b": "Hulle het die gemeenskap vir altyd verlaat",
+          "c": "Hulle het opgehou werk",
+          "d": "Hulle het opperhoofde geword"
+        },
+        "hint": "Hulle het gereed gemaak om volwassenes te wees.",
+        "why": "In hul tienerjare is jong mense geïnisieer en geleer wat volwassenes moet doen."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G5-T2-01-08-Q1",
+      "objective": "SSH-G5-T2-01-08",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why were cattle so important to the first farmers?",
+        "options": {
+          "a": "Cattle showed wealth and were used for lobola, milk and meat",
+          "b": "Cattle pulled trains",
+          "c": "Cattle were only pets"
+        },
+        "hint": "Think of lobola.",
+        "why": "Cattle were a sign of wealth, were given as lobola, and gave milk, meat and hides."
+      },
+      "af": {
+        "prompt": "Waarom was beeste so belangrik vir die eerste landbouers?",
+        "options": {
+          "a": "Beeste het rykdom gewys en is vir lobola, melk en vleis gebruik",
+          "b": "Beeste het treine getrek",
+          "c": "Beeste was net troeteldiere"
+        },
+        "hint": "Dink aan lobola.",
+        "why": "Beeste was 'n teken van rykdom, is as lobola gegee, en het melk, vleis en velle gegee."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "STATIC_SOCIETY",
+        "c": "HERDER_FARMER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T2-01-08-Q2",
+      "objective": "SSH-G5-T2-01-08",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the things a chief did.",
+        "options": {
+          "a": "gave out land",
+          "b": "settled arguments",
+          "c": "welcomed newcomers",
+          "d": "collected train tickets"
+        },
+        "hint": "Which one is from modern times?",
+        "why": "A chief gave out land, settled disputes and welcomed newcomers."
+      },
+      "af": {
+        "prompt": "Kies AL die dinge wat 'n opperhoof gedoen het.",
+        "options": {
+          "a": "grond uitgegee",
+          "b": "rusies besleg",
+          "c": "nuwelinge verwelkom",
+          "d": "treinkaartjies ingevorder"
+        },
+        "hint": "Watter een is van moderne tye?",
+        "why": "'n Opperhoof het grond uitgegee, geskille besleg en nuwelinge verwelkom."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G5-T2-01-08-Q3",
+      "objective": "SSH-G5-T2-01-08",
+      "format": "true_false",
+      "en": {
+        "prompt": "A chief with many cattle could lend some to families who had few animals.",
+        "hint": "Lending cattle helped the community.",
+        "why": "True: chiefs lent cattle to followers, which helped them and won the chief their loyalty."
+      },
+      "af": {
+        "prompt": "'n Opperhoof met baie beeste kon van hulle uitleen aan gesinne wat min diere gehad het.",
+        "hint": "Beeste uitleen het die gemeenskap gehelp.",
+        "why": "Waar: opperhoofde het beeste aan volgelinge uitgeleen, wat hulle gehelp het en die opperhoof hul lojaliteit gewen het."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T3-01-02-Q1",
+      "objective": "SSH-G5-T3-01-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why did most ancient Egyptians live along the Nile River?",
+        "options": {
+          "a": "The river gave water and its floods left rich soil for farming",
+          "b": "The desert was good for farming",
+          "c": "The river kept away all rain"
+        },
+        "hint": "Most of Egypt is desert.",
+        "why": "Egypt is mostly desert. Every year the Nile flooded and left rich, black soil where crops could grow."
+      },
+      "af": {
+        "prompt": "Waarom het die meeste antieke Egiptenare langs die Nylrivier gewoon?",
+        "options": {
+          "a": "Die rivier het water gegee en sy oorstromings het ryk grond vir boerdery gelaat",
+          "b": "Die woestyn was goed vir boerdery",
+          "c": "Die rivier het alle reën weggehou"
+        },
+        "hint": "Die meeste van Egipte is woestyn.",
+        "why": "Egipte is meestal woestyn. Elke jaar het die Nyl oorstroom en ryk, swart grond gelaat waar gewasse kon groei."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "STATIC_SOCIETY",
+        "c": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G5-T3-01-02-Q2",
+      "objective": "SSH-G5-T3-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "The Nile flooded every year, and farmers planted their crops after the water went down.",
+        "hint": "The flood was part of the farming year.",
+        "why": "True: after the yearly flood, farmers planted in the wet, fertile soil."
+      },
+      "af": {
+        "prompt": "Die Nyl het elke jaar oorstroom, en boere het hul gewasse geplant nadat die water gesak het.",
+        "hint": "Die oorstroming was deel van die boerderyjaar.",
+        "why": "Waar: ná die jaarlikse oorstroming het boere in die nat, vrugbare grond geplant."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T3-01-02-Q3",
+      "objective": "SSH-G5-T3-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Into which sea does the Nile flow?",
+        "options": {
+          "a": "the Mediterranean Sea, in the north",
+          "b": "the Atlantic Ocean",
+          "c": "the Indian Ocean",
+          "d": "it flows into Lake Victoria"
+        },
+        "hint": "The Nile flows north through Egypt.",
+        "why": "The Nile flows north and enters the Mediterranean Sea."
+      },
+      "af": {
+        "prompt": "In watter see vloei die Nyl?",
+        "options": {
+          "a": "die Middellandse See, in die noorde",
+          "b": "die Atlantiese Oseaan",
+          "c": "die Indiese Oseaan",
+          "d": "dit vloei in die Victoriameer"
+        },
+        "hint": "Die Nyl vloei noord deur Egipte.",
+        "why": "Die Nyl vloei noord en mond in die Middellandse See uit."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G5-T3-01-03-Q1",
+      "objective": "SSH-G5-T3-01-03",
+      "format": "order",
+      "en": {
+        "prompt": "Put the people of ancient Egypt in order, from the most powerful to the least powerful.",
+        "options": {
+          "a": "farmers",
+          "b": "pharaoh",
+          "c": "priests and nobles",
+          "d": "scribes"
+        },
+        "hint": "The pharaoh was at the top.",
+        "why": "The pharaoh ruled, then came priests and nobles, then scribes, and farmers were near the bottom."
+      },
+      "af": {
+        "prompt": "Rangskik die mense van antieke Egipte van die magtigste tot die minste magtig.",
+        "options": {
+          "a": "boere",
+          "b": "farao",
+          "c": "priesters en edeles",
+          "d": "skrywers"
+        },
+        "hint": "Die farao was bo-aan.",
+        "why": "Die farao het regeer, dan het priesters en edeles gekom, dan skrywers, en boere was naby die onderkant."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSH-G5-T3-01-03-Q2",
+      "objective": "SSH-G5-T3-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who was the ruler of ancient Egypt?",
+        "options": {
+          "a": "the pharaoh",
+          "b": "the scribe",
+          "c": "the chief",
+          "d": "the farmer"
+        },
+        "hint": "Egyptians believed this ruler was a god on earth.",
+        "why": "The pharaoh was the king of Egypt and was seen as a god."
+      },
+      "af": {
+        "prompt": "Wie was die heerser van antieke Egipte?",
+        "options": {
+          "a": "die farao",
+          "b": "die skrywer",
+          "c": "die opperhoof",
+          "d": "die boer"
+        },
+        "hint": "Egiptenare het geglo hierdie heerser was 'n god op aarde.",
+        "why": "Die farao was die koning van Egipte en is as 'n god beskou."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "EGYPT_ROLE_MIXED",
+        "d": "EGYPT_ROLE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T3-01-03-Q3",
+      "objective": "SSH-G5-T3-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Scribes were important because they could read and write.",
+        "hint": "Most people could not write.",
+        "why": "True: few people could write, so scribes kept records for the pharaoh and the temples."
+      },
+      "af": {
+        "prompt": "Skrywers was belangrik omdat hulle kon lees en skryf.",
+        "hint": "Die meeste mense kon nie skryf nie.",
+        "why": "Waar: min mense kon skryf, dus het skrywers rekords vir die farao en die tempels gehou."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T3-01-04-Q1",
+      "objective": "SSH-G5-T3-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What were the pyramids built for?",
+        "options": {
+          "a": "as tombs for pharaohs",
+          "b": "as homes for farmers",
+          "c": "as shops",
+          "d": "as schools"
+        },
+        "hint": "Pharaohs were buried inside.",
+        "why": "The pyramids were huge tombs built for pharaohs."
+      },
+      "af": {
+        "prompt": "Waarvoor is die piramides gebou?",
+        "options": {
+          "a": "as grafte vir farao's",
+          "b": "as huise vir boere",
+          "c": "as winkels",
+          "d": "as skole"
+        },
+        "hint": "Farao's is daarbinne begrawe.",
+        "why": "Die piramides was groot grafte wat vir farao's gebou is."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G5-T3-01-04-Q2",
+      "objective": "SSH-G5-T3-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does the Great Sphinx look like?",
+        "options": {
+          "a": "a lion's body with a human head",
+          "b": "a pyramid with a door",
+          "c": "a crocodile",
+          "d": "a ship"
+        },
+        "hint": "It guards the pyramids at Giza.",
+        "why": "The Sphinx is a huge stone statue with a lion's body and a human head."
+      },
+      "af": {
+        "prompt": "Hoe lyk die Groot Sfinks?",
+        "options": {
+          "a": "'n leeu se liggaam met 'n mens se kop",
+          "b": "'n piramide met 'n deur",
+          "c": "'n krokodil",
+          "d": "'n skip"
+        },
+        "hint": "Dit bewaak die piramides by Giza.",
+        "why": "Die Sfinks is 'n groot klipstandbeeld met 'n leeu se liggaam en 'n mens se kop."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G5-T3-01-04-Q3",
+      "objective": "SSH-G5-T3-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Temples were places where the ancient Egyptians worshipped their gods.",
+        "hint": "Priests worked there.",
+        "why": "True: temples were built for the gods, and priests looked after them."
+      },
+      "af": {
+        "prompt": "Tempels was plekke waar die antieke Egiptenare hul gode aanbid het.",
+        "hint": "Priesters het daar gewerk.",
+        "why": "Waar: tempels is vir die gode gebou, en priesters het hulle versorg."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T3-01-05-Q1",
+      "objective": "SSH-G5-T3-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What were hieroglyphics?",
+        "options": {
+          "a": "a writing system that used pictures and signs",
+          "b": "a kind of boat",
+          "c": "a farming tool",
+          "d": "a type of pyramid"
+        },
+        "hint": "Scribes used them.",
+        "why": "Hieroglyphics were Egyptian writing made of pictures and signs."
+      },
+      "af": {
+        "prompt": "Wat was hiërogliewe?",
+        "options": {
+          "a": "'n skryfstelsel wat prente en tekens gebruik het",
+          "b": "'n soort boot",
+          "c": "'n boerderywerktuig",
+          "d": "'n soort piramide"
+        },
+        "hint": "Skrywers het dit gebruik.",
+        "why": "Hiërogliewe was Egiptiese skrif wat uit prente en tekens bestaan het."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G5-T3-01-05-Q2",
+      "objective": "SSH-G5-T3-01-05",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why did the ancient Egyptians study the stars?",
+        "options": {
+          "a": "To make a calendar and know when the Nile would flood",
+          "b": "To find gold",
+          "c": "To build roads"
+        },
+        "hint": "Farmers needed to plan.",
+        "why": "Watching the stars helped them make a calendar of 365 days and predict the yearly flood."
+      },
+      "af": {
+        "prompt": "Waarom het die antieke Egiptenare die sterre bestudeer?",
+        "options": {
+          "a": "Om 'n kalender te maak en te weet wanneer die Nyl sou oorstroom",
+          "b": "Om goud te vind",
+          "c": "Om paaie te bou"
+        },
+        "hint": "Boere moes beplan.",
+        "why": "Om die sterre dop te hou het hulle gehelp om 'n kalender van 365 dae te maak en die jaarlikse oorstroming te voorspel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "STATIC_SOCIETY",
+        "c": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G5-T3-01-05-Q3",
+      "objective": "SSH-G5-T3-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "The ancient Egyptians used mathematics to build the pyramids.",
+        "hint": "The pyramids have exact shapes.",
+        "why": "True: they used measuring and mathematics to plan and build huge, accurate buildings."
+      },
+      "af": {
+        "prompt": "Die antieke Egiptenare het wiskunde gebruik om die piramides te bou.",
+        "hint": "Die piramides het presiese vorms.",
+        "why": "Waar: hulle het meting en wiskunde gebruik om groot, akkurate geboue te beplan en te bou."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T3-01-06-Q1",
+      "objective": "SSH-G5-T3-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Ancient Egyptian doctors wrote down their treatments on papyrus.",
+        "hint": "Papyrus was their paper.",
+        "why": "True: medical papyri describe illnesses, examinations and treatments."
+      },
+      "af": {
+        "prompt": "Antieke Egiptiese dokters het hul behandelings op papirus neergeskryf.",
+        "hint": "Papirus was hul papier.",
+        "why": "Waar: mediese papirusrolle beskryf siektes, ondersoeke en behandelings."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T3-01-06-Q2",
+      "objective": "SSH-G5-T3-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How did Egyptian doctors learn about the inside of the body?",
+        "options": {
+          "a": "By preparing bodies as mummies",
+          "b": "By using X-ray machines",
+          "c": "From the internet",
+          "d": "They never learnt about it"
+        },
+        "hint": "Mummies were prepared carefully.",
+        "why": "Making mummies taught them about organs inside the body."
+      },
+      "af": {
+        "prompt": "Hoe het Egiptiese dokters van die binnekant van die liggaam geleer?",
+        "options": {
+          "a": "Deur liggame as mummies voor te berei",
+          "b": "Deur X-straalmasjiene te gebruik",
+          "c": "Van die internet",
+          "d": "Hulle het nooit daarvan geleer nie"
+        },
+        "hint": "Mummies is versigtig voorberei.",
+        "why": "Om mummies te maak het hulle van die organe binne die liggaam geleer."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "STATIC_SOCIETY",
+        "c": "STATIC_SOCIETY",
+        "d": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G5-T3-01-06-Q3",
+      "objective": "SSH-G5-T3-01-06",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the things Egyptian doctors did.",
+        "options": {
+          "a": "examined patients",
+          "b": "set broken bones",
+          "c": "used medicines made from plants",
+          "d": "used electric machines"
+        },
+        "hint": "There was no electricity.",
+        "why": "Egyptian doctors examined patients, set bones and used plant medicines."
+      },
+      "af": {
+        "prompt": "Kies AL die dinge wat Egiptiese dokters gedoen het.",
+        "options": {
+          "a": "pasiënte ondersoek",
+          "b": "gebreekte bene gespalk",
+          "c": "medisyne van plante gebruik",
+          "d": "elektriese masjiene gebruik"
+        },
+        "hint": "Daar was geen elektrisiteit nie.",
+        "why": "Egiptiese dokters het pasiënte ondersoek, bene gespalk en plantmedisyne gebruik."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G5-T3-01-07-Q1",
+      "objective": "SSH-G5-T3-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who found the tomb of Tutankhamun in 1922?",
+        "options": {
+          "a": "Howard Carter",
+          "b": "Nelson Mandela",
+          "c": "the Wright brothers",
+          "d": "a pharaoh"
+        },
+        "hint": "He was a British archaeologist.",
+        "why": "The archaeologist Howard Carter found Tutankhamun's tomb in 1922."
+      },
+      "af": {
+        "prompt": "Wie het die graf van Tutankhamen in 1922 gevind?",
+        "options": {
+          "a": "Howard Carter",
+          "b": "Nelson Mandela",
+          "c": "die Wright broers",
+          "d": "'n farao"
+        },
+        "hint": "Hy was 'n Britse argeoloog.",
+        "why": "Die argeoloog Howard Carter het Tutankhamen se graf in 1922 gevind."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TOMB_FACT_MIXED",
+        "c": "TOMB_FACT_MIXED",
+        "d": "TOMB_FACT_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T3-01-07-Q2",
+      "objective": "SSH-G5-T3-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where was Tutankhamun's tomb found?",
+        "options": {
+          "a": "in the Valley of the Kings",
+          "b": "inside the Great Sphinx",
+          "c": "in Cape Town",
+          "d": "under the sea"
+        },
+        "hint": "Many pharaohs were buried in this valley.",
+        "why": "The tomb was found in the Valley of the Kings, where many pharaohs were buried."
+      },
+      "af": {
+        "prompt": "Waar is Tutankhamen se graf gevind?",
+        "options": {
+          "a": "in die Vallei van die Konings",
+          "b": "binne die Groot Sfinks",
+          "c": "in Kaapstad",
+          "d": "onder die see"
+        },
+        "hint": "Baie farao's is in hierdie vallei begrawe.",
+        "why": "Die graf is in die Vallei van die Konings gevind, waar baie farao's begrawe is."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TOMB_FACT_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T3-01-07-Q3",
+      "objective": "SSH-G5-T3-01-07",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why was the discovery of Tutankhamun's tomb so special?",
+        "options": {
+          "a": "It was almost untouched, with its treasures still inside",
+          "b": "It was the biggest pyramid",
+          "c": "Tutankhamun was still alive"
+        },
+        "hint": "Most tombs had been robbed.",
+        "why": "Most tombs had been robbed long ago, but Tutankhamun's still had thousands of objects inside."
+      },
+      "af": {
+        "prompt": "Waarom was die ontdekking van Tutankhamen se graf so spesiaal?",
+        "options": {
+          "a": "Dit was amper onaangeraak, met sy skatte nog binne",
+          "b": "Dit was die grootste piramide",
+          "c": "Tutankhamen was nog lewend"
+        },
+        "hint": "Die meeste grafte is beroof.",
+        "why": "Die meeste grafte is lank gelede beroof, maar Tutankhamen s'n het nog duisende voorwerpe binne gehad."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TOMB_FACT_MIXED",
+        "c": "TOMB_FACT_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T3-01-08-Q1",
+      "objective": "SSH-G5-T3-01-08",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the things the tomb taught us about ancient Egypt.",
+        "options": {
+          "a": "they believed in life after death",
+          "b": "they were skilled at working gold",
+          "c": "they made mummies",
+          "d": "they used cell phones"
+        },
+        "hint": "Which one is modern?",
+        "why": "The tomb showed belief in an afterlife, great skill with gold, and how mummies were made."
+      },
+      "af": {
+        "prompt": "Kies AL die dinge wat die graf ons van antieke Egipte geleer het.",
+        "options": {
+          "a": "hulle het in lewe ná die dood geglo",
+          "b": "hulle was bedrewe met goudwerk",
+          "c": "hulle het mummies gemaak",
+          "d": "hulle het selfone gebruik"
+        },
+        "hint": "Watter een is modern?",
+        "why": "Die graf het geloof in 'n hiernamaals, groot vaardigheid met goud, en hoe mummies gemaak is, gewys."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G5-T3-01-08-Q2",
+      "objective": "SSH-G5-T3-01-08",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why were food, furniture and games placed in Tutankhamun's tomb?",
+        "options": {
+          "a": "Egyptians believed he would need them in the afterlife",
+          "b": "They were for sale",
+          "c": "The tomb was a shop"
+        },
+        "hint": "Think about their beliefs.",
+        "why": "The Egyptians believed the pharaoh would live on after death and need these things."
+      },
+      "af": {
+        "prompt": "Waarom is voedsel, meubels en speletjies in Tutankhamen se graf geplaas?",
+        "options": {
+          "a": "Egiptenare het geglo hy sou dit in die hiernamaals nodig hê",
+          "b": "Hulle was te koop",
+          "c": "Die graf was 'n winkel"
+        },
+        "hint": "Dink aan hul gelowe.",
+        "why": "Die Egiptenare het geglo die farao sou ná die dood voortleef en hierdie dinge nodig hê."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TOMB_FACT_MIXED",
+        "c": "TOMB_FACT_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T3-01-08-Q3",
+      "objective": "SSH-G5-T3-01-08",
+      "format": "true_false",
+      "en": {
+        "prompt": "Tutankhamun's famous golden mask was found in his tomb.",
+        "hint": "It covered the mummy's face.",
+        "why": "True: the gold mask covered the face of his mummy."
+      },
+      "af": {
+        "prompt": "Tutankhamen se beroemde goue masker is in sy graf gevind.",
+        "hint": "Dit het die mummie se gesig bedek.",
+        "why": "Waar: die goue masker het die gesig van sy mummie bedek."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T4-01-02-Q1",
+      "objective": "SSH-G5-T4-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is heritage?",
+        "options": {
+          "a": "things from the past that we value and pass on to the future",
+          "b": "only money that people leave behind",
+          "c": "new things bought in shops",
+          "d": "the weather"
+        },
+        "hint": "We inherit it from the past.",
+        "why": "Heritage is what we inherit from the past and value: places, objects, songs, stories and more."
+      },
+      "af": {
+        "prompt": "Wat is erfenis?",
+        "options": {
+          "a": "dinge uit die verlede wat ons waardeer en aan die toekoms oordra",
+          "b": "net geld wat mense nalaat",
+          "c": "nuwe dinge wat in winkels gekoop is",
+          "d": "die weer"
+        },
+        "hint": "Ons erf dit uit die verlede.",
+        "why": "Erfenis is wat ons uit die verlede erf en waardeer: plekke, voorwerpe, liedjies, stories en meer."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G5-T4-01-02-Q2",
+      "objective": "SSH-G5-T4-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each example to its kind of heritage.",
+        "options": {
+          "a": "an old building",
+          "b": "a praise poem"
+        },
+        "targets": {
+          "1": "intangible (you cannot touch it)",
+          "2": "tangible (you can touch it)"
+        },
+        "hint": "Can you touch it?",
+        "why": "A building is tangible heritage. A praise poem is intangible: it is spoken or sung, not touched."
+      },
+      "af": {
+        "prompt": "Pas elke voorbeeld by sy soort erfenis.",
+        "options": {
+          "a": "'n ou gebou",
+          "b": "'n lofgedig"
+        },
+        "targets": {
+          "1": "nie-tasbaar (jy kan dit nie aanraak nie)",
+          "2": "tasbaar (jy kan dit aanraak)"
+        },
+        "hint": "Kan jy dit aanraak?",
+        "why": "'n Gebou is tasbare erfenis. 'n Lofgedig is nie-tasbaar: dit word gesê of gesing, nie aangeraak nie."
+      },
+      "answer": {
+        "a": "2",
+        "b": "1"
+      }
+    },
+    {
+      "id": "SSH-G5-T4-01-02-Q3",
+      "objective": "SSH-G5-T4-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the examples of intangible heritage.",
+        "options": {
+          "a": "songs",
+          "b": "dances",
+          "c": "festivals",
+          "d": "a statue"
+        },
+        "hint": "Which one can you touch?",
+        "why": "Songs, dances and festivals are intangible. A statue is tangible."
+      },
+      "af": {
+        "prompt": "Kies AL die voorbeelde van nie-tasbare erfenis.",
+        "options": {
+          "a": "liedjies",
+          "b": "danse",
+          "c": "feeste",
+          "d": "'n standbeeld"
+        },
+        "hint": "Watter een kan jy aanraak?",
+        "why": "Liedjies, danse en feeste is nie-tasbaar. 'n Standbeeld is tasbaar."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G5-T4-01-03-Q1",
+      "objective": "SSH-G5-T4-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why is the Cradle of Humankind in Gauteng important?",
+        "options": {
+          "a": "Very old fossils of early humans were found there",
+          "b": "It is the biggest shopping centre",
+          "c": "It is where gold was first found",
+          "d": "It is a famous beach"
+        },
+        "hint": "It is about where humans come from.",
+        "why": "The caves there hold some of the oldest fossils of early humans ever found."
+      },
+      "af": {
+        "prompt": "Waarom is die Wieg van die Mensdom in Gauteng belangrik?",
+        "options": {
+          "a": "Baie ou fossiele van vroeë mense is daar gevind",
+          "b": "Dit is die grootste winkelsentrum",
+          "c": "Dit is waar goud eerste gevind is",
+          "d": "Dit is 'n beroemde strand"
+        },
+        "hint": "Dit gaan oor waar mense vandaan kom.",
+        "why": "Die grotte daar bevat van die oudste fossiele van vroeë mense wat nog ooit gevind is."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HERITAGE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T4-01-03-Q2",
+      "objective": "SSH-G5-T4-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "The Cradle of Humankind is a World Heritage Site.",
+        "hint": "It is important to the whole world.",
+        "why": "True: it is a World Heritage Site because it helps everyone understand human history."
+      },
+      "af": {
+        "prompt": "Die Wieg van die Mensdom is 'n Wêrelderfenisgebied.",
+        "hint": "Dit is belangrik vir die hele wêreld.",
+        "why": "Waar: dit is 'n Wêrelderfenisgebied omdat dit almal help om die menslike geskiedenis te verstaan."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T4-01-03-Q3",
+      "objective": "SSH-G5-T4-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which famous fossil was found at Sterkfontein in the Cradle of Humankind?",
+        "options": {
+          "a": "Mrs Ples",
+          "b": "Tutankhamun",
+          "c": "the golden rhino",
+          "d": "the Linton panel"
+        },
+        "hint": "It is the skull of an early human ancestor.",
+        "why": "Mrs Ples, a skull more than two million years old, was found at Sterkfontein in 1947."
+      },
+      "af": {
+        "prompt": "Watter beroemde fossiel is by Sterkfontein in die Wieg van die Mensdom gevind?",
+        "options": {
+          "a": "Mev. Ples",
+          "b": "Tutankhamen",
+          "c": "die goue renoster",
+          "d": "die Linton-paneel"
+        },
+        "hint": "Dit is die skedel van 'n vroeë menslike voorouer.",
+        "why": "Mev. Ples, 'n skedel van meer as twee miljoen jaar oud, is in 1947 by Sterkfontein gevind."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HERITAGE_TYPE_MIXED",
+        "c": "HERITAGE_TYPE_MIXED",
+        "d": "HERITAGE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T4-01-04-Q1",
+      "objective": "SSH-G5-T4-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which famous golden object was found at Mapungubwe in Limpopo?",
+        "options": {
+          "a": "a small golden rhinoceros",
+          "b": "a golden mask of a pharaoh",
+          "c": "a gold coin with Mandela",
+          "d": "a golden train"
+        },
+        "hint": "It is a wild animal with horns.",
+        "why": "The golden rhino of Mapungubwe was made about 800 years ago and shows great skill with gold."
+      },
+      "af": {
+        "prompt": "Watter beroemde goue voorwerp is by Mapungubwe in Limpopo gevind?",
+        "options": {
+          "a": "'n klein goue renoster",
+          "b": "'n goue masker van 'n farao",
+          "c": "'n goue munt met Mandela",
+          "d": "'n goue trein"
+        },
+        "hint": "Dit is 'n wilde dier met horings.",
+        "why": "Die goue renoster van Mapungubwe is omtrent 800 jaar gelede gemaak en wys groot vaardigheid met goud."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TOMB_FACT_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T4-01-04-Q2",
+      "objective": "SSH-G5-T4-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "The golden objects of Mapungubwe show that people there worked gold and traded long ago.",
+        "hint": "Gold work needs skill.",
+        "why": "True: the objects show skilled gold work and a rich society that traded with faraway places."
+      },
+      "af": {
+        "prompt": "Die goue voorwerpe van Mapungubwe wys dat mense daar lank gelede goud bewerk en handel gedryf het.",
+        "hint": "Goudwerk vereis vaardigheid.",
+        "why": "Waar: die voorwerpe wys bekwame goudwerk en 'n ryk samelewing wat met ver plekke handel gedryf het."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G5-T4-01-04-Q3",
+      "objective": "SSH-G5-T4-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Frances Baard from the Northern Cape is remembered for...",
+        "options": {
+          "a": "fighting for workers' and women's rights",
+          "b": "building the pyramids",
+          "c": "finding gold in Johannesburg",
+          "d": "inventing the telephone"
+        },
+        "hint": "Her achievements are part of our heritage.",
+        "why": "Frances Baard was a trade union leader who fought for the rights of workers and women."
+      },
+      "af": {
+        "prompt": "Frances Baard van die Noord-Kaap word onthou vir...",
+        "options": {
+          "a": "om vir werkers- en vroueregte te veg",
+          "b": "die bou van die piramides",
+          "c": "die vind van goud in Johannesburg",
+          "d": "die uitvinding van die telefoon"
+        },
+        "hint": "Haar prestasies is deel van ons erfenis.",
+        "why": "Frances Baard was 'n vakbondleier wat vir die regte van werkers en vroue geveg het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HERITAGE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T4-01-04-Q4",
+      "objective": "SSH-G5-T4-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "A district in the Northern Cape is named after Frances Baard.",
+        "hint": "Kimberley is in it.",
+        "why": "True: the Frances Baard District Municipality, which includes Kimberley, honours her."
+      },
+      "af": {
+        "prompt": "'n Distrik in die Noord-Kaap is na Frances Baard vernoem.",
+        "hint": "Kimberley is daarin.",
+        "why": "Waar: die Frances Baard-distriksmunisipaliteit, wat Kimberley insluit, eer haar."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T4-01-05-Q1",
+      "objective": "SSH-G5-T4-01-05",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why are the names of places, rivers and dams part of our heritage?",
+        "options": {
+          "a": "Names tell stories about the people and history of a place",
+          "b": "Names never change",
+          "c": "Names are only for maps"
+        },
+        "hint": "Think of Gariep, an old Khoekhoe name.",
+        "why": "Place names keep memories of the languages, people and events of the past."
+      },
+      "af": {
+        "prompt": "Waarom is die name van plekke, riviere en damme deel van ons erfenis?",
+        "options": {
+          "a": "Name vertel stories oor die mense en geskiedenis van 'n plek",
+          "b": "Name verander nooit",
+          "c": "Name is net vir kaarte"
+        },
+        "hint": "Dink aan Gariep, 'n ou Khoekhoe-naam.",
+        "why": "Plekname bewaar herinneringe aan die tale, mense en gebeure van die verlede."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "STATIC_SOCIETY",
+        "c": "HERITAGE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T4-01-05-Q2",
+      "objective": "SSH-G5-T4-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "Some places in South Africa have been given new names to honour their history and people.",
+        "hint": "Think of Gqeberha or Mangaung.",
+        "why": "True: some names changed after 1994 so that they honour more of South Africa's people and history."
+      },
+      "af": {
+        "prompt": "Sommige plekke in Suid-Afrika het nuwe name gekry om hul geskiedenis en mense te eer.",
+        "hint": "Dink aan Gqeberha of Mangaung.",
+        "why": "Waar: sommige name het ná 1994 verander sodat hulle meer van Suid-Afrika se mense en geskiedenis eer."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T4-01-05-Q3",
+      "objective": "SSH-G5-T4-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The Castle of Good Hope in Cape Town is the oldest building in South Africa still standing. Who built it?",
+        "options": {
+          "a": "the Dutch East India Company (VOC)",
+          "b": "the ancient Egyptians",
+          "c": "the San",
+          "d": "the Wright brothers"
+        },
+        "hint": "They built a refreshment station at the Cape.",
+        "why": "The Dutch East India Company built the Castle between 1666 and 1679."
+      },
+      "af": {
+        "prompt": "Die Kasteel die Goeie Hoop in Kaapstad is die oudste gebou in Suid-Afrika wat nog staan. Wie het dit gebou?",
+        "options": {
+          "a": "die Verenigde Oos-Indiese Kompanjie (VOC)",
+          "b": "die antieke Egiptenare",
+          "c": "die San",
+          "d": "die Wright broers"
+        },
+        "hint": "Hulle het 'n verversingspos aan die Kaap gebou.",
+        "why": "Die Verenigde Oos-Indiese Kompanjie het die Kasteel tussen 1666 en 1679 gebou."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HERITAGE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T4-01-05-Q4",
+      "objective": "SSH-G5-T4-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "The Castle has been used by different groups over time, so its meaning has changed.",
+        "hint": "It was Dutch, then British, and today it is a museum.",
+        "why": "True: it was a Dutch fort, then British, and is now a museum and heritage site that tells many stories."
+      },
+      "af": {
+        "prompt": "Die Kasteel is oor tyd deur verskillende groepe gebruik, dus het sy betekenis verander.",
+        "hint": "Dit was Nederlands, toe Brits, en vandag is dit 'n museum.",
+        "why": "Waar: dit was 'n Nederlandse fort, toe Brits, en is nou 'n museum en erfenisterrein wat baie stories vertel."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G5-T4-01-06-Q1",
+      "objective": "SSH-G5-T4-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What has the aloe (Aloe ferox) of the Eastern Cape long been used for?",
+        "options": {
+          "a": "healing, for example of burns and the skin",
+          "b": "making gold",
+          "c": "building boats",
+          "d": "making paint for houses"
+        },
+        "hint": "It is a plant with juicy leaves.",
+        "why": "The aloe has been used for healing for hundreds of years. This knowledge is heritage."
+      },
+      "af": {
+        "prompt": "Waarvoor word die aalwyn (Aloe ferox) van die Oos-Kaap al lank gebruik?",
+        "options": {
+          "a": "genesing, byvoorbeeld van brandwonde en die vel",
+          "b": "om goud te maak",
+          "c": "om bote te bou",
+          "d": "om verf vir huise te maak"
+        },
+        "hint": "Dit is 'n plant met sappige blare.",
+        "why": "Die aalwyn word al honderde jare vir genesing gebruik. Hierdie kennis is erfenis."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G5-T4-01-06-Q2",
+      "objective": "SSH-G5-T4-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Knowledge about healing plants is passed down from older people to younger people.",
+        "hint": "How do people learn about plants?",
+        "why": "True: indigenous knowledge about medicine plants is passed down, which makes it heritage."
+      },
+      "af": {
+        "prompt": "Kennis oor genesende plante word van ouer mense na jonger mense oorgedra.",
+        "hint": "Hoe leer mense van plante?",
+        "why": "Waar: inheemse kennis oor medisyneplante word oorgedra, wat dit erfenis maak."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T4-01-06-Q3",
+      "objective": "SSH-G5-T4-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What was Kaditshwene in the North West?",
+        "options": {
+          "a": "a large stone-walled town of the Bahurutshe",
+          "b": "a pyramid",
+          "c": "a gold mine",
+          "d": "a river"
+        },
+        "hint": "Its walls were built of stone.",
+        "why": "Kaditshwene was a big town with stone walls. Around 1820 visitors said it was as big as Cape Town."
+      },
+      "af": {
+        "prompt": "Wat was Kaditshwene in Noordwes?",
+        "options": {
+          "a": "'n groot klip-ommuurde stad van die Bahurutshe",
+          "b": "'n piramide",
+          "c": "'n goudmyn",
+          "d": "'n rivier"
+        },
+        "hint": "Sy mure is van klip gebou.",
+        "why": "Kaditshwene was 'n groot stad met klipmure. Rondom 1820 het besoekers gesê dit was so groot soos Kaapstad."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HERITAGE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T4-01-06-Q4",
+      "objective": "SSH-G5-T4-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "The stone walls of Kaditshwene were built without cement.",
+        "hint": "The stones were carefully packed.",
+        "why": "True: builders packed stones carefully so the walls stood without cement."
+      },
+      "af": {
+        "prompt": "Die klipmure van Kaditshwene is sonder sement gebou.",
+        "hint": "Die klippe is versigtig gepak.",
+        "why": "Waar: bouers het die klippe versigtig gepak sodat die mure sonder sement gestaan het."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G5-T4-01-07-Q1",
+      "objective": "SSH-G5-T4-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why are the Makhonjwa Mountains in Mpumalanga special?",
+        "options": {
+          "a": "They contain some of the oldest rocks in the world",
+          "b": "They are the highest in Africa",
+          "c": "They are made of gold",
+          "d": "They are in the sea"
+        },
+        "hint": "They are very, very old.",
+        "why": "The Makhonjwa Mountains have rocks over 3 billion years old, among the oldest on Earth."
+      },
+      "af": {
+        "prompt": "Waarom is die Makhonjwaberge in Mpumalanga spesiaal?",
+        "options": {
+          "a": "Hulle bevat van die oudste rotse in die wêreld",
+          "b": "Hulle is die hoogste in Afrika",
+          "c": "Hulle is van goud gemaak",
+          "d": "Hulle is in die see"
+        },
+        "hint": "Hulle is baie, baie oud.",
+        "why": "Die Makhonjwaberge het rotse van meer as 3 miljard jaar oud, van die oudstes op aarde."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HERITAGE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T4-01-07-Q2",
+      "objective": "SSH-G5-T4-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "In some indigenous knowledge systems, mountains are linked to the ancestors.",
+        "hint": "Mountains can be sacred places.",
+        "why": "True: for some communities, mountains are respected places linked to the ancestors."
+      },
+      "af": {
+        "prompt": "In sommige inheemse kennisstelsels word berge met die voorouers verbind.",
+        "hint": "Berge kan heilige plekke wees.",
+        "why": "Waar: vir sommige gemeenskappe is berge gerespekteerde plekke wat met die voorouers verbind word."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G5-T4-01-07-Q3",
+      "objective": "SSH-G5-T4-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why is the San rock art in the Drakensberg part of our heritage?",
+        "options": {
+          "a": "It shows the beliefs and life of the San thousands of years ago",
+          "b": "It was painted last year",
+          "c": "It is a kind of map",
+          "d": "It shows how pyramids were built"
+        },
+        "hint": "Think about Term 1.",
+        "why": "The paintings are an old record of San life and beliefs that belongs to all South Africans."
+      },
+      "af": {
+        "prompt": "Waarom is die San-rotskuns in die Drakensberg deel van ons erfenis?",
+        "options": {
+          "a": "Dit wys die gelowe en lewe van die San duisende jare gelede",
+          "b": "Dit is verlede jaar geverf",
+          "c": "Dit is 'n soort kaart",
+          "d": "Dit wys hoe piramides gebou is"
+        },
+        "hint": "Dink aan Kwartaal 1.",
+        "why": "Die tekeninge is 'n ou rekord van die San se lewe en gelowe wat aan alle Suid-Afrikaners behoort."
+      },
+      "answer": "a",
+      "mixUps": {
+        "d": "HERITAGE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G5-T4-01-07-Q4",
+      "objective": "SSH-G5-T4-01-07",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the ways to protect rock art.",
+        "options": {
+          "a": "never touch the paintings",
+          "b": "do not throw water on them",
+          "c": "visit with a guide",
+          "d": "draw on the rocks next to them"
+        },
+        "hint": "Which one would damage it?",
+        "why": "Do not touch or wet the paintings, and visit with a guide. Drawing on the rocks damages them."
+      },
+      "af": {
+        "prompt": "Kies AL die maniere om rotskuns te beskerm.",
+        "options": {
+          "a": "raak nooit aan die tekeninge nie",
+          "b": "moenie water daarop gooi nie",
+          "c": "besoek dit saam met 'n gids",
+          "d": "teken op die rotse langsaan"
+        },
+        "hint": "Watter een sal dit beskadig?",
+        "why": "Moenie aan die tekeninge raak of hulle nat maak nie, en besoek dit saam met 'n gids. Om op die rotse te teken, beskadig hulle."
+      },
+      "answer": ["a", "b", "c"]
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "SSH-G5-T1-01-01",
+      "why": "Orientation to Grade 5 History and introduction to the topic: the teacher talks the class through it."
+    },
+    {
+      "objective": "SSH-G5-T2-01-01",
+      "why": "Introduction and baseline assessment for The first farmers in southern Africa: done with the teacher in class."
+    },
+    {
+      "objective": "SSH-G5-T3-01-01",
+      "why": "Introduction and baseline assessment for Ancient Egypt: done with the teacher in class."
+    },
+    {
+      "objective": "SSH-G5-T4-01-01",
+      "why": "Introduction and baseline assessment for the heritage trail: done with the teacher in class."
+    }
+  ]
+}

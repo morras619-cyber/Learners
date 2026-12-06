@@ -1,0 +1,2288 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "SSG",
+  "grade": 5,
+  "note": "Grade 5 Social Sciences (Geography), Terms 1-4: 3 or more questions per objective (Stage 29b). Written by Claude from the objectives' own words; Afrikaans uses the KABV Sosiale Wetenskappe terms. Draft, not teacher-reviewed.",
+  "mixUps": {
+    "COMPASS_MIXED": {
+      "en": "Mixes up the compass directions (for example east and west).",
+      "af": "Verwar die kompasrigtings (byvoorbeeld oos en wes)."
+    },
+    "CONTINENT_COUNTRY_MIXED": {
+      "en": "Mixes up a continent, a country and a city.",
+      "af": "Verwar 'n kontinent, 'n land en 'n stad."
+    },
+    "FEATURE_MIXED": {
+      "en": "Mixes up kinds of physical features (mountain, lake, river, desert).",
+      "af": "Verwar soorte fisiese verskynsels (berg, meer, rivier, woestyn)."
+    },
+    "INSTRUMENT_MIXED": {
+      "en": "Mixes up the weather instruments and what they measure.",
+      "af": "Verwar die weerinstrumente en wat hulle meet."
+    },
+    "LANDLOCKED_MIXED": {
+      "en": "Mixes up a landlocked country and a country with a coastline.",
+      "af": "Verwar 'n landgeslote land en 'n land met 'n kuslyn."
+    },
+    "MINE_TYPE_MIXED": {
+      "en": "Mixes up open-pit mining and shaft (underground) mining.",
+      "af": "Verwar oopmynbou en skag- (ondergrondse) mynbou."
+    },
+    "RENEWABLE_MIXED": {
+      "en": "Thinks minerals and coal will grow back or can be replaced.",
+      "af": "Dink minerale en steenkool sal weer groei of kan vervang word."
+    },
+    "RIVER_FLOW_MIXED": {
+      "en": "Thinks rivers can flow uphill, or mixes up a river's source and its mouth.",
+      "af": "Dink riviere kan opdraand vloei, of verwar 'n rivier se bron en sy monding."
+    },
+    "WEATHER_CLIMATE_MIXED": {
+      "en": "Mixes up weather (one day) and climate (over many years).",
+      "af": "Verwar weer (een dag) en klimaat (oor baie jare)."
+    },
+    "WIND_DIRECTION_MIXED": {
+      "en": "Names the wind by where it blows to, not where it comes from.",
+      "af": "Noem die wind na waarheen dit waai, nie waarvandaan dit kom nie."
+    }
+  },
+  "questions": [
+    {
+      "id": "SSG-G5-T1-01-02-Q1",
+      "objective": "SSG-G5-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the equator?",
+        "options": {
+          "a": "an imaginary line around the middle of the Earth",
+          "b": "the North Pole",
+          "c": "a long river",
+          "d": "a mountain range"
+        },
+        "hint": "Find the line halfway between the poles on a globe.",
+        "why": "The equator is an imaginary line around the Earth, halfway between the North Pole and the South Pole."
+      },
+      "af": {
+        "prompt": "Wat is die ewenaar?",
+        "options": {
+          "a": "'n denkbeeldige lyn om die middel van die aarde",
+          "b": "die Noordpool",
+          "c": "'n lang rivier",
+          "d": "'n bergreeks"
+        },
+        "hint": "Soek die lyn halfpad tussen die pole op 'n aardbol.",
+        "why": "Die ewenaar is 'n denkbeeldige lyn om die aarde, halfpad tussen die Noordpool en die Suidpool."
+      },
+      "answer": "a",
+      "mixUps": {
+        "d": "FEATURE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T1-01-02-Q2",
+      "objective": "SSG-G5-T1-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the continents.",
+        "options": {
+          "a": "Africa",
+          "b": "Asia",
+          "c": "South America",
+          "d": "Kenya"
+        },
+        "hint": "There are seven continents. One of these is a country.",
+        "why": "Africa, Asia and South America are continents. Kenya is a country in Africa."
+      },
+      "af": {
+        "prompt": "Kies AL die kontinente.",
+        "options": {
+          "a": "Afrika",
+          "b": "Asië",
+          "c": "Suid-Amerika",
+          "d": "Kenia"
+        },
+        "hint": "Daar is sewe kontinente. Een hiervan is 'n land.",
+        "why": "Afrika, Asië en Suid-Amerika is kontinente. Kenia is 'n land in Afrika."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G5-T1-01-02-Q3",
+      "objective": "SSG-G5-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which direction is halfway between north and east?",
+        "options": {
+          "a": "north-east (NE)",
+          "b": "north-west (NW)",
+          "c": "south-east (SE)",
+          "d": "south-west (SW)"
+        },
+        "hint": "Put the two names together.",
+        "why": "Halfway between north and east is north-east."
+      },
+      "af": {
+        "prompt": "Watter rigting is halfpad tussen noord en oos?",
+        "options": {
+          "a": "noordoos (NO)",
+          "b": "noordwes (NW)",
+          "c": "suidoos (SO)",
+          "d": "suidwes (SW)"
+        },
+        "hint": "Sit die twee name saam.",
+        "why": "Halfpad tussen noord en oos is noordoos."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "COMPASS_MIXED",
+        "c": "COMPASS_MIXED",
+        "d": "COMPASS_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T1-01-03-Q1",
+      "objective": "SSG-G5-T1-01-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each ocean to where it is next to Africa.",
+        "options": {
+          "a": "Atlantic Ocean",
+          "b": "Indian Ocean",
+          "c": "Mediterranean Sea"
+        },
+        "targets": {
+          "1": "north of Africa",
+          "2": "west of Africa",
+          "3": "east of Africa"
+        },
+        "hint": "Look at a map of Africa.",
+        "why": "The Atlantic is to the west, the Indian Ocean to the east and the Mediterranean Sea to the north."
+      },
+      "af": {
+        "prompt": "Pas elke oseaan by waar dit langs Afrika is.",
+        "options": {
+          "a": "Atlantiese Oseaan",
+          "b": "Indiese Oseaan",
+          "c": "Middellandse See"
+        },
+        "targets": {
+          "1": "noord van Afrika",
+          "2": "wes van Afrika",
+          "3": "oos van Afrika"
+        },
+        "hint": "Kyk na 'n kaart van Afrika.",
+        "why": "Die Atlantiese Oseaan is in die weste, die Indiese Oseaan in die ooste en die Middellandse See in die noorde."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G5-T1-01-03-Q2",
+      "objective": "SSG-G5-T1-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a border?",
+        "options": {
+          "a": "a line that divides one country from another",
+          "b": "a capital city",
+          "c": "a kind of map symbol for a road",
+          "d": "the edge of the sea"
+        },
+        "hint": "Where does one country end and the next begin?",
+        "why": "A border is the line where one country ends and another begins."
+      },
+      "af": {
+        "prompt": "Wat is 'n grens?",
+        "options": {
+          "a": "'n lyn wat een land van 'n ander skei",
+          "b": "'n hoofstad",
+          "c": "'n soort kaartsimbool vir 'n pad",
+          "d": "die rand van die see"
+        },
+        "hint": "Waar eindig een land en begin die volgende?",
+        "why": "'n Grens is die lyn waar een land eindig en 'n ander begin."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G5-T1-01-03-Q3",
+      "objective": "SSG-G5-T1-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "A river can be the border between two countries.",
+        "hint": "Think of the Limpopo River.",
+        "why": "True: physical features like rivers and lakes are often borders. The Limpopo River is part of the border between South Africa and Zimbabwe."
+      },
+      "af": {
+        "prompt": "'n Rivier kan die grens tussen twee lande wees.",
+        "hint": "Dink aan die Limpoporivier.",
+        "why": "Waar: fisiese verskynsels soos riviere en mere is dikwels grense. Die Limpoporivier is deel van die grens tussen Suid-Afrika en Zimbabwe."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G5-T1-01-04-Q1",
+      "objective": "SSG-G5-T1-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "On a physical map, what do the colours usually show?",
+        "options": {
+          "a": "how high the land is above sea level",
+          "b": "which countries are rich",
+          "c": "where people live",
+          "d": "the names of cities"
+        },
+        "hint": "Look at the key of a physical map.",
+        "why": "A physical map uses colours (shading) to show how high or low the land is."
+      },
+      "af": {
+        "prompt": "Op 'n fisiese kaart, wat wys die kleure gewoonlik?",
+        "options": {
+          "a": "hoe hoog die land bo seespieël is",
+          "b": "watter lande ryk is",
+          "c": "waar mense woon",
+          "d": "die name van stede"
+        },
+        "hint": "Kyk na die sleutel van 'n fisiese kaart.",
+        "why": "'n Fisiese kaart gebruik kleure (skakering) om te wys hoe hoog of laag die land is."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G5-T1-01-04-Q2",
+      "objective": "SSG-G5-T1-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "A spot height on a map gives the height of one place in metres above sea level.",
+        "hint": "A spot height is a dot with a number.",
+        "why": "True: a spot height is a dot with a number that shows the height of that place above sea level."
+      },
+      "af": {
+        "prompt": "'n Punthoogte op 'n kaart gee die hoogte van een plek in meter bo seespieël.",
+        "hint": "'n Punthoogte is 'n kolletjie met 'n getal.",
+        "why": "Waar: 'n punthoogte is 'n kolletjie met 'n getal wat die hoogte van daardie plek bo seespieël wys."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G5-T1-01-04-Q3",
+      "objective": "SSG-G5-T1-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "On a physical map, green shows low land and brown shows high land. A place is dark brown. What is it most likely to be?",
+        "options": {
+          "a": "high mountains",
+          "b": "a coastal plain",
+          "c": "the sea",
+          "d": "a lake"
+        },
+        "hint": "Dark brown means very high.",
+        "why": "Darker brown shows higher land, so it is most likely high mountains."
+      },
+      "af": {
+        "prompt": "Op 'n fisiese kaart wys groen lae land en bruin hoë land. 'n Plek is donkerbruin. Wat is dit heel waarskynlik?",
+        "options": {
+          "a": "hoë berge",
+          "b": "'n kusvlakte",
+          "c": "die see",
+          "d": "'n meer"
+        },
+        "hint": "Donkerbruin beteken baie hoog.",
+        "why": "Donkerder bruin wys hoër land, dus is dit heel waarskynlik hoë berge."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FEATURE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T1-01-05-Q1",
+      "objective": "SSG-G5-T1-01-05",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the landlocked countries (countries with no coastline).",
+        "options": {
+          "a": "Lesotho",
+          "b": "Botswana",
+          "c": "Zimbabwe",
+          "d": "Namibia"
+        },
+        "hint": "Which one touches the Atlantic Ocean?",
+        "why": "Lesotho, Botswana and Zimbabwe have no coastline. Namibia has a long coast on the Atlantic Ocean."
+      },
+      "af": {
+        "prompt": "Kies AL die landgeslote lande (lande sonder 'n kuslyn).",
+        "options": {
+          "a": "Lesotho",
+          "b": "Botswana",
+          "c": "Zimbabwe",
+          "d": "Namibië"
+        },
+        "hint": "Watter een raak aan die Atlantiese Oseaan?",
+        "why": "Lesotho, Botswana en Zimbabwe het geen kuslyn nie. Namibië het 'n lang kus aan die Atlantiese Oseaan."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G5-T1-01-05-Q2",
+      "objective": "SSG-G5-T1-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Madagascar is...",
+        "options": {
+          "a": "a country and an island",
+          "b": "a city in Kenya",
+          "c": "a desert",
+          "d": "a continent"
+        },
+        "hint": "It is in the Indian Ocean, east of Africa.",
+        "why": "Madagascar is a big island in the Indian Ocean and it is also a country."
+      },
+      "af": {
+        "prompt": "Madagaskar is...",
+        "options": {
+          "a": "'n land en 'n eiland",
+          "b": "'n stad in Kenia",
+          "c": "'n woestyn",
+          "d": "'n kontinent"
+        },
+        "hint": "Dit lê in die Indiese Oseaan, oos van Afrika.",
+        "why": "Madagaskar is 'n groot eiland in die Indiese Oseaan en dit is ook 'n land."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CONTINENT_COUNTRY_MIXED",
+        "d": "CONTINENT_COUNTRY_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T1-01-05-Q3",
+      "objective": "SSG-G5-T1-01-05",
+      "format": "match",
+      "en": {
+        "prompt": "Match each big African city to its country.",
+        "options": {
+          "a": "Cairo",
+          "b": "Lagos",
+          "c": "Nairobi"
+        },
+        "targets": {
+          "1": "Kenya",
+          "2": "Egypt",
+          "3": "Nigeria"
+        },
+        "hint": "Use a map of Africa.",
+        "why": "Cairo is in Egypt, Lagos in Nigeria and Nairobi in Kenya."
+      },
+      "af": {
+        "prompt": "Pas elke groot Afrika-stad by sy land.",
+        "options": {
+          "a": "Kaïro",
+          "b": "Lagos",
+          "c": "Nairobi"
+        },
+        "targets": {
+          "1": "Kenia",
+          "2": "Egipte",
+          "3": "Nigerië"
+        },
+        "hint": "Gebruik 'n kaart van Afrika.",
+        "why": "Kaïro is in Egipte, Lagos in Nigerië en Nairobi in Kenia."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G5-T1-01-06-Q1",
+      "objective": "SSG-G5-T1-01-06",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the countries that share a border with South Africa.",
+        "options": {
+          "a": "Botswana",
+          "b": "Mozambique",
+          "c": "Lesotho",
+          "d": "Kenya"
+        },
+        "hint": "Which one is far away in East Africa?",
+        "why": "Botswana, Mozambique and Lesotho are South Africa's neighbours. Kenya is far to the north."
+      },
+      "af": {
+        "prompt": "Kies AL die lande wat 'n grens met Suid-Afrika deel.",
+        "options": {
+          "a": "Botswana",
+          "b": "Mosambiek",
+          "c": "Lesotho",
+          "d": "Kenia"
+        },
+        "hint": "Watter een is ver weg in Oos-Afrika?",
+        "why": "Botswana, Mosambiek en Lesotho is Suid-Afrika se buurlande. Kenia is ver noord."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G5-T1-01-06-Q2",
+      "objective": "SSG-G5-T1-01-06",
+      "format": "match",
+      "en": {
+        "prompt": "Match each neighbouring country to its capital city.",
+        "options": {
+          "a": "Lesotho",
+          "b": "Botswana",
+          "c": "Namibia",
+          "d": "Zimbabwe"
+        },
+        "targets": {
+          "1": "Harare",
+          "2": "Maseru",
+          "3": "Gaborone",
+          "4": "Windhoek"
+        },
+        "hint": "Each country has one capital.",
+        "why": "Maseru is the capital of Lesotho, Gaborone of Botswana, Windhoek of Namibia and Harare of Zimbabwe."
+      },
+      "af": {
+        "prompt": "Pas elke buurland by sy hoofstad.",
+        "options": {
+          "a": "Lesotho",
+          "b": "Botswana",
+          "c": "Namibië",
+          "d": "Zimbabwe"
+        },
+        "targets": {
+          "1": "Harare",
+          "2": "Maseru",
+          "3": "Gaborone",
+          "4": "Windhoek"
+        },
+        "hint": "Elke land het een hoofstad.",
+        "why": "Maseru is die hoofstad van Lesotho, Gaborone van Botswana, Windhoek van Namibië en Harare van Zimbabwe."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "4",
+        "d": "1"
+      }
+    },
+    {
+      "id": "SSG-G5-T1-01-06-Q3",
+      "objective": "SSG-G5-T1-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which country is completely surrounded by South Africa?",
+        "options": {
+          "a": "Lesotho",
+          "b": "Botswana",
+          "c": "Mozambique",
+          "d": "Namibia"
+        },
+        "hint": "It is a mountain kingdom.",
+        "why": "Lesotho is a small mountain country with South Africa all around it."
+      },
+      "af": {
+        "prompt": "Watter land word heeltemal deur Suid-Afrika omring?",
+        "options": {
+          "a": "Lesotho",
+          "b": "Botswana",
+          "c": "Mosambiek",
+          "d": "Namibië"
+        },
+        "hint": "Dit is 'n bergkoninkryk.",
+        "why": "Lesotho is 'n klein bergland met Suid-Afrika rondom dit."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "LANDLOCKED_MIXED",
+        "d": "LANDLOCKED_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T1-01-07-Q1",
+      "objective": "SSG-G5-T1-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is Africa's highest mountain?",
+        "options": {
+          "a": "Kilimanjaro",
+          "b": "Table Mountain",
+          "c": "Mount Kenya",
+          "d": "the Drakensberg"
+        },
+        "hint": "It is in Tanzania and has snow on top.",
+        "why": "Kilimanjaro, in Tanzania, is the highest mountain in Africa. Mount Kenya is the second highest."
+      },
+      "af": {
+        "prompt": "Wat is Afrika se hoogste berg?",
+        "options": {
+          "a": "Kilimanjaro",
+          "b": "Tafelberg",
+          "c": "Berg Kenia",
+          "d": "die Drakensberg"
+        },
+        "hint": "Dit is in Tanzanië en het sneeu bo-op.",
+        "why": "Kilimanjaro, in Tanzanië, is die hoogste berg in Afrika. Berg Kenia is die tweede hoogste."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G5-T1-01-07-Q2",
+      "objective": "SSG-G5-T1-01-07",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the lakes that are among Africa's largest.",
+        "options": {
+          "a": "Lake Victoria",
+          "b": "Lake Tanganyika",
+          "c": "Lake Malawi",
+          "d": "Lake Kilimanjaro"
+        },
+        "hint": "One of these is a mountain's name.",
+        "why": "Victoria, Tanganyika and Malawi are Africa's three largest lakes. Kilimanjaro is a mountain."
+      },
+      "af": {
+        "prompt": "Kies AL die mere wat van Afrika se grootste is.",
+        "options": {
+          "a": "Victoriameer",
+          "b": "Tanganjikameer",
+          "c": "Malawimeer",
+          "d": "Kilimanjaromeer"
+        },
+        "hint": "Een hiervan is die naam van 'n berg.",
+        "why": "Victoria, Tanganjika en Malawi is Afrika se drie grootste mere. Kilimanjaro is 'n berg."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G5-T1-01-07-Q3",
+      "objective": "SSG-G5-T1-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "Lake Victoria is the largest lake in Africa.",
+        "hint": "It is shared by Uganda, Kenya and Tanzania.",
+        "why": "True: Lake Victoria is Africa's largest lake."
+      },
+      "af": {
+        "prompt": "Victoriameer is die grootste meer in Afrika.",
+        "hint": "Uganda, Kenia en Tanzanië deel dit.",
+        "why": "Waar: Victoriameer is Afrika se grootste meer."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G5-T1-01-08-Q1",
+      "objective": "SSG-G5-T1-01-08",
+      "format": "match",
+      "en": {
+        "prompt": "Match each feature to what it is.",
+        "options": {
+          "a": "the Sahara",
+          "b": "the Nile",
+          "c": "Victoria Falls"
+        },
+        "targets": {
+          "1": "a waterfall",
+          "2": "a desert",
+          "3": "a river"
+        },
+        "hint": "Desert, river or waterfall?",
+        "why": "The Sahara is a desert, the Nile is a river and Victoria Falls is a waterfall."
+      },
+      "af": {
+        "prompt": "Pas elke verskynsel by wat dit is.",
+        "options": {
+          "a": "die Sahara",
+          "b": "die Nyl",
+          "c": "Victoria-waterval"
+        },
+        "targets": {
+          "1": "'n waterval",
+          "2": "'n woestyn",
+          "3": "'n rivier"
+        },
+        "hint": "Woestyn, rivier of waterval?",
+        "why": "Die Sahara is 'n woestyn, die Nyl is 'n rivier en Victoria-waterval is 'n waterval."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G5-T1-01-08-Q2",
+      "objective": "SSG-G5-T1-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "On which river is the Victoria Falls?",
+        "options": {
+          "a": "the Zambezi",
+          "b": "the Nile",
+          "c": "the Limpopo",
+          "d": "the Gariep-Orange"
+        },
+        "hint": "It is on the border of Zambia and Zimbabwe.",
+        "why": "The Victoria Falls is on the Zambezi River, between Zambia and Zimbabwe."
+      },
+      "af": {
+        "prompt": "Op watter rivier is die Victoria-waterval?",
+        "options": {
+          "a": "die Zambezi",
+          "b": "die Nyl",
+          "c": "die Limpopo",
+          "d": "die Gariep-Oranje"
+        },
+        "hint": "Dit is op die grens van Zambië en Zimbabwe.",
+        "why": "Die Victoria-waterval is op die Zambezirivier, tussen Zambië en Zimbabwe."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FEATURE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T1-01-08-Q3",
+      "objective": "SSG-G5-T1-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which desert lies along the coast of Namibia?",
+        "options": {
+          "a": "the Namib",
+          "b": "the Sahara",
+          "c": "the Nile",
+          "d": "Kilimanjaro"
+        },
+        "hint": "Its name sounds like the country.",
+        "why": "The Namib Desert is along Namibia's coast. The Sahara is in North Africa."
+      },
+      "af": {
+        "prompt": "Watter woestyn lê langs die kus van Namibië?",
+        "options": {
+          "a": "die Namib",
+          "b": "die Sahara",
+          "c": "die Nyl",
+          "d": "Kilimanjaro"
+        },
+        "hint": "Sy naam klink soos die land.",
+        "why": "Die Namibwoestyn lê langs Namibië se kus. Die Sahara is in Noord-Afrika."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "FEATURE_MIXED",
+        "d": "FEATURE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T2-01-02-Q1",
+      "objective": "SSG-G5-T2-01-02",
+      "format": "order",
+      "en": {
+        "prompt": "Put these in order from the coast going inland.",
+        "options": {
+          "a": "plateau",
+          "b": "coastal plain",
+          "c": "escarpment"
+        },
+        "hint": "The escarpment is the steep edge between low and high land.",
+        "why": "From the coast you cross the low coastal plain, climb the steep escarpment, and reach the high, flat plateau."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie van die kus af landinwaarts.",
+        "options": {
+          "a": "plato",
+          "b": "kusvlakte",
+          "c": "eskarp"
+        },
+        "hint": "Die eskarp is die steil rand tussen lae en hoë land.",
+        "why": "Van die kus af gaan jy oor die lae kusvlakte, klim teen die steil eskarp op, en kom by die hoë, plat plato."
+      },
+      "answer": ["b", "c", "a"]
+    },
+    {
+      "id": "SSG-G5-T2-01-02-Q2",
+      "objective": "SSG-G5-T2-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a plateau?",
+        "options": {
+          "a": "a large, high area of fairly flat land",
+          "b": "a deep valley",
+          "c": "a low, flat area next to the sea",
+          "d": "a single tall mountain"
+        },
+        "hint": "Most of South Africa's inland is a plateau.",
+        "why": "A plateau is high land that is quite flat on top, like the Highveld."
+      },
+      "af": {
+        "prompt": "Wat is 'n plato?",
+        "options": {
+          "a": "'n groot, hoë gebied van redelik plat land",
+          "b": "'n diep vallei",
+          "c": "'n lae, plat gebied langs die see",
+          "d": "'n enkele hoë berg"
+        },
+        "hint": "Die meeste van Suid-Afrika se binneland is 'n plato.",
+        "why": "'n Plato is hoë land wat bo redelik plat is, soos die Hoëveld."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "FEATURE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T2-01-02-Q3",
+      "objective": "SSG-G5-T2-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Sea level is the height we use to measure how high the land is.",
+        "hint": "Heights are given 'above sea level'.",
+        "why": "True: heights are measured from sea level, which counts as 0 metres."
+      },
+      "af": {
+        "prompt": "Seespieël is die hoogte wat ons gebruik om te meet hoe hoog die land is.",
+        "hint": "Hoogtes word 'bo seespieël' gegee.",
+        "why": "Waar: hoogtes word van seespieël af gemeet, wat as 0 meter tel."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G5-T2-01-03-Q1",
+      "objective": "SSG-G5-T2-01-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each region to what it is like.",
+        "options": {
+          "a": "Highveld",
+          "b": "Lowveld",
+          "c": "Great Karoo"
+        },
+        "targets": {
+          "1": "very dry land with small bushes",
+          "2": "high, flat grassland",
+          "3": "low and hot, east of the escarpment"
+        },
+        "hint": "The names give clues.",
+        "why": "The Highveld is high grassland, the Lowveld is low and hot, and the Great Karoo is dry."
+      },
+      "af": {
+        "prompt": "Pas elke streek by hoe dit is.",
+        "options": {
+          "a": "Hoëveld",
+          "b": "Laeveld",
+          "c": "Groot Karoo"
+        },
+        "targets": {
+          "1": "baie droë land met klein bossies",
+          "2": "hoë, plat grasveld",
+          "3": "laag en warm, oos van die eskarp"
+        },
+        "hint": "Die name gee leidrade.",
+        "why": "Die Hoëveld is hoë grasveld, die Laeveld is laag en warm, en die Groot Karoo is droog."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G5-T2-01-03-Q2",
+      "objective": "SSG-G5-T2-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a bay?",
+        "options": {
+          "a": "a part of the sea that curves into the land",
+          "b": "land that sticks out into the sea",
+          "c": "a high mountain",
+          "d": "a river's source"
+        },
+        "hint": "A cape sticks out; a bay curves in.",
+        "why": "A bay is where the sea curves into the land. A cape is land that sticks out into the sea."
+      },
+      "af": {
+        "prompt": "Wat is 'n baai?",
+        "options": {
+          "a": "'n deel van die see wat in die land inbuig",
+          "b": "land wat in die see uitsteek",
+          "c": "'n hoë berg",
+          "d": "'n rivier se bron"
+        },
+        "hint": "'n Kaap steek uit; 'n baai buig in.",
+        "why": "'n Baai is waar die see in die land inbuig. 'n Kaap is land wat in die see uitsteek."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FEATURE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T2-01-03-Q3",
+      "objective": "SSG-G5-T2-01-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the dry regions of South Africa.",
+        "options": {
+          "a": "the Kalahari",
+          "b": "the Great Karoo",
+          "c": "Namaqualand",
+          "d": "the Lowveld near Mbombela"
+        },
+        "hint": "They are mostly in the west.",
+        "why": "The Kalahari, Great Karoo and Namaqualand are dry. The Lowveld gets summer rain."
+      },
+      "af": {
+        "prompt": "Kies AL die droë streke van Suid-Afrika.",
+        "options": {
+          "a": "die Kalahari",
+          "b": "die Groot Karoo",
+          "c": "Namakwaland",
+          "d": "die Laeveld naby Mbombela"
+        },
+        "hint": "Hulle is meestal in die weste.",
+        "why": "Die Kalahari, Groot Karoo en Namakwaland is droog. Die Laeveld kry somerreën."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G5-T2-01-04-Q1",
+      "objective": "SSG-G5-T2-01-04",
+      "format": "match",
+      "en": {
+        "prompt": "Match each place to its province.",
+        "options": {
+          "a": "Table Mountain",
+          "b": "Lake St Lucia",
+          "c": "Augrabies Falls"
+        },
+        "targets": {
+          "1": "Northern Cape",
+          "2": "Western Cape",
+          "3": "KwaZulu-Natal"
+        },
+        "hint": "Use a map of South Africa.",
+        "why": "Table Mountain is in the Western Cape, Lake St Lucia in KwaZulu-Natal and the Augrabies Falls in the Northern Cape."
+      },
+      "af": {
+        "prompt": "Pas elke plek by sy provinsie.",
+        "options": {
+          "a": "Tafelberg",
+          "b": "St. Lucia-meer",
+          "c": "Augrabies-waterval"
+        },
+        "targets": {
+          "1": "Noord-Kaap",
+          "2": "Wes-Kaap",
+          "3": "KwaZulu-Natal"
+        },
+        "hint": "Gebruik 'n kaart van Suid-Afrika.",
+        "why": "Tafelberg is in die Wes-Kaap, St. Lucia-meer in KwaZulu-Natal en die Augrabies-waterval in die Noord-Kaap."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G5-T2-01-04-Q2",
+      "objective": "SSG-G5-T2-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What kind of feature is the uKhahlamba-Drakensberg?",
+        "options": {
+          "a": "a mountain range",
+          "b": "a lake",
+          "c": "a bay",
+          "d": "a desert"
+        },
+        "hint": "It is South Africa's highest...",
+        "why": "The uKhahlamba-Drakensberg is a long mountain range, part of the escarpment."
+      },
+      "af": {
+        "prompt": "Watter soort verskynsel is die uKhahlamba-Drakensberg?",
+        "options": {
+          "a": "'n bergreeks",
+          "b": "'n meer",
+          "c": "'n baai",
+          "d": "'n woestyn"
+        },
+        "hint": "Dit is Suid-Afrika se hoogste...",
+        "why": "Die uKhahlamba-Drakensberg is 'n lang bergreeks, deel van die eskarp."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FEATURE_MIXED",
+        "d": "FEATURE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T2-01-04-Q3",
+      "objective": "SSG-G5-T2-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Algoa Bay is on the coast near which city?",
+        "options": {
+          "a": "Gqeberha (Port Elizabeth)",
+          "b": "Polokwane",
+          "c": "Kimberley",
+          "d": "Bloemfontein"
+        },
+        "hint": "A bay must be at the sea.",
+        "why": "Algoa Bay is in the Eastern Cape at Gqeberha. The other cities are inland."
+      },
+      "af": {
+        "prompt": "Algoabaai is aan die kus naby watter stad?",
+        "options": {
+          "a": "Gqeberha (Port Elizabeth)",
+          "b": "Polokwane",
+          "c": "Kimberley",
+          "d": "Bloemfontein"
+        },
+        "hint": "'n Baai moet by die see wees.",
+        "why": "Algoabaai is in die Oos-Kaap by Gqeberha. Die ander stede is in die binneland."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G5-T2-01-05-Q1",
+      "objective": "SSG-G5-T2-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where does a river begin?",
+        "options": {
+          "a": "at its source, usually in high land",
+          "b": "at its mouth, at the sea",
+          "c": "in a dam wall",
+          "d": "in a desert"
+        },
+        "hint": "Water flows downhill.",
+        "why": "A river begins at its source, often in mountains, and flows downhill to its mouth at the sea."
+      },
+      "af": {
+        "prompt": "Waar begin 'n rivier?",
+        "options": {
+          "a": "by sy bron, gewoonlik in hoë land",
+          "b": "by sy monding, by die see",
+          "c": "in 'n damwal",
+          "d": "in 'n woestyn"
+        },
+        "hint": "Water vloei afdraand.",
+        "why": "'n Rivier begin by sy bron, dikwels in berge, en vloei afdraand na sy monding by die see."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "RIVER_FLOW_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T2-01-05-Q2",
+      "objective": "SSG-G5-T2-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a tributary?",
+        "options": {
+          "a": "a smaller river that flows into a bigger one",
+          "b": "the end of a river",
+          "c": "a waterfall",
+          "d": "a dam"
+        },
+        "hint": "Think of the branches of a tree.",
+        "why": "A tributary is a smaller river that joins a bigger river."
+      },
+      "af": {
+        "prompt": "Wat is 'n sytak?",
+        "options": {
+          "a": "'n kleiner rivier wat in 'n groter een invloei",
+          "b": "die einde van 'n rivier",
+          "c": "'n waterval",
+          "d": "'n dam"
+        },
+        "hint": "Dink aan die takke van 'n boom.",
+        "why": "'n Sytak is 'n kleiner rivier wat by 'n groter rivier aansluit."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G5-T2-01-05-Q3",
+      "objective": "SSG-G5-T2-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "A catchment area is all the land from which rain drains into one river system.",
+        "hint": "Where does the river's water come from?",
+        "why": "True: rain that falls anywhere in the catchment area ends up in that river and its tributaries."
+      },
+      "af": {
+        "prompt": "'n Opvanggebied is al die land waarvandaan reën in een rivierstelsel invloei.",
+        "hint": "Waar kom die rivier se water vandaan?",
+        "why": "Waar: reën wat enige plek in die opvanggebied val, beland in daardie rivier en sy sytakke."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G5-T2-01-06-Q1",
+      "objective": "SSG-G5-T2-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is the main tributary of the Gariep-Orange River?",
+        "options": {
+          "a": "the Vaal River",
+          "b": "the Nile",
+          "c": "the Zambezi",
+          "d": "the Limpopo"
+        },
+        "hint": "It flows past the Highveld.",
+        "why": "The Vaal River joins the Gariep-Orange River in the Northern Cape."
+      },
+      "af": {
+        "prompt": "Watter een is die belangrikste sytak van die Gariep-Oranjerivier?",
+        "options": {
+          "a": "die Vaalrivier",
+          "b": "die Nyl",
+          "c": "die Zambezi",
+          "d": "die Limpopo"
+        },
+        "hint": "Dit vloei verby die Hoëveld.",
+        "why": "Die Vaalrivier sluit in die Noord-Kaap by die Gariep-Oranjerivier aan."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G5-T2-01-06-Q2",
+      "objective": "SSG-G5-T2-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The Gariep-Orange River starts in the mountains of Lesotho. Into which ocean does it flow?",
+        "options": {
+          "a": "the Atlantic Ocean, in the west",
+          "b": "the Indian Ocean, in the east",
+          "c": "the Mediterranean Sea",
+          "d": "it does not reach the sea"
+        },
+        "hint": "It forms the border with Namibia.",
+        "why": "The Gariep-Orange River flows west and enters the Atlantic Ocean at the Namibian border."
+      },
+      "af": {
+        "prompt": "Die Gariep-Oranjerivier begin in die berge van Lesotho. In watter oseaan vloei dit?",
+        "options": {
+          "a": "die Atlantiese Oseaan, in die weste",
+          "b": "die Indiese Oseaan, in die ooste",
+          "c": "die Middellandse See",
+          "d": "dit bereik nie die see nie"
+        },
+        "hint": "Dit vorm die grens met Namibië.",
+        "why": "Die Gariep-Oranjerivier vloei wes en mond by die Namibiese grens in die Atlantiese Oseaan uit."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "COMPASS_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T2-01-06-Q3",
+      "objective": "SSG-G5-T2-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "The Limpopo River flows east into the Indian Ocean.",
+        "hint": "It flows through Mozambique to the sea.",
+        "why": "True: the Limpopo flows east through Mozambique into the Indian Ocean."
+      },
+      "af": {
+        "prompt": "Die Limpoporivier vloei oos in die Indiese Oseaan in.",
+        "hint": "Dit vloei deur Mosambiek na die see.",
+        "why": "Waar: die Limpopo vloei oos deur Mosambiek in die Indiese Oseaan."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G5-T2-01-07-Q1",
+      "objective": "SSG-G5-T2-01-07",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do many people live along rivers?",
+        "options": {
+          "a": "They can get water for drinking and farming",
+          "b": "Rivers keep away rain",
+          "c": "Land near rivers is always high"
+        },
+        "hint": "What do people need every day?",
+        "why": "Rivers give water for people, animals and crops, so settlements often grow next to them."
+      },
+      "af": {
+        "prompt": "Waarom woon baie mense langs riviere?",
+        "options": {
+          "a": "Hulle kan water vir drink en boerdery kry",
+          "b": "Riviere hou reën weg",
+          "c": "Land naby riviere is altyd hoog"
+        },
+        "hint": "Wat het mense elke dag nodig?",
+        "why": "Riviere gee water vir mense, diere en gewasse, dus groei nedersettings dikwels langs hulle."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FEATURE_MIXED",
+        "c": "RIVER_FLOW_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T2-01-07-Q2",
+      "objective": "SSG-G5-T2-01-07",
+      "format": "match",
+      "en": {
+        "prompt": "Match each physical feature to a human activity there.",
+        "options": {
+          "a": "a flat, fertile river valley",
+          "b": "a sandy beach",
+          "c": "steep mountain slopes"
+        },
+        "targets": {
+          "1": "hiking",
+          "2": "growing crops",
+          "3": "tourism"
+        },
+        "hint": "What do people do in each place?",
+        "why": "Flat valleys are good for crops, beaches bring tourists, and mountains are good for hiking."
+      },
+      "af": {
+        "prompt": "Pas elke fisiese verskynsel by 'n menslike aktiwiteit daar.",
+        "options": {
+          "a": "'n plat, vrugbare riviervallei",
+          "b": "'n sanderige strand",
+          "c": "steil berghange"
+        },
+        "targets": {
+          "1": "stap",
+          "2": "gewasse verbou",
+          "3": "toerisme"
+        },
+        "hint": "Wat doen mense op elke plek?",
+        "why": "Plat valleie is goed vir gewasse, strande lok toeriste, en berge is goed vir stap."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G5-T2-01-07-Q3",
+      "objective": "SSG-G5-T2-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "Fewer people live in very dry areas, like the Kalahari, than in wetter areas.",
+        "hint": "Think about water.",
+        "why": "True: dry areas have little water for people and farming, so fewer people live there."
+      },
+      "af": {
+        "prompt": "Minder mense woon in baie droë gebiede, soos die Kalahari, as in natter gebiede.",
+        "hint": "Dink aan water.",
+        "why": "Waar: droë gebiede het min water vir mense en boerdery, dus woon minder mense daar."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G5-T2-01-08-Q1",
+      "objective": "SSG-G5-T2-01-08",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the ways a dam changes the physical environment.",
+        "options": {
+          "a": "land behind the wall is flooded",
+          "b": "less water flows down the river",
+          "c": "animals and plants lose their homes",
+          "d": "it makes mountains higher"
+        },
+        "hint": "What happens when a river is blocked?",
+        "why": "A dam floods land, reduces river flow downstream and can destroy habitats. It does not change mountains."
+      },
+      "af": {
+        "prompt": "Kies AL die maniere waarop 'n dam die fisiese omgewing verander.",
+        "options": {
+          "a": "land agter die wal word oorstroom",
+          "b": "minder water vloei by die rivier af",
+          "c": "diere en plante verloor hul tuistes",
+          "d": "dit maak berge hoër"
+        },
+        "hint": "Wat gebeur as 'n rivier versper word?",
+        "why": "'n Dam oorstroom land, verminder die rivier se vloei stroomaf en kan habitatte vernietig. Dit verander nie berge nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G5-T2-01-08-Q2",
+      "objective": "SSG-G5-T2-01-08",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do people build dams even though they change the environment?",
+        "options": {
+          "a": "To store water for towns, farms and electricity",
+          "b": "To make rivers flow uphill",
+          "c": "To make the water salty"
+        },
+        "hint": "South Africa is a dry country.",
+        "why": "Dams store water for dry times, for towns, farms and sometimes to make electricity."
+      },
+      "af": {
+        "prompt": "Waarom bou mense damme al verander hulle die omgewing?",
+        "options": {
+          "a": "Om water vir dorpe, plase en elektrisiteit te stoor",
+          "b": "Om riviere opdraand te laat vloei",
+          "c": "Om die water sout te maak"
+        },
+        "hint": "Suid-Afrika is 'n droë land.",
+        "why": "Damme stoor water vir droë tye, vir dorpe, plase en soms om elektrisiteit op te wek."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "RIVER_FLOW_MIXED",
+        "c": "FEATURE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T2-01-08-Q3",
+      "objective": "SSG-G5-T2-01-08",
+      "format": "true_false",
+      "en": {
+        "prompt": "The Gariep Dam, on the Gariep-Orange River, is the largest dam in South Africa.",
+        "hint": "Its name is the same as the river's.",
+        "why": "True: the Gariep Dam holds more water than any other dam in South Africa."
+      },
+      "af": {
+        "prompt": "Die Gariepdam, op die Gariep-Oranjerivier, is die grootste dam in Suid-Afrika.",
+        "hint": "Sy naam is dieselfde as die rivier s'n.",
+        "why": "Waar: die Gariepdam hou meer water as enige ander dam in Suid-Afrika."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G5-T3-01-02-Q1",
+      "objective": "SSG-G5-T3-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each instrument to what it measures.",
+        "options": {
+          "a": "thermometer",
+          "b": "rain gauge",
+          "c": "wind vane"
+        },
+        "targets": {
+          "1": "wind direction",
+          "2": "temperature, in °C",
+          "3": "rainfall, in mm"
+        },
+        "hint": "'Thermo' means heat.",
+        "why": "A thermometer measures temperature in degrees Celsius, a rain gauge measures rain in millimetres, and a wind vane shows wind direction."
+      },
+      "af": {
+        "prompt": "Pas elke instrument by wat dit meet.",
+        "options": {
+          "a": "termometer",
+          "b": "reënmeter",
+          "c": "weerhaan"
+        },
+        "targets": {
+          "1": "windrigting",
+          "2": "temperatuur, in °C",
+          "3": "reënval, in mm"
+        },
+        "hint": "'Termo' beteken hitte.",
+        "why": "'n Termometer meet temperatuur in grade Celsius, 'n reënmeter meet reën in millimeter, en 'n weerhaan wys windrigting."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G5-T3-01-02-Q2",
+      "objective": "SSG-G5-T3-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the kinds of precipitation.",
+        "options": {
+          "a": "rain",
+          "b": "hail",
+          "c": "snow",
+          "d": "wind"
+        },
+        "hint": "Precipitation is water falling from the clouds.",
+        "why": "Rain, hail and snow fall from clouds, so they are precipitation. Wind is moving air."
+      },
+      "af": {
+        "prompt": "Kies AL die soorte neerslag.",
+        "options": {
+          "a": "reën",
+          "b": "hael",
+          "c": "sneeu",
+          "d": "wind"
+        },
+        "hint": "Neerslag is water wat uit die wolke val.",
+        "why": "Reën, hael en sneeu val uit wolke, dus is hulle neerslag. Wind is bewegende lug."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G5-T3-01-02-Q3",
+      "objective": "SSG-G5-T3-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A rain gauge shows 12. What is the unit?",
+        "options": {
+          "a": "millimetres (mm)",
+          "b": "degrees Celsius (°C)",
+          "c": "kilograms (kg)",
+          "d": "hours"
+        },
+        "hint": "Rain is measured by how deep it is.",
+        "why": "Rainfall is measured in millimetres."
+      },
+      "af": {
+        "prompt": "'n Reënmeter wys 12. Wat is die eenheid?",
+        "options": {
+          "a": "millimeter (mm)",
+          "b": "grade Celsius (°C)",
+          "c": "kilogram (kg)",
+          "d": "ure"
+        },
+        "hint": "Reën word gemeet volgens hoe diep dit is.",
+        "why": "Reënval word in millimeter gemeet."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "INSTRUMENT_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T3-01-03-Q1",
+      "objective": "SSG-G5-T3-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A wind is blowing from the south towards the north. What is it called?",
+        "options": {
+          "a": "a south wind",
+          "b": "a north wind",
+          "c": "an east wind",
+          "d": "a west wind"
+        },
+        "hint": "Winds are named after where they come FROM.",
+        "why": "Winds are named after the direction they blow from, so it is a south wind."
+      },
+      "af": {
+        "prompt": "'n Wind waai van die suide na die noorde. Wat word dit genoem?",
+        "options": {
+          "a": "'n suidewind",
+          "b": "'n noordewind",
+          "c": "'n oostewind",
+          "d": "'n westewind"
+        },
+        "hint": "Winde word genoem na waarvandaan hulle KOM.",
+        "why": "Winde word genoem na die rigting waarvandaan hulle waai, dus is dit 'n suidewind."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WIND_DIRECTION_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T3-01-03-Q2",
+      "objective": "SSG-G5-T3-01-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "A weather report says a cold front with heavy rain is coming. Choose ALL the sensible things to do.",
+        "options": {
+          "a": "take a raincoat",
+          "b": "wear warm clothes",
+          "c": "stay away from rivers that may flood",
+          "d": "plan a swim at the beach"
+        },
+        "hint": "Which plan does not fit cold, wet weather?",
+        "why": "Raincoats, warm clothes and staying away from flooding rivers make sense. It is not beach weather."
+      },
+      "af": {
+        "prompt": "'n Weerberig sê 'n koue front met swaar reën kom. Kies AL die verstandige dinge om te doen.",
+        "options": {
+          "a": "neem 'n reënjas",
+          "b": "trek warm klere aan",
+          "c": "bly weg van riviere wat kan oorstroom",
+          "d": "beplan om by die strand te swem"
+        },
+        "hint": "Watter plan pas nie by koue, nat weer nie?",
+        "why": "Reënjasse, warm klere en wegbly van oorstromende riviere maak sin. Dit is nie strandweer nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G5-T3-01-03-Q3",
+      "objective": "SSG-G5-T3-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Weather maps on television use symbols, such as a sun or a cloud with rain.",
+        "hint": "Think of the TV weather report.",
+        "why": "True: weather maps use symbols for sun, cloud, rain, storms and wind."
+      },
+      "af": {
+        "prompt": "Weerkaarte op televisie gebruik simbole, soos 'n son of 'n wolk met reën.",
+        "hint": "Dink aan die weerberig op TV.",
+        "why": "Waar: weerkaarte gebruik simbole vir son, wolke, reën, storms en wind."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G5-T3-01-06-Q1",
+      "objective": "SSG-G5-T3-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Most of South Africa gets its rain in which season?",
+        "options": {
+          "a": "summer",
+          "b": "winter",
+          "c": "never",
+          "d": "only in spring"
+        },
+        "hint": "Think of summer thunderstorms on the Highveld.",
+        "why": "Most of South Africa is a summer-rainfall area."
+      },
+      "af": {
+        "prompt": "In watter seisoen kry die meeste van Suid-Afrika sy reën?",
+        "options": {
+          "a": "somer",
+          "b": "winter",
+          "c": "nooit",
+          "d": "net in die lente"
+        },
+        "hint": "Dink aan somerse donderstorms op die Hoëveld.",
+        "why": "Die meeste van Suid-Afrika is 'n somerreënvalgebied."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G5-T3-01-06-Q2",
+      "objective": "SSG-G5-T3-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which part of South Africa gets most of its rain in winter?",
+        "options": {
+          "a": "the south-western Cape, around Cape Town",
+          "b": "Gauteng",
+          "c": "Limpopo",
+          "d": "the Free State"
+        },
+        "hint": "It is in the far south-west.",
+        "why": "The south-western Cape gets winter rain. Most other places get summer rain."
+      },
+      "af": {
+        "prompt": "Watter deel van Suid-Afrika kry die meeste van sy reën in die winter?",
+        "options": {
+          "a": "die Suidwes-Kaap, om Kaapstad",
+          "b": "Gauteng",
+          "c": "Limpopo",
+          "d": "die Vrystaat"
+        },
+        "hint": "Dit is in die uiterste suidweste.",
+        "why": "Die Suidwes-Kaap kry winterreën. Die meeste ander plekke kry somerreën."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G5-T3-01-06-Q3",
+      "objective": "SSG-G5-T3-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "The east of South Africa is generally wetter than the west.",
+        "hint": "Compare KwaZulu-Natal with the Northern Cape.",
+        "why": "True: rainfall generally gets less from east to west across South Africa."
+      },
+      "af": {
+        "prompt": "Die ooste van Suid-Afrika is oor die algemeen natter as die weste.",
+        "hint": "Vergelyk KwaZulu-Natal met die Noord-Kaap.",
+        "why": "Waar: reënval word oor die algemeen minder van oos na wes oor Suid-Afrika."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G5-T3-01-07-Q1",
+      "objective": "SSG-G5-T3-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which sentence describes CLIMATE, not weather?",
+        "options": {
+          "a": "Cape Town usually has wet winters and dry summers",
+          "b": "It is raining in Durban today",
+          "c": "Tomorrow will be windy",
+          "d": "This morning was foggy"
+        },
+        "hint": "Climate is the usual pattern over many years.",
+        "why": "Climate is the usual weather of a place over many years. The others describe weather on one day."
+      },
+      "af": {
+        "prompt": "Watter sin beskryf KLIMAAT, nie weer nie?",
+        "options": {
+          "a": "Kaapstad het gewoonlik nat winters en droë somers",
+          "b": "Dit reën vandag in Durban",
+          "c": "Môre sal winderig wees",
+          "d": "Vanoggend was mistig"
+        },
+        "hint": "Klimaat is die gewone patroon oor baie jare.",
+        "why": "Klimaat is die gewone weer van 'n plek oor baie jare. Die ander beskryf die weer op een dag."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WEATHER_CLIMATE_MIXED",
+        "c": "WEATHER_CLIMATE_MIXED",
+        "d": "WEATHER_CLIMATE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T3-01-07-Q2",
+      "objective": "SSG-G5-T3-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "Weather can change from hour to hour, but climate stays much the same over many years.",
+        "hint": "Think of a sudden storm.",
+        "why": "True: weather is day-to-day; climate is the average over a long time."
+      },
+      "af": {
+        "prompt": "Weer kan van uur tot uur verander, maar klimaat bly oor baie jare min of meer dieselfde.",
+        "hint": "Dink aan 'n skielike storm.",
+        "why": "Waar: weer is van dag tot dag; klimaat is die gemiddelde oor 'n lang tyd."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G5-T3-01-07-Q3",
+      "objective": "SSG-G5-T3-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Durban's summers are hot and the air feels wet and sticky. What is this kind of climate called?",
+        "options": {
+          "a": "humid",
+          "b": "dry",
+          "c": "cold",
+          "d": "cool"
+        },
+        "hint": "Wet, sticky air.",
+        "why": "Hot air with a lot of water vapour in it feels humid."
+      },
+      "af": {
+        "prompt": "Durban se somers is warm en die lug voel nat en taai. Wat word hierdie soort klimaat genoem?",
+        "options": {
+          "a": "bedompig",
+          "b": "droog",
+          "c": "koud",
+          "d": "koel"
+        },
+        "hint": "Nat, taai lug.",
+        "why": "Warm lug met baie waterdamp daarin voel bedompig."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G5-T3-01-08-Q1",
+      "objective": "SSG-G5-T3-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is natural vegetation?",
+        "options": {
+          "a": "plants that grow in a place without being planted by people",
+          "b": "crops on a farm",
+          "c": "plants in a garden",
+          "d": "plants sold in shops"
+        },
+        "hint": "Natural means not made by people.",
+        "why": "Natural vegetation grows on its own, suited to the climate of the place."
+      },
+      "af": {
+        "prompt": "Wat is natuurlike plantegroei?",
+        "options": {
+          "a": "plante wat op 'n plek groei sonder dat mense hulle plant",
+          "b": "gewasse op 'n plaas",
+          "c": "plante in 'n tuin",
+          "d": "plante wat in winkels verkoop word"
+        },
+        "hint": "Natuurlik beteken nie deur mense gemaak nie.",
+        "why": "Natuurlike plantegroei groei vanself en pas by die klimaat van die plek."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G5-T3-01-08-Q2",
+      "objective": "SSG-G5-T3-01-08",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Many Karoo plants have thick, fleshy leaves. Why?",
+        "options": {
+          "a": "They store water for the dry times",
+          "b": "It rains every day in the Karoo",
+          "c": "The leaves keep snow away"
+        },
+        "hint": "The Karoo is very dry.",
+        "why": "Thick leaves store water, which helps the plants survive long dry periods. This is an adaptation to the climate."
+      },
+      "af": {
+        "prompt": "Baie Karoo-plante het dik, vlesige blare. Waarom?",
+        "options": {
+          "a": "Hulle stoor water vir die droë tye",
+          "b": "Dit reën elke dag in die Karoo",
+          "c": "Die blare hou sneeu weg"
+        },
+        "hint": "Die Karoo is baie droog.",
+        "why": "Dik blare stoor water, wat die plante help om lang droë tydperke te oorleef. Dit is 'n aanpassing by die klimaat."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WEATHER_CLIMATE_MIXED",
+        "c": "WEATHER_CLIMATE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T3-01-08-Q3",
+      "objective": "SSG-G5-T3-01-08",
+      "format": "match",
+      "en": {
+        "prompt": "Match each kind of natural vegetation to where it grows.",
+        "options": {
+          "a": "fynbos",
+          "b": "savanna grassland",
+          "c": "small Karoo bushes"
+        },
+        "targets": {
+          "1": "the dry Karoo",
+          "2": "the south-western Cape, with winter rain",
+          "3": "the warm Lowveld and Limpopo, with summer rain"
+        },
+        "hint": "Think of the climate of each place.",
+        "why": "Fynbos grows in the winter-rain Cape, savanna in the warm summer-rain areas, and small bushes in the dry Karoo."
+      },
+      "af": {
+        "prompt": "Pas elke soort natuurlike plantegroei by waar dit groei.",
+        "options": {
+          "a": "fynbos",
+          "b": "savanna-grasveld",
+          "c": "klein Karoobossies"
+        },
+        "targets": {
+          "1": "die droë Karoo",
+          "2": "die Suidwes-Kaap, met winterreën",
+          "3": "die warm Laeveld en Limpopo, met somerreën"
+        },
+        "hint": "Dink aan die klimaat van elke plek.",
+        "why": "Fynbos groei in die Kaap met winterreën, savanna in die warm somerreëngebiede, en klein bossies in die droë Karoo."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G5-T4-01-01-Q1",
+      "objective": "SSG-G5-T4-01-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each mineral to one of its uses.",
+        "options": {
+          "a": "gold",
+          "b": "diamonds",
+          "c": "iron ore"
+        },
+        "targets": {
+          "1": "making steel",
+          "2": "jewellery",
+          "3": "cutting tools and jewellery"
+        },
+        "hint": "What is each one made into?",
+        "why": "Gold is used for jewellery, diamonds for cutting tools and jewellery, and iron ore to make steel."
+      },
+      "af": {
+        "prompt": "Pas elke mineraal by een van sy gebruike.",
+        "options": {
+          "a": "goud",
+          "b": "diamante",
+          "c": "ystererts"
+        },
+        "targets": {
+          "1": "staal maak",
+          "2": "juwele",
+          "3": "snygereedskap en juwele"
+        },
+        "hint": "Waarin word elkeen verander?",
+        "why": "Goud word vir juwele gebruik, diamante vir snygereedskap en juwele, en ystererts om staal te maak."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G5-T4-01-01-Q2",
+      "objective": "SSG-G5-T4-01-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why are minerals called non-renewable resources?",
+        "options": {
+          "a": "Once they are mined, they cannot be replaced",
+          "b": "They grow back every year",
+          "c": "Farmers can plant more of them"
+        },
+        "hint": "Minerals took millions of years to form.",
+        "why": "Minerals formed over millions of years. When they are used up, they are gone."
+      },
+      "af": {
+        "prompt": "Waarom word minerale nie-hernieubare hulpbronne genoem?",
+        "options": {
+          "a": "As hulle eers ontgin is, kan hulle nie vervang word nie",
+          "b": "Hulle groei elke jaar weer",
+          "c": "Boere kan meer daarvan plant"
+        },
+        "hint": "Minerale het miljoene jare geneem om te vorm.",
+        "why": "Minerale het oor miljoene jare gevorm. As hulle opgebruik is, is hulle weg."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "RENEWABLE_MIXED",
+        "c": "RENEWABLE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T4-01-01-Q3",
+      "objective": "SSG-G5-T4-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the minerals mined in South Africa.",
+        "options": {
+          "a": "gold",
+          "b": "platinum",
+          "c": "diamonds",
+          "d": "wool"
+        },
+        "hint": "Which one comes from sheep?",
+        "why": "Gold, platinum and diamonds are mined. Wool comes from sheep."
+      },
+      "af": {
+        "prompt": "Kies AL die minerale wat in Suid-Afrika ontgin word.",
+        "options": {
+          "a": "goud",
+          "b": "platinum",
+          "c": "diamante",
+          "d": "wol"
+        },
+        "hint": "Watter een kom van skape?",
+        "why": "Goud, platinum en diamante word ontgin. Wol kom van skape."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G5-T4-01-02-Q1",
+      "objective": "SSG-G5-T4-01-02",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps of how coal forms in order.",
+        "options": {
+          "a": "Over millions of years, pressure and heat turn them into coal",
+          "b": "Plants grow in swamps",
+          "c": "The plants die and fall into the water",
+          "d": "Layers of mud and sand cover them"
+        },
+        "hint": "Coal starts as plants.",
+        "why": "Coal forms from plant remains that are buried and pressed for millions of years."
+      },
+      "af": {
+        "prompt": "Rangskik die stappe van hoe steenkool vorm in volgorde.",
+        "options": {
+          "a": "Oor miljoene jare verander druk en hitte hulle in steenkool",
+          "b": "Plante groei in moerasse",
+          "c": "Die plante sterf en val in die water",
+          "d": "Lae modder en sand bedek hulle"
+        },
+        "hint": "Steenkool begin as plante.",
+        "why": "Steenkool vorm uit plantoorblyfsels wat begrawe en vir miljoene jare saamgepers word."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSG-G5-T4-01-02-Q2",
+      "objective": "SSG-G5-T4-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is most of South Africa's coal used for?",
+        "options": {
+          "a": "making electricity in power stations",
+          "b": "making jewellery",
+          "c": "watering crops",
+          "d": "building boats"
+        },
+        "hint": "Think of the big power stations in Mpumalanga.",
+        "why": "Most of South Africa's electricity is made by burning coal in power stations."
+      },
+      "af": {
+        "prompt": "Waarvoor word die meeste van Suid-Afrika se steenkool gebruik?",
+        "options": {
+          "a": "om elektrisiteit in kragstasies op te wek",
+          "b": "om juwele te maak",
+          "c": "om gewasse water te gee",
+          "d": "om bote te bou"
+        },
+        "hint": "Dink aan die groot kragstasies in Mpumalanga.",
+        "why": "Die meeste van Suid-Afrika se elektrisiteit word opgewek deur steenkool in kragstasies te brand."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G5-T4-01-02-Q3",
+      "objective": "SSG-G5-T4-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Coal is a non-renewable resource.",
+        "hint": "How long does coal take to form?",
+        "why": "True: coal takes millions of years to form, so once it is used up it cannot be replaced."
+      },
+      "af": {
+        "prompt": "Steenkool is 'n nie-hernieubare hulpbron.",
+        "hint": "Hoe lank neem steenkool om te vorm?",
+        "why": "Waar: steenkool neem miljoene jare om te vorm, dus kan dit nie vervang word as dit opgebruik is nie."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G5-T4-01-03-Q1",
+      "objective": "SSG-G5-T4-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which city grew up because gold was found there in 1886?",
+        "options": {
+          "a": "Johannesburg",
+          "b": "Cape Town",
+          "c": "Durban",
+          "d": "Gqeberha"
+        },
+        "hint": "It is called eGoli, the place of gold.",
+        "why": "Johannesburg grew very quickly after gold was found on the Witwatersrand in 1886."
+      },
+      "af": {
+        "prompt": "Watter stad het gegroei omdat goud daar in 1886 gevind is?",
+        "options": {
+          "a": "Johannesburg",
+          "b": "Kaapstad",
+          "c": "Durban",
+          "d": "Gqeberha"
+        },
+        "hint": "Dit word eGoli genoem, die plek van goud.",
+        "why": "Johannesburg het baie vinnig gegroei nadat goud in 1886 op die Witwatersrand gevind is."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G5-T4-01-03-Q2",
+      "objective": "SSG-G5-T4-01-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each mined resource to the province where much of it is found.",
+        "options": {
+          "a": "coal",
+          "b": "gold",
+          "c": "diamonds"
+        },
+        "targets": {
+          "1": "Northern Cape",
+          "2": "Mpumalanga",
+          "3": "Gauteng"
+        },
+        "hint": "Think of Kimberley and Johannesburg.",
+        "why": "Much coal is mined in Mpumalanga, gold in Gauteng, and diamonds at Kimberley in the Northern Cape."
+      },
+      "af": {
+        "prompt": "Pas elke ontginde hulpbron by die provinsie waar baie daarvan gevind word.",
+        "options": {
+          "a": "steenkool",
+          "b": "goud",
+          "c": "diamante"
+        },
+        "targets": {
+          "1": "Noord-Kaap",
+          "2": "Mpumalanga",
+          "3": "Gauteng"
+        },
+        "hint": "Dink aan Kimberley en Johannesburg.",
+        "why": "Baie steenkool word in Mpumalanga ontgin, goud in Gauteng, en diamante by Kimberley in die Noord-Kaap."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G5-T4-01-03-Q3",
+      "objective": "SSG-G5-T4-01-03",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do towns often grow near mines?",
+        "options": {
+          "a": "Mine workers and their families need homes, shops and schools nearby",
+          "b": "Mines make it rain more",
+          "c": "Minerals grow back near towns"
+        },
+        "hint": "Who works at a mine?",
+        "why": "Mines bring jobs, so people settle nearby and towns grow with homes, shops and services."
+      },
+      "af": {
+        "prompt": "Waarom groei dorpe dikwels naby myne?",
+        "options": {
+          "a": "Mynwerkers en hul gesinne het huise, winkels en skole naby nodig",
+          "b": "Myne laat dit meer reën",
+          "c": "Minerale groei weer naby dorpe"
+        },
+        "hint": "Wie werk by 'n myn?",
+        "why": "Myne bring werk, dus vestig mense hulle naby en dorpe groei met huise, winkels en dienste."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WEATHER_CLIMATE_MIXED",
+        "c": "RENEWABLE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T4-01-04-Q1",
+      "objective": "SSG-G5-T4-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Minerals near the surface are dug out of a big, open hole. What is this kind of mining called?",
+        "options": {
+          "a": "open-pit mining",
+          "b": "shaft mining",
+          "c": "fishing",
+          "d": "farming"
+        },
+        "hint": "The hole is open to the sky.",
+        "why": "Open-pit (surface) mining digs minerals out of a big open hole."
+      },
+      "af": {
+        "prompt": "Minerale naby die oppervlak word uit 'n groot, oop gat gegrawe. Wat word hierdie soort mynbou genoem?",
+        "options": {
+          "a": "oopmynbou",
+          "b": "skagmynbou",
+          "c": "visvang",
+          "d": "boerdery"
+        },
+        "hint": "Die gat is oop na die lug.",
+        "why": "Oopmynbou (oppervlakmynbou) grawe minerale uit 'n groot oop gat."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MINE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T4-01-04-Q2",
+      "objective": "SSG-G5-T4-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Gold lies very deep under the ground. How is it mined?",
+        "options": {
+          "a": "through shafts that go deep underground",
+          "b": "from an open pit",
+          "c": "by collecting it from rivers only",
+          "d": "by growing it"
+        },
+        "hint": "The gold is far below the surface.",
+        "why": "Deep gold is mined through shafts that go down into the ground."
+      },
+      "af": {
+        "prompt": "Goud lê baie diep onder die grond. Hoe word dit ontgin?",
+        "options": {
+          "a": "deur skagte wat diep ondergronds gaan",
+          "b": "uit 'n oopmyn",
+          "c": "deur dit net uit riviere te versamel",
+          "d": "deur dit te kweek"
+        },
+        "hint": "Die goud is ver onder die oppervlak.",
+        "why": "Diep goud word ontgin deur skagte wat in die grond afgaan."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MINE_TYPE_MIXED",
+        "d": "RENEWABLE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T4-01-04-Q3",
+      "objective": "SSG-G5-T4-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Mining means taking minerals or coal out of the ground.",
+        "hint": "What do miners do?",
+        "why": "True: mining is taking useful minerals and coal out of the earth."
+      },
+      "af": {
+        "prompt": "Mynbou beteken om minerale of steenkool uit die grond te haal.",
+        "hint": "Wat doen mynwerkers?",
+        "why": "Waar: mynbou is om nuttige minerale en steenkool uit die aarde te haal."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G5-T4-01-05-Q1",
+      "objective": "SSG-G5-T4-01-05",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the ways mining can pollute the environment.",
+        "options": {
+          "a": "dust in the air",
+          "b": "dirty water flowing into rivers",
+          "c": "smoke from machines and power stations",
+          "d": "more rain"
+        },
+        "hint": "Which one is not pollution?",
+        "why": "Dust, polluted water and smoke are pollution from mining. Rain is weather."
+      },
+      "af": {
+        "prompt": "Kies AL die maniere waarop mynbou die omgewing kan besoedel.",
+        "options": {
+          "a": "stof in die lug",
+          "b": "vuil water wat in riviere invloei",
+          "c": "rook van masjiene en kragstasies",
+          "d": "meer reën"
+        },
+        "hint": "Watter een is nie besoedeling nie?",
+        "why": "Stof, besoedelde water en rook is besoedeling van mynbou. Reën is weer."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G5-T4-01-05-Q2",
+      "objective": "SSG-G5-T4-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "Water that runs out of old mines can be poisonous to fish and plants.",
+        "hint": "Old mines can leak.",
+        "why": "True: water from old mines can be acidic and carry harmful metals into rivers."
+      },
+      "af": {
+        "prompt": "Water wat uit ou myne loop, kan giftig wees vir visse en plante.",
+        "hint": "Ou myne kan lek.",
+        "why": "Waar: water uit ou myne kan suur wees en skadelike metale in riviere dra."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G5-T4-01-05-Q3",
+      "objective": "SSG-G5-T4-01-05",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why can mine dust be a problem for people living nearby?",
+        "options": {
+          "a": "Breathing it in can harm their lungs",
+          "b": "It makes the minerals grow back",
+          "c": "It makes the weather colder"
+        },
+        "hint": "Dust goes into the air we breathe.",
+        "why": "Dust in the air can be breathed in and cause lung and health problems."
+      },
+      "af": {
+        "prompt": "Waarom kan mynstof 'n probleem wees vir mense wat naby woon?",
+        "options": {
+          "a": "Om dit in te asem kan hul longe skaad",
+          "b": "Dit laat die minerale weer groei",
+          "c": "Dit maak die weer kouer"
+        },
+        "hint": "Stof gaan in die lug wat ons inasem.",
+        "why": "Stof in die lug kan ingeasem word en long- en gesondheidsprobleme veroorsaak."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "RENEWABLE_MIXED",
+        "c": "WEATHER_CLIMATE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T4-01-06-Q1",
+      "objective": "SSG-G5-T4-01-06",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the ways mining can harm plants and animals.",
+        "options": {
+          "a": "land is cleared for the mine",
+          "b": "animals lose their habitat",
+          "c": "mine dumps cover the land",
+          "d": "more trees grow"
+        },
+        "hint": "Which one is good for plants?",
+        "why": "Clearing land, destroying habitats and dumping waste harm plants and animals."
+      },
+      "af": {
+        "prompt": "Kies AL die maniere waarop mynbou plante en diere kan skaad.",
+        "options": {
+          "a": "grond word vir die myn skoongemaak",
+          "b": "diere verloor hul habitat",
+          "c": "mynhope bedek die grond",
+          "d": "meer bome groei"
+        },
+        "hint": "Watter een is goed vir plante?",
+        "why": "Om grond skoon te maak, habitatte te vernietig en afval te stort, skaad plante en diere."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G5-T4-01-06-Q2",
+      "objective": "SSG-G5-T4-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What are mine dumps?",
+        "options": {
+          "a": "hills of waste rock and sand left after mining",
+          "b": "natural mountains",
+          "c": "places where minerals are sold",
+          "d": "dams for drinking water"
+        },
+        "hint": "Johannesburg has many big yellow ones.",
+        "why": "Mine dumps are big heaps of waste left after the minerals are taken out."
+      },
+      "af": {
+        "prompt": "Wat is mynhope?",
+        "options": {
+          "a": "heuwels van afvalrots en sand wat ná mynbou oorbly",
+          "b": "natuurlike berge",
+          "c": "plekke waar minerale verkoop word",
+          "d": "damme vir drinkwater"
+        },
+        "hint": "Johannesburg het baie groot geel hope.",
+        "why": "Mynhope is groot hope afval wat oorbly nadat die minerale uitgehaal is."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FEATURE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T4-01-06-Q3",
+      "objective": "SSG-G5-T4-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Planting grass and trees on old mine dumps helps to stop dust from blowing.",
+        "hint": "Roots hold the soil.",
+        "why": "True: plants hold the sand in place, so less dust blows into the air."
+      },
+      "af": {
+        "prompt": "Om gras en bome op ou mynhope te plant, help om te keer dat stof waai.",
+        "hint": "Wortels hou die grond vas.",
+        "why": "Waar: plante hou die sand op sy plek, dus waai minder stof in die lug."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G5-T4-01-07-Q1",
+      "objective": "SSG-G5-T4-01-07",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the challenges of working in a deep gold mine.",
+        "options": {
+          "a": "great heat",
+          "b": "rock falls",
+          "c": "dust",
+          "d": "too much sunlight"
+        },
+        "hint": "Deep underground it is dark.",
+        "why": "Deep mines are hot and dusty, and rocks can fall. There is no sunlight underground."
+      },
+      "af": {
+        "prompt": "Kies AL die uitdagings om in 'n diep goudmyn te werk.",
+        "options": {
+          "a": "groot hitte",
+          "b": "rotsstortings",
+          "c": "stof",
+          "d": "te veel sonlig"
+        },
+        "hint": "Diep ondergronds is dit donker.",
+        "why": "Diep myne is warm en stowwerig, en rotse kan val. Daar is geen sonlig ondergronds nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G5-T4-01-07-Q2",
+      "objective": "SSG-G5-T4-01-07",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do deep mines need ventilation (fresh air pumped in)?",
+        "options": {
+          "a": "To give miners fresh air and cool the tunnels",
+          "b": "To make the gold grow",
+          "c": "To make it rain underground"
+        },
+        "hint": "Miners need to breathe.",
+        "why": "Ventilation brings fresh air to the miners and helps cool the hot tunnels."
+      },
+      "af": {
+        "prompt": "Waarom het diep myne ventilasie nodig (vars lug wat ingepomp word)?",
+        "options": {
+          "a": "Om mynwerkers vars lug te gee en die tonnels af te koel",
+          "b": "Om die goud te laat groei",
+          "c": "Om dit ondergronds te laat reën"
+        },
+        "hint": "Mynwerkers moet asemhaal.",
+        "why": "Ventilasie bring vars lug na die mynwerkers en help om die warm tonnels af te koel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "RENEWABLE_MIXED",
+        "c": "WEATHER_CLIMATE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G5-T4-01-07-Q3",
+      "objective": "SSG-G5-T4-01-07",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the rules that protect miners.",
+        "options": {
+          "a": "wear a hard hat",
+          "b": "wear a dust mask",
+          "c": "get safety training",
+          "d": "work alone without telling anyone"
+        },
+        "hint": "Which one is dangerous?",
+        "why": "Hard hats, dust masks and training keep miners safe. Working alone without telling anyone is dangerous."
+      },
+      "af": {
+        "prompt": "Kies AL die reëls wat mynwerkers beskerm.",
+        "options": {
+          "a": "dra 'n veiligheidshelm",
+          "b": "dra 'n stofmasker",
+          "c": "kry veiligheidsopleiding",
+          "d": "werk alleen sonder om iemand te sê"
+        },
+        "hint": "Watter een is gevaarlik?",
+        "why": "Veiligheidshelms, stofmaskers en opleiding hou mynwerkers veilig. Om alleen te werk sonder om iemand te sê, is gevaarlik."
+      },
+      "answer": ["a", "b", "c"]
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "SSG-G5-T1-01-01",
+      "why": "Orientation to Grade 5 Geography and revision of Grade 4 compass directions: the teacher talks the class through it."
+    },
+    {
+      "objective": "SSG-G5-T2-01-01",
+      "why": "Introduction to the topic Physical features of South Africa: the teacher introduces it with maps and photos."
+    },
+    {
+      "objective": "SSG-G5-T3-01-01",
+      "why": "Introduction to the topic Weather, climate and vegetation: the teacher introduces it in class."
+    },
+    {
+      "objective": "SSG-G5-T3-01-04",
+      "why": "The weather project: each learner observes and records the real weather for two weeks."
+    },
+    {
+      "objective": "SSG-G5-T3-01-05",
+      "why": "The weather project (continued): learners record wind direction and comment on their own observations."
+    }
+  ]
+}

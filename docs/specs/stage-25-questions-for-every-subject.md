@@ -1,6 +1,6 @@
 # Stage 25 onwards: questions for every subject and grade
 
-**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24); the Afrikaans languages move to Stage 30.**
+**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24; 29b: section 25); the Afrikaans languages move to Stage 30.**
 
 ## 1. What the founder decided (5 December 2026)
 
@@ -857,3 +857,56 @@ assessments, and the Term 1 History project.
 5. **Social Sciences words are not yet in the KABV word list** (`kabv-word-list.json`), so no
    test yet checks the Afrikaans terms automatically; they were checked by hand against the
    KABV. Adding them is a small follow-up.
+
+## 25. 29b as built: Social Sciences Grade 5, Terms 1-4
+
+Built the same way as 29a (section 24): two files, every question in English and Afrikaans,
+Afrikaans in KABV words (for example ewenaar, landgeslote, kusvlakte, eskarp, plato, sytak,
+opvanggebied, neerslag, reënmeter, weerhaan, bedompig, natuurlike plantegroei,
+nie-hernieubare hulpbron, oopmynbou, skag, jagter-versamelaars, herders, rotstekeninge,
+landbouers, Ystertydperk, opperhoofskap, plaasopstal, farao, hiërogliewe, erfenis). The KABV
+asks writers not to call the first farmers' societies "tribes"; the questions use "chiefdom"
+(opperhoofskap) and avoid describing any society as unchanging.
+
+**What was written.** 163 questions: 78 in Geography on 26 objectives and 85 in History on 27
+objectives.
+
+| Subject   | Term topic                             | Objectives | Questions | Classroom only |
+| --------- | -------------------------------------- | ---------- | --------- | -------------- |
+| Geography | 1 Map skills (focus: Africa)           | 8          | 21        | 1              |
+| Geography | 2 Physical features of South Africa    | 8          | 21        | 1              |
+| Geography | 3 Weather, climate and vegetation      | 8          | 15        | 3              |
+| Geography | 4 Minerals and mining in South Africa  | 7          | 21        | 0              |
+| History   | 1 Hunter-gatherers and herders         | 8          | 21        | 1              |
+| History   | 2 The first farmers in southern Africa | 8          | 21        | 1              |
+| History   | 3 An ancient African society: Egypt    | 8          | 21        | 1              |
+| History   | 4 A heritage trail through SA          | 7          | 22        | 1              |
+
+Classroom only: orientation, introductions and baseline assessments, and the Term 3
+Geography weather project (two weeks of observing and recording the real weather).
+
+**For a teacher or the founder to check:**
+
+1. **Teacher's choice in Term 4 History.** Objectives T4-01-04 to T4-01-07 each let the teacher
+   choose one of two examples (Mapungubwe gold OR Frances Baard; Free State names OR the
+   Castle; the aloe OR Kaditshwene; the Makhonjwa Mountains OR Drakensberg rock art). The app
+   has two questions on each example, so a child may meet the one their class did not study.
+   This is the same decision as Mandela/Gandhi in 29a.
+2. **Coal is not a mineral.** The ATP lists "minerals such as gold, diamonds and coal", but the
+   KABV (Grade 5 Term 4 note) says coal forms from plant remains and is therefore not a
+   mineral. The questions say "minerals and coal" and never call coal a mineral. Please confirm.
+3. **"Astrology" in the ATP (T3-01-05).** The ATP says "hieroglyphics, mathematics and
+   astrology"; the KABV says "sterrekunde" (astronomy). The questions are about studying the
+   stars to make a calendar (astronomy). Please confirm.
+4. **"The Van Riebeeck Castle" (T4-01-05).** The ATP's name; the KABV says "Die Kasteel". Van
+   Riebeeck built an earlier mud fort; the Castle of Good Hope was built from 1666 to 1679,
+   after he left. The questions call it the Castle of Good Hope.
+5. **Swaziland.** The ATP names "Swaziland"; the country has been called Eswatini since 2018.
+   The questions do not name it, to avoid the clash; a teacher may want a question using the
+   current name.
+6. **"Own province" (T2-01-04)** is again answered with features in all provinces (see 29a).
+7. **Facts to confirm** before approval: Kilimanjaro and Mount Kenya as Africa's highest
+   mountains; the Gariep Dam as South Africa's largest dam; gold found on the Witwatersrand in
+   1886; Mrs Ples found at Sterkfontein in 1947; Tutankhamun's tomb found by Howard Carter in
+   1922; the Castle built 1666-1679; Kaditshwene "as big as Cape Town" around 1820; Makhonjwa
+   rocks over 3 billion years old; the coat of arms figures from the Linton panel.

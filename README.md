@@ -608,5 +608,6 @@ that is already in the database.
       **done**. Stage 28 complete.
 29. Social Sciences Grades 4-7, History and Geography, in English and Afrikaans (KABV words).
     29a, Grade 4 Terms 1-4 (151 questions: 93 Geography, 58 History; drafts) - **done**.
+    29b, Grade 5 Terms 1-4 (163 questions: 78 Geography, 85 History; drafts) - **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
