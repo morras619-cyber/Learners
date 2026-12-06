@@ -21,7 +21,8 @@ type Award = { reason: "session_completed" | "weak_topic_improved"; amount: numb
 export async function awardXp(
   tx: Prisma.TransactionClient,
   learnerProfileId: string,
-  practiceSessionId: string,
+  /** The practice session, or `{ practiceTestId }` for a practice test (Stage 31d). */
+  source: string | { practiceTestId: string },
   awards: Award[],
   now: Date,
 ) {
@@ -37,7 +38,13 @@ export async function awardXp(
     const amount = Math.min(a.amount, remaining);
     if (amount <= 0) continue;
     await tx.xpLedger.create({
-      data: { learnerProfileId, practiceSessionId, amount, reason: a.reason, createdAt: now },
+      data: {
+        learnerProfileId,
+        ...(typeof source === "string" ? { practiceSessionId: source } : source),
+        amount,
+        reason: a.reason,
+        createdAt: now,
+      },
     });
     remaining -= amount;
     earned += amount;

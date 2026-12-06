@@ -85,6 +85,7 @@ model Subject {
   names          SubjectTranslation[]
   classTopics    ClassTopic[]
   calendarEvents CalendarEvent[]
+  practiceTests  PracticeTest[]
 
   @@map("subjects")
   @@schema("curriculum")
@@ -145,14 +146,15 @@ model Topic {
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
 
-  objectives       Objective[]
-  references       TopicReference[]
-  priorKnowledge   PriorKnowledge[]
-  practiceSessions PracticeSession[]
-  names            TopicTranslation[]
-  classTopics      ClassTopic[]
-  calendarEvents   CalendarEventTopic[]
-  diagnosticSkills DiagnosticSkill[]
+  objectives          Objective[]
+  references          TopicReference[]
+  priorKnowledge      PriorKnowledge[]
+  practiceSessions    PracticeSession[]
+  names               TopicTranslation[]
+  classTopics         ClassTopic[]
+  calendarEvents      CalendarEventTopic[]
+  practiceTestAnswers PracticeTestAnswer[]
+  diagnosticSkills    DiagnosticSkill[]
 
   @@unique([curriculumVersionId, code])
   @@index([curriculumVersionId, gradeId, subjectId, termId, sortOrder])
@@ -719,6 +721,7 @@ model LearnerProfile {
   calendarEvents    CalendarEvent[]
   studyAvailability StudyAvailability?
   studyDays         StudyDay[]
+  practiceTests     PracticeTest[]
 
   @@map("learner_profiles")
   @@schema("app")
@@ -948,6 +951,7 @@ model CalendarEvent {
   createdAt          DateTime             @default(now())
   updatedAt          DateTime             @updatedAt
   topics             CalendarEventTopic[]
+  practiceTests      PracticeTest[]
 
   @@index([learnerProfileId, date])
   @@map("calendar_events")
@@ -1002,6 +1006,55 @@ model StudyDay {
   @@schema("app")
 }
 
+/// Stage 31d: a practice test, shaped like the school test (a blueprint in
+/// data/exams/blueprints.json) and made of questions the app marks. Kept apart from everyday
+/// practice: it never changes the progress labels (mastery). Kept until the parent deletes it.
+model PracticeTest {
+  id               String               @id @default(uuid()) @db.Uuid
+  learnerProfileId String               @db.Uuid
+  learnerProfile   LearnerProfile       @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  /// The test on the calendar it prepares for (empty once that event is deleted).
+  calendarEventId  String?              @db.Uuid
+  calendarEvent    CalendarEvent?       @relation(fields: [calendarEventId], references: [id], onDelete: SetNull)
+  subjectId        String               @db.Uuid
+  subject          Subject              @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  blueprintId      String? // which blueprint it follows, if one fits
+  minutes          Int // the suggested time (a gentle clock; the child may finish after it) (CHECK 5-90)
+  /// The questions with their answers (server only), their topics and sections.
+  plan             Json
+  questionCount    Int                  @default(0)
+  correctCount     Int                  @default(0)
+  startedAt        DateTime             @default(now())
+  completedAt      DateTime?
+  answers          PracticeTestAnswer[]
+  xpEntries        XpLedger[]
+
+  @@index([learnerProfileId, startedAt])
+  @@map("practice_tests")
+  @@schema("app")
+}
+
+/// One answer in a practice test. Like `attempts`, but for tests only.
+model PracticeTestAnswer {
+  practiceTestId    String       @db.Uuid
+  practiceTest      PracticeTest @relation(fields: [practiceTestId], references: [id], onDelete: Cascade)
+  questionIndex     Int
+  topicId           String       @db.Uuid
+  topic             Topic        @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  questionId        String       @db.Uuid // curriculum question (questions are never deleted)
+  /// What was shown: prompt, choices, right answer, explanation (as for attempts.shown).
+  shown             Json
+  answerGiven       String // a number, a choice, tapped keys or one spelled word (as for attempts)
+  isCorrect         Boolean
+  misconceptionCode String? // the fixed code of the mix-up a wrong tap matches
+  timeTakenMs       Int?
+  answeredAt        DateTime     @default(now())
+
+  @@id([practiceTestId, questionIndex])
+  @@map("practice_test_answers")
+  @@schema("app")
+}
+
 enum XpReason {
   session_completed
   weak_topic_improved
@@ -1017,6 +1070,8 @@ model XpLedger {
   learnerProfile    LearnerProfile   @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
   practiceSessionId String?          @db.Uuid
   practiceSession   PracticeSession? @relation(fields: [practiceSessionId], references: [id], onDelete: Cascade)
+  practiceTestId    String?          @db.Uuid
+  practiceTest      PracticeTest?    @relation(fields: [practiceTestId], references: [id], onDelete: Cascade)
   amount            Int // > 0 (CHECK)
   reason            XpReason
   createdAt         DateTime         @default(now())

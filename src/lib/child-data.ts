@@ -34,6 +34,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
     calendar,
     study,
     studyDays,
+    tests,
   ] = await Promise.all([
     db.learnerProfile.findUniqueOrThrow({
       where: { id },
@@ -149,6 +150,33 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
       orderBy: { day: "asc" },
       select: { day: true, change: true, createdAt: true },
     }),
+    db.practiceTest.findMany({
+      where: { learnerProfileId: id },
+      orderBy: { startedAt: "asc" },
+      select: {
+        subject: { select: { code: true } },
+        calendarEvent: { select: { title: true } },
+        blueprintId: true,
+        minutes: true,
+        questionCount: true,
+        correctCount: true,
+        startedAt: true,
+        completedAt: true,
+        answers: {
+          orderBy: { questionIndex: "asc" },
+          select: {
+            questionIndex: true,
+            topic: { select: { code: true } },
+            shown: true,
+            answerGiven: true,
+            isCorrect: true,
+            misconceptionCode: true,
+            timeTakenMs: true,
+            answeredAt: true,
+          },
+        },
+      },
+    }),
   ]);
   await audit(db, {
     action: "learner.data_exported",
@@ -187,6 +215,12 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
     })),
     studyTimes: study,
     studyPlanChanges: studyDays.map((d) => ({ ...d, day: d.day.toISOString().slice(0, 10) })),
+    practiceTests: tests.map(({ subject, calendarEvent, answers, ...t }) => ({
+      ...t,
+      subject: subject.code,
+      forTest: calendarEvent?.title ?? null,
+      answers: answers.map(({ topic, ...a }) => ({ ...a, topic: topic.code })),
+    })),
   };
 }
 

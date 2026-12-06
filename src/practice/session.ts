@@ -40,7 +40,7 @@ import { fromStored, type StoredContent } from "@/questions/import";
 export const SESSION_LENGTH = 10;
 
 /** One question as the child sees it, plus its answer (kept on the server). */
-type Variant = {
+export type Variant = {
   /** "tap": a hand-written question in one of the tap formats (Stage 25a). */
   type: "numeric" | "multiple_choice" | "tap";
   prompt: string;
@@ -104,6 +104,16 @@ const masteryAnswers = (learnerId: string) => ({
 
 /** Questions this child may practise for a topic (visible status, own grade, active version). */
 async function practiceQuestions(db: Db, learner: Learner, topicId: string, allowDraft: boolean) {
+  return questionsForTopics(db, learner, [topicId], allowDraft);
+}
+
+/** The same, for several topics at once (practice tests, Stage 31d). */
+export async function questionsForTopics(
+  db: Db,
+  learner: Learner,
+  topicIds: string[],
+  allowDraft: boolean,
+) {
   const statuses = visibleStatuses(allowDraft);
   return db.question.findMany({
     where: {
@@ -113,12 +123,14 @@ async function practiceQuestions(db: Db, learner: Learner, topicId: string, allo
       objective: {
         status: { in: statuses },
         topic: {
-          id: topicId,
+          id: { in: topicIds },
           ...topicFilter({ gradeNumber: learner.gradeNumber, allowDraftContent: allowDraft }),
         },
       },
     },
-    include: { objective: { select: { status: true, topic: { select: { status: true } } } } },
+    include: {
+      objective: { select: { status: true, topicId: true, topic: { select: { status: true } } } },
+    },
     // A fixed order, so the same seeded shuffle always picks the same questions (the demo
     // history and tests rely on it); without it Postgres returns rows in storage order.
     orderBy: [{ objective: { sortOrder: "asc" } }, { templateKey: "asc" }, { authoredKey: "asc" }],
@@ -179,18 +191,9 @@ export async function startPractice(
         });
         continue;
       }
-      const variants = LEVELS.map((level): Variant => {
-        const g = questionAtLevel(q.templateKey!, q.params, level, rng, m);
-        return {
-          type: g.type,
-          prompt: g.prompt,
-          choices: g.type === "multiple_choice" ? g.choices : undefined,
-          answer: g.type === "numeric" ? String(g.answer) : g.answer,
-          workedStep: g.workedStep,
-          visual: g.visual,
-          facts: g.facts,
-        };
-      });
+      const variants = LEVELS.map((level) =>
+        templateVariant(q.templateKey!, q.params, level, rng, m),
+      );
       items.push({
         questionId: q.id,
         objectiveId: q.objectiveId,
@@ -225,11 +228,31 @@ export async function startPractice(
   return session.id;
 }
 
+/** A question made by code, at one level. */
+export function templateVariant(
+  templateKey: string,
+  params: Prisma.JsonValue,
+  level: Level,
+  rng: Rng,
+  m: ReturnType<typeof messagesFor>,
+): Variant {
+  const g = questionAtLevel(templateKey, params, level, rng, m);
+  return {
+    type: g.type,
+    prompt: g.prompt,
+    choices: g.type === "multiple_choice" ? g.choices : undefined,
+    answer: g.type === "numeric" ? String(g.answer) : g.answer,
+    workedStep: g.workedStep,
+    visual: g.visual,
+    facts: g.facts,
+  };
+}
+
 /**
  * A hand-written tap question in the child's language: options shuffled (true/false always
  * "True" then "False"), the answer key kept for marking on the server.
  */
-function tapVariant(key: string, content: unknown, language: Language, rng: Rng): Variant {
+export function tapVariant(key: string, content: unknown, language: Language, rng: Rng): Variant {
   const q = fromStored(key, "", content);
   const block = q[language];
   const passage = (content as StoredContent).passageText?.[language];
@@ -307,6 +330,38 @@ export async function practiceView(db: Db, learnerId: string, sessionId: string)
   };
 }
 
+/** Mark an answer to a question (the same rules for practice and practice tests). */
+export function markVariant(
+  item: Variant,
+  answer: string,
+):
+  | { ok: true; answerGiven: string; correct: boolean; mixUp: string | null }
+  | { ok: false; reason: "not_a_number" | "bad_choice" | "cannot_mark" } {
+  if (item.type === "tap") {
+    const r = item.mark ? markAnswer(item.mark, answer) : ({ status: "unmarkable" } as const);
+    if (r.status === "unmarkable") return { ok: false, reason: "cannot_mark" };
+    return {
+      ok: true,
+      answerGiven: r.given,
+      correct: r.status === "right",
+      mixUp: r.mixUp ?? null,
+    };
+  }
+  if (item.type === "numeric") {
+    const n = parseWholeNumber(answer);
+    if (n === null) return { ok: false, reason: "not_a_number" };
+    return { ok: true, answerGiven: String(n), correct: String(n) === item.answer, mixUp: null };
+  }
+  const i = Number(answer);
+  const choice = Number.isInteger(i) ? item.choices?.[i] : undefined;
+  if (choice === undefined) return { ok: false, reason: "bad_choice" };
+  return { ok: true, answerGiven: choice, correct: choice === item.answer, mixUp: null };
+}
+
+/** The right answer as shown to the child (numbers with spaces between thousands). */
+export const shownAnswer = (item: Variant) =>
+  item.type === "numeric" ? formatNumber(Number(item.answer)) : item.answer;
+
 export type AnswerResult =
   | {
       ok: true;
@@ -341,27 +396,9 @@ export async function submitAnswer(
   const slot = plan.items[input.index];
   const item = served(slot);
 
-  let answerGiven: string;
-  let correct: boolean;
-  let mixUp: string | null = null;
-  if (item.type === "tap") {
-    const r = item.mark ? markAnswer(item.mark, input.answer) : ({ status: "unmarkable" } as const);
-    if (r.status === "unmarkable") return { ok: false, reason: "cannot_mark" };
-    answerGiven = r.given;
-    correct = r.status === "right";
-    mixUp = r.mixUp ?? null;
-  } else if (item.type === "numeric") {
-    const n = parseWholeNumber(input.answer);
-    if (n === null) return { ok: false, reason: "not_a_number" };
-    answerGiven = String(n);
-    correct = answerGiven === item.answer;
-  } else {
-    const i = Number(input.answer);
-    const choice = Number.isInteger(i) ? item.choices?.[i] : undefined;
-    if (choice === undefined) return { ok: false, reason: "bad_choice" };
-    answerGiven = choice;
-    correct = choice === item.answer;
-  }
+  const marked = markVariant(item, input.answer);
+  if (!marked.ok) return marked;
+  const { answerGiven, correct, mixUp } = marked;
   const finished = input.index === plan.items.length - 1;
 
   // Move the level up or down, and set the level of the next question.
@@ -493,7 +530,7 @@ export async function submitAnswer(
     return {
       ok: true,
       correct,
-      correctAnswer: item.type === "numeric" ? formatNumber(Number(item.answer)) : item.answer,
+      correctAnswer: shownAnswer(item),
       workedStep: item.workedStep,
       tutor: item.facts ? explain(item.facts, messagesFor(plan.language)).steps : null,
       finished,
