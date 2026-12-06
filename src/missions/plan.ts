@@ -172,6 +172,56 @@ function revisionDue(input: MissionInput, skip: Set<string>) {
   };
 }
 
+/**
+ * The steps that are not the study plan's, in order of importance (Fix a mix-up, Remember, Keep
+ * it strong, In class now, Something new), each topic once, leaving out the topics in `skip`.
+ */
+function otherChoices(input: MissionInput, skip: Set<string>): Candidate[] {
+  const fix: Candidate[] = input.fixTopics
+    .filter((t) => !skip.has(t.id))
+    .slice(0, 1)
+    .map((topic) => ({ kind: "fix", topic, size: null, reason: { code: "fix" } }));
+  const { remember, keepStrong } = revisionDue(
+    input,
+    new Set([...skip, ...fix.map((f) => f.topic.id)]),
+  );
+  const plain = (kind: "in_class" | "new", list: TopicRef[]): Candidate[] =>
+    list
+      .filter((t) => !skip.has(t.id))
+      .map((topic) => ({ kind, topic, size: RULES.roundSize, reason: { code: kind } }));
+  const seen = new Set<string>();
+  return [
+    ...fix,
+    ...remember,
+    ...keepStrong,
+    ...plain("in_class", input.inClass),
+    ...plain("new", input.nextNew),
+  ].filter((c) => !seen.has(c.topic.id) && seen.add(c.topic.id));
+}
+
+/**
+ * "Something else" for a step: the next choice of the same kind, or else the most important
+ * other choice. Never a topic in `exclude` (the mission's own topics, and ones already swapped
+ * away), never the study plan's Get ready. Null when there is nothing else.
+ */
+export function swapChoice(
+  input: MissionInput,
+  step: Pick<MissionStep, "kind">,
+  exclude: Set<string>,
+): MissionStep | null {
+  if (step.kind === "get_ready") return null;
+  const skip = new Set([...exclude, ...input.practisedToday]);
+  // Fix a mix-up is limited to one a day in a mission, but a swap may offer the next one.
+  const fixes: Candidate[] = input.fixTopics
+    .filter((t) => !skip.has(t.id))
+    .map((topic) => ({ kind: "fix", topic, size: null, reason: { code: "fix" } }));
+  const choices = [...fixes, ...otherChoices(input, skip)];
+  const pick = choices.find((c) => c.kind === step.kind) ?? choices[0];
+  return pick
+    ? { ...pick, minutes: stepMinutes(pick.kind, pick.size, input.secondsPerQuestion) }
+    : null;
+}
+
 export function makeMission(input: MissionInput): Mission {
   const spq = input.secondsPerQuestion;
   const est = (c: Candidate) => stepMinutes(c.kind, c.size, spq);
@@ -258,27 +308,7 @@ export function makeMission(input: MissionInput): Mission {
   }
 
   // 2. Everything else, in order of importance; each topic once.
-  const skip = new Set([...used, ...done]);
-  const fix: Candidate[] = input.fixTopics
-    .filter((t) => !skip.has(t.id))
-    .slice(0, 1)
-    .map((topic) => ({ kind: "fix", topic, size: null, reason: { code: "fix" } }));
-  const { remember, keepStrong } = revisionDue(
-    input,
-    new Set([...skip, ...fix.map((f) => f.topic.id)]),
-  );
-  const plain = (kind: "in_class" | "new", list: TopicRef[]): Candidate[] =>
-    list
-      .filter((t) => !skip.has(t.id))
-      .map((topic) => ({ kind, topic, size: RULES.roundSize, reason: { code: kind } }));
-  const seen = new Set<string>();
-  const others = [
-    ...fix,
-    ...remember,
-    ...keepStrong,
-    ...plain("in_class", input.inClass),
-    ...plain("new", input.nextNew),
-  ].filter((c) => !seen.has(c.topic.id) && seen.add(c.topic.id));
+  const others = otherChoices(input, new Set([...used, ...done]));
 
   // Balance: during test time, a subject without a test soon keeps a place - the one practised
   // least recently, so no subject is left out for long.

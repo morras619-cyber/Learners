@@ -87,6 +87,8 @@ type Plan = {
   firstTime?: boolean;
   /** The language the questions were made in; the tutor speaks it too. English if missing. */
   language?: Language;
+  /** The round's size as asked for (10, or 5 for a short round); 10 if missing (older rounds). */
+  size?: RoundSize;
 };
 
 /** The question the child gets for this slot. */
@@ -220,6 +222,7 @@ export async function startPractice(
     level: { level: startLevel, streak: 0 },
     firstTime: remembered.length === 0,
     language,
+    size,
   };
   const session = await db.practiceSession.create({
     data: {

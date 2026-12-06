@@ -33,6 +33,15 @@ import {
   testResult,
   testView,
 } from "@/exams/practice-test";
+import {
+  markBookStepDone,
+  missionEnd,
+  missionsForParent,
+  setMissionsOn,
+  startStep,
+  swapStep,
+  todaysMission,
+} from "@/missions/mission";
 import { saveAvailability, setStudyDay, studyPlanForParent, todaysSession } from "@/lib/study";
 import { giveAccountConsent, withdrawAccountConsent } from "@/lib/consent";
 import {
@@ -325,6 +334,33 @@ describe("another family cannot reach the owner's PRACTICE TESTS", () => {
 
     expect(await db.practiceTest.findUniqueOrThrow({ where: { id } })).toEqual(before);
     expect(await db.practiceTestAnswer.count()).toBe(0);
+  });
+});
+
+describe("another family cannot reach the owner's DAILY MISSIONS", () => {
+  it("cannot see them, start, swap or tick a step, or turn them off", async () => {
+    const opts = { allowDraftContent: true, now: new Date("2027-03-01T10:00:00Z") };
+    const ownerChild = await getChild(db, owner.parentId, owner.childId);
+    const nosyChild = await getChild(db, nosy.parentId, nosy.childId);
+    const mission = (await todaysMission(db, ownerChild, opts))!;
+    const before = await db.dailyMission.findUniqueOrThrow({ where: { id: mission.id } });
+
+    // The nosy child only ever reaches their own mission (they have none yet).
+    expect(await startStep(db, nosyChild, 0, opts)).toEqual({ ok: false });
+    expect(await swapStep(db, nosyChild, 0, opts)).toBe(false);
+    expect(await markBookStepDone(db, nosyChild, 0, opts)).toBe(false);
+    expect(await missionEnd(db, nosyChild, opts)).toBeNull();
+
+    await expect(missionsForParent(db, nosy.parentId, owner.childId)).rejects.toBeInstanceOf(
+      ChildNotFoundError,
+    );
+    await expect(setMissionsOn(db, nosy.parentId, owner.childId, false)).rejects.toBeInstanceOf(
+      ChildNotFoundError,
+    );
+    expect(await db.dailyMission.findUniqueOrThrow({ where: { id: mission.id } })).toEqual(before);
+    expect(
+      (await db.learnerProfile.findUniqueOrThrow({ where: { id: owner.childId } })).missionsOn,
+    ).toBe(true);
   });
 });
 

@@ -35,6 +35,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
     study,
     studyDays,
     tests,
+    missions,
   ] = await Promise.all([
     db.learnerProfile.findUniqueOrThrow({
       where: { id },
@@ -47,6 +48,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
         language: true,
         homeLanguage: true,
         artForms: true,
+        missionsOn: true,
         createdAt: true,
         updatedAt: true,
       },
@@ -177,6 +179,11 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
         },
       },
     }),
+    db.dailyMission.findMany({
+      where: { learnerProfileId: id },
+      orderBy: { day: "asc" },
+      select: { day: true, steps: true, createdAt: true, completedAt: true },
+    }),
   ]);
   await audit(db, {
     action: "learner.data_exported",
@@ -221,6 +228,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
       forTest: calendarEvent?.title ?? null,
       answers: answers.map(({ topic, ...a }) => ({ ...a, topic: topic.code })),
     })),
+    dailyMissions: missions.map((m) => ({ ...m, day: m.day.toISOString().slice(0, 10) })),
   };
 }
 

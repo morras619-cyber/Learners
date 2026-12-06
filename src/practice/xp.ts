@@ -15,14 +15,22 @@ export function startOfSaDay(now: Date): Date {
   return new Date(Math.floor((now.getTime() + offset) / day) * day - offset);
 }
 
-type Award = { reason: "session_completed" | "weak_topic_improved"; amount: number };
+export const XP_MISSION_BONUS = 10;
+
+type Award = {
+  reason: "session_completed" | "weak_topic_improved" | "mission_completed";
+  amount: number;
+};
 
 /** Give XP up to today's cap. Returns what was actually given. */
 export async function awardXp(
   tx: Prisma.TransactionClient,
   learnerProfileId: string,
-  /** The practice session, or `{ practiceTestId }` for a practice test (Stage 31d). */
-  source: string | { practiceTestId: string },
+  /**
+   * The practice session, or `{ practiceTestId }` for a practice test (Stage 31d), or
+   * `{ dailyMissionId }` for a daily mission's bonus (Stage 32).
+   */
+  source: string | { practiceTestId: string } | { dailyMissionId: string },
   awards: Award[],
   now: Date,
 ) {

@@ -319,8 +319,11 @@ touch targets at least 48 px. The full age-adapted look comes in Stage 37.
   - **one row per child per day** (primary key child + day).
 - **`xp_ledger`:** a new optional `dailyMissionId`. It is **unique**, so a mission can only
   ever have one bonus row. The "one source per row" check is extended.
-- **`study_availability`:** a new `missionsOn` (true or false, default true). With no row, the
-  default (on) is used.
+- **The switch, `missionsOn`** (true or false, default true). _Built (32b) on the child's
+  profile (`learner_profiles`) rather than on `study_availability` as first planned: a family
+  that never set study times has no `study_availability` row, and making one just for the switch
+  would have quietly marked their study times as "set". It is a parent's setting, like the
+  child's language, and holds nothing about the child._
 - **Clean-up:** missions are deleted 3 months after their day, by the existing clean-up that
   removes old calendar events and study days.
 

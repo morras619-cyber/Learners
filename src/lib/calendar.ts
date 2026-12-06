@@ -466,7 +466,7 @@ export const isReminderDue = (o: Occurrence, today: string) =>
   o.day >= today &&
   daysBetween(today, o.day) <= o.reminderDaysBefore;
 
-/** Delete events (and study-plan day changes) whose (last) day is more than KEEP_DAYS_AFTER days ago. */
+/** Delete events (and study-plan day changes and daily missions) whose (last) day is more than KEEP_DAYS_AFTER days ago. */
 export async function purgeOldEvents(db: Db, learnerIds: string[], today: string) {
   if (learnerIds.length === 0) return 0;
   const before = dayToDate(addDays(today, -KEEP_DAYS_AFTER));
@@ -481,6 +481,10 @@ export async function purgeOldEvents(db: Db, learnerIds: string[], today: string
   });
   // Study-plan changes (skipped, extra and done days) go after the same time (Stage 31c).
   await db.studyDay.deleteMany({
+    where: { learnerProfileId: { in: learnerIds }, day: { lt: before } },
+  });
+  // Daily missions too (Stage 32).
+  await db.dailyMission.deleteMany({
     where: { learnerProfileId: { in: learnerIds }, day: { lt: before } },
   });
   return count;

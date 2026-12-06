@@ -40,6 +40,7 @@ sign up with their address. Locally these go to Mailpit; no real email provider 
 | language                           | The language the child learns in ("en" English or "af" Afrikaans), chosen by the parent: child screens, questions and the tutor use it. The database refuses anything else                                                                                                                                   |
 | homeLanguage                       | Which language the child takes as Home Language subject at school ("en" or "af"; the other is their First Additional Language), chosen by the parent, so the child only sees their own two language subjects. The database refuses anything else                                                             |
 | artForms                           | Grade 7 only: which two of the four Creative Arts subjects (Dance, Drama, Music, Visual Arts) the child takes, chosen by the parent, so the child only sees those two. Empty = not chosen yet (all four shown). The database refuses anything but none or two different art forms, and any for another grade |
+| missionsOn                         | Daily missions (Stage 32) on or off for this child, chosen by the parent. Default on. Off hides "Today's adventure" only; nothing else changes                                                                                                                                                               |
 
 Nicknames may contain letters, spaces, `-` and `'` only, so numbers (phone, ID) and email
 addresses cannot be typed in.
@@ -71,7 +72,7 @@ free-text answers.
 | practice_sessions     | topic, start/finish time, counts, the session's list of questions (`plan`)                                                                                                                                 | Parent dashboard, progress; marking answers                                                                                                                                                                                                                                                                                   |
 | attempts              | question number, answer given (numbers/choice only), correct?, time taken                                                                                                                                  | Feedback, mastery, parent dashboard                                                                                                                                                                                                                                                                                           |
 | mastery               | counts, level, needs-practice flag, difficulty level (1-3)                                                                                                                                                 | Progress labels and suggestions; where to start next time ("start small, climb")                                                                                                                                                                                                                                              |
-| xp_ledger             | points, reason, the practice round or practice test it came from, time                                                                                                                                     | Rewards                                                                                                                                                                                                                                                                                                                       |
+| xp_ledger             | points, reason, the practice round, practice test or daily mission (bonus) it came from, time                                                                                                              | Rewards                                                                                                                                                                                                                                                                                                                       |
 | class_topics          | child, subject, topic, time last changed                                                                                                                                                                   | "In class now": the topic the child's class is busy with (one per subject), chosen by the child or the parent, so it is shown first. Never used to judge the child                                                                                                                                                            |
 | calendar_events       | child, kind, title, date, start/end time, repeats-weekly-until date, subject, reminder days, done time, timestamps                                                                                         | The family calendar (Stage 31b): tests, exams, projects, homework, sport and school events, so parents and children do not forget them. The parent types the title (at most 60 letters, one line, no email addresses or phone numbers); the child never types anything and can only tick their own homework and projects done |
 | calendar_event_topics | event, topic                                                                                                                                                                                               | Which curriculum topics a test or exam covers (chosen from the list, never typed), so revision can be suggested (Stage 31c)                                                                                                                                                                                                   |
@@ -79,6 +80,7 @@ free-text answers.
 | study_days            | child, day, change (skipped by the parent, extra day added by the parent, or "I did it" tapped by the child on a school-book day), time                                                                    | The parent's changes to the study plan, and the one tap a child can make there. Deleted 3 months after the day                                                                                                                                                                                                                |
 | practice_tests        | child, test on the calendar, subject, school-test pattern used, suggested minutes, the questions asked (kept so the answers can be shown afterwards), number answered, number right, start and finish time | Practice tests (Stage 31d): a test shaped like the school test, so the child can try it and the parent can see the result. Kept apart from everyday practice and never used for progress. Kept until the parent deletes it                                                                                                    |
 | practice_test_answers | test, question number, topic, question as shown (prompt, choices, right answer, worked step), answer given (tapped or typed number, at most 50 characters), right or wrong, mix-up code, time taken, time  | The marks, mistakes and time on a practice test, for the result screen and the parent's report. The child only taps or types a number, never free text                                                                                                                                                                        |
+| daily_missions        | child, day, the steps (kind, topic, size, reason, swaps used, which round or "I did it" ticked each), time made, time finished                                                                             | Daily missions (Stage 32): keeps the child's "Today's adventure" the same all day and records which steps are done, so one activity counts once and the bonus is given once. Worked out from data we already keep. Deleted 3 months after its day, with the child, and included in the download                               |
 
 Notes:
 
@@ -153,6 +155,16 @@ Notes:
   by `practiceTestId`. The child sees only "x out of y" and last time's mark; the parent sees the
   marks per topic, kinds of mistakes and time. Tests are kept until the parent deletes one or the
   child; how long they should be kept is a lawyer question (lawyer checklist).
+- **Daily missions (Stage 32).** `daily_missions` holds only which steps were suggested to the
+  child on a day, why (for example "revision: last practised 8 days ago" or "get ready for the
+  Maths test"), and which activity ticked each step. It is worked out from data we already keep
+  (the study plan, check-ups, `mastery`, "in class now"), so it is no new kind of information
+  about the child. The child's answering pace, used to size the steps, is calculated when needed
+  from `attempts.timeTakenMs` and **not stored**. The mission's bonus is one `xp_ledger` row
+  linked by `dailyMissionId`, which the database allows only once per mission. Missions are
+  deleted 3 months after their day (the same clean-up as calendar events); whether 3 months is
+  right goes to the lawyer with the calendar question. `learner_profiles.missionsOn` is the
+  parent's switch.
 
 ## Security records
 
@@ -170,11 +182,11 @@ log out; family device set up, family device removed; admin granted / removed, c
 
 - **Download**: a parent can download everything stored about their own child as a JSON file:
   profile (nickname, grade, avatar, dates), consent records, every practice session and
-  answer, progress, XP, log-in times, the "in class now" topics, calendar events, study times and study-plan changes, and the audit events about the
+  answer, progress, XP, log-in times, the "in class now" topics, calendar events, study times and study-plan changes, practice tests, daily missions, and the audit events about the
   child. The PIN is stored
   only scrambled and is not included.
 - **Delete**: removes the child's profile, practice sessions, answers, progress, XP, "in class
-  now" topics, calendar events, study times, study-plan changes, guardian links and log-in sessions from the database (deleted, not hidden). What stays, with nothing
+  now" topics, calendar events, study times, study-plan changes, practice tests, daily missions, guardian links and log-in sessions from the database (deleted, not hidden). What stays, with nothing
   that names the child: the parent's consent record for that child, marked withdrawn and
   unlinked (proof of consent; how long to keep it is open question 5), and audit log entries,
   which hold only random IDs. Backups, once there are any, will still hold the data until they
