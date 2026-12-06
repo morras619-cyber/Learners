@@ -119,6 +119,9 @@ async function practiceQuestions(db: Db, learner: Learner, topicId: string, allo
       },
     },
     include: { objective: { select: { status: true, topic: { select: { status: true } } } } },
+    // A fixed order, so the same seeded shuffle always picks the same questions (the demo
+    // history and tests rely on it); without it Postgres returns rows in storage order.
+    orderBy: [{ objective: { sortOrder: "asc" } }, { templateKey: "asc" }, { authoredKey: "asc" }],
   });
 }
 

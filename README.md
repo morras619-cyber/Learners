@@ -596,5 +596,6 @@ that is already in the database.
     Terms 1-4 (104 questions, 16 passages; listening and whole-text writing are classroom only)
     - **done**.
       28b, English Home Language Grade 4, Terms 1-4 (100 questions, 16 passages) - **done**.
+      28c, English Home Language Grade 5, Terms 1-4 (99 questions, 16 passages) - **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

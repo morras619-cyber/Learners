@@ -612,3 +612,37 @@ weeks 5-6 (creative writing project, stage 3: the oral presentation and its rubr
    African school rule (a collective noun as one group takes a singular verb).
 4. **The zebra myth** is a retelling in new words of a story told in several African
    traditions; a teacher should check it is told respectfully.
+
+## 18. 28c as built: English Home Language Grade 5, Terms 1-4
+
+Built the same way as 28a and 28b (sections 16 and 17).
+
+**What was written.** 99 questions on 33 objectives, and 16 passages written for the app: an
+email about a class outing, a novella extract, a short story ("Two Seeds"), a newspaper
+article, instructions for a paper boat, a poem about a taxi rank, a weather report, a short
+play, a report with a table, a legend, research notes on drama, a poster advertisement, a
+poem about the bushveld at night, a folktale (why the hare has a split lip), an information
+text about a frog's life cycle, and a rainfall table.
+
+| Strand                              | Objectives | Questions | Classroom only |
+| ----------------------------------- | ---------- | --------- | -------------- |
+| Listening and speaking              | 17         | 0         | 17             |
+| Reading and viewing                 | 17         | 48        | 1              |
+| Writing and presenting              | 17         | 0         | 17             |
+| Language structures and conventions | 17         | 51        | 0              |
+
+Classroom only: listening and speaking, writing whole texts (as in 28a), and Term 3 reading
+objective 02-03 (creative writing project: understanding the rubric, guided in class).
+
+**For a teacher to check:**
+
+1. **The frog life-cycle diagram (Term 4)** is described in words, because the app has no
+   picture for it yet. The ATP asks for a text with a diagram; a teacher should say whether
+   the described version is good enough until there is a picture.
+2. **The hare folktale** is a retelling in new words of a story told in several southern African
+   traditions; a teacher should check it is told respectfully.
+3. **Fixed question order.** While building 28c, a parent-dashboard test failed once in the
+   full test run (not on its own). The cause: the questions for a practice session were read
+   from the database in no fixed order, so the demo child's made-up history came out
+   differently depending on what ran before. The questions are now read in a fixed order
+   (objective, then question id in the file). Children still get them shuffled.

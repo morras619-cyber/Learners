@@ -1,0 +1,2163 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "ENGHL",
+  "grade": 5,
+  "language": "en",
+  "note": "Stage 28c: English Home Language Grade 5, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.",
+  "mixUps": {
+    "ACTIVE_PASSIVE_MIXED": {
+      "en": "Mixes up active voice (the doer comes first) and passive voice (the thing done to comes first)."
+    },
+    "DETAIL_FOR_MAIN_IDEA": {
+      "en": "Picks one small detail instead of what the whole text is mostly about."
+    },
+    "HOMOPHONE_MIXED": {
+      "en": "Mixes up words that sound the same but are spelt differently and mean different things."
+    },
+    "LITERAL_READING": {
+      "en": "Reads a figure of speech or idiom word for word instead of for its meaning."
+    },
+    "NOT_IN_TEXT": {
+      "en": "Chooses an answer that sounds likely but that the text does not say or show."
+    },
+    "PART_OF_SPEECH_MIXED": {
+      "en": "Mixes up what job a word does in the sentence (for example an adjective and an adverb)."
+    },
+    "REPORTED_SPEECH_UNCHANGED": {
+      "en": "Keeps the speaker's exact words or tense when changing direct speech to reported (indirect) speech."
+    },
+    "SIMILE_METAPHOR_MIXED": {
+      "en": "Mixes up a simile (compares using 'like' or 'as') and a metaphor (says one thing IS another)."
+    },
+    "SUBJECT_VERB_AGREEMENT": {
+      "en": "Uses a singular verb with a plural subject, or a plural verb with a singular subject."
+    },
+    "TENSE_MIXED": {
+      "en": "Uses the wrong tense for the time the sentence talks about."
+    }
+  },
+  "passages": {
+    "t1-email": {
+      "en": {
+        "title": "Email: Class outing",
+        "text": "From: Mr Pillay\nTo: Grade 5 parents\nSubject: Outing to the science centre - Friday\n\nDear parents\n\nGrade 5 will visit the science centre on Friday, 21 February. The bus leaves school at 08:00 and returns at 14:00.\n\nPlease send:\n- a packed lunch and a water bottle\n- R50 for the entrance fee\n- the signed permission slip (by Wednesday)\n\nLearners must wear full school uniform.\n\nKind regards\nMr Pillay"
+      }
+    },
+    "t1-novella": {
+      "en": {
+        "title": "From 'The Secret of Kalahari Rock' - Chapter 2",
+        "text": "The wind howled across the sand, and Tumelo pulled his scarf over his nose. Behind him, his little sister Lesedi struggled to keep up.\n\n\"How much further?\" she called.\n\nTumelo pointed at a great red rock rising out of the desert like a sleeping giant. \"Grandpa said the cave is under that rock. The map ends there.\"\n\nHe felt the folded map in his pocket. Grandpa had drawn it with a shaking hand, the night before he went to hospital. \"Find what I left there,\" he had whispered. \"It belongs to both of you.\"\n\nLesedi stopped. \"Tumelo... what if it's just an empty cave?\"\n\nTumelo did not answer. He was wondering the same thing."
+      }
+    },
+    "t1-story": {
+      "en": {
+        "title": "Two Seeds",
+        "text": "Mrs Khoza gave each learner a bean seed and a paper cup of soil. \"Look after it for three weeks,\" she said.\n\nBongani watered his seed every morning and put the cup on the sunny windowsill. Lindo forgot about his cup in a dark cupboard.\n\nAfter a week, Bongani's seed had a small green shoot. Lindo's soil was dry and bare.\n\nLindo felt embarrassed. That afternoon, he asked Bongani what he had done. Bongani showed him: a little water each day, and plenty of light.\n\nLindo moved his cup to the windowsill. Two weeks later, a pale shoot pushed through his soil. It was smaller than Bongani's, but it was growing."
+      }
+    },
+    "t1-news": {
+      "en": {
+        "title": "Two schools, one goal: clean water",
+        "text": "EAST LONDON - Two schools in the Eastern Cape have found different ways to save water during the drought.\n\nAt Ilinge Primary, learners collect rainwater from the roofs in big green tanks. The water is used for the vegetable garden and to flush toilets.\n\nAt Sea View Primary, learners fitted taps that switch off by themselves. They also put up posters in every bathroom reminding everyone to close the taps.\n\nBoth schools say they now use about half as much water as last year. \"Every drop counts,\" said Ilinge's principal, Mr Ndlovu."
+      }
+    },
+    "t1-instructions": {
+      "en": {
+        "title": "How to make a paper boat",
+        "text": "You need: one rectangle of paper\n\n1. Fold the paper in half from top to bottom.\n2. Fold the top corners down to the middle to make a triangle.\n3. Fold up the bottom strips on both sides.\n4. Open the middle and press it flat into a square.\n5. Fold the bottom corners up to make a small triangle.\n6. Gently pull the two top points outwards. Your boat is ready to sail!"
+      }
+    },
+    "t2-poem": {
+      "en": {
+        "title": "The Taxi Rank",
+        "text": "Hooters honking, engines humming,\nHawkers shouting, \"Fruit! Fresh fruit!\"\nFeet are hurrying, people coming,\nSomeone's whistling a cheerful toot.\n\nThe taxi fills, the door slides shut,\nWe squeeze in close, all side by side,\nThen off we bounce through bump and rut -\nThe city sways along our ride."
+      }
+    },
+    "t2-weather": {
+      "en": {
+        "title": "Weather this weekend",
+        "text": "SATURDAY\nNorth (Limpopo, Mpumalanga): hot, with afternoon thunderstorms. 32 °C.\nCentre (Free State): sunny and dry. 26 °C.\nSouth (Western Cape): cold front arriving. Strong winds and rain. 14 °C.\n\nSUNDAY\nNorth: still hot, fewer storms. 31 °C.\nCentre: cloudy, cooler. 21 °C.\nSouth: rain clearing in the afternoon. 16 °C."
+      }
+    },
+    "t2-play": {
+      "en": {
+        "title": "The Broken Window (a short play)",
+        "text": "CHARACTERS: Kabelo, Sipho, Mrs Botha (a neighbour)\n\n(A quiet street. KABELO kicks a soccer ball hard. CRASH! The ball flies through MRS BOTHA's window.)\n\nSIPHO: (whispering) Run!\n\nKABELO: (shaking his head) No. That's not right.\n\n(MRS BOTHA opens her door, holding the ball.)\n\nKABELO: (looking at the ground) I'm sorry, Mrs Botha. I kicked it. I'll help pay for the glass.\n\nMRS BOTHA: (her face softening) Thank you for being honest. You can wash my car on Saturdays until it's paid."
+      }
+    },
+    "t2-report": {
+      "en": {
+        "title": "Report: How Grade 5 gets to school",
+        "text": "We asked all 60 Grade 5 learners how they travel to school. These are our results.\n\nWay of travelling | Learners\nWalk | 24\nTaxi | 18\nCar | 12\nBus | 6\n\nMost learners walk to school. Many of them live in the streets near the school. Fewer learners take the bus, because only one bus route passes the school."
+      }
+    },
+    "t3-legend": {
+      "en": {
+        "title": "The Legend of the Lake Guardian",
+        "text": "Long ago, a village stood beside a deep blue lake. The people believed a great python lived at the bottom and guarded the water.\n\nEvery year the people thanked the guardian with songs. They never took more fish than they needed, and they kept the water clean.\n\nOne year a greedy chief ordered his men to catch every fish in the lake and sell them at the market. That night the lake grew dark and still. In the morning, the fish were gone, and the water had sunk far below the reeds.\n\nThe people sang for many nights. Slowly the water rose again, and the fish returned. From then on, the villagers say, no one has ever taken more than they need."
+      }
+    },
+    "t3-notes": {
+      "en": {
+        "title": "Research notes: What makes a play?",
+        "text": "A play is a story written to be acted on a stage.\n\nThe characters are listed at the beginning. Each speaker's name is written before their words, and there are no quotation marks.\n\nStage directions are written in brackets and often in italics. They tell the actors where to move and how to speak. They are not said aloud.\n\nA play is divided into acts and scenes, the way a book is divided into chapters."
+      }
+    },
+    "t3-advert": {
+      "en": {
+        "title": "Poster: ZIPPY Running Shoes",
+        "text": "[Picture: a girl in bright orange shoes jumping over a puddle. The background is dark blue.]\n\nZIPPY - RUN FURTHER, JUMP HIGHER!\n\nLight as a feather. Tough as a rhino.\n\nNow in 5 colours!\nOnly R399 at all Sports Zone stores."
+      }
+    },
+    "t3-poem": {
+      "en": {
+        "title": "Night in the Bushveld",
+        "text": "The moon climbs up the thorn tree,\nThe jackal sings his song,\nThe crickets click their castanets\nThe whole night long.\n\nThe fire crackles softly,\nThe stars begin to peep,\nAnd wrapped up in my blanket\nI drift away to sleep."
+      }
+    },
+    "t4-folk": {
+      "en": {
+        "title": "Why the Hare Has a Split Lip",
+        "text": "Long ago, Moon wanted to send a message to the people on Earth. \"Tell them,\" Moon said to Tortoise, \"that just as I die and come back to life, they too will die and live again.\"\n\nTortoise set off, but he was very slow. Hare saw him and laughed. \"Give me the message. I will run there in no time.\"\n\nHare raced to Earth, but in his hurry he mixed up the words. \"Moon says,\" he shouted, \"that just as Moon dies and does not come back, you too will die and never return.\"\n\nWhen Moon heard this, she was so angry that she struck Hare on the face with a stick. And that, the old people say, is why the hare has a split lip to this day."
+      }
+    },
+    "t4-diagram": {
+      "en": {
+        "title": "The life cycle of a frog",
+        "text": "[Diagram: four pictures in a circle, joined by arrows.]\n\n1. Eggs: A frog lays hundreds of eggs in water. They are covered in jelly.\n2. Tadpole: A tadpole hatches. It has a tail and breathes with gills.\n3. Froglet: The tadpole grows legs, and its tail gets shorter.\n4. Adult frog: The frog has no tail. It breathes with lungs and can live on land.\n\nThe arrow from the adult frog points back to the eggs, because the cycle starts again."
+      }
+    },
+    "t4-table": {
+      "en": {
+        "title": "Rainfall in Mthatha (mm)",
+        "text": "Month | Rain (mm)\nJanuary | 120\nApril | 60\nJuly | 10\nOctober | 80\n\nThis table shows how much rain fell in four months of one year."
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "ENGHL-G5-T1-02-01-Q1",
+      "objective": "ENGHL-G5-T1-02-01",
+      "format": "choose_one",
+      "passage": "t1-email",
+      "en": {
+        "prompt": "What is the email mainly about?",
+        "options": {
+          "a": "a Grade 5 outing to the science centre",
+          "b": "the school uniform",
+          "c": "how to pack a lunch",
+          "d": "a new bus for the school"
+        },
+        "hint": "Look at the subject line.",
+        "why": "The subject line and first paragraph say it is about the outing to the science centre."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DETAIL_FOR_MAIN_IDEA"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T1-02-01-Q2",
+      "objective": "ENGHL-G5-T1-02-01",
+      "format": "choose_one",
+      "passage": "t1-email",
+      "en": {
+        "prompt": "By when must the permission slip be handed in?",
+        "options": {
+          "a": "Wednesday",
+          "b": "Friday",
+          "c": "Monday",
+          "d": "on the bus"
+        },
+        "hint": "Scan the list.",
+        "why": "The email says the signed permission slip must come by Wednesday."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T1-02-01-Q3",
+      "objective": "ENGHL-G5-T1-02-01",
+      "format": "choose_all",
+      "passage": "t1-email",
+      "en": {
+        "prompt": "Choose ALL the parts that show this is an email.",
+        "options": {
+          "a": "From: and To:",
+          "b": "a Subject line",
+          "c": "Kind regards and the sender's name",
+          "d": "a list of rhyming words"
+        },
+        "hint": "What does every email have at the top and bottom?",
+        "why": "An email has From, To and Subject at the top, and a greeting and sign-off. It does not need rhymes."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "ENGHL-G5-T1-02-02-Q1",
+      "objective": "ENGHL-G5-T1-02-02",
+      "format": "choose_one",
+      "passage": "t1-novella",
+      "en": {
+        "prompt": "Who drew the map?",
+        "options": {
+          "a": "their grandfather",
+          "b": "Lesedi",
+          "c": "a teacher",
+          "d": "Tumelo"
+        },
+        "hint": "Read the fourth paragraph.",
+        "why": "Grandpa drew the map the night before he went to hospital."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T1-02-02-Q2",
+      "objective": "ENGHL-G5-T1-02-02",
+      "format": "choose_one",
+      "passage": "t1-novella",
+      "en": {
+        "prompt": "The rock rises 'like a sleeping giant'. What does this help you picture?",
+        "options": {
+          "a": "a huge rock with a rounded shape",
+          "b": "a real giant in the desert",
+          "c": "a small grey stone",
+          "d": "a cave full of people"
+        },
+        "hint": "It is a simile.",
+        "why": "The simile compares the rock to a sleeping giant: it is very big and lies like a resting body."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LITERAL_READING"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T1-02-02-Q3",
+      "objective": "ENGHL-G5-T1-02-02",
+      "format": "best_explanation",
+      "passage": "t1-novella",
+      "en": {
+        "prompt": "Why does Tumelo not answer Lesedi's question?",
+        "options": {
+          "a": "He is worried about the same thing",
+          "b": "He did not hear her",
+          "c": "He is angry with her",
+          "d": "He knows exactly what is in the cave"
+        },
+        "hint": "Read the last line.",
+        "why": "The last line says he was wondering the same thing: he is also worried the cave is empty."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T1-02-03-Q1",
+      "objective": "ENGHL-G5-T1-02-03",
+      "format": "choose_one",
+      "passage": "t1-story",
+      "en": {
+        "prompt": "What is the setting of the story?",
+        "options": {
+          "a": "a classroom",
+          "b": "a farm",
+          "c": "a forest",
+          "d": "a shop"
+        },
+        "hint": "Where does Mrs Khoza give out seeds?",
+        "why": "The teacher, learners and windowsill show the story happens in a classroom."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T1-02-03-Q2",
+      "objective": "ENGHL-G5-T1-02-03",
+      "format": "order",
+      "passage": "t1-story",
+      "en": {
+        "prompt": "Put the events of the plot in order.",
+        "options": {
+          "a": "Lindo's seed starts to grow",
+          "b": "Mrs Khoza hands out seeds",
+          "c": "Lindo's soil stays dry and bare",
+          "d": "Bongani shows Lindo what he did"
+        },
+        "hint": "Beginning, problem, help, ending.",
+        "why": "The plot: the seeds are handed out, Lindo's seed does not grow, Bongani helps, and Lindo's seed grows."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "ENGHL-G5-T1-02-03-Q3",
+      "objective": "ENGHL-G5-T1-02-03",
+      "format": "best_explanation",
+      "passage": "t1-story",
+      "en": {
+        "prompt": "What is the central idea of the story?",
+        "options": {
+          "a": "It is never too late to learn and try again",
+          "b": "Bean seeds grow in one day",
+          "c": "Cupboards are always dark"
+        },
+        "hint": "What did Lindo do after his seed did not grow?",
+        "why": "Lindo asked for help, changed what he did, and his seed grew: you can learn and try again."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "DETAIL_FOR_MAIN_IDEA"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T1-02-04-Q1",
+      "objective": "ENGHL-G5-T1-02-04",
+      "format": "choose_one",
+      "passage": "t1-news",
+      "en": {
+        "prompt": "How are the two schools the same?",
+        "options": {
+          "a": "Both are saving water during the drought",
+          "b": "Both collect rainwater in tanks",
+          "c": "Both put up posters",
+          "d": "Both are in Gauteng"
+        },
+        "hint": "What do both schools want?",
+        "why": "Both schools are saving water. Only Ilinge uses tanks and only Sea View uses posters."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DETAIL_FOR_MAIN_IDEA",
+        "c": "DETAIL_FOR_MAIN_IDEA",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T1-02-04-Q2",
+      "objective": "ENGHL-G5-T1-02-04",
+      "format": "match",
+      "passage": "t1-news",
+      "en": {
+        "prompt": "Match each school to what it does.",
+        "options": {
+          "a": "Ilinge Primary",
+          "b": "Sea View Primary"
+        },
+        "targets": {
+          "1": "fitted taps that switch off by themselves",
+          "2": "collects rainwater in tanks"
+        },
+        "hint": "Scan each paragraph.",
+        "why": "Ilinge collects rainwater; Sea View fitted self-closing taps."
+      },
+      "answer": {
+        "a": "2",
+        "b": "1"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T1-02-04-Q3",
+      "objective": "ENGHL-G5-T1-02-04",
+      "format": "choose_one",
+      "passage": "t1-news",
+      "en": {
+        "prompt": "What does 'drought' mean in this article?",
+        "options": {
+          "a": "a long time with little or no rain",
+          "b": "a big flood",
+          "c": "a school holiday",
+          "d": "a type of tap"
+        },
+        "hint": "Why do the schools need to save water?",
+        "why": "A drought is a long period with very little rain, so water is scarce."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T1-02-05-Q1",
+      "objective": "ENGHL-G5-T1-02-05",
+      "format": "order",
+      "passage": "t1-instructions",
+      "en": {
+        "prompt": "Put these steps for the paper boat in order.",
+        "options": {
+          "a": "Pull the two top points outwards",
+          "b": "Fold the paper in half",
+          "c": "Fold the top corners to the middle",
+          "d": "Fold up the bottom strips"
+        },
+        "hint": "Use the numbers in the text.",
+        "why": "The steps go 1, 2, 3, then the last step, 6: pulling the points out."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "ENGHL-G5-T1-02-05-Q2",
+      "objective": "ENGHL-G5-T1-02-05",
+      "format": "choose_one",
+      "passage": "t1-instructions",
+      "en": {
+        "prompt": "What do you do straight after folding up the bottom strips?",
+        "options": {
+          "a": "Open the middle and press it flat into a square",
+          "b": "Fold the paper in half",
+          "c": "Sail the boat",
+          "d": "Cut the paper"
+        },
+        "hint": "Find the step after step 3.",
+        "why": "Step 4 comes after step 3: open the middle and press it flat."
+      },
+      "answer": "a",
+      "mixUps": {
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T1-02-05-Q3",
+      "objective": "ENGHL-G5-T1-02-05",
+      "format": "true_false",
+      "passage": "t1-instructions",
+      "en": {
+        "prompt": "True or false: You need scissors to make this boat.",
+        "hint": "Check the 'You need' list.",
+        "why": "False. You need only one rectangle of paper; nothing is cut."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T1-04-01-Q1",
+      "objective": "ENGHL-G5-T1-04-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Every morning my father ___ the newspaper.",
+        "options": {
+          "a": "reads",
+          "b": "read",
+          "c": "will reading"
+        },
+        "hint": "Something he does every day, and 'my father' is one person.",
+        "why": "The simple present for one person adds -s: my father reads."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SUBJECT_VERB_AGREEMENT",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T1-04-01-Q2",
+      "objective": "ENGHL-G5-T1-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is a finite verb (it has a subject and a tense)? 'She wants to dance.'",
+        "options": {
+          "a": "wants",
+          "b": "to dance",
+          "c": "She"
+        },
+        "hint": "Which verb changes with the time and the subject?",
+        "why": "'Wants' has a subject (she) and a tense (present), so it is finite. 'To dance' is the infinitive."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PART_OF_SPEECH_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T1-04-01-Q3",
+      "objective": "ENGHL-G5-T1-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "'The old car coughed and spluttered up the hill.' Which figure of speech is this?",
+        "options": {
+          "a": "personification",
+          "b": "simile",
+          "c": "proverb",
+          "d": "alliteration"
+        },
+        "hint": "Can a car really cough?",
+        "why": "A car cannot cough like a person: giving it a human action is personification."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T1-04-02-Q1",
+      "objective": "ENGHL-G5-T1-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The girl ___ won the race is my cousin.",
+        "options": {
+          "a": "who",
+          "b": "which",
+          "c": "whose"
+        },
+        "hint": "The word refers to a person.",
+        "why": "'Who' is the relative pronoun for people: the girl who won."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T1-04-02-Q2",
+      "objective": "ENGHL-G5-T1-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "My friends ___ to the park after school yesterday.",
+        "options": {
+          "a": "walked",
+          "b": "walk",
+          "c": "walks"
+        },
+        "hint": "'Yesterday' is in the past.",
+        "why": "The simple past of walk is walked."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T1-04-02-Q3",
+      "objective": "ENGHL-G5-T1-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does the idiom 'a piece of cake' mean?",
+        "options": {
+          "a": "something very easy",
+          "b": "a dessert",
+          "c": "a small part of something",
+          "d": "a birthday party"
+        },
+        "hint": "It is not about real cake.",
+        "why": "'A piece of cake' means something is very easy."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LITERAL_READING"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T1-04-03-Q1",
+      "objective": "ENGHL-G5-T1-04-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each noun to its kind.",
+        "options": {
+          "a": "Johannesburg",
+          "b": "city"
+        },
+        "targets": {
+          "1": "common noun (a general name)",
+          "2": "proper noun (a name, with a capital letter)"
+        },
+        "hint": "Does it name one special place?",
+        "why": "Johannesburg is the name of one city, so it is a proper noun. 'City' is a common noun."
+      },
+      "answer": {
+        "a": "2",
+        "b": "1"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T1-04-03-Q2",
+      "objective": "ENGHL-G5-T1-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word is a synonym of 'tiny'?",
+        "options": {
+          "a": "small",
+          "b": "huge",
+          "c": "fast",
+          "d": "loud"
+        },
+        "hint": "A synonym means the same.",
+        "why": "Tiny means very small, so 'small' is a synonym."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T1-04-03-Q3",
+      "objective": "ENGHL-G5-T1-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which sentence is punctuated correctly?",
+        "options": {
+          "a": "\"Come inside,\" called Gogo, \"it is getting dark.\"",
+          "b": "\"Come inside, called Gogo, it is getting dark.\"",
+          "c": "Come inside, \"called Gogo\" it is getting dark."
+        },
+        "hint": "Only Gogo's words go inside the quotation marks.",
+        "why": "The spoken words are in quotation marks, and 'called Gogo' is outside them."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T1-04-04-Q1",
+      "objective": "ENGHL-G5-T1-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The book is ___ the table.",
+        "options": {
+          "a": "on",
+          "b": "quickly",
+          "c": "but"
+        },
+        "hint": "Which word shows position?",
+        "why": "'On' is a preposition: it shows where the book is."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PART_OF_SPEECH_MIXED",
+        "c": "PART_OF_SPEECH_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T1-04-04-Q2",
+      "objective": "ENGHL-G5-T1-04-04",
+      "format": "order",
+      "en": {
+        "prompt": "Put the words in the right order to make a question.",
+        "options": {
+          "a": "bag?",
+          "b": "Where",
+          "c": "is",
+          "d": "your",
+          "e": "school"
+        },
+        "hint": "A 'where' question starts with 'Where'.",
+        "why": "Where is your school bag? The question word comes first, then the verb, then the subject."
+      },
+      "answer": ["b", "c", "d", "e", "a"]
+    },
+    {
+      "id": "ENGHL-G5-T1-04-04-Q3",
+      "objective": "ENGHL-G5-T1-04-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word is the antonym (opposite) of 'early'?",
+        "options": {
+          "a": "late",
+          "b": "soon",
+          "c": "first",
+          "d": "quick"
+        },
+        "hint": "Think about time.",
+        "why": "The opposite of early is late."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T1-04-05-Q1",
+      "objective": "ENGHL-G5-T1-04-05",
+      "format": "match",
+      "en": {
+        "prompt": "Match each adverb to what it tells us.",
+        "options": {
+          "a": "yesterday",
+          "b": "outside",
+          "c": "carefully"
+        },
+        "targets": {
+          "1": "manner (how)",
+          "2": "time (when)",
+          "3": "place (where)"
+        },
+        "hint": "Ask when, where or how.",
+        "why": "yesterday tells when, outside tells where, carefully tells how."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T1-04-05-Q2",
+      "objective": "ENGHL-G5-T1-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does the abbreviation 'Mon.' stand for?",
+        "options": {
+          "a": "Monday",
+          "b": "month",
+          "c": "money",
+          "d": "morning"
+        },
+        "hint": "It is a day of the week, cut short.",
+        "why": "Mon. is the truncation (shortened form) of Monday."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T1-04-05-Q3",
+      "objective": "ENGHL-G5-T1-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is a complex sentence?",
+        "options": {
+          "a": "When the bell rang, we went home.",
+          "b": "The bell rang.",
+          "c": "We went home.",
+          "d": "Ring the bell!"
+        },
+        "hint": "One part starts with 'when' and cannot stand alone.",
+        "why": "'When the bell rang' cannot stand alone; joined to a main clause it makes a complex sentence."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T2-02-01-Q1",
+      "objective": "ENGHL-G5-T2-02-01",
+      "format": "choose_one",
+      "passage": "t2-poem",
+      "en": {
+        "prompt": "Which pair of words rhyme in the poem?",
+        "options": {
+          "a": "humming / coming",
+          "b": "honking / shouting",
+          "c": "fruit / feet",
+          "d": "shut / squeeze"
+        },
+        "hint": "Look at the ends of lines 1 and 3.",
+        "why": "'Humming' and 'coming' end with the same sound, so they rhyme."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T2-02-01-Q2",
+      "objective": "ENGHL-G5-T2-02-01",
+      "format": "choose_one",
+      "passage": "t2-poem",
+      "en": {
+        "prompt": "'Hooters honking, engines humming' - what effect do these words have?",
+        "options": {
+          "a": "They help you hear the noise of the taxi rank",
+          "b": "They make the poem sad",
+          "c": "They tell you the time",
+          "d": "They describe the weather"
+        },
+        "hint": "Say them aloud.",
+        "why": "Sound words like 'honking' and 'humming' help the reader hear the busy, noisy taxi rank."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T2-02-01-Q3",
+      "objective": "ENGHL-G5-T2-02-01",
+      "format": "choose_one",
+      "passage": "t2-poem",
+      "en": {
+        "prompt": "How does the speaker probably feel about the taxi ride?",
+        "options": {
+          "a": "excited and lively",
+          "b": "bored and sleepy",
+          "c": "afraid",
+          "d": "angry"
+        },
+        "hint": "Look at words like 'cheerful' and 'bounce'.",
+        "why": "Lively words like 'cheerful', 'bounce' and 'sways' show an excited, lively feeling."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T2-02-02-Q1",
+      "objective": "ENGHL-G5-T2-02-02",
+      "format": "choose_one",
+      "passage": "t2-weather",
+      "en": {
+        "prompt": "How is this weather report organised?",
+        "options": {
+          "a": "by day, and then by part of the country",
+          "b": "in alphabetical order",
+          "c": "as a story",
+          "d": "by temperature from low to high"
+        },
+        "hint": "Look at the headings.",
+        "why": "It has a heading for each day, and under it each part of the country."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T2-02-02-Q2",
+      "objective": "ENGHL-G5-T2-02-02",
+      "format": "choose_one",
+      "passage": "t2-weather",
+      "en": {
+        "prompt": "How will the Free State change from Saturday to Sunday?",
+        "options": {
+          "a": "It will become cloudy and cooler",
+          "b": "It will get hotter",
+          "c": "It will start to snow",
+          "d": "It will stay exactly the same"
+        },
+        "hint": "Compare 'Centre' on both days.",
+        "why": "Saturday is sunny at 26 °C; Sunday is cloudy and cooler at 21 °C."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T2-02-02-Q3",
+      "objective": "ENGHL-G5-T2-02-02",
+      "format": "true_false",
+      "passage": "t2-weather",
+      "en": {
+        "prompt": "True or false: The south will be colder than the north on both days.",
+        "hint": "Compare 14 °C and 16 °C with 32 °C and 31 °C.",
+        "why": "True. The south is 14 °C and 16 °C; the north is 32 °C and 31 °C."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "ENGHL-G5-T2-02-03-Q1",
+      "objective": "ENGHL-G5-T2-02-03",
+      "format": "choose_one",
+      "passage": "t2-play",
+      "en": {
+        "prompt": "What caused the window to break?",
+        "options": {
+          "a": "Kabelo kicked the ball through it",
+          "b": "Sipho threw a stone",
+          "c": "Mrs Botha closed it too hard",
+          "d": "A storm"
+        },
+        "hint": "Read the first stage direction.",
+        "why": "The stage direction says Kabelo kicked the ball through the window."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T2-02-03-Q2",
+      "objective": "ENGHL-G5-T2-02-03",
+      "format": "choose_one",
+      "passage": "t2-play",
+      "en": {
+        "prompt": "What was the effect of Kabelo telling the truth?",
+        "options": {
+          "a": "Mrs Botha let him work to pay for the window",
+          "b": "Mrs Botha called the police",
+          "c": "Sipho ran away",
+          "d": "The window fixed itself"
+        },
+        "hint": "Read Mrs Botha's last line.",
+        "why": "Because he was honest, Mrs Botha let him wash her car to pay."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T2-02-03-Q3",
+      "objective": "ENGHL-G5-T2-02-03",
+      "format": "choose_one",
+      "passage": "t2-play",
+      "en": {
+        "prompt": "'Her face softening' tells us that Mrs Botha...",
+        "options": {
+          "a": "became less angry",
+          "b": "was falling asleep",
+          "c": "was laughing loudly",
+          "d": "had a sore face"
+        },
+        "hint": "How does her face change?",
+        "why": "A face that softens shows the person is becoming gentler and less angry."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LITERAL_READING",
+        "d": "LITERAL_READING"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T2-02-04-Q1",
+      "objective": "ENGHL-G5-T2-02-04",
+      "format": "choose_one",
+      "passage": "t2-report",
+      "en": {
+        "prompt": "How do most learners travel to school?",
+        "options": {
+          "a": "They walk",
+          "b": "By taxi",
+          "c": "By car",
+          "d": "By bus"
+        },
+        "hint": "Find the biggest number in the table.",
+        "why": "24 learners walk, more than any other way."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T2-02-04-Q2",
+      "objective": "ENGHL-G5-T2-02-04",
+      "format": "choose_one",
+      "passage": "t2-report",
+      "en": {
+        "prompt": "Why do only a few learners take the bus?",
+        "options": {
+          "a": "Only one bus route passes the school",
+          "b": "Buses are too slow",
+          "c": "The bus is too expensive",
+          "d": "Learners do not like buses"
+        },
+        "hint": "The last paragraph gives a reason.",
+        "why": "The report says fewer take the bus because only one route passes the school. That is cause and effect."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T2-02-04-Q3",
+      "objective": "ENGHL-G5-T2-02-04",
+      "format": "choose_one",
+      "passage": "t2-report",
+      "en": {
+        "prompt": "How many more learners come by taxi than by car?",
+        "options": {
+          "a": "6",
+          "b": "12",
+          "c": "18",
+          "d": "30"
+        },
+        "hint": "Subtract: 18 - 12.",
+        "why": "18 come by taxi and 12 by car: 18 - 12 = 6."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T2-04-01-Q1",
+      "objective": "ENGHL-G5-T2-04-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Look! The children ___ playing in the rain.",
+        "options": {
+          "a": "are",
+          "b": "is",
+          "c": "was"
+        },
+        "hint": "It is happening now, and 'children' is plural.",
+        "why": "Present continuous for a plural subject: the children are playing."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SUBJECT_VERB_AGREEMENT",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T2-04-01-Q2",
+      "objective": "ENGHL-G5-T2-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which line has assonance (the same vowel sound repeated)?",
+        "options": {
+          "a": "The rain in Spain stays mainly on the plain.",
+          "b": "Big brown bears",
+          "c": "Crash! Bang!",
+          "d": "The dog is happy."
+        },
+        "hint": "Listen for the same 'ay' sound inside the words.",
+        "why": "'rain, Spain, stays, mainly, plain' repeat the same 'ay' vowel sound: that is assonance."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T2-04-01-Q3",
+      "objective": "ENGHL-G5-T2-04-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "A ___ of lions rested under the tree.",
+        "options": {
+          "a": "pride",
+          "b": "flock",
+          "c": "school"
+        },
+        "hint": "Which group word belongs to lions?",
+        "why": "A group of lions is a pride. A flock is birds and a school is fish."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T2-04-02-Q1",
+      "objective": "ENGHL-G5-T2-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which sentence is a compound sentence?",
+        "options": {
+          "a": "I was hungry, so I made a sandwich.",
+          "b": "I was hungry.",
+          "c": "Because I was hungry.",
+          "d": "Make a sandwich."
+        },
+        "hint": "Two complete sentences joined by a conjunction.",
+        "why": "'I was hungry' and 'I made a sandwich' are both complete; joined by 'so' they make a compound sentence."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T2-04-02-Q2",
+      "objective": "ENGHL-G5-T2-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I can ___ the birds singing.",
+        "options": {
+          "a": "hear",
+          "b": "here"
+        },
+        "hint": "Which word is about your ears?",
+        "why": "'Hear' is what your ears do. 'Here' means this place. They are homophones."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HOMOPHONE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T2-04-02-Q3",
+      "objective": "ENGHL-G5-T2-04-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "In 'The bat flew out of the cave' and 'He hit the ball with a bat', why is 'bat' called a homonym?",
+        "options": {
+          "a": "It is spelt the same but has two different meanings",
+          "b": "It is spelt differently in each sentence",
+          "c": "It is a verb in both sentences"
+        },
+        "hint": "Is it the same word with two meanings?",
+        "why": "A homonym is spelt and said the same but has different meanings: an animal and a piece of sports equipment."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HOMOPHONE_MIXED",
+        "c": "PART_OF_SPEECH_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T2-04-03-Q1",
+      "objective": "ENGHL-G5-T2-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is an oxymoron (two opposite words together)?",
+        "options": {
+          "a": "a deafening silence",
+          "b": "a loud bang",
+          "c": "a quiet mouse",
+          "d": "a tall tree"
+        },
+        "hint": "Look for two words that seem to contradict each other.",
+        "why": "'Deafening' and 'silence' are opposites placed together, so it is an oxymoron."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T2-04-03-Q2",
+      "objective": "ENGHL-G5-T2-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Change to reported speech: Zama said, \"I like reading.\"",
+        "options": {
+          "a": "Zama said that she liked reading.",
+          "b": "Zama said that I like reading.",
+          "c": "Zama said, I like reading."
+        },
+        "hint": "Change 'I' to 'she' and move the tense back.",
+        "why": "In reported speech: no quotation marks, 'I' becomes 'she' and 'like' becomes 'liked'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "REPORTED_SPEECH_UNCHANGED",
+        "c": "REPORTED_SPEECH_UNCHANGED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T2-04-03-Q3",
+      "objective": "ENGHL-G5-T2-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which sentence uses a semi-colon correctly?",
+        "options": {
+          "a": "The sun set; the stars came out.",
+          "b": "The sun; set the stars came out.",
+          "c": "The; sun set the stars came out."
+        },
+        "hint": "A semi-colon joins two complete sentences.",
+        "why": "Both 'The sun set' and 'the stars came out' are complete, so a semi-colon can join them."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T2-04-04-Q1",
+      "objective": "ENGHL-G5-T2-04-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Change to passive voice: 'The learners planted the trees.'",
+        "options": {
+          "a": "The trees were planted by the learners.",
+          "b": "The learners were planted by the trees.",
+          "c": "The trees planted the learners.",
+          "d": "The learners are planting the trees."
+        },
+        "hint": "Start with what was planted.",
+        "why": "Passive voice starts with the receiver: The trees were planted by the learners."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ACTIVE_PASSIVE_MIXED",
+        "c": "ACTIVE_PASSIVE_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T2-04-04-Q2",
+      "objective": "ENGHL-G5-T2-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "When you phoned, I ___ cooking supper.",
+        "options": {
+          "a": "was",
+          "b": "am",
+          "c": "will be"
+        },
+        "hint": "It was going on in the past when something else happened.",
+        "why": "The past continuous (was cooking) shows an action going on in the past."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T2-04-04-Q3",
+      "objective": "ENGHL-G5-T2-04-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does the ellipsis (...) show in: 'I opened the box and saw...'",
+        "options": {
+          "a": "that something is left out or there is a pause",
+          "b": "the end of a question",
+          "c": "a list",
+          "d": "a shout"
+        },
+        "hint": "Three dots.",
+        "why": "An ellipsis shows that words are left out or that the writer pauses, often to build suspense."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T3-02-01-Q1",
+      "objective": "ENGHL-G5-T3-02-01",
+      "format": "choose_one",
+      "passage": "t3-legend",
+      "en": {
+        "prompt": "What did the greedy chief do?",
+        "options": {
+          "a": "He ordered his men to catch every fish",
+          "b": "He sang songs to the python",
+          "c": "He cleaned the lake",
+          "d": "He built a new village"
+        },
+        "hint": "Read the third paragraph.",
+        "why": "The chief ordered his men to catch every fish to sell."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T3-02-01-Q2",
+      "objective": "ENGHL-G5-T3-02-01",
+      "format": "best_explanation",
+      "passage": "t3-legend",
+      "en": {
+        "prompt": "What is the theme (message) of the legend?",
+        "options": {
+          "a": "Take care of nature and take only what you need",
+          "b": "Pythons are dangerous",
+          "c": "Markets are good places to sell fish"
+        },
+        "hint": "What happened when people took too much?",
+        "why": "When the chief took too much, the lake suffered. The legend teaches respect for nature and not being greedy."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "DETAIL_FOR_MAIN_IDEA"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T3-02-01-Q3",
+      "objective": "ENGHL-G5-T3-02-01",
+      "format": "choose_one",
+      "passage": "t3-legend",
+      "en": {
+        "prompt": "Which words describe the setting?",
+        "options": {
+          "a": "a village beside a deep blue lake",
+          "b": "a busy city street",
+          "c": "a school hall",
+          "d": "a snowy mountain"
+        },
+        "hint": "Read the first sentence.",
+        "why": "The legend is set in a village beside a deep blue lake."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T3-02-02-Q1",
+      "objective": "ENGHL-G5-T3-02-02",
+      "format": "choose_one",
+      "passage": "t3-notes",
+      "en": {
+        "prompt": "According to the notes, how is a play different from a story?",
+        "options": {
+          "a": "The speaker's name comes before the words, with no quotation marks",
+          "b": "A play has no characters",
+          "c": "A play is never acted",
+          "d": "A play has no setting"
+        },
+        "hint": "Read the second paragraph.",
+        "why": "In a play, each speaker's name is written before their words, and there are no quotation marks."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T3-02-02-Q2",
+      "objective": "ENGHL-G5-T3-02-02",
+      "format": "match",
+      "passage": "t3-notes",
+      "en": {
+        "prompt": "Match each part of a play to what it does.",
+        "options": {
+          "a": "stage directions",
+          "b": "acts and scenes",
+          "c": "list of characters"
+        },
+        "targets": {
+          "1": "shows who is in the play",
+          "2": "tell actors how to move and speak",
+          "3": "divide the play into parts"
+        },
+        "hint": "Use the notes.",
+        "why": "Stage directions guide the actors, acts and scenes divide the play, and the list shows the characters."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T3-02-02-Q3",
+      "objective": "ENGHL-G5-T3-02-02",
+      "format": "true_false",
+      "passage": "t3-notes",
+      "en": {
+        "prompt": "True or false: Actors read the stage directions aloud to the audience.",
+        "hint": "Check the third paragraph.",
+        "why": "False. The notes say stage directions are not said aloud."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T3-02-04-Q1",
+      "objective": "ENGHL-G5-T3-02-04",
+      "format": "choose_one",
+      "passage": "t3-advert",
+      "en": {
+        "prompt": "Why are the shoes bright orange against a dark blue background?",
+        "options": {
+          "a": "So that the shoes stand out and catch your eye",
+          "b": "Because the shoes are on sale",
+          "c": "Because it is night time",
+          "d": "Because orange is the only colour"
+        },
+        "hint": "What do you look at first?",
+        "why": "Bright colours on a dark background stand out, so your eye goes straight to the shoes."
+      },
+      "answer": "a",
+      "mixUps": {
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T3-02-04-Q2",
+      "objective": "ENGHL-G5-T3-02-04",
+      "format": "choose_one",
+      "passage": "t3-advert",
+      "en": {
+        "prompt": "'Light as a feather. Tough as a rhino.' What kind of language is this?",
+        "options": {
+          "a": "similes that make the shoes sound special",
+          "b": "a list of prices",
+          "c": "instructions",
+          "d": "a question"
+        },
+        "hint": "They use 'as'.",
+        "why": "They are similes (comparisons using 'as') that persuade you the shoes are both light and strong."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T3-02-04-Q3",
+      "objective": "ENGHL-G5-T3-02-04",
+      "format": "choose_one",
+      "passage": "t3-advert",
+      "en": {
+        "prompt": "Why is the slogan written in capital letters?",
+        "options": {
+          "a": "To make it bold and memorable",
+          "b": "Because it is a name",
+          "c": "Because it is a question",
+          "d": "To show it is quiet"
+        },
+        "hint": "What does the advertiser want you to remember?",
+        "why": "Capital letters make the slogan bold so people notice and remember it."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T3-02-05-Q1",
+      "objective": "ENGHL-G5-T3-02-05",
+      "format": "choose_one",
+      "passage": "t3-poem",
+      "en": {
+        "prompt": "Which line has alliteration?",
+        "options": {
+          "a": "The crickets click their castanets",
+          "b": "The moon climbs up the thorn tree",
+          "c": "The jackal sings his song",
+          "d": "I drift away to sleep"
+        },
+        "hint": "Look for the same first sound.",
+        "why": "'crickets click ... castanets' repeats the 'c/k' sound: alliteration."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T3-02-05-Q2",
+      "objective": "ENGHL-G5-T3-02-05",
+      "format": "choose_one",
+      "passage": "t3-poem",
+      "en": {
+        "prompt": "'The stars begin to peep.' What does this mean?",
+        "options": {
+          "a": "The stars start to appear",
+          "b": "The stars make a sound",
+          "c": "The stars fall down",
+          "d": "The stars go out"
+        },
+        "hint": "'Peep' can mean to look out a little.",
+        "why": "Personification: the stars 'peep' out, meaning they slowly start to show in the sky."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LITERAL_READING"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T3-02-05-Q3",
+      "objective": "ENGHL-G5-T3-02-05",
+      "format": "choose_one",
+      "passage": "t3-poem",
+      "en": {
+        "prompt": "Which word rhymes with 'song'?",
+        "options": {
+          "a": "long",
+          "b": "tree",
+          "c": "sleep",
+          "d": "peep"
+        },
+        "hint": "Look at lines 2 and 4.",
+        "why": "'Song' and 'long' end with the same sound, so they rhyme."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T3-04-01-Q1",
+      "objective": "ENGHL-G5-T3-04-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "There are many ___ on the farm.",
+        "options": {
+          "a": "sheep",
+          "b": "sheeps",
+          "c": "sheepes"
+        },
+        "hint": "Some plurals do not change.",
+        "why": "'Sheep' stays the same in the plural: one sheep, many sheep."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T3-04-01-Q2",
+      "objective": "ENGHL-G5-T3-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the object in this sentence? 'The chef cooked a delicious meal.'",
+        "options": {
+          "a": "a delicious meal",
+          "b": "The chef",
+          "c": "cooked"
+        },
+        "hint": "What was cooked?",
+        "why": "The object receives the action: a delicious meal."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PART_OF_SPEECH_MIXED",
+        "c": "PART_OF_SPEECH_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T3-04-01-Q3",
+      "objective": "ENGHL-G5-T3-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Choose the direct speech for: 'Tom asked if he could go outside.'",
+        "options": {
+          "a": "Tom asked, \"May I go outside?\"",
+          "b": "Tom asked, \"If he could go outside?\"",
+          "c": "Tom asked if he could go outside?"
+        },
+        "hint": "Use the exact question in quotation marks.",
+        "why": "Direct speech gives the exact words: \"May I go outside?\""
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "REPORTED_SPEECH_UNCHANGED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T3-04-02-Q1",
+      "objective": "ENGHL-G5-T3-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Next week our class ___ a play.",
+        "options": {
+          "a": "will perform",
+          "b": "performed",
+          "c": "performs"
+        },
+        "hint": "'Next week' is in the future.",
+        "why": "The simple future uses 'will': will perform."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T3-04-02-Q2",
+      "objective": "ENGHL-G5-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does the proverb 'Look before you leap' mean?",
+        "options": {
+          "a": "Think carefully before you act",
+          "b": "Always jump high",
+          "c": "Look at the ground",
+          "d": "Do not exercise"
+        },
+        "hint": "It is advice.",
+        "why": "It means think about what might happen before you do something."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LITERAL_READING"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T3-04-02-Q3",
+      "objective": "ENGHL-G5-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "'The sun smiled down on the beach.' Which figure of speech is this?",
+        "options": {
+          "a": "personification",
+          "b": "simile",
+          "c": "proverb",
+          "d": "idiom"
+        },
+        "hint": "Can the sun smile?",
+        "why": "Giving the sun a human action (smiling) is personification."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T3-04-03-Q1",
+      "objective": "ENGHL-G5-T3-04-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "She wants to become ___ astronaut.",
+        "options": {
+          "a": "an",
+          "b": "a",
+          "c": "the a"
+        },
+        "hint": "'Astronaut' starts with a vowel sound.",
+        "why": "Use 'an' before a vowel sound: an astronaut."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T3-04-03-Q2",
+      "objective": "ENGHL-G5-T3-04-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Have you ever ___ a giraffe?",
+        "options": {
+          "a": "seen",
+          "b": "saw",
+          "c": "see"
+        },
+        "hint": "After 'have' we use the past participle.",
+        "why": "With 'have', use the past participle: have seen."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T3-04-03-Q3",
+      "objective": "ENGHL-G5-T3-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word is the antonym (opposite) of 'generous'?",
+        "options": {
+          "a": "selfish",
+          "b": "kind",
+          "c": "giving",
+          "d": "friendly"
+        },
+        "hint": "Generous means happy to give.",
+        "why": "The opposite of generous is selfish."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T3-04-04-Q1",
+      "objective": "ENGHL-G5-T3-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "This is the ___ day of the whole year!",
+        "options": {
+          "a": "hottest",
+          "b": "hotter",
+          "c": "most hot"
+        },
+        "hint": "Compared with all the days of the year.",
+        "why": "Comparing with many days uses the superlative: hottest."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T3-04-04-Q2",
+      "objective": "ENGHL-G5-T3-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Neither of the boys ___ finished.",
+        "options": {
+          "a": "has",
+          "b": "have",
+          "c": "are"
+        },
+        "hint": "'Neither' means not one, so think of one at a time.",
+        "why": "'Neither' is singular, so it takes 'has'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SUBJECT_VERB_AGREEMENT",
+        "c": "SUBJECT_VERB_AGREEMENT"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T3-04-04-Q3",
+      "objective": "ENGHL-G5-T3-04-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does the abbreviation 'e.g.' mean?",
+        "options": {
+          "a": "for example",
+          "b": "the end",
+          "c": "every good",
+          "d": "east grade"
+        },
+        "hint": "It comes before an example.",
+        "why": "'e.g.' means 'for example'."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T3-04-05-Q1",
+      "objective": "ENGHL-G5-T3-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word is an interjection? 'Ouch! That hurt.'",
+        "options": {
+          "a": "Ouch",
+          "b": "That",
+          "c": "hurt"
+        },
+        "hint": "Which word shows a sudden feeling?",
+        "why": "'Ouch!' shows sudden pain, so it is an interjection."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "PART_OF_SPEECH_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T3-04-05-Q2",
+      "objective": "ENGHL-G5-T3-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which line has consonance (the same consonant sound repeated inside or at the end of words)?",
+        "options": {
+          "a": "pitter-patter of little feet",
+          "b": "Bright blue balloons",
+          "c": "The cow is in the field",
+          "d": "Go!"
+        },
+        "hint": "Listen for repeated 't' sounds inside the words.",
+        "why": "'pitter-patter ... little feet' repeats the 't' sound inside and at the ends of words: consonance."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T3-04-05-Q3",
+      "objective": "ENGHL-G5-T3-04-05",
+      "format": "match",
+      "en": {
+        "prompt": "Match each word to its kind of noun.",
+        "options": {
+          "a": "bravery",
+          "b": "team",
+          "c": "pencil"
+        },
+        "targets": {
+          "1": "common noun",
+          "2": "abstract noun",
+          "3": "collective noun"
+        },
+        "hint": "Is it a feeling, a group, or a thing?",
+        "why": "Bravery is a quality (abstract), a team is a group (collective), and a pencil is a thing (common)."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T4-02-01-Q1",
+      "objective": "ENGHL-G5-T4-02-01",
+      "format": "choose_one",
+      "passage": "t4-folk",
+      "en": {
+        "prompt": "Why did Hare take the message from Tortoise?",
+        "options": {
+          "a": "He thought he could deliver it faster",
+          "b": "Moon asked him to",
+          "c": "Tortoise was lost",
+          "d": "He wanted to trick the people"
+        },
+        "hint": "What did Hare say to Tortoise?",
+        "why": "Hare said he would run there in no time: he thought he would be faster."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T4-02-01-Q2",
+      "objective": "ENGHL-G5-T4-02-01",
+      "format": "best_explanation",
+      "passage": "t4-folk",
+      "en": {
+        "prompt": "What lesson can we learn from this story?",
+        "options": {
+          "a": "Hurrying can make you careless",
+          "b": "Tortoises are always right",
+          "c": "The moon is very angry"
+        },
+        "hint": "What happened because Hare rushed?",
+        "why": "Hare was in such a hurry that he mixed up the message: rushing can make you careless."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "DETAIL_FOR_MAIN_IDEA"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T4-02-01-Q3",
+      "objective": "ENGHL-G5-T4-02-01",
+      "format": "choose_one",
+      "passage": "t4-folk",
+      "en": {
+        "prompt": "What does this folktale explain?",
+        "options": {
+          "a": "why the hare has a split lip",
+          "b": "how the moon was made",
+          "c": "why tortoises are slow",
+          "d": "how people learned to run"
+        },
+        "hint": "Read the last sentence.",
+        "why": "The story ends by explaining why the hare has a split lip."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T4-02-02-Q1",
+      "objective": "ENGHL-G5-T4-02-02",
+      "format": "order",
+      "passage": "t4-diagram",
+      "en": {
+        "prompt": "Put the stages of the frog's life cycle in order.",
+        "options": {
+          "a": "adult frog",
+          "b": "eggs",
+          "c": "tadpole",
+          "d": "froglet"
+        },
+        "hint": "Follow the numbers.",
+        "why": "The cycle goes eggs, tadpole, froglet, adult frog, and then back to eggs."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "ENGHL-G5-T4-02-02-Q2",
+      "objective": "ENGHL-G5-T4-02-02",
+      "format": "choose_one",
+      "passage": "t4-diagram",
+      "en": {
+        "prompt": "Why does the last arrow point back to the eggs?",
+        "options": {
+          "a": "Because the cycle starts again",
+          "b": "Because frogs eat their eggs",
+          "c": "Because the diagram is finished",
+          "d": "Because tadpoles are eggs"
+        },
+        "hint": "Read the last sentence.",
+        "why": "The arrow shows that adult frogs lay eggs, so the cycle begins again."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T4-02-02-Q3",
+      "objective": "ENGHL-G5-T4-02-02",
+      "format": "choose_one",
+      "passage": "t4-diagram",
+      "en": {
+        "prompt": "Which stage breathes with gills?",
+        "options": {
+          "a": "tadpole",
+          "b": "adult frog",
+          "c": "froglet only",
+          "d": "none of them"
+        },
+        "hint": "Scan stage 2.",
+        "why": "Stage 2 says the tadpole breathes with gills."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T4-02-03-Q1",
+      "objective": "ENGHL-G5-T4-02-03",
+      "format": "choose_one",
+      "passage": "t4-table",
+      "en": {
+        "prompt": "Which sentence correctly turns the table into words?",
+        "options": {
+          "a": "The most rain fell in January, and the least in July.",
+          "b": "The most rain fell in July.",
+          "c": "April was the wettest month.",
+          "d": "It rained the same every month."
+        },
+        "hint": "Find the biggest and smallest numbers.",
+        "why": "January had 120 mm (most) and July only 10 mm (least)."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T4-02-03-Q2",
+      "objective": "ENGHL-G5-T4-02-03",
+      "format": "choose_one",
+      "passage": "t4-table",
+      "en": {
+        "prompt": "How much more rain fell in October than in April?",
+        "options": {
+          "a": "20 mm",
+          "b": "80 mm",
+          "c": "60 mm",
+          "d": "140 mm"
+        },
+        "hint": "Subtract: 80 - 60.",
+        "why": "October had 80 mm and April 60 mm: 80 - 60 = 20 mm."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T4-02-03-Q3",
+      "objective": "ENGHL-G5-T4-02-03",
+      "format": "true_false",
+      "passage": "t4-table",
+      "en": {
+        "prompt": "True or false: The table shows that July is the driest of these four months.",
+        "hint": "Which month has the smallest number?",
+        "why": "True. July has only 10 mm, the least of the four months."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "ENGHL-G5-T4-04-01-Q1",
+      "objective": "ENGHL-G5-T4-04-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Each of the learners ___ a book.",
+        "options": {
+          "a": "has",
+          "b": "have",
+          "c": "are having"
+        },
+        "hint": "'Each' means every single one.",
+        "why": "'Each' is singular, so it takes 'has'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SUBJECT_VERB_AGREEMENT"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T4-04-01-Q2",
+      "objective": "ENGHL-G5-T4-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does the idiom 'to be over the moon' mean?",
+        "options": {
+          "a": "to be very happy",
+          "b": "to travel in space",
+          "c": "to jump high",
+          "d": "to be tired"
+        },
+        "hint": "It is not about the real moon.",
+        "why": "'Over the moon' means very happy."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LITERAL_READING"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T4-04-01-Q3",
+      "objective": "ENGHL-G5-T4-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "'Her voice was music to my ears.' What figure of speech is this?",
+        "options": {
+          "a": "metaphor",
+          "b": "simile",
+          "c": "alliteration",
+          "d": "onomatopoeia"
+        },
+        "hint": "Does it use 'like' or 'as'?",
+        "why": "It says her voice WAS music, without 'like' or 'as': a metaphor."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SIMILE_METAPHOR_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T4-04-02-Q1",
+      "objective": "ENGHL-G5-T4-04-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each phrase to its kind.",
+        "options": {
+          "a": "in the morning",
+          "b": "very quickly",
+          "c": "the big red bus"
+        },
+        "targets": {
+          "1": "noun phrase (a noun and its describing words)",
+          "2": "prepositional phrase (starts with a preposition)",
+          "3": "adverbial phrase (tells how)"
+        },
+        "hint": "Look at the first word and what the phrase does.",
+        "why": "'In' starts a prepositional phrase; 'very quickly' tells how (adverbial); 'the big red bus' is built around a noun."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T4-04-02-Q2",
+      "objective": "ENGHL-G5-T4-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which sentence is in the imperative mood?",
+        "options": {
+          "a": "Please pass the salt.",
+          "b": "The salt is on the table.",
+          "c": "Is the salt there?",
+          "d": "I wish I had salt."
+        },
+        "hint": "Which one is an order or a request?",
+        "why": "The imperative mood gives a command or request: Please pass the salt."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T4-04-02-Q3",
+      "objective": "ENGHL-G5-T4-04-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why is 'bright' a word with many meanings (polysemy)?",
+        "options": {
+          "a": "It can mean full of light or clever",
+          "b": "It is spelt in two ways",
+          "c": "It sounds like another word"
+        },
+        "hint": "Think of 'a bright light' and 'a bright learner'.",
+        "why": "Polysemy means one word has several related meanings: a bright light (shining) and a bright learner (clever)."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HOMOPHONE_MIXED",
+        "c": "HOMOPHONE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T4-04-03-Q1",
+      "objective": "ENGHL-G5-T4-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is the negative form of 'They are coming'?",
+        "options": {
+          "a": "They are not coming.",
+          "b": "They not are coming.",
+          "c": "They are coming not.",
+          "d": "Not they are coming."
+        },
+        "hint": "Put 'not' after the helping verb.",
+        "why": "'Not' goes after 'are': They are not coming."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T4-04-03-Q2",
+      "objective": "ENGHL-G5-T4-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Change to a question: 'He can swim.'",
+        "options": {
+          "a": "Can he swim?",
+          "b": "He can swim?",
+          "c": "Swim he can?",
+          "d": "Does he can swim?"
+        },
+        "hint": "Put the helping verb first.",
+        "why": "To make a question, put 'can' before 'he': Can he swim?"
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G5-T4-04-03-Q3",
+      "objective": "ENGHL-G5-T4-04-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each article to its kind.",
+        "options": {
+          "a": "the",
+          "b": "a"
+        },
+        "targets": {
+          "1": "indefinite article (any one)",
+          "2": "definite article (a particular one)"
+        },
+        "hint": "Is it a particular thing or any thing?",
+        "why": "'The' points to a particular thing (definite); 'a' means any one (indefinite)."
+      },
+      "answer": {
+        "a": "2",
+        "b": "1"
+      }
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "ENGHL-G5-T1-01-01",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "ENGHL-G5-T1-01-02",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "ENGHL-G5-T1-01-03",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "ENGHL-G5-T1-01-04",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "ENGHL-G5-T1-01-05",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "ENGHL-G5-T1-03-01",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    },
+    {
+      "objective": "ENGHL-G5-T1-03-02",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    },
+    {
+      "objective": "ENGHL-G5-T1-03-03",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    },
+    {
+      "objective": "ENGHL-G5-T1-03-04",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    },
+    {
+      "objective": "ENGHL-G5-T1-03-05",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    },
+    {
+      "objective": "ENGHL-G5-T2-01-01",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "ENGHL-G5-T2-01-02",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "ENGHL-G5-T2-01-03",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "ENGHL-G5-T2-01-04",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "ENGHL-G5-T2-03-01",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    },
+    {
+      "objective": "ENGHL-G5-T2-03-02",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    },
+    {
+      "objective": "ENGHL-G5-T2-03-03",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    },
+    {
+      "objective": "ENGHL-G5-T2-03-04",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    },
+    {
+      "objective": "ENGHL-G5-T3-01-01",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "ENGHL-G5-T3-01-02",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "ENGHL-G5-T3-01-03",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "ENGHL-G5-T3-01-04",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "ENGHL-G5-T3-01-05",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "ENGHL-G5-T3-02-03",
+      "why": "Creative writing project, stage 2: the teacher explains the rubric and guides the writing in class."
+    },
+    {
+      "objective": "ENGHL-G5-T3-03-01",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    },
+    {
+      "objective": "ENGHL-G5-T3-03-02",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    },
+    {
+      "objective": "ENGHL-G5-T3-03-03",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    },
+    {
+      "objective": "ENGHL-G5-T3-03-04",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    },
+    {
+      "objective": "ENGHL-G5-T3-03-05",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    },
+    {
+      "objective": "ENGHL-G5-T4-01-01",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "ENGHL-G5-T4-01-02",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "ENGHL-G5-T4-01-03",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "ENGHL-G5-T4-03-01",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    },
+    {
+      "objective": "ENGHL-G5-T4-03-02",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    },
+    {
+      "objective": "ENGHL-G5-T4-03-03",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    }
+  ]
+}
