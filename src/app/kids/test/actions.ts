@@ -1,0 +1,37 @@
+"use server";
+
+import { notFound, redirect } from "next/navigation";
+import { z } from "zod";
+import { getDb } from "@/db/client";
+import { startPracticeTest, submitTestAnswer, type TestAnswerResult } from "@/exams/practice-test";
+import { requireChild } from "@/lib/child-session";
+import { getConfig } from "@/lib/config";
+
+/** Start a practice test for a test or exam on the child's own calendar. */
+export async function startTestAction(eventId: string) {
+  const { learner } = await requireChild();
+  if (typeof eventId !== "string" || eventId.length > 64) notFound();
+  // startPracticeTest only uses the child's own calendar.
+  const id = await startPracticeTest(getDb(), learner, eventId, {
+    allowDraftContent: getConfig().allowDraftContent,
+  });
+  if (!id) notFound();
+  redirect(`/kids/test/${id}`);
+}
+
+const AnswerInput = z.object({
+  testId: z.string().max(64),
+  index: z.number().int().min(0).max(99),
+  answer: z.string().max(50), // a number, a choice, or tapped keys
+  timeTakenMs: z.number().min(0).max(86_400_000).optional(),
+});
+
+export async function testAnswerAction(
+  input: z.infer<typeof AnswerInput>,
+): Promise<TestAnswerResult> {
+  const { learner } = await requireChild();
+  const parsed = AnswerInput.safeParse(input);
+  if (!parsed.success) return { ok: false, reason: "not_found" };
+  // submitTestAnswer checks the test belongs to THIS child.
+  return submitTestAnswer(getDb(), learner.id, parsed.data);
+}

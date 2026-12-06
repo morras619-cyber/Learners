@@ -26,7 +26,7 @@ const NOTICES: Record<string, [kind: "info" | "error", text: string]> = {
 
 const KIND_LABEL: Record<PlanDay["kind"], string> = {
   study: "Study",
-  review: "Go over all the topics",
+  review: "Go over all the topics, or try a practice test",
   test_day: "Test day: a short warm-up at most",
 };
 

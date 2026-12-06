@@ -12,6 +12,7 @@ import {
 import { IconTile, SOFT_SHADOW } from "@/components/kids/ui";
 import type { Messages } from "@/i18n";
 import { DONE_KINDS, daysBetween, type EventKind, type Occurrence } from "@/lib/calendar";
+import { startTestAction } from "../test/actions";
 import { childDoneAction } from "./actions";
 
 const ICONS: Record<EventKind, (p: { className?: string }) => ReactNode> = {
@@ -46,12 +47,15 @@ export function EventCard({
   subjectName,
   when,
   back,
+  canTest = false,
 }: {
   event: Occurrence;
   m: Messages;
   subjectName?: string;
   when?: string;
   back: string;
+  /** A test or exam with questions in the app: offer a practice test (Stage 31d). */
+  canTest?: boolean;
 }) {
   const c = m.calendar;
   const Icon = ICONS[event.kind];
@@ -101,6 +105,16 @@ export function EventCard({
             )}
           </button>
           {event.done && <span className="sr-only">{c.notDone}</span>}
+        </form>
+      )}
+      {canTest && (
+        <form action={startTestAction.bind(null, event.id)}>
+          <button
+            type="submit"
+            className="flex min-h-14 w-full items-center justify-center gap-2 rounded-[18px] bg-[#efedfd] text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/50 transition active:scale-[0.99]"
+          >
+            <PencilIcon className="h-6 w-6" /> {m.test.start}
+          </button>
         </form>
       )}
     </div>

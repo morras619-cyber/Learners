@@ -481,8 +481,10 @@ export async function testResult(db: Db, learnerId: string, testId: string) {
     correct: t.correctCount,
     total: t.questionCount,
     previous,
+    eventId: t.calendarEventId,
     xpEarned: t.xpEntries.reduce((s, x) => s + x.amount, 0),
     showsDraft: readPlan(t.plan).showsDraft,
+    onPaper: readPlan(t.plan).onPaper.map((x) => x[readPlan(t.plan).language]),
     answers: await answersOf(db, t.id),
   };
 }

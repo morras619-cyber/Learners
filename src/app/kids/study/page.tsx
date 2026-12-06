@@ -7,6 +7,7 @@ import { displayTitle } from "@/components/kids/title";
 import {
   BackButton,
   BTN_CHECK,
+  BTN_PRIMARY,
   BTN_QUIET,
   cardClass,
   HelperBubble,
@@ -20,6 +21,8 @@ import { htmlLang, toLanguage } from "@/i18n/languages";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { todaysSession } from "@/lib/study";
+import { canPracticeTest } from "@/exams/practice-test";
+import { startTestAction } from "../test/actions";
 import type { PlanTopic } from "@/lib/study-plan";
 import { whenWords } from "../calendar/EventCard";
 import { KidsPage } from "../KidsPage";
@@ -72,6 +75,10 @@ async function Study() {
       allowDraftContent: getConfig().allowDraftContent,
     },
   );
+  // On the day to go over everything, offer a practice test like the real one (Stage 31d).
+  const canTest =
+    session?.kind === "review" &&
+    (await canPracticeTest(getDb(), learner, session.test.eventId, getConfig().allowDraftContent));
 
   return (
     <div lang={htmlLang(learner.language)} className="contents">
@@ -125,7 +132,16 @@ async function Study() {
               <Check className="h-7 w-7" /> {t.done}
             </p>
           )}
-          {session.kind === "review" && <HelperBubble>{t.review}</HelperBubble>}
+          {session.kind === "review" && (
+            <HelperBubble>{canTest ? m.test.today : t.review}</HelperBubble>
+          )}
+          {canTest && (
+            <form action={startTestAction.bind(null, session.test.eventId)} className="w-full">
+              <button type="submit" className={BTN_PRIMARY}>
+                {m.test.start}
+              </button>
+            </form>
+          )}
           <ul className="flex w-full flex-col gap-3">
             {session.topics.map((x) => (
               <li key={x.id}>

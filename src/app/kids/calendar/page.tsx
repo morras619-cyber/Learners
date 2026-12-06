@@ -9,6 +9,7 @@ import { htmlLang } from "@/i18n/languages";
 import { addDays, childCalendar, formatDay, mondayOf, todayInSA } from "@/lib/calendar";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
+import { canPracticeTest } from "@/exams/practice-test";
 import { KidsPage } from "../KidsPage";
 import { EventCard, whenWords } from "./EventCard";
 
@@ -42,6 +43,24 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
     childCalendar(db, learner.id, today, addDays(today, 13)),
     childCalendar(db, learner.id, monday, sunday),
   ]);
+  // Tests and exams from today on, with questions in the app, offer a practice test.
+  const testIds = [
+    ...new Set(
+      [...soon, ...days]
+        .filter((e) => (e.kind === "test" || e.kind === "exam") && e.day >= today)
+        .map((e) => e.id),
+    ),
+  ];
+  const allowDraft = getConfig().allowDraftContent;
+  const testable = new Set(
+    (
+      await Promise.all(
+        testIds.map(async (id) =>
+          (await canPracticeTest(db, learner, id, allowDraft)) ? id : null,
+        ),
+      )
+    ).filter((x): x is string => x !== null),
+  );
   const lang = learner.language === "af" ? "af" : "en";
   const back = monday === thisMonday ? "/kids/calendar" : `/kids/calendar?week=${monday}`;
 
@@ -70,6 +89,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
                     subjectName={subjectName(e.subject?.code)}
                     when={whenWords(e.day, today, c)}
                     back={back}
+                    canTest={testable.has(e.id) && e.day >= today}
                   />
                 </li>
               ))}
@@ -103,6 +123,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
                       m={m}
                       subjectName={subjectName(e.subject?.code)}
                       back={back}
+                      canTest={testable.has(e.id) && e.day >= today}
                     />
                   ))
                 )}
