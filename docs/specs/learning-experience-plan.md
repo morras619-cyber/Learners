@@ -48,25 +48,53 @@ are (see "Open").
 
 ## Stages (in this order; each: plan, approval, build, check, report, stop)
 
-| Stage | Work                                                                                                        |
-| ----- | ----------------------------------------------------------------------------------------------------------- |
-| 32    | **Daily missions:** "Today's adventure", chosen from tests, the study plan, weak spots and revision due     |
-| 33    | **Different activity types:** quick challenge, memory challenge, mastery challenge, puzzles                 |
-| 34    | **Character artwork and companion reactions** (the artwork refresh; 12 animals, expressions)                |
-| 35    | **Learning world map:** a region per subject; areas open as the child learns (never locking topics)         |
-| 36    | **Collections and the animal's home:** achievements for things learned; decorating, cosmetic only           |
-| 37    | **Age-adapted look:** Grades 1-3 (discovery), 4-5 (adventure), 6-7 (mastery), same parts underneath         |
-| 38    | **In-house measurement:** return rates, finished sessions, built from our own data, after the lawyer review |
+**Founder decision, 6 December 2026 (open question 74): content and game stages alternate,
+with a coverage target before launch.** After Stage 32, measured coverage was 413 of 1,060
+topics (39%) with practice questions: Grades 1-3 Maths only; Grades 4-7 Maths, Natural
+Sciences, Technology and Social Sciences complete; English half (the other half is listening and
+longer writing, classroom only); Afrikaans Home Language half in Grades 4-5 and none in Grades
+6-7; Afrikaans First Additional Language, Life Skills, Life Orientation, EMS and Creative Arts
+none. So game work does not run ahead of the content children need.
 
-These numbers replace the "Stage 32" (Grades 1-3 questions) and "33+" in the Stage 25 plan.
-The question-writing stages still to come (Afrikaans 30c onwards, Life Skills / Life
-Orientation / EMS / Creative Arts theory, Grades 1-3) keep their content plans and get new
-numbers when the founder schedules them (open question 74).
+| Stage | Kind    | Work                                                                                                               |
+| ----- | ------- | ------------------------------------------------------------------------------------------------------------------ |
+| 32    | Game    | **Daily missions:** "Today's adventure" - **done**                                                                 |
+| 33    | Content | **Afrikaans Home Language Grades 6-7 and Afrikaans First Additional Language Grades 4-7** (the paused 30c onwards) |
+| 34    | Game    | **Different activity types:** quick challenge, memory challenge, mastery challenge, puzzles                        |
+| 35    | Content | **Life Skills Grades 4-6; Grade 7 Life Orientation, EMS and Creative Arts theory**                                 |
+| 36    | Game    | **Character artwork and companion reactions** (the artwork refresh; 12 animals, expressions)                       |
+| 37    | Content | **Grades 1-3 English, Afrikaans and Life Skills** (after the read-aloud decision, below)                           |
+| 38    | Game    | **Learning world map:** a region per subject; areas open as the child learns (never locking topics)                |
+| 39    | Game    | **Collections and the animal's home:** achievements for things learned; decorating, cosmetic only                  |
+| 40    | Game    | **Age-adapted look:** Grades 1-3 (discovery), 4-5 (adventure), 6-7 (mastery), same parts underneath                |
+| 41    | Game    | **In-house measurement:** return rates, finished sessions, built from our own data, after the lawyer review        |
+
+Content stages follow the content plan of Stage 25 (`docs/specs/stage-25-questions-for-every-subject.md`):
+drafts, the prototype banner, nothing invented about CAPS, and only what the app can mark for
+certain. Each still gets its plan approved before it starts. The order of 38-41 may be revisited
+once 33-37 are done.
+
+## Coverage target before launch (founder decision, 6 December 2026)
+
+No real families use Learners until:
+
+1. **Grades 4-7:** every subject has practice questions for every topic the app can mark (topics
+   that are classroom-only by nature, such as listening, speaking and longer writing, are
+   listed as such instead), in the child's Home Language and First Additional Language; and
+2. **a teacher has reviewed a first batch** of the content (approved, with the prototype banner
+   gone for it); which batch and how much is to be planned (below).
+
+Grades 1-3 coverage is the next target after that; until it is met, the app says plainly to
+parents of Grades 1-3 children which subjects have practice so far. The coverage numbers are
+re-measured at the end of every content stage and reported.
 
 ## Open
 
 - Check the cited studies against the original papers before quoting them (offered to the
   founder).
-- Where the paused question-writing stages fit (open question 74).
+- Grades 1-3: read-aloud audio for children who cannot read yet? This decides how Stage 37 is
+  built (to ask the founder before Stage 37's plan).
+- A costed plan for teacher review: how many questions, roughly how many hours, in what order
+  (offered to the founder; needed for the coverage target).
 - The artwork: source, right to use it, separate files (open question 72).
 - Measurement and watching children test the app: lawyer and privacy notice (Stage 38).

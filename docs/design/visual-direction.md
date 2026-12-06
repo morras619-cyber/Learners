@@ -109,7 +109,7 @@ The founder shared a mockup of the question screen (lion in a hoodie, "Measureme
 question card, four big answer buttons) and a sheet of characters, expressions, frames, icons and
 scenery. Decisions:
 
-- **When:** a separate stage **after Stage 31** is finished.
+- **When:** a separate stage **after Stage 31** is finished; now Stage 36 in the learning-experience plan.
 - **Animals:** keep the **12 animals** children choose from today (lion, giraffe, elephant,
   zebra, rhino, hippo, leopard, penguin, turtle, owl, butterfly, dolphin). The sheet has 7 of
   them; rhino, leopard, owl, butterfly and dolphin still need drawing in the same style, and

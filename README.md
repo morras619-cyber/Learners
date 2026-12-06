@@ -617,7 +617,9 @@ that is already in the database.
 30. Afrikaans Huistaal and Eerste Addisionele Taal Grades 4-7, in Afrikaans only.
     30a, Afrikaans Huistaal Grade 4, Terms 1-4 (117 questions, 16 passages; drafts) - **done**.
     30b, Afrikaans Huistaal Grade 5, Terms 1-4 (110 questions, 16 passages; drafts) - **done**.
-    30c onwards paused by the founder until Stage 31 is done.
+    30c onwards (Afrikaans Huistaal Grades 6-7, Eerste Addisionele Taal Grades 4-7) moves to
+    Stage 33 (founder decision: content and game stages alternate; see the
+    [learning-experience plan](docs/specs/learning-experience-plan.md)).
 31. School calendar, exam preparation and practice tests
     ([plan](docs/specs/stage-31-calendar-and-exam-preparation.md)).
     31a, past papers and test blueprints: OCR of the scanned DBE papers, 96 blueprints for every

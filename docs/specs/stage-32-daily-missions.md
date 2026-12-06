@@ -49,7 +49,7 @@ else. Missing a day loses nothing. At the end the animal celebrates what the chi
 | **Something new**  | The next topic of this term not started yet, in the ATP's order                            | The curriculum order and `mastery`                         | 10 questions         |
 
 The 5-question **short round** is the only new kind of activity in this stage. It is an
-ordinary practice round with 5 questions instead of 10. The other activity types come in Stage 33.
+ordinary practice round with 5 questions instead of 10. The other activity types come in Stage 34.
 
 ### 2.2 Remember and Keep it strong (refinement 2)
 
@@ -192,7 +192,7 @@ review.
   - moved up a level;
   - found it hard ("That was a tricky one. You kept going!").
 
-  It uses the moods the animal already has, until Stage 34 brings the new artwork. Lines come
+  It uses the moods the animal already has, until Stage 36 brings the new artwork. Lines come
   from a fixed list in English and Afrikaans and never judge.
 
 - **The end-of-adventure screen:**
@@ -206,7 +206,7 @@ review.
     - any topic that moved up a level today ("Multiplication: now ★★");
     - how far the next dress-up item is (as on the practice end card).
 
-    Achievements appear here from Stage 36.
+    Achievements appear here from Stage 39.
 - **Only positive things** are shown to the child. No marks per topic, no mix-ups, no
   weaknesses. Those stay in the parent's view.
 
@@ -256,7 +256,7 @@ review.
 - After the last step: the end-of-adventure screen (2.9).
 
 **Younger children (Grades 1-3):** fewer words, a picture and a step number on each card. All
-touch targets at least 48 px. The full age-adapted look comes in Stage 37.
+touch targets at least 48 px. The full age-adapted look comes in Stage 40.
 
 **Parent screens:**
 
