@@ -640,5 +640,23 @@ that is already in the database.
     everyday practice - **done**.
     31e, wrap-up: the demo family's calendar, study plan and practice test, a walk-through
     browser test, screenshots (`docs/screenshots/stage31-*.png`) - **done**.
+32. Daily missions, "Today's adventure"
+    ([plan](docs/specs/stage-32-daily-missions.md), part of the
+    [learning-experience plan](docs/specs/learning-experience-plan.md)).
+    32a, the rules: 1 to 4 steps chosen from the study plan (tests take at most about
+    two-thirds of the time, other subjects keep a place), check-up next steps, revision that is
+    due (Remember for topics still being learned, Keep it strong for mastered ones), "in class
+    now" and the next new topic; sized by the parent's study minutes and the child's own pace;
+    5-question short rounds - **done**.
+    32b, keeping the day's mission (South African days), steps ticked by activities from
+    anywhere in the app (one activity ticks one step), "Carry on", swaps, a 10 XP bonus given
+    once within the daily cap, the parent's switch; in the data download, deleted with the child
+    and after 3 months; database and security tests - **done**.
+    32c, the screens: the home card (in place of "Today's session", which comes back when
+    missions are off), the mission screen, the animal's line after each step, the
+    end-of-adventure screen; the parent's daily missions page (today's steps with reasons, the
+    last 14 days) and switch; English and Afrikaans - **done**.
+    32d, browser and accessibility tests, screenshots (`docs/screenshots/stage32-*.png`) -
+    **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

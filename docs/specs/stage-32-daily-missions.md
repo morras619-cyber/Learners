@@ -1,9 +1,8 @@
 # Stage 32: Daily missions ("Today's adventure")
 
-**Status: revised plan (second version) for the founder's final approval. The concept,
-direction and build steps 32a-32d were approved on 6 December 2026, subject to the refinements
-below. Nothing is built until this version is approved.** Part of the learning-experience plan
-(`docs/specs/learning-experience-plan.md`).
+**Status: built (Stage 32a-32d, December 2026), waiting for the founder's review. The plan
+below is the second version the founder approved on 6 December 2026; changes made while building
+are marked _Built_ in the text.**
 
 ## What changed in this revision (the founder's 8 refinements)
 

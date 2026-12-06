@@ -90,7 +90,10 @@ test("a parent sees and changes the study plan; the child opens today's session"
   await page.getByRole("link", { name: /Thando/ }).click();
   for (const d of "8642") await page.getByRole("button", { name: d, exact: true }).click();
   await expect(page).toHaveURL(/\/kids\/home$/);
-  await page.getByRole("link", { name: /Today's session/ }).click();
+  // Today's adventure (Stage 32) starts with Get ready for the test; Today's session opens from it.
+  await page.getByText("Let's go").filter({ visible: true }).click();
+  await expect(page.getByText("Get ready").filter({ visible: true }).first()).toBeVisible();
+  await page.getByRole("link", { name: "Today's session" }).first().click();
   await expect(page.getByRole("heading", { name: "Today's session" })).toBeVisible();
   await expect(
     page.getByText("0 of 2 practice rounds done").filter({ visible: true }),

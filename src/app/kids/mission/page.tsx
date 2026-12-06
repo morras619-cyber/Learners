@@ -105,6 +105,15 @@ function StepCard({ step, next, m }: { step: Step; next: boolean; m: Messages })
             </button>
           </form>
         ))}
+      {step.kind === "get_ready" && (
+        // The study plan's own view (the test, its topics, the rounds done) is still there.
+        <Link
+          href="/kids/study"
+          className="text-brand-teal flex min-h-12 w-full items-center justify-center text-lg font-bold underline"
+        >
+          {m.study.title}
+        </Link>
+      )}
       {step.canSwap && (
         <form action={swapStepAction.bind(null, step.index)}>
           <button
@@ -184,7 +193,7 @@ async function Mission({ searchParams }: { searchParams: Promise<{ after?: strin
             </p>
           ))}
           {next && (
-            <Link href="/kids/dress-up" className="text-lg font-semibold text-zinc-700 underline">
+            <Link href="/kids/dress-up" className={BTN_QUIET}>
               {m.kids.moreXpToUnlock(next.xp - xp, m.names[next.key] ?? next.key)}
             </Link>
           )}
