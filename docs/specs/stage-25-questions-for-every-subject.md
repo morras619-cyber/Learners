@@ -1,6 +1,6 @@
 # Stage 25 onwards: questions for every subject and grade
 
-**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24; 29b: section 25; 29c: section 26; 29d: section 27; Stage 29 is complete); the Afrikaans languages move to Stage 30.**
+**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24; 29b: section 25; 29c: section 26; 29d: section 27; Stage 29 is complete); the Afrikaans languages are Stage 30 (30a: section 28).**
 
 ## 1. What the founder decided (5 December 2026)
 
@@ -1028,3 +1028,62 @@ History Term 3 introduction with essay writing and revision.
 
 **Stage 29 is complete:** Social Sciences Grades 4-7, History and Geography, in English and
 Afrikaans, 3 or more questions per objective. All are drafts, not teacher-reviewed.
+
+## 28. 30a as built: Afrikaans Huistaal Grade 4, Terms 1-4
+
+Stage 30 is built in parts, with a report and approval after each, in the same order as
+Stage 28: 30a-30d Afrikaans Huistaal Grades 4-7, then 30e-30h Afrikaans Eerste Addisionele Taal
+Grades 4-7.
+
+Built the same way as English Home Language (sections 16-17), but **in Afrikaans only**: the
+file has `"language": "af"`, and the questions follow the Afrikaans ATP objectives' own words
+and grammar terms (lidwoord, soortnaam, abstrakte selfstandige naamwoord, hulpwerkwoord,
+trappe van vergelyking, intensiewe vorm, bywoord van tyd / plek / wyse, onderwerp / gesegde /
+voorwerp, samestelling, afleiding, homoniem, homofoon, leenwoord, versamelnaam, lydende en
+bedrywende vorm, direkte en indirekte rede, skryftekens). The mix-up explanations for parents
+are in Afrikaans too. Every reading passage was written in Afrikaans for this app (not
+translated from the English ones, and not copied from a book).
+
+**What was written.** 117 questions on 33 objectives, and 16 passages: a table of the class's
+favourite fruit, a novelette extract (a lost puppy), a short story (a birthday cake that sinks),
+a fruit-salad recipe, a concert notice, a poem (rain on a tin roof), a weather forecast table, a
+library dialogue, road-crossing instructions, a myth (why the owl stays awake at night), research
+notes on folktales, a poem about a grandmother's hands, an advertisement for school shoes, a
+short story (a lost key), a short play at a bus stop and a newspaper article (learners plant
+100 trees).
+
+| Strand                       | Objectives | Questions | Classroom only |
+| ---------------------------- | ---------- | --------- | -------------- |
+| Luister en praat             | 18         | 0         | 18             |
+| Lees en kyk                  | 18         | 50        | 2              |
+| Skryf en aanbied             | 18         | 0         | 18             |
+| Taalstrukture en -konvensies | 18         | 67        | 1              |
+
+Classroom only: listening and speaking, and writing whole texts (as for English); Term 3 Lees
+en kyk 02-03 (the creative writing project's rubric, guided in class); and the two Term 4 lines
+that are "Hersiening / Formele assessering van die mondelinge aanbieding" (T4-02-04 and
+T4-04-04). One question is typed (spell: the plural of "dag"); the rest are tapped.
+
+**For a teacher (Afrikaans first language) or the founder to check:**
+
+1. **Written by Claude in Afrikaans.** The Afrikaans should be read by a teacher who teaches
+   Afrikaans Huistaal before any question is approved, for natural wording as well as grammar.
+2. **Vokaalgroep 1, 2 en 3 and klankgrepe.** The ATP names these but does not say what is in
+   each group, and schools teach them differently. The questions do not name the groups: they
+   ask about a diphthong (diftong) and about dividing words into lettergrepe. A teacher should
+   say how the groups are taught so later stages can ask about them.
+3. **Indirekte rede.** The questions use a reporting verb in the present tense ("Lindiwe sê
+   dat sy moeg is"), so they avoid the question of whether the tense changes after "het gesê".
+   A teacher should confirm the rule the school uses.
+4. **Woordorde with voegwoorde.** Questions teach that the word order stays the same after
+   "want" and the verb goes to the end after "omdat". Please confirm this suits Grade 4.
+5. **Days of the week** are written with a small letter in Afrikaans (maandag); one question
+   relies on this.
+6. **ATP wording.** Several language objectives end with a stray "-KONVENSIES" and T2-04-02
+   lists "werkwoorde" twice; these look like copying slips in the ATP and do not change the
+   questions.
+7. **The owl myth** is a new story written for the app, told in the style of a traditional
+   "why" story; it is not a retelling of a particular culture's myth.
+8. **Afrikaans Huistaal Grade 3** has no objectives in the database (Grades 1, 2 and 4-7 do).
+   This does not affect Grade 4, but it matters for Stage 32 (Grades 1-3); the Grade 3 ATP
+   document may still need to be imported.
