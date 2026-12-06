@@ -16,7 +16,9 @@ clock that never ends the test, with the time taken shown to the parent; retakes
 new questions each time and every attempt kept; started on the plan's last day or any time
 from the calendar; the same XP as a practice round, whatever the mark; topics with no questions
 are left out and listed for the parent, and with no questions at all there is no practice
-test.** Question
+test. 31e is done: the demo child Lindi has a calendar, a study plan and a practice test
+(`src/db/demo-calendar.ts`), checked by `e2e/stage31-demo.spec.ts`; screenshots in
+`docs/screenshots/stage31-*.png`. Stage 31 is complete.** Question
 writing (Stage 30, Afrikaans) is paused after 30b until Stage 31 is done. The later stages in the
 Stage 25 plan move up by one number (Life Skills and others become Stage 32, and so on).
 

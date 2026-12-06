@@ -33,6 +33,7 @@ import {
   type Variant,
 } from "@/practice/session";
 import { awardXp, XP_SESSION_COMPLETED } from "@/practice/xp";
+import { rightAnswer, wrongAnswer } from "@/questions/formats";
 import { blueprintsFor, mathsContentArea, type Blueprint } from "./blueprints";
 
 export const TEST_LENGTH = 20;
@@ -449,7 +450,10 @@ async function answersOf(db: Db, testId: string) {
       index: r.questionIndex,
       topicId: r.topicId,
       prompt: shown.prompt,
-      given: givenInWords(r.shown, r.answerGiven),
+      given:
+        numeric && /^-?\d+$/.test(r.answerGiven)
+          ? shownAnswer({ type: "numeric", answer: r.answerGiven } as Variant)
+          : givenInWords(r.shown, r.answerGiven),
       right: numeric
         ? shownAnswer({ type: "numeric", answer: shown.correctAnswer } as Variant)
         : shown.correctAnswer,
@@ -623,4 +627,14 @@ export async function canPracticeTest(
     allowDraftContent,
   );
   return qs.length > 0;
+}
+
+/** A right or wrong answer to one question, as the child would send it (demo data and tests). */
+export async function scriptedTestAnswer(db: Db, testId: string, index: number, right: boolean) {
+  const t = await db.practiceTest.findUniqueOrThrow({ where: { id: testId } });
+  const v = readPlan(t.plan).items[index].variant;
+  if (v.type === "tap") return right ? rightAnswer(v.mark!) : wrongAnswer(v.mark!);
+  if (v.type === "numeric") return right ? v.answer : String(Number(v.answer) + 1);
+  const k = v.choices!.indexOf(v.answer);
+  return String(right ? k : (k + 1) % v.choices!.length);
 }

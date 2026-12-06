@@ -525,7 +525,10 @@ it to `true` in production, the app **refuses to start** (unless the override
 Parent `demo.parent@example.com`, password `demo-password-123`, with four children: **Lindi**
 (Grade 4, lion, PIN 1234), **Kabelo** (Grade 2, giraffe, PIN 2468), **Anri** (Grade 4,
 zebra, PIN 1357, learns in Afrikaans) and **Thabo** (Grade 6, rhino, PIN 3579). Log in as the demo
-parent and tap "Set up this device for my children" to try child log-in. Demo admin:
+parent and tap "Set up this device for my children" to try child log-in. Lindi's calendar has a
+Maths test 6 days after the seed runs (with a study plan, Monday to Thursday), a worksheet,
+weekly netball, a school concert, a poster project, and one practice test she took 2 days
+before. Demo admin:
 `demo.admin@example.com`, same password; it asks for a two-step code. To get codes, add
 this made-up key to an authenticator app: `NRSWC4TOMVZHGZDFNVXWCZDNNFXG2YLEMV2XA43FMNZGK5BQGAYQ` (or use a backup code: `demo1-backup`,
 `demo2-backup`, `demo3-backup`; each works once until the next `npm run db:seed`). The demo
@@ -635,5 +638,7 @@ that is already in the database.
     child sees "x out of y" and last time's mark; parents see marks per topic, kinds of
     mistakes, time taken and what to work on next, and can delete a test; kept apart from
     everyday practice - **done**.
+    31e, wrap-up: the demo family's calendar, study plan and practice test, a walk-through
+    browser test, screenshots (`docs/screenshots/stage31-*.png`) - **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
