@@ -749,3 +749,33 @@ Classroom only: listening and speaking, writing whole texts, and Term 3 reading 
    retold here in new words. **The legend "Naledi's Spring"** was written for this app; it is
    not a traditional legend, and a teacher may prefer a real South African one.
 4. **Pictures described in words:** the garden picture and the water-cycle diagram.
+
+## 22. 28g as built: English First Additional Language Grade 6, Terms 1-4
+
+Built the same way as 28e and 28f (sections 20-21).
+
+**What was written.** 101 questions on 33 objectives, and 16 passages written for the app: a
+newspaper article about a netball team, a novel extract, a persuasive letter, a short story, a
+short play, bird-feeder instructions, a story about a radio, a poem about a train, a weather map
+(described), a fable, research notes on plays, a play review, a comic strip (described), a myth,
+party directions and a poem about a grandfather's hat.
+
+| Strand                              | Objectives | Questions | Classroom only |
+| ----------------------------------- | ---------- | --------- | -------------- |
+| Listening and speaking              | 17         | 0         | 17             |
+| Reading and viewing                 | 17         | 49        | 1              |
+| Writing and presenting              | 17         | 0         | 17             |
+| Language structures and conventions | 17         | 52        | 0              |
+
+Classroom only: listening and speaking, writing whole texts, and Term 3 reading objective
+02-03 (creative writing project: the rubric and writing process).
+
+**For a teacher to check:**
+
+1. **Old stories retold.** "The Crow and the Water Jug" and "How the Tortoise Got Its Shell"
+   are retellings, in new words, of very old fables told in many countries (both are in
+   Aesop's collection). A teacher may prefer South African folklore.
+2. **Pictures described in words:** the weather map and the comic strip.
+3. **Grammar terms.** Grade 6 FAL names the participle, the past perfect and future perfect
+   tenses, and adverbs of duration and frequency; a teacher should check the questions use
+   these terms the way South African textbooks do.

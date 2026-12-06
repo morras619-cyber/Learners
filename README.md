@@ -602,5 +602,7 @@ that is already in the database.
       **done**.
       28f, English First Additional Language Grade 5, Terms 1-4 (101 questions, 16 passages) -
       **done**.
+      28g, English First Additional Language Grade 6, Terms 1-4 (101 questions, 16 passages) -
+      **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
