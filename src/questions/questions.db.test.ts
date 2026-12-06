@@ -81,7 +81,7 @@ describe("importing question files", () => {
       mixUpText: { PLANTS_FEED_FROM_SOIL: { en: expect.any(String), af: expect.any(String) } },
     });
     // Importing again changes nothing.
-    expect(await importQuestionFile(db, file())).toEqual({ created: 0 });
+    expect(await importQuestionFile(db, file())).toEqual({ created: 0, reworded: 0 });
   });
 
   it("keeps the status of a stored question (a reviewer's decision stays)", async () => {
@@ -95,13 +95,30 @@ describe("importing question files", () => {
     await db.question.update({ where: { id: q.id }, data: { status: "draft" } });
   });
 
-  it("refuses to change a stored question (a reworded prompt or a new key)", async () => {
+  it("corrects the wording of a draft question, keeping how it is marked", async () => {
     const f = file();
-    f.questions[0] = { ...f.questions[0], en: { ...f.questions[0].en, prompt: "Reworded?" } };
+    const q0 = f.questions[0];
+    f.questions[0] = { ...q0, af: { ...q0.af, prompt: `${q0.af.prompt} (reworded)` } };
+    expect(await importQuestionFile(db, f)).toEqual({ created: 0, reworded: 1 });
+    const stored = await db.question.findUniqueOrThrow({ where: { authoredKey: q0.id } });
+    expect(stored.content).toMatchObject({ af: { prompt: `${q0.af.prompt} (reworded)` } });
+    expect(stored.status).toBe("draft");
+    // Back to the file's wording.
+    expect(await importQuestionFile(db, file())).toEqual({ created: 0, reworded: 1 });
+  });
+
+  it("never rewords a reviewed question, and never changes how a question is marked", async () => {
+    const q0 = file().questions[0];
+    await db.question.update({ where: { authoredKey: q0.id }, data: { status: "in_review" } });
+    const f = file();
+    f.questions[0] = { ...q0, en: { ...q0.en, prompt: "Reworded?" } };
     await expect(importQuestionFile(db, f)).rejects.toThrow(/never changed by an import/);
+    await db.question.update({ where: { authoredKey: q0.id }, data: { status: "draft" } });
     const g = file();
-    g.questions[0] = { ...g.questions[0], answer: "b" };
+    g.questions[0] = { ...q0, answer: q0.answer === "b" ? "a" : "b" };
     await expect(importQuestionFile(db, g)).rejects.toThrow(QuestionImportError);
+    const stored = await db.question.findUniqueOrThrow({ where: { authoredKey: q0.id } });
+    expect(stored.content).toMatchObject({ answer: q0.answer, en: { prompt: q0.en.prompt } });
   });
 
   it("refuses an unknown objective, or one of another subject or grade, and adds nothing", async () => {
@@ -221,6 +238,13 @@ describe("practising tap questions", () => {
       select: { answerGiven: true },
     });
     expect(given.map((g) => g.answerGiven)).toEqual(["happiness", "happyness"]);
+  });
+
+  it("a language subject is practised in its own language, whatever the child's language", async () => {
+    const anri = await makeChild("Anri", 6, "af");
+    const id = (await startPractice(db, anri, englishId, { ...DRAFTS, rng: seededRng(2) }))!;
+    const view = (await practiceView(db, anri.id, id))!;
+    expect(view.current?.prompt).toContain("Spell the abstract noun");
   });
 
   it("an Afrikaans child gets the Afrikaans words, with the same keys", async () => {

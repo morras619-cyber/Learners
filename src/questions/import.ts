@@ -4,8 +4,11 @@
  *  - the file must pass every check in formats.ts (both languages, same shape, real keys...);
  *  - every question is linked to a real objective of the file's subject and grade;
  *  - new questions start as "draft"; existing ones keep their status;
- *  - a stored question is never changed: if the file differs, the whole import is refused
- *    (a correction becomes a new question through review, so nobody's history changes).
+ *  - a stored question keeps how it is marked: if the file changes the format, the answer, the
+ *    option keys or the mix-ups, the whole import is refused (that becomes a new question);
+ *  - only the WORDING of a question that is still "draft" (not yet reviewed by a teacher) may be
+ *    corrected by an import (Stage 27b: official Afrikaans terms). A reviewed question is never
+ *    changed.
  */
 import { readFileSync } from "node:fs";
 import type { Db } from "@/db/client";
@@ -68,6 +71,24 @@ export function fromStored(id: string, objective: string, content: unknown): Que
   return { id, objective, ...rest };
 }
 
+/** Everything about a question except its wording: how it is marked, and its option keys. */
+export function markingPlan(c: StoredContent) {
+  const keys = (b: QuestionDef["en"]) => ({
+    options: Object.keys(b.options ?? {}).sort(),
+    targets: Object.keys(b.targets ?? {}).sort(),
+  });
+  return {
+    format: c.format,
+    answer: c.answer,
+    accept: c.accept ?? null,
+    wordLanguage: c.wordLanguage ?? null,
+    mixUps: c.mixUps ?? null,
+    mixUpCodes: Object.keys(c.mixUpText ?? {}).sort(),
+    en: keys(c.en),
+    af: keys(c.af),
+  };
+}
+
 export async function importQuestionFile(db: Db, file: QuestionFile) {
   return db.$transaction(async (tx) => {
     const version = await tx.curriculumVersion.findUnique({
@@ -104,15 +125,31 @@ export async function importQuestionFile(db: Db, file: QuestionFile) {
     }
 
     let created = 0;
+    let reworded = 0;
     const conflicts: string[] = [];
     for (const q of file.questions) {
       const objective = byCode.get(q.objective)!;
       const content = storedContent(q, file);
       const existing = await tx.question.findUnique({ where: { authoredKey: q.id } });
       if (existing) {
-        if (existing.objectiveId !== objective.id || !sameJson(existing.content, content)) {
+        if (existing.objectiveId === objective.id && sameJson(existing.content, content)) continue;
+        const wordingOnly =
+          existing.objectiveId === objective.id &&
+          existing.status === "draft" &&
+          sameJson(markingPlan(existing.content as unknown as StoredContent), markingPlan(content));
+        if (!wordingOnly) {
           conflicts.push(q.id);
+          continue;
         }
+        await tx.question.update({
+          where: { id: existing.id },
+          data: {
+            prompt: q.en.prompt,
+            hint: q.en.hint,
+            content: content as unknown as Prisma.InputJsonValue,
+          },
+        });
+        reworded++;
         continue;
       }
       await tx.question.create({
@@ -133,9 +170,10 @@ export async function importQuestionFile(db: Db, file: QuestionFile) {
     if (conflicts.length) {
       throw new QuestionImportError(
         `Import refused: ${conflicts.join(", ")} differ from the stored questions. ` +
-          "Stored questions are never changed by an import: add a new question instead.",
+          "An import only corrects the wording of a draft question; a reviewed question, or a " +
+          "change to how a question is marked, is never changed by an import: add a new question instead.",
       );
     }
-    return { created };
+    return { created, reworded };
   });
 }

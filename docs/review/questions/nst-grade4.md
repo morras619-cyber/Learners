@@ -41,7 +41,7 @@ Note: Grade 4 Natural Sciences and Technology, Terms 1-4: 3 questions per object
 | Option b                        | a car                                                       | 'n motor                                                        |
 | Option c                        | a cloud                                                     | 'n wolk                                                         |
 | Answer                          | a beetle                                                    | 'n kewer                                                        |
-| Hint                            | It grows and needs food.                                    | Dit groei en het kos nodig.                                     |
+| Hint                            | It grows and needs food.                                    | Dit groei en het voedsel nodig.                                 |
 | Why (after answering)           | A beetle is a living thing: it feeds, grows and moves.      | 'n Kewer is 'n lewende ding: dit voed, groei en beweeg.         |
 | Mix-up if b: MOVING_MEANS_ALIVE | Thinks anything that moves (a car, the wind) must be alive. | Dink enigiets wat beweeg ('n motor, die wind) moet lewend wees. |
 | Mix-up if c: MOVING_MEANS_ALIVE | Thinks anything that moves (a car, the wind) must be alive. | Dink enigiets wat beweeg ('n motor, die wind) moet lewend wees. |
@@ -492,16 +492,16 @@ The gap is shown as `___`.
 
 ### NST-G4-T1-04-01-Q1: Word bank
 
-|                                     | English                                                                                   | Afrikaans                                                                       |
-| ----------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Question                            | The place where a plant or animal lives is called its ___.                                | Die plek waar 'n plant of dier woon, word sy ___ genoem.                        |
-| Option a ✔                          | habitat                                                                                   | habitat                                                                         |
-| Option b                            | shelter                                                                                   | skuiling                                                                        |
-| Option c                            | food                                                                                      | kos                                                                             |
-| Answer                              | habitat                                                                                   | habitat                                                                         |
-| Hint                                | It starts with 'h'.                                                                       | Dit begin met 'h'.                                                              |
-| Why (after answering)               | A habitat is the place where a plant or animal lives.                                     | 'n Habitat is die plek waar 'n plant of dier woon.                              |
-| Mix-up if b: HABITAT_IS_ONLY_A_HOME | Thinks a habitat is only a place to sleep, not also where an animal finds food and water. | Dink 'n habitat is net 'n slaapplek, nie ook waar 'n dier kos en water kry nie. |
+|                                     | English                                                                                   | Afrikaans                                                                           |
+| ----------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Question                            | The place where a plant or animal lives is called its ___.                                | Die plek waar 'n plant of dier woon, word sy ___ genoem.                            |
+| Option a ✔                          | habitat                                                                                   | habitat                                                                             |
+| Option b                            | shelter                                                                                   | skuiling                                                                            |
+| Option c                            | food                                                                                      | voedsel                                                                             |
+| Answer                              | habitat                                                                                   | habitat                                                                             |
+| Hint                                | It starts with 'h'.                                                                       | Dit begin met 'h'.                                                                  |
+| Why (after answering)               | A habitat is the place where a plant or animal lives.                                     | 'n Habitat is die plek waar 'n plant of dier woon.                                  |
+| Mix-up if b: HABITAT_IS_ONLY_A_HOME | Thinks a habitat is only a place to sleep, not also where an animal finds food and water. | Dink 'n habitat is net 'n slaapplek, nie ook waar 'n dier voedsel en water kry nie. |
 
 The gap is shown as `___`.
 
@@ -511,7 +511,7 @@ The gap is shown as `___`.
 | --------------------- | ----------------------------------------------------- | -------------------------------------------------- |
 | Question              | What is a habitat?                                    | Wat is 'n habitat?                                 |
 | Option a ✔            | the place where a plant or animal lives               | die plek waar 'n plant of dier woon                |
-| Option b              | the food an animal eats                               | die kos wat 'n dier eet                            |
+| Option b              | the food an animal eats                               | die voedsel wat 'n dier eet                        |
 | Option c              | a kind of animal                                      | 'n soort dier                                      |
 | Answer                | the place where a plant or animal lives               | die plek waar 'n plant of dier woon                |
 | Hint                  | Think of where a frog lives.                          | Dink aan waar 'n padda woon.                       |
@@ -540,22 +540,22 @@ The gap is shown as `___`.
 | Partner 2             | grassland                                                                   | grasveld                                                               |
 | Partner 3             | forest                                                                      | woud                                                                   |
 | Answer                | dolphin – sea; zebra – grassland; monkey – forest                           | dolfyn – see; sebra – grasveld; aap – woud                             |
-| Hint                  | Where could each find food?                                                 | Waar kan elkeen kos kry?                                               |
+| Hint                  | Where could each find food?                                                 | Waar kan elkeen voedsel kry?                                           |
 | Why (after answering) | A dolphin lives in the sea, a zebra in grassland, and a monkey in a forest. | 'n Dolfyn woon in die see, 'n sebra in grasveld, en 'n aap in 'n woud. |
 
 ### NST-G4-T1-04-02-Q2: Choose all that apply
 
-|                       | English                                                                             | Afrikaans                                                                           |
-| --------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Question              | Which of these are kinds of habitats? Tap all of them.                              | Watter van hierdie is soorte habitats? Tik almal.                                   |
-| Option a ✔            | grassland                                                                           | grasveld                                                                            |
-| Option b ✔            | forest                                                                              | woud                                                                                |
-| Option c ✔            | river                                                                               | rivier                                                                              |
-| Option d ✔            | sea                                                                                 | see                                                                                 |
-| Option e              | a cupboard                                                                          | 'n kas                                                                              |
-| Answer                | grassland, forest, river, sea                                                       | grasveld, woud, rivier, see                                                         |
-| Hint                  | Places where living things live in nature.                                          | Plekke in die natuur waar lewende dinge woon.                                       |
-| Why (after answering) | Grassland, forest, river and sea are habitats. A cupboard is not a natural habitat. | Grasveld, woud, rivier en see is habitats. 'n Kas is nie 'n natuurlike habitat nie. |
+|                       | English                                                                             | Afrikaans                                                                            |
+| --------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Question              | Which of these are kinds of habitats? Tap all of them.                              | Watter van hierdie is soorte habitatte? Tik almal.                                   |
+| Option a ✔            | grassland                                                                           | grasveld                                                                             |
+| Option b ✔            | forest                                                                              | woud                                                                                 |
+| Option c ✔            | river                                                                               | rivier                                                                               |
+| Option d ✔            | sea                                                                                 | see                                                                                  |
+| Option e              | a cupboard                                                                          | 'n kas                                                                               |
+| Answer                | grassland, forest, river, sea                                                       | grasveld, woud, rivier, see                                                          |
+| Hint                  | Places where living things live in nature.                                          | Plekke in die natuur waar lewende dinge woon.                                        |
+| Why (after answering) | Grassland, forest, river and sea are habitats. A cupboard is not a natural habitat. | Grasveld, woud, rivier en see is habitatte. 'n Kas is nie 'n natuurlike habitat nie. |
 
 ### NST-G4-T1-04-02-Q3: Choose one
 
@@ -573,40 +573,40 @@ The gap is shown as `___`.
 
 ### NST-G4-T1-04-03-Q1: Choose all that apply
 
-|                       | English                                                                                               | Afrikaans                                                                                                      |
-| --------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Question              | Why do animals need a habitat? Tap all the reasons.                                                   | Hoekom het diere 'n habitat nodig? Tik al die redes.                                                           |
-| Option a ✔            | to find food                                                                                          | om kos te kry                                                                                                  |
-| Option b ✔            | to find water                                                                                         | om water te kry                                                                                                |
-| Option c ✔            | to shelter and have babies                                                                            | om te skuil en kleintjies te kry                                                                               |
-| Option d              | to watch television                                                                                   | om televisie te kyk                                                                                            |
-| Answer                | to find food, to find water, to shelter and have babies                                               | om kos te kry, om water te kry, om te skuil en kleintjies te kry                                               |
-| Hint                  | Food, water, shelter, babies, safety.                                                                 | Kos, water, skuiling, kleintjies, veiligheid.                                                                  |
-| Why (after answering) | A habitat gives animals food, water, shelter, a place to have babies and a way to escape from danger. | 'n Habitat gee diere kos, water, skuiling, 'n plek om kleintjies te kry en 'n manier om van gevaar te ontsnap. |
+|                       | English                                                                                               | Afrikaans                                                                                                          |
+| --------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Question              | Why do animals need a habitat? Tap all the reasons.                                                   | Hoekom het diere 'n habitat nodig? Tik al die redes.                                                               |
+| Option a ✔            | to find food                                                                                          | om voedsel te kry                                                                                                  |
+| Option b ✔            | to find water                                                                                         | om water te kry                                                                                                    |
+| Option c ✔            | to shelter and have babies                                                                            | om te skuil en kleintjies te kry                                                                                   |
+| Option d              | to watch television                                                                                   | om televisie te kyk                                                                                                |
+| Answer                | to find food, to find water, to shelter and have babies                                               | om voedsel te kry, om water te kry, om te skuil en kleintjies te kry                                               |
+| Hint                  | Food, water, shelter, babies, safety.                                                                 | Voedsel, water, skuiling, kleintjies, veiligheid.                                                                  |
+| Why (after answering) | A habitat gives animals food, water, shelter, a place to have babies and a way to escape from danger. | 'n Habitat gee diere voedsel, water, skuiling, 'n plek om kleintjies te kry en 'n manier om van gevaar te ontsnap. |
 
 ### NST-G4-T1-04-03-Q2: True or false
 
-|                                        | English                                                                                    | Afrikaans                                                                                        |
-| -------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| Question                               | An animal's habitat is only a place for it to sleep.                                       | 'n Dier se habitat is net 'n plek om te slaap.                                                   |
-| Answer                                 | False                                                                                      | Onwaar                                                                                           |
-| Hint                                   | Where does it find food and water?                                                         | Waar kry dit kos en water?                                                                       |
-| Why (after answering)                  | False: a habitat also gives food, water, a place to have babies and to escape from danger. | Onwaar: 'n habitat gee ook kos, water, 'n plek om kleintjies te kry en om van gevaar te ontsnap. |
-| Mix-up if true: HABITAT_IS_ONLY_A_HOME | Thinks a habitat is only a place to sleep, not also where an animal finds food and water.  | Dink 'n habitat is net 'n slaapplek, nie ook waar 'n dier kos en water kry nie.                  |
+|                                        | English                                                                                    | Afrikaans                                                                                            |
+| -------------------------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                               | An animal's habitat is only a place for it to sleep.                                       | 'n Dier se habitat is net 'n plek om te slaap.                                                       |
+| Answer                                 | False                                                                                      | Onwaar                                                                                               |
+| Hint                                   | Where does it find food and water?                                                         | Waar kry dit voedsel en water?                                                                       |
+| Why (after answering)                  | False: a habitat also gives food, water, a place to have babies and to escape from danger. | Onwaar: 'n habitat gee ook voedsel, water, 'n plek om kleintjies te kry en om van gevaar te ontsnap. |
+| Mix-up if true: HABITAT_IS_ONLY_A_HOME | Thinks a habitat is only a place to sleep, not also where an animal finds food and water.  | Dink 'n habitat is net 'n slaapplek, nie ook waar 'n dier voedsel en water kry nie.                  |
 
 ### NST-G4-T1-04-03-Q3: Best explanation
 
-|                                     | English                                                                                   | Afrikaans                                                                       |
-| ----------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Question                            | A bird builds its nest in a thick, thorny bush. How does this help it?                    | 'n Voël bou sy nes in 'n digte doringbos. Hoe help dit hom?                     |
-| Option a ✔                          | It gives shelter and keeps its babies safe from danger.                                   | Dit gee skuiling en hou sy kleintjies veilig teen gevaar.                       |
-| Option b                            | Birds eat thorns for food.                                                                | Voëls eet dorings as kos.                                                       |
-| Option c                            | A habitat is only for sleeping, so it does not matter where.                              | 'n Habitat is net om te slaap, so dit maak nie saak waar nie.                   |
-| Answer                              | It gives shelter and keeps its babies safe from danger.                                   | Dit gee skuiling en hou sy kleintjies veilig teen gevaar.                       |
-| Hint                                | Think of animals that might eat its eggs.                                                 | Dink aan diere wat sy eiers kan eet.                                            |
-| Why (after answering)               | The thorny bush gives shelter and keeps the eggs and chicks safe from danger.             | Die doringbos gee skuiling en hou die eiers en kuikens veilig teen gevaar.      |
-| Mix-up if b: HABITAT_IS_ONLY_A_HOME | Thinks a habitat is only a place to sleep, not also where an animal finds food and water. | Dink 'n habitat is net 'n slaapplek, nie ook waar 'n dier kos en water kry nie. |
-| Mix-up if c: HABITAT_IS_ONLY_A_HOME | Thinks a habitat is only a place to sleep, not also where an animal finds food and water. | Dink 'n habitat is net 'n slaapplek, nie ook waar 'n dier kos en water kry nie. |
+|                                     | English                                                                                   | Afrikaans                                                                           |
+| ----------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Question                            | A bird builds its nest in a thick, thorny bush. How does this help it?                    | 'n Voël bou sy nes in 'n digte doringbos. Hoe help dit hom?                         |
+| Option a ✔                          | It gives shelter and keeps its babies safe from danger.                                   | Dit gee skuiling en hou sy kleintjies veilig teen gevaar.                           |
+| Option b                            | Birds eat thorns for food.                                                                | Voëls eet dorings as voedsel.                                                       |
+| Option c                            | A habitat is only for sleeping, so it does not matter where.                              | 'n Habitat is net om te slaap, so dit maak nie saak waar nie.                       |
+| Answer                              | It gives shelter and keeps its babies safe from danger.                                   | Dit gee skuiling en hou sy kleintjies veilig teen gevaar.                           |
+| Hint                                | Think of animals that might eat its eggs.                                                 | Dink aan diere wat sy eiers kan eet.                                                |
+| Why (after answering)               | The thorny bush gives shelter and keeps the eggs and chicks safe from danger.             | Die doringbos gee skuiling en hou die eiers en kuikens veilig teen gevaar.          |
+| Mix-up if b: HABITAT_IS_ONLY_A_HOME | Thinks a habitat is only a place to sleep, not also where an animal finds food and water. | Dink 'n habitat is net 'n slaapplek, nie ook waar 'n dier voedsel en water kry nie. |
+| Mix-up if c: HABITAT_IS_ONLY_A_HOME | Thinks a habitat is only a place to sleep, not also where an animal finds food and water. | Dink 'n habitat is net 'n slaapplek, nie ook waar 'n dier voedsel en water kry nie. |
 
 ## NST-G4-T1-05-01
 
@@ -1132,7 +1132,7 @@ The gap is shown as `___`.
 | Option a ✔            | energy                              | energie                                     |
 | Option b              | sand                                | sand                                        |
 | Answer                | energy                              | energie                                     |
-| Hint                  | We get it from food.                | Ons kry dit uit kos.                        |
+| Hint                  | We get it from food.                | Ons kry dit uit voedsel.                    |
 | Why (after answering) | We use energy for everything we do. | Ons gebruik energie vir alles wat ons doen. |
 
 The gap is shown as `___`.
@@ -1144,75 +1144,75 @@ The gap is shown as `___`.
 |                       | English                          | Afrikaans                         |
 | --------------------- | -------------------------------- | --------------------------------- |
 | Question              | Where do we get our energy from? | Waar kry ons ons energie vandaan? |
-| Option a ✔            | from food                        | uit kos                           |
+| Option a ✔            | from food                        | uit voedsel                       |
 | Option b              | from our clothes                 | uit ons klere                     |
 | Option c              | from our shoes                   | uit ons skoene                    |
-| Answer                | from food                        | uit kos                           |
+| Answer                | from food                        | uit voedsel                       |
 | Hint                  | You eat it.                      | Jy eet dit.                       |
-| Why (after answering) | We get our energy from food.     | Ons kry ons energie uit kos.      |
+| Why (after answering) | We get our energy from food.     | Ons kry ons energie uit voedsel.  |
 
 ### NST-G4-T3-01-02-Q2: True or false
 
-|                       | English                                    | Afrikaans                                    |
-| --------------------- | ------------------------------------------ | -------------------------------------------- |
-| Question              | We get our energy from the food we eat.    | Ons kry ons energie uit die kos wat ons eet. |
-| Answer                | True                                       | Waar                                         |
-| Hint                  | Why do you feel tired when you are hungry? | Hoekom voel jy moeg as jy honger is?         |
-| Why (after answering) | True: we get our energy from food.         | Waar: ons kry ons energie uit kos.           |
+|                       | English                                    | Afrikaans                                        |
+| --------------------- | ------------------------------------------ | ------------------------------------------------ |
+| Question              | We get our energy from the food we eat.    | Ons kry ons energie uit die voedsel wat ons eet. |
+| Answer                | True                                       | Waar                                             |
+| Hint                  | Why do you feel tired when you are hungry? | Hoekom voel jy moeg as jy honger is?             |
+| Why (after answering) | True: we get our energy from food.         | Waar: ons kry ons energie uit voedsel.           |
 
 ### NST-G4-T3-01-02-Q3: Best explanation
 
-|                                       | English                                                        | Afrikaans                                                                |
-| ------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Question                              | Why do athletes eat before a long race?                        | Hoekom eet atlete voor 'n lang wedloop?                                  |
-| Option a ✔                            | Food gives them the energy they need to run.                   | Kos gee hulle die energie wat hulle nodig het om te hardloop.            |
-| Option b                              | Food makes them heavier so they run faster.                    | Kos maak hulle swaarder sodat hulle vinniger hardloop.                   |
-| Option c                              | Running uses no energy, so it does not matter.                 | Hardloop gebruik geen energie nie, so dit maak nie saak nie.             |
-| Answer                                | Food gives them the energy they need to run.                   | Kos gee hulle die energie wat hulle nodig het om te hardloop.            |
-| Hint                                  | What does food give us?                                        | Wat gee kos vir ons?                                                     |
-| Why (after answering)                 | Food gives us energy, and running a race uses a lot of energy. | Kos gee ons energie, en om 'n wedloop te hardloop, gebruik baie energie. |
-| Mix-up if b: FOOD_ENERGY_NOT_FROM_SUN | Does not link the energy in food back to the Sun.              | Verbind nie die energie in kos met die Son nie.                          |
-| Mix-up if c: FOOD_ENERGY_NOT_FROM_SUN | Does not link the energy in food back to the Sun.              | Verbind nie die energie in kos met die Son nie.                          |
+|                                       | English                                                        | Afrikaans                                                                    |
+| ------------------------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Question                              | Why do athletes eat before a long race?                        | Hoekom eet atlete voor 'n lang wedloop?                                      |
+| Option a ✔                            | Food gives them the energy they need to run.                   | Voedsel gee hulle die energie wat hulle nodig het om te hardloop.            |
+| Option b                              | Food makes them heavier so they run faster.                    | Voedsel maak hulle swaarder sodat hulle vinniger hardloop.                   |
+| Option c                              | Running uses no energy, so it does not matter.                 | Hardloop gebruik geen energie nie, so dit maak nie saak nie.                 |
+| Answer                                | Food gives them the energy they need to run.                   | Voedsel gee hulle die energie wat hulle nodig het om te hardloop.            |
+| Hint                                  | What does food give us?                                        | Wat gee voedsel vir ons?                                                     |
+| Why (after answering)                 | Food gives us energy, and running a race uses a lot of energy. | Voedsel gee ons energie, en om 'n wedloop te hardloop, gebruik baie energie. |
+| Mix-up if b: FOOD_ENERGY_NOT_FROM_SUN | Does not link the energy in food back to the Sun.              | Verbind nie die energie in voedsel met die Son nie.                          |
+| Mix-up if c: FOOD_ENERGY_NOT_FROM_SUN | Does not link the energy in food back to the Sun.              | Verbind nie die energie in voedsel met die Son nie.                          |
 
 ## NST-G4-T3-01-03
 
 ### NST-G4-T3-01-03-Q1: Choose one
 
-|                                       | English                                                                                 | Afrikaans                                                                              |
-| ------------------------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Question                              | Where does the energy in our food come from first?                                      | Waar kom die energie in ons kos eerste vandaan?                                        |
-| Option a ✔                            | the Sun                                                                                 | die Son                                                                                |
-| Option b                              | the shop                                                                                | die winkel                                                                             |
-| Option c                              | the fridge                                                                              | die yskas                                                                              |
-| Answer                                | the Sun                                                                                 | die Son                                                                                |
-| Hint                                  | Plants use it to make food.                                                             | Plante gebruik dit om kos te maak.                                                     |
-| Why (after answering)                 | Plants use energy from the Sun to make food for themselves, for animals and for people. | Plante gebruik energie van die Son om kos te maak vir hulself, vir diere en vir mense. |
-| Mix-up if b: FOOD_ENERGY_NOT_FROM_SUN | Does not link the energy in food back to the Sun.                                       | Verbind nie die energie in kos met die Son nie.                                        |
-| Mix-up if c: FOOD_ENERGY_NOT_FROM_SUN | Does not link the energy in food back to the Sun.                                       | Verbind nie die energie in kos met die Son nie.                                        |
+|                                       | English                                                                                 | Afrikaans                                                                                  |
+| ------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Question                              | Where does the energy in our food come from first?                                      | Waar kom die energie in ons voedsel eerste vandaan?                                        |
+| Option a ✔                            | the Sun                                                                                 | die Son                                                                                    |
+| Option b                              | the shop                                                                                | die winkel                                                                                 |
+| Option c                              | the fridge                                                                              | die yskas                                                                                  |
+| Answer                                | the Sun                                                                                 | die Son                                                                                    |
+| Hint                                  | Plants use it to make food.                                                             | Plante gebruik dit om voedsel te maak.                                                     |
+| Why (after answering)                 | Plants use energy from the Sun to make food for themselves, for animals and for people. | Plante gebruik energie van die Son om voedsel te maak vir hulself, vir diere en vir mense. |
+| Mix-up if b: FOOD_ENERGY_NOT_FROM_SUN | Does not link the energy in food back to the Sun.                                       | Verbind nie die energie in voedsel met die Son nie.                                        |
+| Mix-up if c: FOOD_ENERGY_NOT_FROM_SUN | Does not link the energy in food back to the Sun.                                       | Verbind nie die energie in voedsel met die Son nie.                                        |
 
 ### NST-G4-T3-01-03-Q2: True or false
 
-|                                           | English                                                                                   | Afrikaans                                                                                 |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Question                                  | Plants use energy from the Sun to make food.                                              | Plante gebruik energie van die Son om kos te maak.                                        |
-| Answer                                    | True                                                                                      | Waar                                                                                      |
-| Hint                                      | Plants need light.                                                                        | Plante het lig nodig.                                                                     |
-| Why (after answering)                     | True: plants use the Sun's energy to make food for themselves and for animals and people. | Waar: plante gebruik die Son se energie om kos te maak vir hulself en vir diere en mense. |
-| Mix-up if false: FOOD_ENERGY_NOT_FROM_SUN | Does not link the energy in food back to the Sun.                                         | Verbind nie die energie in kos met die Son nie.                                           |
+|                                           | English                                                                                   | Afrikaans                                                                                     |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Question                                  | Plants use energy from the Sun to make food.                                              | Plante gebruik energie van die Son om voedsel te maak.                                        |
+| Answer                                    | True                                                                                      | Waar                                                                                          |
+| Hint                                      | Plants need light.                                                                        | Plante het lig nodig.                                                                         |
+| Why (after answering)                     | True: plants use the Sun's energy to make food for themselves and for animals and people. | Waar: plante gebruik die Son se energie om voedsel te maak vir hulself en vir diere en mense. |
+| Mix-up if false: FOOD_ENERGY_NOT_FROM_SUN | Does not link the energy in food back to the Sun.                                         | Verbind nie die energie in voedsel met die Son nie.                                           |
 
 ### NST-G4-T3-01-03-Q3: Best explanation
 
-|                                       | English                                                                | Afrikaans                                                                      |
-| ------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Question                              | You eat an apple. Why can we say you got energy from the Sun?          | Jy eet 'n appel. Hoekom kan ons sê jy het energie van die Son gekry?           |
-| Option a ✔                            | The apple tree used the Sun's energy to make the apple.                | Die appelboom het die Son se energie gebruik om die appel te maak.             |
-| Option b                              | The apple was warm from lying in the sun.                              | Die appel was warm van in die son lê.                                          |
-| Option c                              | Apples make their own energy without the Sun.                          | Appels maak hul eie energie sonder die Son.                                    |
-| Answer                                | The apple tree used the Sun's energy to make the apple.                | Die appelboom het die Son se energie gebruik om die appel te maak.             |
-| Hint                                  | Where did the apple tree get its energy?                               | Waar het die appelboom sy energie gekry?                                       |
-| Why (after answering)                 | The apple tree used energy from the Sun to make the food in the apple. | Die appelboom het energie van die Son gebruik om die kos in die appel te maak. |
-| Mix-up if b: FOOD_ENERGY_NOT_FROM_SUN | Does not link the energy in food back to the Sun.                      | Verbind nie die energie in kos met die Son nie.                                |
-| Mix-up if c: FOOD_ENERGY_NOT_FROM_SUN | Does not link the energy in food back to the Sun.                      | Verbind nie die energie in kos met die Son nie.                                |
+|                                       | English                                                                | Afrikaans                                                                          |
+| ------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Question                              | You eat an apple. Why can we say you got energy from the Sun?          | Jy eet 'n appel. Hoekom kan ons sê jy het energie van die Son gekry?               |
+| Option a ✔                            | The apple tree used the Sun's energy to make the apple.                | Die appelboom het die Son se energie gebruik om die appel te maak.                 |
+| Option b                              | The apple was warm from lying in the sun.                              | Die appel was warm van in die son lê.                                              |
+| Option c                              | Apples make their own energy without the Sun.                          | Appels maak hul eie energie sonder die Son.                                        |
+| Answer                                | The apple tree used the Sun's energy to make the apple.                | Die appelboom het die Son se energie gebruik om die appel te maak.                 |
+| Hint                                  | Where did the apple tree get its energy?                               | Waar het die appelboom sy energie gekry?                                           |
+| Why (after answering)                 | The apple tree used energy from the Sun to make the food in the apple. | Die appelboom het energie van die Son gebruik om die voedsel in die appel te maak. |
+| Mix-up if b: FOOD_ENERGY_NOT_FROM_SUN | Does not link the energy in food back to the Sun.                      | Verbind nie die energie in voedsel met die Son nie.                                |
+| Mix-up if c: FOOD_ENERGY_NOT_FROM_SUN | Does not link the energy in food back to the Sun.                      | Verbind nie die energie in voedsel met die Son nie.                                |
 
 ## NST-G4-T3-01-04
 
@@ -1238,7 +1238,7 @@ The gap is shown as `___`.
 | Option b                            | a lion                                                                                     | 'n leeu                                                                        |
 | Option c                            | a person                                                                                   | 'n mens                                                                        |
 | Answer                              | a plant                                                                                    | 'n plant                                                                       |
-| Hint                                | It uses sunlight to make food.                                                             | Dit gebruik sonlig om kos te maak.                                             |
+| Hint                                | It uses sunlight to make food.                                                             | Dit gebruik sonlig om voedsel te maak.                                         |
 | Why (after answering)               | Energy goes from the Sun to plants first, then to animals.                                 | Energie gaan eers van die Son na plante, dan na diere.                         |
 | Mix-up if b: ENERGY_CHAIN_BACKWARDS | Puts an energy chain the other way round (energy flows from the Sun to plants to animals). | Sit 'n energieketting andersom (energie vloei van die Son na plante na diere). |
 | Mix-up if c: ENERGY_CHAIN_BACKWARDS | Puts an energy chain the other way round (energy flows from the Sun to plants to animals). | Sit 'n energieketting andersom (energie vloei van die Son na plante na diere). |
@@ -1274,17 +1274,17 @@ The gap is shown as `___`.
 
 ### NST-G4-T3-02-01-Q2: Choose all that apply
 
-|                       | English                                                                                        | Afrikaans                                                                                          |
-| --------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Question              | In which of these is energy stored? Tap all of them.                                           | In watter van hierdie word energie gestoor? Tik almal.                                             |
-| Option a ✔            | food                                                                                           | kos                                                                                                |
-| Option b ✔            | wood                                                                                           | hout                                                                                               |
-| Option c ✔            | coal                                                                                           | steenkool                                                                                          |
-| Option d ✔            | natural gas                                                                                    | aardgas                                                                                            |
-| Option e              | a glass of water                                                                               | 'n glas water                                                                                      |
-| Answer                | food, wood, coal, natural gas                                                                  | kos, hout, steenkool, aardgas                                                                      |
-| Hint                  | Things we can eat or burn.                                                                     | Dinge wat ons kan eet of brand.                                                                    |
-| Why (after answering) | Energy is stored in food, wood, coal and natural gas. A glass of water is not an energy store. | Energie word in kos, hout, steenkool en aardgas gestoor. 'n Glas water is nie 'n energiestoor nie. |
+|                       | English                                                                                        | Afrikaans                                                                                              |
+| --------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Question              | In which of these is energy stored? Tap all of them.                                           | In watter van hierdie word energie gestoor? Tik almal.                                                 |
+| Option a ✔            | food                                                                                           | voedsel                                                                                                |
+| Option b ✔            | wood                                                                                           | hout                                                                                                   |
+| Option c ✔            | coal                                                                                           | steenkool                                                                                              |
+| Option d ✔            | natural gas                                                                                    | aardgas                                                                                                |
+| Option e              | a glass of water                                                                               | 'n glas water                                                                                          |
+| Answer                | food, wood, coal, natural gas                                                                  | voedsel, hout, steenkool, aardgas                                                                      |
+| Hint                  | Things we can eat or burn.                                                                     | Dinge wat ons kan eet of brand.                                                                        |
+| Why (after answering) | Energy is stored in food, wood, coal and natural gas. A glass of water is not an energy store. | Energie word in voedsel, hout, steenkool en aardgas gestoor. 'n Glas water is nie 'n energiestoor nie. |
 
 ### NST-G4-T3-02-01-Q3: Match
 
@@ -1925,36 +1925,36 @@ The gap is shown as `___`.
 
 ### NST-G4-T4-01-06-Q1: True or false
 
-|                       | English                                                        | Afrikaans                                                         |
-| --------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Question              | The Earth has many different habitats for living things.       | Die Aarde het baie verskillende habitats vir lewende dinge.       |
-| Answer                | True                                                           | Waar                                                              |
-| Hint                  | Forests, rivers, grasslands, seas.                             | Woude, riviere, grasvelde, see.                                   |
-| Why (after answering) | True: the Earth has many different habitats for living things. | Waar: die Aarde het baie verskillende habitats vir lewende dinge. |
+|                       | English                                                        | Afrikaans                                                          |
+| --------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Question              | The Earth has many different habitats for living things.       | Die Aarde het baie verskillende habitatte vir lewende dinge.       |
+| Answer                | True                                                           | Waar                                                               |
+| Hint                  | Forests, rivers, grasslands, seas.                             | Woude, riviere, grasvelde, see.                                    |
+| Why (after answering) | True: the Earth has many different habitats for living things. | Waar: die Aarde het baie verskillende habitatte vir lewende dinge. |
 
 ### NST-G4-T4-01-06-Q2: Choose all that apply
 
-|                       | English                                                                | Afrikaans                                                             |
-| --------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| Question              | Which of these are habitats on Earth? Tap all of them.                 | Watter van hierdie is habitats op Aarde? Tik almal.                   |
-| Option a ✔            | forests                                                                | woude                                                                 |
-| Option b ✔            | oceans                                                                 | oseane                                                                |
-| Option c ✔            | deserts                                                                | woestyne                                                              |
-| Option d              | the Sun                                                                | die Son                                                               |
-| Answer                | forests, oceans, deserts                                               | woude, oseane, woestyne                                               |
-| Hint                  | Places where living things live.                                       | Plekke waar lewende dinge woon.                                       |
-| Why (after answering) | Forests, oceans and deserts are all habitats on Earth. The Sun is not. | Woude, oseane en woestyne is almal habitats op Aarde. Die Son is nie. |
+|                       | English                                                                | Afrikaans                                                              |
+| --------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Question              | Which of these are habitats on Earth? Tap all of them.                 | Watter van hierdie is habitatte op Aarde? Tik almal.                   |
+| Option a ✔            | forests                                                                | woude                                                                  |
+| Option b ✔            | oceans                                                                 | oseane                                                                 |
+| Option c ✔            | deserts                                                                | woestyne                                                               |
+| Option d              | the Sun                                                                | die Son                                                                |
+| Answer                | forests, oceans, deserts                                               | woude, oseane, woestyne                                                |
+| Hint                  | Places where living things live.                                       | Plekke waar lewende dinge woon.                                        |
+| Why (after answering) | Forests, oceans and deserts are all habitats on Earth. The Sun is not. | Woude, oseane en woestyne is almal habitatte op Aarde. Die Son is nie. |
 
 ### NST-G4-T4-01-06-Q3: Choose one
 
 |                       | English                                                                      | Afrikaans                                                                  |
 | --------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | Question              | A penguin, a camel and a fish live in different places. What does this show? | 'n Pikkewyn, 'n kameel en 'n vis woon op verskillende plekke. Wat wys dit? |
-| Option a ✔            | The Earth has many different habitats.                                       | Die Aarde het baie verskillende habitats.                                  |
+| Option a ✔            | The Earth has many different habitats.                                       | Die Aarde het baie verskillende habitatte.                                 |
 | Option b              | All animals live in the same habitat.                                        | Alle diere woon in dieselfde habitat.                                      |
-| Answer                | The Earth has many different habitats.                                       | Die Aarde het baie verskillende habitats.                                  |
+| Answer                | The Earth has many different habitats.                                       | Die Aarde het baie verskillende habitatte.                                 |
 | Hint                  | Think of the word 'habitat'.                                                 | Dink aan die woord 'habitat'.                                              |
-| Why (after answering) | It shows that the Earth has many different habitats for living things.       | Dit wys dat die Aarde baie verskillende habitats vir lewende dinge het.    |
+| Why (after answering) | It shows that the Earth has many different habitats for living things.       | Dit wys dat die Aarde baie verskillende habitatte vir lewende dinge het.   |
 
 ## NST-G4-T4-01-07
 

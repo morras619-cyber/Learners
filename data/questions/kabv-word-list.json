@@ -1,0 +1,41 @@
+{
+  "note": "Stage 27b word list. Where the Afrikaans side of a science or technology question used a different word from the official Afrikaans CAPS (KABV), it now uses the KABV word. A test (src/questions/kabv-word-list.test.ts) checks that the words under 'notUsed' never appear in the Afrikaans text of these subjects again. Pages are the numbers printed on the KABV pages. Draft: to be checked by an Afrikaans science teacher.",
+  "subjects": ["NST", "NS", "TECH"],
+  "terms": [
+    {
+      "en": "food",
+      "kabv": "voedsel",
+      "notUsed": ["kos"],
+      "allowed": ["kos baie minder"],
+      "source": "KABV IF Natuurwetenskappe en Tegnologie Gr 4-6 (2011), e.g. 'Voedselkettings', 'voedsel vir plante' (Gr 4-6 Lewe en Lewende Dinge); KABV SF Natuurwetenskappe Gr 7-9 (2011). 'kos' as a noun is used once only.",
+      "why": "'kos' in 'kos baie minder' means 'costs', not 'food'."
+    },
+    {
+      "en": "non-metals",
+      "kabv": "nie-metale",
+      "notUsed": ["niemetale", "niemetaal"],
+      "source": "KABV IF NST Gr 5 'Metale en nie-metale'; KABV SF NS Gr 7 Periodieke Tabel (21 times 'nie-metale', 4 times 'niemetale')."
+    },
+    {
+      "en": "crank",
+      "kabv": "kruk",
+      "notUsed": ["slinger", "slingers"],
+      "source": "KABV SF Tegnologie Gr 7-9 (2011): 'kruk', 'kruk en katrol'; 'slinger' is not used."
+    },
+    {
+      "en": "habitats",
+      "kabv": "habitatte",
+      "notUsed": ["habitats"],
+      "source": "KABV IF NST Gr 4 'Habitatte van diere'."
+    }
+  ],
+  "keptAsIs": [
+    "Both forms appear in the KABV, so our word was kept: 'skelet' and 'geraamte' (skeleton), 'ekosisteem' and 'ekostelsel' (ecosystem), 'gewerwelde diere' (vertebrates), 'isolators' (insulators).",
+    "Already the KABV word: gloeilamp, stroombaan, wentelbaan, ontwerpopdrag, hidrouliese, pneumatiese, katrol, hefboom, vaste stof.",
+    "The KABV misprints 'planete' as 'planeete' in places; we keep 'planete'.",
+    "Compounds such as 'noodkos' and 'gunstelingkos' are left: the KABV has no word for them."
+  ],
+  "noOfficialWord": [
+    "Words in our questions that the KABV does not use at all (no official term to copy) are left as written and need a teacher's check. The review sheets in docs/review/questions/ show every Afrikaans line."
+  ]
+}

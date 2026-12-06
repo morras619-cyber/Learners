@@ -84,22 +84,59 @@ export const QuestionSchema = z
   .strict();
 export type QuestionDef = z.infer<typeof QuestionSchema>;
 
-export const QuestionFileSchema = z
-  .object({
-    curriculumVersion: z.string().min(1),
-    /** The subject code, e.g. "NST"; every question's objective must belong to it. */
-    subject: z.string().regex(/^[A-Z]{2,10}$/),
-    grade: z.number().int().min(1).max(7),
-    note: z.string().optional(),
-    /** Every mix-up code used, with a short explanation for parents in both languages. */
-    mixUps: z.record(MixUpCode, z.object({ en: Text(300), af: Text(300) }).strict()).default({}),
-    questions: z.array(QuestionSchema),
-    /** Objectives that cannot be practised by tapping (dance, writing a paragraph...). */
-    classroomOnly: z
-      .array(z.object({ objective: z.string().min(1), why: Text(300) }).strict())
-      .default([]),
-  })
-  .strict();
+/** Language subjects are practised in their own language only (Stage 27c). */
+export const LANGUAGE_SUBJECTS: Record<string, "en" | "af"> = {
+  ENGHL: "en",
+  ENGFAL: "en",
+  AFRHL: "af",
+  AFRFAL: "af",
+};
+
+/**
+ * A language-subject file has one language block per question (and per mix-up): "language" says
+ * which. The same words are then used whatever the child's app language is, so an English Home
+ * Language question is always in English. The missing block is filled with the same words here.
+ */
+function fillOwnLanguage(json: unknown): unknown {
+  if (typeof json !== "object" || json === null) return json;
+  const file = structuredClone(json) as Record<string, unknown>;
+  // A language subject that forgot "language" is filled too, so the check below can say so.
+  const lang = file.language ?? LANGUAGE_SUBJECTS[String(file.subject)];
+  if (lang !== "en" && lang !== "af") return file;
+  const other = lang === "en" ? "af" : "en";
+  const fill = (x: unknown) => {
+    const o = x as Record<string, unknown>;
+    if (typeof x === "object" && x !== null && o[other] === undefined && o[lang] !== undefined) {
+      o[other] = o[lang];
+    }
+  };
+  if (Array.isArray(file.questions)) file.questions.forEach(fill);
+  if (typeof file.mixUps === "object" && file.mixUps !== null)
+    Object.values(file.mixUps).forEach(fill);
+  return file;
+}
+
+export const QuestionFileSchema = z.preprocess(
+  fillOwnLanguage,
+  z
+    .object({
+      curriculumVersion: z.string().min(1),
+      /** The subject code, e.g. "NST"; every question's objective must belong to it. */
+      subject: z.string().regex(/^[A-Z]{2,10}$/),
+      grade: z.number().int().min(1).max(7),
+      /** Language subjects only: the one language the questions are written in. */
+      language: z.enum(["en", "af"]).optional(),
+      note: z.string().optional(),
+      /** Every mix-up code used, with a short explanation for parents in both languages. */
+      mixUps: z.record(MixUpCode, z.object({ en: Text(300), af: Text(300) }).strict()).default({}),
+      questions: z.array(QuestionSchema),
+      /** Objectives that cannot be practised by tapping (dance, writing a paragraph...). */
+      classroomOnly: z
+        .array(z.object({ objective: z.string().min(1), why: Text(300) }).strict())
+        .default([]),
+    })
+    .strict(),
+);
 export type QuestionFile = z.infer<typeof QuestionFileSchema>;
 
 /** How many options each format has (true/false and spell have none). */
@@ -229,7 +266,22 @@ export function fileProblems(file: QuestionFile): string[] {
   const ids = new Set<string>();
   const prompts = new Set<string>();
   const practised = new Set(file.questions.map((q) => q.objective));
+  const own = LANGUAGE_SUBJECTS[file.subject];
+  if (own && file.language !== own) {
+    p.push(
+      `${file.subject} is a language subject: set "language": "${own}" and write it in ${own} only`,
+    );
+  }
+  if (!own && file.language) p.push(`only language subjects set "language"`);
+  const ownOnly = (x: { en: unknown; af: unknown }) =>
+    !own || JSON.stringify(x.en) === JSON.stringify(x.af);
+  for (const [code, text] of Object.entries(file.mixUps)) {
+    if (!ownOnly(text)) p.push(`mix-up ${code}: a language subject has its own language only`);
+  }
   for (const q of file.questions) {
+    if (!ownOnly(q)) {
+      p.push(`${q.id}: a language subject has its own language only: remove the other block`);
+    }
     if (ids.has(q.id)) p.push(`${q.id}: the id is used twice`);
     ids.add(q.id);
     for (const lang of ["en", "af"] as const) {

@@ -1,295 +1,295 @@
 {
- "key": "grade7_cadrama",
- "title": "Grade 7 Creative Arts (Drama)",
- "source": {
-  "language": "af",
-  "curriculumVersion": "2026 ATP",
-  "documentName": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Skeppende Kunste, Senior fase, Graad 7-9",
-  "documentVersion": "KABV 2011",
-  "documentYear": 2011,
-  "documentFile": "docs/sources/KABV_SF_Skeppende_Kunste_Gr7-9_2011.pdf",
-  "documentUrl": "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSSenior.aspx (Nonlanguages in Afrikaans: Skeppende Kunste)"
- },
- "subject": {
-  "code": "CADRAMA",
-  "en": "Creative Arts (Drama)",
-  "af": "Skeppende Kunste (Drama)",
-  "page": "cover"
- },
- "topics": [
-  {
-   "code": "CADRAMA-G7-T1-01",
-   "en": "Dramatic skills development; Playmaking (improvised drama)",
-   "af": null,
-   "page": null,
-   "note": "At least one part of this ATP heading is not a CAPS topic name (the ATP words it differently), so there is no official Afrikaans wording."
+  "key": "grade7_cadrama",
+  "title": "Grade 7 Creative Arts (Drama)",
+  "source": {
+    "language": "af",
+    "curriculumVersion": "2026 ATP",
+    "documentName": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Skeppende Kunste, Senior fase, Graad 7-9",
+    "documentVersion": "KABV 2011",
+    "documentYear": 2011,
+    "documentFile": "docs/sources/KABV_SF_Skeppende_Kunste_Gr7-9_2011.pdf",
+    "documentUrl": "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSSenior.aspx (Nonlanguages in Afrikaans: Skeppende Kunste)"
   },
-  {
-   "code": "CADRAMA-G7-T1-02",
-   "en": "Careers",
-   "af": "Loopbane",
-   "page": "36"
+  "subject": {
+    "code": "CADRAMA",
+    "en": "Creative Arts (Drama)",
+    "af": "Skeppende Kunste (Drama)",
+    "page": "cover"
   },
-  {
-   "code": "CADRAMA-G7-T1-03",
-   "en": "Formal practical assessment",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "CADRAMA-G7-T2-01",
-   "en": "Dramatic skills development; Interpretation & performance: Choral verse/ folktales",
-   "af": null,
-   "page": null,
-   "note": "At least one part of this ATP heading is not a CAPS topic name (the ATP words it differently), so there is no official Afrikaans wording."
-  },
-  {
-   "code": "CADRAMA-G7-T2-02",
-   "en": "Practical and written examination",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "CADRAMA-G7-T3-01",
-   "en": "Dramatic skills development; Playmaking (improvised drama)",
-   "af": null,
-   "page": null,
-   "note": "At least one part of this ATP heading is not a CAPS topic name (the ATP words it differently), so there is no official Afrikaans wording."
-  },
-  {
-   "code": "CADRAMA-G7-T3-02",
-   "en": "Careers",
-   "af": "Loopbane",
-   "page": "36"
-  },
-  {
-   "code": "CADRAMA-G7-T3-03",
-   "en": "Formal Practical Assessment",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "CADRAMA-G7-T4-01",
-   "en": "Dramatic skills development; Interpretation & performance: Folktales/choral verse",
-   "af": null,
-   "page": null,
-   "note": "At least one part of this ATP heading is not a CAPS topic name (the ATP words it differently), so there is no official Afrikaans wording."
-  },
-  {
-   "code": "CADRAMA-G7-T4-02",
-   "en": "Practical examination: Individual or group performance",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  }
- ],
- "objectives": [
-  {
-   "code": "CADRAMA-G7-T1-01-01",
-   "en": "Voice: Relaxation and breathing exercises\nPhysical: Release tension and mirror work activities\nCommence development of short improvisation (use themes relevant to learners)\nProvide and explore stimulus – pictures, photographs, stories, anecdotes or one-liners",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T1-01-02",
-   "en": "Voice: Relaxation, breathing and resonance exercises\nPhysical: Use imagery to warm-up the body\nDevelop a storyline with beginning, middle and end\nFocus on who, what, where and when",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T1-01-03",
-   "en": "Voice: Relaxation, breathing and resonance exercises\nPhysical: Use imagery to warm-up the body\nShape and develop scenes – using tableaux",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T1-01-04",
-   "en": "Voice: Relaxation, breathing and articulation exercises, e.g. tongue twisters\nPhysical: Explore movement dynamics\nDevelop characters, space, theme and message of drama",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T1-01-05",
-   "en": "Voice: Relaxation, breathing and articulation exercises\nPhysical: Explore movement dynamics\nExplore physical relationships in space, focus points, levels, and proximity of characters to each other\nConsider where the audience is seated",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T1-01-06",
-   "en": "Voice: Relaxation, breathing and articulation exercises\nPhysical: Explore movement dynamics\nFocus of listening and concentration, action and reaction\nPractise the scene, refining it for performance (homework – rehearse own part and if possible, in group to prepare for formal practical assessment in week 8 to 11)",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T1-02-01",
-   "en": "Research Performing careers: actors/ dancers/ singers/ clowns/ stand-up comedians\nRehearse improvised drama for assessment",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T1-02-02",
-   "en": "Present/submit (video/written/audio/elect ronic – website/PowerPoint) research careers of performing Careers: actors/ dancers/ singers/ clowns/ stand-up comedians\nRehearse improvised drama for assessment",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T1-03-01",
-   "en": "Classroom improvised drama\nOR\nRecording/filming of improvised drama",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T1-03-02",
-   "en": "Classroom improvised drama\nOR\nRecording/filming of improvised drama",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T2-01-01",
-   "en": "Voice: Relaxation & posture, breathing exercises\nPhysical: Release tension, loosen and energise the body\nChoral verse:\nText analysis",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T2-01-02",
-   "en": "Voice: Relaxation & breathing exercises\nPhysical: Release tension, loosen and energise the body\nChoral verse:\n– Speaking in unison, antiphon, using cumulative methods, solo lines, sharing lines, etc.\n– Listening and responding to cues.\nCareers:\nCreative team, including writer, director, producer, designer, composer, and lighting designer",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T2-01-03",
-   "en": "Voice: Relaxation & breathing, resonance\nPhysical: Release tension, loosen and energise the body, focus and mirror work\nChoral verse:\n– Speaking in unison, antiphon, using cumulative methods, solo lines, sharing lines, etc.\n– Listening and responding to cues\n– Using voice (pitch, pace, volume, tone-colour, pause, emphasis) in harmony with others\n– Listening and responding to cues\nCareers:\nCreative team (continue from previous week)",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T2-01-04",
-   "en": "Voice: Breathing, Resonance\nPhysical: release tension, loosen and energise body, focus, mirror work\nChoral verse:\n– Speaking in unison, antiphon, using cumulative methods, solo lines, sharing lines, etc.\n– Listening and responding to cues\n– Using voice (pitch, pace, volume, tone-colour, pause, emphasis) in harmony with others\n– Listening and responding to cues\nCareers:\nCreative team (continue from previous week)",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T2-01-05",
-   "en": "Voice: Breathing, resonance, articulation\nPhysical: Use imagery to explore movement dynamics\nChoral verse:\nIn addition to techniques explored during previous weeks, add:\nGroup movement, working as one, using body percussion\nCareers:\nCreative team (continue from previous week)",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T2-01-06",
-   "en": "Voice: Articulation\nPhysical: Use imagery to warm up the body and explore movement dynamics\nChoral verse:\nRehearse all aspects explored in previous weeks towards polished performance",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T2-01-07",
-   "en": "Voice: Articulation\nPhysical: Use imagery to warm up, explore movement dynamics, lead and follow, movements in pairs, small groups and as a class\nChoral verse:\nRehearse all aspects explored in previous weeks towards polished performance",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T2-02-01",
-   "en": "Practical Examination: Group Performance\n– Vocal and physical skills\n– Interpretation & performance of texts: Choral Verse/ folktales\n25 marks\nWritten Control Test: Drama terminology\n– Elements of drama as explored in all topics\n– Reflection and appreciation\n– Analysis and application using dramatic texts: Choral verse/ folktales\n– Careers\n25 marks\nEqual weighting between theory and practical examination\nRecommendation: Exam slot on timetable to assess practical examination\nCognitive levels:\nLower order: 30%\nMiddle order: 40%\nHigher order: 30%",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T3-01-01",
-   "en": "Voice: Relaxation, breathing, posture exercises\nPhysical: Physical loosening up and energising of the body\nImprovised drama\nCreate a drama using a cultural or social event as stimulus\nDrama elements in cultural and social events, compared to their use in theatre",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T3-01-02",
-   "en": "Voice: Relaxation, breathing, resonance exercises (cont.)\nPhysical: Physical loosening up and energising of the body\nImprovised drama (cont.)\n– Actors\n– Audience\n– Space",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T3-01-03",
-   "en": "Voice: Relaxation, breathing, resonance exercises (cont.)\nPhysical: Trust exercises in partners and small groups\nImprovised drama (cont.)\n– Time\n– Costumes",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T3-01-04",
-   "en": "Voice: Relaxation, breathing, articulation exercises (cont.)\nPhysical: Mirror work (using slow, controlled mirroring of narrative mime sequences)\nImprovised drama (cont.)\n– Props\n– Special effects",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T3-01-05",
-   "en": "Voice: Relaxation, breathing, articulation exercises (cont.)\nPhysical: Imagery to warm up the body and explore movement dynamics\nImprovised drama (cont.)\n– Music or accompaniment\n– Movement or choreography\n– Chants or use of call and response, dialogue",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T3-01-06",
-   "en": "Voice: Relaxation, breathing, articulation exercises (cont.)\nPhysical: Lead and follow movements in pairs, small groups and as a class\nPractise the drama, refining it for performance, prepare for formal practical assessment in week 9- 11",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T3-02-01",
-   "en": "Research careers of support team, including the stage manager, stagehands, make-up artists, costume mistress, props mistress, lighting and sound technicians and front-of-house staff\nPractise the drama to prepare for formal practical assessment in week 9 -11",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T3-02-02",
-   "en": "Present/ submit (video/ written/ audio/ electronic – website/ PowerPoint) research careers of support team, including the stage manager, stagehands, make-up artists, costume mistress, props mistress, lighting and sound technicians and front-of-house staff.\nPractise the drama to prepare for formal practical assessment in weeks 9-11",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T3-03-01",
-   "en": "Classroom improvised drama",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T4-01-01",
-   "en": "Voice: Relaxation & Posture, breathing exercises\nPhysical: Release tension, loosen and energise the body\nFolktales (individual or group performance):\nText analysis",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T4-01-02",
-   "en": "Voice: Relaxation & breathing exercises\nPhysical: Release tension, loosen and energise the body\nFolktales (individual or group performance):\nStorytelling techniques, narrative and dialogue\nCareers\nRelated fields of Study, drama teacher, drama therapist, drama life coach, voice and speech therapist, movement therapist, radio and television presenters, master-of-ceremonies and agents",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T4-01-03",
-   "en": "Voice: Relaxation & breathing, resonance\nPhysical: Release tension, loosen and energise the body, focus and mirror work\nFolktales (individual or group performance):\nVocal modulation and expression: Pitch, inflection, pace, pause, volume, emphasis, tone-colour\nCareers\nFields of Study: Continue from previous week",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T4-01-04",
-   "en": "Voice: Breathing, resonance\nPhysical: Release tension, loosen and energise body, focus, mirror work\nFolktales (individual or group performance):\nIn addition to elements explored in previous weeks, add: Movement, body language, facial expression, eye contact\nVocal characterisation and physical characterisation\nCareers\nFields of Study: Continue from previous week",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T4-01-05",
-   "en": "Voice: Breathing, resonance, articulation.\nPhysical: Use imagery to explore movement dynamics Folktales (individual or group performance):\nUse vocal sound effects as background sounds or as a soundtrack: Integrating song where appropriate",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T4-01-06",
-   "en": "Voice: Articulation\nPhysical: Use imagery to warm up the body and explore movement dynamics.\nFolktales (individual or group performance):\nRehearse all aspects explored in previous weeks towards polished performance",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "CADRAMA-G7-T4-02-01",
-   "en": "Vocal and physical skills\nInterpretation & performance of texts: Folktales/ choral verse\n25 marks\nWritten examination: Drama terminology\n– Elements of drama as explored in all topics\n– Reflection and appreciation\n– Analysis and application using dramatic texts: Folktales/ choral verse\n– Careers\n25 marks\nRecommendation: Exam slot on timetable to assess practical examination\nCognitive levels:\nLower order: 30%\nMiddle order: 40%\nHigher order: 30%",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  }
- ]
+  "topics": [
+    {
+      "code": "CADRAMA-G7-T1-01",
+      "en": "Dramatic skills development; Playmaking (improvised drama)",
+      "af": null,
+      "page": null,
+      "note": "At least one part of this ATP heading is not a CAPS topic name (the ATP words it differently), so there is no official Afrikaans wording."
+    },
+    {
+      "code": "CADRAMA-G7-T1-02",
+      "en": "Careers",
+      "af": "Loopbane",
+      "page": "36"
+    },
+    {
+      "code": "CADRAMA-G7-T1-03",
+      "en": "Formal practical assessment",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "CADRAMA-G7-T2-01",
+      "en": "Dramatic skills development; Interpretation & performance: Choral verse/ folktales",
+      "af": null,
+      "page": null,
+      "note": "At least one part of this ATP heading is not a CAPS topic name (the ATP words it differently), so there is no official Afrikaans wording."
+    },
+    {
+      "code": "CADRAMA-G7-T2-02",
+      "en": "Practical and written examination",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "CADRAMA-G7-T3-01",
+      "en": "Dramatic skills development; Playmaking (improvised drama)",
+      "af": null,
+      "page": null,
+      "note": "At least one part of this ATP heading is not a CAPS topic name (the ATP words it differently), so there is no official Afrikaans wording."
+    },
+    {
+      "code": "CADRAMA-G7-T3-02",
+      "en": "Careers",
+      "af": "Loopbane",
+      "page": "36"
+    },
+    {
+      "code": "CADRAMA-G7-T3-03",
+      "en": "Formal Practical Assessment",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "CADRAMA-G7-T4-01",
+      "en": "Dramatic skills development; Interpretation & performance: Folktales/choral verse",
+      "af": null,
+      "page": null,
+      "note": "At least one part of this ATP heading is not a CAPS topic name (the ATP words it differently), so there is no official Afrikaans wording."
+    },
+    {
+      "code": "CADRAMA-G7-T4-02",
+      "en": "Practical examination: Individual or group performance",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    }
+  ],
+  "objectives": [
+    {
+      "code": "CADRAMA-G7-T1-01-01",
+      "en": "Voice: Relaxation and breathing exercises\nPhysical: Release tension and mirror work activities\nCommence development of short improvisation (use themes relevant to learners)\nProvide and explore stimulus – pictures, photographs, stories, anecdotes or one-liners",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T1-01-02",
+      "en": "Voice: Relaxation, breathing and resonance exercises\nPhysical: Use imagery to warm-up the body\nDevelop a storyline with beginning, middle and end\nFocus on who, what, where and when",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T1-01-03",
+      "en": "Voice: Relaxation, breathing and resonance exercises\nPhysical: Use imagery to warm-up the body\nShape and develop scenes – using tableaux",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T1-01-04",
+      "en": "Voice: Relaxation, breathing and articulation exercises, e.g. tongue twisters\nPhysical: Explore movement dynamics\nDevelop characters, space, theme and message of drama",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T1-01-05",
+      "en": "Voice: Relaxation, breathing and articulation exercises\nPhysical: Explore movement dynamics\nExplore physical relationships in space, focus points, levels, and proximity of characters to each other\nConsider where the audience is seated",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T1-01-06",
+      "en": "Voice: Relaxation, breathing and articulation exercises\nPhysical: Explore movement dynamics\nFocus of listening and concentration, action and reaction\nPractise the scene, refining it for performance (homework – rehearse own part and if possible, in group to prepare for formal practical assessment in week 8 to 11)",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T1-02-01",
+      "en": "Research Performing careers: actors/ dancers/ singers/ clowns/ stand-up comedians\nRehearse improvised drama for assessment",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T1-02-02",
+      "en": "Present/submit (video/written/audio/elect ronic – website/PowerPoint) research careers of performing Careers: actors/ dancers/ singers/ clowns/ stand-up comedians\nRehearse improvised drama for assessment",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T1-03-01",
+      "en": "Classroom improvised drama\nOR\nRecording/filming of improvised drama",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T1-03-02",
+      "en": "Classroom improvised drama\nOR\nRecording/filming of improvised drama",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T2-01-01",
+      "en": "Voice: Relaxation & posture, breathing exercises\nPhysical: Release tension, loosen and energise the body\nChoral verse:\nText analysis",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T2-01-02",
+      "en": "Voice: Relaxation & breathing exercises\nPhysical: Release tension, loosen and energise the body\nChoral verse:\n– Speaking in unison, antiphon, using cumulative methods, solo lines, sharing lines, etc.\n– Listening and responding to cues.\nCareers:\nCreative team, including writer, director, producer, designer, composer, and lighting designer",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T2-01-03",
+      "en": "Voice: Relaxation & breathing, resonance\nPhysical: Release tension, loosen and energise the body, focus and mirror work\nChoral verse:\n– Speaking in unison, antiphon, using cumulative methods, solo lines, sharing lines, etc.\n– Listening and responding to cues\n– Using voice (pitch, pace, volume, tone-colour, pause, emphasis) in harmony with others\n– Listening and responding to cues\nCareers:\nCreative team (continue from previous week)",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T2-01-04",
+      "en": "Voice: Breathing, Resonance\nPhysical: release tension, loosen and energise body, focus, mirror work\nChoral verse:\n– Speaking in unison, antiphon, using cumulative methods, solo lines, sharing lines, etc.\n– Listening and responding to cues\n– Using voice (pitch, pace, volume, tone-colour, pause, emphasis) in harmony with others\n– Listening and responding to cues\nCareers:\nCreative team (continue from previous week)",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T2-01-05",
+      "en": "Voice: Breathing, resonance, articulation\nPhysical: Use imagery to explore movement dynamics\nChoral verse:\nIn addition to techniques explored during previous weeks, add:\nGroup movement, working as one, using body percussion\nCareers:\nCreative team (continue from previous week)",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T2-01-06",
+      "en": "Voice: Articulation\nPhysical: Use imagery to warm up the body and explore movement dynamics\nChoral verse:\nRehearse all aspects explored in previous weeks towards polished performance",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T2-01-07",
+      "en": "Voice: Articulation\nPhysical: Use imagery to warm up, explore movement dynamics, lead and follow, movements in pairs, small groups and as a class\nChoral verse:\nRehearse all aspects explored in previous weeks towards polished performance",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T2-02-01",
+      "en": "Practical Examination: Group Performance\n– Vocal and physical skills\n– Interpretation & performance of texts: Choral Verse/ folktales\n25 marks\nWritten Control Test: Drama terminology\n– Elements of drama as explored in all topics\n– Reflection and appreciation\n– Analysis and application using dramatic texts: Choral verse/ folktales\n– Careers\n25 marks\nEqual weighting between theory and practical examination\nRecommendation: Exam slot on timetable to assess practical examination\nCognitive levels:\nLower order: 30%\nMiddle order: 40%\nHigher order: 30%",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T3-01-01",
+      "en": "Voice: Relaxation, breathing, posture exercises\nPhysical: Physical loosening up and energising of the body\nImprovised drama\nCreate a drama using a cultural or social event as stimulus\nDrama elements in cultural and social events, compared to their use in theatre",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T3-01-02",
+      "en": "Voice: Relaxation, breathing, resonance exercises (cont.)\nPhysical: Physical loosening up and energising of the body\nImprovised drama (cont.)\n– Actors\n– Audience\n– Space",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T3-01-03",
+      "en": "Voice: Relaxation, breathing, resonance exercises (cont.)\nPhysical: Trust exercises in partners and small groups\nImprovised drama (cont.)\n– Time\n– Costumes",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T3-01-04",
+      "en": "Voice: Relaxation, breathing, articulation exercises (cont.)\nPhysical: Mirror work (using slow, controlled mirroring of narrative mime sequences)\nImprovised drama (cont.)\n– Props\n– Special effects",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T3-01-05",
+      "en": "Voice: Relaxation, breathing, articulation exercises (cont.)\nPhysical: Imagery to warm up the body and explore movement dynamics\nImprovised drama (cont.)\n– Music or accompaniment\n– Movement or choreography\n– Chants or use of call and response, dialogue",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T3-01-06",
+      "en": "Voice: Relaxation, breathing, articulation exercises (cont.)\nPhysical: Lead and follow movements in pairs, small groups and as a class\nPractise the drama, refining it for performance, prepare for formal practical assessment in week 9- 11",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T3-02-01",
+      "en": "Research careers of support team, including the stage manager, stagehands, make-up artists, costume mistress, props mistress, lighting and sound technicians and front-of-house staff\nPractise the drama to prepare for formal practical assessment in week 9 -11",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T3-02-02",
+      "en": "Present/ submit (video/ written/ audio/ electronic – website/ PowerPoint) research careers of support team, including the stage manager, stagehands, make-up artists, costume mistress, props mistress, lighting and sound technicians and front-of-house staff.\nPractise the drama to prepare for formal practical assessment in weeks 9-11",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T3-03-01",
+      "en": "Classroom improvised drama",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T4-01-01",
+      "en": "Voice: Relaxation & Posture, breathing exercises\nPhysical: Release tension, loosen and energise the body\nFolktales (individual or group performance):\nText analysis",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T4-01-02",
+      "en": "Voice: Relaxation & breathing exercises\nPhysical: Release tension, loosen and energise the body\nFolktales (individual or group performance):\nStorytelling techniques, narrative and dialogue\nCareers\nRelated fields of Study, drama teacher, drama therapist, drama life coach, voice and speech therapist, movement therapist, radio and television presenters, master-of-ceremonies and agents",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T4-01-03",
+      "en": "Voice: Relaxation & breathing, resonance\nPhysical: Release tension, loosen and energise the body, focus and mirror work\nFolktales (individual or group performance):\nVocal modulation and expression: Pitch, inflection, pace, pause, volume, emphasis, tone-colour\nCareers\nFields of Study: Continue from previous week",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T4-01-04",
+      "en": "Voice: Breathing, resonance\nPhysical: Release tension, loosen and energise body, focus, mirror work\nFolktales (individual or group performance):\nIn addition to elements explored in previous weeks, add: Movement, body language, facial expression, eye contact\nVocal characterisation and physical characterisation\nCareers\nFields of Study: Continue from previous week",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T4-01-05",
+      "en": "Voice: Breathing, resonance, articulation.\nPhysical: Use imagery to explore movement dynamics Folktales (individual or group performance):\nUse vocal sound effects as background sounds or as a soundtrack: Integrating song where appropriate",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T4-01-06",
+      "en": "Voice: Articulation\nPhysical: Use imagery to warm up the body and explore movement dynamics.\nFolktales (individual or group performance):\nRehearse all aspects explored in previous weeks towards polished performance",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "CADRAMA-G7-T4-02-01",
+      "en": "Vocal and physical skills\nInterpretation & performance of texts: Folktales/ choral verse\n25 marks\nWritten examination: Drama terminology\n– Elements of drama as explored in all topics\n– Reflection and appreciation\n– Analysis and application using dramatic texts: Folktales/ choral verse\n– Careers\n25 marks\nRecommendation: Exam slot on timetable to assess practical examination\nCognitive levels:\nLower order: 30%\nMiddle order: 40%\nHigher order: 30%",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 Creative Arts (Drama) topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    }
+  ]
 }

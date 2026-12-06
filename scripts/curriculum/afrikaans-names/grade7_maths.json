@@ -1,650 +1,650 @@
 {
- "key": "grade7_maths",
- "title": "Grade 7 Mathematics",
- "source": {
-  "language": "af",
-  "curriculumVersion": "2026 ATP",
-  "documentName": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Wiskunde, Senior fase, Graad 7-9",
-  "documentVersion": "KABV 2011",
-  "documentYear": 2011,
-  "documentFile": "docs/sources/KABV_SF_Wiskunde_Gr7-9_2011.pdf",
-  "documentUrl": "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSSenior.aspx (Nonlanguages in Afrikaans: Wiskunde)"
- },
- "subject": {
-  "code": "MATH",
-  "en": "Mathematics",
-  "af": "Wiskunde",
-  "page": "cover"
- },
- "topics": [
-  {
-   "code": "G7-T1-01",
-   "en": "WHOLE NUMBERS",
-   "af": "Heelgetalle",
-   "page": "13",
-   "note": "FLAG: the Afrikaans CAPS uses 'Heelgetalle' for both 'Whole numbers' and 'Integers', and prints the English word '(Integers)' in brackets to tell them apart. Copied as printed; a teacher should confirm what Afrikaans learners see."
-  },
-  {
-   "code": "G7-T1-02",
-   "en": "FORMAL ASSESSMENT TASK: ASSIGNMENT",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "G7-T1-03",
-   "en": "COMMON FRACTIONS",
-   "af": "Gewone Breuke",
-   "page": "19"
-  },
-  {
-   "code": "G7-T1-04",
-   "en": "DECIMAL FRACTIONS",
-   "af": "Desimale Breuke",
-   "page": "21"
-  },
-  {
-   "code": "G7-T1-05",
-   "en": "REVISION",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "G7-T1-06",
-   "en": "FORMAL ASSESSMENT TASK: TEST",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "G7-T2-01",
-   "en": "FORMAL ASSESSMENT TASK: INVESTIGATION",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "G7-T2-02",
-   "en": "EXPONENTS",
-   "af": "Eksponente",
-   "page": "16"
-  },
-  {
-   "code": "G7-T2-03",
-   "en": "INTEGERS",
-   "af": "Heelgetalle (Integers)",
-   "page": "17",
-   "note": "FLAG: the Afrikaans CAPS uses 'Heelgetalle' for both 'Whole numbers' and 'Integers', and prints the English word '(Integers)' in brackets to tell them apart. Copied as printed; a teacher should confirm what Afrikaans learners see."
-  },
-  {
-   "code": "G7-T2-04",
-   "en": "NUMERIC AND GEOMETRIC PATTERNS",
-   "af": "Numeriese en meetkundige patrone",
-   "page": "22"
-  },
-  {
-   "code": "G7-T2-05",
-   "en": "FUNCTIONS AND RELATIONSHIPS",
-   "af": "Funksies en verwantskappe",
-   "page": "23"
-  },
-  {
-   "code": "G7-T2-06",
-   "en": "REVISION",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "G7-T2-07",
-   "en": "FORMAL ASSESSMENT TASK: TEST",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "G7-T3-01",
-   "en": "FORMAL ASSESSMENT TASK: PROJECT",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "G7-T3-02",
-   "en": "CONSTRUCTION OF GEOMETRIC FIGURES",
-   "af": "Konstruksie van meetkundige figure",
-   "page": "31"
-  },
-  {
-   "code": "G7-T3-03",
-   "en": "GEOMETRY OF 2D SHAPES",
-   "af": "Meetkunde van 2-D vorms",
-   "page": "28"
-  },
-  {
-   "code": "G7-T3-04",
-   "en": "TRANSFORMATION GEOMETRY",
-   "af": "Transformasie Meetkunde",
-   "page": "30"
-  },
-  {
-   "code": "G7-T3-05",
-   "en": "REVISION",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "G7-T3-06",
-   "en": "FORMAL ASSESSMENT TASK: TEST",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "G7-T4-01",
-   "en": "AREA AND PERIMETER OF 2D SHAPES",
-   "af": "Area en omtrek van 2-D vorms",
-   "page": "32"
-  },
-  {
-   "code": "G7-T4-02",
-   "en": "SURFACE AREA AND VOLUME OF 3D OBJECTS",
-   "af": "Oppervlakte en volume van 3-D voorwerpe",
-   "page": "33",
-   "note": "CAPS says 'Surface area and volume of 3D objects'; the KABV says 'Oppervlakte en volume van 3-D voorwerpe'."
-  },
-  {
-   "code": "G7-T4-03",
-   "en": "DATA HANDLING",
-   "af": "Datahantering",
-   "page": "12",
-   "note": "CAPS splits data handling into four topics (5.1-5.4); 'Datahantering' is the content-area name (printed page 12)."
-  },
-  {
-   "code": "G7-T4-04",
-   "en": "REVISION",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "G7-T4-05",
-   "en": "FORMAL ASSESSMENT TASK: EXAMINATION PAPER 1 AND PAPER 2",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  }
- ],
- "objectives": [
-  {
-   "code": "G7-T1-01-01",
-   "en": "Revise the following:\n– Ordering and comparing whole numbers\n– Properties of operations with whole numbers\n– Calculations using all operations with whole numbers",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-01-02",
-   "en": "Use any strategy to perform and check written and mental calculations of whole numbers including:\n– Long division\n– Adding, subtracting and multiplying in columns\n– Estimation\n– Rounding off and compensating\n– Using a calculator",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-01-03",
-   "en": "List prime factors of numbers to at least 3-digit whole numbers",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-01-04",
-   "en": "Find the LCM and HCF of whole numbers by inspection or factorisation",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-01-05",
-   "en": "Solve problems involving whole numbers, including:\n– Comparing of two or more quantities of the same kind (ratio)\n– Comparing two quantities of different kinds (rate)\n– Sharing in a given ratio where the whole is given",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-01-06",
-   "en": "Solve problems that involve whole numbers, percentages and decimal fractions in financial contexts such as:\n– Profit, loss and discount\n– Budgets\n– Accounts\n– Loans\n– Simple interest",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-03-01",
-   "en": "Extend to thousandths",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-03-02",
-   "en": "Addition and subtraction of fractions including mixed numbers where one denominator is not a multiple of the other",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-03-03",
-   "en": "Multiplication common fractions, including mixed numbers, not limited to fractions where one denominator is a multiple of another",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-03-04",
-   "en": "Convert mixed numbers to common fractions in order to perform calculations with them",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-03-05",
-   "en": "Use knowledge of multiples and factors to write fractions in the simplest form before or after calculations",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-03-06",
-   "en": "Use knowledge of equivalent fractions to add and subtract common fractions",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-03-07",
-   "en": "Calculate the percentage of part of a whole",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-03-08",
-   "en": "Calculate percentage increase or decrease of whole numbers",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-03-09",
-   "en": "Solve problems in contexts involving common fractions and mixed numbers, including grouping and sharing; and finding fractions of whole numbers",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-03-10",
-   "en": "Solve problems in contexts involving percentages",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-04-01",
-   "en": "Count forwards and backwards in decimal fractions to at least 3 decimal places",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-04-02",
-   "en": "Place value of decimals to at least 3 decimal places",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-04-03",
-   "en": "Order and compare decimal fractions to at least 3 decimals",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-04-04",
-   "en": "Rounding off decimal fractions to at least 2 decimal places",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-04-05",
-   "en": "Addition and subtraction to decimal fractions of at least three decimal places",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-04-06",
-   "en": "Multiply decimal fractions to include:\n– Decimal fractions to at least 3 decimal places by whole numbers\n– Decimal fractions to at least 2 decimal places by decimal fractions to at least 1 decimal place",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-04-07",
-   "en": "Divide decimal fractions to include decimal fractions to at least 3 decimal places by whole numbers",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-04-08",
-   "en": "Use knowledge of place value to estimate the number of decimal places in the result before",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-04-09",
-   "en": "Use rounding off and a calculator to check results where appropriate",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-04-10",
-   "en": "Solve problems in context involving decimal fractions",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-04-11",
-   "en": "Recognise equivalence between common fraction and decimal fraction forms of the same number",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T1-04-12",
-   "en": "Recognise equivalence between common fraction, decimal fraction and percentage forms of the same number",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T2-02-01",
-   "en": "Determine squares to at least 12² and their square roots",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T2-02-02",
-   "en": "Determine cubes to at least 6³ and their cube roots",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T2-02-03",
-   "en": "Compare and represent whole numbers in exponential form: aᵇ = a × a × a × ... for b number of factors",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T2-02-04",
-   "en": "Recognise and use the appropriate laws of operations with numbers involving exponents and square and cube roots",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T2-02-05",
-   "en": "Calculations involving all four operations using numbers in exponential form, limited exponents up to 5, and square and cube roots",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T2-03-01",
-   "en": "Count forwards and backwards in integers for any interval",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T2-03-02",
-   "en": "Recognise, order and compare integers",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T2-03-03",
-   "en": "Add and subtract with integers",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T2-03-04",
-   "en": "Recognise and use commutative and associative properties of addition for integers",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T2-04-01",
-   "en": "Investigate and extend numeric and geometric patterns looking for relationships between numbers, including patterns:\n– Represented in physical or diagram form\n– Not limited to sequences involving a constant\n– Difference or ratio\n– Of learner’s own creation\n– Represented in tables",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T2-04-02",
-   "en": "Describe and justify the general rules for observed relationships between numbers in own words",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T2-05-01",
-   "en": "Determine input values, output values or rules for patterns and relationships using:\n– Flow diagrams\n– Tables\n– Formulae",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T2-05-02",
-   "en": "Determine, interpret and justify equivalence of different descriptions of the same relationship or rule presented:\n– Verbally\n– In flow diagrams\n– In tables\n– By formulae\n– By number sentences",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T3-02-01",
-   "en": "Accurately use a protractor to measure and classify angles:\n– < 90° (acute angles)\n– Right-angles\n– >90° (obtuse angles)\n– Straight angles\n– >180° but less than 360° (reflex angles)",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T3-02-02",
-   "en": "Accurately construct the following using a compass, ruler and protractor, limited to:\n– Angles, to one degree of accuracy\n– Parallel lines\n– Perpendicular lines",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T3-02-03",
-   "en": "Describe and name parts of a circle",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T3-02-04",
-   "en": "Line segment",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T3-02-05",
-   "en": "Ray",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T3-02-06",
-   "en": "Straight line",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T3-02-07",
-   "en": "Parallel lines",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T3-02-08",
-   "en": "Perpendicular lines",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T3-03-01",
-   "en": "Describe, sort, name and compare triangles according to their sides and angles, focussing on:\n– Equilateral triangles\n– Isosceles triangles\n– Right-angled triangles",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T3-03-02",
-   "en": "Describe, sort, name and compare quadrilaterals in terms of:\n– Length of sides\n– Parallel and perpendicular sides\n– Size of angles (right angles or not)",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T3-03-03",
-   "en": "Recognise and describe similar and congruent figures by comparing:\n– Shape\n– Size",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T3-03-04",
-   "en": "Solve simple geometric problems involving unknown sides and angles in triangles and quadrilaterals, using known properties",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T3-04-01",
-   "en": "Recognise, describe and perform translations, reflections and rotations with geometric figures and shapes on squared paper",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T3-04-02",
-   "en": "Identify and draw lines of symmetry in geometric figures",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T3-04-03",
-   "en": "Draw enlargements and reductions of geometric figures on squared paper and compare them in terms of shape and size",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-01-01",
-   "en": "Calculate the perimeter of regular and irregular polygons",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-01-02",
-   "en": "Use appropriate formulae to calculate perimeter and area of:\n– Squares\n– Rectangles\n– Triangles",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-01-03",
-   "en": "Solve problems involving perimeter and area of polygons",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-01-04",
-   "en": "Calculate to at least 1 decimal place",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-01-05",
-   "en": "Use and convert between appropriate SI units, including:\n– mm² ↔ cm²\n– cm² ↔ m²",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-02-01",
-   "en": "Use appropriate formulae to calculate the surface area, volume and capacity of:\n– Cubes\n– Rectangular prisms",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-02-02",
-   "en": "Describe the interrelationship between surface area and volume of the objects mentioned above",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-02-03",
-   "en": "Solve problems involving surface area, volume and capacity",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-02-04",
-   "en": "Use and convert between appropriate SI units, including:\n– mm² ↔ cm²\n– cm² ↔ m²\n– mm³ ↔ cm³\n– cm³ ↔ m³",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-02-05",
-   "en": "Use equivalence between units when solving problems:\n– 1 cm³ ↔ 1 ml\n– 1 m³ ↔ 1 kl",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-03-01",
-   "en": "Pose questions relating to social, economic, and environmental issues in own environment",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-03-02",
-   "en": "Select appropriate sources for the collection of data (including peers, family, newspapers, books, magazines)",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-03-03",
-   "en": "Distinguish between samples and populations and suggest appropriate samples for investigation",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-03-04",
-   "en": "Design and use simple questionnaires to answer questions with:\n– yes/no type responses\n– multiple choice responses",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-03-05",
-   "en": "Organise (including grouping where appropriate) and record data using\n– Tally marks\n– Tables\n– Stem-and-leaf displays",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-03-06",
-   "en": "Group data into intervals",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-03-07",
-   "en": "Summarise and distinguishing between ungrouped numerical data by determining:\n– Mean\n– Median\n– Mode",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-03-08",
-   "en": "Identify the largest and smallest scores in a data set and determine the difference between them in order to determine the spread of the data (range)",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-03-09",
-   "en": "Draw a variety of graphs by hand/technology to display and interpret data (grouped and ungrouped) including:\n– Bar graphs and double bar graphs\n– Histograms with given intervals\n– Pie charts",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-03-10",
-   "en": "Critically read and interpret data represented in:\n– Words\n– Bar graphs\n– Double bar graphs\n– Pie charts\n– Histograms",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-03-11",
-   "en": "Critically analyse data by answering questions related to:\n– Data categories, including data intervals\n– Data sources and contexts\n– Central tendencies (mean, mode, median)\n– Scales used on graphs",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "G7-T4-03-12",
-   "en": "Summarise data in short paragraphs that include\n– Drawing conclusions about the data\n– Making predictions based on the data\n– Identifying sources of error and bias in the data\n– Choosing appropriate summary statistics for the data (mean, median, mode)",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  }
- ]
+  "key": "grade7_maths",
+  "title": "Grade 7 Mathematics",
+  "source": {
+    "language": "af",
+    "curriculumVersion": "2026 ATP",
+    "documentName": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Wiskunde, Senior fase, Graad 7-9",
+    "documentVersion": "KABV 2011",
+    "documentYear": 2011,
+    "documentFile": "docs/sources/KABV_SF_Wiskunde_Gr7-9_2011.pdf",
+    "documentUrl": "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSSenior.aspx (Nonlanguages in Afrikaans: Wiskunde)"
+  },
+  "subject": {
+    "code": "MATH",
+    "en": "Mathematics",
+    "af": "Wiskunde",
+    "page": "cover"
+  },
+  "topics": [
+    {
+      "code": "G7-T1-01",
+      "en": "WHOLE NUMBERS",
+      "af": "Heelgetalle",
+      "page": "13",
+      "note": "FLAG: the Afrikaans CAPS uses 'Heelgetalle' for both 'Whole numbers' and 'Integers', and prints the English word '(Integers)' in brackets to tell them apart. Copied as printed; a teacher should confirm what Afrikaans learners see."
+    },
+    {
+      "code": "G7-T1-02",
+      "en": "FORMAL ASSESSMENT TASK: ASSIGNMENT",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "G7-T1-03",
+      "en": "COMMON FRACTIONS",
+      "af": "Gewone Breuke",
+      "page": "19"
+    },
+    {
+      "code": "G7-T1-04",
+      "en": "DECIMAL FRACTIONS",
+      "af": "Desimale Breuke",
+      "page": "21"
+    },
+    {
+      "code": "G7-T1-05",
+      "en": "REVISION",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "G7-T1-06",
+      "en": "FORMAL ASSESSMENT TASK: TEST",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "G7-T2-01",
+      "en": "FORMAL ASSESSMENT TASK: INVESTIGATION",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "G7-T2-02",
+      "en": "EXPONENTS",
+      "af": "Eksponente",
+      "page": "16"
+    },
+    {
+      "code": "G7-T2-03",
+      "en": "INTEGERS",
+      "af": "Heelgetalle (Integers)",
+      "page": "17",
+      "note": "FLAG: the Afrikaans CAPS uses 'Heelgetalle' for both 'Whole numbers' and 'Integers', and prints the English word '(Integers)' in brackets to tell them apart. Copied as printed; a teacher should confirm what Afrikaans learners see."
+    },
+    {
+      "code": "G7-T2-04",
+      "en": "NUMERIC AND GEOMETRIC PATTERNS",
+      "af": "Numeriese en meetkundige patrone",
+      "page": "22"
+    },
+    {
+      "code": "G7-T2-05",
+      "en": "FUNCTIONS AND RELATIONSHIPS",
+      "af": "Funksies en verwantskappe",
+      "page": "23"
+    },
+    {
+      "code": "G7-T2-06",
+      "en": "REVISION",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "G7-T2-07",
+      "en": "FORMAL ASSESSMENT TASK: TEST",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "G7-T3-01",
+      "en": "FORMAL ASSESSMENT TASK: PROJECT",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "G7-T3-02",
+      "en": "CONSTRUCTION OF GEOMETRIC FIGURES",
+      "af": "Konstruksie van meetkundige figure",
+      "page": "31"
+    },
+    {
+      "code": "G7-T3-03",
+      "en": "GEOMETRY OF 2D SHAPES",
+      "af": "Meetkunde van 2-D vorms",
+      "page": "28"
+    },
+    {
+      "code": "G7-T3-04",
+      "en": "TRANSFORMATION GEOMETRY",
+      "af": "Transformasie Meetkunde",
+      "page": "30"
+    },
+    {
+      "code": "G7-T3-05",
+      "en": "REVISION",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "G7-T3-06",
+      "en": "FORMAL ASSESSMENT TASK: TEST",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "G7-T4-01",
+      "en": "AREA AND PERIMETER OF 2D SHAPES",
+      "af": "Area en omtrek van 2-D vorms",
+      "page": "32"
+    },
+    {
+      "code": "G7-T4-02",
+      "en": "SURFACE AREA AND VOLUME OF 3D OBJECTS",
+      "af": "Oppervlakte en volume van 3-D voorwerpe",
+      "page": "33",
+      "note": "CAPS says 'Surface area and volume of 3D objects'; the KABV says 'Oppervlakte en volume van 3-D voorwerpe'."
+    },
+    {
+      "code": "G7-T4-03",
+      "en": "DATA HANDLING",
+      "af": "Datahantering",
+      "page": "12",
+      "note": "CAPS splits data handling into four topics (5.1-5.4); 'Datahantering' is the content-area name (printed page 12)."
+    },
+    {
+      "code": "G7-T4-04",
+      "en": "REVISION",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "G7-T4-05",
+      "en": "FORMAL ASSESSMENT TASK: EXAMINATION PAPER 1 AND PAPER 2",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    }
+  ],
+  "objectives": [
+    {
+      "code": "G7-T1-01-01",
+      "en": "Revise the following:\n– Ordering and comparing whole numbers\n– Properties of operations with whole numbers\n– Calculations using all operations with whole numbers",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-01-02",
+      "en": "Use any strategy to perform and check written and mental calculations of whole numbers including:\n– Long division\n– Adding, subtracting and multiplying in columns\n– Estimation\n– Rounding off and compensating\n– Using a calculator",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-01-03",
+      "en": "List prime factors of numbers to at least 3-digit whole numbers",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-01-04",
+      "en": "Find the LCM and HCF of whole numbers by inspection or factorisation",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-01-05",
+      "en": "Solve problems involving whole numbers, including:\n– Comparing of two or more quantities of the same kind (ratio)\n– Comparing two quantities of different kinds (rate)\n– Sharing in a given ratio where the whole is given",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-01-06",
+      "en": "Solve problems that involve whole numbers, percentages and decimal fractions in financial contexts such as:\n– Profit, loss and discount\n– Budgets\n– Accounts\n– Loans\n– Simple interest",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-03-01",
+      "en": "Extend to thousandths",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-03-02",
+      "en": "Addition and subtraction of fractions including mixed numbers where one denominator is not a multiple of the other",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-03-03",
+      "en": "Multiplication common fractions, including mixed numbers, not limited to fractions where one denominator is a multiple of another",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-03-04",
+      "en": "Convert mixed numbers to common fractions in order to perform calculations with them",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-03-05",
+      "en": "Use knowledge of multiples and factors to write fractions in the simplest form before or after calculations",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-03-06",
+      "en": "Use knowledge of equivalent fractions to add and subtract common fractions",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-03-07",
+      "en": "Calculate the percentage of part of a whole",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-03-08",
+      "en": "Calculate percentage increase or decrease of whole numbers",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-03-09",
+      "en": "Solve problems in contexts involving common fractions and mixed numbers, including grouping and sharing; and finding fractions of whole numbers",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-03-10",
+      "en": "Solve problems in contexts involving percentages",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-04-01",
+      "en": "Count forwards and backwards in decimal fractions to at least 3 decimal places",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-04-02",
+      "en": "Place value of decimals to at least 3 decimal places",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-04-03",
+      "en": "Order and compare decimal fractions to at least 3 decimals",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-04-04",
+      "en": "Rounding off decimal fractions to at least 2 decimal places",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-04-05",
+      "en": "Addition and subtraction to decimal fractions of at least three decimal places",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-04-06",
+      "en": "Multiply decimal fractions to include:\n– Decimal fractions to at least 3 decimal places by whole numbers\n– Decimal fractions to at least 2 decimal places by decimal fractions to at least 1 decimal place",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-04-07",
+      "en": "Divide decimal fractions to include decimal fractions to at least 3 decimal places by whole numbers",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-04-08",
+      "en": "Use knowledge of place value to estimate the number of decimal places in the result before",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-04-09",
+      "en": "Use rounding off and a calculator to check results where appropriate",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-04-10",
+      "en": "Solve problems in context involving decimal fractions",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-04-11",
+      "en": "Recognise equivalence between common fraction and decimal fraction forms of the same number",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T1-04-12",
+      "en": "Recognise equivalence between common fraction, decimal fraction and percentage forms of the same number",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T2-02-01",
+      "en": "Determine squares to at least 12² and their square roots",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T2-02-02",
+      "en": "Determine cubes to at least 6³ and their cube roots",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T2-02-03",
+      "en": "Compare and represent whole numbers in exponential form: aᵇ = a × a × a × ... for b number of factors",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T2-02-04",
+      "en": "Recognise and use the appropriate laws of operations with numbers involving exponents and square and cube roots",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T2-02-05",
+      "en": "Calculations involving all four operations using numbers in exponential form, limited exponents up to 5, and square and cube roots",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T2-03-01",
+      "en": "Count forwards and backwards in integers for any interval",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T2-03-02",
+      "en": "Recognise, order and compare integers",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T2-03-03",
+      "en": "Add and subtract with integers",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T2-03-04",
+      "en": "Recognise and use commutative and associative properties of addition for integers",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T2-04-01",
+      "en": "Investigate and extend numeric and geometric patterns looking for relationships between numbers, including patterns:\n– Represented in physical or diagram form\n– Not limited to sequences involving a constant\n– Difference or ratio\n– Of learner’s own creation\n– Represented in tables",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T2-04-02",
+      "en": "Describe and justify the general rules for observed relationships between numbers in own words",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T2-05-01",
+      "en": "Determine input values, output values or rules for patterns and relationships using:\n– Flow diagrams\n– Tables\n– Formulae",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T2-05-02",
+      "en": "Determine, interpret and justify equivalence of different descriptions of the same relationship or rule presented:\n– Verbally\n– In flow diagrams\n– In tables\n– By formulae\n– By number sentences",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T3-02-01",
+      "en": "Accurately use a protractor to measure and classify angles:\n– < 90° (acute angles)\n– Right-angles\n– >90° (obtuse angles)\n– Straight angles\n– >180° but less than 360° (reflex angles)",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T3-02-02",
+      "en": "Accurately construct the following using a compass, ruler and protractor, limited to:\n– Angles, to one degree of accuracy\n– Parallel lines\n– Perpendicular lines",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T3-02-03",
+      "en": "Describe and name parts of a circle",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T3-02-04",
+      "en": "Line segment",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T3-02-05",
+      "en": "Ray",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T3-02-06",
+      "en": "Straight line",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T3-02-07",
+      "en": "Parallel lines",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T3-02-08",
+      "en": "Perpendicular lines",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T3-03-01",
+      "en": "Describe, sort, name and compare triangles according to their sides and angles, focussing on:\n– Equilateral triangles\n– Isosceles triangles\n– Right-angled triangles",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T3-03-02",
+      "en": "Describe, sort, name and compare quadrilaterals in terms of:\n– Length of sides\n– Parallel and perpendicular sides\n– Size of angles (right angles or not)",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T3-03-03",
+      "en": "Recognise and describe similar and congruent figures by comparing:\n– Shape\n– Size",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T3-03-04",
+      "en": "Solve simple geometric problems involving unknown sides and angles in triangles and quadrilaterals, using known properties",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T3-04-01",
+      "en": "Recognise, describe and perform translations, reflections and rotations with geometric figures and shapes on squared paper",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T3-04-02",
+      "en": "Identify and draw lines of symmetry in geometric figures",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T3-04-03",
+      "en": "Draw enlargements and reductions of geometric figures on squared paper and compare them in terms of shape and size",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-01-01",
+      "en": "Calculate the perimeter of regular and irregular polygons",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-01-02",
+      "en": "Use appropriate formulae to calculate perimeter and area of:\n– Squares\n– Rectangles\n– Triangles",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-01-03",
+      "en": "Solve problems involving perimeter and area of polygons",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-01-04",
+      "en": "Calculate to at least 1 decimal place",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-01-05",
+      "en": "Use and convert between appropriate SI units, including:\n– mm² ↔ cm²\n– cm² ↔ m²",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-02-01",
+      "en": "Use appropriate formulae to calculate the surface area, volume and capacity of:\n– Cubes\n– Rectangular prisms",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-02-02",
+      "en": "Describe the interrelationship between surface area and volume of the objects mentioned above",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-02-03",
+      "en": "Solve problems involving surface area, volume and capacity",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-02-04",
+      "en": "Use and convert between appropriate SI units, including:\n– mm² ↔ cm²\n– cm² ↔ m²\n– mm³ ↔ cm³\n– cm³ ↔ m³",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-02-05",
+      "en": "Use equivalence between units when solving problems:\n– 1 cm³ ↔ 1 ml\n– 1 m³ ↔ 1 kl",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-03-01",
+      "en": "Pose questions relating to social, economic, and environmental issues in own environment",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-03-02",
+      "en": "Select appropriate sources for the collection of data (including peers, family, newspapers, books, magazines)",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-03-03",
+      "en": "Distinguish between samples and populations and suggest appropriate samples for investigation",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-03-04",
+      "en": "Design and use simple questionnaires to answer questions with:\n– yes/no type responses\n– multiple choice responses",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-03-05",
+      "en": "Organise (including grouping where appropriate) and record data using\n– Tally marks\n– Tables\n– Stem-and-leaf displays",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-03-06",
+      "en": "Group data into intervals",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-03-07",
+      "en": "Summarise and distinguishing between ungrouped numerical data by determining:\n– Mean\n– Median\n– Mode",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-03-08",
+      "en": "Identify the largest and smallest scores in a data set and determine the difference between them in order to determine the spread of the data (range)",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-03-09",
+      "en": "Draw a variety of graphs by hand/technology to display and interpret data (grouped and ungrouped) including:\n– Bar graphs and double bar graphs\n– Histograms with given intervals\n– Pie charts",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-03-10",
+      "en": "Critically read and interpret data represented in:\n– Words\n– Bar graphs\n– Double bar graphs\n– Pie charts\n– Histograms",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-03-11",
+      "en": "Critically analyse data by answering questions related to:\n– Data categories, including data intervals\n– Data sources and contexts\n– Central tendencies (mean, mode, median)\n– Scales used on graphs",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "G7-T4-03-12",
+      "en": "Summarise data in short paragraphs that include\n– Drawing conclusions about the data\n– Making predictions based on the data\n– Identifying sources of error and bias in the data\n– Choosing appropriate summary statistics for the data (mean, median, mode)",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 5-7 maths topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    }
+  ]
 }

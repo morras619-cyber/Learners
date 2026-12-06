@@ -150,16 +150,16 @@ The gap is shown as `___`.
 
 ### NS-G7-T1-01-04-Q2: Choose one
 
-|                                       | English                                                                          | Afrikaans                                                                         |
-| ------------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Question                              | In the seven life processes, what is respiration?                                | In die sewe lewensprosesse, wat is respirasie?                                    |
-| Option a ✔                            | producing energy from food                                                       | energie uit kos produseer                                                         |
-| Option b                              | only breathing in and out                                                        | net in- en uitasem                                                                |
-| Option c                              | getting rid of waste                                                             | van afval ontslae raak                                                            |
-| Answer                                | producing energy from food                                                       | energie uit kos produseer                                                         |
-| Hint                                  | The word list says 'energy production'.                                          | Die lys sê 'energieproduksie'.                                                    |
-| Why (after answering)                 | Respiration is energy production: living things release energy from food.        | Respirasie is energieproduksie: lewende dinge stel energie uit kos vry.           |
-| Mix-up if b: RESPIRATION_IS_BREATHING | Thinks respiration only means breathing, rather than releasing energy from food. | Dink respirasie beteken net asemhaling, eerder as om energie uit kos vry te stel. |
+|                                       | English                                                                          | Afrikaans                                                                             |
+| ------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                              | In the seven life processes, what is respiration?                                | In die sewe lewensprosesse, wat is respirasie?                                        |
+| Option a ✔                            | producing energy from food                                                       | energie uit voedsel produseer                                                         |
+| Option b                              | only breathing in and out                                                        | net in- en uitasem                                                                    |
+| Option c                              | getting rid of waste                                                             | van afval ontslae raak                                                                |
+| Answer                                | producing energy from food                                                       | energie uit voedsel produseer                                                         |
+| Hint                                  | The word list says 'energy production'.                                          | Die lys sê 'energieproduksie'.                                                        |
+| Why (after answering)                 | Respiration is energy production: living things release energy from food.        | Respirasie is energieproduksie: lewende dinge stel energie uit voedsel vry.           |
+| Mix-up if b: RESPIRATION_IS_BREATHING | Thinks respiration only means breathing, rather than releasing energy from food. | Dink respirasie beteken net asemhaling, eerder as om energie uit voedsel vry te stel. |
 
 ### NS-G7-T1-01-04-Q3: True or false
 
@@ -257,37 +257,37 @@ The gap is shown as `___`.
 
 ### NS-G7-T1-02-01-Q1: Word bank
 
-|                               | English                                                                                         | Afrikaans                                                                                     |
-| ----------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Question                      | All the plants, animals, microorganisms and their habitats make up the Earth's ___.             | Al die plante, diere, mikro-organismes en hul habitats vorm die Aarde se ___.                 |
-| Option a ✔                    | biodiversity                                                                                    | biodiversiteit                                                                                |
-| Option b                      | atmosphere                                                                                      | atmosfeer                                                                                     |
-| Answer                        | biodiversity                                                                                    | biodiversiteit                                                                                |
-| Hint                          | 'Bio' means life; 'diversity' means variety.                                                    | 'Bio' beteken lewe; 'diversiteit' beteken verskeidenheid.                                     |
-| Why (after answering)         | Plants, animals, microorganisms and their habitats make up the total biodiversity of the Earth. | Plante, diere, mikro-organismes en hul habitats vorm die totale biodiversiteit van die Aarde. |
-| Mix-up if b: MIXES_UP_SPHERES | Mixes up the lithosphere (soil and rocks), hydrosphere (water) and atmosphere (gases).          | Verwar die litosfeer (grond en rotse), hidrosfeer (water) en atmosfeer (gasse).               |
+|                               | English                                                                                         | Afrikaans                                                                                      |
+| ----------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Question                      | All the plants, animals, microorganisms and their habitats make up the Earth's ___.             | Al die plante, diere, mikro-organismes en hul habitatte vorm die Aarde se ___.                 |
+| Option a ✔                    | biodiversity                                                                                    | biodiversiteit                                                                                 |
+| Option b                      | atmosphere                                                                                      | atmosfeer                                                                                      |
+| Answer                        | biodiversity                                                                                    | biodiversiteit                                                                                 |
+| Hint                          | 'Bio' means life; 'diversity' means variety.                                                    | 'Bio' beteken lewe; 'diversiteit' beteken verskeidenheid.                                      |
+| Why (after answering)         | Plants, animals, microorganisms and their habitats make up the total biodiversity of the Earth. | Plante, diere, mikro-organismes en hul habitatte vorm die totale biodiversiteit van die Aarde. |
+| Mix-up if b: MIXES_UP_SPHERES | Mixes up the lithosphere (soil and rocks), hydrosphere (water) and atmosphere (gases).          | Verwar die litosfeer (grond en rotse), hidrosfeer (water) en atmosfeer (gasse).                |
 
 The gap is shown as `___`.
 
 ### NS-G7-T1-02-01-Q2: True or false
 
-|                       | English                                                                                               | Afrikaans                                                                                           |
-| --------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Question              | Biodiversity includes microorganisms and habitats, not only plants and animals.                       | Biodiversiteit sluit mikro-organismes en habitats in, nie net plante en diere nie.                  |
-| Answer                | True                                                                                                  | Waar                                                                                                |
-| Hint                  | Think of everything that lives, and where.                                                            | Dink aan alles wat lewe, en waar.                                                                   |
-| Why (after answering) | True: plants, animals, microorganisms and their habitats make up the total biodiversity of the Earth. | Waar: plante, diere, mikro-organismes en hul habitats vorm die totale biodiversiteit van die Aarde. |
+|                       | English                                                                                               | Afrikaans                                                                                            |
+| --------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question              | Biodiversity includes microorganisms and habitats, not only plants and animals.                       | Biodiversiteit sluit mikro-organismes en habitatte in, nie net plante en diere nie.                  |
+| Answer                | True                                                                                                  | Waar                                                                                                 |
+| Hint                  | Think of everything that lives, and where.                                                            | Dink aan alles wat lewe, en waar.                                                                    |
+| Why (after answering) | True: plants, animals, microorganisms and their habitats make up the total biodiversity of the Earth. | Waar: plante, diere, mikro-organismes en hul habitatte vorm die totale biodiversiteit van die Aarde. |
 
 ### NS-G7-T1-02-01-Q3: Choose one
 
-|                       | English                                                                                               | Afrikaans                                                                                                   |
-| --------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Question              | What does 'biodiversity' mean?                                                                        | Wat beteken 'biodiversiteit'?                                                                               |
-| Option a ✔            | all the variety of living things and their habitats                                                   | al die verskeidenheid lewende dinge en hul habitats                                                         |
-| Option b              | only the number of animals in a zoo                                                                   | net die getal diere in 'n dieretuin                                                                         |
-| Answer                | all the variety of living things and their habitats                                                   | al die verskeidenheid lewende dinge en hul habitats                                                         |
-| Hint                  | Variety of life.                                                                                      | Verskeidenheid van lewe.                                                                                    |
-| Why (after answering) | Biodiversity is all the variety of life on Earth: plants, animals, microorganisms and their habitats. | Biodiversiteit is al die verskeidenheid van lewe op Aarde: plante, diere, mikro-organismes en hul habitats. |
+|                       | English                                                                                               | Afrikaans                                                                                                    |
+| --------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Question              | What does 'biodiversity' mean?                                                                        | Wat beteken 'biodiversiteit'?                                                                                |
+| Option a ✔            | all the variety of living things and their habitats                                                   | al die verskeidenheid lewende dinge en hul habitatte                                                         |
+| Option b              | only the number of animals in a zoo                                                                   | net die getal diere in 'n dieretuin                                                                          |
+| Answer                | all the variety of living things and their habitats                                                   | al die verskeidenheid lewende dinge en hul habitatte                                                         |
+| Hint                  | Variety of life.                                                                                      | Verskeidenheid van lewe.                                                                                     |
+| Why (after answering) | Biodiversity is all the variety of life on Earth: plants, animals, microorganisms and their habitats. | Biodiversiteit is al die verskeidenheid van lewe op Aarde: plante, diere, mikro-organismes en hul habitatte. |
 
 ## NS-G7-T1-02-02
 
@@ -423,29 +423,29 @@ The gap is shown as `___`.
 
 ### NS-G7-T1-02-05-Q2: Match
 
-|                       | English                                                                                             | Afrikaans                                                                                          |
-| --------------------- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Question              | Match each process to how plants usually do it.                                                     | Pas elke proses by hoe plante dit gewoonlik doen.                                                  |
-| Option a              | nutrition                                                                                           | voeding                                                                                            |
-| Option b              | movement                                                                                            | beweging                                                                                           |
-| Option c              | reproduction                                                                                        | voortplanting                                                                                      |
-| Partner 1             | make their own food                                                                                 | maak hul eie kos                                                                                   |
-| Partner 2             | stay rooted in one place                                                                            | bly op een plek gewortel                                                                           |
-| Partner 3             | many use seeds                                                                                      | baie gebruik sade                                                                                  |
-| Answer                | nutrition – make their own food; movement – stay rooted in one place; reproduction – many use seeds | voeding – maak hul eie kos; beweging – bly op een plek gewortel; voortplanting – baie gebruik sade |
-| Hint                  | Plants make food and stay in one place.                                                             | Plante maak kos en bly op een plek.                                                                |
-| Why (after answering) | Plants make their own food, stay rooted in one place, and many reproduce with seeds.                | Plante maak hul eie kos, bly op een plek gewortel, en baie plant voort met sade.                   |
+|                       | English                                                                                             | Afrikaans                                                                                              |
+| --------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Question              | Match each process to how plants usually do it.                                                     | Pas elke proses by hoe plante dit gewoonlik doen.                                                      |
+| Option a              | nutrition                                                                                           | voeding                                                                                                |
+| Option b              | movement                                                                                            | beweging                                                                                               |
+| Option c              | reproduction                                                                                        | voortplanting                                                                                          |
+| Partner 1             | make their own food                                                                                 | maak hul eie voedsel                                                                                   |
+| Partner 2             | stay rooted in one place                                                                            | bly op een plek gewortel                                                                               |
+| Partner 3             | many use seeds                                                                                      | baie gebruik sade                                                                                      |
+| Answer                | nutrition – make their own food; movement – stay rooted in one place; reproduction – many use seeds | voeding – maak hul eie voedsel; beweging – bly op een plek gewortel; voortplanting – baie gebruik sade |
+| Hint                  | Plants make food and stay in one place.                                                             | Plante maak voedsel en bly op een plek.                                                                |
+| Why (after answering) | Plants make their own food, stay rooted in one place, and many reproduce with seeds.                | Plante maak hul eie voedsel, bly op een plek gewortel, en baie plant voort met sade.                   |
 
 ### NS-G7-T1-02-05-Q3: Choose one
 
 |                                | English                                                                                                       | Afrikaans                                                                                                  |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | Question                       | Which difference in nutrition separates plants from animals?                                                  | Watter verskil in voeding skei plante van diere?                                                           |
-| Option a ✔                     | Plants make their own food; animals eat.                                                                      | Plante maak hul eie kos; diere eet.                                                                        |
-| Option b                       | Animals make their own food; plants eat.                                                                      | Diere maak hul eie kos; plante eet.                                                                        |
-| Answer                         | Plants make their own food; animals eat.                                                                      | Plante maak hul eie kos; diere eet.                                                                        |
-| Hint                           | Who makes their own food?                                                                                     | Wie maak hul eie kos?                                                                                      |
-| Why (after answering)          | Plants make their own food; animals must eat other living things.                                             | Plante maak hul eie kos; diere moet ander lewende dinge eet.                                               |
+| Option a ✔                     | Plants make their own food; animals eat.                                                                      | Plante maak hul eie voedsel; diere eet.                                                                    |
+| Option b                       | Animals make their own food; plants eat.                                                                      | Diere maak hul eie voedsel; plante eet.                                                                    |
+| Answer                         | Plants make their own food; animals eat.                                                                      | Plante maak hul eie voedsel; diere eet.                                                                    |
+| Hint                           | Who makes their own food?                                                                                     | Wie maak hul eie voedsel?                                                                                  |
+| Why (after answering)          | Plants make their own food; animals must eat other living things.                                             | Plante maak hul eie voedsel; diere moet ander lewende dinge eet.                                           |
 | Mix-up if b: MIXES_UP_KINGDOMS | Mixes up the five kingdoms (Bacteria, Protista, Fungi, Plants, Animals), for example thinks fungi are plants. | Verwar die vyf koninkryke (Bakterieë, Protista, Swamme, Plante, Diere), byvoorbeeld dink swamme is plante. |
 
 ## NS-G7-T1-02-06
@@ -1156,14 +1156,14 @@ The gap is shown as `___`.
 
 ### NS-G7-T1-03-08-Q3: Word bank
 
-|                       | English                                                     | Afrikaans                                                    |
-| --------------------- | ----------------------------------------------------------- | ------------------------------------------------------------ |
-| Question              | Without pollinators, many food ___ would produce less food. | Sonder bestuiwers sou baie voedsel___ minder kos produseer.  |
-| Option a ✔            | crops                                                       | gewasse                                                      |
-| Option b              | shops                                                       | winkels                                                      |
-| Answer                | crops                                                       | gewasse                                                      |
-| Hint                  | Plants grown by farmers.                                    | Plante wat deur boere gekweek word.                          |
-| Why (after answering) | Pollinators are important in the production of food crops.  | Bestuiwers is belangrik in die produksie van voedselgewasse. |
+|                       | English                                                     | Afrikaans                                                       |
+| --------------------- | ----------------------------------------------------------- | --------------------------------------------------------------- |
+| Question              | Without pollinators, many food ___ would produce less food. | Sonder bestuiwers sou baie voedsel___ minder voedsel produseer. |
+| Option a ✔            | crops                                                       | gewasse                                                         |
+| Option b              | shops                                                       | winkels                                                         |
+| Answer                | crops                                                       | gewasse                                                         |
+| Hint                  | Plants grown by farmers.                                    | Plante wat deur boere gekweek word.                             |
+| Why (after answering) | Pollinators are important in the production of food crops.  | Bestuiwers is belangrik in die produksie van voedselgewasse.    |
 
 The gap is shown as `___`.
 
@@ -1244,8 +1244,8 @@ The gap is shown as `___`.
 | Option c              | endosperm                                                                                                                     | endosperm                                                                                                                        |
 | Partner 1             | seed                                                                                                                          | saad                                                                                                                             |
 | Partner 2             | fruit                                                                                                                         | vrug                                                                                                                             |
-| Partner 3             | food for the developing seed                                                                                                  | kos vir die ontwikkelende saad                                                                                                   |
-| Answer                | fertilised egg – seed; ovary – fruit; endosperm – food for the developing seed                                                | bevrugte eiersel – saad; vrugbeginsel – vrug; endosperm – kos vir die ontwikkelende saad                                         |
+| Partner 3             | food for the developing seed                                                                                                  | voedsel vir die ontwikkelende saad                                                                                               |
+| Answer                | fertilised egg – seed; ovary – fruit; endosperm – food for the developing seed                                                | bevrugte eiersel – saad; vrugbeginsel – vrug; endosperm – voedsel vir die ontwikkelende saad                                     |
 | Hint                  | The ovary is the outside; the egg is inside.                                                                                  | Die vrugbeginsel is die buitekant; die eiersel is binne.                                                                         |
 | Why (after answering) | The fertilised egg develops into a seed, and the ovary enlarges and becomes a fruit. The endosperm feeds the developing seed. | Die bevrugte eiersel ontwikkel tot 'n saad, en die vrugbeginsel swel en word 'n vrug. Die endosperm voed die ontwikkelende saad. |
 
@@ -1586,41 +1586,41 @@ The gap is shown as `___`.
 
 ### NS-G7-T2-01-03-Q1: Match
 
-|                       | English                                                                                                    | Afrikaans                                                                                |
-| --------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Question              | Match each category of elements to where it is on the Periodic Table.                                      | Pas elke kategorie elemente by waar dit op die Periodieke Tabel is.                      |
-| Option a              | metals                                                                                                     | metale                                                                                   |
-| Option b              | semi-metals                                                                                                | semi-metale                                                                              |
-| Option c              | non-metals                                                                                                 | niemetale                                                                                |
-| Partner 1             | left-hand side                                                                                             | linkerkant                                                                               |
-| Partner 2             | between the metals and non-metals                                                                          | tussen die metale en niemetale                                                           |
-| Partner 3             | far right-hand side                                                                                        | heel regs                                                                                |
-| Answer                | metals – left-hand side; semi-metals – between the metals and non-metals; non-metals – far right-hand side | metale – linkerkant; semi-metale – tussen die metale en niemetale; niemetale – heel regs |
-| Hint                  | Metals on one side, non-metals on the other.                                                               | Metale aan een kant, niemetale aan die ander.                                            |
-| Why (after answering) | Metals are on the left, non-metals on the far right, and semi-metals in the region between.                | Metale is links, niemetale heel regs, en semi-metale in die gebied tussenin.             |
+|                       | English                                                                                                    | Afrikaans                                                                                  |
+| --------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Question              | Match each category of elements to where it is on the Periodic Table.                                      | Pas elke kategorie elemente by waar dit op die Periodieke Tabel is.                        |
+| Option a              | metals                                                                                                     | metale                                                                                     |
+| Option b              | semi-metals                                                                                                | semi-metale                                                                                |
+| Option c              | non-metals                                                                                                 | nie-metale                                                                                 |
+| Partner 1             | left-hand side                                                                                             | linkerkant                                                                                 |
+| Partner 2             | between the metals and non-metals                                                                          | tussen die metale en nie-metale                                                            |
+| Partner 3             | far right-hand side                                                                                        | heel regs                                                                                  |
+| Answer                | metals – left-hand side; semi-metals – between the metals and non-metals; non-metals – far right-hand side | metale – linkerkant; semi-metale – tussen die metale en nie-metale; nie-metale – heel regs |
+| Hint                  | Metals on one side, non-metals on the other.                                                               | Metale aan een kant, nie-metale aan die ander.                                             |
+| Why (after answering) | Metals are on the left, non-metals on the far right, and semi-metals in the region between.                | Metale is links, nie-metale heel regs, en semi-metale in die gebied tussenin.              |
 
 ### NS-G7-T2-01-03-Q2: Choose all that apply
 
-|                       | English                                                            | Afrikaans                                                       |
-| --------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------- |
-| Question              | Which are the three main categories of elements? Tap all of them.  | Wat is die drie hoofkategorieë elemente? Tik almal.             |
-| Option a ✔            | metals                                                             | metale                                                          |
-| Option b ✔            | semi-metals                                                        | semi-metale                                                     |
-| Option c ✔            | non-metals                                                         | niemetale                                                       |
-| Option d              | mixtures                                                           | mengsels                                                        |
-| Answer                | metals, semi-metals, non-metals                                    | metale, semi-metale, niemetale                                  |
-| Hint                  | Metal, semi-, non-.                                                | Metaal, semi-, nie-.                                            |
-| Why (after answering) | The elements are arranged into metals, semi-metals and non-metals. | Die elemente is in metale, semi-metale en niemetale gerangskik. |
+|                       | English                                                            | Afrikaans                                                        |
+| --------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| Question              | Which are the three main categories of elements? Tap all of them.  | Wat is die drie hoofkategorieë elemente? Tik almal.              |
+| Option a ✔            | metals                                                             | metale                                                           |
+| Option b ✔            | semi-metals                                                        | semi-metale                                                      |
+| Option c ✔            | non-metals                                                         | nie-metale                                                       |
+| Option d              | mixtures                                                           | mengsels                                                         |
+| Answer                | metals, semi-metals, non-metals                                    | metale, semi-metale, nie-metale                                  |
+| Hint                  | Metal, semi-, non-.                                                | Metaal, semi-, nie-.                                             |
+| Why (after answering) | The elements are arranged into metals, semi-metals and non-metals. | Die elemente is in metale, semi-metale en nie-metale gerangskik. |
 
 ### NS-G7-T2-01-03-Q3: True or false
 
-|                                                 | English                                                                                                      | Afrikaans                                                                                               |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| Question                                        | Non-metals are found on the left-hand side of the Periodic Table.                                            | Niemetale word aan die linkerkant van die Periodieke Tabel gevind.                                      |
-| Answer                                          | False                                                                                                        | Onwaar                                                                                                  |
-| Hint                                            | Which side has most of the elements, the metals?                                                             | Watter kant het die meeste elemente, die metale?                                                        |
-| Why (after answering)                           | False: metals are on the left; non-metals are on the far right.                                              | Onwaar: metale is links; niemetale is heel regs.                                                        |
-| Mix-up if true: MIXES_UP_PERIODIC_TABLE_REGIONS | Mixes up where metals (left), semi-metals (in between) and non-metals (far right) are on the Periodic Table. | Verwar waar metale (links), semi-metale (tussenin) en niemetale (heel regs) op die Periodieke Tabel is. |
+|                                                 | English                                                                                                      | Afrikaans                                                                                                |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| Question                                        | Non-metals are found on the left-hand side of the Periodic Table.                                            | Nie-metale word aan die linkerkant van die Periodieke Tabel gevind.                                      |
+| Answer                                          | False                                                                                                        | Onwaar                                                                                                   |
+| Hint                                            | Which side has most of the elements, the metals?                                                             | Watter kant het die meeste elemente, die metale?                                                         |
+| Why (after answering)                           | False: metals are on the left; non-metals are on the far right.                                              | Onwaar: metale is links; nie-metale is heel regs.                                                        |
+| Mix-up if true: MIXES_UP_PERIODIC_TABLE_REGIONS | Mixes up where metals (left), semi-metals (in between) and non-metals (far right) are on the Periodic Table. | Verwar waar metale (links), semi-metale (tussenin) en nie-metale (heel regs) op die Periodieke Tabel is. |
 
 ## NS-G7-T2-01-04
 
@@ -1708,18 +1708,18 @@ The gap is shown as `___`.
 
 ### NS-G7-T2-01-06-Q1: True or false
 
-|                       | English                                                                                        | Afrikaans                                                                                         |
-| --------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Question              | All non-metals have the same properties.                                                       | Alle niemetale het dieselfde eienskappe.                                                          |
-| Answer                | False                                                                                          | Onwaar                                                                                            |
-| Hint                  | Compare oxygen and carbon.                                                                     | Vergelyk suurstof en koolstof.                                                                    |
-| Why (after answering) | False: non-metals have a variety of properties, depending on whether they are solids or gases. | Onwaar: niemetale het 'n verskeidenheid eienskappe, afhangende of hulle vaste stowwe of gasse is. |
+|                       | English                                                                                        | Afrikaans                                                                                          |
+| --------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Question              | All non-metals have the same properties.                                                       | Alle nie-metale het dieselfde eienskappe.                                                          |
+| Answer                | False                                                                                          | Onwaar                                                                                             |
+| Hint                  | Compare oxygen and carbon.                                                                     | Vergelyk suurstof en koolstof.                                                                     |
+| Why (after answering) | False: non-metals have a variety of properties, depending on whether they are solids or gases. | Onwaar: nie-metale het 'n verskeidenheid eienskappe, afhangende of hulle vaste stowwe of gasse is. |
 
 ### NS-G7-T2-01-06-Q2: Match
 
 |                       | English                                                    | Afrikaans                                                                 |
 | --------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Question              | Match each non-metal to its state at room temperature.     | Pas elke niemetaal by sy toestand by kamertemperatuur.                    |
+| Question              | Match each non-metal to its state at room temperature.     | Pas elke nie-metaal by sy toestand by kamertemperatuur.                   |
 | Option a              | oxygen                                                     | suurstof                                                                  |
 | Option b              | carbon                                                     | koolstof                                                                  |
 | Partner 1             | gas                                                        | gas                                                                       |
@@ -1730,26 +1730,26 @@ The gap is shown as `___`.
 
 ### NS-G7-T2-01-06-Q3: Choose one
 
-|                                              | English                                                                                                      | Afrikaans                                                                                               |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| Question                                     | Why do non-metals have such different properties?                                                            | Hoekom het niemetale sulke verskillende eienskappe?                                                     |
-| Option a ✔                                   | Some are solids and some are gases.                                                                          | Sommige is vaste stowwe en sommige is gasse.                                                            |
-| Option b                                     | They are all metals really.                                                                                  | Hulle is eintlik almal metale.                                                                          |
-| Answer                                       | Some are solids and some are gases.                                                                          | Sommige is vaste stowwe en sommige is gasse.                                                            |
-| Hint                                         | Think solid or gas.                                                                                          | Dink vaste stof of gas.                                                                                 |
-| Why (after answering)                        | Non-metals have a variety of properties depending on whether they are solids or gases.                       | Niemetale het 'n verskeidenheid eienskappe, afhangende of hulle vaste stowwe of gasse is.               |
-| Mix-up if b: MIXES_UP_PERIODIC_TABLE_REGIONS | Mixes up where metals (left), semi-metals (in between) and non-metals (far right) are on the Periodic Table. | Verwar waar metale (links), semi-metale (tussenin) en niemetale (heel regs) op die Periodieke Tabel is. |
+|                                              | English                                                                                                      | Afrikaans                                                                                                |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| Question                                     | Why do non-metals have such different properties?                                                            | Hoekom het nie-metale sulke verskillende eienskappe?                                                     |
+| Option a ✔                                   | Some are solids and some are gases.                                                                          | Sommige is vaste stowwe en sommige is gasse.                                                             |
+| Option b                                     | They are all metals really.                                                                                  | Hulle is eintlik almal metale.                                                                           |
+| Answer                                       | Some are solids and some are gases.                                                                          | Sommige is vaste stowwe en sommige is gasse.                                                             |
+| Hint                                         | Think solid or gas.                                                                                          | Dink vaste stof of gas.                                                                                  |
+| Why (after answering)                        | Non-metals have a variety of properties depending on whether they are solids or gases.                       | Nie-metale het 'n verskeidenheid eienskappe, afhangende of hulle vaste stowwe of gasse is.               |
+| Mix-up if b: MIXES_UP_PERIODIC_TABLE_REGIONS | Mixes up where metals (left), semi-metals (in between) and non-metals (far right) are on the Periodic Table. | Verwar waar metale (links), semi-metale (tussenin) en nie-metale (heel regs) op die Periodieke Tabel is. |
 
 ## NS-G7-T2-01-07
 
 ### NS-G7-T2-01-07-Q1: True or false
 
-|                       | English                                                                             | Afrikaans                                                                                     |
-| --------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Question              | Semi-metals have some properties of metals and some of non-metals.                  | Semi-metale het sommige eienskappe van metale en sommige van niemetale.                       |
-| Answer                | True                                                                                | Waar                                                                                          |
-| Hint                  | 'Semi' means half.                                                                  | 'Semi' beteken half.                                                                          |
-| Why (after answering) | True: semi-metals are solids with some properties of metals and some of non-metals. | Waar: semi-metale is vaste stowwe met sommige eienskappe van metale en sommige van niemetale. |
+|                       | English                                                                             | Afrikaans                                                                                      |
+| --------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Question              | Semi-metals have some properties of metals and some of non-metals.                  | Semi-metale het sommige eienskappe van metale en sommige van nie-metale.                       |
+| Answer                | True                                                                                | Waar                                                                                           |
+| Hint                  | 'Semi' means half.                                                                  | 'Semi' beteken half.                                                                           |
+| Why (after answering) | True: semi-metals are solids with some properties of metals and some of non-metals. | Waar: semi-metale is vaste stowwe met sommige eienskappe van metale en sommige van nie-metale. |
 
 ### NS-G7-T2-01-07-Q2: Choose one
 
@@ -1765,17 +1765,17 @@ The gap is shown as `___`.
 
 ### NS-G7-T2-01-07-Q3: Word bank
 
-|                                              | English                                                                                                      | Afrikaans                                                                                               |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| Question                                     | Silicon is shiny like a metal but brittle like a non-metal, so it is a ___.                                  | Silikon is blink soos 'n metaal maar bros soos 'n niemetaal, so dit is 'n ___.                          |
-| Option a ✔                                   | semi-metal                                                                                                   | semi-metaal                                                                                             |
-| Option b                                     | metal                                                                                                        | metaal                                                                                                  |
-| Option c                                     | gas                                                                                                          | gas                                                                                                     |
-| Answer                                       | semi-metal                                                                                                   | semi-metaal                                                                                             |
-| Hint                                         | In between.                                                                                                  | Tussenin.                                                                                               |
-| Why (after answering)                        | Silicon has some properties of metals and some of non-metals: it is a semi-metal.                            | Silikon het sommige eienskappe van metale en sommige van niemetale: dit is 'n semi-metaal.              |
-| Mix-up if b: MIXES_UP_PERIODIC_TABLE_REGIONS | Mixes up where metals (left), semi-metals (in between) and non-metals (far right) are on the Periodic Table. | Verwar waar metale (links), semi-metale (tussenin) en niemetale (heel regs) op die Periodieke Tabel is. |
-| Mix-up if c: MIXES_UP_PERIODIC_TABLE_REGIONS | Mixes up where metals (left), semi-metals (in between) and non-metals (far right) are on the Periodic Table. | Verwar waar metale (links), semi-metale (tussenin) en niemetale (heel regs) op die Periodieke Tabel is. |
+|                                              | English                                                                                                      | Afrikaans                                                                                                |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| Question                                     | Silicon is shiny like a metal but brittle like a non-metal, so it is a ___.                                  | Silikon is blink soos 'n metaal maar bros soos 'n nie-metaal, so dit is 'n ___.                          |
+| Option a ✔                                   | semi-metal                                                                                                   | semi-metaal                                                                                              |
+| Option b                                     | metal                                                                                                        | metaal                                                                                                   |
+| Option c                                     | gas                                                                                                          | gas                                                                                                      |
+| Answer                                       | semi-metal                                                                                                   | semi-metaal                                                                                              |
+| Hint                                         | In between.                                                                                                  | Tussenin.                                                                                                |
+| Why (after answering)                        | Silicon has some properties of metals and some of non-metals: it is a semi-metal.                            | Silikon het sommige eienskappe van metale en sommige van nie-metale: dit is 'n semi-metaal.              |
+| Mix-up if b: MIXES_UP_PERIODIC_TABLE_REGIONS | Mixes up where metals (left), semi-metals (in between) and non-metals (far right) are on the Periodic Table. | Verwar waar metale (links), semi-metale (tussenin) en nie-metale (heel regs) op die Periodieke Tabel is. |
+| Mix-up if c: MIXES_UP_PERIODIC_TABLE_REGIONS | Mixes up where metals (left), semi-metals (in between) and non-metals (far right) are on the Periodic Table. | Verwar waar metale (links), semi-metale (tussenin) en nie-metale (heel regs) op die Periodieke Tabel is. |
 
 The gap is shown as `___`.
 
@@ -1869,17 +1869,17 @@ The gap is shown as `___`.
 
 ### NS-G7-T2-02-03-Q2: Best explanation
 
-|                                              | English                                                                                                      | Afrikaans                                                                                               |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| Question                                     | Gold conducts electricity very well. Why is copper, not gold, used for house wiring?                         | Goud gelei elektrisiteit baie goed. Hoekom word koper, nie goud nie, vir huisbedrading gebruik?         |
-| Option a ✔                                   | Copper also conducts well and costs much less.                                                               | Koper gelei ook goed en kos baie minder.                                                                |
-| Option b                                     | Gold does not conduct electricity.                                                                           | Goud gelei nie elektrisiteit nie.                                                                       |
-| Option c                                     | Copper is an insulator.                                                                                      | Koper is 'n isolator.                                                                                   |
-| Answer                                       | Copper also conducts well and costs much less.                                                               | Koper gelei ook goed en kos baie minder.                                                                |
-| Hint                                         | Think of price.                                                                                              | Dink aan prys.                                                                                          |
-| Why (after answering)                        | Both conduct well, but cost is also considered: copper is much cheaper than gold.                            | Albei gelei goed, maar koste word ook oorweeg: koper is baie goedkoper as goud.                         |
-| Mix-up if b: MIXES_UP_PERIODIC_TABLE_REGIONS | Mixes up where metals (left), semi-metals (in between) and non-metals (far right) are on the Periodic Table. | Verwar waar metale (links), semi-metale (tussenin) en niemetale (heel regs) op die Periodieke Tabel is. |
-| Mix-up if c: MIXES_UP_PERIODIC_TABLE_REGIONS | Mixes up where metals (left), semi-metals (in between) and non-metals (far right) are on the Periodic Table. | Verwar waar metale (links), semi-metale (tussenin) en niemetale (heel regs) op die Periodieke Tabel is. |
+|                                              | English                                                                                                      | Afrikaans                                                                                                |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| Question                                     | Gold conducts electricity very well. Why is copper, not gold, used for house wiring?                         | Goud gelei elektrisiteit baie goed. Hoekom word koper, nie goud nie, vir huisbedrading gebruik?          |
+| Option a ✔                                   | Copper also conducts well and costs much less.                                                               | Koper gelei ook goed en kos baie minder.                                                                 |
+| Option b                                     | Gold does not conduct electricity.                                                                           | Goud gelei nie elektrisiteit nie.                                                                        |
+| Option c                                     | Copper is an insulator.                                                                                      | Koper is 'n isolator.                                                                                    |
+| Answer                                       | Copper also conducts well and costs much less.                                                               | Koper gelei ook goed en kos baie minder.                                                                 |
+| Hint                                         | Think of price.                                                                                              | Dink aan prys.                                                                                           |
+| Why (after answering)                        | Both conduct well, but cost is also considered: copper is much cheaper than gold.                            | Albei gelei goed, maar koste word ook oorweeg: koper is baie goedkoper as goud.                          |
+| Mix-up if b: MIXES_UP_PERIODIC_TABLE_REGIONS | Mixes up where metals (left), semi-metals (in between) and non-metals (far right) are on the Periodic Table. | Verwar waar metale (links), semi-metale (tussenin) en nie-metale (heel regs) op die Periodieke Tabel is. |
+| Mix-up if c: MIXES_UP_PERIODIC_TABLE_REGIONS | Mixes up where metals (left), semi-metals (in between) and non-metals (far right) are on the Periodic Table. | Verwar waar metale (links), semi-metale (tussenin) en nie-metale (heel regs) op die Periodieke Tabel is. |
 
 ### NS-G7-T2-02-03-Q3: True or false
 
@@ -2265,7 +2265,7 @@ The gap is shown as `___`.
 | Question                              | How does being able to taste sour help us?                                                            | Hoe help dit ons om suur te kan proe?                                                           |
 | Option a ✔                            | It warns us that fruit is not yet ripe.                                                               | Dit waarsku ons dat vrugte nog nie ryp is nie.                                                  |
 | Option b                              | It lets us taste any chemical safely.                                                                 | Dit laat ons enige chemikalie veilig proe.                                                      |
-| Option c                              | Sour means a food is always poisonous.                                                                | Suur beteken 'n kos is altyd giftig.                                                            |
+| Option c                              | Sour means a food is always poisonous.                                                                | Suur beteken 'n voedsel is altyd giftig.                                                        |
 | Answer                                | It warns us that fruit is not yet ripe.                                                               | Dit waarsku ons dat vrugte nog nie ryp is nie.                                                  |
 | Hint                                  | Think of a green apple.                                                                               | Dink aan 'n groen appel.                                                                        |
 | Why (after answering)                 | Tasting helps survival: a ripe apple tastes sweet, but an unripe one tastes sour, so we can avoid it. | Proe help oorlewing: 'n ryp appel proe soet, maar 'n onryp een proe suur, so ons kan dit vermy. |
@@ -2724,10 +2724,10 @@ The gap is shown as `___`.
 
 |                                                 | English                                                           | Afrikaans                                                            |
 | ----------------------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Question                                        | Food has potential energy in it.                                  | Kos het potensiële energie daarin.                                   |
+| Question                                        | Food has potential energy in it.                                  | Voedsel het potensiële energie daarin.                               |
 | Answer                                          | True                                                              | Waar                                                                 |
 | Hint                                            | Your body uses it.                                                | Jou liggaam gebruik dit.                                             |
-| Why (after answering)                           | True: there is potential energy in food.                          | Waar: daar is potensiële energie in kos.                             |
+| Why (after answering)                           | True: there is potential energy in food.                          | Waar: daar is potensiële energie in voedsel.                         |
 | Mix-up if false: MIXES_UP_POTENTIAL_AND_KINETIC | Mixes up potential energy (stored) and kinetic energy (movement). | Verwar potensiële energie (gestoor) en kinetiese energie (beweging). |
 
 ### NS-G7-T3-02-02-Q2: Choose one
@@ -2744,17 +2744,17 @@ The gap is shown as `___`.
 
 ### NS-G7-T3-02-02-Q3: Best explanation
 
-|                                             | English                                                                            | Afrikaans                                                                           |
-| ------------------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Question                                    | Why does a food label show kilojoules?                                             | Hoekom wys 'n kosetiket kilojoule?                                                  |
-| Option a ✔                                  | It shows how much energy is stored in the food.                                    | Dit wys hoeveel energie in die kos gestoor is.                                      |
-| Option b                                    | It shows how heavy the food is.                                                    | Dit wys hoe swaar die kos is.                                                       |
-| Option c                                    | It shows how fast the food is moving.                                              | Dit wys hoe vinnig die kos beweeg.                                                  |
-| Answer                                      | It shows how much energy is stored in the food.                                    | Dit wys hoeveel energie in die kos gestoor is.                                      |
-| Hint                                        | What is stored in food?                                                            | Wat is in kos gestoor?                                                              |
-| Why (after answering)                       | Food has potential energy, and the label tells you how much energy is in the food. | Kos het potensiële energie, en die etiket vertel jou hoeveel energie in die kos is. |
-| Mix-up if b: MIXES_UP_POTENTIAL_AND_KINETIC | Mixes up potential energy (stored) and kinetic energy (movement).                  | Verwar potensiële energie (gestoor) en kinetiese energie (beweging).                |
-| Mix-up if c: MIXES_UP_POTENTIAL_AND_KINETIC | Mixes up potential energy (stored) and kinetic energy (movement).                  | Verwar potensiële energie (gestoor) en kinetiese energie (beweging).                |
+|                                             | English                                                                            | Afrikaans                                                                                   |
+| ------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Question                                    | Why does a food label show kilojoules?                                             | Hoekom wys 'n kosetiket kilojoule?                                                          |
+| Option a ✔                                  | It shows how much energy is stored in the food.                                    | Dit wys hoeveel energie in die voedsel gestoor is.                                          |
+| Option b                                    | It shows how heavy the food is.                                                    | Dit wys hoe swaar die voedsel is.                                                           |
+| Option c                                    | It shows how fast the food is moving.                                              | Dit wys hoe vinnig die voedsel beweeg.                                                      |
+| Answer                                      | It shows how much energy is stored in the food.                                    | Dit wys hoeveel energie in die voedsel gestoor is.                                          |
+| Hint                                        | What is stored in food?                                                            | Wat is in voedsel gestoor?                                                                  |
+| Why (after answering)                       | Food has potential energy, and the label tells you how much energy is in the food. | Voedsel het potensiële energie, en die etiket vertel jou hoeveel energie in die voedsel is. |
+| Mix-up if b: MIXES_UP_POTENTIAL_AND_KINETIC | Mixes up potential energy (stored) and kinetic energy (movement).                  | Verwar potensiële energie (gestoor) en kinetiese energie (beweging).                        |
+| Mix-up if c: MIXES_UP_POTENTIAL_AND_KINETIC | Mixes up potential energy (stored) and kinetic energy (movement).                  | Verwar potensiële energie (gestoor) en kinetiese energie (beweging).                        |
 
 ## NS-G7-T3-02-03
 
@@ -3187,12 +3187,12 @@ The gap is shown as `___`.
 |                                       | English                                                                                | Afrikaans                                                                           |
 | ------------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | Question                              | Why are cooking pots made of metal?                                                    | Hoekom word kookpotte van metaal gemaak?                                            |
-| Option a ✔                            | Metal is a good conductor, so heat reaches the food quickly.                           | Metaal is 'n goeie geleier, so hitte bereik die kos vinnig.                         |
-| Option b                              | Metal is a good insulator, so it keeps heat out of the food.                           | Metaal is 'n goeie isolator, so dit hou hitte uit die kos.                          |
+| Option a ✔                            | Metal is a good conductor, so heat reaches the food quickly.                           | Metaal is 'n goeie geleier, so hitte bereik die voedsel vinnig.                     |
+| Option b                              | Metal is a good insulator, so it keeps heat out of the food.                           | Metaal is 'n goeie isolator, so dit hou hitte uit die voedsel.                      |
 | Option c                              | Metal makes its own heat.                                                              | Metaal maak sy eie hitte.                                                           |
-| Answer                                | Metal is a good conductor, so heat reaches the food quickly.                           | Metaal is 'n goeie geleier, so hitte bereik die kos vinnig.                         |
-| Hint                                  | Heat must reach the food quickly.                                                      | Hitte moet die kos vinnig bereik.                                                   |
-| Why (after answering)                 | Metals are good conductors of heat, so heat passes quickly from the stove to the food. | Metale is goeie hittegeleiers, so hitte gaan vinnig van die stoof na die kos.       |
+| Answer                                | Metal is a good conductor, so heat reaches the food quickly.                           | Metaal is 'n goeie geleier, so hitte bereik die voedsel vinnig.                     |
+| Hint                                  | Heat must reach the food quickly.                                                      | Hitte moet die voedsel vinnig bereik.                                               |
+| Why (after answering)                 | Metals are good conductors of heat, so heat passes quickly from the stove to the food. | Metale is goeie hittegeleiers, so hitte gaan vinnig van die stoof na die voedsel.   |
 | Mix-up if b: MIXES_UP_HEAT_CONDUCTORS | Mixes up conductors of heat (metals) and insulators of heat (plastic, wood, wool).     | Verwar hittegeleiers (metale) en hitte-isolators (plastiek, hout, wol).             |
 | Mix-up if c: INSULATORS_MAKE_HEAT     | Thinks an insulator (like a jersey) makes heat, rather than slowing heat transfer.     | Dink 'n isolator (soos 'n trui) maak hitte, eerder as om hitte-oordrag te vertraag. |
 
@@ -3241,7 +3241,7 @@ The gap is shown as `___`.
 | Question                              | Why do pots often have wooden or plastic handles?                                                            | Hoekom het potte dikwels hout- of plastiekhandvatsels?                                                          |
 | Option a ✔                            | They are insulators, so the handle stays cool.                                                               | Hulle is isolators, so die handvatsel bly koel.                                                                 |
 | Option b                              | They are better conductors than metal.                                                                       | Hulle is beter geleiers as metaal.                                                                              |
-| Option c                              | They make the food cook faster.                                                                              | Hulle laat die kos vinniger gaar word.                                                                          |
+| Option c                              | They make the food cook faster.                                                                              | Hulle laat die voedsel vinniger gaar word.                                                                      |
 | Answer                                | They are insulators, so the handle stays cool.                                                               | Hulle is isolators, so die handvatsel bly koel.                                                                 |
 | Hint                                  | What do insulators do?                                                                                       | Wat doen isolators?                                                                                             |
 | Why (after answering)                 | Wood and plastic are insulators of heat: they slow down conduction, so the handle stays cool enough to hold. | Hout en plastiek is hitte-isolators: hulle vertraag geleiding, so die handvatsel bly koel genoeg om vas te hou. |
@@ -4297,35 +4297,35 @@ The gap is shown as `___`.
 
 ### NS-G7-T4-01-12-Q1: True or false
 
-|                       | English                                                                    | Afrikaans                                                                  |
-| --------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Question              | Plants absorb light from the Sun and produce food that contains energy.    | Plante absorbeer lig van die Son en produseer kos wat energie bevat.       |
-| Answer                | True                                                                       | Waar                                                                       |
-| Hint                  | Green leaves.                                                              | Groen blare.                                                               |
-| Why (after answering) | True: plants absorb light from the Sun and produce energy-containing food. | Waar: plante absorbeer lig van die Son en produseer kos wat energie bevat. |
+|                       | English                                                                    | Afrikaans                                                                      |
+| --------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Question              | Plants absorb light from the Sun and produce food that contains energy.    | Plante absorbeer lig van die Son en produseer voedsel wat energie bevat.       |
+| Answer                | True                                                                       | Waar                                                                           |
+| Hint                  | Green leaves.                                                              | Groen blare.                                                                   |
+| Why (after answering) | True: plants absorb light from the Sun and produce energy-containing food. | Waar: plante absorbeer lig van die Son en produseer voedsel wat energie bevat. |
 
 ### NS-G7-T4-01-12-Q2: Choose one
 
-|                       | English                                                              | Afrikaans                                                            |
-| --------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Question              | What do plants absorb from the Sun to make food?                     | Wat absorbeer plante van die Son om kos te maak?                     |
-| Option a ✔            | light                                                                | lig                                                                  |
-| Option b              | sound                                                                | klank                                                                |
-| Option c              | soil                                                                 | grond                                                                |
-| Answer                | light                                                                | lig                                                                  |
-| Hint                  | Leaves face the Sun.                                                 | Blare wys na die Son.                                                |
-| Why (after answering) | Plants absorb light from the Sun and produce energy-containing food. | Plante absorbeer lig van die Son en produseer kos wat energie bevat. |
+|                       | English                                                              | Afrikaans                                                                |
+| --------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Question              | What do plants absorb from the Sun to make food?                     | Wat absorbeer plante van die Son om voedsel te maak?                     |
+| Option a ✔            | light                                                                | lig                                                                      |
+| Option b              | sound                                                                | klank                                                                    |
+| Option c              | soil                                                                 | grond                                                                    |
+| Answer                | light                                                                | lig                                                                      |
+| Hint                  | Leaves face the Sun.                                                 | Blare wys na die Son.                                                    |
+| Why (after answering) | Plants absorb light from the Sun and produce energy-containing food. | Plante absorbeer lig van die Son en produseer voedsel wat energie bevat. |
 
 ### NS-G7-T4-01-12-Q3: Word bank
 
-|                       | English                                                              | Afrikaans                                                            |
-| --------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Question              | Plants absorb ___ from the Sun and produce food.                     | Plante absorbeer ___ van die Son en produseer kos.                   |
-| Option a ✔            | light                                                                | lig                                                                  |
-| Option b              | water                                                                | water                                                                |
-| Answer                | light                                                                | lig                                                                  |
-| Hint                  | You can see it.                                                      | Jy kan dit sien.                                                     |
-| Why (after answering) | Plants absorb light from the Sun and produce energy-containing food. | Plante absorbeer lig van die Son en produseer kos wat energie bevat. |
+|                       | English                                                              | Afrikaans                                                                |
+| --------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Question              | Plants absorb ___ from the Sun and produce food.                     | Plante absorbeer ___ van die Son en produseer voedsel.                   |
+| Option a ✔            | light                                                                | lig                                                                      |
+| Option b              | water                                                                | water                                                                    |
+| Answer                | light                                                                | lig                                                                      |
+| Hint                  | You can see it.                                                      | Jy kan dit sien.                                                         |
+| Why (after answering) | Plants absorb light from the Sun and produce energy-containing food. | Plante absorbeer lig van die Son en produseer voedsel wat energie bevat. |
 
 The gap is shown as `___`.
 
@@ -4336,24 +4336,24 @@ The gap is shown as `___`.
 |                                      | English                                                                                                                   | Afrikaans                                                                                                                             |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Question                             | A lion eats only meat. Does it depend on plants for its energy?                                                           | 'n Leeu eet net vleis. Is dit van plante afhanklik vir sy energie?                                                                    |
-| Option a ✔                           | Yes, its prey ate plants, which made food using sunlight.                                                                 | Ja, sy prooi het plante geëet, wat kos met sonlig gemaak het.                                                                         |
+| Option a ✔                           | Yes, its prey ate plants, which made food using sunlight.                                                                 | Ja, sy prooi het plante geëet, wat voedsel met sonlig gemaak het.                                                                     |
 | Option b                             | No, meat-eaters do not need plants at all.                                                                                | Nee, vleiseters het glad nie plante nodig nie.                                                                                        |
 | Option c                             | No, lions get energy from the soil.                                                                                       | Nee, leeus kry energie uit die grond.                                                                                                 |
-| Answer                               | Yes, its prey ate plants, which made food using sunlight.                                                                 | Ja, sy prooi het plante geëet, wat kos met sonlig gemaak het.                                                                         |
+| Answer                               | Yes, its prey ate plants, which made food using sunlight.                                                                 | Ja, sy prooi het plante geëet, wat voedsel met sonlig gemaak het.                                                                     |
 | Hint                                 | What did the lion's prey eat?                                                                                             | Wat het die leeu se prooi geëet?                                                                                                      |
 | Why (after answering)                | Yes: the lion eats animals that ate plants, and plants got their energy from the Sun. All animals depend on this process. | Ja: die leeu eet diere wat plante geëet het, en plante het hul energie van die Son gekry. Alle diere is van hierdie proses afhanklik. |
-| Mix-up if b: ANIMALS_DO_NOT_NEED_SUN | Thinks animals do not depend on the Sun's energy, because they do not make their own food.                                | Dink diere is nie van die Son se energie afhanklik nie, omdat hulle nie hul eie kos maak nie.                                         |
-| Mix-up if c: ANIMALS_DO_NOT_NEED_SUN | Thinks animals do not depend on the Sun's energy, because they do not make their own food.                                | Dink diere is nie van die Son se energie afhanklik nie, omdat hulle nie hul eie kos maak nie.                                         |
+| Mix-up if b: ANIMALS_DO_NOT_NEED_SUN | Thinks animals do not depend on the Sun's energy, because they do not make their own food.                                | Dink diere is nie van die Son se energie afhanklik nie, omdat hulle nie hul eie voedsel maak nie.                                     |
+| Mix-up if c: ANIMALS_DO_NOT_NEED_SUN | Thinks animals do not depend on the Sun's energy, because they do not make their own food.                                | Dink diere is nie van die Son se energie afhanklik nie, omdat hulle nie hul eie voedsel maak nie.                                     |
 
 ### NS-G7-T4-01-13-Q2: True or false
 
-|                                          | English                                                                                    | Afrikaans                                                                                     |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| Question                                 | All plants and animals depend on plants making food from sunlight for their energy.        | Alle plante en diere is vir hul energie afhanklik daarvan dat plante kos van sonlig maak.     |
-| Answer                                   | True                                                                                       | Waar                                                                                          |
-| Hint                                     | Food chains start with plants.                                                             | Voedselkettings begin met plante.                                                             |
-| Why (after answering)                    | True: all plants and animals depend on this process for their energy.                      | Waar: alle plante en diere is vir hul energie van hierdie proses afhanklik.                   |
-| Mix-up if false: ANIMALS_DO_NOT_NEED_SUN | Thinks animals do not depend on the Sun's energy, because they do not make their own food. | Dink diere is nie van die Son se energie afhanklik nie, omdat hulle nie hul eie kos maak nie. |
+|                                          | English                                                                                    | Afrikaans                                                                                         |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| Question                                 | All plants and animals depend on plants making food from sunlight for their energy.        | Alle plante en diere is vir hul energie afhanklik daarvan dat plante voedsel van sonlig maak.     |
+| Answer                                   | True                                                                                       | Waar                                                                                              |
+| Hint                                     | Food chains start with plants.                                                             | Voedselkettings begin met plante.                                                                 |
+| Why (after answering)                    | True: all plants and animals depend on this process for their energy.                      | Waar: alle plante en diere is vir hul energie van hierdie proses afhanklik.                       |
+| Mix-up if false: ANIMALS_DO_NOT_NEED_SUN | Thinks animals do not depend on the Sun's energy, because they do not make their own food. | Dink diere is nie van die Son se energie afhanklik nie, omdat hulle nie hul eie voedsel maak nie. |
 
 ### NS-G7-T4-01-13-Q3: Put in order
 
@@ -4372,13 +4372,13 @@ The gap is shown as `___`.
 
 ### NS-G7-T4-01-14-Q1: True or false
 
-|                                          | English                                                                                    | Afrikaans                                                                                     |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| Question                                 | The Sun's energy sustains all life on Earth.                                               | Die Son se energie onderhou alle lewe op Aarde.                                               |
-| Answer                                   | True                                                                                       | Waar                                                                                          |
-| Hint                                     | Without it, no plants, no food.                                                            | Daarsonder geen plante, geen kos nie.                                                         |
-| Why (after answering)                    | True: the Sun's energy sustains all life on Earth.                                         | Waar: die Son se energie onderhou alle lewe op Aarde.                                         |
-| Mix-up if false: ANIMALS_DO_NOT_NEED_SUN | Thinks animals do not depend on the Sun's energy, because they do not make their own food. | Dink diere is nie van die Son se energie afhanklik nie, omdat hulle nie hul eie kos maak nie. |
+|                                          | English                                                                                    | Afrikaans                                                                                         |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| Question                                 | The Sun's energy sustains all life on Earth.                                               | Die Son se energie onderhou alle lewe op Aarde.                                                   |
+| Answer                                   | True                                                                                       | Waar                                                                                              |
+| Hint                                     | Without it, no plants, no food.                                                            | Daarsonder geen plante, geen voedsel nie.                                                         |
+| Why (after answering)                    | True: the Sun's energy sustains all life on Earth.                                         | Waar: die Son se energie onderhou alle lewe op Aarde.                                             |
+| Mix-up if false: ANIMALS_DO_NOT_NEED_SUN | Thinks animals do not depend on the Sun's energy, because they do not make their own food. | Dink diere is nie van die Son se energie afhanklik nie, omdat hulle nie hul eie voedsel maak nie. |
 
 ### NS-G7-T4-01-14-Q2: Choose one
 

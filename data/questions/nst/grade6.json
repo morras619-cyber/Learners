@@ -6,11 +6,11 @@
   "mixUps": {
     "PLANTS_FEED_FROM_SOIL": {
       "en": "Thinks plants take their food from the soil, rather than making it themselves using sunlight.",
-      "af": "Dink plante kry hul kos uit die grond, in plaas daarvan dat hulle dit self met sonlig maak."
+      "af": "Dink plante kry hul voedsel uit die grond, in plaas daarvan dat hulle dit self met sonlig maak."
     },
     "PLANTS_GIVE_OFF_CO2_IN_PHOTOSYNTHESIS": {
       "en": "Mixes up the gases: thinks plants give off carbon dioxide (not oxygen) when they make food.",
-      "af": "Verwar die gasse: dink plante gee koolstofdioksied (nie suurstof nie) af wanneer hulle kos maak."
+      "af": "Verwar die gasse: dink plante gee koolstofdioksied (nie suurstof nie) af wanneer hulle voedsel maak."
     },
     "MIXES_UP_FOOD_WEB_ROLES": {
       "en": "Mixes up the roles in a food web: producers, consumers and decomposers.",
@@ -18,11 +18,11 @@
     },
     "WARMTH_NOT_LIGHT": {
       "en": "Thinks plants need warmth (not light) to make food.",
-      "af": "Dink plante het warmte (nie lig nie) nodig om kos te maak."
+      "af": "Dink plante het warmte (nie lig nie) nodig om voedsel te maak."
     },
     "WATER_IS_THE_FOOD": {
       "en": "Thinks the water a plant takes in is its food.",
-      "af": "Dink die water wat 'n plant inneem, is sy kos."
+      "af": "Dink die water wat 'n plant inneem, is sy voedsel."
     },
     "CONFUSES_LIFE_PROCESSES": {
       "en": "Mixes up photosynthesis with other life processes, such as breathing or digestion.",
@@ -30,7 +30,7 @@
     },
     "THINKS_ROOTS_MAKE_FOOD": {
       "en": "Thinks a plant makes its food in its roots, not mainly in its leaves.",
-      "af": "Dink 'n plant maak sy kos in sy wortels, nie hoofsaaklik in sy blare nie."
+      "af": "Dink 'n plant maak sy voedsel in sy wortels, nie hoofsaaklik in sy blare nie."
     },
     "MIXES_UP_BREATHING_GASES": {
       "en": "Mixes up the gases in breathing: thinks people and animals breathe in carbon dioxide and use it.",
@@ -42,23 +42,23 @@
     },
     "ONE_FOOD_ONE_NUTRIENT": {
       "en": "Thinks each food contains only one nutrient group.",
-      "af": "Dink elke kos bevat net een voedingstofgroep."
+      "af": "Dink elke voedsel bevat net een voedingstofgroep."
     },
     "MIXES_UP_NATURAL_AND_PROCESSED": {
       "en": "Mixes up natural foods and processed (manufactured) foods.",
-      "af": "Verwar natuurlike kos en geprosesseerde (vervaardigde) kos."
+      "af": "Verwar natuurlike voedsel en geprosesseerde (vervaardigde) voedsel."
     },
     "DIET_MEANS_SLIMMING": {
       "en": "Thinks 'diet' only means eating less to lose weight, not all the food we eat every day.",
-      "af": "Dink 'dieet' beteken net om minder te eet om gewig te verloor, nie al die kos wat ons elke dag eet nie."
+      "af": "Dink 'dieet' beteken net om minder te eet om gewig te verloor, nie al die voedsel wat ons elke dag eet nie."
     },
     "BALANCED_MEANS_EQUAL_AMOUNTS": {
       "en": "Thinks a balanced diet means eating exactly the same amount of every food.",
-      "af": "Dink 'n gebalanseerde dieet beteken om presies dieselfde hoeveelheid van elke kos te eet."
+      "af": "Dink 'n gebalanseerde dieet beteken om presies dieselfde hoeveelheid van elke voedsel te eet."
     },
     "NOT_ALL_GROUPS": {
       "en": "Does not yet check that a meal has food from all the nutrient groups.",
-      "af": "Kyk nog nie of 'n ete kos uit al die voedingstofgroepe het nie."
+      "af": "Kyk nog nie of 'n ete voedsel uit al die voedingstofgroepe het nie."
     },
     "ALL_DISEASES_FROM_GERMS": {
       "en": "Thinks all diseases are caught from germs, and none are related to diet.",
@@ -66,7 +66,7 @@
     },
     "MIXES_UP_DIET_DISEASES": {
       "en": "Mixes up which diseases come from too much, or too little, of a kind of food.",
-      "af": "Verwar watter siektes kom van te veel, of te min, van 'n soort kos."
+      "af": "Verwar watter siektes kom van te veel, of te min, van 'n soort voedsel."
     },
     "ECOSYSTEM_ONLY_LIVING": {
       "en": "Thinks an ecosystem is only the living things, leaving out non-living things such as water, soil and sunlight.",
@@ -82,7 +82,7 @@
     },
     "ONE_FOOD_EACH": {
       "en": "Thinks each animal eats only one kind of food.",
-      "af": "Dink elke dier eet net een soort kos."
+      "af": "Dink elke dier eet net een soort voedsel."
     },
     "FOOD_WEB_SHOWS_PLACES": {
       "en": "Thinks a food web shows where animals live, not what they eat.",
@@ -213,14 +213,14 @@
         "why": "Plants make their own food (glucose sugar) by a process called photosynthesis."
       },
       "af": {
-        "prompt": "Hoe kry plante hul kos?",
+        "prompt": "Hoe kry plante hul voedsel?",
         "options": {
           "a": "Hulle maak dit self deur fotosintese.",
           "b": "Hulle haal dit uit die grond.",
           "c": "Hulle vang klein insekte."
         },
         "hint": "Dink aan die woord wat 'maak met lig' beteken.",
-        "why": "Plante maak hul eie kos (glukosesuiker) deur 'n proses wat fotosintese genoem word."
+        "why": "Plante maak hul eie voedsel (glukosesuiker) deur 'n proses wat fotosintese genoem word."
       },
       "answer": "a",
       "mixUps": {
@@ -237,9 +237,9 @@
         "why": "False: plants make their own food (glucose sugar) by photosynthesis. Roots take up water from the soil, but the food is made by the plant itself."
       },
       "af": {
-        "prompt": "Plante neem hul kos deur hul wortels uit die grond in.",
+        "prompt": "Plante neem hul voedsel deur hul wortels uit die grond in.",
         "hint": "Dink aan wat plante met sonlig maak.",
-        "why": "Onwaar: plante maak hul eie kos (glukosesuiker) deur fotosintese. Wortels neem water uit die grond op, maar die plant maak self die kos."
+        "why": "Onwaar: plante maak hul eie voedsel (glukosesuiker) deur fotosintese. Wortels neem water uit die grond op, maar die plant maak self die voedsel."
       },
       "answer": "false",
       "mixUps": {
@@ -261,14 +261,14 @@
         "why": "Plants make their own food (glucose sugar) by photosynthesis."
       },
       "af": {
-        "prompt": "Plante maak hul eie kos deur 'n proses wat ___ genoem word.",
+        "prompt": "Plante maak hul eie voedsel deur 'n proses wat ___ genoem word.",
         "options": {
           "a": "fotosintese",
           "b": "spysvertering",
           "c": "asemhaling"
         },
         "hint": "Die woord begin met 'foto', wat lig beteken.",
-        "why": "Plante maak hul eie kos (glukosesuiker) deur fotosintese."
+        "why": "Plante maak hul eie voedsel (glukosesuiker) deur fotosintese."
       },
       "answer": "a",
       "mixUps": {
@@ -293,7 +293,7 @@
         "why": "During photosynthesis the plant uses sunlight energy, carbon dioxide from the air and water to make glucose sugar."
       },
       "af": {
-        "prompt": "Watter drie dinge gebruik 'n plant om sy kos te maak? Tik al drie.",
+        "prompt": "Watter drie dinge gebruik 'n plant om sy voedsel te maak? Tik al drie.",
         "options": {
           "a": "sonlig se energie",
           "b": "koolstofdioksied uit die lug",
@@ -322,12 +322,12 @@
         "why": "Photosynthesis needs sunlight energy. In the dark, the plant cannot make glucose sugar."
       },
       "af": {
-        "prompt": "'n Plant staan weke lank in 'n donker kas. Hoekom kan dit nie kos maak nie?",
+        "prompt": "'n Plant staan weke lank in 'n donker kas. Hoekom kan dit nie voedsel maak nie?",
         "options": {
           "a": "Dit het geen sonlig nie, en fotosintese het sonlig se energie nodig.",
           "b": "Dit is te warm in die kas.",
           "c": "Dit het geen grond om te eet nie.",
-          "d": "Sy water het reeds in kos verander."
+          "d": "Sy water het reeds in voedsel verander."
         },
         "hint": "Wat het 'n plant van die son nodig?",
         "why": "Fotosintese het sonlig se energie nodig. In die donker kan die plant nie glukosesuiker maak nie."
@@ -417,7 +417,7 @@
           "b": "suurstof",
           "c": "grond"
         },
-        "hint": "Dit is die gebêrde kos in 'n aartappel of 'n mielie.",
+        "hint": "Dit is die gebêrde voedsel in 'n aartappel of 'n mielie.",
         "why": "Plante verander van die glukosesuiker in stysel en bêre dit."
       },
       "answer": "a"
@@ -506,7 +506,7 @@
         "why": "The plant uses carbon dioxide from the air, and gives off oxygen."
       },
       "af": {
-        "prompt": "Watter gas neem 'n plant uit die lug in om sy kos te maak?",
+        "prompt": "Watter gas neem 'n plant uit die lug in om sy voedsel te maak?",
         "options": {
           "a": "koolstofdioksied",
           "b": "suurstof"
@@ -593,9 +593,9 @@
         "prompt": "Hoekom het diere en plante mekaar se gasse nodig?",
         "options": {
           "a": "Diere gee koolstofdioksied uit wat plante gebruik, en plante gee suurstof af wat diere inasem.",
-          "b": "Diere asem koolstofdioksied in, en plante gebruik suurstof om kos te maak.",
-          "c": "Diere gee plante hul kos deur die grond.",
-          "d": "Plante het die warmte van diere nodig om kos te maak."
+          "b": "Diere asem koolstofdioksied in, en plante gebruik suurstof om voedsel te maak.",
+          "c": "Diere gee plante hul voedsel deur die grond.",
+          "d": "Plante het die warmte van diere nodig om voedsel te maak."
         },
         "hint": "Dink aan wat elkeen afgee.",
         "why": "Diere gee koolstofdioksied uit, wat plante vir fotosintese gebruik. Plante gee suurstof af, wat diere vir asemhaling gebruik."
@@ -669,7 +669,7 @@
           "c": "vitamiene en minerale"
         },
         "hint": "Dink aan brood, rys en pap.",
-        "why": "Kos vir energie gee vir ons koolhidrate."
+        "why": "Voedsel vir energie gee vir ons koolhidrate."
       },
       "answer": "a",
       "mixUps": {
@@ -692,14 +692,14 @@
         "why": "Foods for growth and repair give us proteins."
       },
       "af": {
-        "prompt": "Kos vir groei en herstel gee vir ons ___.",
+        "prompt": "Voedsel vir groei en herstel gee vir ons ___.",
         "options": {
           "a": "proteïene",
           "b": "koolhidrate",
           "c": "vette en olies"
         },
         "hint": "Dink aan vleis, eiers, vis en bone.",
-        "why": "Kos vir groei en herstel gee vir ons proteïene."
+        "why": "Voedsel vir groei en herstel gee vir ons proteïene."
       },
       "answer": "a",
       "mixUps": {
@@ -717,9 +717,9 @@
         "why": "False: most natural foods contain a mixture of more than one nutrient group."
       },
       "af": {
-        "prompt": "Die meeste natuurlike kos bevat net een voedingstofgroep.",
+        "prompt": "Die meeste natuurlike voedsel bevat net een voedingstofgroep.",
         "hint": "Dink aan 'n eier: dit help jou groei, en dit het ook vet in.",
-        "why": "Onwaar: die meeste natuurlike kos bevat 'n mengsel van meer as een voedingstofgroep."
+        "why": "Onwaar: die meeste natuurlike voedsel bevat 'n mengsel van meer as een voedingstofgroep."
       },
       "answer": "false",
       "mixUps": {
@@ -743,12 +743,12 @@
       "af": {
         "prompt": "'n Eier bevat proteïene en ook vette. Wat wys dit?",
         "options": {
-          "a": "Die meeste natuurlike kos bevat meer as een voedingstofgroep.",
-          "b": "Elke kos het net een voedingstofgroep.",
+          "a": "Die meeste natuurlike voedsel bevat meer as een voedingstofgroep.",
+          "b": "Elke voedsel het net een voedingstofgroep.",
           "c": "Eiers word in 'n fabriek gemaak."
         },
         "hint": "Hoeveel voedingstofgroepe is in die eier?",
-        "why": "Die meeste natuurlike kos, soos eiers, bevat 'n mengsel van meer as een voedingstofgroep."
+        "why": "Die meeste natuurlike voedsel, soos eiers, bevat 'n mengsel van meer as een voedingstofgroep."
       },
       "answer": "a",
       "mixUps": {
@@ -772,7 +772,7 @@
         "why": "Milk contains proteins, fats, and minerals such as calcium: more than one nutrient group. It has no fibre."
       },
       "af": {
-        "prompt": "Melk is natuurlike kos. Watter van hierdie bevat melk? Tik almal.",
+        "prompt": "Melk is natuurlike voedsel. Watter van hierdie bevat melk? Tik almal.",
         "options": {
           "a": "proteïene",
           "b": "vette",
@@ -801,7 +801,7 @@
         "why": "Most processed foods have added salt, sugar, preservatives, flavourings and colourings."
       },
       "af": {
-        "prompt": "Wat word dikwels by geprosesseerde (vervaardigde) kos gevoeg? Tik almal.",
+        "prompt": "Wat word dikwels by geprosesseerde (vervaardigde) voedsel gevoeg? Tik almal.",
         "options": {
           "a": "sout",
           "b": "suiker",
@@ -810,7 +810,7 @@
           "e": "sonlig"
         },
         "hint": "Lees die lys bestanddele op 'n pakkie skyfies.",
-        "why": "Die meeste geprosesseerde kos het bygevoegde sout, suiker, preserveermiddels, geurmiddels en kleurmiddels."
+        "why": "Die meeste geprosesseerde voedsel het bygevoegde sout, suiker, preserveermiddels, geurmiddels en kleurmiddels."
       },
       "answer": ["a", "b", "c", "d"]
     },
@@ -829,14 +829,14 @@
         "why": "A packet of chips is made in a factory, often with added salt, flavourings and preservatives. An apple and a carrot are natural foods."
       },
       "af": {
-        "prompt": "Watter een hiervan is geprosesseerde (vervaardigde) kos?",
+        "prompt": "Watter een hiervan is geprosesseerde (vervaardigde) voedsel?",
         "options": {
           "a": "'n pakkie skyfies",
           "b": "'n appel van 'n boom",
           "c": "'n vars wortel"
         },
         "hint": "Watter een is in 'n fabriek gemaak?",
-        "why": "'n Pakkie skyfies word in 'n fabriek gemaak, dikwels met bygevoegde sout, geurmiddels en preserveermiddels. 'n Appel en 'n wortel is natuurlike kos."
+        "why": "'n Pakkie skyfies word in 'n fabriek gemaak, dikwels met bygevoegde sout, geurmiddels en preserveermiddels. 'n Appel en 'n wortel is natuurlike voedsel."
       },
       "answer": "a",
       "mixUps": {
@@ -864,19 +864,19 @@
         "why": "Preservatives make food last longer, colourings give it colour, and flavourings give it more taste."
       },
       "af": {
-        "prompt": "Pas wat by geprosesseerde kos gevoeg word by hoekom dit bygevoeg word.",
+        "prompt": "Pas wat by geprosesseerde voedsel gevoeg word by hoekom dit bygevoeg word.",
         "options": {
           "a": "preserveermiddels",
           "b": "kleurmiddels",
           "c": "geurmiddels"
         },
         "targets": {
-          "1": "laat die kos langer hou",
-          "2": "gee die kos kleur",
-          "3": "gee die kos meer smaak"
+          "1": "laat die voedsel langer hou",
+          "2": "gee die voedsel kleur",
+          "3": "gee die voedsel meer smaak"
         },
         "hint": "Kyk na die begin van elke woord: preserveer, kleur, geur.",
-        "why": "Preserveermiddels laat kos langer hou, kleurmiddels gee dit kleur, en geurmiddels gee dit meer smaak."
+        "why": "Preserveermiddels laat voedsel langer hou, kleurmiddels gee dit kleur, en geurmiddels gee dit meer smaak."
       },
       "answer": {
         "a": "1",
@@ -899,14 +899,14 @@
         "why": "A diet is the selection of foods we eat every day."
       },
       "af": {
-        "prompt": "Die keuse van kos wat ons elke dag eet, word ons ___ genoem.",
+        "prompt": "Die keuse van voedsel wat ons elke dag eet, word ons ___ genoem.",
         "options": {
           "a": "dieet",
           "b": "ekosisteem",
           "c": "voedingstof"
         },
         "hint": "Dit is 'n kort woord wat met d begin.",
-        "why": "'n Dieet is die keuse van kos wat ons elke dag eet."
+        "why": "'n Dieet is die keuse van voedsel wat ons elke dag eet."
       },
       "answer": "a"
     },
@@ -920,9 +920,9 @@
         "why": "False: your diet is all the food you choose to eat every day."
       },
       "af": {
-        "prompt": "Jou dieet beteken net die kos wat jy eet as jy gewig wil verloor.",
+        "prompt": "Jou dieet beteken net die voedsel wat jy eet as jy gewig wil verloor.",
         "hint": "Het almal 'n dieet?",
-        "why": "Onwaar: jou dieet is al die kos wat jy elke dag kies om te eet."
+        "why": "Onwaar: jou dieet is al die voedsel wat jy elke dag kies om te eet."
       },
       "answer": "false",
       "mixUps": {
@@ -944,14 +944,14 @@
         "why": "All the food Thandi eats every day is her diet."
       },
       "af": {
-        "prompt": "Thandi eet elke dag pap, 'n toebroodjie, 'n appel en bredie. Wat noem ons al die kos wat sy elke dag eet?",
+        "prompt": "Thandi eet elke dag pap, 'n toebroodjie, 'n appel en bredie. Wat noem ons al die voedsel wat sy elke dag eet?",
         "options": {
           "a": "haar dieet",
           "b": "haar voedselweb",
           "c": "haar voedingstofgroep"
         },
-        "hint": "Dit is die keuse van kos wat ons elke dag eet.",
-        "why": "Al die kos wat Thandi elke dag eet, is haar dieet."
+        "hint": "Dit is die keuse van voedsel wat ons elke dag eet.",
+        "why": "Al die voedsel wat Thandi elke dag eet, is haar dieet."
       },
       "answer": "a"
     },
@@ -973,13 +973,13 @@
       "af": {
         "prompt": "Wat bevat 'n gebalanseerde dieet? Tik almal.",
         "options": {
-          "a": "kos uit al vier voedingstofgroepe",
+          "a": "voedsel uit al vier voedingstofgroepe",
           "b": "water",
           "c": "vesel",
           "d": "net koolhidrate"
         },
-        "hint": "Kos uit die voedingstofgroepe, en nog twee dinge.",
-        "why": "'n Gebalanseerde dieet bevat genoeg kos uit al vier voedingstofgroepe, asook water en vesel."
+        "hint": "Voedsel uit die voedingstofgroepe, en nog twee dinge.",
+        "why": "'n Gebalanseerde dieet bevat genoeg voedsel uit al vier voedingstofgroepe, asook water en vesel."
       },
       "answer": ["a", "b", "c"]
     },
@@ -1003,11 +1003,11 @@
         "options": {
           "a": "Hy kry meestal koolhidrate en vette, en nie genoeg uit die ander voedingstofgroepe nie.",
           "b": "Brood en skyfies gee glad nie energie nie.",
-          "c": "'n Gebalanseerde dieet beteken om dieselfde hoeveelheid van elke kos te eet.",
-          "d": "Hy moet net minder eet, nie ander kos nie."
+          "c": "'n Gebalanseerde dieet beteken om dieselfde hoeveelheid van elke voedsel te eet.",
+          "d": "Hy moet net minder eet, nie ander voedsel nie."
         },
         "hint": "Watter voedingstofgroepe ontbreek?",
-        "why": "'n Gebalanseerde dieet het genoeg kos uit al vier voedingstofgroepe. Sipho kry meestal koolhidrate en vette, en te min van die ander."
+        "why": "'n Gebalanseerde dieet het genoeg voedsel uit al vier voedingstofgroepe. Sipho kry meestal koolhidrate en vette, en te min van die ander."
       },
       "answer": "a",
       "mixUps": {
@@ -1037,8 +1037,8 @@
           "b": "skyfies, lekkers en 'n koeldrank",
           "c": "twee snye witbrood"
         },
-        "hint": "Soek kos uit al die voedingstofgroepe, en water.",
-        "why": "Bruinbrood (koolhidrate en vesel), eier (proteïene en vette), 'n lemoen (vitamiene) en water gee kos uit al vier groepe."
+        "hint": "Soek voedsel uit al die voedingstofgroepe, en water.",
+        "why": "Bruinbrood (koolhidrate en vesel), eier (proteïene en vette), 'n lemoen (vitamiene) en water gee voedsel uit al vier groepe."
       },
       "answer": "a",
       "mixUps": {
@@ -1120,14 +1120,14 @@
         "why": "Eating too much fatty and sugary food can lead to obesity (being very overweight)."
       },
       "af": {
-        "prompt": "Watter een hiervan kan verband hou met te veel vetterige en soet kos?",
+        "prompt": "Watter een hiervan kan verband hou met te veel vetterige en soet voedsel?",
         "options": {
           "a": "vetsug",
           "b": "skeurbuik",
           "c": "griep"
         },
-        "hint": "Te veel van hierdie kos gee die liggaam meer energie as wat dit gebruik.",
-        "why": "Te veel vetterige en soet kos kan tot vetsug (baie oorgewig) lei."
+        "hint": "Te veel van hierdie voedsel gee die liggaam meer energie as wat dit gebruik.",
+        "why": "Te veel vetterige en soet voedsel kan tot vetsug (baie oorgewig) lei."
       },
       "answer": "a",
       "mixUps": {
@@ -1350,12 +1350,12 @@
         "prompt": "Hoekom het die plante in 'n grasveld die grond nodig?",
         "options": {
           "a": "Hul wortels neem water en voedingstowwe uit die grond op.",
-          "b": "Hulle eet die grond as hul kos.",
+          "b": "Hulle eet die grond as hul voedsel.",
           "c": "Die grond gee vir hulle sonlig.",
           "d": "Plante het nie grond nodig nie; net diere gebruik dit."
         },
         "hint": "Wat neem wortels op?",
-        "why": "Plante neem water en voedingstowwe deur hul wortels uit die grond op. Hulle maak hul eie kos met sonlig."
+        "why": "Plante neem water en voedingstowwe deur hul wortels uit die grond op. Hulle maak hul eie voedsel met sonlig."
       },
       "answer": "a",
       "mixUps": {
@@ -1454,12 +1454,12 @@
         "prompt": "Hoekom word dit 'n voedselweb genoem, en nie net een reguit lyn nie?",
         "options": {
           "a": "Die meeste diere eet, en word geëet deur, meer as een soort lewende ding, so die skakels kruis.",
-          "b": "Elke dier eet net een soort kos.",
+          "b": "Elke dier eet net een soort voedsel.",
           "c": "Dit wys waar elke dier woon.",
           "d": "Plante eet die diere daarin."
         },
-        "hint": "Eet 'n voël net een soort kos?",
-        "why": "Die meeste diere eet meer as een soort kos, en word deur meer as een soort dier geëet, so die voedingskakels kruis soos 'n web."
+        "hint": "Eet 'n voël net een soort voedsel?",
+        "why": "Die meeste diere eet meer as een soort voedsel, en word deur meer as een soort dier geëet, so die voedingskakels kruis soos 'n web."
       },
       "answer": "a",
       "mixUps": {
@@ -1491,7 +1491,7 @@
           "c": "voël",
           "d": "slang"
         },
-        "hint": "Begin met die een wat sy eie kos maak.",
+        "hint": "Begin met die een wat sy eie voedsel maak.",
         "why": "Gras (produseerder) word deur die sprinkaan (herbivoor) geëet, wat deur die voël geëet word, wat deur die slang geëet word (karnivore)."
       },
       "answer": ["a", "b", "c", "d"]
@@ -1526,13 +1526,13 @@
           "d": "omnivoor"
         },
         "targets": {
-          "1": "maak sy eie kos",
+          "1": "maak sy eie voedsel",
           "2": "eet plante",
           "3": "eet diere",
           "4": "eet plante en diere"
         },
         "hint": "Herbi- is vir plante, karni- vir vleis, omni- vir alles.",
-        "why": "Produseerders (plante) maak hul eie kos; herbivore eet plante, karnivore eet diere, en omnivore eet albei."
+        "why": "Produseerders (plante) maak hul eie voedsel; herbivore eet plante, karnivore eet diere, en omnivore eet albei."
       },
       "answer": {
         "a": "1",
@@ -1865,7 +1865,7 @@
       },
       "af": {
         "prompt": "In 'n gas beweeg die deeltjies in alle rigtings.",
-        "hint": "Dink aan hoe die reuk van kos deur 'n huis versprei.",
+        "hint": "Dink aan hoe die reuk van voedsel deur 'n huis versprei.",
         "why": "Waar: in gasse is die deeltjies ver uitmekaar en beweeg hulle in alle rigtings."
       },
       "answer": "true"
@@ -4141,8 +4141,8 @@
           "b": "koper",
           "c": "aluminium"
         },
-        "hint": "Die meeste niemetale gelei nie.",
-        "why": "Plastiek is 'n niemetaal en gelei nie elektrisiteit nie, so dit is 'n isolator."
+        "hint": "Die meeste nie-metale gelei nie.",
+        "why": "Plastiek is 'n nie-metaal en gelei nie elektrisiteit nie, so dit is 'n isolator."
       },
       "answer": "a",
       "mixUps": {
@@ -4203,8 +4203,8 @@
           "c": "'n houtwasgoedpennetjie",
           "d": "'n kopermuntstuk"
         },
-        "hint": "Soek die niemetale.",
-        "why": "Plastiek, rubber en hout is niemetale en gelei nie elektrisiteit nie. 'n Kopermuntstuk is 'n metaal en gelei wel."
+        "hint": "Soek die nie-metale.",
+        "why": "Plastiek, rubber en hout is nie-metale en gelei nie elektrisiteit nie. 'n Kopermuntstuk is 'n metaal en gelei wel."
       },
       "answer": ["a", "b", "c"]
     },
@@ -4879,7 +4879,7 @@
           "e": "'n groentetuin"
         },
         "hint": "Volg elektrisiteit van die myn na jou huis.",
-        "why": "Steenkoolmyne, kragstasies, kragmaste en substasies is almal nodig om elektrisiteit na ons te bring, en hulle kos geld. 'n Groentetuin is nie deel daarvan nie."
+        "why": "Steenkoolmyne, kragstasies, kragmaste en substasies is almal nodig om elektrisiteit na ons te bring, en hulle voedsel geld. 'n Groentetuin is nie deel daarvan nie."
       },
       "answer": ["a", "b", "c", "d"]
     },
@@ -4951,7 +4951,7 @@
         "options": {
           "a": "Om meer te gebruik beteken meer betaal en meer steenkool opgebruik.",
           "b": "Om meer te gebruik laat nuwe steenkool vinniger vorm.",
-          "c": "Elektrisiteit kos dieselfde hoeveel ons ook al gebruik."
+          "c": "Elektrisiteit voedsel dieselfde hoeveel ons ook al gebruik."
         },
         "hint": "Dink aan geld en aan steenkool.",
         "why": "Hoe meer elektrisiteit ons gebruik, hoe meer betaal ons en hoe meer steenkool word opgebruik."

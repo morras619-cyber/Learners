@@ -14,7 +14,7 @@
     },
     "RESPIRATION_IS_BREATHING": {
       "en": "Thinks respiration only means breathing, rather than releasing energy from food.",
-      "af": "Dink respirasie beteken net asemhaling, eerder as om energie uit kos vry te stel."
+      "af": "Dink respirasie beteken net asemhaling, eerder as om energie uit voedsel vry te stel."
     },
     "ADAPTATION_IS_A_CHOICE": {
       "en": "Thinks an animal changes its body on purpose to suit its home, rather than being suited (adapted) to it.",
@@ -62,7 +62,7 @@
     },
     "MIXES_UP_PERIODIC_TABLE_REGIONS": {
       "en": "Mixes up where metals (left), semi-metals (in between) and non-metals (far right) are on the Periodic Table.",
-      "af": "Verwar waar metale (links), semi-metale (tussenin) en niemetale (heel regs) op die Periodieke Tabel is."
+      "af": "Verwar waar metale (links), semi-metale (tussenin) en nie-metale (heel regs) op die Periodieke Tabel is."
     },
     "ELEMENT_CAN_BE_BROKEN_DOWN": {
       "en": "Thinks an element can be broken down into simpler substances.",
@@ -146,7 +146,7 @@
     },
     "ANIMALS_DO_NOT_NEED_SUN": {
       "en": "Thinks animals do not depend on the Sun's energy, because they do not make their own food.",
-      "af": "Dink diere is nie van die Son se energie afhanklik nie, omdat hulle nie hul eie kos maak nie."
+      "af": "Dink diere is nie van die Son se energie afhanklik nie, omdat hulle nie hul eie voedsel maak nie."
     },
     "FOSSIL_FUELS_FORM_QUICKLY": {
       "en": "Thinks fossil fuels form quickly or are made faster than we use them.",
@@ -470,12 +470,12 @@
       "af": {
         "prompt": "In die sewe lewensprosesse, wat is respirasie?",
         "options": {
-          "a": "energie uit kos produseer",
+          "a": "energie uit voedsel produseer",
           "b": "net in- en uitasem",
           "c": "van afval ontslae raak"
         },
         "hint": "Die lys sê 'energieproduksie'.",
-        "why": "Respirasie is energieproduksie: lewende dinge stel energie uit kos vry."
+        "why": "Respirasie is energieproduksie: lewende dinge stel energie uit voedsel vry."
       },
       "answer": "a",
       "mixUps": {
@@ -682,13 +682,13 @@
         "why": "Plants, animals, microorganisms and their habitats make up the total biodiversity of the Earth."
       },
       "af": {
-        "prompt": "Al die plante, diere, mikro-organismes en hul habitats vorm die Aarde se ___.",
+        "prompt": "Al die plante, diere, mikro-organismes en hul habitatte vorm die Aarde se ___.",
         "options": {
           "a": "biodiversiteit",
           "b": "atmosfeer"
         },
         "hint": "'Bio' beteken lewe; 'diversiteit' beteken verskeidenheid.",
-        "why": "Plante, diere, mikro-organismes en hul habitats vorm die totale biodiversiteit van die Aarde."
+        "why": "Plante, diere, mikro-organismes en hul habitatte vorm die totale biodiversiteit van die Aarde."
       },
       "answer": "a",
       "mixUps": {
@@ -705,9 +705,9 @@
         "why": "True: plants, animals, microorganisms and their habitats make up the total biodiversity of the Earth."
       },
       "af": {
-        "prompt": "Biodiversiteit sluit mikro-organismes en habitats in, nie net plante en diere nie.",
+        "prompt": "Biodiversiteit sluit mikro-organismes en habitatte in, nie net plante en diere nie.",
         "hint": "Dink aan alles wat lewe, en waar.",
-        "why": "Waar: plante, diere, mikro-organismes en hul habitats vorm die totale biodiversiteit van die Aarde."
+        "why": "Waar: plante, diere, mikro-organismes en hul habitatte vorm die totale biodiversiteit van die Aarde."
       },
       "answer": "true"
     },
@@ -727,11 +727,11 @@
       "af": {
         "prompt": "Wat beteken 'biodiversiteit'?",
         "options": {
-          "a": "al die verskeidenheid lewende dinge en hul habitats",
+          "a": "al die verskeidenheid lewende dinge en hul habitatte",
           "b": "net die getal diere in 'n dieretuin"
         },
         "hint": "Verskeidenheid van lewe.",
-        "why": "Biodiversiteit is al die verskeidenheid van lewe op Aarde: plante, diere, mikro-organismes en hul habitats."
+        "why": "Biodiversiteit is al die verskeidenheid van lewe op Aarde: plante, diere, mikro-organismes en hul habitatte."
       },
       "answer": "a"
     },
@@ -1018,12 +1018,12 @@
           "c": "voortplanting"
         },
         "targets": {
-          "1": "maak hul eie kos",
+          "1": "maak hul eie voedsel",
           "2": "bly op een plek gewortel",
           "3": "baie gebruik sade"
         },
-        "hint": "Plante maak kos en bly op een plek.",
-        "why": "Plante maak hul eie kos, bly op een plek gewortel, en baie plant voort met sade."
+        "hint": "Plante maak voedsel en bly op een plek.",
+        "why": "Plante maak hul eie voedsel, bly op een plek gewortel, en baie plant voort met sade."
       },
       "answer": {
         "a": "1",
@@ -1047,11 +1047,11 @@
       "af": {
         "prompt": "Watter verskil in voeding skei plante van diere?",
         "options": {
-          "a": "Plante maak hul eie kos; diere eet.",
-          "b": "Diere maak hul eie kos; plante eet."
+          "a": "Plante maak hul eie voedsel; diere eet.",
+          "b": "Diere maak hul eie voedsel; plante eet."
         },
-        "hint": "Wie maak hul eie kos?",
-        "why": "Plante maak hul eie kos; diere moet ander lewende dinge eet."
+        "hint": "Wie maak hul eie voedsel?",
+        "why": "Plante maak hul eie voedsel; diere moet ander lewende dinge eet."
       },
       "answer": "a",
       "mixUps": {
@@ -2528,7 +2528,7 @@
         "why": "Pollinators are important in the production of food crops."
       },
       "af": {
-        "prompt": "Sonder bestuiwers sou baie voedsel___ minder kos produseer.",
+        "prompt": "Sonder bestuiwers sou baie voedsel___ minder voedsel produseer.",
         "options": {
           "a": "gewasse",
           "b": "winkels"
@@ -2698,7 +2698,7 @@
         "targets": {
           "1": "saad",
           "2": "vrug",
-          "3": "kos vir die ontwikkelende saad"
+          "3": "voedsel vir die ontwikkelende saad"
         },
         "hint": "Die vrugbeginsel is die buitekant; die eiersel is binne.",
         "why": "Die bevrugte eiersel ontwikkel tot 'n saad, en die vrugbeginsel swel en word 'n vrug. Die endosperm voed die ontwikkelende saad."
@@ -3376,15 +3376,15 @@
         "options": {
           "a": "metale",
           "b": "semi-metale",
-          "c": "niemetale"
+          "c": "nie-metale"
         },
         "targets": {
           "1": "linkerkant",
-          "2": "tussen die metale en niemetale",
+          "2": "tussen die metale en nie-metale",
           "3": "heel regs"
         },
-        "hint": "Metale aan een kant, niemetale aan die ander.",
-        "why": "Metale is links, niemetale heel regs, en semi-metale in die gebied tussenin."
+        "hint": "Metale aan een kant, nie-metale aan die ander.",
+        "why": "Metale is links, nie-metale heel regs, en semi-metale in die gebied tussenin."
       },
       "answer": {
         "a": "1",
@@ -3412,11 +3412,11 @@
         "options": {
           "a": "metale",
           "b": "semi-metale",
-          "c": "niemetale",
+          "c": "nie-metale",
           "d": "mengsels"
         },
         "hint": "Metaal, semi-, nie-.",
-        "why": "Die elemente is in metale, semi-metale en niemetale gerangskik."
+        "why": "Die elemente is in metale, semi-metale en nie-metale gerangskik."
       },
       "answer": ["a", "b", "c"]
     },
@@ -3430,9 +3430,9 @@
         "why": "False: metals are on the left; non-metals are on the far right."
       },
       "af": {
-        "prompt": "Niemetale word aan die linkerkant van die Periodieke Tabel gevind.",
+        "prompt": "Nie-metale word aan die linkerkant van die Periodieke Tabel gevind.",
         "hint": "Watter kant het die meeste elemente, die metale?",
-        "why": "Onwaar: metale is links; niemetale is heel regs."
+        "why": "Onwaar: metale is links; nie-metale is heel regs."
       },
       "answer": "false",
       "mixUps": {
@@ -3621,9 +3621,9 @@
         "why": "False: non-metals have a variety of properties, depending on whether they are solids or gases."
       },
       "af": {
-        "prompt": "Alle niemetale het dieselfde eienskappe.",
+        "prompt": "Alle nie-metale het dieselfde eienskappe.",
         "hint": "Vergelyk suurstof en koolstof.",
-        "why": "Onwaar: niemetale het 'n verskeidenheid eienskappe, afhangende of hulle vaste stowwe of gasse is."
+        "why": "Onwaar: nie-metale het 'n verskeidenheid eienskappe, afhangende of hulle vaste stowwe of gasse is."
       },
       "answer": "false"
     },
@@ -3645,7 +3645,7 @@
         "why": "Oxygen is a gas, carbon is a solid, and sulfur is a solid."
       },
       "af": {
-        "prompt": "Pas elke niemetaal by sy toestand by kamertemperatuur.",
+        "prompt": "Pas elke nie-metaal by sy toestand by kamertemperatuur.",
         "options": {
           "a": "suurstof",
           "b": "koolstof"
@@ -3676,13 +3676,13 @@
         "why": "Non-metals have a variety of properties depending on whether they are solids or gases."
       },
       "af": {
-        "prompt": "Hoekom het niemetale sulke verskillende eienskappe?",
+        "prompt": "Hoekom het nie-metale sulke verskillende eienskappe?",
         "options": {
           "a": "Sommige is vaste stowwe en sommige is gasse.",
           "b": "Hulle is eintlik almal metale."
         },
         "hint": "Dink vaste stof of gas.",
-        "why": "Niemetale het 'n verskeidenheid eienskappe, afhangende of hulle vaste stowwe of gasse is."
+        "why": "Nie-metale het 'n verskeidenheid eienskappe, afhangende of hulle vaste stowwe of gasse is."
       },
       "answer": "a",
       "mixUps": {
@@ -3699,9 +3699,9 @@
         "why": "True: semi-metals are solids with some properties of metals and some of non-metals."
       },
       "af": {
-        "prompt": "Semi-metale het sommige eienskappe van metale en sommige van niemetale.",
+        "prompt": "Semi-metale het sommige eienskappe van metale en sommige van nie-metale.",
         "hint": "'Semi' beteken half.",
-        "why": "Waar: semi-metale is vaste stowwe met sommige eienskappe van metale en sommige van niemetale."
+        "why": "Waar: semi-metale is vaste stowwe met sommige eienskappe van metale en sommige van nie-metale."
       },
       "answer": "true"
     },
@@ -3746,14 +3746,14 @@
         "why": "Silicon has some properties of metals and some of non-metals: it is a semi-metal."
       },
       "af": {
-        "prompt": "Silikon is blink soos 'n metaal maar bros soos 'n niemetaal, so dit is 'n ___.",
+        "prompt": "Silikon is blink soos 'n metaal maar bros soos 'n nie-metaal, so dit is 'n ___.",
         "options": {
           "a": "semi-metaal",
           "b": "metaal",
           "c": "gas"
         },
         "hint": "Tussenin.",
-        "why": "Silikon het sommige eienskappe van metale en sommige van niemetale: dit is 'n semi-metaal."
+        "why": "Silikon het sommige eienskappe van metale en sommige van nie-metale: dit is 'n semi-metaal."
       },
       "answer": "a",
       "mixUps": {
@@ -4741,7 +4741,7 @@
         "options": {
           "a": "Dit waarsku ons dat vrugte nog nie ryp is nie.",
           "b": "Dit laat ons enige chemikalie veilig proe.",
-          "c": "Suur beteken 'n kos is altyd giftig."
+          "c": "Suur beteken 'n voedsel is altyd giftig."
         },
         "hint": "Dink aan 'n groen appel.",
         "why": "Proe help oorlewing: 'n ryp appel proe soet, maar 'n onryp een proe suur, so ons kan dit vermy."
@@ -5649,9 +5649,9 @@
         "why": "True: there is potential energy in food."
       },
       "af": {
-        "prompt": "Kos het potensiële energie daarin.",
+        "prompt": "Voedsel het potensiële energie daarin.",
         "hint": "Jou liggaam gebruik dit.",
-        "why": "Waar: daar is potensiële energie in kos."
+        "why": "Waar: daar is potensiële energie in voedsel."
       },
       "answer": "true",
       "mixUps": {
@@ -5701,12 +5701,12 @@
       "af": {
         "prompt": "Hoekom wys 'n kosetiket kilojoule?",
         "options": {
-          "a": "Dit wys hoeveel energie in die kos gestoor is.",
-          "b": "Dit wys hoe swaar die kos is.",
-          "c": "Dit wys hoe vinnig die kos beweeg."
+          "a": "Dit wys hoeveel energie in die voedsel gestoor is.",
+          "b": "Dit wys hoe swaar die voedsel is.",
+          "c": "Dit wys hoe vinnig die voedsel beweeg."
         },
-        "hint": "Wat is in kos gestoor?",
-        "why": "Kos het potensiële energie, en die etiket vertel jou hoeveel energie in die kos is."
+        "hint": "Wat is in voedsel gestoor?",
+        "why": "Voedsel het potensiële energie, en die etiket vertel jou hoeveel energie in die voedsel is."
       },
       "answer": "a",
       "mixUps": {
@@ -6573,12 +6573,12 @@
       "af": {
         "prompt": "Hoekom word kookpotte van metaal gemaak?",
         "options": {
-          "a": "Metaal is 'n goeie geleier, so hitte bereik die kos vinnig.",
-          "b": "Metaal is 'n goeie isolator, so dit hou hitte uit die kos.",
+          "a": "Metaal is 'n goeie geleier, so hitte bereik die voedsel vinnig.",
+          "b": "Metaal is 'n goeie isolator, so dit hou hitte uit die voedsel.",
           "c": "Metaal maak sy eie hitte."
         },
-        "hint": "Hitte moet die kos vinnig bereik.",
-        "why": "Metale is goeie hittegeleiers, so hitte gaan vinnig van die stoof na die kos."
+        "hint": "Hitte moet die voedsel vinnig bereik.",
+        "why": "Metale is goeie hittegeleiers, so hitte gaan vinnig van die stoof na die voedsel."
       },
       "answer": "a",
       "mixUps": {
@@ -6679,7 +6679,7 @@
         "options": {
           "a": "Hulle is isolators, so die handvatsel bly koel.",
           "b": "Hulle is beter geleiers as metaal.",
-          "c": "Hulle laat die kos vinniger gaar word."
+          "c": "Hulle laat die voedsel vinniger gaar word."
         },
         "hint": "Wat doen isolators?",
         "why": "Hout en plastiek is hitte-isolators: hulle vertraag geleiding, so die handvatsel bly koel genoeg om vas te hou."
@@ -8749,9 +8749,9 @@
         "why": "True: plants absorb light from the Sun and produce energy-containing food."
       },
       "af": {
-        "prompt": "Plante absorbeer lig van die Son en produseer kos wat energie bevat.",
+        "prompt": "Plante absorbeer lig van die Son en produseer voedsel wat energie bevat.",
         "hint": "Groen blare.",
-        "why": "Waar: plante absorbeer lig van die Son en produseer kos wat energie bevat."
+        "why": "Waar: plante absorbeer lig van die Son en produseer voedsel wat energie bevat."
       },
       "answer": "true"
     },
@@ -8770,14 +8770,14 @@
         "why": "Plants absorb light from the Sun and produce energy-containing food."
       },
       "af": {
-        "prompt": "Wat absorbeer plante van die Son om kos te maak?",
+        "prompt": "Wat absorbeer plante van die Son om voedsel te maak?",
         "options": {
           "a": "lig",
           "b": "klank",
           "c": "grond"
         },
         "hint": "Blare wys na die Son.",
-        "why": "Plante absorbeer lig van die Son en produseer kos wat energie bevat."
+        "why": "Plante absorbeer lig van die Son en produseer voedsel wat energie bevat."
       },
       "answer": "a"
     },
@@ -8795,13 +8795,13 @@
         "why": "Plants absorb light from the Sun and produce energy-containing food."
       },
       "af": {
-        "prompt": "Plante absorbeer ___ van die Son en produseer kos.",
+        "prompt": "Plante absorbeer ___ van die Son en produseer voedsel.",
         "options": {
           "a": "lig",
           "b": "water"
         },
         "hint": "Jy kan dit sien.",
-        "why": "Plante absorbeer lig van die Son en produseer kos wat energie bevat."
+        "why": "Plante absorbeer lig van die Son en produseer voedsel wat energie bevat."
       },
       "answer": "a"
     },
@@ -8822,7 +8822,7 @@
       "af": {
         "prompt": "'n Leeu eet net vleis. Is dit van plante afhanklik vir sy energie?",
         "options": {
-          "a": "Ja, sy prooi het plante geëet, wat kos met sonlig gemaak het.",
+          "a": "Ja, sy prooi het plante geëet, wat voedsel met sonlig gemaak het.",
           "b": "Nee, vleiseters het glad nie plante nodig nie.",
           "c": "Nee, leeus kry energie uit die grond."
         },
@@ -8845,7 +8845,7 @@
         "why": "True: all plants and animals depend on this process for their energy."
       },
       "af": {
-        "prompt": "Alle plante en diere is vir hul energie afhanklik daarvan dat plante kos van sonlig maak.",
+        "prompt": "Alle plante en diere is vir hul energie afhanklik daarvan dat plante voedsel van sonlig maak.",
         "hint": "Voedselkettings begin met plante.",
         "why": "Waar: alle plante en diere is vir hul energie van hierdie proses afhanklik."
       },
@@ -8893,7 +8893,7 @@
       },
       "af": {
         "prompt": "Die Son se energie onderhou alle lewe op Aarde.",
-        "hint": "Daarsonder geen plante, geen kos nie.",
+        "hint": "Daarsonder geen plante, geen voedsel nie.",
         "why": "Waar: die Son se energie onderhou alle lewe op Aarde."
       },
       "answer": "true",

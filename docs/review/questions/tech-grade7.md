@@ -824,16 +824,16 @@ The gap is shown as `___`.
 
 ### TECH-G7-T3-04-01-Q1: Match
 
-|                       | English                                                                                     | Afrikaans                                                                                  |
-| --------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Question              | Match each mechanism to what it is.                                                         | Pas elke meganisme by wat dit is.                                                          |
-| Option a              | crank                                                                                       | slinger                                                                                    |
-| Option b              | pulley                                                                                      | katrol                                                                                     |
-| Partner 1             | an adapted second-class lever                                                               | 'n aangepaste tweedeklashefboom                                                            |
-| Partner 2             | a type of wheel and axle                                                                    | 'n soort wiel en as                                                                        |
-| Answer                | crank – an adapted second-class lever; pulley – a type of wheel and axle                    | slinger – 'n aangepaste tweedeklashefboom; katrol – 'n soort wiel en as                    |
-| Hint                  | From the ATP.                                                                               | Uit die ATP.                                                                               |
-| Why (after answering) | A crank is an adaptation of a second-class lever, and a pulley is a type of wheel and axle. | 'n Slinger is 'n aanpassing van 'n tweedeklashefboom, en 'n katrol is 'n soort wiel en as. |
+|                       | English                                                                                     | Afrikaans                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Question              | Match each mechanism to what it is.                                                         | Pas elke meganisme by wat dit is.                                                       |
+| Option a              | crank                                                                                       | kruk                                                                                    |
+| Option b              | pulley                                                                                      | katrol                                                                                  |
+| Partner 1             | an adapted second-class lever                                                               | 'n aangepaste tweedeklashefboom                                                         |
+| Partner 2             | a type of wheel and axle                                                                    | 'n soort wiel en as                                                                     |
+| Answer                | crank – an adapted second-class lever; pulley – a type of wheel and axle                    | kruk – 'n aangepaste tweedeklashefboom; katrol – 'n soort wiel en as                    |
+| Hint                  | From the ATP.                                                                               | Uit die ATP.                                                                            |
+| Why (after answering) | A crank is an adaptation of a second-class lever, and a pulley is a type of wheel and axle. | 'n Kruk is 'n aanpassing van 'n tweedeklashefboom, en 'n katrol is 'n soort wiel en as. |
 
 ### TECH-G7-T3-04-01-Q2: True or false
 
@@ -841,7 +841,7 @@ The gap is shown as `___`.
 | --------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | Question              | Complex machines are made of combinations of simple mechanisms.            | Komplekse masjiene bestaan uit kombinasies van eenvoudige meganismes.              |
 | Answer                | True                                                                       | Waar                                                                               |
-| Hint                  | Levers, pulleys, cranks ...                                                | Hefbome, katrolle, slingers ...                                                    |
+| Hint                  | Levers, pulleys, cranks ...                                                | Hefbome, katrolle, krukke ...                                                      |
 | Why (after answering) | True: all complex machinery consists of combinations of simple mechanisms. | Waar: alle komplekse masjinerie bestaan uit kombinasies van eenvoudige meganismes. |
 
 ### TECH-G7-T3-04-01-Q3: Best explanation
@@ -932,12 +932,12 @@ The gap is shown as `___`.
 |                                       | English                                                                  | Afrikaans                                                                         |
 | ------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
 | Question                              | Which mechanisms should the model crane use to raise and lower its load? | Watter meganismes moet die modelhyskraan gebruik om sy las te lig en te laat sak? |
-| Option a ✔                            | a crank and pulley                                                       | 'n slinger en katrol                                                              |
+| Option a ✔                            | a crank and pulley                                                       | 'n kruk en katrol                                                                 |
 | Option b                              | a syringe and tube                                                       | 'n spuit en buis                                                                  |
 | Option c                              | a buzzer and switch                                                      | 'n zoemer en skakelaar                                                            |
-| Answer                                | a crank and pulley                                                       | 'n slinger en katrol                                                              |
+| Answer                                | a crank and pulley                                                       | 'n kruk en katrol                                                                 |
 | Hint                                  | Turn a handle; wind a string.                                            | Draai 'n handvatsel; draai 'n tou op.                                             |
-| Why (after answering)                 | The model crane uses a crank and pulley system.                          | Die modelhyskraan gebruik 'n slinger-en-katrolstelsel.                            |
+| Why (after answering)                 | The model crane uses a crank and pulley system.                          | Die modelhyskraan gebruik 'n kruk-en-katrolstelsel.                               |
 | Mix-up if c: MIXES_UP_CIRCUIT_SYMBOLS | Mixes up the symbols for circuit parts (cell, switch, bulb, buzzer).     | Verwar die simbole vir stroombaandele (sel, skakelaar, gloeilamp, zoemer).        |
 
 ## TECH-G7-T3-06-02
@@ -1037,16 +1037,16 @@ The gap is shown as `___`.
 
 ### TECH-G7-T4-01-01-Q2: Choose all that apply
 
-|                       | English                                                                    | Afrikaans                                                                 |
-| --------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Question              | What are the first needs of people in a refugee camp? Tap all of them.     | Wat is die eerste behoeftes van mense in 'n vlugtelingkamp? Tik almal.    |
-| Option a ✔            | shelter                                                                    | skuiling                                                                  |
-| Option b ✔            | food                                                                       | kos                                                                       |
-| Option c ✔            | clean water                                                                | skoon water                                                               |
-| Option d              | television                                                                 | televisie                                                                 |
-| Answer                | shelter, food, clean water                                                 | skuiling, kos, skoon water                                                |
-| Hint                  | Basic needs.                                                               | Basiese behoeftes.                                                        |
-| Why (after answering) | Refugees first need shelter, food and clean water. Entertainment can wait. | Vlugtelinge het eers skuiling, kos en skoon water nodig. Vermaak kan wag. |
+|                       | English                                                                    | Afrikaans                                                                     |
+| --------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Question              | What are the first needs of people in a refugee camp? Tap all of them.     | Wat is die eerste behoeftes van mense in 'n vlugtelingkamp? Tik almal.        |
+| Option a ✔            | shelter                                                                    | skuiling                                                                      |
+| Option b ✔            | food                                                                       | voedsel                                                                       |
+| Option c ✔            | clean water                                                                | skoon water                                                                   |
+| Option d              | television                                                                 | televisie                                                                     |
+| Answer                | shelter, food, clean water                                                 | skuiling, voedsel, skoon water                                                |
+| Hint                  | Basic needs.                                                               | Basiese behoeftes.                                                            |
+| Why (after answering) | Refugees first need shelter, food and clean water. Entertainment can wait. | Vlugtelinge het eers skuiling, voedsel en skoon water nodig. Vermaak kan wag. |
 
 ### TECH-G7-T4-01-01-Q3: True or false
 
@@ -1063,7 +1063,7 @@ The gap is shown as `___`.
 
 |                       | English                                                                                                             | Afrikaans                                                                                                            |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Question              | Which foods suit a refugee camp? Tap all of them.                                                                   | Watter kos is geskik vir 'n vlugtelingkamp? Tik almal.                                                               |
+| Question              | Which foods suit a refugee camp? Tap all of them.                                                                   | Watter voedsel is geskik vir 'n vlugtelingkamp? Tik almal.                                                           |
 | Option a ✔            | maize meal                                                                                                          | mieliemeel                                                                                                           |
 | Option b ✔            | dried beans                                                                                                         | droë bone                                                                                                            |
 | Option c ✔            | tinned fish                                                                                                         | ingemaakte vis                                                                                                       |
@@ -1079,7 +1079,7 @@ The gap is shown as `___`.
 | Question                       | Why must emergency food be nutritious and not only tasty?                                            | Hoekom moet noodkos voedsaam wees en nie net lekker nie?                                                   |
 | Option a ✔                     | People need nutrients to stay healthy.                                                               | Mense het voedingstowwe nodig om gesond te bly.                                                            |
 | Option b                       | Taste is all that matters in an emergency.                                                           | Smaak is al wat in 'n noodgeval saak maak.                                                                 |
-| Option c                       | Nutritious food never needs cooking.                                                                 | Voedsame kos hoef nooit gekook te word nie.                                                                |
+| Option c                       | Nutritious food never needs cooking.                                                                 | Voedsame voedsel hoef nooit gekook te word nie.                                                            |
 | Answer                         | People need nutrients to stay healthy.                                                               | Mense het voedingstowwe nodig om gesond te bly.                                                            |
 | Hint                           | People must stay healthy.                                                                            | Mense moet gesond bly.                                                                                     |
 | Why (after answering)          | People in a camp need energy and nutrients to stay healthy, especially children and sick people.     | Mense in 'n kamp het energie en voedingstowwe nodig om gesond te bly, veral kinders en siek mense.         |
@@ -1090,12 +1090,12 @@ The gap is shown as `___`.
 
 |                                | English                                                                                              | Afrikaans                                                                                                  |
 | ------------------------------ | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Question                       | A design brief for food for 100 refugees should state ...                                            | 'n Ontwerpopdrag vir kos vir 100 vlugtelinge moet sê ...                                                   |
-| Option a ✔                     | the types and quantities of food needed                                                              | die tipes en hoeveelhede kos wat nodig is                                                                  |
+| Question                       | A design brief for food for 100 refugees should state ...                                            | 'n Ontwerpopdrag vir voedsel vir 100 vlugtelinge moet sê ...                                               |
+| Option a ✔                     | the types and quantities of food needed                                                              | die tipes en hoeveelhede voedsel wat nodig is                                                              |
 | Option b                       | only the favourite food of the cook                                                                  | net die kok se gunstelingkos                                                                               |
-| Answer                         | the types and quantities of food needed                                                              | die tipes en hoeveelhede kos wat nodig is                                                                  |
+| Answer                         | the types and quantities of food needed                                                              | die tipes en hoeveelhede voedsel wat nodig is                                                              |
 | Hint                           | Types and amounts.                                                                                   | Tipes en hoeveelhede.                                                                                      |
-| Why (after answering)          | The design brief gives specifications of the types and quantities of food needed.                    | Die ontwerpopdrag gee spesifikasies van die tipes en hoeveelhede kos wat nodig is.                         |
+| Why (after answering)          | The design brief gives specifications of the types and quantities of food needed.                    | Die ontwerpopdrag gee spesifikasies van die tipes en hoeveelhede voedsel wat nodig is.                     |
 | Mix-up if b: FOOD_NEEDS_MISSED | Plans emergency food that is tasty but not nutritious, or that cannot be stored or cooked in a camp. | Beplan noodkos wat lekker is, maar nie voedsaam nie, of wat nie in 'n kamp gestoor of gekook kan word nie. |
 
 ## TECH-G7-T4-03-01

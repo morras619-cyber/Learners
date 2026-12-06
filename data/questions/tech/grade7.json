@@ -1782,7 +1782,7 @@
       "af": {
         "prompt": "Pas elke meganisme by wat dit is.",
         "options": {
-          "a": "slinger",
+          "a": "kruk",
           "b": "katrol"
         },
         "targets": {
@@ -1790,7 +1790,7 @@
           "2": "'n soort wiel en as"
         },
         "hint": "Uit die ATP.",
-        "why": "'n Slinger is 'n aanpassing van 'n tweedeklashefboom, en 'n katrol is 'n soort wiel en as."
+        "why": "'n Kruk is 'n aanpassing van 'n tweedeklashefboom, en 'n katrol is 'n soort wiel en as."
       },
       "answer": {
         "a": "1",
@@ -1808,7 +1808,7 @@
       },
       "af": {
         "prompt": "Komplekse masjiene bestaan uit kombinasies van eenvoudige meganismes.",
-        "hint": "Hefbome, katrolle, slingers ...",
+        "hint": "Hefbome, katrolle, krukke ...",
         "why": "Waar: alle komplekse masjinerie bestaan uit kombinasies van eenvoudige meganismes."
       },
       "answer": "true"
@@ -1996,12 +1996,12 @@
       "af": {
         "prompt": "Watter meganismes moet die modelhyskraan gebruik om sy las te lig en te laat sak?",
         "options": {
-          "a": "'n slinger en katrol",
+          "a": "'n kruk en katrol",
           "b": "'n spuit en buis",
           "c": "'n zoemer en skakelaar"
         },
         "hint": "Draai 'n handvatsel; draai 'n tou op.",
-        "why": "Die modelhyskraan gebruik 'n slinger-en-katrolstelsel."
+        "why": "Die modelhyskraan gebruik 'n kruk-en-katrolstelsel."
       },
       "answer": "a",
       "mixUps": {
@@ -2223,12 +2223,12 @@
         "prompt": "Wat is die eerste behoeftes van mense in 'n vlugtelingkamp? Tik almal.",
         "options": {
           "a": "skuiling",
-          "b": "kos",
+          "b": "voedsel",
           "c": "skoon water",
           "d": "televisie"
         },
         "hint": "Basiese behoeftes.",
-        "why": "Vlugtelinge het eers skuiling, kos en skoon water nodig. Vermaak kan wag."
+        "why": "Vlugtelinge het eers skuiling, voedsel en skoon water nodig. Vermaak kan wag."
       },
       "answer": ["a", "b", "c"]
     },
@@ -2264,7 +2264,7 @@
         "why": "Maize meal, dried beans and tinned fish keep well and are nutritious. Ice cream cannot be stored without a freezer."
       },
       "af": {
-        "prompt": "Watter kos is geskik vir 'n vlugtelingkamp? Tik almal.",
+        "prompt": "Watter voedsel is geskik vir 'n vlugtelingkamp? Tik almal.",
         "options": {
           "a": "mieliemeel",
           "b": "droë bone",
@@ -2295,7 +2295,7 @@
         "options": {
           "a": "Mense het voedingstowwe nodig om gesond te bly.",
           "b": "Smaak is al wat in 'n noodgeval saak maak.",
-          "c": "Voedsame kos hoef nooit gekook te word nie."
+          "c": "Voedsame voedsel hoef nooit gekook te word nie."
         },
         "hint": "Mense moet gesond bly.",
         "why": "Mense in 'n kamp het energie en voedingstowwe nodig om gesond te bly, veral kinders en siek mense."
@@ -2320,13 +2320,13 @@
         "why": "The design brief gives specifications of the types and quantities of food needed."
       },
       "af": {
-        "prompt": "'n Ontwerpopdrag vir kos vir 100 vlugtelinge moet sê ...",
+        "prompt": "'n Ontwerpopdrag vir voedsel vir 100 vlugtelinge moet sê ...",
         "options": {
-          "a": "die tipes en hoeveelhede kos wat nodig is",
+          "a": "die tipes en hoeveelhede voedsel wat nodig is",
           "b": "net die kok se gunstelingkos"
         },
         "hint": "Tipes en hoeveelhede.",
-        "why": "Die ontwerpopdrag gee spesifikasies van die tipes en hoeveelhede kos wat nodig is."
+        "why": "Die ontwerpopdrag gee spesifikasies van die tipes en hoeveelhede voedsel wat nodig is."
       },
       "answer": "a",
       "mixUps": {

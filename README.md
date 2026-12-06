@@ -584,5 +584,12 @@ that is already in the database.
     2-4 (183 questions, drafts; every Grade 6 NST objective now has questions) - **done**.
     26b, Grade 4 Terms 1-4 (180 questions, drafts; one objective classroom only) - **done**.
     26c, Grade 5 Terms 1-4 (222 questions, drafts) - **done**. 26d, Grade 7 Natural Sciences Terms 1-4 (387 questions, drafts; human reproduction left for the classroom) - **done**. 26e, Grade 7 Technology Terms 1-4 (96 questions, drafts) - **done**. Stage 26 complete.
+27. Afrikaans from the official Afrikaans CAPS (KABV). 27a, official Afrikaans topic and
+    objective names for every non-language subject, copied word for word from the KABV with its
+    page (`scripts/curriculum/afrikaans-names/`, `npm run curriculum:build-af`); where the plan
+    rewords CAPS or the KABV has no matching line, the app shows the English - **done**. 27b,
+    a KABV word list (`data/questions/kabv-word-list.json`) and the science and technology
+    questions corrected to use it; draft questions can have their wording corrected by an
+    import - **done**. 27c, language subjects practised in their own language only - **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

@@ -1,299 +1,299 @@
 {
- "key": "grade7_ssg",
- "title": "Grade 7 Social Sciences (Geography)",
- "source": {
-  "language": "af",
-  "curriculumVersion": "2026 ATP",
-  "documentName": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Sosiale Wetenskappe, Senior fase, Graad 7-9",
-  "documentVersion": "KABV 2011",
-  "documentYear": 2011,
-  "documentFile": "docs/sources/KABV_SF_Sosiale_Wetenskappe_Gr7-9_2011.pdf",
-  "documentUrl": "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSSenior.aspx (Nonlanguages in Afrikaans: Sosiale Wetenskappe)"
- },
- "subject": {
-  "code": "SSG",
-  "en": "Social Sciences (Geography)",
-  "af": "Sosiale Wetenskappe (Geografie)",
-  "page": "cover"
- },
- "topics": [
-  {
-   "code": "SSG-G7-T1-01",
-   "en": "Map skills",
-   "af": "Kaartvaardighede",
-   "page": "22",
-   "note": "The KABV prints a focus in brackets on the next line; the ATP leaves the focus out, so only the main heading is given."
+  "key": "grade7_ssg",
+  "title": "Grade 7 Social Sciences (Geography)",
+  "source": {
+    "language": "af",
+    "curriculumVersion": "2026 ATP",
+    "documentName": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Sosiale Wetenskappe, Senior fase, Graad 7-9",
+    "documentVersion": "KABV 2011",
+    "documentYear": 2011,
+    "documentFile": "docs/sources/KABV_SF_Sosiale_Wetenskappe_Gr7-9_2011.pdf",
+    "documentUrl": "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSSenior.aspx (Nonlanguages in Afrikaans: Sosiale Wetenskappe)"
   },
-  {
-   "code": "SSG-G7-T1-02",
-   "en": "Revision and consolidation",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  "subject": {
+    "code": "SSG",
+    "en": "Social Sciences (Geography)",
+    "af": "Sosiale Wetenskappe (Geografie)",
+    "page": "cover"
   },
-  {
-   "code": "SSG-G7-T1-03",
-   "en": "SBA (FORMAL ASSESSMENT)",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSG-G7-T2-01",
-   "en": "Volcanoes, earthquakes and floods",
-   "af": "Vulkane , aardbewings, en oorstromings",
-   "page": "23",
-   "note": "Copied as printed in the KABV, including the space before the comma (the English CAPS prints it the same way)."
-  },
-  {
-   "code": "SSG-G7-T2-02",
-   "en": "Revision and assessment",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSG-G7-T2-03",
-   "en": "SBA (FORMAL ASSESSMENT)",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSG-G7-T3-01",
-   "en": "Population growth and change",
-   "af": "Bevolkingsgroei en -verandering",
-   "page": "24",
-   "note": "The KABV prints a focus in brackets on the next line; the ATP leaves the focus out, so only the main heading is given."
-  },
-  {
-   "code": "SSG-G7-T3-02",
-   "en": "Revision and consolidation",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSG-G7-T3-03",
-   "en": "SBA (FORMAL ASSESSMENT)",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSG-G7-T4-01",
-   "en": "Natural resources and conservation in South Africa",
-   "af": "Natuurlike hulpbronne en bewaring in Suid-Afrika",
-   "page": "25",
-   "note": "The KABV prints a footnote mark (*) after the heading; it is left out."
-  },
-  {
-   "code": "SSG-G7-T4-02",
-   "en": "Revision and consolidation",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSG-G7-T4-03",
-   "en": "SBA (FORMAL ASSESSMENT)",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  }
- ],
- "objectives": [
-  {
-   "code": "SSG-G7-T1-01-01",
-   "en": "Orientation of learners for Grade 7: Welcome learners to Grade 6 Geography/Social Sciences as a subject\nExplain the programme of assessment (formal and informal)\nRevise concepts from the Intermediate Phase – Grade 5: Eight points of the compass\nGrade 6: Latitude and longitude (degrees)",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T1-01-02",
-   "en": "Current events\nPlaces in the news on a world map (ongoing throughout the year)\nLatitude and longitude of places in the news (review location in degrees)\nSketching maps and explaining routes\nDetermining and showing compass directions on a local sketch map",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T1-01-03",
-   "en": "Local maps and street maps\nUsing an index and grid to locate places in a street guide (use a local map showing places of interest in the local area, where possible)\nStreet maps or Google Maps",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T1-01-04",
-   "en": "Sketching maps to show the route from one place to another\nExplaining a route verbally (include estimating distances)",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T1-01-05",
-   "en": "Drawing a sketch of a map or maps of own area:***.\n– Include symbols, key and scale\n– Record own observations of land use and kinds of vegetation\n– Show eight cardinal compass directions",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T1-01-06",
-   "en": "Line scales and word scales (review from Grade 6)\nDifferent scales for different maps: Small and large-scale maps (review from Grade 6)",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T1-01-07",
-   "en": "Calculating distances on maps (direct routes):\n– Use the scale to estimate distances on a given map\n– Check estimates with accurate measurement",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T1-01-08",
-   "en": "Calculating distances on maps (indirect routes):\n– Use the scale to estimate distances on a given map\n– Check estimates with accurate measurement",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T1-01-09",
-   "en": "Measuring indirect distances on a street map (string and a line scale)\nCalculating distances on maps (direct and indirect routes):\n– Use the scale to estimate distances on a given map\n– Check estimates with accurate measurement",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T2-01-01",
-   "en": "Core, mantle, crust\nHow the crust moves: Introduction to tectonic plates and plate movements",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T2-01-02",
-   "en": "Location of volcanoes around the world (map)\nWhy volcanoes occur",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T2-01-03",
-   "en": "Location of earthquakes around the world (map)\nCauses of earthquakes: Link back to plate movements",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T2-01-04",
-   "en": "Effects of earthquakes, including injury and loss of life, disease, displacement of people, damage to infrastructure, fires and tsunamis",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T2-01-05",
-   "en": "Reducing the impact: Preparing for and responding to earthquakes",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T2-01-06",
-   "en": "Causes of floods: Unusually heavy rain, environmental factors (such as farming, settlement, fires and loss of vegetation) and earthquakes (tsunamis)",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T2-01-07",
-   "en": "Effects of floods, including injury and loss of life; disease; displacement of people; soil erosion; damage to fields, buildings and infrastructure",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T2-01-08",
-   "en": "Reducing the impact: Preparing for and responding to floods\nCase study of a selected flood",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T3-01-01",
-   "en": "Birth rates, death rates and population growth rates",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T3-01-02",
-   "en": "Infant mortality rates Life expectancy",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T3-01-03",
-   "en": "Pattern of world population growth from 1 AD to present day (interpreting a line graph)",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T3-01-04",
-   "en": "Widespread illnesses such as HIV and AIDS, tuberculosis, malaria and diarrhoea",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T3-01-05",
-   "en": "Pandemics of the past: Spanish flu\nCompare the Spanish flu pandemic to the COVID-19 pandemic\nNOTE: COVID-19 is not examinable)",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T3-01-06",
-   "en": "Economic status Conflict and wars",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T3-01-07",
-   "en": "Scientific developments, such as increased understanding and control of disease and infection; improved sanitation; canned food and refrigeration",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T3-01-08",
-   "en": "Improved healthcare",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T4-01-01",
-   "en": "Natural resources on earth, including water, air and soil\nUse and abuse of selected examples",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T4-01-02",
-   "en": "Concept of conservation, including reasons for conservation",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T4-01-03",
-   "en": "Conservation areas (including marine reserves):\n– Purpose and location\n– Case study of a selected area",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T4-01-04",
-   "en": "Community conservation projects – examples\nEco-tourism – examples",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T4-01-05",
-   "en": "Who uses South Africa’s water (pie chart of water users)",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T4-01-06",
-   "en": "Availability of water and requirement in South Africa",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSG-G7-T4-01-07",
-   "en": "River health and the care of catchment areas",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  }
- ]
+  "topics": [
+    {
+      "code": "SSG-G7-T1-01",
+      "en": "Map skills",
+      "af": "Kaartvaardighede",
+      "page": "22",
+      "note": "The KABV prints a focus in brackets on the next line; the ATP leaves the focus out, so only the main heading is given."
+    },
+    {
+      "code": "SSG-G7-T1-02",
+      "en": "Revision and consolidation",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSG-G7-T1-03",
+      "en": "SBA (FORMAL ASSESSMENT)",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSG-G7-T2-01",
+      "en": "Volcanoes, earthquakes and floods",
+      "af": "Vulkane , aardbewings, en oorstromings",
+      "page": "23",
+      "note": "Copied as printed in the KABV, including the space before the comma (the English CAPS prints it the same way)."
+    },
+    {
+      "code": "SSG-G7-T2-02",
+      "en": "Revision and assessment",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSG-G7-T2-03",
+      "en": "SBA (FORMAL ASSESSMENT)",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSG-G7-T3-01",
+      "en": "Population growth and change",
+      "af": "Bevolkingsgroei en -verandering",
+      "page": "24",
+      "note": "The KABV prints a focus in brackets on the next line; the ATP leaves the focus out, so only the main heading is given."
+    },
+    {
+      "code": "SSG-G7-T3-02",
+      "en": "Revision and consolidation",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSG-G7-T3-03",
+      "en": "SBA (FORMAL ASSESSMENT)",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSG-G7-T4-01",
+      "en": "Natural resources and conservation in South Africa",
+      "af": "Natuurlike hulpbronne en bewaring in Suid-Afrika",
+      "page": "25",
+      "note": "The KABV prints a footnote mark (*) after the heading; it is left out."
+    },
+    {
+      "code": "SSG-G7-T4-02",
+      "en": "Revision and consolidation",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSG-G7-T4-03",
+      "en": "SBA (FORMAL ASSESSMENT)",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    }
+  ],
+  "objectives": [
+    {
+      "code": "SSG-G7-T1-01-01",
+      "en": "Orientation of learners for Grade 7: Welcome learners to Grade 6 Geography/Social Sciences as a subject\nExplain the programme of assessment (formal and informal)\nRevise concepts from the Intermediate Phase – Grade 5: Eight points of the compass\nGrade 6: Latitude and longitude (degrees)",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T1-01-02",
+      "en": "Current events\nPlaces in the news on a world map (ongoing throughout the year)\nLatitude and longitude of places in the news (review location in degrees)\nSketching maps and explaining routes\nDetermining and showing compass directions on a local sketch map",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T1-01-03",
+      "en": "Local maps and street maps\nUsing an index and grid to locate places in a street guide (use a local map showing places of interest in the local area, where possible)\nStreet maps or Google Maps",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T1-01-04",
+      "en": "Sketching maps to show the route from one place to another\nExplaining a route verbally (include estimating distances)",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T1-01-05",
+      "en": "Drawing a sketch of a map or maps of own area:***.\n– Include symbols, key and scale\n– Record own observations of land use and kinds of vegetation\n– Show eight cardinal compass directions",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T1-01-06",
+      "en": "Line scales and word scales (review from Grade 6)\nDifferent scales for different maps: Small and large-scale maps (review from Grade 6)",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T1-01-07",
+      "en": "Calculating distances on maps (direct routes):\n– Use the scale to estimate distances on a given map\n– Check estimates with accurate measurement",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T1-01-08",
+      "en": "Calculating distances on maps (indirect routes):\n– Use the scale to estimate distances on a given map\n– Check estimates with accurate measurement",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T1-01-09",
+      "en": "Measuring indirect distances on a street map (string and a line scale)\nCalculating distances on maps (direct and indirect routes):\n– Use the scale to estimate distances on a given map\n– Check estimates with accurate measurement",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T2-01-01",
+      "en": "Core, mantle, crust\nHow the crust moves: Introduction to tectonic plates and plate movements",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T2-01-02",
+      "en": "Location of volcanoes around the world (map)\nWhy volcanoes occur",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T2-01-03",
+      "en": "Location of earthquakes around the world (map)\nCauses of earthquakes: Link back to plate movements",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T2-01-04",
+      "en": "Effects of earthquakes, including injury and loss of life, disease, displacement of people, damage to infrastructure, fires and tsunamis",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T2-01-05",
+      "en": "Reducing the impact: Preparing for and responding to earthquakes",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T2-01-06",
+      "en": "Causes of floods: Unusually heavy rain, environmental factors (such as farming, settlement, fires and loss of vegetation) and earthquakes (tsunamis)",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T2-01-07",
+      "en": "Effects of floods, including injury and loss of life; disease; displacement of people; soil erosion; damage to fields, buildings and infrastructure",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T2-01-08",
+      "en": "Reducing the impact: Preparing for and responding to floods\nCase study of a selected flood",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T3-01-01",
+      "en": "Birth rates, death rates and population growth rates",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T3-01-02",
+      "en": "Infant mortality rates Life expectancy",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T3-01-03",
+      "en": "Pattern of world population growth from 1 AD to present day (interpreting a line graph)",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T3-01-04",
+      "en": "Widespread illnesses such as HIV and AIDS, tuberculosis, malaria and diarrhoea",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T3-01-05",
+      "en": "Pandemics of the past: Spanish flu\nCompare the Spanish flu pandemic to the COVID-19 pandemic\nNOTE: COVID-19 is not examinable)",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T3-01-06",
+      "en": "Economic status Conflict and wars",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T3-01-07",
+      "en": "Scientific developments, such as increased understanding and control of disease and infection; improved sanitation; canned food and refrigeration",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T3-01-08",
+      "en": "Improved healthcare",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T4-01-01",
+      "en": "Natural resources on earth, including water, air and soil\nUse and abuse of selected examples",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T4-01-02",
+      "en": "Concept of conservation, including reasons for conservation",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T4-01-03",
+      "en": "Conservation areas (including marine reserves):\n– Purpose and location\n– Case study of a selected area",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T4-01-04",
+      "en": "Community conservation projects – examples\nEco-tourism – examples",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T4-01-05",
+      "en": "Who uses South Africa’s water (pie chart of water users)",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T4-01-06",
+      "en": "Availability of water and requirement in South Africa",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSG-G7-T4-01-07",
+      "en": "River health and the care of catchment areas",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    }
+  ]
 }

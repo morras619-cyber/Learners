@@ -12,12 +12,12 @@ Note: Grade 5 Natural Sciences and Technology, Terms 1-4: 3 questions per object
 
 ### NST-G5-T1-01-01-Q1: True or false
 
-|                       | English                                                                                    | Afrikaans                                                                               |
-| --------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
-| Question              | South Africa has a wide variety of indigenous plants and animals.                          | Suid-Afrika het 'n groot verskeidenheid inheemse plante en diere.                       |
-| Answer                | True                                                                                       | Waar                                                                                    |
-| Hint                  | Think of fynbos, baobabs, springbok and penguins.                                          | Dink aan fynbos, kremetartbome, springbokke en pikkewyne.                               |
-| Why (after answering) | True: South Africa has a wide variety of indigenous plants and animals and their habitats. | Waar: Suid-Afrika het 'n groot verskeidenheid inheemse plante en diere en hul habitats. |
+|                       | English                                                                                    | Afrikaans                                                                                |
+| --------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| Question              | South Africa has a wide variety of indigenous plants and animals.                          | Suid-Afrika het 'n groot verskeidenheid inheemse plante en diere.                        |
+| Answer                | True                                                                                       | Waar                                                                                     |
+| Hint                  | Think of fynbos, baobabs, springbok and penguins.                                          | Dink aan fynbos, kremetartbome, springbokke en pikkewyne.                                |
+| Why (after answering) | True: South Africa has a wide variety of indigenous plants and animals and their habitats. | Waar: Suid-Afrika het 'n groot verskeidenheid inheemse plante en diere en hul habitatte. |
 
 ### NST-G5-T1-01-01-Q2: Choose one
 
@@ -43,7 +43,7 @@ Note: Grade 5 Natural Sciences and Technology, Terms 1-4: 3 questions per object
 | Partner 2             | dry grassland                                                                                                                       | droë grasveld                                                                                                       |
 | Partner 3             | the coast                                                                                                                           | die kus                                                                                                             |
 | Answer                | fynbos – mountain slopes in the Western Cape; springbok – dry grassland; African penguin – the coast                                | fynbos – berghange in die Wes-Kaap; springbok – droë grasveld; brilpikkewyn – die kus                               |
-| Hint                  | Where could each find food and shelter?                                                                                             | Waar kan elkeen kos en skuiling kry?                                                                                |
+| Hint                  | Where could each find food and shelter?                                                                                             | Waar kan elkeen voedsel en skuiling kry?                                                                            |
 | Why (after answering) | Fynbos grows on mountain slopes in the Western Cape, a springbok lives in dry grassland, and an African penguin lives at the coast. | Fynbos groei op berghange in die Wes-Kaap, 'n springbok leef in droë grasveld, en 'n brilpikkewyn leef aan die kus. |
 
 ## NST-G5-T1-01-02
@@ -60,46 +60,46 @@ Note: Grade 5 Natural Sciences and Technology, Terms 1-4: 3 questions per object
 
 ### NST-G5-T1-01-02-Q2: Choose all that apply
 
-|                       | English                                                                                                                              | Afrikaans                                                                                                                                |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Question              | How do animals depend on plants? Tap all of them.                                                                                    | Hoe is diere van plante afhanklik? Tik almal.                                                                                            |
-| Option a ✔            | for food                                                                                                                             | vir kos                                                                                                                                  |
-| Option b ✔            | for shelter                                                                                                                          | vir skuiling                                                                                                                             |
-| Option c ✔            | for oxygen                                                                                                                           | vir suurstof                                                                                                                             |
-| Option d              | for their bones                                                                                                                      | vir hul bene                                                                                                                             |
-| Answer                | for food, for shelter, for oxygen                                                                                                    | vir kos, vir skuiling, vir suurstof                                                                                                      |
-| Hint                  | Food, shelter and air.                                                                                                               | Kos, skuiling en lug.                                                                                                                    |
-| Why (after answering) | Animals use plants for food, for shelter (like nests in trees) and for the oxygen plants give off. Plants do not give animals bones. | Diere gebruik plante vir kos, vir skuiling (soos neste in bome) en vir die suurstof wat plante afgee. Plante gee nie bene vir diere nie. |
+|                       | English                                                                                                                              | Afrikaans                                                                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question              | How do animals depend on plants? Tap all of them.                                                                                    | Hoe is diere van plante afhanklik? Tik almal.                                                                                                |
+| Option a ✔            | for food                                                                                                                             | vir voedsel                                                                                                                                  |
+| Option b ✔            | for shelter                                                                                                                          | vir skuiling                                                                                                                                 |
+| Option c ✔            | for oxygen                                                                                                                           | vir suurstof                                                                                                                                 |
+| Option d              | for their bones                                                                                                                      | vir hul bene                                                                                                                                 |
+| Answer                | for food, for shelter, for oxygen                                                                                                    | vir voedsel, vir skuiling, vir suurstof                                                                                                      |
+| Hint                  | Food, shelter and air.                                                                                                               | Voedsel, skuiling en lug.                                                                                                                    |
+| Why (after answering) | Animals use plants for food, for shelter (like nests in trees) and for the oxygen plants give off. Plants do not give animals bones. | Diere gebruik plante vir voedsel, vir skuiling (soos neste in bome) en vir die suurstof wat plante afgee. Plante gee nie bene vir diere nie. |
 
 ### NST-G5-T1-01-02-Q3: Best explanation
 
-|                                           | English                                                                                              | Afrikaans                                                                                                           |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Question                                  | All the trees in a forest are cut down. Why do many birds leave?                                     | Al die bome in 'n woud word afgekap. Hoekom trek baie voëls weg?                                                    |
-| Option a ✔                                | They depended on the trees for food and nests.                                                       | Hulle was van die bome afhanklik vir kos en neste.                                                                  |
-| Option b                                  | Birds do not need plants, so they left for no reason.                                                | Voëls het nie plante nodig nie, so hulle het sonder rede weggetrek.                                                 |
-| Option c                                  | The trees were eating the birds' food.                                                               | Die bome het die voëls se kos geëet.                                                                                |
-| Answer                                    | They depended on the trees for food and nests.                                                       | Hulle was van die bome afhanklik vir kos en neste.                                                                  |
-| Hint                                      | What did the trees give the birds?                                                                   | Wat het die bome vir die voëls gegee?                                                                               |
-| Why (after answering)                     | The birds depended on the trees for food and places to nest, so without them they cannot live there. | Die voëls was van die bome afhanklik vir kos en plekke om nes te maak, so sonder hulle kan hulle nie daar leef nie. |
-| Mix-up if b: ANIMALS_DONT_NEED_EACH_OTHER | Thinks plants and animals in a habitat do not depend on each other.                                  | Dink plante en diere in 'n habitat is nie van mekaar afhanklik nie.                                                 |
-| Mix-up if c: ANIMALS_DONT_NEED_EACH_OTHER | Thinks plants and animals in a habitat do not depend on each other.                                  | Dink plante en diere in 'n habitat is nie van mekaar afhanklik nie.                                                 |
+|                                           | English                                                                                              | Afrikaans                                                                                                               |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Question                                  | All the trees in a forest are cut down. Why do many birds leave?                                     | Al die bome in 'n woud word afgekap. Hoekom trek baie voëls weg?                                                        |
+| Option a ✔                                | They depended on the trees for food and nests.                                                       | Hulle was van die bome afhanklik vir voedsel en neste.                                                                  |
+| Option b                                  | Birds do not need plants, so they left for no reason.                                                | Voëls het nie plante nodig nie, so hulle het sonder rede weggetrek.                                                     |
+| Option c                                  | The trees were eating the birds' food.                                                               | Die bome het die voëls se voedsel geëet.                                                                                |
+| Answer                                    | They depended on the trees for food and nests.                                                       | Hulle was van die bome afhanklik vir voedsel en neste.                                                                  |
+| Hint                                      | What did the trees give the birds?                                                                   | Wat het die bome vir die voëls gegee?                                                                                   |
+| Why (after answering)                     | The birds depended on the trees for food and places to nest, so without them they cannot live there. | Die voëls was van die bome afhanklik vir voedsel en plekke om nes te maak, so sonder hulle kan hulle nie daar leef nie. |
+| Mix-up if b: ANIMALS_DONT_NEED_EACH_OTHER | Thinks plants and animals in a habitat do not depend on each other.                                  | Dink plante en diere in 'n habitat is nie van mekaar afhanklik nie.                                                     |
+| Mix-up if c: ANIMALS_DONT_NEED_EACH_OTHER | Thinks plants and animals in a habitat do not depend on each other.                                  | Dink plante en diere in 'n habitat is nie van mekaar afhanklik nie.                                                     |
 
 ## NST-G5-T1-01-03
 
 ### NST-G5-T1-01-03-Q1: Choose all that apply
 
-|                       | English                                                                                  | Afrikaans                                                                                         |
-| --------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Question              | Which resources in a habitat do plants and animals depend on? Tap all of them.           | Van watter hulpbronne in 'n habitat is plante en diere afhanklik? Tik almal.                      |
-| Option a ✔            | air                                                                                      | lug                                                                                               |
-| Option b ✔            | water                                                                                    | water                                                                                             |
-| Option c ✔            | soil                                                                                     | grond                                                                                             |
-| Option d ✔            | places to hide                                                                           | plekke om weg te kruip                                                                            |
-| Option e              | money                                                                                    | geld                                                                                              |
-| Answer                | air, water, soil, places to hide                                                         | lug, water, grond, plekke om weg te kruip                                                         |
-| Hint                  | Five were named.                                                                         | Vyf is genoem.                                                                                    |
-| Why (after answering) | Plants and animals depend on air, water, soil, food and places to hide in their habitat. | Plante en diere is afhanklik van lug, water, grond, kos en plekke om weg te kruip in hul habitat. |
+|                       | English                                                                                  | Afrikaans                                                                                             |
+| --------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Question              | Which resources in a habitat do plants and animals depend on? Tap all of them.           | Van watter hulpbronne in 'n habitat is plante en diere afhanklik? Tik almal.                          |
+| Option a ✔            | air                                                                                      | lug                                                                                                   |
+| Option b ✔            | water                                                                                    | water                                                                                                 |
+| Option c ✔            | soil                                                                                     | grond                                                                                                 |
+| Option d ✔            | places to hide                                                                           | plekke om weg te kruip                                                                                |
+| Option e              | money                                                                                    | geld                                                                                                  |
+| Answer                | air, water, soil, places to hide                                                         | lug, water, grond, plekke om weg te kruip                                                             |
+| Hint                  | Five were named.                                                                         | Vyf is genoem.                                                                                        |
+| Why (after answering) | Plants and animals depend on air, water, soil, food and places to hide in their habitat. | Plante en diere is afhanklik van lug, water, grond, voedsel en plekke om weg te kruip in hul habitat. |
 
 ### NST-G5-T1-01-03-Q2: Choose one
 
@@ -314,16 +314,16 @@ The gap is shown as `___`.
 
 ### NST-G5-T1-02-03-Q3: Choose all that apply
 
-|                       | English                                                                                             | Afrikaans                                                                                             |
-| --------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Question              | What does a skeleton do for an animal? Tap all of them.                                             | Wat doen 'n geraamte vir 'n dier? Tik almal.                                                          |
-| Option a ✔            | supports the body                                                                                   | ondersteun die liggaam                                                                                |
-| Option b ✔            | protects the organs                                                                                 | beskerm die organe                                                                                    |
-| Option c ✔            | helps the animal move                                                                               | help die dier beweeg                                                                                  |
-| Option d              | digests food                                                                                        | verteer kos                                                                                           |
-| Answer                | supports the body, protects the organs, helps the animal move                                       | ondersteun die liggaam, beskerm die organe, help die dier beweeg                                      |
-| Hint                  | Three jobs.                                                                                         | Drie take.                                                                                            |
-| Why (after answering) | A skeleton supports the body, protects the organs and helps with movement. It does not digest food. | 'n Geraamte ondersteun die liggaam, beskerm die organe en help met beweging. Dit verteer nie kos nie. |
+|                       | English                                                                                             | Afrikaans                                                                                                 |
+| --------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Question              | What does a skeleton do for an animal? Tap all of them.                                             | Wat doen 'n geraamte vir 'n dier? Tik almal.                                                              |
+| Option a ✔            | supports the body                                                                                   | ondersteun die liggaam                                                                                    |
+| Option b ✔            | protects the organs                                                                                 | beskerm die organe                                                                                        |
+| Option c ✔            | helps the animal move                                                                               | help die dier beweeg                                                                                      |
+| Option d              | digests food                                                                                        | verteer voedsel                                                                                           |
+| Answer                | supports the body, protects the organs, helps the animal move                                       | ondersteun die liggaam, beskerm die organe, help die dier beweeg                                          |
+| Hint                  | Three jobs.                                                                                         | Drie take.                                                                                                |
+| Why (after answering) | A skeleton supports the body, protects the organs and helps with movement. It does not digest food. | 'n Geraamte ondersteun die liggaam, beskerm die organe en help met beweging. Dit verteer nie voedsel nie. |
 
 ## NST-G5-T1-02-04
 
@@ -391,15 +391,15 @@ The gap is shown as `___`.
 
 ### NST-G5-T1-02-05-Q3: Choose one
 
-|                       | English                                                                                      | Afrikaans                                                                                            |
-| --------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Question              | If your elbow could not bend, what could you not do?                                         | As jou elmboog nie kon buig nie, wat sou jy nie kon doen nie?                                        |
-| Option a ✔            | bring food to your mouth                                                                     | kos na jou mond bring                                                                                |
-| Option b              | hear a sound                                                                                 | 'n klank hoor                                                                                        |
-| Option c              | see colours                                                                                  | kleure sien                                                                                          |
-| Answer                | bring food to your mouth                                                                     | kos na jou mond bring                                                                                |
-| Hint                  | The elbow is a joint in your arm.                                                            | Die elmboog is 'n gewrig in jou arm.                                                                 |
-| Why (after answering) | Joints let the body move. Without the elbow bending, you could not bring food to your mouth. | Gewrigte laat die liggaam beweeg. As die elmboog nie buig nie, kan jy nie kos na jou mond bring nie. |
+|                       | English                                                                                      | Afrikaans                                                                                                |
+| --------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Question              | If your elbow could not bend, what could you not do?                                         | As jou elmboog nie kon buig nie, wat sou jy nie kon doen nie?                                            |
+| Option a ✔            | bring food to your mouth                                                                     | voedsel na jou mond bring                                                                                |
+| Option b              | hear a sound                                                                                 | 'n klank hoor                                                                                            |
+| Option c              | see colours                                                                                  | kleure sien                                                                                              |
+| Answer                | bring food to your mouth                                                                     | voedsel na jou mond bring                                                                                |
+| Hint                  | The elbow is a joint in your arm.                                                            | Die elmboog is 'n gewrig in jou arm.                                                                     |
+| Why (after answering) | Joints let the body move. Without the elbow bending, you could not bring food to your mouth. | Gewrigte laat die liggaam beweeg. As die elmboog nie buig nie, kan jy nie voedsel na jou mond bring nie. |
 
 ## NST-G5-T1-03-01
 
@@ -480,75 +480,75 @@ The gap is shown as `___`.
 
 ### NST-G5-T1-04-01-Q1: Choose all that apply
 
-|                       | English                                                                                    | Afrikaans                                                                                      |
-| --------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| Question              | What do green plants use to make their own food? Tap all of them.                          | Wat gebruik groen plante om hul eie kos te maak? Tik almal.                                    |
-| Option a ✔            | water                                                                                      | water                                                                                          |
-| Option b ✔            | carbon dioxide from the air                                                                | koolstofdioksied uit die lug                                                                   |
-| Option c ✔            | energy from sunlight                                                                       | energie van sonlig                                                                             |
-| Option d              | meat                                                                                       | vleis                                                                                          |
-| Answer                | water, carbon dioxide from the air, energy from sunlight                                   | water, koolstofdioksied uit die lug, energie van sonlig                                        |
-| Hint                  | Something from the soil, something from the air, and energy.                               | Iets uit die grond, iets uit die lug, en energie.                                              |
-| Why (after answering) | Green plants use water, carbon dioxide from the air and energy from sunlight to make food. | Groen plante gebruik water, koolstofdioksied uit die lug en energie van sonlig om kos te maak. |
+|                       | English                                                                                    | Afrikaans                                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| Question              | What do green plants use to make their own food? Tap all of them.                          | Wat gebruik groen plante om hul eie voedsel te maak? Tik almal.                                    |
+| Option a ✔            | water                                                                                      | water                                                                                              |
+| Option b ✔            | carbon dioxide from the air                                                                | koolstofdioksied uit die lug                                                                       |
+| Option c ✔            | energy from sunlight                                                                       | energie van sonlig                                                                                 |
+| Option d              | meat                                                                                       | vleis                                                                                              |
+| Answer                | water, carbon dioxide from the air, energy from sunlight                                   | water, koolstofdioksied uit die lug, energie van sonlig                                            |
+| Hint                  | Something from the soil, something from the air, and energy.                               | Iets uit die grond, iets uit die lug, en energie.                                                  |
+| Why (after answering) | Green plants use water, carbon dioxide from the air and energy from sunlight to make food. | Groen plante gebruik water, koolstofdioksied uit die lug en energie van sonlig om voedsel te maak. |
 
 ### NST-G5-T1-04-01-Q2: True or false
 
 |                       | English                                                                        | Afrikaans                                                                          |
 | --------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| Question              | Plants take in oxygen and give out carbon dioxide when they make food.         | Plante neem suurstof in en gee koolstofdioksied af wanneer hulle kos maak.         |
+| Question              | Plants take in oxygen and give out carbon dioxide when they make food.         | Plante neem suurstof in en gee koolstofdioksied af wanneer hulle voedsel maak.     |
 | Answer                | False                                                                          | Onwaar                                                                             |
-| Hint                  | Which gas do plants take from the air to make food?                            | Watter gas neem plante uit die lug om kos te maak?                                 |
+| Hint                  | Which gas do plants take from the air to make food?                            | Watter gas neem plante uit die lug om voedsel te maak?                             |
 | Why (after answering) | False: plants use carbon dioxide from the air and release oxygen into the air. | Onwaar: plante gebruik koolstofdioksied uit die lug en gee suurstof in die lug af. |
 
 ### NST-G5-T1-04-01-Q3: Best explanation
 
-|                                   | English                                                                                                 | Afrikaans                                                                                      |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Question                          | Where does a green plant get its food?                                                                  | Waar kry 'n groen plant sy kos?                                                                |
-| Option a ✔                        | It makes its own food using sunlight, water and carbon dioxide.                                         | Dit maak sy eie kos met sonlig, water en koolstofdioksied.                                     |
-| Option b                          | It eats food out of the soil through its roots.                                                         | Dit eet kos uit die grond deur sy wortels.                                                     |
-| Option c                          | It catches small insects for food.                                                                      | Dit vang klein insekte as kos.                                                                 |
-| Answer                            | It makes its own food using sunlight, water and carbon dioxide.                                         | Dit maak sy eie kos met sonlig, water en koolstofdioksied.                                     |
-| Hint                              | Plants are different from animals.                                                                      | Plante verskil van diere.                                                                      |
-| Why (after answering)             | Green plants make their own food using water, carbon dioxide and energy from sunlight (photosynthesis). | Groen plante maak hul eie kos met water, koolstofdioksied en energie van sonlig (fotosintese). |
-| Mix-up if b: PLANTS_EAT_FROM_SOIL | Thinks plants get their food from the soil, rather than making it using sunlight.                       | Dink plante kry hul kos uit die grond, eerder as om dit met sonlig te maak.                    |
-| Mix-up if c: PLANTS_EAT_FROM_SOIL | Thinks plants get their food from the soil, rather than making it using sunlight.                       | Dink plante kry hul kos uit die grond, eerder as om dit met sonlig te maak.                    |
+|                                   | English                                                                                                 | Afrikaans                                                                                          |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Question                          | Where does a green plant get its food?                                                                  | Waar kry 'n groen plant sy voedsel?                                                                |
+| Option a ✔                        | It makes its own food using sunlight, water and carbon dioxide.                                         | Dit maak sy eie voedsel met sonlig, water en koolstofdioksied.                                     |
+| Option b                          | It eats food out of the soil through its roots.                                                         | Dit eet voedsel uit die grond deur sy wortels.                                                     |
+| Option c                          | It catches small insects for food.                                                                      | Dit vang klein insekte as voedsel.                                                                 |
+| Answer                            | It makes its own food using sunlight, water and carbon dioxide.                                         | Dit maak sy eie voedsel met sonlig, water en koolstofdioksied.                                     |
+| Hint                              | Plants are different from animals.                                                                      | Plante verskil van diere.                                                                          |
+| Why (after answering)             | Green plants make their own food using water, carbon dioxide and energy from sunlight (photosynthesis). | Groen plante maak hul eie voedsel met water, koolstofdioksied en energie van sonlig (fotosintese). |
+| Mix-up if b: PLANTS_EAT_FROM_SOIL | Thinks plants get their food from the soil, rather than making it using sunlight.                       | Dink plante kry hul voedsel uit die grond, eerder as om dit met sonlig te maak.                    |
+| Mix-up if c: PLANTS_EAT_FROM_SOIL | Thinks plants get their food from the soil, rather than making it using sunlight.                       | Dink plante kry hul voedsel uit die grond, eerder as om dit met sonlig te maak.                    |
 
 ## NST-G5-T1-04-02
 
 ### NST-G5-T1-04-02-Q1: Choose all that apply
 
-|                       | English                                                                       | Afrikaans                                                                                                       |
-| --------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Question              | Animals need food to carry out which life processes? Tap all of them.         | Vir watter lewensprosesse het diere kos nodig? Tik almal.                                                       |
-| Option a ✔            | moving                                                                        | beweeg                                                                                                          |
-| Option b ✔            | growing                                                                       | groei                                                                                                           |
-| Option c ✔            | breathing                                                                     | asemhaal                                                                                                        |
-| Option d              | making sunlight                                                               | sonlig maak                                                                                                     |
-| Answer                | moving, growing, breathing                                                    | beweeg, groei, asemhaal                                                                                         |
-| Hint                  | Moving, growing, breathing...                                                 | Beweeg, groei, asemhaal...                                                                                      |
-| Why (after answering) | Animals need food to move, feed, grow, sense, excrete, breathe and reproduce. | Diere het kos nodig om te beweeg, te voed, te groei, waar te neem, uit te skei, asem te haal en voort te plant. |
+|                       | English                                                                       | Afrikaans                                                                                                           |
+| --------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Question              | Animals need food to carry out which life processes? Tap all of them.         | Vir watter lewensprosesse het diere voedsel nodig? Tik almal.                                                       |
+| Option a ✔            | moving                                                                        | beweeg                                                                                                              |
+| Option b ✔            | growing                                                                       | groei                                                                                                               |
+| Option c ✔            | breathing                                                                     | asemhaal                                                                                                            |
+| Option d              | making sunlight                                                               | sonlig maak                                                                                                         |
+| Answer                | moving, growing, breathing                                                    | beweeg, groei, asemhaal                                                                                             |
+| Hint                  | Moving, growing, breathing...                                                 | Beweeg, groei, asemhaal...                                                                                          |
+| Why (after answering) | Animals need food to move, feed, grow, sense, excrete, breathe and reproduce. | Diere het voedsel nodig om te beweeg, te voed, te groei, waar te neem, uit te skei, asem te haal en voort te plant. |
 
 ### NST-G5-T1-04-02-Q2: True or false
 
-|                       | English                                                                             | Afrikaans                                                                                                             |
-| --------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Question              | Animals need food to carry out their life processes.                                | Diere het kos nodig om hul lewensprosesse uit te voer.                                                                |
-| Answer                | True                                                                                | Waar                                                                                                                  |
-| Hint                  | What happens to an animal with no food?                                             | Wat gebeur met 'n dier sonder kos?                                                                                    |
-| Why (after answering) | True: animals need food to move, feed, grow, sense, excrete, breathe and reproduce. | Waar: diere het kos nodig om te beweeg, te voed, te groei, waar te neem, uit te skei, asem te haal en voort te plant. |
+|                       | English                                                                             | Afrikaans                                                                                                                 |
+| --------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Question              | Animals need food to carry out their life processes.                                | Diere het voedsel nodig om hul lewensprosesse uit te voer.                                                                |
+| Answer                | True                                                                                | Waar                                                                                                                      |
+| Hint                  | What happens to an animal with no food?                                             | Wat gebeur met 'n dier sonder voedsel?                                                                                    |
+| Why (after answering) | True: animals need food to move, feed, grow, sense, excrete, breathe and reproduce. | Waar: diere het voedsel nodig om te beweeg, te voed, te groei, waar te neem, uit te skei, asem te haal en voort te plant. |
 
 ### NST-G5-T1-04-02-Q3: Choose one
 
-|                                   | English                                                                           | Afrikaans                                                                   |
-| --------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Question                          | Why does a young animal need food?                                                | Hoekom het 'n jong dier kos nodig?                                          |
-| Option a ✔                        | to grow                                                                           | om te groei                                                                 |
-| Option b                          | to make its own sunlight                                                          | om sy eie sonlig te maak                                                    |
-| Answer                            | to grow                                                                           | om te groei                                                                 |
-| Hint                              | Think of one life process.                                                        | Dink aan een lewensproses.                                                  |
-| Why (after answering)             | Animals need food to carry out life processes, such as growing.                   | Diere het kos nodig om lewensprosesse uit te voer, soos groei.              |
-| Mix-up if b: PLANTS_EAT_FROM_SOIL | Thinks plants get their food from the soil, rather than making it using sunlight. | Dink plante kry hul kos uit die grond, eerder as om dit met sonlig te maak. |
+|                                   | English                                                                           | Afrikaans                                                                       |
+| --------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Question                          | Why does a young animal need food?                                                | Hoekom het 'n jong dier voedsel nodig?                                          |
+| Option a ✔                        | to grow                                                                           | om te groei                                                                     |
+| Option b                          | to make its own sunlight                                                          | om sy eie sonlig te maak                                                        |
+| Answer                            | to grow                                                                           | om te groei                                                                     |
+| Hint                              | Think of one life process.                                                        | Dink aan een lewensproses.                                                      |
+| Why (after answering)             | Animals need food to carry out life processes, such as growing.                   | Diere het voedsel nodig om lewensprosesse uit te voer, soos groei.              |
+| Mix-up if b: PLANTS_EAT_FROM_SOIL | Thinks plants get their food from the soil, rather than making it using sunlight. | Dink plante kry hul voedsel uit die grond, eerder as om dit met sonlig te maak. |
 
 ## NST-G5-T1-04-03
 
@@ -581,12 +581,12 @@ The gap is shown as `___`.
 
 |                                          | English                                                                                                    | Afrikaans                                                                                                   |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Question                                 | Why do we say all animals depend on plants for food?                                                       | Hoekom sê ons alle diere is van plante afhanklik vir kos?                                                   |
+| Question                                 | Why do we say all animals depend on plants for food?                                                       | Hoekom sê ons alle diere is van plante afhanklik vir voedsel?                                               |
 | Option a ✔                               | Even meat-eaters eat animals that ate plants.                                                              | Selfs vleiseters eet diere wat plante geëet het.                                                            |
 | Option b                                 | All animals eat only plants.                                                                               | Alle diere eet net plante.                                                                                  |
 | Option c                                 | Carnivores do not need plants at all.                                                                      | Karnivore het glad nie plante nodig nie.                                                                    |
 | Answer                                   | Even meat-eaters eat animals that ate plants.                                                              | Selfs vleiseters eet diere wat plante geëet het.                                                            |
-| Hint                                     | Follow the food back to the start.                                                                         | Volg die kos terug na die begin.                                                                            |
+| Hint                                     | Follow the food back to the start.                                                                         | Volg die voedsel terug na die begin.                                                                        |
 | Why (after answering)                    | Herbivores eat plants, and carnivores eat animals that ate plants, so every food chain starts with plants. | Herbivore eet plante, en karnivore eet diere wat plante geëet het, so elke voedselketting begin met plante. |
 | Mix-up if b: CARNIVORES_DONT_NEED_PLANTS | Thinks meat-eaters do not depend on plants at all.                                                         | Dink vleiseters is glad nie van plante afhanklik nie.                                                       |
 | Mix-up if c: CARNIVORES_DONT_NEED_PLANTS | Thinks meat-eaters do not depend on plants at all.                                                         | Dink vleiseters is glad nie van plante afhanklik nie.                                                       |
@@ -650,8 +650,8 @@ The gap is shown as `___`.
 | Option b                          | a carnivore                                                                                          | 'n karnivoor                                                                                  |
 | Option c                          | a herbivore                                                                                          | 'n herbivoor                                                                                  |
 | Answer                            | a plant                                                                                              | 'n plant                                                                                      |
-| Hint                              | It makes food.                                                                                       | Dit maak kos.                                                                                 |
-| Why (after answering)             | A food chain starts with a plant, which produces food.                                               | 'n Voedselketting begin met 'n plant, wat kos produseer.                                      |
+| Hint                              | It makes food.                                                                                       | Dit maak voedsel.                                                                             |
+| Why (after answering)             | A food chain starts with a plant, which produces food.                                               | 'n Voedselketting begin met 'n plant, wat voedsel produseer.                                  |
 | Mix-up if b: FOOD_CHAIN_BACKWARDS | Puts a food chain the wrong way round: it starts with a plant and the arrows show where energy goes. | Sit 'n voedselketting andersom: dit begin met 'n plant en die pyle wys waarheen energie gaan. |
 | Mix-up if c: FOOD_CHAIN_BACKWARDS | Puts a food chain the wrong way round: it starts with a plant and the arrows show where energy goes. | Sit 'n voedselketting andersom: dit begin met 'n plant en die pyle wys waarheen energie gaan. |
 
@@ -697,10 +697,10 @@ The gap is shown as `___`.
 |                                   | English                                                                                              | Afrikaans                                                                                     |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | Question                          | In a food chain, what do the arrows show?                                                            | Wat wys die pyle in 'n voedselketting?                                                        |
-| Option a ✔                        | The way energy flows, from food to the eater.                                                        | Die rigting waarin energie vloei, van kos na die eter.                                        |
+| Option a ✔                        | The way energy flows, from food to the eater.                                                        | Die rigting waarin energie vloei, van voedsel na die eter.                                    |
 | Option b                          | Which animal is bigger than the one before it.                                                       | Watter dier groter is as die vorige een.                                                      |
 | Option c                          | Where each animal sleeps.                                                                            | Waar elke dier slaap.                                                                         |
-| Answer                            | The way energy flows, from food to the eater.                                                        | Die rigting waarin energie vloei, van kos na die eter.                                        |
+| Answer                            | The way energy flows, from food to the eater.                                                        | Die rigting waarin energie vloei, van voedsel na die eter.                                    |
 | Hint                              | Something moves along the chain.                                                                     | Iets beweeg langs die ketting.                                                                |
 | Why (after answering)             | The arrows show energy flowing from the plant to each animal that eats it.                           | Die pyle wys hoe energie van die plant na elke dier vloei wat dit eet.                        |
 | Mix-up if b: FOOD_CHAIN_BACKWARDS | Puts a food chain the wrong way round: it starts with a plant and the arrows show where energy goes. | Sit 'n voedselketting andersom: dit begin met 'n plant en die pyle wys waarheen energie gaan. |
@@ -876,7 +876,7 @@ The gap is shown as `___`.
 | Option c ✔            | protecting them from danger                                                                          | hulle teen gevaar beskerm                                                                                       |
 | Option d              | leaving them in the sun all day                                                                      | hulle die hele dag in die son los                                                                               |
 | Answer                | feeding them, keeping them warm, protecting them from danger                                         | hulle voed, hulle warm hou, hulle teen gevaar beskerm                                                           |
-| Hint                  | Food, warmth, safety.                                                                                | Kos, warmte, veiligheid.                                                                                        |
+| Hint                  | Food, warmth, safety.                                                                                | Voedsel, warmte, veiligheid.                                                                                    |
 | Why (after answering) | Feeding them, keeping them warm and protecting them from danger all help the young grow and develop. | Om hulle te voed, warm te hou en teen gevaar te beskerm, help alles die kleintjies om te groei en te ontwikkel. |
 
 ### NST-G5-T1-05-05-Q3: Best explanation
@@ -885,12 +885,12 @@ The gap is shown as `___`.
 | ----------------------------------- | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Question                            | Why does a mother bird feed her chicks in the nest?                                                            | Hoekom voer 'n moedervoël haar kuikens in die nes?                                                                |
 | Option a ✔                          | To help them grow and develop until they can feed themselves.                                                  | Om hulle te help groei en ontwikkel totdat hulle self kan eet.                                                    |
-| Option b                            | Because chicks make their own food from sunlight.                                                              | Omdat kuikens hul eie kos van sonlig maak.                                                                        |
+| Option b                            | Because chicks make their own food from sunlight.                                                              | Omdat kuikens hul eie voedsel van sonlig maak.                                                                    |
 | Option c                            | Because chicks never grow up.                                                                                  | Omdat kuikens nooit grootword nie.                                                                                |
 | Answer                              | To help them grow and develop until they can feed themselves.                                                  | Om hulle te help groei en ontwikkel totdat hulle self kan eet.                                                    |
-| Hint                                | Can the chicks find food yet?                                                                                  | Kan die kuikens al self kos kry?                                                                                  |
-| Why (after answering)               | The chicks cannot find food yet, so she feeds them to help them grow and develop.                              | Die kuikens kan nog nie self kos kry nie, so sy voer hulle om hulle te help groei en ontwikkel.                   |
-| Mix-up if b: PLANTS_EAT_FROM_SOIL   | Thinks plants get their food from the soil, rather than making it using sunlight.                              | Dink plante kry hul kos uit die grond, eerder as om dit met sonlig te maak.                                       |
+| Hint                                | Can the chicks find food yet?                                                                                  | Kan die kuikens al self voedsel kry?                                                                              |
+| Why (after answering)               | The chicks cannot find food yet, so she feeds them to help them grow and develop.                              | Die kuikens kan nog nie self voedsel kry nie, so sy voer hulle om hulle te help groei en ontwikkel.               |
+| Mix-up if b: PLANTS_EAT_FROM_SOIL   | Thinks plants get their food from the soil, rather than making it using sunlight.                              | Dink plante kry hul voedsel uit die grond, eerder as om dit met sonlig te maak.                                   |
 | Mix-up if c: MISSES_LIFE_CYCLE_IDEA | Does not yet see that a life cycle goes from one generation to the next, and that death can come at any stage. | Sien nog nie dat 'n lewensiklus van een generasie na die volgende gaan, en dat dood in enige stadium kan kom nie. |
 
 ## NST-G5-T2-01-01
@@ -906,29 +906,29 @@ The gap is shown as `___`.
 
 ### NST-G5-T2-01-01-Q2: Best explanation
 
-|                                             | English                                                                                           | Afrikaans                                                                                 |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Question                                    | Why are car bodies made of metal?                                                                 | Hoekom word motorbakke van metaal gemaak?                                                 |
-| Option a ✔                                  | Metals are strong and can be shaped.                                                              | Metale is sterk en kan gevorm word.                                                       |
-| Option b                                    | Metals break easily, so they are safe.                                                            | Metale breek maklik, so hulle is veilig.                                                  |
-| Option c                                    | Metals are dull, so cars do not shine.                                                            | Metale is dof, so motors blink nie.                                                       |
-| Answer                                      | Metals are strong and can be shaped.                                                              | Metale is sterk en kan gevorm word.                                                       |
-| Hint                                        | Think of the properties of metals.                                                                | Dink aan die eienskappe van metale.                                                       |
-| Why (after answering)                       | Metals are strong and hard and can be shaped, so they make a strong car body.                     | Metale is sterk en hard en kan gevorm word, so hulle maak 'n sterk motorbak.              |
-| Mix-up if b: MIXES_UP_METALS_AND_NON_METALS | Mixes up the properties of metals (shiny, strong, can bend) and solid non-metals (dull, brittle). | Verwar die eienskappe van metale (blink, sterk, kan buig) en vaste niemetale (dof, bros). |
-| Mix-up if c: MIXES_UP_METALS_AND_NON_METALS | Mixes up the properties of metals (shiny, strong, can bend) and solid non-metals (dull, brittle). | Verwar die eienskappe van metale (blink, sterk, kan buig) en vaste niemetale (dof, bros). |
+|                                             | English                                                                                           | Afrikaans                                                                                  |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Question                                    | Why are car bodies made of metal?                                                                 | Hoekom word motorbakke van metaal gemaak?                                                  |
+| Option a ✔                                  | Metals are strong and can be shaped.                                                              | Metale is sterk en kan gevorm word.                                                        |
+| Option b                                    | Metals break easily, so they are safe.                                                            | Metale breek maklik, so hulle is veilig.                                                   |
+| Option c                                    | Metals are dull, so cars do not shine.                                                            | Metale is dof, so motors blink nie.                                                        |
+| Answer                                      | Metals are strong and can be shaped.                                                              | Metale is sterk en kan gevorm word.                                                        |
+| Hint                                        | Think of the properties of metals.                                                                | Dink aan die eienskappe van metale.                                                        |
+| Why (after answering)                       | Metals are strong and hard and can be shaped, so they make a strong car body.                     | Metale is sterk en hard en kan gevorm word, so hulle maak 'n sterk motorbak.               |
+| Mix-up if b: MIXES_UP_METALS_AND_NON_METALS | Mixes up the properties of metals (shiny, strong, can bend) and solid non-metals (dull, brittle). | Verwar die eienskappe van metale (blink, sterk, kan buig) en vaste nie-metale (dof, bros). |
+| Mix-up if c: MIXES_UP_METALS_AND_NON_METALS | Mixes up the properties of metals (shiny, strong, can bend) and solid non-metals (dull, brittle). | Verwar die eienskappe van metale (blink, sterk, kan buig) en vaste nie-metale (dof, bros). |
 
 ### NST-G5-T2-01-01-Q3: Choose one
 
-|                                             | English                                                                                           | Afrikaans                                                                                 |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Question                                    | Why are cooking pots often made of metal?                                                         | Hoekom word kookpotte dikwels van metaal gemaak?                                          |
-| Option a ✔                                  | They are strong and conduct heat.                                                                 | Hulle is sterk en gelei hitte.                                                            |
-| Option b                                    | They are brittle and break easily.                                                                | Hulle is bros en breek maklik.                                                            |
-| Answer                                      | They are strong and conduct heat.                                                                 | Hulle is sterk en gelei hitte.                                                            |
-| Hint                                        | The stove's heat must reach the food.                                                             | Die stoof se hitte moet die kos bereik.                                                   |
-| Why (after answering)                       | Metals are used because of their properties: they are strong and conduct heat to the food.        | Metale word gebruik weens hul eienskappe: hulle is sterk en gelei hitte na die kos.       |
-| Mix-up if b: MIXES_UP_METALS_AND_NON_METALS | Mixes up the properties of metals (shiny, strong, can bend) and solid non-metals (dull, brittle). | Verwar die eienskappe van metale (blink, sterk, kan buig) en vaste niemetale (dof, bros). |
+|                                             | English                                                                                           | Afrikaans                                                                                  |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Question                                    | Why are cooking pots often made of metal?                                                         | Hoekom word kookpotte dikwels van metaal gemaak?                                           |
+| Option a ✔                                  | They are strong and conduct heat.                                                                 | Hulle is sterk en gelei hitte.                                                             |
+| Option b                                    | They are brittle and break easily.                                                                | Hulle is bros en breek maklik.                                                             |
+| Answer                                      | They are strong and conduct heat.                                                                 | Hulle is sterk en gelei hitte.                                                             |
+| Hint                                        | The stove's heat must reach the food.                                                             | Die stoof se hitte moet die voedsel bereik.                                                |
+| Why (after answering)                       | Metals are used because of their properties: they are strong and conduct heat to the food.        | Metale word gebruik weens hul eienskappe: hulle is sterk en gelei hitte na die voedsel.    |
+| Mix-up if b: MIXES_UP_METALS_AND_NON_METALS | Mixes up the properties of metals (shiny, strong, can bend) and solid non-metals (dull, brittle). | Verwar die eienskappe van metale (blink, sterk, kan buig) en vaste nie-metale (dof, bros). |
 
 ## NST-G5-T2-01-02
 
@@ -1007,30 +1007,30 @@ The gap is shown as `___`.
 
 ### NST-G5-T2-01-04-Q1: True or false
 
-|                       | English                                                                        | Afrikaans                                                                        |
-| --------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
-| Question              | Non-metals are used to make things because of their properties.                | Niemetale word gebruik om dinge te maak weens hul eienskappe.                    |
-| Answer                | True                                                                           | Waar                                                                             |
-| Hint                  | Think of a plastic handle on a pot.                                            | Dink aan 'n plastiekhandvatsel aan 'n pot.                                       |
-| Why (after answering) | True: non-metals are used to make things because they have certain properties. | Waar: niemetale word gebruik om dinge te maak omdat hulle sekere eienskappe het. |
+|                       | English                                                                        | Afrikaans                                                                         |
+| --------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| Question              | Non-metals are used to make things because of their properties.                | Nie-metale word gebruik om dinge te maak weens hul eienskappe.                    |
+| Answer                | True                                                                           | Waar                                                                              |
+| Hint                  | Think of a plastic handle on a pot.                                            | Dink aan 'n plastiekhandvatsel aan 'n pot.                                        |
+| Why (after answering) | True: non-metals are used to make things because they have certain properties. | Waar: nie-metale word gebruik om dinge te maak omdat hulle sekere eienskappe het. |
 
 ### NST-G5-T2-01-04-Q2: Choose one
 
-|                                             | English                                                                                           | Afrikaans                                                                                 |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Question                                    | Why does a pot often have a plastic or wooden handle?                                             | Hoekom het 'n pot dikwels 'n plastiek- of houthandvatsel?                                 |
-| Option a ✔                                  | It does not get hot like metal.                                                                   | Dit word nie warm soos metaal nie.                                                        |
-| Option b                                    | It is shinier than metal.                                                                         | Dit is blinker as metaal.                                                                 |
-| Answer                                      | It does not get hot like metal.                                                                   | Dit word nie warm soos metaal nie.                                                        |
-| Hint                                        | You hold it while the pot is hot.                                                                 | Jy hou dit vas terwyl die pot warm is.                                                    |
-| Why (after answering)                       | Plastic and wood are non-metals that do not conduct heat well, so the handle stays cool.          | Plastiek en hout is niemetale wat nie hitte goed gelei nie, so die handvatsel bly koel.   |
-| Mix-up if b: MIXES_UP_METALS_AND_NON_METALS | Mixes up the properties of metals (shiny, strong, can bend) and solid non-metals (dull, brittle). | Verwar die eienskappe van metale (blink, sterk, kan buig) en vaste niemetale (dof, bros). |
+|                                             | English                                                                                           | Afrikaans                                                                                  |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Question                                    | Why does a pot often have a plastic or wooden handle?                                             | Hoekom het 'n pot dikwels 'n plastiek- of houthandvatsel?                                  |
+| Option a ✔                                  | It does not get hot like metal.                                                                   | Dit word nie warm soos metaal nie.                                                         |
+| Option b                                    | It is shinier than metal.                                                                         | Dit is blinker as metaal.                                                                  |
+| Answer                                      | It does not get hot like metal.                                                                   | Dit word nie warm soos metaal nie.                                                         |
+| Hint                                        | You hold it while the pot is hot.                                                                 | Jy hou dit vas terwyl die pot warm is.                                                     |
+| Why (after answering)                       | Plastic and wood are non-metals that do not conduct heat well, so the handle stays cool.          | Plastiek en hout is nie-metale wat nie hitte goed gelei nie, so die handvatsel bly koel.   |
+| Mix-up if b: MIXES_UP_METALS_AND_NON_METALS | Mixes up the properties of metals (shiny, strong, can bend) and solid non-metals (dull, brittle). | Verwar die eienskappe van metale (blink, sterk, kan buig) en vaste nie-metale (dof, bros). |
 
 ### NST-G5-T2-01-04-Q3: Choose all that apply
 
 |                       | English                                                             | Afrikaans                                                         |
 | --------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Question              | Which of these are non-metals? Tap all of them.                     | Watter van hierdie is niemetale? Tik almal.                       |
+| Question              | Which of these are non-metals? Tap all of them.                     | Watter van hierdie is nie-metale? Tik almal.                      |
 | Option a ✔            | wood                                                                | hout                                                              |
 | Option b ✔            | plastic                                                             | plastiek                                                          |
 | Option c ✔            | glass                                                               | glas                                                              |
@@ -1043,42 +1043,42 @@ The gap is shown as `___`.
 
 ### NST-G5-T2-01-05-Q1: Choose all that apply
 
-|                       | English                                                                                            | Afrikaans                                                                                          |
-| --------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Question              | Which are properties of solid non-metals? Tap all of them.                                         | Watter is eienskappe van vaste niemetale? Tik almal.                                               |
-| Option a ✔            | dull                                                                                               | dof                                                                                                |
-| Option b ✔            | brittle                                                                                            | bros                                                                                               |
-| Option c              | shiny                                                                                              | blink                                                                                              |
-| Option d              | can be made into thin wires                                                                        | kan in dun drade gemaak word                                                                       |
-| Answer                | dull, brittle                                                                                      | dof, bros                                                                                          |
-| Hint                  | Think of a piece of coal or chalk.                                                                 | Dink aan 'n stuk steenkool of kryt.                                                                |
-| Why (after answering) | Solid non-metals are usually dull and brittle (they break easily). They are not shiny like metals. | Vaste niemetale is gewoonlik dof en bros (hulle breek maklik). Hulle is nie blink soos metale nie. |
+|                       | English                                                                                            | Afrikaans                                                                                           |
+| --------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question              | Which are properties of solid non-metals? Tap all of them.                                         | Watter is eienskappe van vaste nie-metale? Tik almal.                                               |
+| Option a ✔            | dull                                                                                               | dof                                                                                                 |
+| Option b ✔            | brittle                                                                                            | bros                                                                                                |
+| Option c              | shiny                                                                                              | blink                                                                                               |
+| Option d              | can be made into thin wires                                                                        | kan in dun drade gemaak word                                                                        |
+| Answer                | dull, brittle                                                                                      | dof, bros                                                                                           |
+| Hint                  | Think of a piece of coal or chalk.                                                                 | Dink aan 'n stuk steenkool of kryt.                                                                 |
+| Why (after answering) | Solid non-metals are usually dull and brittle (they break easily). They are not shiny like metals. | Vaste nie-metale is gewoonlik dof en bros (hulle breek maklik). Hulle is nie blink soos metale nie. |
 
 ### NST-G5-T2-01-05-Q2: Word bank
 
-|                                             | English                                                                                           | Afrikaans                                                                                 |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Question                                    | A material that breaks easily is ___.                                                             | 'n Materiaal wat maklik breek, is ___.                                                    |
-| Option a ✔                                  | brittle                                                                                           | bros                                                                                      |
-| Option b                                    | malleable                                                                                         | smeebaar                                                                                  |
-| Answer                                      | brittle                                                                                           | bros                                                                                      |
-| Hint                                        | Like chalk.                                                                                       | Soos kryt.                                                                                |
-| Why (after answering)                       | A material that breaks easily is brittle. Many solid non-metals are brittle.                      | 'n Materiaal wat maklik breek, is bros. Baie vaste niemetale is bros.                     |
-| Mix-up if b: MIXES_UP_METALS_AND_NON_METALS | Mixes up the properties of metals (shiny, strong, can bend) and solid non-metals (dull, brittle). | Verwar die eienskappe van metale (blink, sterk, kan buig) en vaste niemetale (dof, bros). |
+|                                             | English                                                                                           | Afrikaans                                                                                  |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Question                                    | A material that breaks easily is ___.                                                             | 'n Materiaal wat maklik breek, is ___.                                                     |
+| Option a ✔                                  | brittle                                                                                           | bros                                                                                       |
+| Option b                                    | malleable                                                                                         | smeebaar                                                                                   |
+| Answer                                      | brittle                                                                                           | bros                                                                                       |
+| Hint                                        | Like chalk.                                                                                       | Soos kryt.                                                                                 |
+| Why (after answering)                       | A material that breaks easily is brittle. Many solid non-metals are brittle.                      | 'n Materiaal wat maklik breek, is bros. Baie vaste nie-metale is bros.                     |
+| Mix-up if b: MIXES_UP_METALS_AND_NON_METALS | Mixes up the properties of metals (shiny, strong, can bend) and solid non-metals (dull, brittle). | Verwar die eienskappe van metale (blink, sterk, kan buig) en vaste nie-metale (dof, bros). |
 
 The gap is shown as `___`.
 
 ### NST-G5-T2-01-05-Q3: Choose one
 
-|                                             | English                                                                                           | Afrikaans                                                                                 |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Question                                    | You hit a piece of charcoal with a hammer. What happens?                                          | Jy slaan 'n stuk houtskool met 'n hamer. Wat gebeur?                                      |
-| Option a ✔                                  | It breaks into pieces.                                                                            | Dit breek in stukke.                                                                      |
-| Option b                                    | It flattens into a thin sheet.                                                                    | Dit word 'n dun plaat.                                                                    |
-| Answer                                      | It breaks into pieces.                                                                            | Dit breek in stukke.                                                                      |
-| Hint                                        | Charcoal is a non-metal.                                                                          | Houtskool is 'n niemetaal.                                                                |
-| Why (after answering)                       | Charcoal is a brittle non-metal, so it breaks into pieces.                                        | Houtskool is 'n bros niemetaal, so dit breek in stukke.                                   |
-| Mix-up if b: MIXES_UP_METALS_AND_NON_METALS | Mixes up the properties of metals (shiny, strong, can bend) and solid non-metals (dull, brittle). | Verwar die eienskappe van metale (blink, sterk, kan buig) en vaste niemetale (dof, bros). |
+|                                             | English                                                                                           | Afrikaans                                                                                  |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Question                                    | You hit a piece of charcoal with a hammer. What happens?                                          | Jy slaan 'n stuk houtskool met 'n hamer. Wat gebeur?                                       |
+| Option a ✔                                  | It breaks into pieces.                                                                            | Dit breek in stukke.                                                                       |
+| Option b                                    | It flattens into a thin sheet.                                                                    | Dit word 'n dun plaat.                                                                     |
+| Answer                                      | It breaks into pieces.                                                                            | Dit breek in stukke.                                                                       |
+| Hint                                        | Charcoal is a non-metal.                                                                          | Houtskool is 'n nie-metaal.                                                                |
+| Why (after answering)                       | Charcoal is a brittle non-metal, so it breaks into pieces.                                        | Houtskool is 'n bros nie-metaal, so dit breek in stukke.                                   |
+| Mix-up if b: MIXES_UP_METALS_AND_NON_METALS | Mixes up the properties of metals (shiny, strong, can bend) and solid non-metals (dull, brittle). | Verwar die eienskappe van metale (blink, sterk, kan buig) en vaste nie-metale (dof, bros). |
 
 ## NST-G5-T2-02-01
 
@@ -1151,15 +1151,15 @@ The gap is shown as `___`.
 
 ### NST-G5-T2-02-02-Q3: Word bank
 
-|                                             | English                                                                                           | Afrikaans                                                                                 |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Question                                    | Electric ___ is made of metal because metal can be drawn into thin strands.                       | Elektriese ___ word van metaal gemaak omdat metaal in dun drade getrek kan word.          |
-| Option a ✔                                  | wire                                                                                              | draad                                                                                     |
-| Option b                                    | glass                                                                                             | glas                                                                                      |
-| Answer                                      | wire                                                                                              | draad                                                                                     |
-| Hint                                        | It carries electricity.                                                                           | Dit dra elektrisiteit.                                                                    |
-| Why (after answering)                       | Metals are ductile, so they are used to make wire.                                                | Metale is rekbaar, so hulle word gebruik om draad te maak.                                |
-| Mix-up if b: MIXES_UP_METALS_AND_NON_METALS | Mixes up the properties of metals (shiny, strong, can bend) and solid non-metals (dull, brittle). | Verwar die eienskappe van metale (blink, sterk, kan buig) en vaste niemetale (dof, bros). |
+|                                             | English                                                                                           | Afrikaans                                                                                  |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Question                                    | Electric ___ is made of metal because metal can be drawn into thin strands.                       | Elektriese ___ word van metaal gemaak omdat metaal in dun drade getrek kan word.           |
+| Option a ✔                                  | wire                                                                                              | draad                                                                                      |
+| Option b                                    | glass                                                                                             | glas                                                                                       |
+| Answer                                      | wire                                                                                              | draad                                                                                      |
+| Hint                                        | It carries electricity.                                                                           | Dit dra elektrisiteit.                                                                     |
+| Why (after answering)                       | Metals are ductile, so they are used to make wire.                                                | Metale is rekbaar, so hulle word gebruik om draad te maak.                                 |
+| Mix-up if b: MIXES_UP_METALS_AND_NON_METALS | Mixes up the properties of metals (shiny, strong, can bend) and solid non-metals (dull, brittle). | Verwar die eienskappe van metale (blink, sterk, kan buig) en vaste nie-metale (dof, bros). |
 
 The gap is shown as `___`.
 
@@ -1329,13 +1329,13 @@ The gap is shown as `___`.
 
 ### NST-G5-T3-01-01-Q1: True or false
 
-|                                     | English                                                               | Afrikaans                                                                          |
-| ----------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Question                            | Energy is stored in fuels, and food is a kind of fuel for our bodies. | Energie word in brandstowwe gestoor, en kos is 'n soort brandstof vir ons liggame. |
-| Answer                              | True                                                                  | Waar                                                                               |
-| Hint                                | Where do we get our energy?                                           | Waar kry ons ons energie?                                                          |
-| Why (after answering)               | True: energy is stored in fuels, including food.                      | Waar: energie word in brandstowwe gestoor, ook in kos.                             |
-| Mix-up if false: FOOD_IS_NOT_A_FUEL | Does not see food as a store of energy, like a fuel.                  | Sien nie kos as 'n energiestoor, soos 'n brandstof, nie.                           |
+|                                     | English                                                               | Afrikaans                                                                              |
+| ----------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Question                            | Energy is stored in fuels, and food is a kind of fuel for our bodies. | Energie word in brandstowwe gestoor, en voedsel is 'n soort brandstof vir ons liggame. |
+| Answer                              | True                                                                  | Waar                                                                                   |
+| Hint                                | Where do we get our energy?                                           | Waar kry ons ons energie?                                                              |
+| Why (after answering)               | True: energy is stored in fuels, including food.                      | Waar: energie word in brandstowwe gestoor, ook in voedsel.                             |
+| Mix-up if false: FOOD_IS_NOT_A_FUEL | Does not see food as a store of energy, like a fuel.                  | Sien nie voedsel as 'n energiestoor, soos 'n brandstof, nie.                           |
 
 ### NST-G5-T3-01-01-Q2: Word bank
 
@@ -1352,17 +1352,17 @@ The gap is shown as `___`.
 
 ### NST-G5-T3-01-01-Q3: Choose one
 
-|                                 | English                                                | Afrikaans                                                         |
-| ------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------- |
-| Question                        | Which of these stores energy for your body?            | Watter van hierdie stoor energie vir jou liggaam?                 |
-| Option a ✔                      | a sandwich                                             | 'n toebroodjie                                                    |
-| Option b                        | a glass of water                                       | 'n glas water                                                     |
-| Option c                        | a pebble                                               | 'n klippie                                                        |
-| Answer                          | a sandwich                                             | 'n toebroodjie                                                    |
-| Hint                            | You eat it.                                            | Jy eet dit.                                                       |
-| Why (after answering)           | Food is a fuel for our bodies: energy is stored in it. | Kos is 'n brandstof vir ons liggame: energie word daarin gestoor. |
-| Mix-up if b: FOOD_IS_NOT_A_FUEL | Does not see food as a store of energy, like a fuel.   | Sien nie kos as 'n energiestoor, soos 'n brandstof, nie.          |
-| Mix-up if c: FOOD_IS_NOT_A_FUEL | Does not see food as a store of energy, like a fuel.   | Sien nie kos as 'n energiestoor, soos 'n brandstof, nie.          |
+|                                 | English                                                | Afrikaans                                                             |
+| ------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------- |
+| Question                        | Which of these stores energy for your body?            | Watter van hierdie stoor energie vir jou liggaam?                     |
+| Option a ✔                      | a sandwich                                             | 'n toebroodjie                                                        |
+| Option b                        | a glass of water                                       | 'n glas water                                                         |
+| Option c                        | a pebble                                               | 'n klippie                                                            |
+| Answer                          | a sandwich                                             | 'n toebroodjie                                                        |
+| Hint                            | You eat it.                                            | Jy eet dit.                                                           |
+| Why (after answering)           | Food is a fuel for our bodies: energy is stored in it. | Voedsel is 'n brandstof vir ons liggame: energie word daarin gestoor. |
+| Mix-up if b: FOOD_IS_NOT_A_FUEL | Does not see food as a store of energy, like a fuel.   | Sien nie voedsel as 'n energiestoor, soos 'n brandstof, nie.          |
+| Mix-up if c: FOOD_IS_NOT_A_FUEL | Does not see food as a store of energy, like a fuel.   | Sien nie voedsel as 'n energiestoor, soos 'n brandstof, nie.          |
 
 ## NST-G5-T3-01-02
 
@@ -1377,18 +1377,18 @@ The gap is shown as `___`.
 
 ### NST-G5-T3-01-02-Q2: Match
 
-|                       | English                                                                     | Afrikaans                                                                      |
-| --------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Question              | Match each fuel to how we use it.                                           | Pas elke brandstof by hoe ons dit gebruik.                                     |
-| Option a              | petrol                                                                      | petrol                                                                         |
-| Option b              | gas                                                                         | gas                                                                            |
-| Option c              | candle wax                                                                  | kerswas                                                                        |
-| Partner 1             | to make a car move                                                          | om 'n motor te laat ry                                                         |
-| Partner 2             | to cook food                                                                | om kos te kook                                                                 |
-| Partner 3             | to give light                                                               | om lig te gee                                                                  |
-| Answer                | petrol – to make a car move; gas – to cook food; candle wax – to give light | petrol – om 'n motor te laat ry; gas – om kos te kook; kerswas – om lig te gee |
-| Hint                  | Think of a car, a stove and a lamp.                                         | Dink aan 'n motor, 'n stoof en 'n lamp.                                        |
-| Why (after answering) | Petrol makes a car move, gas cooks food, and a candle gives light.          | Petrol laat 'n motor ry, gas kook kos, en 'n kers gee lig.                     |
+|                       | English                                                                     | Afrikaans                                                                          |
+| --------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Question              | Match each fuel to how we use it.                                           | Pas elke brandstof by hoe ons dit gebruik.                                         |
+| Option a              | petrol                                                                      | petrol                                                                             |
+| Option b              | gas                                                                         | gas                                                                                |
+| Option c              | candle wax                                                                  | kerswas                                                                            |
+| Partner 1             | to make a car move                                                          | om 'n motor te laat ry                                                             |
+| Partner 2             | to cook food                                                                | om voedsel te kook                                                                 |
+| Partner 3             | to give light                                                               | om lig te gee                                                                      |
+| Answer                | petrol – to make a car move; gas – to cook food; candle wax – to give light | petrol – om 'n motor te laat ry; gas – om voedsel te kook; kerswas – om lig te gee |
+| Hint                  | Think of a car, a stove and a lamp.                                         | Dink aan 'n motor, 'n stoof en 'n lamp.                                            |
+| Why (after answering) | Petrol makes a car move, gas cooks food, and a candle gives light.          | Petrol laat 'n motor ry, gas kook voedsel, en 'n kers gee lig.                     |
 
 ### NST-G5-T3-01-02-Q3: Best explanation
 
@@ -1401,7 +1401,7 @@ The gap is shown as `___`.
 | Answer                            | It is a fuel that gives useful heat.                                                            | Dit is 'n brandstof wat nuttige hitte gee.                                                                                |
 | Hint                              | What do they get from burning it?                                                               | Wat kry hulle as hulle dit brand?                                                                                         |
 | Why (after answering)             | Paraffin is a fuel: burning it gives useful energy such as heat for warmth and cooking.         | Paraffien is 'n brandstof: om dit te brand, gee nuttige energie soos hitte vir warmte en kook.                            |
-| Mix-up if b: FOOD_IS_NOT_A_FUEL   | Does not see food as a store of energy, like a fuel.                                            | Sien nie kos as 'n energiestoor, soos 'n brandstof, nie.                                                                  |
+| Mix-up if b: FOOD_IS_NOT_A_FUEL   | Does not see food as a store of energy, like a fuel.                                            | Sien nie voedsel as 'n energiestoor, soos 'n brandstof, nie.                                                              |
 | Mix-up if c: FIRE_NEEDS_ONLY_FUEL | Thinks a fire needs only fuel, forgetting heat to start it and air (oxygen) to keep it burning. | Dink 'n vuur het net brandstof nodig, en vergeet hitte om dit aan te steek en lug (suurstof) om dit aan die brand te hou. |
 
 ## NST-G5-T3-01-03
@@ -2182,7 +2182,7 @@ The gap is shown as `___`.
 
 |                       | English                                                    | Afrikaans                                                      |
 | --------------------- | ---------------------------------------------------------- | -------------------------------------------------------------- |
-| Question              | Farmers grow our food in which part of the land?           | In watter deel van die land kweek boere ons kos?               |
+| Question              | Farmers grow our food in which part of the land?           | In watter deel van die land kweek boere ons voedsel?           |
 | Option a ✔            | the soil                                                   | die grond                                                      |
 | Option b              | bare rock                                                  | kaal rots                                                      |
 | Answer                | the soil                                                   | die grond                                                      |
@@ -2557,7 +2557,7 @@ The gap is shown as `___`.
 | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Question                                 | Why are fossils important to scientists?                                                                                          | Hoekom is fossiele belangrik vir wetenskaplikes?                                                                                                 |
 | Option a ✔                               | They are a record of the history of life on Earth.                                                                                | Hulle is 'n rekord van die geskiedenis van lewe op Aarde.                                                                                        |
-| Option b                                 | They are a kind of soil for growing food.                                                                                         | Hulle is 'n soort grond om kos in te kweek.                                                                                                      |
+| Option b                                 | They are a kind of soil for growing food.                                                                                         | Hulle is 'n soort grond om voedsel in te kweek.                                                                                                  |
 | Option c                                 | They show where people buried their pets.                                                                                         | Hulle wys waar mense hul troeteldiere begrawe het.                                                                                               |
 | Answer                                   | They are a record of the history of life on Earth.                                                                                | Hulle is 'n rekord van die geskiedenis van lewe op Aarde.                                                                                        |
 | Hint                                     | They tell a story.                                                                                                                | Hulle vertel 'n storie.                                                                                                                          |

@@ -1,5 +1,6 @@
 /**
- * A readable sheet of one question file (Stage 25a): every question in both languages, its
+ * A readable sheet of one question file (Stage 25a): every question in both languages (a
+ * language subject: its own language only), its
  * answer and the mix-up each tempting wrong answer may show, so anyone can check the content
  * without opening the app. Written by `npm run review:questions`; a test checks it is current.
  */
@@ -46,9 +47,18 @@ export function questionSheet(file: QuestionFile, source: string): string {
     out.push(`## ${objective}`, "");
     for (const q of file.questions.filter((x) => x.objective === objective)) {
       out.push(`### ${q.id}: ${FORMAT_NAMES[q.format]}`, "");
-      out.push("| | English | Afrikaans |", "| --- | --- | --- |");
+      // A language subject is written in its own language only: one column.
+      const one = file.language;
+      out.push(
+        one ? `| | ${one === "en" ? "English" : "Afrikaans"} |` : "| | English | Afrikaans |",
+        one ? "| --- | --- |" : "| --- | --- | --- |",
+      );
       const row = (label: string, en: string, af: string) =>
-        out.push(`| ${label} | ${cell(en)} | ${cell(af)} |`);
+        out.push(
+          one
+            ? `| ${label} | ${cell(one === "en" ? en : af)} |`
+            : `| ${label} | ${cell(en)} | ${cell(af)} |`,
+        );
       row("Question", q.en.prompt, q.af.prompt);
       for (const key of Object.keys(q.en.options ?? {})) {
         const mark =

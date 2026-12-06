@@ -18,7 +18,7 @@
     },
     "PLANTS_EAT_FROM_SOIL": {
       "en": "Thinks plants get their food from the soil, rather than making it using sunlight.",
-      "af": "Dink plante kry hul kos uit die grond, eerder as om dit met sonlig te maak."
+      "af": "Dink plante kry hul voedsel uit die grond, eerder as om dit met sonlig te maak."
     },
     "FOOD_CHAIN_BACKWARDS": {
       "en": "Puts a food chain the wrong way round: it starts with a plant and the arrows show where energy goes.",
@@ -38,7 +38,7 @@
     },
     "MIXES_UP_METALS_AND_NON_METALS": {
       "en": "Mixes up the properties of metals (shiny, strong, can bend) and solid non-metals (dull, brittle).",
-      "af": "Verwar die eienskappe van metale (blink, sterk, kan buig) en vaste niemetale (dof, bros)."
+      "af": "Verwar die eienskappe van metale (blink, sterk, kan buig) en vaste nie-metale (dof, bros)."
     },
     "ALL_METALS_ARE_MAGNETIC": {
       "en": "Thinks every metal is attracted to a magnet.",
@@ -58,7 +58,7 @@
     },
     "FOOD_IS_NOT_A_FUEL": {
       "en": "Does not see food as a store of energy, like a fuel.",
-      "af": "Sien nie kos as 'n energiestoor, soos 'n brandstof, nie."
+      "af": "Sien nie voedsel as 'n energiestoor, soos 'n brandstof, nie."
     },
     "ELECTRICITY_ONE_WAY": {
       "en": "Thinks electricity only flows to our homes and not back, rather than in a complete circuit.",
@@ -122,7 +122,7 @@
       "af": {
         "prompt": "Suid-Afrika het 'n groot verskeidenheid inheemse plante en diere.",
         "hint": "Dink aan fynbos, kremetartbome, springbokke en pikkewyne.",
-        "why": "Waar: Suid-Afrika het 'n groot verskeidenheid inheemse plante en diere en hul habitats."
+        "why": "Waar: Suid-Afrika het 'n groot verskeidenheid inheemse plante en diere en hul habitatte."
       },
       "answer": "true"
     },
@@ -183,7 +183,7 @@
           "2": "droë grasveld",
           "3": "die kus"
         },
-        "hint": "Waar kan elkeen kos en skuiling kry?",
+        "hint": "Waar kan elkeen voedsel en skuiling kry?",
         "why": "Fynbos groei op berghange in die Wes-Kaap, 'n springbok leef in droë grasveld, en 'n brilpikkewyn leef aan die kus."
       },
       "answer": {
@@ -229,13 +229,13 @@
       "af": {
         "prompt": "Hoe is diere van plante afhanklik? Tik almal.",
         "options": {
-          "a": "vir kos",
+          "a": "vir voedsel",
           "b": "vir skuiling",
           "c": "vir suurstof",
           "d": "vir hul bene"
         },
-        "hint": "Kos, skuiling en lug.",
-        "why": "Diere gebruik plante vir kos, vir skuiling (soos neste in bome) en vir die suurstof wat plante afgee. Plante gee nie bene vir diere nie."
+        "hint": "Voedsel, skuiling en lug.",
+        "why": "Diere gebruik plante vir voedsel, vir skuiling (soos neste in bome) en vir die suurstof wat plante afgee. Plante gee nie bene vir diere nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -256,12 +256,12 @@
       "af": {
         "prompt": "Al die bome in 'n woud word afgekap. Hoekom trek baie voëls weg?",
         "options": {
-          "a": "Hulle was van die bome afhanklik vir kos en neste.",
+          "a": "Hulle was van die bome afhanklik vir voedsel en neste.",
           "b": "Voëls het nie plante nodig nie, so hulle het sonder rede weggetrek.",
-          "c": "Die bome het die voëls se kos geëet."
+          "c": "Die bome het die voëls se voedsel geëet."
         },
         "hint": "Wat het die bome vir die voëls gegee?",
-        "why": "Die voëls was van die bome afhanklik vir kos en plekke om nes te maak, so sonder hulle kan hulle nie daar leef nie."
+        "why": "Die voëls was van die bome afhanklik vir voedsel en plekke om nes te maak, so sonder hulle kan hulle nie daar leef nie."
       },
       "answer": "a",
       "mixUps": {
@@ -295,7 +295,7 @@
           "e": "geld"
         },
         "hint": "Vyf is genoem.",
-        "why": "Plante en diere is afhanklik van lug, water, grond, kos en plekke om weg te kruip in hul habitat."
+        "why": "Plante en diere is afhanklik van lug, water, grond, voedsel en plekke om weg te kruip in hul habitat."
       },
       "answer": ["a", "b", "c", "d"]
     },
@@ -751,10 +751,10 @@
           "a": "ondersteun die liggaam",
           "b": "beskerm die organe",
           "c": "help die dier beweeg",
-          "d": "verteer kos"
+          "d": "verteer voedsel"
         },
         "hint": "Drie take.",
-        "why": "'n Geraamte ondersteun die liggaam, beskerm die organe en help met beweging. Dit verteer nie kos nie."
+        "why": "'n Geraamte ondersteun die liggaam, beskerm die organe en help met beweging. Dit verteer nie voedsel nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -898,12 +898,12 @@
       "af": {
         "prompt": "As jou elmboog nie kon buig nie, wat sou jy nie kon doen nie?",
         "options": {
-          "a": "kos na jou mond bring",
+          "a": "voedsel na jou mond bring",
           "b": "'n klank hoor",
           "c": "kleure sien"
         },
         "hint": "Die elmboog is 'n gewrig in jou arm.",
-        "why": "Gewrigte laat die liggaam beweeg. As die elmboog nie buig nie, kan jy nie kos na jou mond bring nie."
+        "why": "Gewrigte laat die liggaam beweeg. As die elmboog nie buig nie, kan jy nie voedsel na jou mond bring nie."
       },
       "answer": "a"
     },
@@ -1077,7 +1077,7 @@
         "why": "Green plants use water, carbon dioxide from the air and energy from sunlight to make food."
       },
       "af": {
-        "prompt": "Wat gebruik groen plante om hul eie kos te maak? Tik almal.",
+        "prompt": "Wat gebruik groen plante om hul eie voedsel te maak? Tik almal.",
         "options": {
           "a": "water",
           "b": "koolstofdioksied uit die lug",
@@ -1085,7 +1085,7 @@
           "d": "vleis"
         },
         "hint": "Iets uit die grond, iets uit die lug, en energie.",
-        "why": "Groen plante gebruik water, koolstofdioksied uit die lug en energie van sonlig om kos te maak."
+        "why": "Groen plante gebruik water, koolstofdioksied uit die lug en energie van sonlig om voedsel te maak."
       },
       "answer": ["a", "b", "c"]
     },
@@ -1099,8 +1099,8 @@
         "why": "False: plants use carbon dioxide from the air and release oxygen into the air."
       },
       "af": {
-        "prompt": "Plante neem suurstof in en gee koolstofdioksied af wanneer hulle kos maak.",
-        "hint": "Watter gas neem plante uit die lug om kos te maak?",
+        "prompt": "Plante neem suurstof in en gee koolstofdioksied af wanneer hulle voedsel maak.",
+        "hint": "Watter gas neem plante uit die lug om voedsel te maak?",
         "why": "Onwaar: plante gebruik koolstofdioksied uit die lug en gee suurstof in die lug af."
       },
       "answer": "false"
@@ -1120,14 +1120,14 @@
         "why": "Green plants make their own food using water, carbon dioxide and energy from sunlight (photosynthesis)."
       },
       "af": {
-        "prompt": "Waar kry 'n groen plant sy kos?",
+        "prompt": "Waar kry 'n groen plant sy voedsel?",
         "options": {
-          "a": "Dit maak sy eie kos met sonlig, water en koolstofdioksied.",
-          "b": "Dit eet kos uit die grond deur sy wortels.",
-          "c": "Dit vang klein insekte as kos."
+          "a": "Dit maak sy eie voedsel met sonlig, water en koolstofdioksied.",
+          "b": "Dit eet voedsel uit die grond deur sy wortels.",
+          "c": "Dit vang klein insekte as voedsel."
         },
         "hint": "Plante verskil van diere.",
-        "why": "Groen plante maak hul eie kos met water, koolstofdioksied en energie van sonlig (fotosintese)."
+        "why": "Groen plante maak hul eie voedsel met water, koolstofdioksied en energie van sonlig (fotosintese)."
       },
       "answer": "a",
       "mixUps": {
@@ -1151,7 +1151,7 @@
         "why": "Animals need food to move, feed, grow, sense, excrete, breathe and reproduce."
       },
       "af": {
-        "prompt": "Vir watter lewensprosesse het diere kos nodig? Tik almal.",
+        "prompt": "Vir watter lewensprosesse het diere voedsel nodig? Tik almal.",
         "options": {
           "a": "beweeg",
           "b": "groei",
@@ -1159,7 +1159,7 @@
           "d": "sonlig maak"
         },
         "hint": "Beweeg, groei, asemhaal...",
-        "why": "Diere het kos nodig om te beweeg, te voed, te groei, waar te neem, uit te skei, asem te haal en voort te plant."
+        "why": "Diere het voedsel nodig om te beweeg, te voed, te groei, waar te neem, uit te skei, asem te haal en voort te plant."
       },
       "answer": ["a", "b", "c"]
     },
@@ -1173,9 +1173,9 @@
         "why": "True: animals need food to move, feed, grow, sense, excrete, breathe and reproduce."
       },
       "af": {
-        "prompt": "Diere het kos nodig om hul lewensprosesse uit te voer.",
-        "hint": "Wat gebeur met 'n dier sonder kos?",
-        "why": "Waar: diere het kos nodig om te beweeg, te voed, te groei, waar te neem, uit te skei, asem te haal en voort te plant."
+        "prompt": "Diere het voedsel nodig om hul lewensprosesse uit te voer.",
+        "hint": "Wat gebeur met 'n dier sonder voedsel?",
+        "why": "Waar: diere het voedsel nodig om te beweeg, te voed, te groei, waar te neem, uit te skei, asem te haal en voort te plant."
       },
       "answer": "true"
     },
@@ -1193,13 +1193,13 @@
         "why": "Animals need food to carry out life processes, such as growing."
       },
       "af": {
-        "prompt": "Hoekom het 'n jong dier kos nodig?",
+        "prompt": "Hoekom het 'n jong dier voedsel nodig?",
         "options": {
           "a": "om te groei",
           "b": "om sy eie sonlig te maak"
         },
         "hint": "Dink aan een lewensproses.",
-        "why": "Diere het kos nodig om lewensprosesse uit te voer, soos groei."
+        "why": "Diere het voedsel nodig om lewensprosesse uit te voer, soos groei."
       },
       "answer": "a",
       "mixUps": {
@@ -1280,13 +1280,13 @@
         "why": "Herbivores eat plants, and carnivores eat animals that ate plants, so every food chain starts with plants."
       },
       "af": {
-        "prompt": "Hoekom sê ons alle diere is van plante afhanklik vir kos?",
+        "prompt": "Hoekom sê ons alle diere is van plante afhanklik vir voedsel?",
         "options": {
           "a": "Selfs vleiseters eet diere wat plante geëet het.",
           "b": "Alle diere eet net plante.",
           "c": "Karnivore het glad nie plante nodig nie."
         },
-        "hint": "Volg die kos terug na die begin.",
+        "hint": "Volg die voedsel terug na die begin.",
         "why": "Herbivore eet plante, en karnivore eet diere wat plante geëet het, so elke voedselketting begin met plante."
       },
       "answer": "a",
@@ -1408,8 +1408,8 @@
           "b": "'n karnivoor",
           "c": "'n herbivoor"
         },
-        "hint": "Dit maak kos.",
-        "why": "'n Voedselketting begin met 'n plant, wat kos produseer."
+        "hint": "Dit maak voedsel.",
+        "why": "'n Voedselketting begin met 'n plant, wat voedsel produseer."
       },
       "answer": "a",
       "mixUps": {
@@ -1508,7 +1508,7 @@
       "af": {
         "prompt": "Wat wys die pyle in 'n voedselketting?",
         "options": {
-          "a": "Die rigting waarin energie vloei, van kos na die eter.",
+          "a": "Die rigting waarin energie vloei, van voedsel na die eter.",
           "b": "Watter dier groter is as die vorige een.",
           "c": "Waar elke dier slaap."
         },
@@ -1846,7 +1846,7 @@
           "c": "hulle teen gevaar beskerm",
           "d": "hulle die hele dag in die son los"
         },
-        "hint": "Kos, warmte, veiligheid.",
+        "hint": "Voedsel, warmte, veiligheid.",
         "why": "Om hulle te voed, warm te hou en teen gevaar te beskerm, help alles die kleintjies om te groei en te ontwikkel."
       },
       "answer": ["a", "b", "c"]
@@ -1869,11 +1869,11 @@
         "prompt": "Hoekom voer 'n moedervoël haar kuikens in die nes?",
         "options": {
           "a": "Om hulle te help groei en ontwikkel totdat hulle self kan eet.",
-          "b": "Omdat kuikens hul eie kos van sonlig maak.",
+          "b": "Omdat kuikens hul eie voedsel van sonlig maak.",
           "c": "Omdat kuikens nooit grootword nie."
         },
-        "hint": "Kan die kuikens al self kos kry?",
-        "why": "Die kuikens kan nog nie self kos kry nie, so sy voer hulle om hulle te help groei en ontwikkel."
+        "hint": "Kan die kuikens al self voedsel kry?",
+        "why": "Die kuikens kan nog nie self voedsel kry nie, so sy voer hulle om hulle te help groei en ontwikkel."
       },
       "answer": "a",
       "mixUps": {
@@ -1946,8 +1946,8 @@
           "a": "Hulle is sterk en gelei hitte.",
           "b": "Hulle is bros en breek maklik."
         },
-        "hint": "Die stoof se hitte moet die kos bereik.",
-        "why": "Metale word gebruik weens hul eienskappe: hulle is sterk en gelei hitte na die kos."
+        "hint": "Die stoof se hitte moet die voedsel bereik.",
+        "why": "Metale word gebruik weens hul eienskappe: hulle is sterk en gelei hitte na die voedsel."
       },
       "answer": "a",
       "mixUps": {
@@ -2109,9 +2109,9 @@
         "why": "True: non-metals are used to make things because they have certain properties."
       },
       "af": {
-        "prompt": "Niemetale word gebruik om dinge te maak weens hul eienskappe.",
+        "prompt": "Nie-metale word gebruik om dinge te maak weens hul eienskappe.",
         "hint": "Dink aan 'n plastiekhandvatsel aan 'n pot.",
-        "why": "Waar: niemetale word gebruik om dinge te maak omdat hulle sekere eienskappe het."
+        "why": "Waar: nie-metale word gebruik om dinge te maak omdat hulle sekere eienskappe het."
       },
       "answer": "true"
     },
@@ -2135,7 +2135,7 @@
           "b": "Dit is blinker as metaal."
         },
         "hint": "Jy hou dit vas terwyl die pot warm is.",
-        "why": "Plastiek en hout is niemetale wat nie hitte goed gelei nie, so die handvatsel bly koel."
+        "why": "Plastiek en hout is nie-metale wat nie hitte goed gelei nie, so die handvatsel bly koel."
       },
       "answer": "a",
       "mixUps": {
@@ -2158,7 +2158,7 @@
         "why": "Wood, plastic and glass are non-metal materials. Copper is a metal."
       },
       "af": {
-        "prompt": "Watter van hierdie is niemetale? Tik almal.",
+        "prompt": "Watter van hierdie is nie-metale? Tik almal.",
         "options": {
           "a": "hout",
           "b": "plastiek",
@@ -2186,7 +2186,7 @@
         "why": "Solid non-metals are usually dull and brittle (they break easily). They are not shiny like metals."
       },
       "af": {
-        "prompt": "Watter is eienskappe van vaste niemetale? Tik almal.",
+        "prompt": "Watter is eienskappe van vaste nie-metale? Tik almal.",
         "options": {
           "a": "dof",
           "b": "bros",
@@ -2194,7 +2194,7 @@
           "d": "kan in dun drade gemaak word"
         },
         "hint": "Dink aan 'n stuk steenkool of kryt.",
-        "why": "Vaste niemetale is gewoonlik dof en bros (hulle breek maklik). Hulle is nie blink soos metale nie."
+        "why": "Vaste nie-metale is gewoonlik dof en bros (hulle breek maklik). Hulle is nie blink soos metale nie."
       },
       "answer": ["a", "b"]
     },
@@ -2218,7 +2218,7 @@
           "b": "smeebaar"
         },
         "hint": "Soos kryt.",
-        "why": "'n Materiaal wat maklik breek, is bros. Baie vaste niemetale is bros."
+        "why": "'n Materiaal wat maklik breek, is bros. Baie vaste nie-metale is bros."
       },
       "answer": "a",
       "mixUps": {
@@ -2244,8 +2244,8 @@
           "a": "Dit breek in stukke.",
           "b": "Dit word 'n dun plaat."
         },
-        "hint": "Houtskool is 'n niemetaal.",
-        "why": "Houtskool is 'n bros niemetaal, so dit breek in stukke."
+        "hint": "Houtskool is 'n nie-metaal.",
+        "why": "Houtskool is 'n bros nie-metaal, so dit breek in stukke."
       },
       "answer": "a",
       "mixUps": {
@@ -2773,9 +2773,9 @@
         "why": "True: energy is stored in fuels, including food."
       },
       "af": {
-        "prompt": "Energie word in brandstowwe gestoor, en kos is 'n soort brandstof vir ons liggame.",
+        "prompt": "Energie word in brandstowwe gestoor, en voedsel is 'n soort brandstof vir ons liggame.",
         "hint": "Waar kry ons ons energie?",
-        "why": "Waar: energie word in brandstowwe gestoor, ook in kos."
+        "why": "Waar: energie word in brandstowwe gestoor, ook in voedsel."
       },
       "answer": "true",
       "mixUps": {
@@ -2828,7 +2828,7 @@
           "c": "'n klippie"
         },
         "hint": "Jy eet dit.",
-        "why": "Kos is 'n brandstof vir ons liggame: energie word daarin gestoor."
+        "why": "Voedsel is 'n brandstof vir ons liggame: energie word daarin gestoor."
       },
       "answer": "a",
       "mixUps": {
@@ -2880,11 +2880,11 @@
         },
         "targets": {
           "1": "om 'n motor te laat ry",
-          "2": "om kos te kook",
+          "2": "om voedsel te kook",
           "3": "om lig te gee"
         },
         "hint": "Dink aan 'n motor, 'n stoof en 'n lamp.",
-        "why": "Petrol laat 'n motor ry, gas kook kos, en 'n kers gee lig."
+        "why": "Petrol laat 'n motor ry, gas kook voedsel, en 'n kers gee lig."
       },
       "answer": {
         "a": "1",
@@ -4440,7 +4440,7 @@
         "why": "Food crops grow in the soil, which supports life on Earth."
       },
       "af": {
-        "prompt": "In watter deel van die land kweek boere ons kos?",
+        "prompt": "In watter deel van die land kweek boere ons voedsel?",
         "options": {
           "a": "die grond",
           "b": "kaal rots"
@@ -5181,7 +5181,7 @@
         "prompt": "Hoekom is fossiele belangrik vir wetenskaplikes?",
         "options": {
           "a": "Hulle is 'n rekord van die geskiedenis van lewe op Aarde.",
-          "b": "Hulle is 'n soort grond om kos in te kweek.",
+          "b": "Hulle is 'n soort grond om voedsel in te kweek.",
           "c": "Hulle wys waar mense hul troeteldiere begrawe het."
         },
         "hint": "Hulle vertel 'n storie.",

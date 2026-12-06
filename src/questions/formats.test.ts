@@ -310,6 +310,32 @@ describe("the checks refuse a badly made question", () => {
   });
 });
 
+describe("language subjects are written in their own language only (Stage 27c)", () => {
+  const q = { ...QUESTIONS.choose_one };
+  const english = { en: q.en, af: undefined };
+  const base = {
+    curriculumVersion: "2026 ATP",
+    subject: "ENGHL",
+    grade: 6,
+    language: "en",
+    mixUps: { SOME_MIX_UP: { en: "Thinks so." } },
+    questions: [{ ...q, ...english }],
+  };
+
+  it("one block per question is enough; the same words are used in both app languages", () => {
+    const parsed = parseQuestionFile(base);
+    expect(parsed.questions[0].af).toEqual(q.en);
+    expect(parsed.mixUps.SOME_MIX_UP.af).toBe("Thinks so.");
+  });
+
+  it("a second language block, a missing or wrong language, or one on another subject is refused", () => {
+    expect(() => parseQuestionFile({ ...base, questions: [q] })).toThrow(/own language only/);
+    expect(() => parseQuestionFile({ ...base, language: undefined })).toThrow(/language subject/);
+    expect(() => parseQuestionFile({ ...base, language: "af" })).toThrow(QuestionImportError);
+    expect(() => parseQuestionFile({ ...base, subject: "NST" })).toThrow(/only language subjects/);
+  });
+});
+
 it("the right answer in words, for 'The answer is ...'", () => {
   const labels = { true: "True", false: "False" };
   expect(answerInWords(QUESTIONS.choose_all, "en", labels)).toBe("one, three");

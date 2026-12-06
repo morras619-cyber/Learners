@@ -1,1442 +1,1442 @@
 {
- "key": "grade7_ns",
- "title": "Grade 7 Natural Sciences",
- "source": {
-  "language": "af",
-  "curriculumVersion": "2026 ATP",
-  "documentName": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Natuurwetenskappe, Senior fase, Graad 7-9",
-  "documentVersion": "KABV 2011",
-  "documentYear": 2011,
-  "documentFile": "docs/sources/KABV_SF_Natuurwetenskappe_Gr7-9_2011.pdf",
-  "documentUrl": "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSSenior.aspx (Nonlanguages in Afrikaans: Natuurwetenskappe)"
- },
- "subject": {
-  "code": "NS",
-  "en": "Natural Sciences",
-  "af": "Natuurwetenskappe",
-  "page": "cover"
- },
- "topics": [
-  {
-   "code": "NS-G7-T1-01",
-   "en": "The Biosphere",
-   "af": "Die biosfeer",
-   "page": "17"
-  },
-  {
-   "code": "NS-G7-T1-02",
-   "en": "Biodiversity",
-   "af": "Biodiversiteit",
-   "page": "17"
-  },
-  {
-   "code": "NS-G7-T1-03",
-   "en": "Sexual Reproduction",
-   "af": "Geslagtelike voortplanting",
-   "page": "19"
-  },
-  {
-   "code": "NS-G7-T1-04",
-   "en": "Variation",
-   "af": "Variasie",
-   "page": "21"
-  },
-  {
-   "code": "NS-G7-T1-05",
-   "en": "Remediation, revision and consolidation",
-   "af": null,
-   "page": null,
-   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
-  },
-  {
-   "code": "NS-G7-T1-06",
-   "en": "SBA (FORMAL ASSESSMENT)",
-   "af": null,
-   "page": null,
-   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
-  },
-  {
-   "code": "NS-G7-T2-01",
-   "en": "Introduction to the Periodic Table of Elements",
-   "af": "Inleiding tot die Periodieke Tabel van Elemente",
-   "page": "25",
-   "note": "The KABV puts this topic last in Term 2 (after acids and bases); the ATP puts it first. Same topic, same wording."
-  },
-  {
-   "code": "NS-G7-T2-02",
-   "en": "Properties of Materials",
-   "af": "Eienskappe van materiale",
-   "page": "22"
-  },
-  {
-   "code": "NS-G7-T2-03",
-   "en": "Separating Mixtures",
-   "af": "Skeiding van mengsels",
-   "page": "22"
-  },
-  {
-   "code": "NS-G7-T2-04",
-   "en": "Acids, Bases, and Neutrals",
-   "af": "Sure, basisse en neutrale",
-   "page": "23"
-  },
-  {
-   "code": "NS-G7-T2-05",
-   "en": "Remediation, revision and consolidation",
-   "af": null,
-   "page": null,
-   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
-  },
-  {
-   "code": "NS-G7-T2-06",
-   "en": "SBA (FORMAL ASSESSMENT)",
-   "af": null,
-   "page": null,
-   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
-  },
-  {
-   "code": "NS-G7-T3-01",
-   "en": "Sources of Energy",
-   "af": "Bronne van energie",
-   "page": "27"
-  },
-  {
-   "code": "NS-G7-T3-02",
-   "en": "Potential & Kinetic Energy",
-   "af": "Potensiële en kinetiese energie",
-   "page": "27",
-   "note": "The ATP writes 'Potential & Kinetic Energy'; CAPS and the KABV write 'and'."
-  },
-  {
-   "code": "NS-G7-T3-03",
-   "en": "Heat Transfer",
-   "af": "Hitte-oordrag",
-   "page": "28"
-  },
-  {
-   "code": "NS-G7-T3-04",
-   "en": "Insulation and Energy Saving",
-   "af": "Insolasie en energiebesparing",
-   "page": "30",
-   "note": "Copied as printed in the KABV ('Insolasie'; the usual Afrikaans word is 'Isolasie'). A teacher should check this wording."
-  },
-  {
-   "code": "NS-G7-T3-05",
-   "en": "Energy Transfer to Surroundings",
-   "af": "Energie-oordrag aan omgewing",
-   "page": "31"
-  },
-  {
-   "code": "NS-G7-T3-06",
-   "en": "Remediation, revision and consolidation",
-   "af": null,
-   "page": null,
-   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
-  },
-  {
-   "code": "NS-G7-T3-07",
-   "en": "SBA (FORMAL ASSESSMENT)",
-   "af": null,
-   "page": null,
-   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
-  },
-  {
-   "code": "NS-G7-T4-01",
-   "en": "Relationship of the Sun to the Earth",
-   "af": "Verhouding van die Son tot die Aarde",
-   "page": "33"
-  },
-  {
-   "code": "NS-G7-T4-02",
-   "en": "Relationship of the Moon to the Earth",
-   "af": "Verhouding van die Maan na die Aarde",
-   "page": "34",
-   "note": "The KABV prints 'Verhouding van die Maan na die Aarde' where the topic starts and 'Verhouding van die Maan tot die Aarde' on the next page; the first is given."
-  },
-  {
-   "code": "NS-G7-T4-03",
-   "en": "Remediation, revision and consolidation",
-   "af": null,
-   "page": null,
-   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
-  },
-  {
-   "code": "NS-G7-T4-04",
-   "en": "SBA (FORMAL ASSESSMENT)",
-   "af": null,
-   "page": null,
-   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
-  }
- ],
- "objectives": [
-  {
-   "code": "NS-G7-T1-01-01",
-   "en": "the biosphere is where life exists and includes the lithosphere (soil and rocks), hydrosphere (water), and atmosphere (gases)",
-   "af": {
-    "concept": "Die konsep van die biosfeer",
-    "text": "die biosfeer is waar lewe bestaan en sluit die litosfeer (grond en rotse), hidrosfeer (water), en atmosfeer (gasse) in",
-    "page": 17
-   }
-  },
-  {
-   "code": "NS-G7-T1-01-02",
-   "en": "it also includes all living organisms, and dead organic matter",
-   "af": {
-    "concept": "Die konsep van die biosfeer",
-    "text": "dit sluit ook alle lewende organismes, en dooie organiese materiaal in",
-    "page": 17
-   }
-  },
-  {
-   "code": "NS-G7-T1-01-03",
-   "en": "there are many different kinds of living things including plants, animals, microorganisms",
-   "af": {
-    "concept": "Die konsep van die biosfeer",
-    "text": "daar is baie verskillende soorte lewende dinge met inbegrip van plante, diere, mikro-organismes",
-    "page": 17
-   }
-  },
-  {
-   "code": "NS-G7-T1-01-04",
-   "en": "all living things can carry out all the seven life processes: nutrition (feeding), growth, reproduction, respiration (energy production), excretion, sensitivity (to the environment), movement",
-   "af": {
-    "concept": "Die konsep van die biosfeer",
-    "text": "alle lewende dinge kan al die sewe lewe prosesse uitvoer: voeding (voedingstowwe), groei, voortplanting, respirasie (energie produksie), ekskresie (uitskeiding), reuk (in die omgewing), beweging",
-    "page": 17
-   }
-  },
-  {
-   "code": "NS-G7-T1-01-05",
-   "en": "living things need energy, gases, water, soil and favourable temperatures",
-   "af": {
-    "concept": "Vereistes vir volhouding van lewe",
-    "text": "lewende dinge benodig energie, gasse, water, grond en gunstige temperature",
-    "page": 17
-   }
-  },
-  {
-   "code": "NS-G7-T1-01-06",
-   "en": "living things are suited (adapted) to the environment in which they live, such as fish have fins to move easily through water",
-   "af": {
-    "concept": "Vereistes vir volhouding van lewe",
-    "text": "lewende dinge is aangepas vir die omgewing waarin hulle leef, soos visse het vinne om maklik deur water te beweeg",
-    "page": 17
-   }
-  },
-  {
-   "code": "NS-G7-T1-02-01",
-   "en": "plants, animals and microorganisms, and their habitats make up the total biodiversity of the Earth",
-   "af": {
-    "concept": "Klassifikasie van lewende dinge",
-    "text": "plante, diere en mikro-organismes en hulle habitatte maak die totale biodiversiteit van die Aarde op",
-    "page": 17
-   }
-  },
-  {
-   "code": "NS-G7-T1-02-02",
-   "en": "living organisms are sorted and classified according to their shared characteristics",
-   "af": {
-    "concept": "Klassifikasie van lewende dinge",
-    "text": "lewende organismes word gesorteer en geklassifiseer volgens hulle gedeelde eienskappe",
-    "page": 17
-   }
-  },
-  {
-   "code": "NS-G7-T1-02-03",
-   "en": "scientists have grouped the organisms into a classification system",
-   "af": {
-    "concept": "Klassifikasie van lewende dinge",
-    "text": "wetenskaplikes het die organismes in ‘n klassifikasie stelsel gegroepeer",
-    "page": 17
-   }
-  },
-  {
-   "code": "NS-G7-T1-02-04",
-   "en": "the five main groups (called Kingdoms) of living organisms include Bacteria, Protista, Fungi, Plants and Animals",
-   "af": {
-    "concept": "Klassifikasie van lewende dinge",
-    "text": "vyf hoofgroepe (ook Koninkryke genoem) van lewende organismes sluit in Bakterieë, Protista, Fungi, Plante en Diere",
-    "page": 17
-   }
-  },
-  {
-   "code": "NS-G7-T1-02-05",
-   "en": "basic differences in processes such as movement, nutrition and reproduction, distinguishes plants from animals",
-   "af": {
-    "concept": "Klassifikasie van lewende dinge",
-    "text": "basiese verskille in prosesse soos beweging, voeding en voortplanting, onderskei plante van diere",
-    "page": 17
-   }
-  },
-  {
-   "code": "NS-G7-T1-02-06",
-   "en": "Kingdoms are further subdivided into Phyla/Divisions, then Classes, then Families, then Orders, then Genera, and the smallest group is Species",
-   "af": {
-    "concept": "Klassifikasie van lewende dinge",
-    "text": "Koninkryke is verder onderverdeel in filums / afdelings, dan Klasse, dan Families, dan Orde, dan Genera / Genus, en die kleinste groep is spesies",
-    "page": 17
-   }
-  },
-  {
-   "code": "NS-G7-T1-02-07",
-   "en": "animals are classified as either vertebrates (animals with backbones) or invertebrates (animals without backbones)",
-   "af": {
-    "concept": "Diversiteit van diere",
-    "text": "diere word geklassifiseer in óf gewerwelde diere (diere met ruggrate) en ongewerwelde (diere sonder ruggrate)",
-    "page": 18
-   }
-  },
-  {
-   "code": "NS-G7-T1-02-08",
-   "en": "vertebrates are subdivided into five classes on the basis of distinguishing characteristics:\n– Fish\n– Amphibians\n– Reptiles\n– Birds\n– Mammals",
-   "af": {
-    "concept": "Diversiteit van diere",
-    "text": "werweldiere word onderverdeel in vyf klasse op die basis van die onderskeidende kenmerke:\n– Vis\n– Amfibieë\n– Reptiele\n– Voëls\n– Soogdiere",
-    "page": 18
-   }
-  },
-  {
-   "code": "NS-G7-T1-02-09",
-   "en": "invertebrates are subdivided into the Phyla Arthropoda and Mollusca, on the basis of distinguishing characteristics",
-   "af": {
-    "concept": "Diversiteit van diere",
-    "text": "ongewerweldes word onderverdeel in die filums/klasse Arthropoda en Mollusca, op die basis van die onderskeidende kenmerke",
-    "page": 18
-   },
-   "note": "The KABV runs this bullet and the next one together; only the part for this line is given."
-  },
-  {
-   "code": "NS-G7-T1-02-10",
-   "en": "arthropods have a hard outer covering (exoskeleton) and jointed legs, such as Insects (locust), Arachnids (spider), Crustaceans (crab)",
-   "af": null,
-   "note": "The KABV runs this bullet into the previous one and the Afrikaans text is incomplete ('jointed legs' is missing). No clean official wording, so the English is shown. Flagged for a teacher to check."
-  },
-  {
-   "code": "NS-G7-T1-02-11",
-   "en": "Molluscs are soft bodied animals such as snails\n[Note: Classification of all of the invertebrates is not required]",
-   "af": {
-    "concept": "Diversiteit van diere",
-    "text": "weekdiere is sagtelyfdiere soos slake",
-    "page": 18
-   },
-   "note": "The ATP adds the CAPS note or footnote in brackets. The KABV prints it separately; only the main line is given here."
-  },
-  {
-   "code": "NS-G7-T1-02-12",
-   "en": "plants are classified as plants with seeds (such as maize) or plants without seeds (such as ferns)",
-   "af": {
-    "concept": "Diversiteit van plante",
-    "text": "plante word geklassifiseer as plante met sade (soos mielies) of plante sonder sade (soos varings)",
-    "page": 18
-   }
-  },
-  {
-   "code": "NS-G7-T1-02-13",
-   "en": "plants with seeds are Angiosperms (flowering plants) and Gymnosperms (cone bearing plants such as the cycad)",
-   "af": {
-    "concept": "Diversiteit van plante",
-    "text": "plante met saad is Angiosperme (blomplante) en Gimnosperme (kegel-draende plante soos die broodboom)",
-    "page": 18
-   }
-  },
-  {
-   "code": "NS-G7-T1-02-14",
-   "en": "plants can produce their seeds in flowers (Angiosperms) or in cones (Gymnosperms)",
-   "af": {
-    "concept": "Diversiteit van plante",
-    "text": "plante kan hulle sade produseer in blomme (Angiosperme) of in keëls (Gimnosperme)",
-    "page": 18
-   }
-  },
-  {
-   "code": "NS-G7-T1-02-15",
-   "en": "Angiosperms consist of two major groups, dicotyledons and monocotyledons. These groups differ with respect to their roots, stems, leaves, flowers, fruits and seeds\n[Note: Emphasise local and other South African examples]",
-   "af": {
-    "concept": "Diversiteit van plante",
-    "text": "Angiosperme bestaan uit twee hoofgroepe, tweesaadlobbiges en eensaadlobbiges. Hierdie groepe verskil ten opsigte van hulle wortels, stingels, blare, blomme, vrugte en sade",
-    "page": 18
-   },
-   "note": "The ATP adds the CAPS note or footnote in brackets. The KABV prints it separately; only the main line is given here."
-  },
-  {
-   "code": "NS-G7-T1-03-01",
-   "en": "seeds are produced in flowers, which are the sexual organs of Angiosperms",
-   "af": {
-    "concept": "Geslagtelike voortplanting van Angiosperme",
-    "text": "sade word geproduseer in blomme, wat die seksuele organe van Angiosperme is",
-    "page": 19
-   },
-   "note": "CAPS prints this as its own bullet; the KABV puts it at the start of the next bullet. Only that part is given."
-  },
-  {
-   "code": "NS-G7-T1-03-02",
-   "en": "the components of a flower usually include:\n– male structures called stamens for producing pollen (containing male sex cells)\n– female structures called stigma (for receiving pollen), style and ovary (for producing female sex cells)\n– petals (for attracting pollinators)\n– sepals (for protecting the flower bud)",
-   "af": {
-    "concept": "Geslagtelike voortplanting van Angiosperme",
-    "text": "die komponente van ‘n blom sluit gewoonlik die volgende in:\n– manlike strukture wat stuifmeeldrade genoem word vir die vervaardiging van stuifmeel (bevat manlike geslagselle)\n– vroulike strukture genaamd stempel (vir die ontvangs van stuifmeel), styl en vrugbeginsel (vir die vervaardiging van vroulike geslagselle)\n– blomblare (vir die lok van bestuiwers)\n– kelkblare (vir die beskerming van die vrugbeginsel)",
-    "page": 19
-   }
-  },
-  {
-   "code": "NS-G7-T1-03-03",
-   "en": "pollination and fertilisation are essential processes for flowers to produce seeds",
-   "af": {
-    "concept": "Geslagtelike voortplanting van Angiosperme",
-    "text": "bestuiwing en bevrugting is ‘n noodsaaklike prosesse vir blomme om sade te produseer",
-    "page": 19
-   }
-  },
-  {
-   "code": "NS-G7-T1-03-04",
-   "en": "pollination is the transfer of pollen between plants of the same species for the purpose of fertilisation",
-   "af": {
-    "concept": "Geslagtelike voortplanting van Angiosperme",
-    "text": "bestuiwing is die oordra van stuifmeel tussen plante van dieselfde spesie vir die doel van bevrugting",
-    "page": 19
-   }
-  },
-  {
-   "code": "NS-G7-T1-03-05",
-   "en": "wind and water can facilitate pollination",
-   "af": {
-    "concept": "Geslagtelike voortplanting van Angiosperme",
-    "text": "wind en water kan bestuiwing bevorder",
-    "page": 19
-   }
-  },
-  {
-   "code": "NS-G7-T1-03-06",
-   "en": "pollination can also be aided by pollinators such as insects, birds, mammals",
-   "af": {
-    "concept": "Geslagtelike voortplanting van Angiosperme",
-    "text": "bestuiwing kan ook bevorder word deur bestuiwers soos insekte, voëls, soogdiere",
-    "page": 19
-   }
-  },
-  {
-   "code": "NS-G7-T1-03-07",
-   "en": "flowers have special adaptations to promote pollination, such as large colourful petals, scent and sweet nectar to attract insects and birds",
-   "af": {
-    "concept": "Geslagtelike voortplanting van Angiosperme",
-    "text": "blomme het spesiale aanpassings om bestuiwing te bevorder, soos groot kleurvolle blomblare, geur en soet nektar om insekte en voëls te lok",
-    "page": 19
-   }
-  },
-  {
-   "code": "NS-G7-T1-03-08",
-   "en": "pollinators play an important role in the production of food crops (such as maize) for humans",
-   "af": {
-    "concept": "Geslagtelike voortplanting van Angiosperme",
-    "text": "bestuiwers speel ‘n belangrike rol in die produksie van voedselgewasse (soos mielies) vir menslike gebruik",
-    "page": 19
-   }
-  },
-  {
-   "code": "NS-G7-T1-03-09",
-   "en": "fertilisation is the fusion of the male and female sex cells to produce seeds",
-   "af": {
-    "concept": "Geslagtelike voortplanting van Angiosperme",
-    "text": "bevrugting is die samesmelting van die manlike en vroulike geslagselle om saad te produseer",
-    "page": 19
-   }
-  },
-  {
-   "code": "NS-G7-T1-03-10",
-   "en": "during fertilization the following happens: each mature pollen grain contains two male sex cells. When the pollen attaches to the stigma of a flower from the same species, the pollen produces a pollen tube, which grows down the neck of the style, transporting the male sex cells to the ovule. Within the embryo sac of the ovule, one male sex cell fertilizes the egg, which develops into a seed. The other male sex cell unites with two cells in the embryo sac and this results in the development of the endosperm, the starchy food that feeds the developing seed. The ovary enlarges and becomes a fruit.",
-   "af": {
-    "concept": "Geslagtelike voortplanting van Angiosperme",
-    "text": "tydens bevrugting gebeur die volgende: elke volwasse stuifmeelkorrel bevat twee manlike geslagselle. Wanneer die stuifmeel aan die stempel van ‘n blom van dieselfde spesie heg, produseer dit ‘n stuifmeelbuis, wat in die nek van die styl groei, en die manlike geslagselle na die vrugbeginsel voer. Binne die embriosak van die vrugbeginsel, bevrug een manlike geslagsel die eiersel, wat in ‘n saad ontwikkel. Die ander manlike geslagsel verenig met twee selle in die embriosak en die resultaat is die ontwikkeling van die endosperm, ‘n styselryke voedsel waarop die saad voed in die ontwikkelende stadium. Die vrugbeginsel vergroot en vorm ‘n vrug.",
-    "page": 19
-   }
-  },
-  {
-   "code": "NS-G7-T1-03-11",
-   "en": "the seeds are contained in fruit",
-   "af": {
-    "concept": "Geslagtelike voortplanting van Angiosperme",
-    "text": "die saad word binne in vrugte gevind",
-    "page": 19
-   }
-  },
-  {
-   "code": "NS-G7-T1-03-12",
-   "en": "fruits and seeds are dispersed in various ways",
-   "af": {
-    "concept": "Geslagtelike voortplanting van Angiosperme",
-    "text": "vrugte en sade word op verskeie maniere versprei",
-    "page": 19
-   }
-  },
-  {
-   "code": "NS-G7-T1-03-13",
-   "en": "the main purpose of reproduction is for the sperm (male sex cell) and egg (female sex cell) to combine, develop and produce a baby",
-   "af": {
-    "concept": "Menslike Voortplanting",
-    "text": "die hoofdoel van voortplanting is vir die sperm (manlike geslagsel) en die eiersel (vroulike geslagsel) om te kombineer, vir die ontwikkel en vorming van ‘n baba",
-    "page": 20
-   }
-  },
-  {
-   "code": "NS-G7-T1-03-14",
-   "en": "puberty is the stage in the human life cycle when sexual organs mature for reproduction",
-   "af": {
-    "concept": "Menslike Voortplanting",
-    "text": "puberteit is die stadium in die menslike lewensiklus wanneer seksuele organe vir reproduksie volwasse word",
-    "page": 20
-   }
-  },
-  {
-   "code": "NS-G7-T1-03-15",
-   "en": "humans also experience drastic physical and emotional changes during this stage",
-   "af": {
-    "concept": "Menslike Voortplanting",
-    "text": "mense ervaar ook drastiese fisiese en emosionele veranderinge gedurende hierdie stadium",
-    "page": 20
-   }
-  },
-  {
-   "code": "NS-G7-T1-03-16",
-   "en": "the male reproductive organs include the penis and the testis (produces sperm cells)",
-   "af": {
-    "concept": "Menslike Voortplanting",
-    "text": "die manlike voortplantingsorgane sluit in die penis en die testis (bevat spermselle)",
-    "page": 20
-   }
-  },
-  {
-   "code": "NS-G7-T1-03-17",
-   "en": "the female reproductive organs include the vagina, uterus, ovaries (contain egg cells/ ova)",
-   "af": {
-    "concept": "Menslike Voortplanting",
-    "text": "die vroulike voortplantingsorgane sluit die vagina, uterus, ovaria (bevat eierselle / ova)",
-    "page": 20
-   }
-  },
-  {
-   "code": "NS-G7-T1-03-18",
-   "en": "fertilisation is a process when the sperm fuses with the egg",
-   "af": {
-    "concept": "Menslike Voortplanting",
-    "text": "bevrugting is ‘n proses wanneer die sperm met die eiersel versmelt",
-    "page": 20
-   }
-  },
-  {
-   "code": "NS-G7-T1-03-19",
-   "en": "the uterus develops a thick layer of blood in preparation for a fertilised egg",
-   "af": {
-    "concept": "Menslike Voortplanting",
-    "text": "die uterus ontwikkel ‘n dik bloedlaag in voorbereiding vir ‘n bevrugte eiersel",
-    "page": 20
-   }
-  },
-  {
-   "code": "NS-G7-T1-03-20",
-   "en": "if fertilisation does not take place, menstruation occurs. The thick layer of blood breaks down and is released through the vagina",
-   "af": {
-    "concept": "Menslike Voortplanting",
-    "text": "as bevrugting nie plaasvind nie, vind menstruasie plaas. Die dik bloedlaag breek en word vrygestel deur die vagina",
-    "page": 20
-   }
-  },
-  {
-   "code": "NS-G7-T1-03-21",
-   "en": "if fertilisation takes place, the fertilised egg is embedded (implanted) in the blood lining of the uterus. This leads to pregnancy.",
-   "af": {
-    "concept": "Menslike Voortplanting",
-    "text": "indien bevrugting plaasvind, word die bevrugte eiersel ingebed (ingeplant) in die bloedvoering van die uterus. Dit lei tot swangerskap",
-    "page": 20
-   }
-  },
-  {
-   "code": "NS-G7-T1-03-22",
-   "en": "pregnancy can be prevented by using contraceptives such as condoms to prevent the sperm reaching the egg",
-   "af": {
-    "concept": "Menslike Voortplanting",
-    "text": "swangerskap kan voorkom word deur die gebruik van voorbehoedmiddels soos kondome om te verhoed dat die sperm nie die eiersel bereik nie",
-    "page": 20
-   }
-  },
-  {
-   "code": "NS-G7-T1-03-23",
-   "en": "condoms also prevent the transmission of HIV/AIDS and other STDs (sexually transmitted diseases), if used effectively\n[Note: It is important that learners understand that early sexual activity can have serious consequences. Learners need to know enough about this topic to be able to make informed decisions and responsible choices]",
-   "af": {
-    "concept": "Menslike Voortplanting",
-    "text": "kondome verhoed ook die oordrag van MIV / VIGS en ander seksueel oordraagbare siektes, indien dit effektief gebruik word",
-    "page": 20
-   },
-   "note": "The ATP adds the CAPS note or footnote in brackets. The KABV prints it separately; only the main line is given here."
-  },
-  {
-   "code": "NS-G7-T1-04-01",
-   "en": "a species is a category within the classification system. Living things of the same type belong to the same species. For example, humans are one species and dogs are another species",
-   "af": {
-    "concept": "Variasies bestaan binne ‘n spesie",
-    "text": "‘n spesie is ‘n kategorie binne die klassifikasie-stelsel. Lewende dinge van dieselfde soort behoort aan dieselfde spesie. Byvoorbeeld, die mens is een spesie en honde is ‘n ander spesie",
-    "page": 21
-   }
-  },
-  {
-   "code": "NS-G7-T1-04-02",
-   "en": "individuals of the same species can reproduce to make more individuals of the same species",
-   "af": {
-    "concept": "Variasies bestaan binne ‘n spesie",
-    "text": "individue van dieselfde spesie kan reproduseer om meer individue van dieselfde spesie te maak",
-    "page": 21
-   }
-  },
-  {
-   "code": "NS-G7-T1-04-03",
-   "en": "all people are human (Homo sapiens) and belong to the same species",
-   "af": {
-    "concept": "Variasies bestaan binne ‘n spesie",
-    "text": "alle mense is menslik (Homo sapiens) en behoort tot dieselfde spesie",
-    "page": 21
-   }
-  },
-  {
-   "code": "NS-G7-T1-04-04",
-   "en": "differences between living things of the same species is called variation",
-   "af": {
-    "concept": "Variasies bestaan binne ‘n spesie",
-    "text": "verskille tussen lewende dinge van dieselfde spesie word variasie genoem",
-    "page": 21
-   }
-  },
-  {
-   "code": "NS-G7-T1-04-05",
-   "en": "variation amongst humans can be inherited. Some inherited characteristics are height and tongue-rolling",
-   "af": {
-    "concept": "Variasies bestaan binne ‘n spesie",
-    "text": "variasie tussen mense kan oorgeërf word. Sommige geërfde eienskappe is lengte en om die tong te rol",
-    "page": 21
-   }
-  },
-  {
-   "code": "NS-G7-T2-01-01",
-   "en": "the Periodic Table of Elements is a classification system for the elements which make up matter and materials in the world [an element is a pure substance which cannot be broken down further]",
-   "af": {
-    "concept": "Rangskikking die elemente op die Periodieke Tabel",
-    "text": "die Periodieke Tabel is ‘n klassifikasie stelsel vir die elemente waaruit materie en materiale in die wêreld bestaan [‘n element is ‘n suiwer stof wat nie verder afgebreek kan word nie]",
-    "page": 25
-   }
-  },
-  {
-   "code": "NS-G7-T2-01-02",
-   "en": "the Periodic Table was devised by Dmitri Mendeleev in the 1860s. He arranged the elements according to their properties in a table format",
-   "af": {
-    "concept": "Rangskikking die elemente op die Periodieke Tabel",
-    "text": "die Periodieke Tabel is geskep deur Dmitri Mendeleev in die 1860’s. Hy het die elemente in ‘n tabelvorm gerangskik volgens hulle eienskappe",
-    "page": 25
-   }
-  },
-  {
-   "code": "NS-G7-T2-01-03",
-   "en": "the elements of the Periodic Table are arranged into three main categories; metals, semi-metals and non-metals:\n– metals are arranged on the left hand side of the table\n– non-metals are found on the far right hand side of the table\n– semi-metals are found in the region between metals and nonmetals",
-   "af": {
-    "concept": "Rangskikking die elemente op die Periodieke Tabel",
-    "text": "die elemente op die Periodieke Tabel word in drie hoof kategorieë verdeel, metale, semi-metale en nie-metale:\n– metale word gevind op die linkerkant van die tabel\n– nie-metale word gevind op die ver regterkant van die tabel\n– semi-metale, word gevind in die streek tussen metale en nie-metale",
-    "page": 25
-   }
-  },
-  {
-   "code": "NS-G7-T2-01-04",
-   "en": "each element has its own name, symbol, atomic number and position on the Periodic Table",
-   "af": {
-    "concept": "Rangskikking die elemente op die Periodieke Tabel",
-    "text": "elke element het sy eie naam, simbool, atoomgetal en posisie op die Periodieke Tabel",
-    "page": 25
-   }
-  },
-  {
-   "code": "NS-G7-T2-01-05",
-   "en": "metals are usually shiny, ductile and malleable, solid (except mercury) and have high melting and boiling points",
-   "af": {
-    "concept": "metale",
-    "text": "metale is gewoonlik blink, buigbaar en smeebaar, vaste stowwe (behalwe kwik) en het ‘n hoë smelt-en kookpunt",
-    "page": 25
-   }
-  },
-  {
-   "code": "NS-G7-T2-01-06",
-   "en": "non-metals have a variety of different properties (depending on whether they are solids or gases)",
-   "af": {
-    "concept": "metale",
-    "text": "nie-metale het ‘n verskeidenheid van verskillende eienskappe (afhangende van of hulle vaste stowwe of gasse is)",
-    "page": 25
-   }
-  },
-  {
-   "code": "NS-G7-T2-01-07",
-   "en": "semi-metals are solids and have some properties of metals and some properties of non-metal",
-   "af": {
-    "concept": "metale",
-    "text": "semi-metaal is vaste stowwe en het ‘n paar eienskappe van metale en ‘n paar eienskappe van nie-metale",
-    "page": 25
-   }
-  },
-  {
-   "code": "NS-G7-T2-02-01",
-   "en": "properties of materials determine their suitability for a particular use such as: (refer to Grade 5 Energy & Change)\n– boiling and melting points\n– electrical conductivity\n– heat conductivity",
-   "af": {
-    "concept": "Fisiese eienskappe van materiaal",
-    "text": "eienskappe van materiale bepaal die geskiktheid vir ‘n spesifieke gebruik, soos: (verwys na Graad 5 Energie en Verandering)\n– kook-en smeltpunte\n– elektriese geleidingsvermoë\n– hitte geleiding",
-    "page": 22
-   },
-   "note": "The ATP keeps only some of the CAPS sub-points (it leaves out strength and flexibility); the matching KABV sub-points are given."
-  },
-  {
-   "code": "NS-G7-T2-02-02",
-   "en": "the boiling point of a substance is the temperature at which the liquid starts boiling (boiling is a rapid change in state from a liquid state to a gas state)",
-   "af": {
-    "concept": "Fisiese eienskappe van materiaal",
-    "text": "die kookpunt van ‘n stof is die temperatuur waarteen die vloeistof begin kook (kook is ‘n vinnige verandering in die staat van ‘n vloeibare toestand na ‘n gastoestand)",
-    "page": 22
-   }
-  },
-  {
-   "code": "NS-G7-T2-02-03",
-   "en": "other factors (such as cost, colour and texture) are also taken into account when using materials",
-   "af": {
-    "concept": "Fisiese eienskappe van materiaal",
-    "text": "ander faktore (soos koste, kleur en tekstuur) word ook in ag geneem by die gebruik van material",
-    "page": 22
-   }
-  },
-  {
-   "code": "NS-G7-T2-02-04",
-   "en": "the production and/or use of materials such as metals, plastics and fuels has an impact on the environment",
-   "af": {
-    "concept": "Impak op die omgewing",
-    "text": "die produksie en / of gebruik van materiale soos metale, plastiek en brandstof het ‘n impak op die omgewing",
-    "page": 22
-   }
-  },
-  {
-   "code": "NS-G7-T2-03-01",
-   "en": "a mixture is made up of two or more substances or materials that have different physical properties. Where the properties differ, the substances can be separated",
-   "af": {
-    "concept": "Mengsels",
-    "text": "‘n mengsel is twee of meer stowwe of materiale wat verskillende fisiese eienskappe het. Waar die eienskappe verskil, kan die stowwe geskei word",
-    "page": 22
-   }
-  },
-  {
-   "code": "NS-G7-T2-03-02",
-   "en": "the physical properties of the materials in a mixture determine the separating method to be used",
-   "af": {
-    "concept": "Metodes van fisiese skeiding",
-    "text": "die fisiese eienskappe van die materiaal in ‘n mengsel bepaal die skeiding metode wat gebruik kan word",
-    "page": 22
-   }
-  },
-  {
-   "code": "NS-G7-T2-03-03",
-   "en": "some methods used to separate materials include hand sorting (separating sheep wool from thorns), sieving (separating stones from sand), filtration (separating sand from water) (refer to Grade 6 Matter & Materials)",
-   "af": {
-    "concept": "Metodes van fisiese skeiding",
-    "text": "sommige van die metodes wat gebruik word om materiaal te skei sluit in: hand sorteer (skeiding van skaapwol van dorings), sif (skei klippe van sand), filtrasie (skei sand van water) (verwys na Graad 6 Materie & Materials)",
-    "page": 22
-   }
-  },
-  {
-   "code": "NS-G7-T2-03-04",
-   "en": "additional methods include\n– using a magnet (separating iron from sand)\n– evaporation (retrieving salt from sea water)\n– distillation (retrieving pure water from sea water). Distillation always involves boiling and condensation [change from gas to a liquid]\n– chromatography (separating different colour pigments from one colour pigment, such as black",
-   "af": {
-    "concept": "Metodes van fisiese skeiding [vervolg ...]",
-    "text": "addisionele metodes sluit in:\n– - met behulp van ‘n magneet (die skeiding van ystervysels uit sand)\n– - verdamping (herwinning van sout uit seewater)\n– - distillasie (herwinning van suiwer water van die see water). Distillasie behels altyd kook en kondensasie [verandering van gas na ‘n vloeistof]\n– - chromatografie (die skeiding van verskillende kleur pigmente van een kleur pigment, soos swart",
-    "page": 23
-   }
-  },
-  {
-   "code": "NS-G7-T2-03-05",
-   "en": "it is every person’s responsibility to dispose of waste in a proper way",
-   "af": {
-    "concept": "Sortering en herwinning van materiale",
-    "text": "dit is elke persoon se verantwoordelikheid om afval weg te gooi op ‘n behoorlike manier",
-    "page": 23
-   }
-  },
-  {
-   "code": "NS-G7-T2-03-06",
-   "en": "only certain materials are suitable for recycling, such as metals, plastics and glass. Organic waste can be made into compost. Material which cannot be recycled has to be dumped",
-   "af": {
-    "concept": "Sortering en herwinning van materiale",
-    "text": "slegs sekere materiale is geskik vir herwinning, soos metale, plastiek en glas. Organiese afval kan gebruik word vir kompos. Materiaal wat nie herwin kan word nie moet weggegooi word",
-    "page": 23
-   }
-  },
-  {
-   "code": "NS-G7-T2-03-07",
-   "en": "local authorities have systems for sorting and disposing of waste materials",
-   "af": {
-    "concept": "Sortering en herwinning van materiale",
-    "text": "plaaslike owerhede het ‘n stelsel vir die sorteer en weggooi van afvalmateriaal",
-    "page": 23
-   }
-  },
-  {
-   "code": "NS-G7-T2-03-08",
-   "en": "there are negative consequences associated with poor waste management such as pollution of water, soil and the environment; health hazards and diseases; blockage of sewage and water drainage systems; waste of land used for landfills; wastage of valuable materials which could be recycled",
-   "af": {
-    "concept": "Sortering en herwinning van materiale",
-    "text": "daar is negatiewe gevolge wat verband hou met ‘n swak afvalbestuur soos die besoedeling van water, grond en die omgewing, gesondheid gevare en siektes; verstopping van riool- en waterpype dreineringstelsels, vermorsing van grond wat gebruik word vir stortingtereine , vermorsing van waardevolle materiaal wat herwin kon word",
-    "page": 23
-   }
-  },
-  {
-   "code": "NS-G7-T2-04-01",
-   "en": "the human tongue can sense four different tastes, salty, sweet, sour and bitter [There is a survival advantage to being able to distinguish these tastes, such as selecting a ripe apple which usually tastes sweet, but discarding an unripe one which tastes sour]\n[Note: not all substances are safe to taste]",
-   "af": {
-    "concept": "Smaak van stowwe",
-    "text": "die menslike tong kan vier verskillende smake, sout, soet, suur en bitter onderskei",
-    "page": 23
-   },
-   "note": "The ATP adds the CAPS note or footnote in brackets. The KABV prints it separately; only the main line is given here."
-  },
-  {
-   "code": "NS-G7-T2-04-02",
-   "en": "acids and bases are an important group of chemicals",
-   "af": {
-    "concept": "Eienskappe van sure, basisse en neutral",
-    "text": "sure en basisse is ‘n belangrike groep chemikalieë",
-    "page": 23
-   }
-  },
-  {
-   "code": "NS-G7-T2-04-03",
-   "en": "many foods and household chemicals can be classified as acids, bases, or neutrals depending on their properties",
-   "af": {
-    "concept": "Eienskappe van sure, basisse en neutral",
-    "text": "baie voedsel en huishoudelike chemikalieë kan geklassifiseer word as sure, basisse, of neutrale afhangende van hulle eienskappe",
-    "page": 23
-   }
-  },
-  {
-   "code": "NS-G7-T2-04-04",
-   "en": "acids (such as lemon and other fruit juices, vinegar, tartaric acid, swimming pool acid) have the following properties\n– taste sour\n– feel rough on the skin\n– many are dangerous to taste or feel (are corrosive)",
-   "af": {
-    "concept": "Eienskappe van sure, basisse en neutrale [vervolg ...]",
-    "text": "sure (soos suurlemoen en ander vrugtesappe, asyn, wynsteensuur, swembadsuur) het die volgende eienskappe:\n– smaak suur\n– voel grof op die vel\n– baie gevaarlik om te proe of te voel (is ‘n bytstof)",
-    "page": 24
-   }
-  },
-  {
-   "code": "NS-G7-T2-04-05",
-   "en": "bases (such as bicarbonate of soda, washing powder, most soaps, bleach and household cleaners) have the following properties\n– taste bitter\n– feel slippery on the skin\n– many are dangerous to taste or feel (are corrosive)\n[soluble bases are called alkaline/s]",
-   "af": {
-    "concept": "Eienskappe van sure, basisse en neutrale [vervolg ...]",
-    "text": "basisse (soos koeksoda, waspoeier, die meeste seep, bleikmiddel en huishoudelike skoonmaakmiddels) het die volgende eienskappe:\n– bitter smaak\n– gladde voel op die vel\n– baie gevaarlik om te proe of te voel (is ‘n bytstof)",
-    "page": 24
-   },
-   "note": "The ATP adds the CAPS note or footnote in brackets. The KABV prints it separately; only the main line is given here."
-  },
-  {
-   "code": "NS-G7-T2-04-06",
-   "en": "neutrals (such as pure water, salt solution, sugar solution, cooking oil) are neither acids nor bases",
-   "af": {
-    "concept": "[Oplosbare basisse word alkaliese / s genoem]",
-    "text": "neutrale (soos suiwer water, soutoplossing, suikeroplossing, kookolie) is nie ‘n sure of ‘n basis nie",
-    "page": 24
-   }
-  },
-  {
-   "code": "NS-G7-T2-04-07",
-   "en": "red and blue litmus paper can be used to test/indicate whether a substance is an acid, a base or a neutral\n– red litmus paper remains red in an acid and a neutral, but turns blue in a base\n– blue litmus paper remains blue in a base and a neutral, but turns red in an acid",
-   "af": {
-    "concept": "Suur-basisaanwysers",
-    "text": "rooi en blou lakmoespapier kan gebruik word om te toets / aandui of ‘n stof ‘n suur, ‘n basis of ‘n neutral is\n– rooi lakmoespapier bly rooi in ‘n suur en ‘n neutrale, maar verander blou in ‘n basis\n– blou lakmoespapier bly blou in ‘n basis en ‘n neutrale, maar word rooi in ‘n suur",
-    "page": 24
-   },
-   "note": "CAPS prints these as one bullet with sub-points; the KABV prints separate bullets. The KABV lines are given in the same order."
-  },
-  {
-   "code": "NS-G7-T2-04-08",
-   "en": "we always use both red and blue litmus to test a substance",
-   "af": {
-    "concept": "Suur-basisaanwysers",
-    "text": "ons toets altyd ‘n stof deur gebruik te maak van beide die rooi- en blou lakmoespapier",
-    "page": 24
-   }
-  },
-  {
-   "code": "NS-G7-T3-01-01",
-   "en": "energy is needed to make everything work, move or live",
-   "af": {
-    "concept": "Hernubare en nie-hernubare bronne van energie",
-    "text": "energie is nodig om alles te laat werk, vir beweging en om te lewe",
-    "page": 27
-   }
-  },
-  {
-   "code": "NS-G7-T3-01-02",
-   "en": "a source of energy has energy stored waiting to be used, or energy that is needed to make something happen\n– non-renewable sources of energy cannot be replenished once used, such as fossil fuels (coal, oil, natural gas) and nuclear fuels (such as uranium)\n[Links to Planet Earth and Beyond Grade 7 term 4]",
-   "af": {
-    "concept": "Hernubare en nie-hernubare bronne van energie",
-    "text": "‘n bron van energie is gestoorde / opgebergde energie wat wag om gebruik te word, of energie wat nodig is om iets te laat gebeur\n– nie-hernubare bronne van energie kan nie aangevul word, nadat dit gebruik is nie, soos fossielbrandstowwe (steenkool, olie, natuurlike gas) en kernbrandstowwe (soos uraan) [Verwys ook na Planeet Aarde en die Ruimte Graad 7 kwartaal 4]",
-    "page": 27
-   },
-   "note": "The ATP splits one CAPS bullet into two lines; the matching part of the KABV bullet is given."
-  },
-  {
-   "code": "NS-G7-T3-01-03",
-   "en": "renewable sources of energy are continually replenished, such as hydro power, wind, sunlight, biofuel (wood)",
-   "af": {
-    "concept": "Hernubare en nie-hernubare bronne van energie",
-    "text": "hernubare bronne van energie word voortdurend aangevul, soos hidro-krag, wind, sonlig, biobrandstof (hout)",
-    "page": 27
-   },
-   "note": "The ATP splits one CAPS bullet into two lines; the matching part of the KABV bullet is given."
-  },
-  {
-   "code": "NS-G7-T3-02-01",
-   "en": "potential energy is energy that is stored in a system, such as in a stretched rubber band, a weight balanced on the edge of a table, a cell (battery), fuel",
-   "af": {
-    "concept": "Potensiële energie",
-    "text": "potensiële energie is energie wat geberg word in ‘n stelsel, soos in ‘n uitgestrekte rekkie, ‘n gewig gebalanseer op die rand van ‘n tafel, ‘n sel (battery), brandstof",
-    "page": 27
-   }
-  },
-  {
-   "code": "NS-G7-T3-02-02",
-   "en": "there is also potential energy in food [all energy is measured in a unit called the joule (J)]. The energy content in foods is usually labelled on food packaging [Note: definition and calculation of joules is NOT required]",
-   "af": {
-    "concept": "Potensiële energie",
-    "text": "daar is ook potensiële energie in voedsel [die energie word gemeet in ‘n eenheid wat ons joule (J) noem]. Die energie- inhoud van voedsel kan op die voedsel verpakkings gesien word. [Let wel: definisie en berekening van joule word nie vereis nie]",
-    "page": 27
-   }
-  },
-  {
-   "code": "NS-G7-T3-02-03",
-   "en": "kinetic energy is the energy that a body has when it is moving, such as when a rubber band snaps back, a weight falls off a table, wind blows, water falls, a vehicle moves, current flows through a circuit (electricity)",
-   "af": {
-    "concept": "Kinetiese energie",
-    "text": "kinetiese energie is die energie wat ‘n liggaam het wanneer dit beweeg, soos wanneer ‘n rekkie terugskiet, val van ‘n gewig vanaf ‘n tafel, wind wat waai, water wat val, ‘n voertuig wat beweeg, ‘n elektriese stroom wat deur ‘n stroombaan (elektrisiteit) vloei",
-    "page": 27
-   }
-  },
-  {
-   "code": "NS-G7-T3-02-04",
-   "en": "potential and kinetic energy are involved in\n– mechanical systems\n– thermal (heating) systems\n– electrical systems\n– biological systems\n[a system is a set of parts working together]",
-   "af": {
-    "concept": "Potensiële en kinetiese energie in stelsels",
-    "text": "potensiële en kinetiese energie is betrokke in:\n– meganiese stelsels\n– verwarmingstelsels\n– elektriese stelsels\n– biologiese sisteme",
-    "page": 27
-   },
-   "note": "The ATP adds the CAPS note or footnote in brackets. The KABV prints it separately; only the main line is given here."
-  },
-  {
-   "code": "NS-G7-T3-02-05",
-   "en": "energy can neither be created nor destroyed but can be converted from one form to another",
-   "af": {
-    "concept": "Die wet van energie behoud",
-    "text": "Energie kan nie geskep of vernietig word nie, maar kan van een vorm na ‘n ander omgeskakel word",
-    "page": 28
-   }
-  },
-  {
-   "code": "NS-G7-T3-02-06",
-   "en": "energy can be transferred in a system when different parts of the system interact with one another and cause changes [Approach should be to provide learners with examples rather than a definition]",
-   "af": {
-    "concept": "Die wet van energie behoud",
-    "text": "energie kan oorgedra word in ‘n stelsel wanneer verskillende dele van die stelsel in wisselwerking met mekaar is en veranderinge veroorsaak [in die benadering moet voorbeelde eerder as definisie aan leerders gegee word]",
-    "page": 28
-   }
-  },
-  {
-   "code": "NS-G7-T3-02-07",
-   "en": "energy can also be transferred from one system to another such as from an electrical system to a mechanical system in a motor",
-   "af": {
-    "concept": "Die wet van energie behoud",
-    "text": "energie kan ook van een stelsel na ‘n ander oorgedra word, soos van ‘n elektriese stelsel na ‘n meganiese stelsel in ‘n motor",
-    "page": 28
-   }
-  },
-  {
-   "code": "NS-G7-T3-03-01",
-   "en": "heating is a process in which energy is transferred from a hotter body to cooler body",
-   "af": {
-    "concept": "Verhitting as ‘n oordrag van energie",
-    "text": "verwarming is ‘n proses wat energie van ‘n warmer liggaam oorgedra word na ‘n kouer liggaam",
-    "page": 28
-   }
-  },
-  {
-   "code": "NS-G7-T3-03-02",
-   "en": "the energy transfer continues until both bodies are at the same temperature",
-   "af": {
-    "concept": "Verhitting as ‘n oordrag van energie",
-    "text": "die energie-oordrag hou aan totdat albei liggame by dieselfde temperatuur is",
-    "page": 28
-   }
-  },
-  {
-   "code": "NS-G7-T3-03-03",
-   "en": "heat is transferred in three ways by:\n– conduction\n– convection\n– radiation",
-   "af": {
-    "concept": "Verhitting as ‘n oordrag van energie",
-    "text": "hitte kan oorgedra word op drie maniere:\n– geleiding\n– stroming / konveksie\n– straling",
-    "page": 28
-   }
-  },
-  {
-   "code": "NS-G7-T3-03-04",
-   "en": "is the transfer of heat between solid objects that are in direct physical contact with each other",
-   "af": {
-    "concept": "Geleiding",
-    "text": "dit is die oordrag van hitte tussen soliede voorwerpe wat in direkte fisiese kontak met mekaar is",
-    "page": 28
-   }
-  },
-  {
-   "code": "NS-G7-T3-03-05",
-   "en": "heat “travels” from the source of heat through the object, or from one object to another by conduction",
-   "af": {
-    "concept": "Geleiding",
-    "text": "hitte beweeg van die bronbron deur die voorwerp, of van een voorwerp na ‘n ander deur geleiding",
-    "page": 28
-   }
-  },
-  {
-   "code": "NS-G7-T3-03-06",
-   "en": "metals are conductors of heat. Some metals conduct heat better than others",
-   "af": {
-    "concept": "Geleiding",
-    "text": "metale is geleiers van hitte. Sommige metale gelei hitte beter as ander",
-    "page": 28
-   }
-  },
-  {
-   "code": "NS-G7-T3-03-07",
-   "en": "good conductors are used for making things such as cooking pots",
-   "af": {
-    "concept": "Geleiding",
-    "text": "goeie geleiers word gebruik vir die maak van dinge soos kastrolle",
-    "page": 28
-   }
-  },
-  {
-   "code": "NS-G7-T3-03-08",
-   "en": "other materials prevent/slow down conduction of heat, and are called insulators of heat (such as plastics and wood). These are generally poor conductors of heat",
-   "af": {
-    "concept": "Geleiding",
-    "text": "ander materiaal voorkom / vertraag geleiding van hitte, en word isoleerders genoem (soos plastiek en hout). Dit is oor die algemeen swak geleiers van hitte",
-    "page": 28
-   }
-  },
-  {
-   "code": "NS-G7-T3-03-09",
-   "en": "is the transfer of heat from one place to another by the movement of liquid or gas particles\n– air and water expand when heated and the particles move upwards. When cooled they move down again. This is called a convection current",
-   "af": {
-    "concept": "Stroming / Konveksie",
-    "text": "is die oordrag van hitte van een plek na ‘n ander deur die beweging van vloeistof of gasdeeltjies\n– lug en water sit uit wanneer dit verhit word en die deeltjies beweeg opwaarts.Wanneer dit afgekoel beweeg hulle weer af. Dit staan bekend as konveksiestrome",
-    "page": 29
-   }
-  },
-  {
-   "code": "NS-G7-T3-03-10",
-   "en": "radiation is the transfer of heat and does not require physical contact or movement of particles",
-   "af": {
-    "concept": "Straling",
-    "text": "straling is die oordrag van hitte en vereis nie fisiese kontak of beweging van deeltjies nie",
-    "page": 29
-   }
-  },
-  {
-   "code": "NS-G7-T3-03-11",
-   "en": "the heat from the Sun travels mainly by radiation across empty space to the Earth",
-   "af": {
-    "concept": "Straling",
-    "text": "hitte van die son beweeg hoofsaaklik deur straling, deur die leë ruimte na die Aarde",
-    "page": 29
-   }
-  },
-  {
-   "code": "NS-G7-T3-03-12",
-   "en": "shiny surfaces (such as silver) are good reflectors of radiant heat and dark surfaces (such as black) absorb heat energy (links to Light in Grade 8 and FET)",
-   "af": {
-    "concept": "Straling",
-    "text": "blink oppervlakke (soos silwer) is ‘n goeie weerkaatsers van hitte en donker oppervlakke (soos swart) absorber hitte-energie (Kyk na lig in Graad 8 en VOO)",
-    "page": 29
-   }
-  },
-  {
-   "code": "NS-G7-T3-03-13",
-   "en": "radiation heats up dark surfaces more quickly (absorb heat) than it heats up shiny surfaces (reflect heat)",
-   "af": {
-    "concept": "Straling",
-    "text": "straling verhit donker oppervlaktes vinniger (absorbeer hitte) as blink oppervlakke (reflekteer hitte)",
-    "page": 29
-   }
-  },
-  {
-   "code": "NS-G7-T3-04-01",
-   "en": "heat can be ‘lost’ through conduction, convection and radiation from our bodies and objects such as electric geysers,",
-   "af": {
-    "concept": "Gebruik van isolasie material",
-    "text": "hitte kan deur geleiding, konveksie en straling van ons liggame en voorwerpe soos elektriese geisers ‘verlore’ gaan",
-    "page": 30
-   }
-  },
-  {
-   "code": "NS-G7-T3-04-02",
-   "en": "heat can also be gained through radiation, conduction and convection, for example in solar water heaters",
-   "af": {
-    "concept": "Gebruik van isolasie material",
-    "text": "hitte kan ook verkry word deur uitstraling, geleiding en konveksie, byvoorbeeld in sonkragwaterverwarmers",
-    "page": 30
-   }
-  },
-  {
-   "code": "NS-G7-T3-04-03",
-   "en": "people use insulating materials to help minimise heat loss in winter or heat gain in summer",
-   "af": {
-    "concept": "Gebruik van isolasie material",
-    "text": "mense gebruik isolasie materiaal om hitteverlies in die winter te verminder of hitte wins in die somer te vermeerder",
-    "page": 30
-   }
-  },
-  {
-   "code": "NS-G7-T3-04-04",
-   "en": "insulating materials slow down heat transfer (heat loss or gain) through conduction, convection and radiation. Insulators are used:\n– for making things such as “cool boxes”\n– in the ceilings of buildings,\n– for clothing (such as coats, jerseys, woolly hats) and blankets",
-   "af": {
-    "concept": "Gebruik van isolasie material",
-    "text": "isolasie materiaal verlaag hitte-oordrag deur geleiding, konveksie en straling (hitte verlies of wins). Isolators word gebruik:\n– vir die maak van dinge soos koelhouers\n– in die plafonne van geboue,\n– vir klere (soos jasse, truie, wollerige hoede) en komberse",
-    "page": 30
-   }
-  },
-  {
-   "code": "NS-G7-T3-04-05",
-   "en": "conservation of heat energy in homes and buildings can be improved by minimising heat loss in winter and heat gain in summer",
-   "af": {
-    "concept": "Gebruik van isolasie material",
-    "text": "behoud van hitte-energie in huise en geboue kan verbeter word deur die vermindering van hitteverlies in die winter en hitte wins in die somer",
-    "page": 30
-   }
-  },
-  {
-   "code": "NS-G7-T3-04-06",
-   "en": "many indigenous, traditional homes and technologies in South Africa are designed for our climate and to be energy efficient",
-   "af": {
-    "concept": "Gebruik van isolasie material",
-    "text": "baie inheemse, tradisionele huise en tegnologie in Suid-Afrika is ontwerp vir ons klimaat en om energie- doeltreffende te wees",
-    "page": 30
-   }
-  },
-  {
-   "code": "NS-G7-T3-05-01",
-   "en": "systems such as appliances, tools, vehicles, machines provide useful energy outputs",
-   "af": {
-    "concept": "Nuttige en “vermorste” energie",
-    "text": "stelsels soos toestelle, gereedskap, voertuie, masjiene verskaf nuttige energie uitsette",
-    "page": 31
-   }
-  },
-  {
-   "code": "NS-G7-T3-05-02",
-   "en": "some energy that is transferred in a system can escape to the surrounding environment as ‘wasted energy’",
-   "af": {
-    "concept": "Nuttige en “vermorste” energie",
-    "text": "van die energie wat oorgedra word in ‘n stelsel kan verlore gaan in die omliggende omgewing en staan as ‘vermorste energie’ bekend",
-    "page": 31
-   }
-  },
-  {
-   "code": "NS-G7-T3-05-03",
-   "en": "the output energy in a system is always less than the input energy, because some of the energy escapes to the surroundings",
-   "af": {
-    "concept": "Nuttige en “vermorste” energie",
-    "text": "die uitsetenergie in ‘n stelsel is altyd minder as die insetenergie, want sommige van die energie gaan verlore in die omgewing",
-    "page": 31
-   }
-  },
-  {
-   "code": "NS-G7-T3-05-04",
-   "en": "‘wasted’ energy can escape in the form of heat and/or sound\n– sound is an example of ‘wasted’ energy in an electric drill, food processor, hair dryer",
-   "af": {
-    "concept": "Nuttige en “vermorste” energie",
-    "text": "“Vermorste” energie kan ontsnap in die vorm van hitte en / of klank\n– klank is ‘n voorbeeld van “vermorste” energie in ‘n elektriese boor, voedselverwerker, haardroër",
-    "page": 31
-   },
-   "note": "CAPS prints these as one bullet with sub-points; the KABV prints separate bullets. The KABV lines are given in the same order."
-  },
-  {
-   "code": "NS-G7-T3-05-05",
-   "en": "heat is an example of ‘wasted’ energy in a candle, lamp, engine",
-   "af": {
-    "concept": "Nuttige en “vermorste” energie",
-    "text": "hitte is ‘n voorbeeld van ‘vermorste energie’ in ‘n kers, lamp, enjin",
-    "page": 31
-   }
-  },
-  {
-   "code": "NS-G7-T4-01-01",
-   "en": "the Sun radiates heat and light in all directions",
-   "af": {
-    "concept": "Sonenergie en die Aarde se seisoene",
-    "text": "die sonstraal hitte en lig in alle rigtings uit",
-    "page": 33
-   }
-  },
-  {
-   "code": "NS-G7-T4-01-02",
-   "en": "the Earth receives energy from the Sun in the form of heat and light (solar energy)",
-   "af": {
-    "concept": "Sonenergie en die Aarde se seisoene",
-    "text": "die Aarde ontvang energie van die Son in die vorm van hitte en lig (sonkrag)",
-    "page": 33
-   }
-  },
-  {
-   "code": "NS-G7-T4-01-03",
-   "en": "the Earth spins on its axis once per day",
-   "af": {
-    "concept": "Sonenergie en die Aarde se seisoene",
-    "text": "die Aarde draai een keer per dag om sy eie as",
-    "page": 33
-   }
-  },
-  {
-   "code": "NS-G7-T4-01-04",
-   "en": "the Earth’s axis is an imaginary line that goes through the centre of the Earth from the north pole to the south pole",
-   "af": {
-    "concept": "Sonenergie en die Aarde se seisoene",
-    "text": "die Aarde se as is ‘n denkbeeldige lyn wat deur die middelpunt van die Aarde gaan, vanaf die Noordpool na die Suidpool",
-    "page": 33
-   }
-  },
-  {
-   "code": "NS-G7-T4-01-05",
-   "en": "the Earth’s axis is not vertical, it is tilted from the vertical by an angle of 23,5º",
-   "af": {
-    "concept": "Sonenergie en die Aarde se seisoene",
-    "text": "die Aarde se as is nie vertikaal nie, maar word met ‘n hoek van 23,5 º vanaf die vertikale lyn gekantel",
-    "page": 33
-   }
-  },
-  {
-   "code": "NS-G7-T4-01-06",
-   "en": "the tilt of the Earth’s axis does not change as the Earth orbits around the Sun",
-   "af": {
-    "concept": "Sonenergie en die Aarde se seisoene",
-    "text": "die kanteling van die Aarde se as verander nie wanneer die Aarde om die Son wentel nie",
-    "page": 33
-   }
-  },
-  {
-   "code": "NS-G7-T4-01-07",
-   "en": "due to the tilt of the Earth, the intensity of the solar energy (amount per unit area) that reaches different parts of the Earth changes through the year",
-   "af": {
-    "concept": "Sonenergie en die Aarde se seisoene",
-    "text": "as gevolg van die helling van die Aarde se as, veranderdie intensiteit van die sonenergie (die hoeveelheid per eenheid area) deur die loop van die jaar na gelang van die verskillende dele van die Aarde wat bereik word",
-    "page": 33
-   }
-  },
-  {
-   "code": "NS-G7-T4-01-08",
-   "en": "differing intensities of solar energy reaching the southern and northern hemispheres through the year lead to the four seasons",
-   "af": {
-    "concept": "Sonenergie en die Aarde se seisoene",
-    "text": "die verskillende intensiteite van sonenergie wat die Suidelike en Noordelike Halfrond deur die jaar bereik, lei tot die vier seisoene",
-    "page": 33
-   }
-  },
-  {
-   "code": "NS-G7-T4-01-09",
-   "en": "when the solar energy falls more directly on the southern hemisphere, the solar energy is spread over a smaller area and it is summer in the southern hemisphere",
-   "af": {
-    "concept": "Sonenergie en die Aarde se seisoene",
-    "text": "wanneer die sonenergie meer direk op die suidelike halfrond val, is die sonenergie oor ‘n kleiner gebied versprei en is dit somer in die suidelike halfrond",
-    "page": 33
-   }
-  },
-  {
-   "code": "NS-G7-T4-01-10",
-   "en": "when the solar energy falls obliquely (at an extreme angle) on the southern hemisphere, the solar energy is spread over a wider area and it is winter in the southern hemisphere",
-   "af": {
-    "concept": "Sonenergie en die Aarde se seisoene",
-    "text": "wanneer die sonenergie skuins val (op ‘n uiterste hoek) op die suidelike halfrond, is die sonenergie oor ‘n wyer gebied versprei en is dit winter in die suidelike halfrond",
-    "page": 33
-   }
-  },
-  {
-   "code": "NS-G7-T4-01-11",
-   "en": "the length of the day also depends upon the season. In summer, days are longer than in winter. This is also caused by the tilt of the Earth’s axis.",
-   "af": {
-    "concept": "Sonenergie en die Aarde se seisoene",
-    "text": "die lengte van die dag hang ook af van die seisoen. In die somer is dae langer as in die winter. Dit word ook veroorsaak deur die kanteling van die Aarde se as.",
-    "page": 33
-   }
-  },
-  {
-   "code": "NS-G7-T4-01-12",
-   "en": "plants absorb light from the Sun and produce energy containing food (refer to Grade 8)",
-   "af": {
-    "concept": "Sonenergie en lewe op aarde",
-    "text": "plante absorbeer lig van die Son en produseer energie bevattende voedsel (verwys na Graad 8)",
-    "page": 33
-   }
-  },
-  {
-   "code": "NS-G7-T4-01-13",
-   "en": "all plants and animals depend on this process for their energy (refer to Grade 8)",
-   "af": {
-    "concept": "Sonenergie en lewe op aarde",
-    "text": "alle plante en diere is afhanklik van hierdie proses vir hulle energie (verwys na Graad 8)",
-    "page": 33
-   }
-  },
-  {
-   "code": "NS-G7-T4-01-14",
-   "en": "the Sun’s energy sustains all life on Earth",
-   "af": {
-    "concept": "Sonenergie en lewe op aarde",
-    "text": "die Son se energie onderhou lewe op Aarde",
-    "page": 33
-   }
-  },
-  {
-   "code": "NS-G7-T4-01-15",
-   "en": "dead plants and animals can eventually form coal, oil or gas (fossil fuels) after millions of years",
-   "af": {
-    "concept": "Gebergte sonenergie",
-    "text": "dooie plante en diere word uiteindelik na miljoene jare steenkool, olie of gas (fossielbrandstowwe)",
-    "page": 34
-   }
-  },
-  {
-   "code": "NS-G7-T4-01-16",
-   "en": "this happens when:\n– the remains of dead plants and animals are covered by layers of mud and soil\n– the layers press down on these remains\n– more layers lead to increased pressure\n– increased pressure, over long periods of time, changes these remains into coal, oil or gas",
-   "af": {
-    "concept": "Gebergte sonenergie",
-    "text": "Dit gebeur wanneer:\n– die oorblyfsels van dooie plante en diere gedek word deur lae modder en grond\n– die lae druk op hierdie oorblyfsels\n– meer lae lei tot verhoogde druk\n– toenemende druk oor lang periodes van tyd, verander hierdie oorblyfsels in steenkool, olie of gas",
-    "page": 34
-   }
-  },
-  {
-   "code": "NS-G7-T4-01-17",
-   "en": "the coal, oil and gas store energy from the Sun that was absorbed by plant s millions of years ago",
-   "af": {
-    "concept": "Gebergte sonenergie",
-    "text": "die steenkool, olie en gas berg die energie van die Son wat deur die plante miljoene jare gelede opgeneem is",
-    "page": 34
-   }
-  },
-  {
-   "code": "NS-G7-T4-01-18",
-   "en": "humans are using this store of energy (coal, oil and gas) faster than it is being formed (non- renewable resource)",
-   "af": {
-    "concept": "Gebergte sonenergie",
-    "text": "mense gebruik die gestoorde energie (steenkool, olie en gas) vinniger op as wat dit gevorm word (nie-hernubare hullepbron)",
-    "page": 34
-   }
-  },
-  {
-   "code": "NS-G7-T4-02-01",
-   "en": "the Moon revolves around the Earth in its orbit",
-   "af": {
-    "concept": "Relatiewe posisies",
-    "text": "die Maan wentel om die Aarde in sy wentelbaan",
-    "page": 34
-   }
-  },
-  {
-   "code": "NS-G7-T4-02-02",
-   "en": "gravity is the tendency of all objects to attract (pull) each other",
-   "af": {
-    "concept": "Swaartekrag",
-    "text": "swaartekrag is die neiging van alle voorwerpe om mekaar aan te trek",
-    "page": 34
-   }
-  },
-  {
-   "code": "NS-G7-T4-02-03",
-   "en": "the pull of gravity depends on how much mass each object has and how far apart they are\n– more massive objects exert a stronger pull than smaller objects over the same distance\n– for objects of the same mass, the closer they are to each other, the stronger is the pull of gravity between them",
-   "af": {
-    "concept": "Swaartekrag",
-    "text": "die trek van swaartekrag, hang af van die massa van elke voorwerp en hoe ver hulle van mekaar af is\n– groter voorwerpe oefen ‘n sterker aantrekkingskrag uit as kleiner voorwerpe oor dieselfde afstand\n– voorwerpe met dieselfde massa; hoe nader hulle aan mekaar is, hoe sterker is die aantrekkingkrag van swaartekrag tussen hulle",
-    "page": 34
-   }
-  },
-  {
-   "code": "NS-G7-T4-02-04",
-   "en": "the Earth is held in its orbit around the Sun by the pull of the Sun’s gravity",
-   "af": {
-    "concept": "Swaartekrag",
-    "text": "die Aarde word in sy wentelbaan om die Son gehou deur die aantrekkingskrag van die Son se swaartekrag",
-    "page": 34
-   }
-  },
-  {
-   "code": "NS-G7-T4-02-05",
-   "en": "the Moon is held in its orbit around the Earth by the pull of the Earth’s gravity",
-   "af": {
-    "concept": "Swaartekrag",
-    "text": "die Maan word in sy wentelbaan om die Aarde gehou deur die aantrekkingskrag van die Aarde se swaartekrag",
-    "page": 34
-   }
-  },
-  {
-   "code": "NS-G7-T4-02-06",
-   "en": "the Moon also has its own gravity",
-   "af": {
-    "concept": "Swaartekrag",
-    "text": "die Maan het ook sy eie swaartekrag",
-    "page": 34
-   }
-  },
-  {
-   "code": "NS-G7-T4-02-07",
-   "en": "tides are the predictable, repeated rise and fall of sea and ocean levels",
-   "af": {
-    "concept": "Getye",
-    "text": "getye is die voorspelbare, herhaalde opkoms en verlaging van die see en see vlakke",
-    "page": 35
-   }
-  },
-  {
-   "code": "NS-G7-T4-02-08",
-   "en": "tides on Earth are caused mainly by the gravity of the Moon",
-   "af": {
-    "concept": "Getye",
-    "text": "getye op Aarde word hoofsaaklik veroorsaak deur die swaartekrag van die Maan",
-    "page": 35
-   }
-  },
-  {
-   "code": "NS-G7-T4-02-09",
-   "en": "the gravity of the Moon pulls on the water in the seas and oceans on Earth",
-   "af": null,
-   "note": "The KABV joins this line and the next into one bullet with different wording; the Afrikaans is given on the next line only, so the English is shown here."
-  },
-  {
-   "code": "NS-G7-T4-02-10",
-   "en": "this pull causes the Earth to experience high and low tides in the oceans. There are usually two high tides and two low tides over a day and a night",
-   "af": {
-    "concept": "Getye",
-    "text": "die aantrekking van die swaartekrag van die Maan veroorsaak hoë en laag getye in die oseane. Daar is gewoonlik twee hoë en twee laag getye in ‘n dag en ‘n nag",
-    "page": 35
-   },
-   "note": "The KABV joins the previous line into this one ('die aantrekking van die swaartekrag van die Maan veroorsaak ...')."
-  },
-  {
-   "code": "NS-G7-T4-02-11",
-   "en": "when the Moon is aligned with (in line with) the Sun (at Full Moon and New Moon), the Sun’s gravity adds to the Moon’s gravity. This causes higher than usual high tides and extra-low low tides (spring tides)",
-   "af": {
-    "concept": "Getye",
-    "text": "wanneer die Maan in lyn is met die Son (met volmaan en nuwemaan), sal die Son se swaartekrag bydra tot die Maan se swaartekrag. Dit veroorsaak dat hoër as gewoonlike hooggetye en ekstra laag laaggetye (springgety) plaasvind",
-    "page": 35
-   }
-  },
-  {
-   "code": "NS-G7-T4-02-12",
-   "en": "tides sustain unique shoreline ecosystems between the high and low water levels\n[an ecosystem is a community of living organisms and their interaction with the environment]",
-   "af": {
-    "concept": "Getye",
-    "text": "getye onderhou unieke kuslyn ekosisteme tussen die hoë- en lae watervlakke",
-    "page": 35
-   },
-   "note": "The ATP adds the CAPS note or footnote in brackets. The KABV prints it separately; only the main line is given here."
-  }
- ]
+  "key": "grade7_ns",
+  "title": "Grade 7 Natural Sciences",
+  "source": {
+    "language": "af",
+    "curriculumVersion": "2026 ATP",
+    "documentName": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Natuurwetenskappe, Senior fase, Graad 7-9",
+    "documentVersion": "KABV 2011",
+    "documentYear": 2011,
+    "documentFile": "docs/sources/KABV_SF_Natuurwetenskappe_Gr7-9_2011.pdf",
+    "documentUrl": "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSSenior.aspx (Nonlanguages in Afrikaans: Natuurwetenskappe)"
+  },
+  "subject": {
+    "code": "NS",
+    "en": "Natural Sciences",
+    "af": "Natuurwetenskappe",
+    "page": "cover"
+  },
+  "topics": [
+    {
+      "code": "NS-G7-T1-01",
+      "en": "The Biosphere",
+      "af": "Die biosfeer",
+      "page": "17"
+    },
+    {
+      "code": "NS-G7-T1-02",
+      "en": "Biodiversity",
+      "af": "Biodiversiteit",
+      "page": "17"
+    },
+    {
+      "code": "NS-G7-T1-03",
+      "en": "Sexual Reproduction",
+      "af": "Geslagtelike voortplanting",
+      "page": "19"
+    },
+    {
+      "code": "NS-G7-T1-04",
+      "en": "Variation",
+      "af": "Variasie",
+      "page": "21"
+    },
+    {
+      "code": "NS-G7-T1-05",
+      "en": "Remediation, revision and consolidation",
+      "af": null,
+      "page": null,
+      "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+    },
+    {
+      "code": "NS-G7-T1-06",
+      "en": "SBA (FORMAL ASSESSMENT)",
+      "af": null,
+      "page": null,
+      "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+    },
+    {
+      "code": "NS-G7-T2-01",
+      "en": "Introduction to the Periodic Table of Elements",
+      "af": "Inleiding tot die Periodieke Tabel van Elemente",
+      "page": "25",
+      "note": "The KABV puts this topic last in Term 2 (after acids and bases); the ATP puts it first. Same topic, same wording."
+    },
+    {
+      "code": "NS-G7-T2-02",
+      "en": "Properties of Materials",
+      "af": "Eienskappe van materiale",
+      "page": "22"
+    },
+    {
+      "code": "NS-G7-T2-03",
+      "en": "Separating Mixtures",
+      "af": "Skeiding van mengsels",
+      "page": "22"
+    },
+    {
+      "code": "NS-G7-T2-04",
+      "en": "Acids, Bases, and Neutrals",
+      "af": "Sure, basisse en neutrale",
+      "page": "23"
+    },
+    {
+      "code": "NS-G7-T2-05",
+      "en": "Remediation, revision and consolidation",
+      "af": null,
+      "page": null,
+      "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+    },
+    {
+      "code": "NS-G7-T2-06",
+      "en": "SBA (FORMAL ASSESSMENT)",
+      "af": null,
+      "page": null,
+      "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+    },
+    {
+      "code": "NS-G7-T3-01",
+      "en": "Sources of Energy",
+      "af": "Bronne van energie",
+      "page": "27"
+    },
+    {
+      "code": "NS-G7-T3-02",
+      "en": "Potential & Kinetic Energy",
+      "af": "Potensiële en kinetiese energie",
+      "page": "27",
+      "note": "The ATP writes 'Potential & Kinetic Energy'; CAPS and the KABV write 'and'."
+    },
+    {
+      "code": "NS-G7-T3-03",
+      "en": "Heat Transfer",
+      "af": "Hitte-oordrag",
+      "page": "28"
+    },
+    {
+      "code": "NS-G7-T3-04",
+      "en": "Insulation and Energy Saving",
+      "af": "Insolasie en energiebesparing",
+      "page": "30",
+      "note": "Copied as printed in the KABV ('Insolasie'; the usual Afrikaans word is 'Isolasie'). A teacher should check this wording."
+    },
+    {
+      "code": "NS-G7-T3-05",
+      "en": "Energy Transfer to Surroundings",
+      "af": "Energie-oordrag aan omgewing",
+      "page": "31"
+    },
+    {
+      "code": "NS-G7-T3-06",
+      "en": "Remediation, revision and consolidation",
+      "af": null,
+      "page": null,
+      "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+    },
+    {
+      "code": "NS-G7-T3-07",
+      "en": "SBA (FORMAL ASSESSMENT)",
+      "af": null,
+      "page": null,
+      "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+    },
+    {
+      "code": "NS-G7-T4-01",
+      "en": "Relationship of the Sun to the Earth",
+      "af": "Verhouding van die Son tot die Aarde",
+      "page": "33"
+    },
+    {
+      "code": "NS-G7-T4-02",
+      "en": "Relationship of the Moon to the Earth",
+      "af": "Verhouding van die Maan na die Aarde",
+      "page": "34",
+      "note": "The KABV prints 'Verhouding van die Maan na die Aarde' where the topic starts and 'Verhouding van die Maan tot die Aarde' on the next page; the first is given."
+    },
+    {
+      "code": "NS-G7-T4-03",
+      "en": "Remediation, revision and consolidation",
+      "af": null,
+      "page": null,
+      "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+    },
+    {
+      "code": "NS-G7-T4-04",
+      "en": "SBA (FORMAL ASSESSMENT)",
+      "af": null,
+      "page": null,
+      "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+    }
+  ],
+  "objectives": [
+    {
+      "code": "NS-G7-T1-01-01",
+      "en": "the biosphere is where life exists and includes the lithosphere (soil and rocks), hydrosphere (water), and atmosphere (gases)",
+      "af": {
+        "concept": "Die konsep van die biosfeer",
+        "text": "die biosfeer is waar lewe bestaan en sluit die litosfeer (grond en rotse), hidrosfeer (water), en atmosfeer (gasse) in",
+        "page": 17
+      }
+    },
+    {
+      "code": "NS-G7-T1-01-02",
+      "en": "it also includes all living organisms, and dead organic matter",
+      "af": {
+        "concept": "Die konsep van die biosfeer",
+        "text": "dit sluit ook alle lewende organismes, en dooie organiese materiaal in",
+        "page": 17
+      }
+    },
+    {
+      "code": "NS-G7-T1-01-03",
+      "en": "there are many different kinds of living things including plants, animals, microorganisms",
+      "af": {
+        "concept": "Die konsep van die biosfeer",
+        "text": "daar is baie verskillende soorte lewende dinge met inbegrip van plante, diere, mikro-organismes",
+        "page": 17
+      }
+    },
+    {
+      "code": "NS-G7-T1-01-04",
+      "en": "all living things can carry out all the seven life processes: nutrition (feeding), growth, reproduction, respiration (energy production), excretion, sensitivity (to the environment), movement",
+      "af": {
+        "concept": "Die konsep van die biosfeer",
+        "text": "alle lewende dinge kan al die sewe lewe prosesse uitvoer: voeding (voedingstowwe), groei, voortplanting, respirasie (energie produksie), ekskresie (uitskeiding), reuk (in die omgewing), beweging",
+        "page": 17
+      }
+    },
+    {
+      "code": "NS-G7-T1-01-05",
+      "en": "living things need energy, gases, water, soil and favourable temperatures",
+      "af": {
+        "concept": "Vereistes vir volhouding van lewe",
+        "text": "lewende dinge benodig energie, gasse, water, grond en gunstige temperature",
+        "page": 17
+      }
+    },
+    {
+      "code": "NS-G7-T1-01-06",
+      "en": "living things are suited (adapted) to the environment in which they live, such as fish have fins to move easily through water",
+      "af": {
+        "concept": "Vereistes vir volhouding van lewe",
+        "text": "lewende dinge is aangepas vir die omgewing waarin hulle leef, soos visse het vinne om maklik deur water te beweeg",
+        "page": 17
+      }
+    },
+    {
+      "code": "NS-G7-T1-02-01",
+      "en": "plants, animals and microorganisms, and their habitats make up the total biodiversity of the Earth",
+      "af": {
+        "concept": "Klassifikasie van lewende dinge",
+        "text": "plante, diere en mikro-organismes en hulle habitatte maak die totale biodiversiteit van die Aarde op",
+        "page": 17
+      }
+    },
+    {
+      "code": "NS-G7-T1-02-02",
+      "en": "living organisms are sorted and classified according to their shared characteristics",
+      "af": {
+        "concept": "Klassifikasie van lewende dinge",
+        "text": "lewende organismes word gesorteer en geklassifiseer volgens hulle gedeelde eienskappe",
+        "page": 17
+      }
+    },
+    {
+      "code": "NS-G7-T1-02-03",
+      "en": "scientists have grouped the organisms into a classification system",
+      "af": {
+        "concept": "Klassifikasie van lewende dinge",
+        "text": "wetenskaplikes het die organismes in ‘n klassifikasie stelsel gegroepeer",
+        "page": 17
+      }
+    },
+    {
+      "code": "NS-G7-T1-02-04",
+      "en": "the five main groups (called Kingdoms) of living organisms include Bacteria, Protista, Fungi, Plants and Animals",
+      "af": {
+        "concept": "Klassifikasie van lewende dinge",
+        "text": "vyf hoofgroepe (ook Koninkryke genoem) van lewende organismes sluit in Bakterieë, Protista, Fungi, Plante en Diere",
+        "page": 17
+      }
+    },
+    {
+      "code": "NS-G7-T1-02-05",
+      "en": "basic differences in processes such as movement, nutrition and reproduction, distinguishes plants from animals",
+      "af": {
+        "concept": "Klassifikasie van lewende dinge",
+        "text": "basiese verskille in prosesse soos beweging, voeding en voortplanting, onderskei plante van diere",
+        "page": 17
+      }
+    },
+    {
+      "code": "NS-G7-T1-02-06",
+      "en": "Kingdoms are further subdivided into Phyla/Divisions, then Classes, then Families, then Orders, then Genera, and the smallest group is Species",
+      "af": {
+        "concept": "Klassifikasie van lewende dinge",
+        "text": "Koninkryke is verder onderverdeel in filums / afdelings, dan Klasse, dan Families, dan Orde, dan Genera / Genus, en die kleinste groep is spesies",
+        "page": 17
+      }
+    },
+    {
+      "code": "NS-G7-T1-02-07",
+      "en": "animals are classified as either vertebrates (animals with backbones) or invertebrates (animals without backbones)",
+      "af": {
+        "concept": "Diversiteit van diere",
+        "text": "diere word geklassifiseer in óf gewerwelde diere (diere met ruggrate) en ongewerwelde (diere sonder ruggrate)",
+        "page": 18
+      }
+    },
+    {
+      "code": "NS-G7-T1-02-08",
+      "en": "vertebrates are subdivided into five classes on the basis of distinguishing characteristics:\n– Fish\n– Amphibians\n– Reptiles\n– Birds\n– Mammals",
+      "af": {
+        "concept": "Diversiteit van diere",
+        "text": "werweldiere word onderverdeel in vyf klasse op die basis van die onderskeidende kenmerke:\n– Vis\n– Amfibieë\n– Reptiele\n– Voëls\n– Soogdiere",
+        "page": 18
+      }
+    },
+    {
+      "code": "NS-G7-T1-02-09",
+      "en": "invertebrates are subdivided into the Phyla Arthropoda and Mollusca, on the basis of distinguishing characteristics",
+      "af": {
+        "concept": "Diversiteit van diere",
+        "text": "ongewerweldes word onderverdeel in die filums/klasse Arthropoda en Mollusca, op die basis van die onderskeidende kenmerke",
+        "page": 18
+      },
+      "note": "The KABV runs this bullet and the next one together; only the part for this line is given."
+    },
+    {
+      "code": "NS-G7-T1-02-10",
+      "en": "arthropods have a hard outer covering (exoskeleton) and jointed legs, such as Insects (locust), Arachnids (spider), Crustaceans (crab)",
+      "af": null,
+      "note": "The KABV runs this bullet into the previous one and the Afrikaans text is incomplete ('jointed legs' is missing). No clean official wording, so the English is shown. Flagged for a teacher to check."
+    },
+    {
+      "code": "NS-G7-T1-02-11",
+      "en": "Molluscs are soft bodied animals such as snails\n[Note: Classification of all of the invertebrates is not required]",
+      "af": {
+        "concept": "Diversiteit van diere",
+        "text": "weekdiere is sagtelyfdiere soos slake",
+        "page": 18
+      },
+      "note": "The ATP adds the CAPS note or footnote in brackets. The KABV prints it separately; only the main line is given here."
+    },
+    {
+      "code": "NS-G7-T1-02-12",
+      "en": "plants are classified as plants with seeds (such as maize) or plants without seeds (such as ferns)",
+      "af": {
+        "concept": "Diversiteit van plante",
+        "text": "plante word geklassifiseer as plante met sade (soos mielies) of plante sonder sade (soos varings)",
+        "page": 18
+      }
+    },
+    {
+      "code": "NS-G7-T1-02-13",
+      "en": "plants with seeds are Angiosperms (flowering plants) and Gymnosperms (cone bearing plants such as the cycad)",
+      "af": {
+        "concept": "Diversiteit van plante",
+        "text": "plante met saad is Angiosperme (blomplante) en Gimnosperme (kegel-draende plante soos die broodboom)",
+        "page": 18
+      }
+    },
+    {
+      "code": "NS-G7-T1-02-14",
+      "en": "plants can produce their seeds in flowers (Angiosperms) or in cones (Gymnosperms)",
+      "af": {
+        "concept": "Diversiteit van plante",
+        "text": "plante kan hulle sade produseer in blomme (Angiosperme) of in keëls (Gimnosperme)",
+        "page": 18
+      }
+    },
+    {
+      "code": "NS-G7-T1-02-15",
+      "en": "Angiosperms consist of two major groups, dicotyledons and monocotyledons. These groups differ with respect to their roots, stems, leaves, flowers, fruits and seeds\n[Note: Emphasise local and other South African examples]",
+      "af": {
+        "concept": "Diversiteit van plante",
+        "text": "Angiosperme bestaan uit twee hoofgroepe, tweesaadlobbiges en eensaadlobbiges. Hierdie groepe verskil ten opsigte van hulle wortels, stingels, blare, blomme, vrugte en sade",
+        "page": 18
+      },
+      "note": "The ATP adds the CAPS note or footnote in brackets. The KABV prints it separately; only the main line is given here."
+    },
+    {
+      "code": "NS-G7-T1-03-01",
+      "en": "seeds are produced in flowers, which are the sexual organs of Angiosperms",
+      "af": {
+        "concept": "Geslagtelike voortplanting van Angiosperme",
+        "text": "sade word geproduseer in blomme, wat die seksuele organe van Angiosperme is",
+        "page": 19
+      },
+      "note": "CAPS prints this as its own bullet; the KABV puts it at the start of the next bullet. Only that part is given."
+    },
+    {
+      "code": "NS-G7-T1-03-02",
+      "en": "the components of a flower usually include:\n– male structures called stamens for producing pollen (containing male sex cells)\n– female structures called stigma (for receiving pollen), style and ovary (for producing female sex cells)\n– petals (for attracting pollinators)\n– sepals (for protecting the flower bud)",
+      "af": {
+        "concept": "Geslagtelike voortplanting van Angiosperme",
+        "text": "die komponente van ‘n blom sluit gewoonlik die volgende in:\n– manlike strukture wat stuifmeeldrade genoem word vir die vervaardiging van stuifmeel (bevat manlike geslagselle)\n– vroulike strukture genaamd stempel (vir die ontvangs van stuifmeel), styl en vrugbeginsel (vir die vervaardiging van vroulike geslagselle)\n– blomblare (vir die lok van bestuiwers)\n– kelkblare (vir die beskerming van die vrugbeginsel)",
+        "page": 19
+      }
+    },
+    {
+      "code": "NS-G7-T1-03-03",
+      "en": "pollination and fertilisation are essential processes for flowers to produce seeds",
+      "af": {
+        "concept": "Geslagtelike voortplanting van Angiosperme",
+        "text": "bestuiwing en bevrugting is ‘n noodsaaklike prosesse vir blomme om sade te produseer",
+        "page": 19
+      }
+    },
+    {
+      "code": "NS-G7-T1-03-04",
+      "en": "pollination is the transfer of pollen between plants of the same species for the purpose of fertilisation",
+      "af": {
+        "concept": "Geslagtelike voortplanting van Angiosperme",
+        "text": "bestuiwing is die oordra van stuifmeel tussen plante van dieselfde spesie vir die doel van bevrugting",
+        "page": 19
+      }
+    },
+    {
+      "code": "NS-G7-T1-03-05",
+      "en": "wind and water can facilitate pollination",
+      "af": {
+        "concept": "Geslagtelike voortplanting van Angiosperme",
+        "text": "wind en water kan bestuiwing bevorder",
+        "page": 19
+      }
+    },
+    {
+      "code": "NS-G7-T1-03-06",
+      "en": "pollination can also be aided by pollinators such as insects, birds, mammals",
+      "af": {
+        "concept": "Geslagtelike voortplanting van Angiosperme",
+        "text": "bestuiwing kan ook bevorder word deur bestuiwers soos insekte, voëls, soogdiere",
+        "page": 19
+      }
+    },
+    {
+      "code": "NS-G7-T1-03-07",
+      "en": "flowers have special adaptations to promote pollination, such as large colourful petals, scent and sweet nectar to attract insects and birds",
+      "af": {
+        "concept": "Geslagtelike voortplanting van Angiosperme",
+        "text": "blomme het spesiale aanpassings om bestuiwing te bevorder, soos groot kleurvolle blomblare, geur en soet nektar om insekte en voëls te lok",
+        "page": 19
+      }
+    },
+    {
+      "code": "NS-G7-T1-03-08",
+      "en": "pollinators play an important role in the production of food crops (such as maize) for humans",
+      "af": {
+        "concept": "Geslagtelike voortplanting van Angiosperme",
+        "text": "bestuiwers speel ‘n belangrike rol in die produksie van voedselgewasse (soos mielies) vir menslike gebruik",
+        "page": 19
+      }
+    },
+    {
+      "code": "NS-G7-T1-03-09",
+      "en": "fertilisation is the fusion of the male and female sex cells to produce seeds",
+      "af": {
+        "concept": "Geslagtelike voortplanting van Angiosperme",
+        "text": "bevrugting is die samesmelting van die manlike en vroulike geslagselle om saad te produseer",
+        "page": 19
+      }
+    },
+    {
+      "code": "NS-G7-T1-03-10",
+      "en": "during fertilization the following happens: each mature pollen grain contains two male sex cells. When the pollen attaches to the stigma of a flower from the same species, the pollen produces a pollen tube, which grows down the neck of the style, transporting the male sex cells to the ovule. Within the embryo sac of the ovule, one male sex cell fertilizes the egg, which develops into a seed. The other male sex cell unites with two cells in the embryo sac and this results in the development of the endosperm, the starchy food that feeds the developing seed. The ovary enlarges and becomes a fruit.",
+      "af": {
+        "concept": "Geslagtelike voortplanting van Angiosperme",
+        "text": "tydens bevrugting gebeur die volgende: elke volwasse stuifmeelkorrel bevat twee manlike geslagselle. Wanneer die stuifmeel aan die stempel van ‘n blom van dieselfde spesie heg, produseer dit ‘n stuifmeelbuis, wat in die nek van die styl groei, en die manlike geslagselle na die vrugbeginsel voer. Binne die embriosak van die vrugbeginsel, bevrug een manlike geslagsel die eiersel, wat in ‘n saad ontwikkel. Die ander manlike geslagsel verenig met twee selle in die embriosak en die resultaat is die ontwikkeling van die endosperm, ‘n styselryke voedsel waarop die saad voed in die ontwikkelende stadium. Die vrugbeginsel vergroot en vorm ‘n vrug.",
+        "page": 19
+      }
+    },
+    {
+      "code": "NS-G7-T1-03-11",
+      "en": "the seeds are contained in fruit",
+      "af": {
+        "concept": "Geslagtelike voortplanting van Angiosperme",
+        "text": "die saad word binne in vrugte gevind",
+        "page": 19
+      }
+    },
+    {
+      "code": "NS-G7-T1-03-12",
+      "en": "fruits and seeds are dispersed in various ways",
+      "af": {
+        "concept": "Geslagtelike voortplanting van Angiosperme",
+        "text": "vrugte en sade word op verskeie maniere versprei",
+        "page": 19
+      }
+    },
+    {
+      "code": "NS-G7-T1-03-13",
+      "en": "the main purpose of reproduction is for the sperm (male sex cell) and egg (female sex cell) to combine, develop and produce a baby",
+      "af": {
+        "concept": "Menslike Voortplanting",
+        "text": "die hoofdoel van voortplanting is vir die sperm (manlike geslagsel) en die eiersel (vroulike geslagsel) om te kombineer, vir die ontwikkel en vorming van ‘n baba",
+        "page": 20
+      }
+    },
+    {
+      "code": "NS-G7-T1-03-14",
+      "en": "puberty is the stage in the human life cycle when sexual organs mature for reproduction",
+      "af": {
+        "concept": "Menslike Voortplanting",
+        "text": "puberteit is die stadium in die menslike lewensiklus wanneer seksuele organe vir reproduksie volwasse word",
+        "page": 20
+      }
+    },
+    {
+      "code": "NS-G7-T1-03-15",
+      "en": "humans also experience drastic physical and emotional changes during this stage",
+      "af": {
+        "concept": "Menslike Voortplanting",
+        "text": "mense ervaar ook drastiese fisiese en emosionele veranderinge gedurende hierdie stadium",
+        "page": 20
+      }
+    },
+    {
+      "code": "NS-G7-T1-03-16",
+      "en": "the male reproductive organs include the penis and the testis (produces sperm cells)",
+      "af": {
+        "concept": "Menslike Voortplanting",
+        "text": "die manlike voortplantingsorgane sluit in die penis en die testis (bevat spermselle)",
+        "page": 20
+      }
+    },
+    {
+      "code": "NS-G7-T1-03-17",
+      "en": "the female reproductive organs include the vagina, uterus, ovaries (contain egg cells/ ova)",
+      "af": {
+        "concept": "Menslike Voortplanting",
+        "text": "die vroulike voortplantingsorgane sluit die vagina, uterus, ovaria (bevat eierselle / ova)",
+        "page": 20
+      }
+    },
+    {
+      "code": "NS-G7-T1-03-18",
+      "en": "fertilisation is a process when the sperm fuses with the egg",
+      "af": {
+        "concept": "Menslike Voortplanting",
+        "text": "bevrugting is ‘n proses wanneer die sperm met die eiersel versmelt",
+        "page": 20
+      }
+    },
+    {
+      "code": "NS-G7-T1-03-19",
+      "en": "the uterus develops a thick layer of blood in preparation for a fertilised egg",
+      "af": {
+        "concept": "Menslike Voortplanting",
+        "text": "die uterus ontwikkel ‘n dik bloedlaag in voorbereiding vir ‘n bevrugte eiersel",
+        "page": 20
+      }
+    },
+    {
+      "code": "NS-G7-T1-03-20",
+      "en": "if fertilisation does not take place, menstruation occurs. The thick layer of blood breaks down and is released through the vagina",
+      "af": {
+        "concept": "Menslike Voortplanting",
+        "text": "as bevrugting nie plaasvind nie, vind menstruasie plaas. Die dik bloedlaag breek en word vrygestel deur die vagina",
+        "page": 20
+      }
+    },
+    {
+      "code": "NS-G7-T1-03-21",
+      "en": "if fertilisation takes place, the fertilised egg is embedded (implanted) in the blood lining of the uterus. This leads to pregnancy.",
+      "af": {
+        "concept": "Menslike Voortplanting",
+        "text": "indien bevrugting plaasvind, word die bevrugte eiersel ingebed (ingeplant) in die bloedvoering van die uterus. Dit lei tot swangerskap",
+        "page": 20
+      }
+    },
+    {
+      "code": "NS-G7-T1-03-22",
+      "en": "pregnancy can be prevented by using contraceptives such as condoms to prevent the sperm reaching the egg",
+      "af": {
+        "concept": "Menslike Voortplanting",
+        "text": "swangerskap kan voorkom word deur die gebruik van voorbehoedmiddels soos kondome om te verhoed dat die sperm nie die eiersel bereik nie",
+        "page": 20
+      }
+    },
+    {
+      "code": "NS-G7-T1-03-23",
+      "en": "condoms also prevent the transmission of HIV/AIDS and other STDs (sexually transmitted diseases), if used effectively\n[Note: It is important that learners understand that early sexual activity can have serious consequences. Learners need to know enough about this topic to be able to make informed decisions and responsible choices]",
+      "af": {
+        "concept": "Menslike Voortplanting",
+        "text": "kondome verhoed ook die oordrag van MIV / VIGS en ander seksueel oordraagbare siektes, indien dit effektief gebruik word",
+        "page": 20
+      },
+      "note": "The ATP adds the CAPS note or footnote in brackets. The KABV prints it separately; only the main line is given here."
+    },
+    {
+      "code": "NS-G7-T1-04-01",
+      "en": "a species is a category within the classification system. Living things of the same type belong to the same species. For example, humans are one species and dogs are another species",
+      "af": {
+        "concept": "Variasies bestaan binne ‘n spesie",
+        "text": "‘n spesie is ‘n kategorie binne die klassifikasie-stelsel. Lewende dinge van dieselfde soort behoort aan dieselfde spesie. Byvoorbeeld, die mens is een spesie en honde is ‘n ander spesie",
+        "page": 21
+      }
+    },
+    {
+      "code": "NS-G7-T1-04-02",
+      "en": "individuals of the same species can reproduce to make more individuals of the same species",
+      "af": {
+        "concept": "Variasies bestaan binne ‘n spesie",
+        "text": "individue van dieselfde spesie kan reproduseer om meer individue van dieselfde spesie te maak",
+        "page": 21
+      }
+    },
+    {
+      "code": "NS-G7-T1-04-03",
+      "en": "all people are human (Homo sapiens) and belong to the same species",
+      "af": {
+        "concept": "Variasies bestaan binne ‘n spesie",
+        "text": "alle mense is menslik (Homo sapiens) en behoort tot dieselfde spesie",
+        "page": 21
+      }
+    },
+    {
+      "code": "NS-G7-T1-04-04",
+      "en": "differences between living things of the same species is called variation",
+      "af": {
+        "concept": "Variasies bestaan binne ‘n spesie",
+        "text": "verskille tussen lewende dinge van dieselfde spesie word variasie genoem",
+        "page": 21
+      }
+    },
+    {
+      "code": "NS-G7-T1-04-05",
+      "en": "variation amongst humans can be inherited. Some inherited characteristics are height and tongue-rolling",
+      "af": {
+        "concept": "Variasies bestaan binne ‘n spesie",
+        "text": "variasie tussen mense kan oorgeërf word. Sommige geërfde eienskappe is lengte en om die tong te rol",
+        "page": 21
+      }
+    },
+    {
+      "code": "NS-G7-T2-01-01",
+      "en": "the Periodic Table of Elements is a classification system for the elements which make up matter and materials in the world [an element is a pure substance which cannot be broken down further]",
+      "af": {
+        "concept": "Rangskikking die elemente op die Periodieke Tabel",
+        "text": "die Periodieke Tabel is ‘n klassifikasie stelsel vir die elemente waaruit materie en materiale in die wêreld bestaan [‘n element is ‘n suiwer stof wat nie verder afgebreek kan word nie]",
+        "page": 25
+      }
+    },
+    {
+      "code": "NS-G7-T2-01-02",
+      "en": "the Periodic Table was devised by Dmitri Mendeleev in the 1860s. He arranged the elements according to their properties in a table format",
+      "af": {
+        "concept": "Rangskikking die elemente op die Periodieke Tabel",
+        "text": "die Periodieke Tabel is geskep deur Dmitri Mendeleev in die 1860’s. Hy het die elemente in ‘n tabelvorm gerangskik volgens hulle eienskappe",
+        "page": 25
+      }
+    },
+    {
+      "code": "NS-G7-T2-01-03",
+      "en": "the elements of the Periodic Table are arranged into three main categories; metals, semi-metals and non-metals:\n– metals are arranged on the left hand side of the table\n– non-metals are found on the far right hand side of the table\n– semi-metals are found in the region between metals and nonmetals",
+      "af": {
+        "concept": "Rangskikking die elemente op die Periodieke Tabel",
+        "text": "die elemente op die Periodieke Tabel word in drie hoof kategorieë verdeel, metale, semi-metale en nie-metale:\n– metale word gevind op die linkerkant van die tabel\n– nie-metale word gevind op die ver regterkant van die tabel\n– semi-metale, word gevind in die streek tussen metale en nie-metale",
+        "page": 25
+      }
+    },
+    {
+      "code": "NS-G7-T2-01-04",
+      "en": "each element has its own name, symbol, atomic number and position on the Periodic Table",
+      "af": {
+        "concept": "Rangskikking die elemente op die Periodieke Tabel",
+        "text": "elke element het sy eie naam, simbool, atoomgetal en posisie op die Periodieke Tabel",
+        "page": 25
+      }
+    },
+    {
+      "code": "NS-G7-T2-01-05",
+      "en": "metals are usually shiny, ductile and malleable, solid (except mercury) and have high melting and boiling points",
+      "af": {
+        "concept": "metale",
+        "text": "metale is gewoonlik blink, buigbaar en smeebaar, vaste stowwe (behalwe kwik) en het ‘n hoë smelt-en kookpunt",
+        "page": 25
+      }
+    },
+    {
+      "code": "NS-G7-T2-01-06",
+      "en": "non-metals have a variety of different properties (depending on whether they are solids or gases)",
+      "af": {
+        "concept": "metale",
+        "text": "nie-metale het ‘n verskeidenheid van verskillende eienskappe (afhangende van of hulle vaste stowwe of gasse is)",
+        "page": 25
+      }
+    },
+    {
+      "code": "NS-G7-T2-01-07",
+      "en": "semi-metals are solids and have some properties of metals and some properties of non-metal",
+      "af": {
+        "concept": "metale",
+        "text": "semi-metaal is vaste stowwe en het ‘n paar eienskappe van metale en ‘n paar eienskappe van nie-metale",
+        "page": 25
+      }
+    },
+    {
+      "code": "NS-G7-T2-02-01",
+      "en": "properties of materials determine their suitability for a particular use such as: (refer to Grade 5 Energy & Change)\n– boiling and melting points\n– electrical conductivity\n– heat conductivity",
+      "af": {
+        "concept": "Fisiese eienskappe van materiaal",
+        "text": "eienskappe van materiale bepaal die geskiktheid vir ‘n spesifieke gebruik, soos: (verwys na Graad 5 Energie en Verandering)\n– kook-en smeltpunte\n– elektriese geleidingsvermoë\n– hitte geleiding",
+        "page": 22
+      },
+      "note": "The ATP keeps only some of the CAPS sub-points (it leaves out strength and flexibility); the matching KABV sub-points are given."
+    },
+    {
+      "code": "NS-G7-T2-02-02",
+      "en": "the boiling point of a substance is the temperature at which the liquid starts boiling (boiling is a rapid change in state from a liquid state to a gas state)",
+      "af": {
+        "concept": "Fisiese eienskappe van materiaal",
+        "text": "die kookpunt van ‘n stof is die temperatuur waarteen die vloeistof begin kook (kook is ‘n vinnige verandering in die staat van ‘n vloeibare toestand na ‘n gastoestand)",
+        "page": 22
+      }
+    },
+    {
+      "code": "NS-G7-T2-02-03",
+      "en": "other factors (such as cost, colour and texture) are also taken into account when using materials",
+      "af": {
+        "concept": "Fisiese eienskappe van materiaal",
+        "text": "ander faktore (soos koste, kleur en tekstuur) word ook in ag geneem by die gebruik van material",
+        "page": 22
+      }
+    },
+    {
+      "code": "NS-G7-T2-02-04",
+      "en": "the production and/or use of materials such as metals, plastics and fuels has an impact on the environment",
+      "af": {
+        "concept": "Impak op die omgewing",
+        "text": "die produksie en / of gebruik van materiale soos metale, plastiek en brandstof het ‘n impak op die omgewing",
+        "page": 22
+      }
+    },
+    {
+      "code": "NS-G7-T2-03-01",
+      "en": "a mixture is made up of two or more substances or materials that have different physical properties. Where the properties differ, the substances can be separated",
+      "af": {
+        "concept": "Mengsels",
+        "text": "‘n mengsel is twee of meer stowwe of materiale wat verskillende fisiese eienskappe het. Waar die eienskappe verskil, kan die stowwe geskei word",
+        "page": 22
+      }
+    },
+    {
+      "code": "NS-G7-T2-03-02",
+      "en": "the physical properties of the materials in a mixture determine the separating method to be used",
+      "af": {
+        "concept": "Metodes van fisiese skeiding",
+        "text": "die fisiese eienskappe van die materiaal in ‘n mengsel bepaal die skeiding metode wat gebruik kan word",
+        "page": 22
+      }
+    },
+    {
+      "code": "NS-G7-T2-03-03",
+      "en": "some methods used to separate materials include hand sorting (separating sheep wool from thorns), sieving (separating stones from sand), filtration (separating sand from water) (refer to Grade 6 Matter & Materials)",
+      "af": {
+        "concept": "Metodes van fisiese skeiding",
+        "text": "sommige van die metodes wat gebruik word om materiaal te skei sluit in: hand sorteer (skeiding van skaapwol van dorings), sif (skei klippe van sand), filtrasie (skei sand van water) (verwys na Graad 6 Materie & Materials)",
+        "page": 22
+      }
+    },
+    {
+      "code": "NS-G7-T2-03-04",
+      "en": "additional methods include\n– using a magnet (separating iron from sand)\n– evaporation (retrieving salt from sea water)\n– distillation (retrieving pure water from sea water). Distillation always involves boiling and condensation [change from gas to a liquid]\n– chromatography (separating different colour pigments from one colour pigment, such as black",
+      "af": {
+        "concept": "Metodes van fisiese skeiding [vervolg ...]",
+        "text": "addisionele metodes sluit in:\n– - met behulp van ‘n magneet (die skeiding van ystervysels uit sand)\n– - verdamping (herwinning van sout uit seewater)\n– - distillasie (herwinning van suiwer water van die see water). Distillasie behels altyd kook en kondensasie [verandering van gas na ‘n vloeistof]\n– - chromatografie (die skeiding van verskillende kleur pigmente van een kleur pigment, soos swart",
+        "page": 23
+      }
+    },
+    {
+      "code": "NS-G7-T2-03-05",
+      "en": "it is every person’s responsibility to dispose of waste in a proper way",
+      "af": {
+        "concept": "Sortering en herwinning van materiale",
+        "text": "dit is elke persoon se verantwoordelikheid om afval weg te gooi op ‘n behoorlike manier",
+        "page": 23
+      }
+    },
+    {
+      "code": "NS-G7-T2-03-06",
+      "en": "only certain materials are suitable for recycling, such as metals, plastics and glass. Organic waste can be made into compost. Material which cannot be recycled has to be dumped",
+      "af": {
+        "concept": "Sortering en herwinning van materiale",
+        "text": "slegs sekere materiale is geskik vir herwinning, soos metale, plastiek en glas. Organiese afval kan gebruik word vir kompos. Materiaal wat nie herwin kan word nie moet weggegooi word",
+        "page": 23
+      }
+    },
+    {
+      "code": "NS-G7-T2-03-07",
+      "en": "local authorities have systems for sorting and disposing of waste materials",
+      "af": {
+        "concept": "Sortering en herwinning van materiale",
+        "text": "plaaslike owerhede het ‘n stelsel vir die sorteer en weggooi van afvalmateriaal",
+        "page": 23
+      }
+    },
+    {
+      "code": "NS-G7-T2-03-08",
+      "en": "there are negative consequences associated with poor waste management such as pollution of water, soil and the environment; health hazards and diseases; blockage of sewage and water drainage systems; waste of land used for landfills; wastage of valuable materials which could be recycled",
+      "af": {
+        "concept": "Sortering en herwinning van materiale",
+        "text": "daar is negatiewe gevolge wat verband hou met ‘n swak afvalbestuur soos die besoedeling van water, grond en die omgewing, gesondheid gevare en siektes; verstopping van riool- en waterpype dreineringstelsels, vermorsing van grond wat gebruik word vir stortingtereine , vermorsing van waardevolle materiaal wat herwin kon word",
+        "page": 23
+      }
+    },
+    {
+      "code": "NS-G7-T2-04-01",
+      "en": "the human tongue can sense four different tastes, salty, sweet, sour and bitter [There is a survival advantage to being able to distinguish these tastes, such as selecting a ripe apple which usually tastes sweet, but discarding an unripe one which tastes sour]\n[Note: not all substances are safe to taste]",
+      "af": {
+        "concept": "Smaak van stowwe",
+        "text": "die menslike tong kan vier verskillende smake, sout, soet, suur en bitter onderskei",
+        "page": 23
+      },
+      "note": "The ATP adds the CAPS note or footnote in brackets. The KABV prints it separately; only the main line is given here."
+    },
+    {
+      "code": "NS-G7-T2-04-02",
+      "en": "acids and bases are an important group of chemicals",
+      "af": {
+        "concept": "Eienskappe van sure, basisse en neutral",
+        "text": "sure en basisse is ‘n belangrike groep chemikalieë",
+        "page": 23
+      }
+    },
+    {
+      "code": "NS-G7-T2-04-03",
+      "en": "many foods and household chemicals can be classified as acids, bases, or neutrals depending on their properties",
+      "af": {
+        "concept": "Eienskappe van sure, basisse en neutral",
+        "text": "baie voedsel en huishoudelike chemikalieë kan geklassifiseer word as sure, basisse, of neutrale afhangende van hulle eienskappe",
+        "page": 23
+      }
+    },
+    {
+      "code": "NS-G7-T2-04-04",
+      "en": "acids (such as lemon and other fruit juices, vinegar, tartaric acid, swimming pool acid) have the following properties\n– taste sour\n– feel rough on the skin\n– many are dangerous to taste or feel (are corrosive)",
+      "af": {
+        "concept": "Eienskappe van sure, basisse en neutrale [vervolg ...]",
+        "text": "sure (soos suurlemoen en ander vrugtesappe, asyn, wynsteensuur, swembadsuur) het die volgende eienskappe:\n– smaak suur\n– voel grof op die vel\n– baie gevaarlik om te proe of te voel (is ‘n bytstof)",
+        "page": 24
+      }
+    },
+    {
+      "code": "NS-G7-T2-04-05",
+      "en": "bases (such as bicarbonate of soda, washing powder, most soaps, bleach and household cleaners) have the following properties\n– taste bitter\n– feel slippery on the skin\n– many are dangerous to taste or feel (are corrosive)\n[soluble bases are called alkaline/s]",
+      "af": {
+        "concept": "Eienskappe van sure, basisse en neutrale [vervolg ...]",
+        "text": "basisse (soos koeksoda, waspoeier, die meeste seep, bleikmiddel en huishoudelike skoonmaakmiddels) het die volgende eienskappe:\n– bitter smaak\n– gladde voel op die vel\n– baie gevaarlik om te proe of te voel (is ‘n bytstof)",
+        "page": 24
+      },
+      "note": "The ATP adds the CAPS note or footnote in brackets. The KABV prints it separately; only the main line is given here."
+    },
+    {
+      "code": "NS-G7-T2-04-06",
+      "en": "neutrals (such as pure water, salt solution, sugar solution, cooking oil) are neither acids nor bases",
+      "af": {
+        "concept": "[Oplosbare basisse word alkaliese / s genoem]",
+        "text": "neutrale (soos suiwer water, soutoplossing, suikeroplossing, kookolie) is nie ‘n sure of ‘n basis nie",
+        "page": 24
+      }
+    },
+    {
+      "code": "NS-G7-T2-04-07",
+      "en": "red and blue litmus paper can be used to test/indicate whether a substance is an acid, a base or a neutral\n– red litmus paper remains red in an acid and a neutral, but turns blue in a base\n– blue litmus paper remains blue in a base and a neutral, but turns red in an acid",
+      "af": {
+        "concept": "Suur-basisaanwysers",
+        "text": "rooi en blou lakmoespapier kan gebruik word om te toets / aandui of ‘n stof ‘n suur, ‘n basis of ‘n neutral is\n– rooi lakmoespapier bly rooi in ‘n suur en ‘n neutrale, maar verander blou in ‘n basis\n– blou lakmoespapier bly blou in ‘n basis en ‘n neutrale, maar word rooi in ‘n suur",
+        "page": 24
+      },
+      "note": "CAPS prints these as one bullet with sub-points; the KABV prints separate bullets. The KABV lines are given in the same order."
+    },
+    {
+      "code": "NS-G7-T2-04-08",
+      "en": "we always use both red and blue litmus to test a substance",
+      "af": {
+        "concept": "Suur-basisaanwysers",
+        "text": "ons toets altyd ‘n stof deur gebruik te maak van beide die rooi- en blou lakmoespapier",
+        "page": 24
+      }
+    },
+    {
+      "code": "NS-G7-T3-01-01",
+      "en": "energy is needed to make everything work, move or live",
+      "af": {
+        "concept": "Hernubare en nie-hernubare bronne van energie",
+        "text": "energie is nodig om alles te laat werk, vir beweging en om te lewe",
+        "page": 27
+      }
+    },
+    {
+      "code": "NS-G7-T3-01-02",
+      "en": "a source of energy has energy stored waiting to be used, or energy that is needed to make something happen\n– non-renewable sources of energy cannot be replenished once used, such as fossil fuels (coal, oil, natural gas) and nuclear fuels (such as uranium)\n[Links to Planet Earth and Beyond Grade 7 term 4]",
+      "af": {
+        "concept": "Hernubare en nie-hernubare bronne van energie",
+        "text": "‘n bron van energie is gestoorde / opgebergde energie wat wag om gebruik te word, of energie wat nodig is om iets te laat gebeur\n– nie-hernubare bronne van energie kan nie aangevul word, nadat dit gebruik is nie, soos fossielbrandstowwe (steenkool, olie, natuurlike gas) en kernbrandstowwe (soos uraan) [Verwys ook na Planeet Aarde en die Ruimte Graad 7 kwartaal 4]",
+        "page": 27
+      },
+      "note": "The ATP splits one CAPS bullet into two lines; the matching part of the KABV bullet is given."
+    },
+    {
+      "code": "NS-G7-T3-01-03",
+      "en": "renewable sources of energy are continually replenished, such as hydro power, wind, sunlight, biofuel (wood)",
+      "af": {
+        "concept": "Hernubare en nie-hernubare bronne van energie",
+        "text": "hernubare bronne van energie word voortdurend aangevul, soos hidro-krag, wind, sonlig, biobrandstof (hout)",
+        "page": 27
+      },
+      "note": "The ATP splits one CAPS bullet into two lines; the matching part of the KABV bullet is given."
+    },
+    {
+      "code": "NS-G7-T3-02-01",
+      "en": "potential energy is energy that is stored in a system, such as in a stretched rubber band, a weight balanced on the edge of a table, a cell (battery), fuel",
+      "af": {
+        "concept": "Potensiële energie",
+        "text": "potensiële energie is energie wat geberg word in ‘n stelsel, soos in ‘n uitgestrekte rekkie, ‘n gewig gebalanseer op die rand van ‘n tafel, ‘n sel (battery), brandstof",
+        "page": 27
+      }
+    },
+    {
+      "code": "NS-G7-T3-02-02",
+      "en": "there is also potential energy in food [all energy is measured in a unit called the joule (J)]. The energy content in foods is usually labelled on food packaging [Note: definition and calculation of joules is NOT required]",
+      "af": {
+        "concept": "Potensiële energie",
+        "text": "daar is ook potensiële energie in voedsel [die energie word gemeet in ‘n eenheid wat ons joule (J) noem]. Die energie- inhoud van voedsel kan op die voedsel verpakkings gesien word. [Let wel: definisie en berekening van joule word nie vereis nie]",
+        "page": 27
+      }
+    },
+    {
+      "code": "NS-G7-T3-02-03",
+      "en": "kinetic energy is the energy that a body has when it is moving, such as when a rubber band snaps back, a weight falls off a table, wind blows, water falls, a vehicle moves, current flows through a circuit (electricity)",
+      "af": {
+        "concept": "Kinetiese energie",
+        "text": "kinetiese energie is die energie wat ‘n liggaam het wanneer dit beweeg, soos wanneer ‘n rekkie terugskiet, val van ‘n gewig vanaf ‘n tafel, wind wat waai, water wat val, ‘n voertuig wat beweeg, ‘n elektriese stroom wat deur ‘n stroombaan (elektrisiteit) vloei",
+        "page": 27
+      }
+    },
+    {
+      "code": "NS-G7-T3-02-04",
+      "en": "potential and kinetic energy are involved in\n– mechanical systems\n– thermal (heating) systems\n– electrical systems\n– biological systems\n[a system is a set of parts working together]",
+      "af": {
+        "concept": "Potensiële en kinetiese energie in stelsels",
+        "text": "potensiële en kinetiese energie is betrokke in:\n– meganiese stelsels\n– verwarmingstelsels\n– elektriese stelsels\n– biologiese sisteme",
+        "page": 27
+      },
+      "note": "The ATP adds the CAPS note or footnote in brackets. The KABV prints it separately; only the main line is given here."
+    },
+    {
+      "code": "NS-G7-T3-02-05",
+      "en": "energy can neither be created nor destroyed but can be converted from one form to another",
+      "af": {
+        "concept": "Die wet van energie behoud",
+        "text": "Energie kan nie geskep of vernietig word nie, maar kan van een vorm na ‘n ander omgeskakel word",
+        "page": 28
+      }
+    },
+    {
+      "code": "NS-G7-T3-02-06",
+      "en": "energy can be transferred in a system when different parts of the system interact with one another and cause changes [Approach should be to provide learners with examples rather than a definition]",
+      "af": {
+        "concept": "Die wet van energie behoud",
+        "text": "energie kan oorgedra word in ‘n stelsel wanneer verskillende dele van die stelsel in wisselwerking met mekaar is en veranderinge veroorsaak [in die benadering moet voorbeelde eerder as definisie aan leerders gegee word]",
+        "page": 28
+      }
+    },
+    {
+      "code": "NS-G7-T3-02-07",
+      "en": "energy can also be transferred from one system to another such as from an electrical system to a mechanical system in a motor",
+      "af": {
+        "concept": "Die wet van energie behoud",
+        "text": "energie kan ook van een stelsel na ‘n ander oorgedra word, soos van ‘n elektriese stelsel na ‘n meganiese stelsel in ‘n motor",
+        "page": 28
+      }
+    },
+    {
+      "code": "NS-G7-T3-03-01",
+      "en": "heating is a process in which energy is transferred from a hotter body to cooler body",
+      "af": {
+        "concept": "Verhitting as ‘n oordrag van energie",
+        "text": "verwarming is ‘n proses wat energie van ‘n warmer liggaam oorgedra word na ‘n kouer liggaam",
+        "page": 28
+      }
+    },
+    {
+      "code": "NS-G7-T3-03-02",
+      "en": "the energy transfer continues until both bodies are at the same temperature",
+      "af": {
+        "concept": "Verhitting as ‘n oordrag van energie",
+        "text": "die energie-oordrag hou aan totdat albei liggame by dieselfde temperatuur is",
+        "page": 28
+      }
+    },
+    {
+      "code": "NS-G7-T3-03-03",
+      "en": "heat is transferred in three ways by:\n– conduction\n– convection\n– radiation",
+      "af": {
+        "concept": "Verhitting as ‘n oordrag van energie",
+        "text": "hitte kan oorgedra word op drie maniere:\n– geleiding\n– stroming / konveksie\n– straling",
+        "page": 28
+      }
+    },
+    {
+      "code": "NS-G7-T3-03-04",
+      "en": "is the transfer of heat between solid objects that are in direct physical contact with each other",
+      "af": {
+        "concept": "Geleiding",
+        "text": "dit is die oordrag van hitte tussen soliede voorwerpe wat in direkte fisiese kontak met mekaar is",
+        "page": 28
+      }
+    },
+    {
+      "code": "NS-G7-T3-03-05",
+      "en": "heat “travels” from the source of heat through the object, or from one object to another by conduction",
+      "af": {
+        "concept": "Geleiding",
+        "text": "hitte beweeg van die bronbron deur die voorwerp, of van een voorwerp na ‘n ander deur geleiding",
+        "page": 28
+      }
+    },
+    {
+      "code": "NS-G7-T3-03-06",
+      "en": "metals are conductors of heat. Some metals conduct heat better than others",
+      "af": {
+        "concept": "Geleiding",
+        "text": "metale is geleiers van hitte. Sommige metale gelei hitte beter as ander",
+        "page": 28
+      }
+    },
+    {
+      "code": "NS-G7-T3-03-07",
+      "en": "good conductors are used for making things such as cooking pots",
+      "af": {
+        "concept": "Geleiding",
+        "text": "goeie geleiers word gebruik vir die maak van dinge soos kastrolle",
+        "page": 28
+      }
+    },
+    {
+      "code": "NS-G7-T3-03-08",
+      "en": "other materials prevent/slow down conduction of heat, and are called insulators of heat (such as plastics and wood). These are generally poor conductors of heat",
+      "af": {
+        "concept": "Geleiding",
+        "text": "ander materiaal voorkom / vertraag geleiding van hitte, en word isoleerders genoem (soos plastiek en hout). Dit is oor die algemeen swak geleiers van hitte",
+        "page": 28
+      }
+    },
+    {
+      "code": "NS-G7-T3-03-09",
+      "en": "is the transfer of heat from one place to another by the movement of liquid or gas particles\n– air and water expand when heated and the particles move upwards. When cooled they move down again. This is called a convection current",
+      "af": {
+        "concept": "Stroming / Konveksie",
+        "text": "is die oordrag van hitte van een plek na ‘n ander deur die beweging van vloeistof of gasdeeltjies\n– lug en water sit uit wanneer dit verhit word en die deeltjies beweeg opwaarts.Wanneer dit afgekoel beweeg hulle weer af. Dit staan bekend as konveksiestrome",
+        "page": 29
+      }
+    },
+    {
+      "code": "NS-G7-T3-03-10",
+      "en": "radiation is the transfer of heat and does not require physical contact or movement of particles",
+      "af": {
+        "concept": "Straling",
+        "text": "straling is die oordrag van hitte en vereis nie fisiese kontak of beweging van deeltjies nie",
+        "page": 29
+      }
+    },
+    {
+      "code": "NS-G7-T3-03-11",
+      "en": "the heat from the Sun travels mainly by radiation across empty space to the Earth",
+      "af": {
+        "concept": "Straling",
+        "text": "hitte van die son beweeg hoofsaaklik deur straling, deur die leë ruimte na die Aarde",
+        "page": 29
+      }
+    },
+    {
+      "code": "NS-G7-T3-03-12",
+      "en": "shiny surfaces (such as silver) are good reflectors of radiant heat and dark surfaces (such as black) absorb heat energy (links to Light in Grade 8 and FET)",
+      "af": {
+        "concept": "Straling",
+        "text": "blink oppervlakke (soos silwer) is ‘n goeie weerkaatsers van hitte en donker oppervlakke (soos swart) absorber hitte-energie (Kyk na lig in Graad 8 en VOO)",
+        "page": 29
+      }
+    },
+    {
+      "code": "NS-G7-T3-03-13",
+      "en": "radiation heats up dark surfaces more quickly (absorb heat) than it heats up shiny surfaces (reflect heat)",
+      "af": {
+        "concept": "Straling",
+        "text": "straling verhit donker oppervlaktes vinniger (absorbeer hitte) as blink oppervlakke (reflekteer hitte)",
+        "page": 29
+      }
+    },
+    {
+      "code": "NS-G7-T3-04-01",
+      "en": "heat can be ‘lost’ through conduction, convection and radiation from our bodies and objects such as electric geysers,",
+      "af": {
+        "concept": "Gebruik van isolasie material",
+        "text": "hitte kan deur geleiding, konveksie en straling van ons liggame en voorwerpe soos elektriese geisers ‘verlore’ gaan",
+        "page": 30
+      }
+    },
+    {
+      "code": "NS-G7-T3-04-02",
+      "en": "heat can also be gained through radiation, conduction and convection, for example in solar water heaters",
+      "af": {
+        "concept": "Gebruik van isolasie material",
+        "text": "hitte kan ook verkry word deur uitstraling, geleiding en konveksie, byvoorbeeld in sonkragwaterverwarmers",
+        "page": 30
+      }
+    },
+    {
+      "code": "NS-G7-T3-04-03",
+      "en": "people use insulating materials to help minimise heat loss in winter or heat gain in summer",
+      "af": {
+        "concept": "Gebruik van isolasie material",
+        "text": "mense gebruik isolasie materiaal om hitteverlies in die winter te verminder of hitte wins in die somer te vermeerder",
+        "page": 30
+      }
+    },
+    {
+      "code": "NS-G7-T3-04-04",
+      "en": "insulating materials slow down heat transfer (heat loss or gain) through conduction, convection and radiation. Insulators are used:\n– for making things such as “cool boxes”\n– in the ceilings of buildings,\n– for clothing (such as coats, jerseys, woolly hats) and blankets",
+      "af": {
+        "concept": "Gebruik van isolasie material",
+        "text": "isolasie materiaal verlaag hitte-oordrag deur geleiding, konveksie en straling (hitte verlies of wins). Isolators word gebruik:\n– vir die maak van dinge soos koelhouers\n– in die plafonne van geboue,\n– vir klere (soos jasse, truie, wollerige hoede) en komberse",
+        "page": 30
+      }
+    },
+    {
+      "code": "NS-G7-T3-04-05",
+      "en": "conservation of heat energy in homes and buildings can be improved by minimising heat loss in winter and heat gain in summer",
+      "af": {
+        "concept": "Gebruik van isolasie material",
+        "text": "behoud van hitte-energie in huise en geboue kan verbeter word deur die vermindering van hitteverlies in die winter en hitte wins in die somer",
+        "page": 30
+      }
+    },
+    {
+      "code": "NS-G7-T3-04-06",
+      "en": "many indigenous, traditional homes and technologies in South Africa are designed for our climate and to be energy efficient",
+      "af": {
+        "concept": "Gebruik van isolasie material",
+        "text": "baie inheemse, tradisionele huise en tegnologie in Suid-Afrika is ontwerp vir ons klimaat en om energie- doeltreffende te wees",
+        "page": 30
+      }
+    },
+    {
+      "code": "NS-G7-T3-05-01",
+      "en": "systems such as appliances, tools, vehicles, machines provide useful energy outputs",
+      "af": {
+        "concept": "Nuttige en “vermorste” energie",
+        "text": "stelsels soos toestelle, gereedskap, voertuie, masjiene verskaf nuttige energie uitsette",
+        "page": 31
+      }
+    },
+    {
+      "code": "NS-G7-T3-05-02",
+      "en": "some energy that is transferred in a system can escape to the surrounding environment as ‘wasted energy’",
+      "af": {
+        "concept": "Nuttige en “vermorste” energie",
+        "text": "van die energie wat oorgedra word in ‘n stelsel kan verlore gaan in die omliggende omgewing en staan as ‘vermorste energie’ bekend",
+        "page": 31
+      }
+    },
+    {
+      "code": "NS-G7-T3-05-03",
+      "en": "the output energy in a system is always less than the input energy, because some of the energy escapes to the surroundings",
+      "af": {
+        "concept": "Nuttige en “vermorste” energie",
+        "text": "die uitsetenergie in ‘n stelsel is altyd minder as die insetenergie, want sommige van die energie gaan verlore in die omgewing",
+        "page": 31
+      }
+    },
+    {
+      "code": "NS-G7-T3-05-04",
+      "en": "‘wasted’ energy can escape in the form of heat and/or sound\n– sound is an example of ‘wasted’ energy in an electric drill, food processor, hair dryer",
+      "af": {
+        "concept": "Nuttige en “vermorste” energie",
+        "text": "“Vermorste” energie kan ontsnap in die vorm van hitte en / of klank\n– klank is ‘n voorbeeld van “vermorste” energie in ‘n elektriese boor, voedselverwerker, haardroër",
+        "page": 31
+      },
+      "note": "CAPS prints these as one bullet with sub-points; the KABV prints separate bullets. The KABV lines are given in the same order."
+    },
+    {
+      "code": "NS-G7-T3-05-05",
+      "en": "heat is an example of ‘wasted’ energy in a candle, lamp, engine",
+      "af": {
+        "concept": "Nuttige en “vermorste” energie",
+        "text": "hitte is ‘n voorbeeld van ‘vermorste energie’ in ‘n kers, lamp, enjin",
+        "page": 31
+      }
+    },
+    {
+      "code": "NS-G7-T4-01-01",
+      "en": "the Sun radiates heat and light in all directions",
+      "af": {
+        "concept": "Sonenergie en die Aarde se seisoene",
+        "text": "die sonstraal hitte en lig in alle rigtings uit",
+        "page": 33
+      }
+    },
+    {
+      "code": "NS-G7-T4-01-02",
+      "en": "the Earth receives energy from the Sun in the form of heat and light (solar energy)",
+      "af": {
+        "concept": "Sonenergie en die Aarde se seisoene",
+        "text": "die Aarde ontvang energie van die Son in die vorm van hitte en lig (sonkrag)",
+        "page": 33
+      }
+    },
+    {
+      "code": "NS-G7-T4-01-03",
+      "en": "the Earth spins on its axis once per day",
+      "af": {
+        "concept": "Sonenergie en die Aarde se seisoene",
+        "text": "die Aarde draai een keer per dag om sy eie as",
+        "page": 33
+      }
+    },
+    {
+      "code": "NS-G7-T4-01-04",
+      "en": "the Earth’s axis is an imaginary line that goes through the centre of the Earth from the north pole to the south pole",
+      "af": {
+        "concept": "Sonenergie en die Aarde se seisoene",
+        "text": "die Aarde se as is ‘n denkbeeldige lyn wat deur die middelpunt van die Aarde gaan, vanaf die Noordpool na die Suidpool",
+        "page": 33
+      }
+    },
+    {
+      "code": "NS-G7-T4-01-05",
+      "en": "the Earth’s axis is not vertical, it is tilted from the vertical by an angle of 23,5º",
+      "af": {
+        "concept": "Sonenergie en die Aarde se seisoene",
+        "text": "die Aarde se as is nie vertikaal nie, maar word met ‘n hoek van 23,5 º vanaf die vertikale lyn gekantel",
+        "page": 33
+      }
+    },
+    {
+      "code": "NS-G7-T4-01-06",
+      "en": "the tilt of the Earth’s axis does not change as the Earth orbits around the Sun",
+      "af": {
+        "concept": "Sonenergie en die Aarde se seisoene",
+        "text": "die kanteling van die Aarde se as verander nie wanneer die Aarde om die Son wentel nie",
+        "page": 33
+      }
+    },
+    {
+      "code": "NS-G7-T4-01-07",
+      "en": "due to the tilt of the Earth, the intensity of the solar energy (amount per unit area) that reaches different parts of the Earth changes through the year",
+      "af": {
+        "concept": "Sonenergie en die Aarde se seisoene",
+        "text": "as gevolg van die helling van die Aarde se as, veranderdie intensiteit van die sonenergie (die hoeveelheid per eenheid area) deur die loop van die jaar na gelang van die verskillende dele van die Aarde wat bereik word",
+        "page": 33
+      }
+    },
+    {
+      "code": "NS-G7-T4-01-08",
+      "en": "differing intensities of solar energy reaching the southern and northern hemispheres through the year lead to the four seasons",
+      "af": {
+        "concept": "Sonenergie en die Aarde se seisoene",
+        "text": "die verskillende intensiteite van sonenergie wat die Suidelike en Noordelike Halfrond deur die jaar bereik, lei tot die vier seisoene",
+        "page": 33
+      }
+    },
+    {
+      "code": "NS-G7-T4-01-09",
+      "en": "when the solar energy falls more directly on the southern hemisphere, the solar energy is spread over a smaller area and it is summer in the southern hemisphere",
+      "af": {
+        "concept": "Sonenergie en die Aarde se seisoene",
+        "text": "wanneer die sonenergie meer direk op die suidelike halfrond val, is die sonenergie oor ‘n kleiner gebied versprei en is dit somer in die suidelike halfrond",
+        "page": 33
+      }
+    },
+    {
+      "code": "NS-G7-T4-01-10",
+      "en": "when the solar energy falls obliquely (at an extreme angle) on the southern hemisphere, the solar energy is spread over a wider area and it is winter in the southern hemisphere",
+      "af": {
+        "concept": "Sonenergie en die Aarde se seisoene",
+        "text": "wanneer die sonenergie skuins val (op ‘n uiterste hoek) op die suidelike halfrond, is die sonenergie oor ‘n wyer gebied versprei en is dit winter in die suidelike halfrond",
+        "page": 33
+      }
+    },
+    {
+      "code": "NS-G7-T4-01-11",
+      "en": "the length of the day also depends upon the season. In summer, days are longer than in winter. This is also caused by the tilt of the Earth’s axis.",
+      "af": {
+        "concept": "Sonenergie en die Aarde se seisoene",
+        "text": "die lengte van die dag hang ook af van die seisoen. In die somer is dae langer as in die winter. Dit word ook veroorsaak deur die kanteling van die Aarde se as.",
+        "page": 33
+      }
+    },
+    {
+      "code": "NS-G7-T4-01-12",
+      "en": "plants absorb light from the Sun and produce energy containing food (refer to Grade 8)",
+      "af": {
+        "concept": "Sonenergie en lewe op aarde",
+        "text": "plante absorbeer lig van die Son en produseer energie bevattende voedsel (verwys na Graad 8)",
+        "page": 33
+      }
+    },
+    {
+      "code": "NS-G7-T4-01-13",
+      "en": "all plants and animals depend on this process for their energy (refer to Grade 8)",
+      "af": {
+        "concept": "Sonenergie en lewe op aarde",
+        "text": "alle plante en diere is afhanklik van hierdie proses vir hulle energie (verwys na Graad 8)",
+        "page": 33
+      }
+    },
+    {
+      "code": "NS-G7-T4-01-14",
+      "en": "the Sun’s energy sustains all life on Earth",
+      "af": {
+        "concept": "Sonenergie en lewe op aarde",
+        "text": "die Son se energie onderhou lewe op Aarde",
+        "page": 33
+      }
+    },
+    {
+      "code": "NS-G7-T4-01-15",
+      "en": "dead plants and animals can eventually form coal, oil or gas (fossil fuels) after millions of years",
+      "af": {
+        "concept": "Gebergte sonenergie",
+        "text": "dooie plante en diere word uiteindelik na miljoene jare steenkool, olie of gas (fossielbrandstowwe)",
+        "page": 34
+      }
+    },
+    {
+      "code": "NS-G7-T4-01-16",
+      "en": "this happens when:\n– the remains of dead plants and animals are covered by layers of mud and soil\n– the layers press down on these remains\n– more layers lead to increased pressure\n– increased pressure, over long periods of time, changes these remains into coal, oil or gas",
+      "af": {
+        "concept": "Gebergte sonenergie",
+        "text": "Dit gebeur wanneer:\n– die oorblyfsels van dooie plante en diere gedek word deur lae modder en grond\n– die lae druk op hierdie oorblyfsels\n– meer lae lei tot verhoogde druk\n– toenemende druk oor lang periodes van tyd, verander hierdie oorblyfsels in steenkool, olie of gas",
+        "page": 34
+      }
+    },
+    {
+      "code": "NS-G7-T4-01-17",
+      "en": "the coal, oil and gas store energy from the Sun that was absorbed by plant s millions of years ago",
+      "af": {
+        "concept": "Gebergte sonenergie",
+        "text": "die steenkool, olie en gas berg die energie van die Son wat deur die plante miljoene jare gelede opgeneem is",
+        "page": 34
+      }
+    },
+    {
+      "code": "NS-G7-T4-01-18",
+      "en": "humans are using this store of energy (coal, oil and gas) faster than it is being formed (non- renewable resource)",
+      "af": {
+        "concept": "Gebergte sonenergie",
+        "text": "mense gebruik die gestoorde energie (steenkool, olie en gas) vinniger op as wat dit gevorm word (nie-hernubare hullepbron)",
+        "page": 34
+      }
+    },
+    {
+      "code": "NS-G7-T4-02-01",
+      "en": "the Moon revolves around the Earth in its orbit",
+      "af": {
+        "concept": "Relatiewe posisies",
+        "text": "die Maan wentel om die Aarde in sy wentelbaan",
+        "page": 34
+      }
+    },
+    {
+      "code": "NS-G7-T4-02-02",
+      "en": "gravity is the tendency of all objects to attract (pull) each other",
+      "af": {
+        "concept": "Swaartekrag",
+        "text": "swaartekrag is die neiging van alle voorwerpe om mekaar aan te trek",
+        "page": 34
+      }
+    },
+    {
+      "code": "NS-G7-T4-02-03",
+      "en": "the pull of gravity depends on how much mass each object has and how far apart they are\n– more massive objects exert a stronger pull than smaller objects over the same distance\n– for objects of the same mass, the closer they are to each other, the stronger is the pull of gravity between them",
+      "af": {
+        "concept": "Swaartekrag",
+        "text": "die trek van swaartekrag, hang af van die massa van elke voorwerp en hoe ver hulle van mekaar af is\n– groter voorwerpe oefen ‘n sterker aantrekkingskrag uit as kleiner voorwerpe oor dieselfde afstand\n– voorwerpe met dieselfde massa; hoe nader hulle aan mekaar is, hoe sterker is die aantrekkingkrag van swaartekrag tussen hulle",
+        "page": 34
+      }
+    },
+    {
+      "code": "NS-G7-T4-02-04",
+      "en": "the Earth is held in its orbit around the Sun by the pull of the Sun’s gravity",
+      "af": {
+        "concept": "Swaartekrag",
+        "text": "die Aarde word in sy wentelbaan om die Son gehou deur die aantrekkingskrag van die Son se swaartekrag",
+        "page": 34
+      }
+    },
+    {
+      "code": "NS-G7-T4-02-05",
+      "en": "the Moon is held in its orbit around the Earth by the pull of the Earth’s gravity",
+      "af": {
+        "concept": "Swaartekrag",
+        "text": "die Maan word in sy wentelbaan om die Aarde gehou deur die aantrekkingskrag van die Aarde se swaartekrag",
+        "page": 34
+      }
+    },
+    {
+      "code": "NS-G7-T4-02-06",
+      "en": "the Moon also has its own gravity",
+      "af": {
+        "concept": "Swaartekrag",
+        "text": "die Maan het ook sy eie swaartekrag",
+        "page": 34
+      }
+    },
+    {
+      "code": "NS-G7-T4-02-07",
+      "en": "tides are the predictable, repeated rise and fall of sea and ocean levels",
+      "af": {
+        "concept": "Getye",
+        "text": "getye is die voorspelbare, herhaalde opkoms en verlaging van die see en see vlakke",
+        "page": 35
+      }
+    },
+    {
+      "code": "NS-G7-T4-02-08",
+      "en": "tides on Earth are caused mainly by the gravity of the Moon",
+      "af": {
+        "concept": "Getye",
+        "text": "getye op Aarde word hoofsaaklik veroorsaak deur die swaartekrag van die Maan",
+        "page": 35
+      }
+    },
+    {
+      "code": "NS-G7-T4-02-09",
+      "en": "the gravity of the Moon pulls on the water in the seas and oceans on Earth",
+      "af": null,
+      "note": "The KABV joins this line and the next into one bullet with different wording; the Afrikaans is given on the next line only, so the English is shown here."
+    },
+    {
+      "code": "NS-G7-T4-02-10",
+      "en": "this pull causes the Earth to experience high and low tides in the oceans. There are usually two high tides and two low tides over a day and a night",
+      "af": {
+        "concept": "Getye",
+        "text": "die aantrekking van die swaartekrag van die Maan veroorsaak hoë en laag getye in die oseane. Daar is gewoonlik twee hoë en twee laag getye in ‘n dag en ‘n nag",
+        "page": 35
+      },
+      "note": "The KABV joins the previous line into this one ('die aantrekking van die swaartekrag van die Maan veroorsaak ...')."
+    },
+    {
+      "code": "NS-G7-T4-02-11",
+      "en": "when the Moon is aligned with (in line with) the Sun (at Full Moon and New Moon), the Sun’s gravity adds to the Moon’s gravity. This causes higher than usual high tides and extra-low low tides (spring tides)",
+      "af": {
+        "concept": "Getye",
+        "text": "wanneer die Maan in lyn is met die Son (met volmaan en nuwemaan), sal die Son se swaartekrag bydra tot die Maan se swaartekrag. Dit veroorsaak dat hoër as gewoonlike hooggetye en ekstra laag laaggetye (springgety) plaasvind",
+        "page": 35
+      }
+    },
+    {
+      "code": "NS-G7-T4-02-12",
+      "en": "tides sustain unique shoreline ecosystems between the high and low water levels\n[an ecosystem is a community of living organisms and their interaction with the environment]",
+      "af": {
+        "concept": "Getye",
+        "text": "getye onderhou unieke kuslyn ekosisteme tussen die hoë- en lae watervlakke",
+        "page": 35
+      },
+      "note": "The ATP adds the CAPS note or footnote in brackets. The KABV prints it separately; only the main line is given here."
+    }
+  ]
 }

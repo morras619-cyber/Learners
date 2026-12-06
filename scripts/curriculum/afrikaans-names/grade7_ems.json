@@ -1,366 +1,366 @@
 {
- "key": "grade7_ems",
- "title": "Grade 7 Economic and Management Sciences",
- "source": {
-  "language": "af",
-  "curriculumVersion": "2026 ATP",
-  "documentName": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Ekonomiese en bestuurswetenskappe, Senior fase, Graad 7-9",
-  "documentVersion": "KABV 2011",
-  "documentYear": 2011,
-  "documentFile": "docs/sources/KABV_SF_Ekonomiese_en_Bestuurswetenskappe_Gr7-9_2011.pdf",
-  "documentUrl": "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSSenior.aspx (Nonlanguages in Afrikaans: Ekonomiese en bestuurswetenskappe)"
- },
- "subject": {
-  "code": "EMS",
-  "en": "Economic and Management Sciences",
-  "af": "Ekonomiese en Bestuurswetenskappe",
-  "page": "cover"
- },
- "topics": [
-  {
-   "code": "EMS-G7-T1-01",
-   "en": "Baseline assessment; Prior general knowledge of the history of money",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  "key": "grade7_ems",
+  "title": "Grade 7 Economic and Management Sciences",
+  "source": {
+    "language": "af",
+    "curriculumVersion": "2026 ATP",
+    "documentName": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Ekonomiese en bestuurswetenskappe, Senior fase, Graad 7-9",
+    "documentVersion": "KABV 2011",
+    "documentYear": 2011,
+    "documentFile": "docs/sources/KABV_SF_Ekonomiese_en_Bestuurswetenskappe_Gr7-9_2011.pdf",
+    "documentUrl": "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSSenior.aspx (Nonlanguages in Afrikaans: Ekonomiese en bestuurswetenskappe)"
   },
-  {
-   "code": "EMS-G7-T1-02",
-   "en": "The economy; History of money",
-   "af": "Die ekonomie; geskiedenis van geld",
-   "page": "10",
-   "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
+  "subject": {
+    "code": "EMS",
+    "en": "Economic and Management Sciences",
+    "af": "Ekonomiese en Bestuurswetenskappe",
+    "page": "cover"
   },
-  {
-   "code": "EMS-G7-T1-03",
-   "en": "The economy; Needs and wants",
-   "af": "Die ekonomie; behoeftes en begeertes",
-   "page": "10",
-   "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
-  },
-  {
-   "code": "EMS-G7-T1-04",
-   "en": "The economy; Goods and services",
-   "af": "Die ekonomie; goedere en dienste",
-   "page": "10",
-   "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
-  },
-  {
-   "code": "EMS-G7-T1-05",
-   "en": "The economy; Inequality and poverty",
-   "af": "Die ekonomie; ongelykheid en armoede",
-   "page": "10",
-   "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
-  },
-  {
-   "code": "EMS-G7-T1-06",
-   "en": "Revision",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "EMS-G7-T1-07",
-   "en": "MARCH CONTROLLED TEST THAT COVERS WORK OF WEEKS 6-9",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "EMS-G7-T2-01",
-   "en": "Revision of Term 1 work",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "EMS-G7-T2-02",
-   "en": "Financial literacy: Accounting concepts",
-   "af": "Finansiële geletterdheid: rekeningkundige begrippe",
-   "page": "10",
-   "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
-  },
-  {
-   "code": "EMS-G7-T2-03",
-   "en": "Financial literacy: Income and expenses",
-   "af": "Finansiële geletterdheid: inkomste en uitgawes",
-   "page": "10",
-   "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
-  },
-  {
-   "code": "EMS-G7-T2-04",
-   "en": "Financial literacy: Budgets",
-   "af": "Finansiële geletterdheid: begrotings",
-   "page": "10",
-   "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
-  },
-  {
-   "code": "EMS-G7-T2-05",
-   "en": "Revision",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "EMS-G7-T2-06",
-   "en": "GUIDELINES: MID-YEAR CONTROLLED TEST:",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "EMS-G7-T3-01",
-   "en": "ENTREPRENEURSHIP: The entrepreneur",
-   "af": "Entrepreneurskap: die entrepreneur",
-   "page": "10",
-   "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
-  },
-  {
-   "code": "EMS-G7-T3-02",
-   "en": "ENTREPRENEURSHIP: Starting a business",
-   "af": "Entrepreneurskap: begin van 'n besigheid",
-   "page": "10",
-   "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
-  },
-  {
-   "code": "EMS-G7-T3-03",
-   "en": "Revision",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "EMS-G7-T4-01",
-   "en": "The economy: The production process",
-   "af": "Die ekonomie: die produksieproses",
-   "page": "10",
-   "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
-  },
-  {
-   "code": "EMS-G7-T4-02",
-   "en": "Financial literacy: Savings",
-   "af": "Finansiële geletterdheid: besparings",
-   "page": "10",
-   "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
-  },
-  {
-   "code": "EMS-G7-T4-03",
-   "en": "N.B. Revision must be conducted before the paper is written",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  }
- ],
- "objectives": [
-  {
-   "code": "EMS-G7-T1-01-01",
-   "en": "– Revise the general knowledge learners have about the economy.\n– Life without money",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T1-02-01",
-   "en": "– Traditional societies\n– Comparison of traditional and modern societies\n– Bartering, promissory notes, coins, paper money",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T1-02-02",
-   "en": "– Paper money\n– Explain electronic banking, the role of money",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T1-03-01",
-   "en": "– Differentiate between needs and wants\n– Basic needs of individuals, families, communities, and country",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T1-03-02",
-   "en": "– Primary and secondary needs\n– Unlimited wants, characteristics of needs and wants, and limited resources to satisfy needs and wants",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T1-04-01",
-   "en": "– Differentiate between goods and services, examples of goods and services, producers, and consumers",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T1-04-02",
-   "en": "– Using goods and services efficiently and effectively, how to recycle and reuse goods to satisfy needs and wants",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T1-05-01",
-   "en": "– Causes of socio-economic imbalances, inequality in South Africa, education, and skills to fight inequality and injustice",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T1-05-02",
-   "en": "– Urban and rural challenges\n– Creating sustainable job opportunities",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T2-01-01",
-   "en": "Revise the work covered in Term 1\nGive learners an overview of the work of Term 2",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T2-02-01",
-   "en": "Capital, assets, liability, income, expenses, profit",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T2-02-02",
-   "en": "Losses, budgets, savings, banking, financial records, transactions",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T2-03-01",
-   "en": "Personal statement of net worth",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T2-03-02",
-   "en": "Business income\nBusiness expenses",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T2-03-03",
-   "en": "Savings and investments",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T2-04-01",
-   "en": "Definition of a budget, income, expenditure",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T2-04-02",
-   "en": "Definition of a business budget, income, and expenditure",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T2-06-01",
-   "en": "– Term 1 work = 30%\n– Term 2 work = 70%",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T3-01-01",
-   "en": "Definition of an entrepreneur",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T3-01-02",
-   "en": "Characteristics and skills of an entrepreneur",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T3-01-03",
-   "en": "Entrepreneurial skills of buying and selling (making profit through trading)",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T3-01-04",
-   "en": "Entrepreneurial skills of actions of producing and making profit through manufacturing",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T3-02-01",
-   "en": "Formal and informal businesses\nNeeds and wants",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T3-02-02",
-   "en": "SWOT analysis",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T3-02-03",
-   "en": "Setting goals and achieving goals",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T3-02-04",
-   "en": "The concept of advertising\nMedia used in advertising",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T3-02-05",
-   "en": "Principles of advertising",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T3-02-06",
-   "en": "Budget for Entrepreneur’s Day Simple cost calculations\nExplain the following: Fixed cost, cost price, variable cost",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T4-01-01",
-   "en": "Definition of production; inputs and outputs.",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T4-01-02",
-   "en": "Sustainable use of resources; the meaning of economic growth; the meaning of productivity.",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T4-01-03",
-   "en": "Technology in the production process",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T4-02-01",
-   "en": "Personal savings; the purpose of savings",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T4-02-02",
-   "en": "The role of banks; services offered by banks",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T4-02-03",
-   "en": "Opening a savings account at a bank; community savings schemes.",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  },
-  {
-   "code": "EMS-G7-T4-03-01",
-   "en": "Guidelines for FINAL\nEXAMINATION:\n100 marks\nDuration: 90 minutes\nMark distribution:\nFinancial literacy: 25 marks\nThe economy: 25 marks\nEntrepreneurship: 50 marks",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
-  }
- ]
+  "topics": [
+    {
+      "code": "EMS-G7-T1-01",
+      "en": "Baseline assessment; Prior general knowledge of the history of money",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "EMS-G7-T1-02",
+      "en": "The economy; History of money",
+      "af": "Die ekonomie; geskiedenis van geld",
+      "page": "10",
+      "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
+    },
+    {
+      "code": "EMS-G7-T1-03",
+      "en": "The economy; Needs and wants",
+      "af": "Die ekonomie; behoeftes en begeertes",
+      "page": "10",
+      "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
+    },
+    {
+      "code": "EMS-G7-T1-04",
+      "en": "The economy; Goods and services",
+      "af": "Die ekonomie; goedere en dienste",
+      "page": "10",
+      "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
+    },
+    {
+      "code": "EMS-G7-T1-05",
+      "en": "The economy; Inequality and poverty",
+      "af": "Die ekonomie; ongelykheid en armoede",
+      "page": "10",
+      "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
+    },
+    {
+      "code": "EMS-G7-T1-06",
+      "en": "Revision",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "EMS-G7-T1-07",
+      "en": "MARCH CONTROLLED TEST THAT COVERS WORK OF WEEKS 6-9",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "EMS-G7-T2-01",
+      "en": "Revision of Term 1 work",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "EMS-G7-T2-02",
+      "en": "Financial literacy: Accounting concepts",
+      "af": "Finansiële geletterdheid: rekeningkundige begrippe",
+      "page": "10",
+      "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
+    },
+    {
+      "code": "EMS-G7-T2-03",
+      "en": "Financial literacy: Income and expenses",
+      "af": "Finansiële geletterdheid: inkomste en uitgawes",
+      "page": "10",
+      "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
+    },
+    {
+      "code": "EMS-G7-T2-04",
+      "en": "Financial literacy: Budgets",
+      "af": "Finansiële geletterdheid: begrotings",
+      "page": "10",
+      "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
+    },
+    {
+      "code": "EMS-G7-T2-05",
+      "en": "Revision",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "EMS-G7-T2-06",
+      "en": "GUIDELINES: MID-YEAR CONTROLLED TEST:",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "EMS-G7-T3-01",
+      "en": "ENTREPRENEURSHIP: The entrepreneur",
+      "af": "Entrepreneurskap: die entrepreneur",
+      "page": "10",
+      "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
+    },
+    {
+      "code": "EMS-G7-T3-02",
+      "en": "ENTREPRENEURSHIP: Starting a business",
+      "af": "Entrepreneurskap: begin van 'n besigheid",
+      "page": "10",
+      "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
+    },
+    {
+      "code": "EMS-G7-T3-03",
+      "en": "Revision",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "EMS-G7-T4-01",
+      "en": "The economy: The production process",
+      "af": "Die ekonomie: die produksieproses",
+      "page": "10",
+      "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
+    },
+    {
+      "code": "EMS-G7-T4-02",
+      "en": "Financial literacy: Savings",
+      "af": "Finansiële geletterdheid: besparings",
+      "page": "10",
+      "note": "The ATP joins the CAPS topic and sub-topic with its own ';' or ':'. Both parts are copied from the KABV overview of topics (printed page 10), in the same order."
+    },
+    {
+      "code": "EMS-G7-T4-03",
+      "en": "N.B. Revision must be conducted before the paper is written",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    }
+  ],
+  "objectives": [
+    {
+      "code": "EMS-G7-T1-01-01",
+      "en": "– Revise the general knowledge learners have about the economy.\n– Life without money",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T1-02-01",
+      "en": "– Traditional societies\n– Comparison of traditional and modern societies\n– Bartering, promissory notes, coins, paper money",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T1-02-02",
+      "en": "– Paper money\n– Explain electronic banking, the role of money",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T1-03-01",
+      "en": "– Differentiate between needs and wants\n– Basic needs of individuals, families, communities, and country",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T1-03-02",
+      "en": "– Primary and secondary needs\n– Unlimited wants, characteristics of needs and wants, and limited resources to satisfy needs and wants",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T1-04-01",
+      "en": "– Differentiate between goods and services, examples of goods and services, producers, and consumers",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T1-04-02",
+      "en": "– Using goods and services efficiently and effectively, how to recycle and reuse goods to satisfy needs and wants",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T1-05-01",
+      "en": "– Causes of socio-economic imbalances, inequality in South Africa, education, and skills to fight inequality and injustice",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T1-05-02",
+      "en": "– Urban and rural challenges\n– Creating sustainable job opportunities",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T2-01-01",
+      "en": "Revise the work covered in Term 1\nGive learners an overview of the work of Term 2",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T2-02-01",
+      "en": "Capital, assets, liability, income, expenses, profit",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T2-02-02",
+      "en": "Losses, budgets, savings, banking, financial records, transactions",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T2-03-01",
+      "en": "Personal statement of net worth",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T2-03-02",
+      "en": "Business income\nBusiness expenses",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T2-03-03",
+      "en": "Savings and investments",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T2-04-01",
+      "en": "Definition of a budget, income, expenditure",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T2-04-02",
+      "en": "Definition of a business budget, income, and expenditure",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T2-06-01",
+      "en": "– Term 1 work = 30%\n– Term 2 work = 70%",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T3-01-01",
+      "en": "Definition of an entrepreneur",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T3-01-02",
+      "en": "Characteristics and skills of an entrepreneur",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T3-01-03",
+      "en": "Entrepreneurial skills of buying and selling (making profit through trading)",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T3-01-04",
+      "en": "Entrepreneurial skills of actions of producing and making profit through manufacturing",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T3-02-01",
+      "en": "Formal and informal businesses\nNeeds and wants",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T3-02-02",
+      "en": "SWOT analysis",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T3-02-03",
+      "en": "Setting goals and achieving goals",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T3-02-04",
+      "en": "The concept of advertising\nMedia used in advertising",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T3-02-05",
+      "en": "Principles of advertising",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T3-02-06",
+      "en": "Budget for Entrepreneur’s Day Simple cost calculations\nExplain the following: Fixed cost, cost price, variable cost",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T4-01-01",
+      "en": "Definition of production; inputs and outputs.",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T4-01-02",
+      "en": "Sustainable use of resources; the meaning of economic growth; the meaning of productivity.",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T4-01-03",
+      "en": "Technology in the production process",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T4-02-01",
+      "en": "Personal savings; the purpose of savings",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T4-02-02",
+      "en": "The role of banks; services offered by banks",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T4-02-03",
+      "en": "Opening a savings account at a bank; community savings schemes.",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    },
+    {
+      "code": "EMS-G7-T4-03-01",
+      "en": "Guidelines for FINAL\nEXAMINATION:\n100 marks\nDuration: 90 minutes\nMark distribution:\nFinancial literacy: 25 marks\nThe economy: 25 marks\nEntrepreneurship: 50 marks",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Grade 7 EMS topic names only. The 2023/24 ATP writes most lines in its own words; any line that matches CAPS still has to be matched to the KABV, so the English is shown."
+    }
+  ]
 }

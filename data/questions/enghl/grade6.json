@@ -2,7 +2,8 @@
   "curriculumVersion": "2026 ATP",
   "subject": "ENGHL",
   "grade": 6,
-  "note": "Stage 25a format sampler: the 'spell it' format, written by Claude from the objective's own words. Draft, not teacher-reviewed. Stage 28 adds the rest.",
+  "language": "en",
+  "note": "Stage 25a format sampler: the 'spell it' format, written by Claude from the objective's own words. Draft, not teacher-reviewed. English Home Language is practised in English only (Stage 27c). Stage 28 adds the rest.",
   "mixUps": {},
   "questions": [
     {
@@ -13,11 +14,6 @@
         "prompt": "'Happy' is an adjective. Spell the abstract noun made from it: I wish you lots of ...",
         "hint": "Change the y to i, then add -ness.",
         "why": "happy → happiness: change the y to i and add -ness."
-      },
-      "af": {
-        "prompt": "'Happy' is 'n Engelse byvoeglike naamwoord. Spel die abstrakte selfstandige naamwoord wat daarvan gemaak word (in Engels): I wish you lots of ...",
-        "hint": "Verander die y na i, en voeg dan -ness by.",
-        "why": "happy → happiness: verander die y na i en voeg -ness by."
       },
       "answer": "happiness",
       "wordLanguage": "en"

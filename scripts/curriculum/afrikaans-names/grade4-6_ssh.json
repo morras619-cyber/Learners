@@ -1,804 +1,804 @@
 {
- "key": "grade4-6_ssh",
- "title": "Grades 4-6 Social Sciences (History)",
- "source": {
-  "language": "af",
-  "curriculumVersion": "2026 ATP",
-  "documentName": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Sosiale Wetenskappe, Intermediêre fase, Graad 4-6",
-  "documentVersion": "KABV 2011",
-  "documentYear": 2011,
-  "documentFile": "docs/sources/KABV_IF_Sosiale_Wetenskappe_Gr4-6_2011.pdf",
-  "documentUrl": "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSIntermediate.aspx (Nonlanguages in Afrikaans: Social Sciences)"
- },
- "subject": {
-  "code": "SSH",
-  "en": "Social Sciences (History)",
-  "af": "Sosiale Wetenskappe (Geskiedenis)",
-  "page": "cover"
- },
- "topics": [
-  {
-   "code": "SSH-G4-T1-01",
-   "en": "Local history",
-   "af": "Plaaslike geskiedenis",
-   "page": "16",
-   "note": "From the KABV topic overview (printed page 16): the topic page (page 34) leaves the heading blank."
-  },
-  {
-   "code": "SSH-G4-T1-02",
-   "en": "Revision and consolidation",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G4-T1-03",
-   "en": "Submission of the project",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G4-T1-04",
-   "en": "SBA (FORMAL ASSESSMENT)",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G4-T2-01",
-   "en": "Learning from leaders",
-   "af": "Leer van leiers",
-   "page": "35"
-  },
-  {
-   "code": "SSH-G4-T2-02",
-   "en": "Revision and consolidation",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G4-T2-03",
-   "en": "SBA (FORMAL ASSESSMENT)",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G4-T3-01",
-   "en": "Transport through time",
-   "af": "Vervoer oor tyd heen",
-   "page": "36",
-   "note": "FLAG: the KABV topic overview (page 16) prints 'Handel oor tyd heen' ('Trade through time'); the topic page (page 36) prints 'Vervoer oor tyd heen'. The topic page is given."
-  },
-  {
-   "code": "SSH-G4-T3-02",
-   "en": "Revision and consolidation",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G4-T3-03",
-   "en": "SBA (FORMAL ASSESSMENT)",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G4-T4-01",
-   "en": "Communication through time",
-   "af": "Kommunikasie oor tyd heen",
-   "page": "37"
-  },
-  {
-   "code": "SSH-G4-T4-02",
-   "en": "Revision and consolidation",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G4-T4-03",
-   "en": "SBA (FORMAL ASSESSMENT)",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G5-T1-01",
-   "en": "Hunter-gathers and herders in southern Africa",
-   "af": "Jagter-versamelaars en herders in Suider-Afrika",
-   "page": "38",
-   "note": "The ATP misspells 'Hunter-gathers'; CAPS says 'Hunter-gatherers'."
-  },
-  {
-   "code": "SSH-G5-T1-02",
-   "en": "Revision and consolidation",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G5-T1-03",
-   "en": "SBA (FORMAL ASSESSMENT)",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G5-T2-01",
-   "en": "The first farmers in southern Africa",
-   "af": "Die eerste landbouers in Suidelike Afrika",
-   "page": "39",
-   "note": "The KABV topic overview (page 16) says 'Suider-Afrika'; the topic page (page 39) says 'Suidelike Afrika'. The topic page is given."
-  },
-  {
-   "code": "SSH-G5-T2-02",
-   "en": "Revision and consolidation",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G5-T2-03",
-   "en": "SBA (CONTROLLED TEST)",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G5-T3-01",
-   "en": "An ancient African society: Egypt",
-   "af": "‘n Antieke Afrikaanse samelewing: Egipte",
-   "page": "40"
-  },
-  {
-   "code": "SSH-G5-T3-02",
-   "en": "Revision and consolidation",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G5-T3-03",
-   "en": "SBA (FORMAL ASSESSMENT)",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G5-T4-01",
-   "en": "A heritage trail through the provinces of South Africa",
-   "af": "‘n Erfenis-roete deur die provinsies van Suid-Afrika",
-   "page": "41"
-  },
-  {
-   "code": "SSH-G5-T4-02",
-   "en": "Revision and consolidation",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G5-T4-03",
-   "en": "SBA (CONTROLLED TEST)",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G6-T1-01",
-   "en": "An African kingdom long ago in southern Africa: Mapungubwe",
-   "af": "‘n Afrika-koninkryk lank gelede in Suider-Afrika: Mapungubwe",
-   "page": "42"
-  },
-  {
-   "code": "SSH-G6-T1-02",
-   "en": "Revision and consolidation",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G6-T1-03",
-   "en": "SBA (FORMAL ASSESSMENT)",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G6-T2-01",
-   "en": "Explorers from Europe find southern Africa",
-   "af": "Ontdekkers van Europa vind Suider-Afrika",
-   "page": "43"
-  },
-  {
-   "code": "SSH-G6-T2-02",
-   "en": "Revision and consolidation",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G6-T2-03",
-   "en": "SBA (FORMAL ASSESSMENT)",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G6-T3-01",
-   "en": "Democracy and citizenship",
-   "af": "Demokrasie en burgerskap",
-   "page": "44",
-   "note": "The KABV and CAPS topic overviews add 'in Suid-Afrika' / 'in South Africa'; the topic page, like the ATP, does not."
-  },
-  {
-   "code": "SSH-G6-T3-02",
-   "en": "Submission of the project",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G6-T3-03",
-   "en": "Feedback on the project",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G6-T3-04",
-   "en": "SBA (FORMAL ASSESSMENT)",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G6-T4-01",
-   "en": "Medicine through time",
-   "af": "Medisyne oor tyd heen",
-   "page": "45"
-  },
-  {
-   "code": "SSH-G6-T4-02",
-   "en": "Revision and consolidation",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  },
-  {
-   "code": "SSH-G6-T4-03",
-   "en": "SBA (FORMAL ASSESSMENT)",
-   "af": null,
-   "page": null,
-   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
-  }
- ],
- "objectives": [
-  {
-   "code": "SSH-G4-T1-01-01",
-   "en": "Revision of Grade 3 study area: BKPSW\nContent: how people lived long ago\nIntroduction to the topic:\nLocal history\nExplain what will be learned in this topic",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T1-01-02",
-   "en": "Information from pictures",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T1-01-03",
-   "en": "Information from writing",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T1-01-04",
-   "en": "Information from stories and from interviews with people",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T1-01-05",
-   "en": "Information from objects",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T1-01-06",
-   "en": "– How to do a project is explained to the learners\n– Explanation of the different steps to be followed in collating a project\n– Learners start with the project\n– Learners find information and bring to the class, organise, classify, and make notes\n– Learners continue with the project",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T2-01-01",
-   "en": "Introduction to the topic:\nLearning from leaders\nBaseline assessment",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T2-01-02",
-   "en": "The qualities of a good leader:\n– Listens to people\n– Is a servant of the people and works for the good of others\n– Works with a team\n– Has courage\n– Is brave\n– Is dedicated and is wholeheartedly committed to others\n– Is prepared to sacrifice or give up something for the sake of others",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T2-01-03",
-   "en": "The life story of Nelson Mandela OR Mahatma Gandhi\n– Why is he an example of a good leader?\n– Is it always easy to be a good leader?\n– Are leaders always popular?\n– Are leaders always perfect?\n– How can ordinary people follow the example of good leaders?",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T3-01-01",
-   "en": "Introduction to the topic: Transport through time\nBaseline assessment",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T3-01-02",
-   "en": "Animal carts, wagons and coaches.",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T3-01-03",
-   "en": "The bicycle and the motor car\nThe steam engine and the train",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T3-01-04",
-   "en": "Common forms of transport and goods on land today\nCase study: environmental damage: exhaust fumes in big cities.",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T3-01-05",
-   "en": "Rafts and canoes and reed boats\nSome of the first sailing ships.",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T3-01-06",
-   "en": "The first steam ships and modern forms of water transport",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T3-01-07",
-   "en": "Wright brothers and the invention of the first aeroplane",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T3-01-08",
-   "en": "Balloons, airships and modern forms of air transport",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T4-01-01",
-   "en": "Introduction to the topic:\nCommunication through time\nBaseline assessment",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T4-01-02",
-   "en": "Postal system",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T4-01-03",
-   "en": "Radio and television",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T4-01-04",
-   "en": "Early typewriters before electricity",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T4-01-05",
-   "en": "The telegraph and telephone",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T4-01-06",
-   "en": "Cell phones and cameras",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G4-T4-01-07",
-   "en": "Computers and the internet",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T1-01-01",
-   "en": "Orientation of learners to Grade 5:\nWelcome learners to the Grade 5 subject History/Social Sciences.\nExplain the programme of assessment (formal and informal)\nIntroduction to the topic:\nHunter-gathers and herders in southern Africa.\nExplain what will be learned in this topic:\nBaseline assessment",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T1-01-02",
-   "en": "– Stories\n– Objects\n– Rock paintings",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T1-01-03",
-   "en": "Books\nIn the present we find out about them by observing living societies (ethnography)",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T1-01-04",
-   "en": "Lived off the environment (A deep knowledge of the environment meant the San knew when wild resources were seasonally available. They moved to coincide with that availability.)",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T1-01-05",
-   "en": "The invention of the bow and arrow, which contributed to hunting effectiveness",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T1-01-06",
-   "en": "Social organisation: All things were meant to be shared equally within a group.\nSan beliefs and religion",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T1-01-07",
-   "en": "Rock art:\nWhere, when, how and why it was created.\nInterpretations of rock art\nSouth African coat of arms and the Linton rock art panel",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T1-01-08",
-   "en": "Pastoral way of life\nHow San and Khoikhoi shared the same landscape",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T2-01-01",
-   "en": "Introduction to the topic Hunter-gatherers and herders in southern Africa\nBaseline assessment\nBackground information on the first farmers in southern Africa",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T2-01-02",
-   "en": "Attitudes to land",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T2-01-03",
-   "en": "Interaction with Khoisan: Principles of generous acceptance of other people\nIn Iron Age society it was important for political power that leaders accepted strangers and integrated them into their own societies.",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T2-01-04",
-   "en": "Homesteads and villages",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T2-01-05",
-   "en": "Agriculture: Crops and livestock",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T2-01-06",
-   "en": "Social, political and economic structures",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T2-01-07",
-   "en": "Roles of men, women, boys and girls\nChildren were economically active from an early age and took pride in contributing to the well-being of the community. In their teens they were initiated and educated into the responsibilities of adulthood.",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T2-01-08",
-   "en": "The role of the chief\nThe role of cattle",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T3-01-01",
-   "en": "Introduction to the topic: An ancient African society: Egypt\nBaseline assessment",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T3-01-02",
-   "en": "The Nile River and how it influenced settlement",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T3-01-03",
-   "en": "Social structure in ancient Egypt",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T3-01-04",
-   "en": "Sphinx, pyramids and temples",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T3-01-05",
-   "en": "Hieroglyphics, mathematics and astrology",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T3-01-06",
-   "en": "Medicine and physicians: Diseases, anatomy, physiology and clinical examinations",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T3-01-07",
-   "en": "Discovery of the tomb: Who, when, why",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T3-01-08",
-   "en": "What the discovery revealed about ancient Egyptian society.",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T4-01-01",
-   "en": "Introduction to the topic:\nA heritage trail through the provinces of South Africa\nBaseline assessment",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T4-01-02",
-   "en": "What heritage is",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T4-01-03",
-   "en": "Heritage in sites of significance: The Cradle of Humankind in Gauteng",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T4-01-04",
-   "en": "Heritage in objects: Golden objects at Mapungubwe in Limpopo\nOR\nHeritage in people’s achievements: Frances Baard from Northern Cape\nNB: Teachers can choose between heritage in objects OR heritage in people’s achievements",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T4-01-05",
-   "en": "Heritage in names of places: Names of rivers, dams and towns in the Free State\nOR\nHeritage and changing identities: The Van Riebeeck Castle in the Western Cape\nNB: Teachers can choose between heritage in names of rivers, dams and towns OR heritage and changing identities.",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T4-01-06",
-   "en": "Heritage and indigenous medicine: The healing properties of the aloe in the Eastern Cape\nOR\nHeritage in architecture: the Stone-walled town of Kaditshwene in the North West Province\nNB: Teachers can choose between heritage in indigenous medicine OR heritage in architecture",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G5-T4-01-07",
-   "en": "Natural heritage and indigenous knowledge systems (IKS): Makhonjwa Mountains, the oldest in the world. Mountains and ancestors in IKS in Mpumalanga\nOR\nHeritage in art: San rock art in the Drakensberg in KwaZulu-Natal\nNB: Teachers can choose between natural heritage and indigenous knowledge systems (Makhonjwa Mountains) OR heritage in art (San rock art in the Drakensberg)",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T1-01-01",
-   "en": "Orientation of learners to Grade 6:\nWelcome learners to Grade 6 History (Social Sciences) as a subject\nExplain the programme of assessment (formal and informal)\nRevise concepts from the content of Grade 5, Term 4, e.g. golden objects at Mapungubwe in Limpopo\nIntroduction to the topic:\nAn African Kingdom long ago in southern Africa\nBaseline assessment",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T1-01-02",
-   "en": "Changes in societies in the Limpopo Valley between 900 AD and 1 300 AD: bigger, more organised and more complex",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T1-01-03",
-   "en": "Settlements in the Limpopo Valley before Mapungubwe: K2 and Schroda",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T1-01-04",
-   "en": "King and sacred leadership\nFirst stone-walled palace Significance of Mapungubwe Hill",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T1-01-05",
-   "en": "First town\nDistinct social classes\nGolden rhinoceroses and other golden objects as symbols of royal power and political leadership",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T1-01-06",
-   "en": "Trade across Africa and across Indian Ocean and beyond (globalisation)\nGoods traded\nPeople’s journeys on foot: Routes, dangers, finding the way",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T1-01-07",
-   "en": "Change and continuity in East Coast trade with settlements inland",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T2-01-01",
-   "en": "Revision of content and concepts taught in Term 1\nBaseline assessment\nIntroduction to the topic:\nExplores from Europe find Southern Africa",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T2-01-02",
-   "en": "Reasons for European exploration\nThe European Renaissance during the 15th and 16th centuries: A turning point in European history",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T2-01-03",
-   "en": "Case studies:\nThe contribution of: Leonardo da Vinci\nOR\nGalileo",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T2-01-04",
-   "en": "New ideas and knowledge\nInventions:\n– gunpowder\n– magnetic compass\n– caravel (including influence on Europe from elsewhere)",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T2-01-05",
-   "en": "Curiosity about the world\nLooking for trade and profit",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T2-01-06",
-   "en": "Spreading the Christian religion\nCrossing the sea and finding the East",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T2-01-07",
-   "en": "European trade route to the East via southern Africa",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T2-01-08",
-   "en": "Dias and his crew encounter the Khoikhoi in Mossel Bay 1488",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T2-01-09",
-   "en": "The journey of Da Gama: Dutch East India Company (DIEC) journeys",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T3-01-01",
-   "en": "Introduction to the topic:\nDemocracy and citizenship\nBaseline assessment",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T3-01-02",
-   "en": "How people govern themselves in a democracy\nOur national government\nThe first democratic government in South Africa\nStart with project",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T3-01-03",
-   "en": "South Africa in 1994: Political parties and voting in national elections",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T3-01-04",
-   "en": "The role of parliament\nThe purpose of the Constitution",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T3-01-05",
-   "en": "The importance of rules and laws",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T3-01-06",
-   "en": "The justice system and equality under the law\nThe Constitutional Court",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T3-01-07",
-   "en": "Rights and responsibilities of citizens in a democracy\nCase study:\nFatima Meer: A leader in building democracy\nOR\nPius Langa",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T3-01-08",
-   "en": "Children’s rights and responsibilities\nThe Children’s Charter of South Africa",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T3-01-09",
-   "en": "National symbols since 1994:\n– Coat of arms\n– National flag\n– National anthem",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T4-01-01",
-   "en": "Revise content and concepts taught in Term 3\nIntroduction to the topic: Medicine through time\nBaseline assessment",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T4-01-02",
-   "en": "Indigenous healing in South Africa:\n– Physical causes of illness\n– Spiritual healing\n– Use of indigenous plants to cure diseases",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T4-01-03",
-   "en": "The fight against infectious disease\nVaccination against smallpox and the role of Edward Jenner",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T4-01-04",
-   "en": "The connection between germs and disease and the role of Louis Pasteur",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T4-01-05",
-   "en": "The germs that cause TB and the role of Robert Koch",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T4-01-06",
-   "en": "Brief overview of the discoveries that made surgery possible:\n– Anaesthetics\n– Avoiding infection\n– Blood transfusions\n– X-rays",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  },
-  {
-   "code": "SSH-G6-T4-01-07",
-   "en": "Heart surgery: Christiaan Barnard and the world’s first heart transplant",
-   "af": null,
-   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
-  }
- ]
+  "key": "grade4-6_ssh",
+  "title": "Grades 4-6 Social Sciences (History)",
+  "source": {
+    "language": "af",
+    "curriculumVersion": "2026 ATP",
+    "documentName": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Sosiale Wetenskappe, Intermediêre fase, Graad 4-6",
+    "documentVersion": "KABV 2011",
+    "documentYear": 2011,
+    "documentFile": "docs/sources/KABV_IF_Sosiale_Wetenskappe_Gr4-6_2011.pdf",
+    "documentUrl": "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSIntermediate.aspx (Nonlanguages in Afrikaans: Social Sciences)"
+  },
+  "subject": {
+    "code": "SSH",
+    "en": "Social Sciences (History)",
+    "af": "Sosiale Wetenskappe (Geskiedenis)",
+    "page": "cover"
+  },
+  "topics": [
+    {
+      "code": "SSH-G4-T1-01",
+      "en": "Local history",
+      "af": "Plaaslike geskiedenis",
+      "page": "16",
+      "note": "From the KABV topic overview (printed page 16): the topic page (page 34) leaves the heading blank."
+    },
+    {
+      "code": "SSH-G4-T1-02",
+      "en": "Revision and consolidation",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G4-T1-03",
+      "en": "Submission of the project",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G4-T1-04",
+      "en": "SBA (FORMAL ASSESSMENT)",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G4-T2-01",
+      "en": "Learning from leaders",
+      "af": "Leer van leiers",
+      "page": "35"
+    },
+    {
+      "code": "SSH-G4-T2-02",
+      "en": "Revision and consolidation",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G4-T2-03",
+      "en": "SBA (FORMAL ASSESSMENT)",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G4-T3-01",
+      "en": "Transport through time",
+      "af": "Vervoer oor tyd heen",
+      "page": "36",
+      "note": "FLAG: the KABV topic overview (page 16) prints 'Handel oor tyd heen' ('Trade through time'); the topic page (page 36) prints 'Vervoer oor tyd heen'. The topic page is given."
+    },
+    {
+      "code": "SSH-G4-T3-02",
+      "en": "Revision and consolidation",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G4-T3-03",
+      "en": "SBA (FORMAL ASSESSMENT)",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G4-T4-01",
+      "en": "Communication through time",
+      "af": "Kommunikasie oor tyd heen",
+      "page": "37"
+    },
+    {
+      "code": "SSH-G4-T4-02",
+      "en": "Revision and consolidation",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G4-T4-03",
+      "en": "SBA (FORMAL ASSESSMENT)",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G5-T1-01",
+      "en": "Hunter-gathers and herders in southern Africa",
+      "af": "Jagter-versamelaars en herders in Suider-Afrika",
+      "page": "38",
+      "note": "The ATP misspells 'Hunter-gathers'; CAPS says 'Hunter-gatherers'."
+    },
+    {
+      "code": "SSH-G5-T1-02",
+      "en": "Revision and consolidation",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G5-T1-03",
+      "en": "SBA (FORMAL ASSESSMENT)",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G5-T2-01",
+      "en": "The first farmers in southern Africa",
+      "af": "Die eerste landbouers in Suidelike Afrika",
+      "page": "39",
+      "note": "The KABV topic overview (page 16) says 'Suider-Afrika'; the topic page (page 39) says 'Suidelike Afrika'. The topic page is given."
+    },
+    {
+      "code": "SSH-G5-T2-02",
+      "en": "Revision and consolidation",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G5-T2-03",
+      "en": "SBA (CONTROLLED TEST)",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G5-T3-01",
+      "en": "An ancient African society: Egypt",
+      "af": "‘n Antieke Afrikaanse samelewing: Egipte",
+      "page": "40"
+    },
+    {
+      "code": "SSH-G5-T3-02",
+      "en": "Revision and consolidation",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G5-T3-03",
+      "en": "SBA (FORMAL ASSESSMENT)",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G5-T4-01",
+      "en": "A heritage trail through the provinces of South Africa",
+      "af": "‘n Erfenis-roete deur die provinsies van Suid-Afrika",
+      "page": "41"
+    },
+    {
+      "code": "SSH-G5-T4-02",
+      "en": "Revision and consolidation",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G5-T4-03",
+      "en": "SBA (CONTROLLED TEST)",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G6-T1-01",
+      "en": "An African kingdom long ago in southern Africa: Mapungubwe",
+      "af": "‘n Afrika-koninkryk lank gelede in Suider-Afrika: Mapungubwe",
+      "page": "42"
+    },
+    {
+      "code": "SSH-G6-T1-02",
+      "en": "Revision and consolidation",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G6-T1-03",
+      "en": "SBA (FORMAL ASSESSMENT)",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G6-T2-01",
+      "en": "Explorers from Europe find southern Africa",
+      "af": "Ontdekkers van Europa vind Suider-Afrika",
+      "page": "43"
+    },
+    {
+      "code": "SSH-G6-T2-02",
+      "en": "Revision and consolidation",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G6-T2-03",
+      "en": "SBA (FORMAL ASSESSMENT)",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G6-T3-01",
+      "en": "Democracy and citizenship",
+      "af": "Demokrasie en burgerskap",
+      "page": "44",
+      "note": "The KABV and CAPS topic overviews add 'in Suid-Afrika' / 'in South Africa'; the topic page, like the ATP, does not."
+    },
+    {
+      "code": "SSH-G6-T3-02",
+      "en": "Submission of the project",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G6-T3-03",
+      "en": "Feedback on the project",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G6-T3-04",
+      "en": "SBA (FORMAL ASSESSMENT)",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G6-T4-01",
+      "en": "Medicine through time",
+      "af": "Medisyne oor tyd heen",
+      "page": "45"
+    },
+    {
+      "code": "SSH-G6-T4-02",
+      "en": "Revision and consolidation",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    },
+    {
+      "code": "SSH-G6-T4-03",
+      "en": "SBA (FORMAL ASSESSMENT)",
+      "af": null,
+      "page": null,
+      "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+    }
+  ],
+  "objectives": [
+    {
+      "code": "SSH-G4-T1-01-01",
+      "en": "Revision of Grade 3 study area: BKPSW\nContent: how people lived long ago\nIntroduction to the topic:\nLocal history\nExplain what will be learned in this topic",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T1-01-02",
+      "en": "Information from pictures",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T1-01-03",
+      "en": "Information from writing",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T1-01-04",
+      "en": "Information from stories and from interviews with people",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T1-01-05",
+      "en": "Information from objects",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T1-01-06",
+      "en": "– How to do a project is explained to the learners\n– Explanation of the different steps to be followed in collating a project\n– Learners start with the project\n– Learners find information and bring to the class, organise, classify, and make notes\n– Learners continue with the project",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T2-01-01",
+      "en": "Introduction to the topic:\nLearning from leaders\nBaseline assessment",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T2-01-02",
+      "en": "The qualities of a good leader:\n– Listens to people\n– Is a servant of the people and works for the good of others\n– Works with a team\n– Has courage\n– Is brave\n– Is dedicated and is wholeheartedly committed to others\n– Is prepared to sacrifice or give up something for the sake of others",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T2-01-03",
+      "en": "The life story of Nelson Mandela OR Mahatma Gandhi\n– Why is he an example of a good leader?\n– Is it always easy to be a good leader?\n– Are leaders always popular?\n– Are leaders always perfect?\n– How can ordinary people follow the example of good leaders?",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T3-01-01",
+      "en": "Introduction to the topic: Transport through time\nBaseline assessment",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T3-01-02",
+      "en": "Animal carts, wagons and coaches.",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T3-01-03",
+      "en": "The bicycle and the motor car\nThe steam engine and the train",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T3-01-04",
+      "en": "Common forms of transport and goods on land today\nCase study: environmental damage: exhaust fumes in big cities.",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T3-01-05",
+      "en": "Rafts and canoes and reed boats\nSome of the first sailing ships.",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T3-01-06",
+      "en": "The first steam ships and modern forms of water transport",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T3-01-07",
+      "en": "Wright brothers and the invention of the first aeroplane",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T3-01-08",
+      "en": "Balloons, airships and modern forms of air transport",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T4-01-01",
+      "en": "Introduction to the topic:\nCommunication through time\nBaseline assessment",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T4-01-02",
+      "en": "Postal system",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T4-01-03",
+      "en": "Radio and television",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T4-01-04",
+      "en": "Early typewriters before electricity",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T4-01-05",
+      "en": "The telegraph and telephone",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T4-01-06",
+      "en": "Cell phones and cameras",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G4-T4-01-07",
+      "en": "Computers and the internet",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T1-01-01",
+      "en": "Orientation of learners to Grade 5:\nWelcome learners to the Grade 5 subject History/Social Sciences.\nExplain the programme of assessment (formal and informal)\nIntroduction to the topic:\nHunter-gathers and herders in southern Africa.\nExplain what will be learned in this topic:\nBaseline assessment",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T1-01-02",
+      "en": "– Stories\n– Objects\n– Rock paintings",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T1-01-03",
+      "en": "Books\nIn the present we find out about them by observing living societies (ethnography)",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T1-01-04",
+      "en": "Lived off the environment (A deep knowledge of the environment meant the San knew when wild resources were seasonally available. They moved to coincide with that availability.)",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T1-01-05",
+      "en": "The invention of the bow and arrow, which contributed to hunting effectiveness",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T1-01-06",
+      "en": "Social organisation: All things were meant to be shared equally within a group.\nSan beliefs and religion",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T1-01-07",
+      "en": "Rock art:\nWhere, when, how and why it was created.\nInterpretations of rock art\nSouth African coat of arms and the Linton rock art panel",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T1-01-08",
+      "en": "Pastoral way of life\nHow San and Khoikhoi shared the same landscape",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T2-01-01",
+      "en": "Introduction to the topic Hunter-gatherers and herders in southern Africa\nBaseline assessment\nBackground information on the first farmers in southern Africa",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T2-01-02",
+      "en": "Attitudes to land",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T2-01-03",
+      "en": "Interaction with Khoisan: Principles of generous acceptance of other people\nIn Iron Age society it was important for political power that leaders accepted strangers and integrated them into their own societies.",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T2-01-04",
+      "en": "Homesteads and villages",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T2-01-05",
+      "en": "Agriculture: Crops and livestock",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T2-01-06",
+      "en": "Social, political and economic structures",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T2-01-07",
+      "en": "Roles of men, women, boys and girls\nChildren were economically active from an early age and took pride in contributing to the well-being of the community. In their teens they were initiated and educated into the responsibilities of adulthood.",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T2-01-08",
+      "en": "The role of the chief\nThe role of cattle",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T3-01-01",
+      "en": "Introduction to the topic: An ancient African society: Egypt\nBaseline assessment",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T3-01-02",
+      "en": "The Nile River and how it influenced settlement",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T3-01-03",
+      "en": "Social structure in ancient Egypt",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T3-01-04",
+      "en": "Sphinx, pyramids and temples",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T3-01-05",
+      "en": "Hieroglyphics, mathematics and astrology",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T3-01-06",
+      "en": "Medicine and physicians: Diseases, anatomy, physiology and clinical examinations",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T3-01-07",
+      "en": "Discovery of the tomb: Who, when, why",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T3-01-08",
+      "en": "What the discovery revealed about ancient Egyptian society.",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T4-01-01",
+      "en": "Introduction to the topic:\nA heritage trail through the provinces of South Africa\nBaseline assessment",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T4-01-02",
+      "en": "What heritage is",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T4-01-03",
+      "en": "Heritage in sites of significance: The Cradle of Humankind in Gauteng",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T4-01-04",
+      "en": "Heritage in objects: Golden objects at Mapungubwe in Limpopo\nOR\nHeritage in people’s achievements: Frances Baard from Northern Cape\nNB: Teachers can choose between heritage in objects OR heritage in people’s achievements",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T4-01-05",
+      "en": "Heritage in names of places: Names of rivers, dams and towns in the Free State\nOR\nHeritage and changing identities: The Van Riebeeck Castle in the Western Cape\nNB: Teachers can choose between heritage in names of rivers, dams and towns OR heritage and changing identities.",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T4-01-06",
+      "en": "Heritage and indigenous medicine: The healing properties of the aloe in the Eastern Cape\nOR\nHeritage in architecture: the Stone-walled town of Kaditshwene in the North West Province\nNB: Teachers can choose between heritage in indigenous medicine OR heritage in architecture",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G5-T4-01-07",
+      "en": "Natural heritage and indigenous knowledge systems (IKS): Makhonjwa Mountains, the oldest in the world. Mountains and ancestors in IKS in Mpumalanga\nOR\nHeritage in art: San rock art in the Drakensberg in KwaZulu-Natal\nNB: Teachers can choose between natural heritage and indigenous knowledge systems (Makhonjwa Mountains) OR heritage in art (San rock art in the Drakensberg)",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T1-01-01",
+      "en": "Orientation of learners to Grade 6:\nWelcome learners to Grade 6 History (Social Sciences) as a subject\nExplain the programme of assessment (formal and informal)\nRevise concepts from the content of Grade 5, Term 4, e.g. golden objects at Mapungubwe in Limpopo\nIntroduction to the topic:\nAn African Kingdom long ago in southern Africa\nBaseline assessment",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T1-01-02",
+      "en": "Changes in societies in the Limpopo Valley between 900 AD and 1 300 AD: bigger, more organised and more complex",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T1-01-03",
+      "en": "Settlements in the Limpopo Valley before Mapungubwe: K2 and Schroda",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T1-01-04",
+      "en": "King and sacred leadership\nFirst stone-walled palace Significance of Mapungubwe Hill",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T1-01-05",
+      "en": "First town\nDistinct social classes\nGolden rhinoceroses and other golden objects as symbols of royal power and political leadership",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T1-01-06",
+      "en": "Trade across Africa and across Indian Ocean and beyond (globalisation)\nGoods traded\nPeople’s journeys on foot: Routes, dangers, finding the way",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T1-01-07",
+      "en": "Change and continuity in East Coast trade with settlements inland",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T2-01-01",
+      "en": "Revision of content and concepts taught in Term 1\nBaseline assessment\nIntroduction to the topic:\nExplores from Europe find Southern Africa",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T2-01-02",
+      "en": "Reasons for European exploration\nThe European Renaissance during the 15th and 16th centuries: A turning point in European history",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T2-01-03",
+      "en": "Case studies:\nThe contribution of: Leonardo da Vinci\nOR\nGalileo",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T2-01-04",
+      "en": "New ideas and knowledge\nInventions:\n– gunpowder\n– magnetic compass\n– caravel (including influence on Europe from elsewhere)",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T2-01-05",
+      "en": "Curiosity about the world\nLooking for trade and profit",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T2-01-06",
+      "en": "Spreading the Christian religion\nCrossing the sea and finding the East",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T2-01-07",
+      "en": "European trade route to the East via southern Africa",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T2-01-08",
+      "en": "Dias and his crew encounter the Khoikhoi in Mossel Bay 1488",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T2-01-09",
+      "en": "The journey of Da Gama: Dutch East India Company (DIEC) journeys",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T3-01-01",
+      "en": "Introduction to the topic:\nDemocracy and citizenship\nBaseline assessment",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T3-01-02",
+      "en": "How people govern themselves in a democracy\nOur national government\nThe first democratic government in South Africa\nStart with project",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T3-01-03",
+      "en": "South Africa in 1994: Political parties and voting in national elections",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T3-01-04",
+      "en": "The role of parliament\nThe purpose of the Constitution",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T3-01-05",
+      "en": "The importance of rules and laws",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T3-01-06",
+      "en": "The justice system and equality under the law\nThe Constitutional Court",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T3-01-07",
+      "en": "Rights and responsibilities of citizens in a democracy\nCase study:\nFatima Meer: A leader in building democracy\nOR\nPius Langa",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T3-01-08",
+      "en": "Children’s rights and responsibilities\nThe Children’s Charter of South Africa",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T3-01-09",
+      "en": "National symbols since 1994:\n– Coat of arms\n– National flag\n– National anthem",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T4-01-01",
+      "en": "Revise content and concepts taught in Term 3\nIntroduction to the topic: Medicine through time\nBaseline assessment",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T4-01-02",
+      "en": "Indigenous healing in South Africa:\n– Physical causes of illness\n– Spiritual healing\n– Use of indigenous plants to cure diseases",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T4-01-03",
+      "en": "The fight against infectious disease\nVaccination against smallpox and the role of Edward Jenner",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T4-01-04",
+      "en": "The connection between germs and disease and the role of Louis Pasteur",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T4-01-05",
+      "en": "The germs that cause TB and the role of Robert Koch",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T4-01-06",
+      "en": "Brief overview of the discoveries that made surgery possible:\n– Anaesthetics\n– Avoiding infection\n– Blood transfusions\n– X-rays",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    },
+    {
+      "code": "SSH-G6-T4-01-07",
+      "en": "Heart surgery: Christiaan Barnard and the world’s first heart transplant",
+      "af": null,
+      "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+    }
+  ]
 }

@@ -30,7 +30,7 @@
     },
     "HABITAT_IS_ONLY_A_HOME": {
       "en": "Thinks a habitat is only a place to sleep, not also where an animal finds food and water.",
-      "af": "Dink 'n habitat is net 'n slaapplek, nie ook waar 'n dier kos en water kry nie."
+      "af": "Dink 'n habitat is net 'n slaapplek, nie ook waar 'n dier voedsel en water kry nie."
     },
     "GASES_ARE_NOT_MATERIALS": {
       "en": "Thinks gases such as air are not materials (nothing is there).",
@@ -54,7 +54,7 @@
     },
     "FOOD_ENERGY_NOT_FROM_SUN": {
       "en": "Does not link the energy in food back to the Sun.",
-      "af": "Verbind nie die energie in kos met die Son nie."
+      "af": "Verbind nie die energie in voedsel met die Son nie."
     },
     "ENERGY_CHAIN_BACKWARDS": {
       "en": "Puts an energy chain the other way round (energy flows from the Sun to plants to animals).",
@@ -171,7 +171,7 @@
           "b": "'n motor",
           "c": "'n wolk"
         },
-        "hint": "Dit groei en het kos nodig.",
+        "hint": "Dit groei en het voedsel nodig.",
         "why": "'n Kewer is 'n lewende ding: dit voed, groei en beweeg."
       },
       "answer": "a",
@@ -1106,7 +1106,7 @@
         "options": {
           "a": "habitat",
           "b": "skuiling",
-          "c": "kos"
+          "c": "voedsel"
         },
         "hint": "Dit begin met 'h'.",
         "why": "'n Habitat is die plek waar 'n plant of dier woon."
@@ -1134,7 +1134,7 @@
         "prompt": "Wat is 'n habitat?",
         "options": {
           "a": "die plek waar 'n plant of dier woon",
-          "b": "die kos wat 'n dier eet",
+          "b": "die voedsel wat 'n dier eet",
           "c": "'n soort dier"
         },
         "hint": "Dink aan waar 'n padda woon.",
@@ -1189,7 +1189,7 @@
           "2": "grasveld",
           "3": "woud"
         },
-        "hint": "Waar kan elkeen kos kry?",
+        "hint": "Waar kan elkeen voedsel kry?",
         "why": "'n Dolfyn woon in die see, 'n sebra in grasveld, en 'n aap in 'n woud."
       },
       "answer": {
@@ -1215,7 +1215,7 @@
         "why": "Grassland, forest, river and sea are habitats. A cupboard is not a natural habitat."
       },
       "af": {
-        "prompt": "Watter van hierdie is soorte habitats? Tik almal.",
+        "prompt": "Watter van hierdie is soorte habitatte? Tik almal.",
         "options": {
           "a": "grasveld",
           "b": "woud",
@@ -1224,7 +1224,7 @@
           "e": "'n kas"
         },
         "hint": "Plekke in die natuur waar lewende dinge woon.",
-        "why": "Grasveld, woud, rivier en see is habitats. 'n Kas is nie 'n natuurlike habitat nie."
+        "why": "Grasveld, woud, rivier en see is habitatte. 'n Kas is nie 'n natuurlike habitat nie."
       },
       "answer": ["a", "b", "c", "d"]
     },
@@ -1272,13 +1272,13 @@
       "af": {
         "prompt": "Hoekom het diere 'n habitat nodig? Tik al die redes.",
         "options": {
-          "a": "om kos te kry",
+          "a": "om voedsel te kry",
           "b": "om water te kry",
           "c": "om te skuil en kleintjies te kry",
           "d": "om televisie te kyk"
         },
-        "hint": "Kos, water, skuiling, kleintjies, veiligheid.",
-        "why": "'n Habitat gee diere kos, water, skuiling, 'n plek om kleintjies te kry en 'n manier om van gevaar te ontsnap."
+        "hint": "Voedsel, water, skuiling, kleintjies, veiligheid.",
+        "why": "'n Habitat gee diere voedsel, water, skuiling, 'n plek om kleintjies te kry en 'n manier om van gevaar te ontsnap."
       },
       "answer": ["a", "b", "c"]
     },
@@ -1293,8 +1293,8 @@
       },
       "af": {
         "prompt": "'n Dier se habitat is net 'n plek om te slaap.",
-        "hint": "Waar kry dit kos en water?",
-        "why": "Onwaar: 'n habitat gee ook kos, water, 'n plek om kleintjies te kry en om van gevaar te ontsnap."
+        "hint": "Waar kry dit voedsel en water?",
+        "why": "Onwaar: 'n habitat gee ook voedsel, water, 'n plek om kleintjies te kry en om van gevaar te ontsnap."
       },
       "answer": "false",
       "mixUps": {
@@ -1319,7 +1319,7 @@
         "prompt": "'n Voël bou sy nes in 'n digte doringbos. Hoe help dit hom?",
         "options": {
           "a": "Dit gee skuiling en hou sy kleintjies veilig teen gevaar.",
-          "b": "Voëls eet dorings as kos.",
+          "b": "Voëls eet dorings as voedsel.",
           "c": "'n Habitat is net om te slaap, so dit maak nie saak waar nie."
         },
         "hint": "Dink aan diere wat sy eiers kan eet.",
@@ -2425,7 +2425,7 @@
           "a": "energie",
           "b": "sand"
         },
-        "hint": "Ons kry dit uit kos.",
+        "hint": "Ons kry dit uit voedsel.",
         "why": "Ons gebruik energie vir alles wat ons doen."
       },
       "answer": "a"
@@ -2447,12 +2447,12 @@
       "af": {
         "prompt": "Waar kry ons ons energie vandaan?",
         "options": {
-          "a": "uit kos",
+          "a": "uit voedsel",
           "b": "uit ons klere",
           "c": "uit ons skoene"
         },
         "hint": "Jy eet dit.",
-        "why": "Ons kry ons energie uit kos."
+        "why": "Ons kry ons energie uit voedsel."
       },
       "answer": "a"
     },
@@ -2466,9 +2466,9 @@
         "why": "True: we get our energy from food."
       },
       "af": {
-        "prompt": "Ons kry ons energie uit die kos wat ons eet.",
+        "prompt": "Ons kry ons energie uit die voedsel wat ons eet.",
         "hint": "Hoekom voel jy moeg as jy honger is?",
-        "why": "Waar: ons kry ons energie uit kos."
+        "why": "Waar: ons kry ons energie uit voedsel."
       },
       "answer": "true"
     },
@@ -2489,12 +2489,12 @@
       "af": {
         "prompt": "Hoekom eet atlete voor 'n lang wedloop?",
         "options": {
-          "a": "Kos gee hulle die energie wat hulle nodig het om te hardloop.",
-          "b": "Kos maak hulle swaarder sodat hulle vinniger hardloop.",
+          "a": "Voedsel gee hulle die energie wat hulle nodig het om te hardloop.",
+          "b": "Voedsel maak hulle swaarder sodat hulle vinniger hardloop.",
           "c": "Hardloop gebruik geen energie nie, so dit maak nie saak nie."
         },
-        "hint": "Wat gee kos vir ons?",
-        "why": "Kos gee ons energie, en om 'n wedloop te hardloop, gebruik baie energie."
+        "hint": "Wat gee voedsel vir ons?",
+        "why": "Voedsel gee ons energie, en om 'n wedloop te hardloop, gebruik baie energie."
       },
       "answer": "a",
       "mixUps": {
@@ -2517,14 +2517,14 @@
         "why": "Plants use energy from the Sun to make food for themselves, for animals and for people."
       },
       "af": {
-        "prompt": "Waar kom die energie in ons kos eerste vandaan?",
+        "prompt": "Waar kom die energie in ons voedsel eerste vandaan?",
         "options": {
           "a": "die Son",
           "b": "die winkel",
           "c": "die yskas"
         },
-        "hint": "Plante gebruik dit om kos te maak.",
-        "why": "Plante gebruik energie van die Son om kos te maak vir hulself, vir diere en vir mense."
+        "hint": "Plante gebruik dit om voedsel te maak.",
+        "why": "Plante gebruik energie van die Son om voedsel te maak vir hulself, vir diere en vir mense."
       },
       "answer": "a",
       "mixUps": {
@@ -2542,9 +2542,9 @@
         "why": "True: plants use the Sun's energy to make food for themselves and for animals and people."
       },
       "af": {
-        "prompt": "Plante gebruik energie van die Son om kos te maak.",
+        "prompt": "Plante gebruik energie van die Son om voedsel te maak.",
         "hint": "Plante het lig nodig.",
-        "why": "Waar: plante gebruik die Son se energie om kos te maak vir hulself en vir diere en mense."
+        "why": "Waar: plante gebruik die Son se energie om voedsel te maak vir hulself en vir diere en mense."
       },
       "answer": "true",
       "mixUps": {
@@ -2573,7 +2573,7 @@
           "c": "Appels maak hul eie energie sonder die Son."
         },
         "hint": "Waar het die appelboom sy energie gekry?",
-        "why": "Die appelboom het energie van die Son gebruik om die kos in die appel te maak."
+        "why": "Die appelboom het energie van die Son gebruik om die voedsel in die appel te maak."
       },
       "answer": "a",
       "mixUps": {
@@ -2630,7 +2630,7 @@
           "b": "'n leeu",
           "c": "'n mens"
         },
-        "hint": "Dit gebruik sonlig om kos te maak.",
+        "hint": "Dit gebruik sonlig om voedsel te maak.",
         "why": "Energie gaan eers van die Son na plante, dan na diere."
       },
       "answer": "a",
@@ -2712,14 +2712,14 @@
       "af": {
         "prompt": "In watter van hierdie word energie gestoor? Tik almal.",
         "options": {
-          "a": "kos",
+          "a": "voedsel",
           "b": "hout",
           "c": "steenkool",
           "d": "aardgas",
           "e": "'n glas water"
         },
         "hint": "Dinge wat ons kan eet of brand.",
-        "why": "Energie word in kos, hout, steenkool en aardgas gestoor. 'n Glas water is nie 'n energiestoor nie."
+        "why": "Energie word in voedsel, hout, steenkool en aardgas gestoor. 'n Glas water is nie 'n energiestoor nie."
       },
       "answer": ["a", "b", "c", "d"]
     },
@@ -4017,9 +4017,9 @@
         "why": "True: the Earth has many different habitats for living things."
       },
       "af": {
-        "prompt": "Die Aarde het baie verskillende habitats vir lewende dinge.",
+        "prompt": "Die Aarde het baie verskillende habitatte vir lewende dinge.",
         "hint": "Woude, riviere, grasvelde, see.",
-        "why": "Waar: die Aarde het baie verskillende habitats vir lewende dinge."
+        "why": "Waar: die Aarde het baie verskillende habitatte vir lewende dinge."
       },
       "answer": "true"
     },
@@ -4039,7 +4039,7 @@
         "why": "Forests, oceans and deserts are all habitats on Earth. The Sun is not."
       },
       "af": {
-        "prompt": "Watter van hierdie is habitats op Aarde? Tik almal.",
+        "prompt": "Watter van hierdie is habitatte op Aarde? Tik almal.",
         "options": {
           "a": "woude",
           "b": "oseane",
@@ -4047,7 +4047,7 @@
           "d": "die Son"
         },
         "hint": "Plekke waar lewende dinge woon.",
-        "why": "Woude, oseane en woestyne is almal habitats op Aarde. Die Son is nie."
+        "why": "Woude, oseane en woestyne is almal habitatte op Aarde. Die Son is nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -4067,11 +4067,11 @@
       "af": {
         "prompt": "'n Pikkewyn, 'n kameel en 'n vis woon op verskillende plekke. Wat wys dit?",
         "options": {
-          "a": "Die Aarde het baie verskillende habitats.",
+          "a": "Die Aarde het baie verskillende habitatte.",
           "b": "Alle diere woon in dieselfde habitat."
         },
         "hint": "Dink aan die woord 'habitat'.",
-        "why": "Dit wys dat die Aarde baie verskillende habitats vir lewende dinge het."
+        "why": "Dit wys dat die Aarde baie verskillende habitatte vir lewende dinge het."
       },
       "answer": "a"
     },
