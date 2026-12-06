@@ -134,13 +134,13 @@ test("a Grade 6 child meets every tap format and finishes each session", async (
 });
 
 /** Answer questions (by tapping) until one of this format is shown (Stage 28a: topics are bigger). */
-async function practiseUntil(page: Page, format: string) {
+async function practiseUntil(page: Page, format: string, restart: () => Promise<void>) {
   for (let n = 0; n < 60; n++) {
     const card = page.locator("[data-format]");
     const finish = page.getByRole("button", { name: "Practise again" });
     await expect(card.or(finish).first()).toBeVisible();
     if (await finish.isVisible()) {
-      await finish.click();
+      await restart();
       continue;
     }
     const shown = (await card.getAttribute("data-format"))!;
@@ -153,16 +153,20 @@ async function practiseUntil(page: Page, format: string) {
 }
 
 test("spelling: one word on the letter keyboard, right and not yet", async ({ page }) => {
-  test.setTimeout(90_000);
+  // The topic has more questions than a session asks, so it may take a few sessions.
+  test.setTimeout(300_000);
   await gradeSixChild(page);
   const letters = page.getByTestId("letters");
   const type = async (word: string) => {
     for (const c of word) await letters.getByRole("button", { name: c, exact: true }).click();
   };
 
-  await startTopic(page, "ENGHL", /language structures/i);
-  await practiseUntil(page, "spell");
+  const restart = () => startTopic(page, "ENGHL", /language structures/i);
+  await restart();
+  await practiseUntil(page, "spell", restart);
   await expect(page.locator('[data-format="spell"]')).toBeVisible();
+  // The page may still be swapping in the new question: wait for its title.
+  await expect(page).toHaveTitle(/\S/);
   await accessible(page, "spell");
   await type("happyness");
   await expect(page.getByTestId("spelled")).toHaveText("happyness");
@@ -171,7 +175,7 @@ test("spelling: one word on the letter keyboard, right and not yet", async ({ pa
   await expect(page.getByTestId("right-answer")).toContainText("happiness");
   await page.getByRole("button", { name: /^(Next|See my results)$/ }).click();
   await expect(page.locator("[data-result]")).toHaveCount(0);
-  await practiseUntil(page, "spell");
+  await practiseUntil(page, "spell", restart);
   await type("happinesx");
   await page.getByRole("button", { name: "Delete" }).click();
   await type("s");
