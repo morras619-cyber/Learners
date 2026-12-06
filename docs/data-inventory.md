@@ -66,13 +66,15 @@ free-text answers.
 
 ## Learning activity
 
-| Table             | Field(s)                                                                   | Why                                                                                                                                                                |
-| ----------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| practice_sessions | topic, start/finish time, counts, the session's list of questions (`plan`) | Parent dashboard, progress; marking answers                                                                                                                        |
-| attempts          | question number, answer given (numbers/choice only), correct?, time taken  | Feedback, mastery, parent dashboard                                                                                                                                |
-| mastery           | counts, level, needs-practice flag, difficulty level (1-3)                 | Progress labels and suggestions; where to start next time ("start small, climb")                                                                                   |
-| xp_ledger         | points, reason, time                                                       | Rewards                                                                                                                                                            |
-| class_topics      | child, subject, topic, time last changed                                   | "In class now": the topic the child's class is busy with (one per subject), chosen by the child or the parent, so it is shown first. Never used to judge the child |
+| Table                 | Field(s)                                                                                                           | Why                                                                                                                                                                                                                                                                                                                           |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| practice_sessions     | topic, start/finish time, counts, the session's list of questions (`plan`)                                         | Parent dashboard, progress; marking answers                                                                                                                                                                                                                                                                                   |
+| attempts              | question number, answer given (numbers/choice only), correct?, time taken                                          | Feedback, mastery, parent dashboard                                                                                                                                                                                                                                                                                           |
+| mastery               | counts, level, needs-practice flag, difficulty level (1-3)                                                         | Progress labels and suggestions; where to start next time ("start small, climb")                                                                                                                                                                                                                                              |
+| xp_ledger             | points, reason, time                                                                                               | Rewards                                                                                                                                                                                                                                                                                                                       |
+| class_topics          | child, subject, topic, time last changed                                                                           | "In class now": the topic the child's class is busy with (one per subject), chosen by the child or the parent, so it is shown first. Never used to judge the child                                                                                                                                                            |
+| calendar_events       | child, kind, title, date, start/end time, repeats-weekly-until date, subject, reminder days, done time, timestamps | The family calendar (Stage 31b): tests, exams, projects, homework, sport and school events, so parents and children do not forget them. The parent types the title (at most 60 letters, one line, no email addresses or phone numbers); the child never types anything and can only tick their own homework and projects done |
+| calendar_event_topics | event, topic                                                                                                       | Which curriculum topics a test or exam covers (chosen from the list, never typed), so revision can be suggested (Stage 31c)                                                                                                                                                                                                   |
 
 Notes:
 
@@ -124,6 +126,16 @@ Notes:
   answers removes them. Check-up answers do not change the practice progress labels (`mastery`).
 - Practice is not written to the audit log (it is ordinary learning activity, not a sensitive
   event).
+- **Calendar (Stage 31b).** Each event belongs to one child; "add for my other children too"
+  makes a separate copy per child. Only the child's own parents can see, change or delete it;
+  the child sees only their own. The database itself refuses a title over 60 characters or on
+  more than one line, a badly written time, repeats longer than a year or on school work, a
+  subject on sport, and "done" on anything but homework and projects. Events are **deleted
+  automatically 3 months after their date** (or after the last week of a repeat), checked
+  whenever the parent opens the calendar or the account page. Whether 3 months is right is for
+  the lawyer (lawyer checklist). Ordinary calendar edits are not written to the audit log.
+  Reminders are shown in the app only (no email, no phone notifications) and nothing is stored
+  for them besides `reminderDaysBefore`.
 
 ## Security records
 
@@ -141,11 +153,11 @@ log out; family device set up, family device removed; admin granted / removed, c
 
 - **Download**: a parent can download everything stored about their own child as a JSON file:
   profile (nickname, grade, avatar, dates), consent records, every practice session and
-  answer, progress, XP, log-in times, the "in class now" topics, and the audit events about the
+  answer, progress, XP, log-in times, the "in class now" topics, calendar events, and the audit events about the
   child. The PIN is stored
   only scrambled and is not included.
 - **Delete**: removes the child's profile, practice sessions, answers, progress, XP, "in class
-  now" topics, guardian links and log-in sessions from the database (deleted, not hidden). What stays, with nothing
+  now" topics, calendar events, guardian links and log-in sessions from the database (deleted, not hidden). What stays, with nothing
   that names the child: the parent's consent record for that child, marked withdrawn and
   unlinked (proof of consent; how long to keep it is open question 5), and audit log entries,
   which hold only random IDs. Backups, once there are any, will still hold the data until they

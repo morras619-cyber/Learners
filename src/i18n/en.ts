@@ -121,6 +121,34 @@ export const en = {
   },
 
   /** Names of the built-in pictures, hats and backgrounds (keys as in avatars.ts / outfits.ts). */
+  /** The child's calendar (Stage 31b). Titles are shown as the parent typed them. */
+  calendar: {
+    title: "My calendar",
+    open: "My calendar",
+    comingUp: "Coming up",
+    dontForget: "Don't forget!",
+    thisWeek: "This week",
+    prevWeek: "Week before",
+    nextWeek: "Next week",
+    weekOf: (day: S) => `Week of ${day}`,
+    today: "Today",
+    tomorrow: "Tomorrow",
+    inDays: (n: number) => `In ${n} days`,
+    nothing: "Nothing coming up.",
+    free: "Nothing on",
+    done: "Done!",
+    tapDone: "I'm done",
+    notDone: "Not done yet",
+    kinds: {
+      test: "Test",
+      exam: "Exam",
+      project: "Project",
+      homework: "Homework",
+      sport: "Sport",
+      school_event: "School",
+      other: "Other",
+    },
+  },
   names: {
     lion: "Lion",
     giraffe: "Giraffe",

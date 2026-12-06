@@ -621,5 +621,9 @@ that is already in the database.
     subject with a written test in Grades 4-7 (`data/exams/blueprints.json`, each number cited),
     common mistakes from the ANA reports ([research](docs/research/exam-blueprints.md); drafts) -
     **done**.
+    31b, the family calendar: parents add tests, exams, projects, homework, sport and school
+    events (weekly repeats, topics from the curriculum list, reminders 1, 2 or 7 days before);
+    children see "coming up" and their week and tick homework and projects done; in the data
+    download, deleted with the child, removed 3 months after the date - **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

@@ -11,6 +11,17 @@ import { changeContentStatus, NotAuthorizedError } from "@/curriculum/status";
 import { childProgress, familyOverview, weeklySummary } from "@/dashboard/dashboard";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
+import {
+  EventNotFoundError,
+  childCalendar,
+  createEvent,
+  deleteEvent,
+  familyCalendar,
+  getEvent,
+  setDoneByChild,
+  setDoneByParent,
+  updateEvent,
+} from "@/lib/calendar";
 import { deleteChild, exportChildData } from "@/lib/child-data";
 import { giveAccountConsent, withdrawAccountConsent } from "@/lib/consent";
 import {
@@ -180,6 +191,38 @@ describe("another CHILD cannot see or answer the owner's child's practice", () =
   });
   it("XP is counted per child only", async () => {
     expect(await totalXp(db, nosy.childId)).toBe(0);
+  });
+});
+
+describe("another family cannot reach the owner's CALENDAR", () => {
+  const homework = { kind: "homework" as const, title: "Project A", date: "2027-03-08" };
+  const opts = { allowDraftContent: true, now: new Date("2027-03-01T10:00:00Z") };
+  const events = () => db.calendarEvent.findMany({ where: { learnerProfileId: owner.childId } });
+
+  it("another parent cannot add to, read, change, tick or delete it", async () => {
+    const [id] = await createEvent(db, owner.parentId, owner.childId, homework, opts);
+    const before = await events();
+    await expect(
+      createEvent(db, nosy.parentId, owner.childId, homework, opts),
+    ).rejects.toBeInstanceOf(ChildNotFoundError);
+    await expect(getEvent(db, nosy.parentId, id)).rejects.toBeInstanceOf(EventNotFoundError);
+    await expect(
+      updateEvent(db, nosy.parentId, id, { ...homework, title: "Changed" }, opts),
+    ).rejects.toBeInstanceOf(EventNotFoundError);
+    await expect(setDoneByParent(db, nosy.parentId, id, true)).rejects.toBeInstanceOf(
+      EventNotFoundError,
+    );
+    await expect(deleteEvent(db, nosy.parentId, id)).rejects.toBeInstanceOf(EventNotFoundError);
+    const theirs = await familyCalendar(db, nosy.parentId, { now: opts.now });
+    expect(theirs.items).toEqual([]);
+    expect(await events()).toEqual(before);
+  });
+
+  it("another child cannot see it or tick it done", async () => {
+    const [id] = await createEvent(db, owner.parentId, owner.childId, homework, opts);
+    expect(await childCalendar(db, nosy.childId, "2027-03-01", "2027-03-31")).toEqual([]);
+    expect(await setDoneByChild(db, nosy.childId, id, true)).toBe(false);
+    expect((await events())[0].doneAt).toBeNull();
   });
 });
 

@@ -84,3 +84,6 @@ answers below have been decided. Please mark each item "OK", "change" (with what
 17. Second guardians are not built yet. When they are, can either guardian delete the child
     (open question 14)?
 18. Anything else that must be in place before the first real family signs up?
+19. The family calendar (Stage 31b): parents type short titles ("Project A", "Rugby") and add
+    dates and times of tests, homework and sport for a child. Events are deleted 3 months after
+    their date. Is that period right, and do children's activity schedules need extra care?

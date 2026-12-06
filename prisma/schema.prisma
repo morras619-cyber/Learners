@@ -78,12 +78,13 @@ model SourceDocument {
 }
 
 model Subject {
-  id          String               @id @default(uuid()) @db.Uuid
-  code        String               @unique // "MATH"
-  name        String // "Mathematics"
-  topics      Topic[]
-  names       SubjectTranslation[]
-  classTopics ClassTopic[]
+  id             String               @id @default(uuid()) @db.Uuid
+  code           String               @unique // "MATH"
+  name           String // "Mathematics"
+  topics         Topic[]
+  names          SubjectTranslation[]
+  classTopics    ClassTopic[]
+  calendarEvents CalendarEvent[]
 
   @@map("subjects")
   @@schema("curriculum")
@@ -150,6 +151,7 @@ model Topic {
   practiceSessions PracticeSession[]
   names            TopicTranslation[]
   classTopics      ClassTopic[]
+  calendarEvents   CalendarEventTopic[]
   diagnosticSkills DiagnosticSkill[]
 
   @@unique([curriculumVersionId, code])
@@ -714,6 +716,7 @@ model LearnerProfile {
   xpEntries        XpLedger[]
   learnerSessions  LearnerSession[]
   classTopics      ClassTopic[]
+  calendarEvents   CalendarEvent[]
 
   @@map("learner_profiles")
   @@schema("app")
@@ -907,6 +910,58 @@ model ClassTopic {
   @@id([learnerProfileId, subjectId])
   @@index([topicId])
   @@map("class_topics")
+  @@schema("app")
+}
+
+enum CalendarEventKind {
+  test
+  exam
+  project // a project or assignment; the date is the day it must be handed in
+  homework // the date is the day it must be handed in
+  sport
+  school_event
+  other
+
+  @@schema("app")
+}
+
+/// Stage 31b: a family calendar entry for one child, added by a parent. The title is the only
+/// free text and is typed by the parent (at most 60 characters, CHECK); children cannot type.
+/// Dates are South African calendar days. Deleted with the child, and 3 months after the event
+/// (or the last repeat) has passed (retention to be confirmed by a lawyer).
+model CalendarEvent {
+  id                 String               @id @default(uuid()) @db.Uuid
+  learnerProfileId   String               @db.Uuid
+  learnerProfile     LearnerProfile       @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  kind               CalendarEventKind
+  title              String // 1-60 characters, no line breaks (CHECK)
+  date               DateTime             @db.Date // the day; for projects and homework, the hand-in day
+  startTime          String? // "HH:MM" (CHECK)
+  endTime            String? // "HH:MM", only with a start time and after it (CHECK)
+  repeatsWeeklyUntil DateTime?            @db.Date // sport, school events and "other" only; on or after date, at most a year (CHECK)
+  subjectId          String?              @db.Uuid // tests, exams, projects and homework only (CHECK)
+  subject            Subject?             @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  reminderDaysBefore Int? // 1, 2 or 7 (CHECK)
+  doneAt             DateTime? // projects and homework only (CHECK); ticked by the child or the parent
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  topics             CalendarEventTopic[]
+
+  @@index([learnerProfileId, date])
+  @@map("calendar_events")
+  @@schema("app")
+}
+
+/// The curriculum topics a test or exam covers, chosen from a list (no typing).
+model CalendarEventTopic {
+  eventId String        @db.Uuid
+  event   CalendarEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  topicId String        @db.Uuid
+  topic   Topic         @relation(fields: [topicId], references: [id], onDelete: Restrict)
+
+  @@id([eventId, topicId])
+  @@index([topicId])
+  @@map("calendar_event_topics")
   @@schema("app")
 }
 

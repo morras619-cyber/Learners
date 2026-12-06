@@ -8,10 +8,12 @@ import { getDb } from "@/db/client";
 import { familyOverview } from "@/dashboard/dashboard";
 import { formatLastActive, formatMinutes } from "@/dashboard/format";
 import { avatarFor } from "@/lib/avatars";
+import { familyCalendar } from "@/lib/calendar";
 import { listAccountConsents } from "@/lib/consent";
 import { listDevices } from "@/lib/family-device";
 import { requireParent } from "@/lib/session";
 import { logoutAction, withdrawConsentAction } from "./actions";
+import { EventLine } from "./calendar/EventLine";
 import { removeDeviceAction, setUpDeviceAction } from "./children/actions";
 
 export const metadata: Metadata = { title: "Your account - Learners" };
@@ -40,10 +42,11 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
   if (error) redirect("/login?notice=verify_error");
   const parent = await requireParent();
   const db = getDb();
-  const [children, devices, consents] = await Promise.all([
+  const [children, devices, consents, calendar] = await Promise.all([
     familyOverview(db, parent.userId),
     listDevices(db, parent.userId),
     listAccountConsents(db, parent.userId),
+    familyCalendar(db, parent.userId, { days: 8 }),
   ]);
   const now = new Date();
 
@@ -107,6 +110,31 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
           Add a child
         </Link>
       </section>
+
+      {children.length > 0 && (
+        <section className="flex flex-col gap-3" aria-labelledby="calendar">
+          <h2 id="calendar" className="text-xl font-bold">
+            Calendar
+          </h2>
+          {calendar.reminders.length === 0 ? (
+            <p className="text-base text-zinc-700">No reminders for the coming days.</p>
+          ) : (
+            <ul className="flex flex-col gap-2">
+              {calendar.reminders.map((r) => (
+                <li key={`${r.id}-${r.day}`}>
+                  <EventLine item={r} today={calendar.today} />
+                </li>
+              ))}
+            </ul>
+          )}
+          <Link
+            href="/account/calendar"
+            className="flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 text-lg font-semibold"
+          >
+            Open the calendar
+          </Link>
+        </section>
+      )}
 
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-bold">Family devices</h2>

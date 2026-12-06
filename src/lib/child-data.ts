@@ -22,95 +22,114 @@ export const EXPORT_FORMAT_VERSION = 1;
 export async function exportChildData(db: Db, parentId: string, childId: string, now = new Date()) {
   const child = await getChild(db, parentId, childId);
   const id = child.id;
-  const [profile, consents, sessions, mastery, xp, logins, events, inClass] = await Promise.all([
-    db.learnerProfile.findUniqueOrThrow({
-      where: { id },
-      select: {
-        nickname: true,
-        gradeNumber: true,
-        avatarKey: true,
-        outfitHat: true,
-        outfitBackground: true,
-        language: true,
-        homeLanguage: true,
-        artForms: true,
-        createdAt: true,
-        updatedAt: true,
-      },
-    }),
-    db.consentRecord.findMany({
-      where: { learnerProfileId: id },
-      select: { type: true, documentVersion: true, givenAt: true, withdrawnAt: true },
-      orderBy: { givenAt: "asc" },
-    }),
-    db.practiceSession.findMany({
-      where: { learnerProfileId: id },
-      orderBy: { startedAt: "asc" },
-      select: {
-        kind: true,
-        skill: { select: { code: true, name: true } },
-        startedAt: true,
-        completedAt: true,
-        questionCount: true,
-        correctCount: true,
-        plan: true,
-        topic: { select: { code: true, title: true } },
-        attempts: {
-          orderBy: { questionIndex: "asc" },
-          select: {
-            questionIndex: true,
-            shown: true,
-            answerGiven: true,
-            isCorrect: true,
-            notSure: true,
-            laterRecheck: true,
-            hintShown: true,
-            category: true,
-            misconceptionCode: true,
-            skill: { select: { code: true } },
-            timeTakenMs: true,
-            answeredAt: true,
+  const [profile, consents, sessions, mastery, xp, logins, events, inClass, calendar] =
+    await Promise.all([
+      db.learnerProfile.findUniqueOrThrow({
+        where: { id },
+        select: {
+          nickname: true,
+          gradeNumber: true,
+          avatarKey: true,
+          outfitHat: true,
+          outfitBackground: true,
+          language: true,
+          homeLanguage: true,
+          artForms: true,
+          createdAt: true,
+          updatedAt: true,
+        },
+      }),
+      db.consentRecord.findMany({
+        where: { learnerProfileId: id },
+        select: { type: true, documentVersion: true, givenAt: true, withdrawnAt: true },
+        orderBy: { givenAt: "asc" },
+      }),
+      db.practiceSession.findMany({
+        where: { learnerProfileId: id },
+        orderBy: { startedAt: "asc" },
+        select: {
+          kind: true,
+          skill: { select: { code: true, name: true } },
+          startedAt: true,
+          completedAt: true,
+          questionCount: true,
+          correctCount: true,
+          plan: true,
+          topic: { select: { code: true, title: true } },
+          attempts: {
+            orderBy: { questionIndex: "asc" },
+            select: {
+              questionIndex: true,
+              shown: true,
+              answerGiven: true,
+              isCorrect: true,
+              notSure: true,
+              laterRecheck: true,
+              hintShown: true,
+              category: true,
+              misconceptionCode: true,
+              skill: { select: { code: true } },
+              timeTakenMs: true,
+              answeredAt: true,
+            },
           },
         },
-      },
-    }),
-    db.mastery.findMany({
-      where: { learnerProfileId: id },
-      select: {
-        objective: { select: { code: true, text: true } },
-        attemptsCount: true,
-        correctCount: true,
-        sessionsCount: true,
-        level: true,
-        needsPractice: true,
-        difficultyLevel: true,
-        lastPractisedAt: true,
-      },
-    }),
-    db.xpLedger.findMany({
-      where: { learnerProfileId: id },
-      orderBy: { createdAt: "asc" },
-      select: { amount: true, reason: true, createdAt: true },
-    }),
-    db.learnerSession.findMany({
-      where: { learnerProfileId: id },
-      orderBy: { createdAt: "asc" },
-      select: { createdAt: true, expiresAt: true, revokedAt: true },
-    }),
-    db.auditLog.findMany({
-      where: { targetType: "learner", targetId: id },
-      orderBy: { createdAt: "asc" },
-      select: { action: true, createdAt: true },
-    }),
-    db.classTopic.findMany({
-      where: { learnerProfileId: id },
-      select: {
-        subject: { select: { code: true, name: true } },
-        topic: { select: { code: true, title: true } },
-        updatedAt: true,
-      },
-    }),
-  ]);
+      }),
+      db.mastery.findMany({
+        where: { learnerProfileId: id },
+        select: {
+          objective: { select: { code: true, text: true } },
+          attemptsCount: true,
+          correctCount: true,
+          sessionsCount: true,
+          level: true,
+          needsPractice: true,
+          difficultyLevel: true,
+          lastPractisedAt: true,
+        },
+      }),
+      db.xpLedger.findMany({
+        where: { learnerProfileId: id },
+        orderBy: { createdAt: "asc" },
+        select: { amount: true, reason: true, createdAt: true },
+      }),
+      db.learnerSession.findMany({
+        where: { learnerProfileId: id },
+        orderBy: { createdAt: "asc" },
+        select: { createdAt: true, expiresAt: true, revokedAt: true },
+      }),
+      db.auditLog.findMany({
+        where: { targetType: "learner", targetId: id },
+        orderBy: { createdAt: "asc" },
+        select: { action: true, createdAt: true },
+      }),
+      db.classTopic.findMany({
+        where: { learnerProfileId: id },
+        select: {
+          subject: { select: { code: true, name: true } },
+          topic: { select: { code: true, title: true } },
+          updatedAt: true,
+        },
+      }),
+      db.calendarEvent.findMany({
+        where: { learnerProfileId: id },
+        orderBy: [{ date: "asc" }, { createdAt: "asc" }],
+        select: {
+          kind: true,
+          title: true,
+          date: true,
+          startTime: true,
+          endTime: true,
+          repeatsWeeklyUntil: true,
+          subject: { select: { code: true } },
+          topics: { select: { topic: { select: { code: true, title: true } } } },
+          reminderDaysBefore: true,
+          doneAt: true,
+          createdAt: true,
+          updatedAt: true,
+        },
+      }),
+    ]);
   await audit(db, {
     action: "learner.data_exported",
     actorType: "parent",
@@ -139,6 +158,13 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
     logIns: logins,
     events,
     inClassNow: inClass,
+    calendarEvents: calendar.map(({ date, repeatsWeeklyUntil, subject, topics, ...e }) => ({
+      ...e,
+      date: date.toISOString().slice(0, 10),
+      repeatsWeeklyUntil: repeatsWeeklyUntil?.toISOString().slice(0, 10) ?? null,
+      subject: subject?.code ?? null,
+      topics: topics.map((t) => t.topic),
+    })),
   };
 }
 
@@ -164,7 +190,7 @@ export async function deleteChild(db: Db, parentId: string, childId: string, typ
       data: { withdrawnAt: new Date() },
     });
     // Removes the profile and, through the database's cascade rules, all practice sessions,
-    // answers, progress, XP, guardian links and log-in sessions.
+    // answers, progress, XP, guardian links, log-in sessions and calendar events.
     const { count } = await tx.learnerProfile.deleteMany({
       where: { id: child.id, guardianLinks: { some: { userId: parentId } } },
     });

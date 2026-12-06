@@ -34,6 +34,8 @@ import { FractionPies } from "@/components/kids/FractionPies";
 import { BACKGROUNDS, HATS, nextUnlock } from "@/lib/outfits";
 import type { ReactNode } from "react";
 import { displayTitle } from "@/components/kids/title";
+import { addDays, childCalendar, isReminderDue, todayInSA } from "@/lib/calendar";
+import { EventCard, whenWords } from "../calendar/EventCard";
 
 export const metadata: Metadata = { title: "Your subjects - Learners" };
 
@@ -72,6 +74,11 @@ async function ChildHome() {
     });
   const moreSteps = nextSteps.slice(1);
   const moreInClass = inClass.filter((c) => c.topicId !== hero?.topicId);
+  // The calendar: reminders that are due, else what is on in the next 3 days (at most 3).
+  const today = todayInSA();
+  const week = await childCalendar(getDb(), learner.id, today, addDays(today, 7));
+  const due = week.filter((e) => isReminderDue(e, today));
+  const soon = (due.length > 0 ? due : week.filter((e) => e.day <= addDays(today, 2))).slice(0, 3);
 
   return (
     <div lang={htmlLang(learner.language)} className="contents">
@@ -111,6 +118,27 @@ async function ChildHome() {
       </div>
 
       <XpCard xp={xp} m={m} />
+
+      {soon.length > 0 && (
+        <section className="flex w-full flex-col gap-3 text-left" aria-labelledby="soon">
+          <h2 id="soon" className="text-xl font-extrabold text-[#1b2540]">
+            {due.length > 0 ? m.calendar.dontForget : m.calendar.comingUp}
+          </h2>
+          <ul className="flex flex-col gap-3">
+            {soon.map((e) => (
+              <li key={`${e.id}-${e.day}`}>
+                <EventCard
+                  event={e}
+                  m={m}
+                  subjectName={subjects.find((s) => s.code === e.subject?.code)?.name}
+                  when={whenWords(e.day, today, m.calendar)}
+                  back="/kids/home"
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {hero && (
         <section className="flex w-full flex-col gap-3 text-left">
@@ -169,6 +197,13 @@ async function ChildHome() {
         )}
       </section>
 
+      <Link href="/kids/calendar" className={cardClass("yellow")}>
+        <IconTile tone="yellow">
+          <ClipboardIcon className="h-9 w-9" />
+        </IconTile>
+        <span className="flex-1">{m.calendar.open}</span>
+        <Chevron className="h-6 w-6 text-zinc-400" />
+      </Link>
       <Link href="/kids/dress-up" className={cardClass("lavender")}>
         <IconTile tone="lavender">
           <ShirtIcon className="h-9 w-9" />

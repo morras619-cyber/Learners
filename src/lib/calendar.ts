@@ -1,0 +1,549 @@
+/**
+ * The family calendar (Stage 31b): tests, exams, projects, homework, sport, school events.
+ *
+ * - Parents add, change and delete events. Every parent function takes the signed-in parent's
+ *   ID and only touches events of that parent's own children; anything else is "not found".
+ * - Children only see their own events and can only tick "done" on their own homework and
+ *   projects. They never type anything.
+ * - The title is the only free text. It is typed by a parent, at most 60 characters, and may
+ *   not hold an email address or a phone number.
+ * - Dates are South African calendar days ("YYYY-MM-DD"). Sport, school events and "other"
+ *   can repeat weekly for up to a year.
+ * - Events are deleted 3 months after their date (or their last repeat); the retention period
+ *   is for a lawyer to confirm (docs/specs/stage-31-calendar-and-exam-preparation.md).
+ */
+import { z } from "zod";
+import type { Db } from "@/db/client";
+import {
+  learnerOptions,
+  subjectsForGrade,
+  topicFilter,
+  topicsForSubject,
+} from "@/curriculum/browse";
+import { getChild, ChildNotFoundError } from "./learners";
+
+export const EVENT_KINDS = [
+  "test",
+  "exam",
+  "project",
+  "homework",
+  "sport",
+  "school_event",
+  "other",
+] as const;
+export type EventKind = (typeof EVENT_KINDS)[number];
+
+/** School work: has a subject. */
+export const SCHOOL_KINDS: readonly EventKind[] = ["test", "exam", "project", "homework"];
+/** Has topics from the curriculum (and needs a subject). */
+export const TOPIC_KINDS: readonly EventKind[] = ["test", "exam"];
+/** Can be ticked "done". */
+export const DONE_KINDS: readonly EventKind[] = ["project", "homework"];
+/** Can repeat weekly. */
+export const REPEAT_KINDS: readonly EventKind[] = ["sport", "school_event", "other"];
+export const REMINDER_DAYS = [1, 2, 7] as const;
+
+export const KIND_NAMES: Record<EventKind, string> = {
+  test: "Test",
+  exam: "Exam",
+  project: "Project or assignment",
+  homework: "Homework",
+  sport: "Sport",
+  school_event: "School event",
+  other: "Other",
+};
+
+/** Events are removed this many days after their (last) date. */
+export const KEEP_DAYS_AFTER = 92;
+/** How far back and ahead a new date may be. */
+const MAX_DAYS_BACK = 31;
+const MAX_DAYS_AHEAD = 731;
+
+// ─── Days ───
+
+const SA_DAY = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Africa/Johannesburg",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+/** Today's date in South Africa, "YYYY-MM-DD". */
+export const todayInSA = (now = new Date()) => SA_DAY.format(now);
+export const dayToDate = (day: string) => new Date(`${day}T00:00:00.000Z`);
+export const dateToDay = (d: Date) => d.toISOString().slice(0, 10);
+export const addDays = (day: string, n: number) =>
+  dateToDay(new Date(dayToDate(day).getTime() + n * 86_400_000));
+export const daysBetween = (from: string, to: string) =>
+  Math.round((dayToDate(to).getTime() - dayToDate(from).getTime()) / 86_400_000);
+/** 1 = Monday ... 7 = Sunday. */
+export const weekdayOf = (day: string) => ((dayToDate(day).getUTCDay() + 6) % 7) + 1;
+/** The Monday of the day's week. */
+export const mondayOf = (day: string) => addDays(day, 1 - weekdayOf(day));
+
+const Day = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, { error: "Please choose a date." })
+  .refine((d) => !Number.isNaN(dayToDate(d).getTime()) && dateToDay(dayToDate(d)) === d, {
+    error: "Please choose a date.",
+  });
+const Time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, { error: "Please choose a time." });
+const blankToUndefined = (v: unknown) => (v === "" || v === null ? undefined : v);
+
+/** Short, one line, and no contact details (the title is the only free text). */
+export const TitleSchema = z
+  .string()
+  .trim()
+  .min(1, { error: "Please give it a short name, for example 'Project A' or 'Rugby'." })
+  .max(60, { error: "Please keep it to 60 letters or fewer." })
+  .refine((t) => !/[\r\n\t]/.test(t), { error: "Please keep it to one line." })
+  .refine((t) => !t.includes("@") && !/\d[\d ]{6,}\d/.test(t), {
+    error: "Please leave out email addresses and phone numbers.",
+  });
+
+export const EventInputSchema = z
+  .object({
+    kind: z.enum(EVENT_KINDS, { error: "Please choose what kind of event it is." }),
+    title: TitleSchema,
+    date: Day,
+    startTime: z.preprocess(blankToUndefined, Time.optional()),
+    endTime: z.preprocess(blankToUndefined, Time.optional()),
+    repeatsWeeklyUntil: z.preprocess(blankToUndefined, Day.optional()),
+    subjectCode: z.preprocess(blankToUndefined, z.string().max(20).optional()),
+    topicIds: z.array(z.uuid()).max(60).default([]),
+    reminderDaysBefore: z.preprocess(
+      (v) => (blankToUndefined(v) === undefined ? undefined : Number(v)),
+      z.union([z.literal(1), z.literal(2), z.literal(7)]).optional(),
+    ),
+  })
+  .superRefine((v, ctx) => {
+    const issue = (path: string, message: string) =>
+      ctx.addIssue({ code: "custom", path: [path], message });
+    if (v.endTime && !v.startTime) issue("endTime", "Please add a start time too.");
+    if (v.endTime && v.startTime && v.endTime <= v.startTime) {
+      issue("endTime", "The end time must be after the start time.");
+    }
+    if (v.repeatsWeeklyUntil) {
+      if (!REPEAT_KINDS.includes(v.kind)) {
+        issue("repeatsWeeklyUntil", "Only sport, school events and 'other' can repeat.");
+      } else if (v.repeatsWeeklyUntil <= v.date) {
+        issue("repeatsWeeklyUntil", "The last week must be after the first date.");
+      } else if (daysBetween(v.date, v.repeatsWeeklyUntil) > 366) {
+        issue("repeatsWeeklyUntil", "Repeats can last at most a year.");
+      }
+    }
+    if (v.subjectCode && !SCHOOL_KINDS.includes(v.kind)) {
+      issue("subjectCode", "Only tests, exams, projects and homework have a subject.");
+    }
+    if (TOPIC_KINDS.includes(v.kind) && !v.subjectCode) {
+      issue("subjectCode", "Please choose the subject.");
+    }
+    if (v.topicIds.length > 0 && !TOPIC_KINDS.includes(v.kind)) {
+      issue("topicIds", "Only tests and exams have topics.");
+    }
+  });
+export type EventInput = z.input<typeof EventInputSchema>;
+type ValidInput = z.output<typeof EventInputSchema>;
+
+export class CalendarInputError extends Error {
+  constructor(readonly errors: Record<string, string>) {
+    super("The event is not valid.");
+    this.name = "CalendarInputError";
+  }
+}
+export class EventNotFoundError extends Error {
+  constructor() {
+    super("Event not found.");
+    this.name = "EventNotFoundError";
+  }
+}
+
+function parseInput(input: EventInput, today: string, isNew: boolean): ValidInput {
+  const parsed = EventInputSchema.safeParse(input);
+  if (!parsed.success) {
+    const errors: Record<string, string> = {};
+    for (const i of parsed.error.issues) errors[String(i.path[0] ?? "form")] ??= i.message;
+    throw new CalendarInputError(errors);
+  }
+  const v = parsed.data;
+  // A new event may be a little in the past (adding something forgotten), not years away.
+  if (isNew && daysBetween(today, v.date) < -MAX_DAYS_BACK) {
+    throw new CalendarInputError({ date: "That date is too long ago." });
+  }
+  if (daysBetween(today, v.date) > MAX_DAYS_AHEAD) {
+    throw new CalendarInputError({ date: "Please choose a date in the next two years." });
+  }
+  return v;
+}
+
+type Child = Awaited<ReturnType<typeof getChild>>;
+
+/** The subject's ID and checked topic IDs for this child, or a CalendarInputError. */
+async function subjectAndTopics(db: Db, child: Child, v: ValidInput, allowDraftContent: boolean) {
+  if (!v.subjectCode) return { subjectId: null, topicIds: [] as string[] };
+  const opts = { ...learnerOptions(child, allowDraftContent), language: undefined };
+  const { subjects } = await subjectsForGrade(db, opts);
+  const subject = subjects.find((s) => s.code === v.subjectCode);
+  if (!subject) {
+    throw new CalendarInputError({ subjectCode: `${child.nickname} does not take that subject.` });
+  }
+  const topicIds = [...new Set(v.topicIds)];
+  if (topicIds.length > 0) {
+    const found = await db.topic.count({
+      where: { id: { in: topicIds }, subjectId: subject.id, ...topicFilter(opts) },
+    });
+    if (found !== topicIds.length) {
+      throw new CalendarInputError({ topicIds: "Please choose topics from the list." });
+    }
+  }
+  return { subjectId: subject.id, topicIds };
+}
+
+const eventData = (v: ValidInput, subjectId: string | null) => ({
+  kind: v.kind,
+  title: v.title,
+  date: dayToDate(v.date),
+  startTime: v.startTime ?? null,
+  endTime: v.endTime ?? null,
+  repeatsWeeklyUntil: v.repeatsWeeklyUntil ? dayToDate(v.repeatsWeeklyUntil) : null,
+  subjectId,
+  reminderDaysBefore: v.reminderDaysBefore ?? null,
+});
+
+// ─── For a parent (always scoped to the parent's own children) ───
+
+/** Where an event belongs to one of this parent's children. */
+const ownEvent = (parentId: string, eventId: string) => ({
+  id: eventId,
+  learnerProfile: { guardianLinks: { some: { userId: parentId } } },
+});
+
+/**
+ * Add an event for a child. `alsoFor`: more of the parent's children who get the same event
+ * (sport, school events and "other" only: school work differs per child). Returns the new IDs.
+ */
+export async function createEvent(
+  db: Db,
+  parentId: string,
+  childId: string,
+  input: EventInput,
+  opts: { allowDraftContent: boolean; alsoFor?: string[]; now?: Date },
+) {
+  const v = parseInput(input, todayInSA(opts.now), true);
+  const others = [...new Set(opts.alsoFor ?? [])].filter((id) => id !== childId);
+  if (others.length > 0 && SCHOOL_KINDS.includes(v.kind)) {
+    throw new CalendarInputError({
+      alsoFor: "Tests, exams, projects and homework are added for one child at a time.",
+    });
+  }
+  const children = [await getChild(db, parentId, childId)];
+  for (const id of others) children.push(await getChild(db, parentId, id));
+  const ids: string[] = [];
+  for (const child of children) {
+    const { subjectId, topicIds } = await subjectAndTopics(db, child, v, opts.allowDraftContent);
+    const event = await db.calendarEvent.create({
+      data: {
+        learnerProfileId: child.id,
+        ...eventData(v, subjectId),
+        topics: { create: topicIds.map((topicId) => ({ topicId })) },
+      },
+      select: { id: true },
+    });
+    ids.push(event.id);
+  }
+  return ids;
+}
+
+/** Change an event (it stays with the same child). */
+export async function updateEvent(
+  db: Db,
+  parentId: string,
+  eventId: string,
+  input: EventInput,
+  opts: { allowDraftContent: boolean; now?: Date },
+) {
+  if (!z.uuid().safeParse(eventId).success) throw new EventNotFoundError();
+  const existing = await db.calendarEvent.findFirst({
+    where: ownEvent(parentId, eventId),
+    select: { learnerProfileId: true, kind: true, doneAt: true },
+  });
+  if (!existing) throw new EventNotFoundError();
+  const v = parseInput(input, todayInSA(opts.now), false);
+  const child = await getChild(db, parentId, existing.learnerProfileId);
+  const { subjectId, topicIds } = await subjectAndTopics(db, child, v, opts.allowDraftContent);
+  await db.$transaction([
+    db.calendarEventTopic.deleteMany({ where: { eventId } }),
+    db.calendarEvent.update({
+      where: { id: eventId },
+      data: {
+        ...eventData(v, subjectId),
+        // "Done" only makes sense for projects and homework.
+        doneAt: DONE_KINDS.includes(v.kind) ? existing.doneAt : null,
+        topics: { create: topicIds.map((topicId) => ({ topicId })) },
+      },
+    }),
+  ]);
+}
+
+export async function deleteEvent(db: Db, parentId: string, eventId: string) {
+  if (!z.uuid().safeParse(eventId).success) throw new EventNotFoundError();
+  const { count } = await db.calendarEvent.deleteMany({ where: ownEvent(parentId, eventId) });
+  if (count !== 1) throw new EventNotFoundError();
+}
+
+/** One event, for the edit form. */
+export async function getEvent(db: Db, parentId: string, eventId: string) {
+  if (!z.uuid().safeParse(eventId).success) throw new EventNotFoundError();
+  const e = await db.calendarEvent.findFirst({
+    where: ownEvent(parentId, eventId),
+    select: eventSelect,
+  });
+  if (!e) throw new EventNotFoundError();
+  return toEvent(e);
+}
+
+/** Tick or untick "done" on a project or homework. */
+export async function setDoneByParent(db: Db, parentId: string, eventId: string, done: boolean) {
+  if (!z.uuid().safeParse(eventId).success) throw new EventNotFoundError();
+  const { count } = await db.calendarEvent.updateMany({
+    where: { ...ownEvent(parentId, eventId), kind: { in: [...DONE_KINDS] } },
+    data: { doneAt: done ? new Date() : null },
+  });
+  if (count !== 1) throw new EventNotFoundError();
+}
+
+/**
+ * The family's calendar: each child's events from `from` for `days` days, plus today's
+ * reminders. Also removes the family's events that are past keeping.
+ */
+export async function familyCalendar(
+  db: Db,
+  parentId: string,
+  opts: { days?: number; now?: Date; childId?: string } = {},
+) {
+  const today = todayInSA(opts.now);
+  const children = await db.learnerProfile.findMany({
+    where: {
+      guardianLinks: { some: { userId: parentId } },
+      ...(opts.childId ? { id: opts.childId } : {}),
+    },
+    select: { id: true, nickname: true, avatarKey: true, gradeNumber: true },
+    orderBy: { createdAt: "asc" },
+  });
+  if (opts.childId && children.length === 0) throw new ChildNotFoundError();
+  await purgeOldEvents(
+    db,
+    children.map((c) => c.id),
+    today,
+  );
+  const to = addDays(today, (opts.days ?? 28) - 1);
+  const items = [];
+  for (const child of children) {
+    for (const o of await occurrencesFor(db, child.id, today, to)) items.push({ ...o, child });
+  }
+  items.sort(byDayAndTime);
+  return {
+    today,
+    children,
+    items,
+    reminders: items.filter((i) => isReminderDue(i, today)),
+  };
+}
+
+// ─── For a child (only their own events) ───
+
+/** The child's events from `from` to `to` (inclusive days). */
+export async function childCalendar(db: Db, learnerId: string, from: string, to: string) {
+  return occurrencesFor(db, learnerId, from, to);
+}
+
+/** The child ticks or unticks their own project or homework. */
+export async function setDoneByChild(db: Db, learnerId: string, eventId: string, done: boolean) {
+  if (!z.uuid().safeParse(eventId).success) return false;
+  const { count } = await db.calendarEvent.updateMany({
+    where: { id: eventId, learnerProfileId: learnerId, kind: { in: [...DONE_KINDS] } },
+    data: { doneAt: done ? new Date() : null },
+  });
+  return count === 1;
+}
+
+// ─── Shared ───
+
+const eventSelect = {
+  id: true,
+  learnerProfileId: true,
+  kind: true,
+  title: true,
+  date: true,
+  startTime: true,
+  endTime: true,
+  repeatsWeeklyUntil: true,
+  reminderDaysBefore: true,
+  doneAt: true,
+  subject: { select: { code: true, name: true } },
+  topics: {
+    select: { topic: { select: { id: true, title: true, term: { select: { number: true } } } } },
+  },
+} as const;
+
+type Row = {
+  id: string;
+  learnerProfileId: string;
+  kind: string;
+  title: string;
+  date: Date;
+  startTime: string | null;
+  endTime: string | null;
+  repeatsWeeklyUntil: Date | null;
+  reminderDaysBefore: number | null;
+  doneAt: Date | null;
+  subject: { code: string; name: string } | null;
+  topics: { topic: { id: string; title: string; term: { number: number } } }[];
+};
+
+const toEvent = (e: Row) => ({
+  id: e.id,
+  childId: e.learnerProfileId,
+  kind: e.kind as EventKind,
+  title: e.title,
+  date: dateToDay(e.date),
+  startTime: e.startTime,
+  endTime: e.endTime,
+  repeatsWeeklyUntil: e.repeatsWeeklyUntil ? dateToDay(e.repeatsWeeklyUntil) : null,
+  reminderDaysBefore: e.reminderDaysBefore,
+  done: e.doneAt !== null,
+  subject: e.subject,
+  topics: e.topics
+    .map((t) => ({ id: t.topic.id, title: t.topic.title, term: t.topic.term.number }))
+    .sort((a, b) => a.term - b.term || a.title.localeCompare(b.title)),
+});
+export type CalendarEventView = ReturnType<typeof toEvent>;
+export type Occurrence = CalendarEventView & { day: string };
+
+/** Every day an event happens on between `from` and `to` (weekly repeats included). */
+export function occurrenceDays(
+  e: { date: string; repeatsWeeklyUntil: string | null },
+  from: string,
+  to: string,
+) {
+  const last = e.repeatsWeeklyUntil ?? e.date;
+  const days: string[] = [];
+  if (last < from || e.date > to) return days;
+  let day = e.date;
+  if (day < from) day = addDays(day, Math.ceil(daysBetween(day, from) / 7) * 7);
+  for (; day <= last && day <= to; day = addDays(day, e.repeatsWeeklyUntil ? 7 : 1)) {
+    days.push(day);
+    if (!e.repeatsWeeklyUntil) break;
+  }
+  return days;
+}
+
+async function occurrencesFor(db: Db, learnerId: string, from: string, to: string) {
+  const rows = await db.calendarEvent.findMany({
+    where: {
+      learnerProfileId: learnerId,
+      date: { lte: dayToDate(to) },
+      OR: [{ date: { gte: dayToDate(from) } }, { repeatsWeeklyUntil: { gte: dayToDate(from) } }],
+    },
+    select: eventSelect,
+  });
+  const out: Occurrence[] = [];
+  for (const r of rows) {
+    const e = toEvent(r);
+    for (const day of occurrenceDays(e, from, to)) out.push({ ...e, day });
+  }
+  return out.sort(byDayAndTime);
+}
+
+const byDayAndTime = (a: Occurrence, b: Occurrence) =>
+  a.day.localeCompare(b.day) ||
+  (a.startTime ?? "00:00").localeCompare(b.startTime ?? "00:00") ||
+  a.title.localeCompare(b.title);
+
+/** A reminder shows from N days before the day until the day itself, unless it is done. */
+export const isReminderDue = (o: Occurrence, today: string) =>
+  o.reminderDaysBefore !== null &&
+  !o.done &&
+  o.day >= today &&
+  daysBetween(today, o.day) <= o.reminderDaysBefore;
+
+/** Delete events whose (last) day is more than KEEP_DAYS_AFTER days ago. */
+export async function purgeOldEvents(db: Db, learnerIds: string[], today: string) {
+  if (learnerIds.length === 0) return 0;
+  const before = dayToDate(addDays(today, -KEEP_DAYS_AFTER));
+  const { count } = await db.calendarEvent.deleteMany({
+    where: {
+      learnerProfileId: { in: learnerIds },
+      OR: [
+        { repeatsWeeklyUntil: null, date: { lt: before } },
+        { repeatsWeeklyUntil: { lt: before } },
+      ],
+    },
+  });
+  return count;
+}
+
+/** The child's subjects with their topics (English names), for the parent's form. */
+export async function eventFormChoices(
+  db: Db,
+  parentId: string,
+  childId: string,
+  allowDraftContent: boolean,
+) {
+  const child = await getChild(db, parentId, childId);
+  const opts = { ...learnerOptions(child, allowDraftContent), language: undefined };
+  const { subjects } = await subjectsForGrade(db, opts);
+  const out = [];
+  let showsDraft = false;
+  for (const s of subjects) {
+    const data = await topicsForSubject(db, s.code, opts);
+    if (!data) continue;
+    showsDraft ||= data.showsDraft;
+    out.push({
+      code: s.code,
+      name: s.name,
+      terms: data.terms.map((t) => ({
+        number: t.number,
+        topics: t.topics.map(({ id, title }) => ({ id, title })),
+      })),
+    });
+  }
+  const others = (
+    await db.learnerProfile.findMany({
+      where: { guardianLinks: { some: { userId: parentId } }, id: { not: child.id } },
+      select: { id: true, nickname: true },
+      orderBy: { createdAt: "asc" },
+    })
+  ).map((c) => ({ id: c.id, nickname: c.nickname }));
+  return { child, subjects: out, others, showsDraft };
+}
+
+/** "Tuesday 2 March" in English or Afrikaans. */
+export function formatDay(
+  day: string,
+  locale: "en" | "af" = "en",
+  weekday: "long" | "short" = "long",
+) {
+  return dayToDate(day).toLocaleDateString(locale === "af" ? "af-ZA" : "en-ZA", {
+    timeZone: "UTC",
+    weekday,
+    day: "numeric",
+    month: "long",
+  });
+}
+
+/** Read the event form's fields (the same names on every form). */
+export function eventInputFromForm(form: FormData): EventInput {
+  const text = (k: string) => String(form.get(k) ?? "");
+  const repeats = form.get("repeats") === "on";
+  return {
+    kind: text("kind") as EventKind,
+    title: text("title"),
+    date: text("date"),
+    startTime: text("startTime"),
+    endTime: text("endTime"),
+    repeatsWeeklyUntil: repeats ? text("repeatsWeeklyUntil") : "",
+    subjectCode: text("subjectCode"),
+    topicIds: form.getAll("topicIds").map(String),
+    reminderDaysBefore: text("reminderDaysBefore"),
+  };
+}

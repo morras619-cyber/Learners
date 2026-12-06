@@ -68,6 +68,12 @@ test("parent pages", async ({ page }) => {
   await check(page, "delete child");
   await page.goto("/account/children/new");
   await check(page, "add child");
+  await page.goto("/account/calendar");
+  await expect(page.getByRole("heading", { name: "Calendar" })).toBeVisible();
+  await check(page, "calendar");
+  await page.getByRole("link", { name: "Add for Lindi" }).click();
+  await expect(page.getByRole("heading", { name: "Add to the calendar" })).toBeVisible();
+  await check(page, "add to calendar");
   await page.goto("/account");
   await page.getByRole("link", { name: /Thabo/ }).click();
   await page.getByRole("link", { name: "See what the check-ups show" }).click();
@@ -139,6 +145,10 @@ test("children's pages", async ({ page }) => {
   await check(page, "feedback");
   await bigTargets(page, "feedback");
 
+  await page.goto("/kids/calendar");
+  await expect(page.getByRole("heading", { name: "My calendar" })).toBeVisible();
+  await check(page, "calendar");
+  await bigTargets(page, "calendar");
   await page.goto("/kids/dress-up");
   await expect(page.getByRole("heading", { name: /Dress up your/ })).toBeVisible();
   await check(page, "dress-up");

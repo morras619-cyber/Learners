@@ -244,6 +244,13 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
       </section>
 
       <Link
+        href={`/account/calendar/add/${child.id}`}
+        className="flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 text-lg font-semibold"
+      >
+        Add a test, project or sport to the calendar
+      </Link>
+
+      <Link
         href={editHref}
         className="flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 text-lg font-semibold"
       >

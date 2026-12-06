@@ -1,0 +1,108 @@
+import type { ReactNode } from "react";
+import {
+  BookIcon,
+  Check,
+  ClipboardIcon,
+  FlagIcon,
+  PencilIcon,
+  PinIcon,
+  StarIcon,
+  TargetIcon,
+} from "@/components/kids/icons";
+import { IconTile, SOFT_SHADOW } from "@/components/kids/ui";
+import type { Messages } from "@/i18n";
+import { DONE_KINDS, daysBetween, type EventKind, type Occurrence } from "@/lib/calendar";
+import { childDoneAction } from "./actions";
+
+const ICONS: Record<EventKind, (p: { className?: string }) => ReactNode> = {
+  test: PencilIcon,
+  exam: ClipboardIcon,
+  project: FlagIcon,
+  homework: BookIcon,
+  sport: TargetIcon,
+  school_event: PinIcon,
+  other: StarIcon,
+};
+const TONES: Record<EventKind, "mint" | "lavender" | "yellow" | "coral"> = {
+  test: "yellow",
+  exam: "yellow",
+  project: "lavender",
+  homework: "lavender",
+  sport: "mint",
+  school_event: "coral",
+  other: "mint",
+};
+
+/** When, in words: "Today", "Tomorrow", "In 3 days". */
+export function whenWords(day: string, today: string, c: Messages["calendar"]) {
+  const n = daysBetween(today, day);
+  return n === 0 ? c.today : n === 1 ? c.tomorrow : c.inDays(n);
+}
+
+/** One event on a child's screen: a picture, the title, and "I'm done" for school work. */
+export function EventCard({
+  event,
+  m,
+  subjectName,
+  when,
+  back,
+}: {
+  event: Occurrence;
+  m: Messages;
+  subjectName?: string;
+  when?: string;
+  back: string;
+}) {
+  const c = m.calendar;
+  const Icon = ICONS[event.kind];
+  const canTick = DONE_KINDS.includes(event.kind);
+  const time = [event.startTime, event.endTime].filter(Boolean).join(" - ");
+  return (
+    <div
+      className={`flex w-full flex-col gap-2 rounded-[24px] bg-white px-4 py-3 text-left ring-1 ring-black/5 ${SOFT_SHADOW} ${event.done ? "opacity-70" : ""}`}
+    >
+      <div className="flex items-center gap-3">
+        <IconTile tone={TONES[event.kind]}>
+          <Icon className="h-9 w-9" />
+        </IconTile>
+        <span className="flex flex-1 flex-col">
+          <span className="text-base font-semibold text-zinc-500">
+            {[c.kinds[event.kind], subjectName].filter(Boolean).join(" · ")}
+          </span>
+          <span
+            className={`text-xl font-extrabold text-[#1b2540] ${event.done ? "line-through" : ""}`}
+          >
+            {event.title}
+          </span>
+          {(when || time) && (
+            <span className="text-base font-bold text-zinc-600">
+              {[when, time].filter(Boolean).join(" · ")}
+            </span>
+          )}
+        </span>
+      </div>
+      {canTick && (
+        <form action={childDoneAction.bind(null, event.id, !event.done, back)}>
+          <button
+            type="submit"
+            aria-pressed={event.done}
+            className={`flex min-h-14 w-full items-center justify-center gap-2 rounded-[18px] text-xl font-extrabold transition active:scale-[0.99] ${
+              event.done
+                ? "text-brand-teal bg-[#e3f6f3]"
+                : "bg-gradient-to-b from-[#3cc152] to-[#21a03a] text-white"
+            }`}
+          >
+            {event.done ? (
+              <>
+                <Check className="h-6 w-6" /> {c.done}
+              </>
+            ) : (
+              c.tapDone
+            )}
+          </button>
+          {event.done && <span className="sr-only">{c.notDone}</span>}
+        </form>
+      )}
+    </div>
+  );
+}
