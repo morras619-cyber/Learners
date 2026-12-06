@@ -625,5 +625,9 @@ that is already in the database.
     events (weekly repeats, topics from the curriculum list, reminders 1, 2 or 7 days before);
     children see "coming up" and their week and tick homework and projects done; in the data
     download, deleted with the child, removed 3 months after the date - **done**.
+    31c, study plans: worked out from each test's topics, the study times the parent sets
+    (default Monday to Thursday, 20 minutes), sport days and the child's progress; more time for
+    topics found hard; a day to go over everything before the test; adjusts after every session
+    and missed day; parents skip or add days; the child's "Today's session" - **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

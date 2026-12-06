@@ -22,6 +22,8 @@ import { checkupTopicIds, topicDiagnosis } from "@/diagnosis/report";
 import { BTN_QUIET, cardClass, IconTile, SOFT_SHADOW, type Accent } from "@/components/kids/ui";
 import {
   ArrowRight,
+  BookIcon,
+  Check,
   Chevron,
   ClipboardIcon,
   Logo,
@@ -36,6 +38,7 @@ import type { ReactNode } from "react";
 import { displayTitle } from "@/components/kids/title";
 import { addDays, childCalendar, isReminderDue, todayInSA } from "@/lib/calendar";
 import { EventCard, whenWords } from "../calendar/EventCard";
+import { todaysSession } from "@/lib/study";
 
 export const metadata: Metadata = { title: "Your subjects - Learners" };
 
@@ -78,6 +81,9 @@ async function ChildHome() {
   const today = todayInSA();
   const week = await childCalendar(getDb(), learner.id, today, addDays(today, 7));
   const due = week.filter((e) => isReminderDue(e, today));
+  const { session: study, rounds } = await todaysSession(getDb(), learner, {
+    allowDraftContent: getConfig().allowDraftContent,
+  });
   const soon = (due.length > 0 ? due : week.filter((e) => e.day <= addDays(today, 2))).slice(0, 3);
 
   return (
@@ -118,6 +124,34 @@ async function ChildHome() {
       </div>
 
       <XpCard xp={xp} m={m} />
+
+      {study && (
+        <Link href="/kids/study" className={cardClass(study.done ? "green" : "yellow")}>
+          <IconTile tone="yellow">
+            {study.done ? (
+              <Check className="text-brand-teal h-9 w-9" />
+            ) : (
+              <BookIcon className="h-9 w-9" />
+            )}
+          </IconTile>
+          <span className="flex-1">
+            <span className="block text-base font-semibold text-zinc-500">
+              {study.test.subject.name}
+            </span>
+            {m.study.title}
+            <span className="block text-base font-semibold text-zinc-600">
+              {study.kind === "test_day"
+                ? m.study.goodLuck
+                : study.done
+                  ? m.study.done
+                  : study.bookOnly
+                    ? m.study.book
+                    : m.study.rounds(Math.min(study.roundsDone, rounds), rounds)}
+            </span>
+          </span>
+          <Chevron className="h-6 w-6 text-zinc-400" />
+        </Link>
+      )}
 
       {soon.length > 0 && (
         <section className="flex w-full flex-col gap-3 text-left" aria-labelledby="soon">

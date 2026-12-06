@@ -47,6 +47,15 @@ async function Calendar({
               Add for {c.nickname}
             </Link>
           ))}
+          {cal.children.map((c) => (
+            <Link
+              key={`plan-${c.id}`}
+              href={`/account/calendar/plan/${c.id}`}
+              className="flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 text-lg font-semibold"
+            >
+              Study plan for {c.nickname}
+            </Link>
+          ))}
         </div>
       )}
 

@@ -3,8 +3,13 @@
 **Status: approved by the founder (6 December 2026). 31a is done: test blueprints in
 `data/exams/blueprints.json`, research and flags in `docs/research/exam-blueprints.md`. 31b is
 done: the family calendar (`src/lib/calendar.ts`, parent screens under `/account/calendar`, the
-child's `/kids/calendar` and a "coming up" card on the child's home screen). Study availability
-moves to 31c, where the planner uses it.** Question
+child's `/kids/calendar` and a "coming up" card on the child's home screen). 31c is done: study
+plans (`src/lib/study-plan.ts`, the planner; `src/lib/study.ts`; the parent's
+`/account/calendar/plan/[childId]` and the child's `/kids/study`). Founder decisions for 31c
+(6 December 2026): default study times Monday to Thursday, 20 minutes; a plan starts at most 3
+weeks before a test; topics with no practice questions stay in the plan as "revise from your
+school book"; tests close together share the days; only a parent can skip a day. Until practice
+tests exist (31d), the last study day before a test goes over all its topics.** Question
 writing (Stage 30, Afrikaans) is paused after 30b until Stage 31 is done. The later stages in the
 Stage 25 plan move up by one number (Life Skills and others become Stage 32, and so on).
 

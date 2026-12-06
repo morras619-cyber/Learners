@@ -142,6 +142,20 @@ export const af: Messages = {
       other: "Ander",
     },
   },
+  /** Vandag se studiesessie (Stage 31c). */
+  study: {
+    title: "Vandag se sessie",
+    none: "Geen studiesessie vandag nie.",
+    forTest: (title: string, when: string) => `Vir: ${title}, ${when}`,
+    minutes: (n: number) => `Omtrent ${n} minute`,
+    rounds: (done: number, of: number) => `${done} van ${of} oefenrondtes klaar`,
+    done: "Alles klaar vir vandag. Mooi so!",
+    review: "Vandag: gaan oor al die onderwerpe.",
+    book: "Hersien dit uit jou skoolboek",
+    didIt: "Ek het dit gedoen",
+    goodLuck: "Sterkte vandag!",
+    warmUp: "'n Vinnige opwarming, as jy wil:",
+  },
   names: {
     lion: "Leeu",
     giraffe: "Kameelperd",

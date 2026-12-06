@@ -58,6 +58,14 @@ async function EditEvent({ params }: { params: Promise<{ eventId: string }> }) {
         subjects={data.subjects}
         submitLabel="Save changes"
       />
+      {(event.kind === "test" || event.kind === "exam") && (
+        <Link
+          href={`/account/calendar/plan/${event.childId}`}
+          className="flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 text-lg font-semibold"
+        >
+          See the study plan
+        </Link>
+      )}
       <form action={deleteEventAction.bind(null, event.id)} className="flex flex-col gap-2">
         <p className="text-sm text-zinc-700">
           {event.repeatsWeeklyUntil

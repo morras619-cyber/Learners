@@ -1,0 +1,301 @@
+/**
+ * Study plans (Stage 31c): reads what the planner needs from the database and stores the few
+ * things a family chooses. The plan itself is never stored; it is worked out each time from the
+ * calendar, the study times, the child's progress and the parent's changes, so it adjusts after
+ * every session and every missed day by itself.
+ *
+ * Parent functions take the signed-in parent's ID and only reach that parent's own children
+ * (getChild throws ChildNotFoundError otherwise). Child functions take the logged-in child's ID.
+ */
+import { z } from "zod";
+import type { Db } from "@/db/client";
+import { learnerOptions, topicForLearner } from "@/curriculum/browse";
+import { hasPracticeQuestions } from "@/practice/session";
+import { REPEAT_KINDS, addDays, childCalendar, dateToDay, dayToDate, todayInSA } from "./calendar";
+import { getChild } from "./learners";
+import {
+  DEFAULT_AVAILABILITY,
+  SESSION_MINUTES,
+  makePlan,
+  roundsFor,
+  type Availability,
+  type Evidence,
+  type PlanDay,
+  type PlanTest,
+  type PlanTopic,
+} from "./study-plan";
+
+type Learner = {
+  id: string;
+  gradeNumber: number;
+  language: string;
+  homeLanguage: string;
+  artForms: string[];
+};
+
+export const AvailabilitySchema = z.object({
+  weekdays: z
+    .array(z.coerce.number().int().min(1).max(7))
+    .min(1, { error: "Please choose at least one day." })
+    .max(7)
+    .transform((d) => [...new Set(d)].sort()),
+  minutes: z.coerce.number().refine((m) => (SESSION_MINUTES as readonly number[]).includes(m), {
+    error: "Please choose a session length.",
+  }),
+  busyDaysOff: z.boolean(),
+});
+
+const DayInput = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+export async function availabilityFor(
+  db: Db,
+  learnerId: string,
+): Promise<Availability & { set: boolean }> {
+  const row = await db.studyAvailability.findUnique({ where: { learnerProfileId: learnerId } });
+  return row
+    ? { weekdays: row.weekdays, minutes: row.minutes, busyDaysOff: row.busyDaysOff, set: true }
+    : { ...DEFAULT_AVAILABILITY, set: false };
+}
+
+// ─── Parent changes (scoped to the parent's own children) ───
+
+export async function saveAvailability(
+  db: Db,
+  parentId: string,
+  childId: string,
+  input: z.input<typeof AvailabilitySchema>,
+) {
+  const child = await getChild(db, parentId, childId);
+  const v = AvailabilitySchema.parse(input);
+  await db.studyAvailability.upsert({
+    where: { learnerProfileId: child.id },
+    create: { learnerProfileId: child.id, ...v },
+    update: v,
+  });
+}
+
+/** Skip a study day, or undo the skip. Adding an extra day removes a skip, and the other way. */
+export async function setStudyDay(
+  db: Db,
+  parentId: string,
+  childId: string,
+  day: string,
+  change: "skip" | "extra",
+  on: boolean,
+  now = new Date(),
+) {
+  const child = await getChild(db, parentId, childId);
+  const today = todayInSA(now);
+  if (!DayInput.safeParse(day).success || dateToDay(dayToDate(day)) !== day) return false;
+  if (day < today || day > addDays(today, 366)) return false;
+  const key = { learnerProfileId: child.id, day: dayToDate(day) };
+  if (on) {
+    await db.$transaction([
+      db.studyDay.deleteMany({ where: { ...key, change: change === "skip" ? "extra" : "skip" } }),
+      db.studyDay.upsert({
+        where: { learnerProfileId_day_change: { ...key, change } },
+        create: { ...key, change },
+        update: {},
+      }),
+    ]);
+  } else {
+    await db.studyDay.deleteMany({ where: { ...key, change } });
+  }
+  return true;
+}
+
+// ─── The plan ───
+
+/** Worked out for one child, with English names (parent) or the child's language (child). */
+export async function planFor(
+  db: Db,
+  learner: Learner,
+  opts: { allowDraftContent: boolean; forParent: boolean; now?: Date },
+) {
+  const today = todayInSA(opts.now);
+  const options = {
+    ...learnerOptions(learner, opts.allowDraftContent),
+    ...(opts.forParent ? { language: undefined } : {}),
+  };
+  const availability = await availabilityFor(db, learner.id);
+  const events = await db.calendarEvent.findMany({
+    where: {
+      learnerProfileId: learner.id,
+      kind: { in: ["test", "exam"] },
+      date: { gte: dayToDate(today) },
+      topics: { some: {} },
+    },
+    select: {
+      id: true,
+      kind: true,
+      title: true,
+      date: true,
+      subject: { select: { code: true } },
+      topics: { select: { topicId: true } },
+    },
+    orderBy: { date: "asc" },
+    take: 20,
+  });
+  let showsDraft = false;
+  const tests: PlanTest[] = [];
+  const evidence = await evidenceFor(
+    db,
+    learner.id,
+    events.flatMap((e) => e.topics.map((t) => t.topicId)),
+  );
+  for (const e of events) {
+    const topics: PlanTopic[] = [];
+    let subjectName = e.subject?.code ?? "";
+    for (const { topicId } of e.topics) {
+      // Only topics the child can still see (a retired or hidden topic drops out).
+      const topic = await topicForLearner(db, topicId, options);
+      if (!topic) continue;
+      showsDraft ||= topic.showsDraft;
+      subjectName = topic.subject.name;
+      topics.push({
+        id: topicId,
+        title: topic.title,
+        practise: await hasPracticeQuestions(db, learner, topicId, opts.allowDraftContent),
+        ...(evidence.get(topicId) ?? { evidence: "new", lastPractised: null }),
+      });
+    }
+    tests.push({
+      eventId: e.id,
+      title: e.title,
+      kind: e.kind as "test" | "exam",
+      day: dateToDay(e.date),
+      subject: { code: e.subject?.code ?? "", name: subjectName },
+      topics,
+    });
+  }
+  const last = tests.length > 0 ? tests[tests.length - 1].day : today;
+  const [occurrences, changes] = await Promise.all([
+    childCalendar(db, learner.id, today, last),
+    db.studyDay.findMany({
+      where: { learnerProfileId: learner.id, day: { gte: dayToDate(today) } },
+      select: { day: true, change: true },
+    }),
+  ]);
+  const busyDays = new Set(
+    occurrences.filter((o) => REPEAT_KINDS.includes(o.kind)).map((o) => o.day),
+  );
+  const daysWith = (c: string) =>
+    new Set(changes.filter((x) => x.change === c).map((x) => dateToDay(x.day)));
+  const plan = makePlan({
+    today,
+    tests,
+    availability,
+    busyDays,
+    skipped: daysWith("skip"),
+    extra: daysWith("extra"),
+  });
+  return {
+    today,
+    availability,
+    plan,
+    tests,
+    skipped: [...daysWith("skip")].sort(),
+    extra: [...daysWith("extra")].sort(),
+    busyDays,
+    showsDraft,
+    rounds: roundsFor(availability.minutes),
+  };
+}
+
+/** How sure we are about each topic, from the existing cautious progress rules (mastery). */
+async function evidenceFor(db: Db, learnerId: string, topicIds: string[]) {
+  const rows = await db.mastery.findMany({
+    where: { learnerProfileId: learnerId, objective: { topicId: { in: topicIds } } },
+    select: {
+      level: true,
+      needsPractice: true,
+      lastPractisedAt: true,
+      objective: { select: { topicId: true } },
+    },
+  });
+  const out = new Map<string, { evidence: Evidence; lastPractised: string | null }>();
+  for (const id of new Set(topicIds)) {
+    const mine = rows.filter((r) => r.objective.topicId === id && r.level !== "not_started");
+    if (mine.length === 0) continue;
+    const last = mine
+      .map((r) => r.lastPractisedAt)
+      .filter((d): d is Date => d !== null)
+      .sort((a, b) => b.getTime() - a.getTime())[0];
+    out.set(id, {
+      // needsPractice already needs several answers over at least two sessions.
+      evidence: mine.some((r) => r.needsPractice)
+        ? "difficult"
+        : mine.every((r) => r.level === "strong")
+          ? "strong"
+          : "in_progress",
+      lastPractised: last ? todayInSA(last) : null,
+    });
+  }
+  return out;
+}
+
+/** Start of a South African day as a moment in time (South Africa has no summer time). */
+const saDayStart = (day: string) => new Date(`${day}T00:00:00+02:00`);
+
+/** Today's session for a child: what to do, and how much is done. */
+export async function todaysSession(
+  db: Db,
+  learner: Learner,
+  opts: { allowDraftContent: boolean; now?: Date },
+) {
+  const data = await planFor(db, learner, { ...opts, forParent: false });
+  const day = data.plan.find((d) => d.day === data.today);
+  if (!day) return { ...data, session: null };
+  const testTopics = data.tests.find((t) => t.eventId === day.test.eventId)!.topics;
+  // Rounds done today on any topic of this test (the plan may move topics after a session).
+  const roundsDone = await db.practiceSession.count({
+    where: {
+      learnerProfileId: learner.id,
+      kind: "practice",
+      completedAt: { gte: saDayStart(data.today), lt: saDayStart(addDays(data.today, 1)) },
+      topicId: { in: testTopics.map((t) => t.id) },
+    },
+  });
+  const bookOnly = day.kind !== "test_day" && day.topics.every((t) => !t.practise);
+  const bookDone =
+    bookOnly &&
+    (await db.studyDay.count({
+      where: { learnerProfileId: learner.id, day: dayToDate(data.today), change: "done" },
+    })) > 0;
+  const done = day.kind === "test_day" ? false : bookOnly ? bookDone : roundsDone >= data.rounds;
+  return { ...data, session: { ...day, roundsDone, bookOnly, done } satisfies SessionView };
+}
+export type SessionView = PlanDay & { roundsDone: number; bookOnly: boolean; done: boolean };
+
+/** The child taps "I did it" on a day with only school-book revision. Today only. */
+export async function markBookDayDone(
+  db: Db,
+  learner: Learner,
+  opts: { allowDraftContent: boolean; now?: Date },
+) {
+  const { session, today } = await todaysSession(db, learner, opts);
+  if (!session?.bookOnly) return false;
+  await db.studyDay.upsert({
+    where: {
+      learnerProfileId_day_change: {
+        learnerProfileId: learner.id,
+        day: dayToDate(today),
+        change: "done",
+      },
+    },
+    create: { learnerProfileId: learner.id, day: dayToDate(today), change: "done" },
+    update: {},
+  });
+  return true;
+}
+
+/** The parent's view of one child's plan. */
+export async function studyPlanForParent(
+  db: Db,
+  parentId: string,
+  childId: string,
+  opts: { allowDraftContent: boolean; now?: Date },
+) {
+  const child = await getChild(db, parentId, childId);
+  return { child, ...(await planFor(db, child, { ...opts, forParent: true })) };
+}

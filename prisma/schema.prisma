@@ -708,15 +708,17 @@ model LearnerProfile {
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
 
-  guardianLinks    GuardianLink[]
-  consentRecords   ConsentRecord[]
-  practiceSessions PracticeSession[]
-  attempts         Attempt[]
-  mastery          Mastery[]
-  xpEntries        XpLedger[]
-  learnerSessions  LearnerSession[]
-  classTopics      ClassTopic[]
-  calendarEvents   CalendarEvent[]
+  guardianLinks     GuardianLink[]
+  consentRecords    ConsentRecord[]
+  practiceSessions  PracticeSession[]
+  attempts          Attempt[]
+  mastery           Mastery[]
+  xpEntries         XpLedger[]
+  learnerSessions   LearnerSession[]
+  classTopics       ClassTopic[]
+  calendarEvents    CalendarEvent[]
+  studyAvailability StudyAvailability?
+  studyDays         StudyDay[]
 
   @@map("learner_profiles")
   @@schema("app")
@@ -962,6 +964,41 @@ model CalendarEventTopic {
   @@id([eventId, topicId])
   @@index([topicId])
   @@map("calendar_event_topics")
+  @@schema("app")
+}
+
+/// Stage 31c: when a child can usually study, set by a parent. No row = Monday to Thursday,
+/// 20 minutes. The study plan itself is not stored: it is worked out each time.
+model StudyAvailability {
+  learnerProfileId String         @id @db.Uuid
+  learnerProfile   LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  weekdays         Int[] // 1 = Monday ... 7 = Sunday (CHECK)
+  minutes          Int // 10, 15, 20 or 25 (CHECK)
+  busyDaysOff      Boolean        @default(true) // days with sport and other events are not study days
+  updatedAt        DateTime       @updatedAt
+
+  @@map("study_availability")
+  @@schema("app")
+}
+
+enum StudyDayChange {
+  skip // a parent skipped this study day
+  extra // a parent added an extra study day
+  done // the child tapped "I did it" on a day with only school-book revision
+
+  @@schema("app")
+}
+
+/// Stage 31c: changes to the study plan for one day.
+model StudyDay {
+  learnerProfileId String         @db.Uuid
+  learnerProfile   LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  day              DateTime       @db.Date
+  change           StudyDayChange
+  createdAt        DateTime       @default(now())
+
+  @@id([learnerProfileId, day, change])
+  @@map("study_days")
   @@schema("app")
 }
 

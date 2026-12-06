@@ -23,6 +23,7 @@ import {
   updateEvent,
 } from "@/lib/calendar";
 import { deleteChild, exportChildData } from "@/lib/child-data";
+import { saveAvailability, setStudyDay, studyPlanForParent, todaysSession } from "@/lib/study";
 import { giveAccountConsent, withdrawAccountConsent } from "@/lib/consent";
 import {
   childForDevice,
@@ -223,6 +224,43 @@ describe("another family cannot reach the owner's CALENDAR", () => {
     expect(await childCalendar(db, nosy.childId, "2027-03-01", "2027-03-31")).toEqual([]);
     expect(await setDoneByChild(db, nosy.childId, id, true)).toBe(false);
     expect((await events())[0].doneAt).toBeNull();
+  });
+});
+
+describe("another family cannot reach the owner's STUDY PLAN", () => {
+  it("cannot see the plan, change study times or skip days; their child gets no session", async () => {
+    const opts = { allowDraftContent: true, now: new Date("2027-03-01T10:00:00Z") };
+    const topic = await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } });
+    await createEvent(
+      db,
+      owner.parentId,
+      owner.childId,
+      {
+        kind: "test",
+        title: "Test",
+        date: "2027-03-05",
+        subjectCode: "MATH",
+        topicIds: [topic.id],
+      },
+      opts,
+    );
+    await expect(studyPlanForParent(db, nosy.parentId, owner.childId, opts)).rejects.toBeInstanceOf(
+      ChildNotFoundError,
+    );
+    await expect(
+      saveAvailability(db, nosy.parentId, owner.childId, {
+        weekdays: [6],
+        minutes: 10,
+        busyDaysOff: true,
+      }),
+    ).rejects.toBeInstanceOf(ChildNotFoundError);
+    await expect(
+      setStudyDay(db, nosy.parentId, owner.childId, "2027-03-02", "skip", true, opts.now),
+    ).rejects.toBeInstanceOf(ChildNotFoundError);
+    expect(await db.studyAvailability.count()).toBe(0);
+    expect(await db.studyDay.count()).toBe(0);
+    const nosyChild = await getChild(db, nosy.parentId, nosy.childId);
+    expect((await todaysSession(db, nosyChild, opts)).session).toBeNull();
   });
 });
 

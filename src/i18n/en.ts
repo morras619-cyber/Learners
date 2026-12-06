@@ -149,6 +149,20 @@ export const en = {
       other: "Other",
     },
   },
+  /** Today's study session (Stage 31c). */
+  study: {
+    title: "Today's session",
+    none: "No study session today.",
+    forTest: (title: S, when: S) => `For: ${title}, ${when}`,
+    minutes: (n: number) => `About ${n} minutes`,
+    rounds: (done: number, of: number) => `${done} of ${of} practice rounds done`,
+    done: "All done for today. Well done!",
+    review: "Today: go over all the topics.",
+    book: "Revise this from your school book",
+    didIt: "I did it",
+    goodLuck: "Good luck today!",
+    warmUp: "A quick warm-up, if you want:",
+  },
   names: {
     lion: "Lion",
     giraffe: "Giraffe",

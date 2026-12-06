@@ -1,0 +1,178 @@
+/**
+ * The study planner (Stage 31c). A plain function: the same calendar, study times, progress and
+ * parent changes always give the same plan. Nothing here reads the database.
+ *
+ * - A plan exists for each test or exam with at least one topic, from at most 21 days before it
+ *   (PLAN_DAYS) to the day before it.
+ * - Study days: the child's usual study weekdays, minus days with sport or other events (unless
+ *   the parent says those days are fine), minus days the parent skipped, plus extra days the
+ *   parent added. Never on a test's own day.
+ * - Each test's last study day is a review of all its topics (a practice test from Stage 31d).
+ *   On the test's own day only an optional short warm-up.
+ * - When tests are close together they share the days, so every test gets some (no day ever has
+ *   more than one session, so nothing piles up).
+ * - Topics share the remaining days by how sure we are: a topic with a real difficulty (the
+ *   existing cautious rule: several answers over at least two sessions) gets 3 shares, a topic
+ *   not practised yet or still in progress 2, a topic shown as strong 1 (a short refresher).
+ *   Topics practised least recently come first.
+ * - A topic with no practice questions in the app yet is still planned, marked "revise from
+ *   your school book".
+ */
+import { addDays, daysBetween, weekdayOf } from "./calendar";
+
+export const PLAN_DAYS = 21;
+export const DEFAULT_AVAILABILITY = { weekdays: [1, 2, 3, 4], minutes: 20, busyDaysOff: true };
+export const SESSION_MINUTES = [10, 15, 20, 25] as const;
+
+export type Evidence = "difficult" | "new" | "in_progress" | "strong";
+const SHARES: Record<Evidence, number> = { difficult: 3, new: 2, in_progress: 2, strong: 1 };
+const ORDER: Record<Evidence, number> = { difficult: 0, new: 1, in_progress: 2, strong: 3 };
+
+export type PlanTopic = {
+  id: string;
+  title: string;
+  /** False: no practice questions yet, so "revise from your school book". */
+  practise: boolean;
+  evidence: Evidence;
+  /** "YYYY-MM-DD" of the last practice, if any. */
+  lastPractised: string | null;
+};
+export type PlanTest = {
+  eventId: string;
+  title: string;
+  kind: "test" | "exam";
+  day: string;
+  subject: { code: string; name: string };
+  topics: PlanTopic[];
+};
+export type Availability = { weekdays: number[]; minutes: number; busyDaysOff: boolean };
+export type PlanInput = {
+  today: string;
+  tests: PlanTest[];
+  availability: Availability;
+  /** Days with sport, school events or "other" on the calendar. */
+  busyDays: Set<string>;
+  skipped: Set<string>;
+  extra: Set<string>;
+};
+export type PlanDay = {
+  day: string;
+  test: Omit<PlanTest, "topics">;
+  /** study: one or two topics; review: all the test's topics; test_day: optional warm-up. */
+  kind: "study" | "review" | "test_day";
+  topics: PlanTopic[];
+};
+
+/** Practice rounds (10 questions, about 10 minutes each) in a session of this length. */
+export const roundsFor = (minutes: number) => Math.max(1, Math.floor(minutes / 10));
+
+const byNeed = (a: PlanTopic, b: PlanTopic) =>
+  ORDER[a.evidence] - ORDER[b.evidence] ||
+  (a.lastPractised ?? "").localeCompare(b.lastPractised ?? "") ||
+  a.title.localeCompare(b.title);
+
+export function makePlan(input: PlanInput): PlanDay[] {
+  const { today, availability } = input;
+  const tests = input.tests
+    .filter((t) => t.topics.length > 0 && t.day >= today)
+    .sort((a, b) => a.day.localeCompare(b.day) || a.eventId.localeCompare(b.eventId));
+  if (tests.length === 0) return [];
+  const testDays = new Set(tests.map((t) => t.day));
+  const windowOf = (t: PlanTest) => {
+    const start = addDays(t.day, -PLAN_DAYS);
+    return { from: start > today ? start : today, to: addDays(t.day, -1) };
+  };
+
+  // Every day that can hold a session.
+  const last = tests[tests.length - 1].day;
+  const free: string[] = [];
+  for (let d = today; d < last; d = addDays(d, 1)) {
+    if (testDays.has(d) || input.skipped.has(d)) continue;
+    const usual =
+      availability.weekdays.includes(weekdayOf(d)) &&
+      !(availability.busyDaysOff && input.busyDays.has(d));
+    if (usual || input.extra.has(d)) free.push(d);
+  }
+
+  const owner = new Map<string, { test: PlanTest; review: boolean }>();
+  const inWindow = (t: PlanTest, d: string) => {
+    const w = windowOf(t);
+    return d >= w.from && d <= w.to;
+  };
+  // 1. Each test's last free day is its review day (earliest test first).
+  for (const t of tests) {
+    const d = [...free].reverse().find((x) => inWindow(t, x) && !owner.has(x));
+    if (d) owner.set(d, { test: t, review: true });
+  }
+  // 2. The other days go to the test with the fewest days so far for its topics.
+  const given = new Map<string, number>(tests.map((t) => [t.eventId, 0]));
+  const need = (t: PlanTest) => t.topics.reduce((s, x) => s + SHARES[x.evidence], 0);
+  for (const d of free) {
+    if (owner.has(d)) continue;
+    const candidates = tests.filter((t) => inWindow(t, d));
+    if (candidates.length === 0) continue;
+    const t = candidates.reduce((best, c) =>
+      given.get(c.eventId)! / need(c) < given.get(best.eventId)! / need(best) ? c : best,
+    );
+    given.set(t.eventId, given.get(t.eventId)! + 1);
+    owner.set(d, { test: t, review: false });
+  }
+
+  // 3. Topics for each test's study days.
+  const plan: PlanDay[] = [];
+  for (const t of tests) {
+    const { topics, ...test } = t;
+    const sorted = [...topics].sort(byNeed);
+    const days = free.filter((d) => owner.get(d)?.test === t && !owner.get(d)!.review);
+    const sessions = shareTopics(sorted, days.length);
+    days.forEach((day, i) => plan.push({ day, test, kind: "study", topics: sessions[i] }));
+    const review = free.find((d) => owner.get(d)?.test === t && owner.get(d)!.review);
+    if (review) plan.push({ day: review, test, kind: "review", topics: sorted });
+    // Test day: a light warm-up on the topic the child knows best (optional).
+    const warmUp = [...sorted].reverse().find((x) => x.practise);
+    plan.push({ day: t.day, test, kind: "test_day", topics: warmUp ? [warmUp] : [] });
+  }
+  return plan.sort((a, b) => a.day.localeCompare(b.day) || a.test.day.localeCompare(b.test.day));
+}
+
+/**
+ * Share topics (most needed first) over `days` sessions. Enough days: each topic gets sessions in
+ * proportion to its shares (at least one), spread out so a topic is not repeated on the next day
+ * when another can go there. Too few days: two topics a session, the rest left for the review.
+ */
+export function shareTopics(topics: PlanTopic[], days: number): PlanTopic[][] {
+  if (days <= 0 || topics.length === 0) return [];
+  if (days < topics.length) {
+    const out: PlanTopic[][] = [];
+    for (let i = 0; i < days; i++) out.push(topics.slice(i * 2, i * 2 + 2).filter(Boolean));
+    return out.filter((s) => s.length > 0);
+  }
+  // At least one session each; the rest go where the share is furthest ahead of the count.
+  const total = topics.reduce((s, t) => s + SHARES[t.evidence], 0);
+  const target = topics.map((t) => (SHARES[t.evidence] / total) * days);
+  const counts = topics.map(() => 1);
+  for (let left = days - topics.length; left > 0; left--) {
+    let best = 0;
+    for (let i = 1; i < topics.length; i++) {
+      if (target[i] - counts[i] > target[best] - counts[best]) best = i;
+    }
+    counts[best]++;
+  }
+  // Spread out: never the same topic two days running if another is left; the topic with the
+  // most sessions still to place goes first (ties: the most needed).
+  const out: PlanTopic[][] = [];
+  let previous = -1;
+  for (let d = 0; d < days; d++) {
+    const open = counts.map((c, i) => i).filter((i) => counts[i] > 0);
+    const choices = open.filter((i) => i !== previous);
+    const pool = choices.length > 0 ? choices : open;
+    const pick = pool.reduce((a, b) => (counts[b] > counts[a] ? b : a));
+    counts[pick]--;
+    previous = pick;
+    out.push([topics[pick]]);
+  }
+  return out;
+}
+
+/** How many days until the test, for the parent's list. */
+export const daysUntil = (today: string, day: string) => daysBetween(today, day);
