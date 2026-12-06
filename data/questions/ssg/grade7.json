@@ -1,0 +1,2517 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "SSG",
+  "grade": 7,
+  "note": "Grade 7 Social Sciences (Geography), Terms 1-4: 3 or more questions per objective (Stage 29d). Written by Claude from the objectives' own words; Afrikaans uses the KABV Sosiale Wetenskappe terms. Draft, not teacher-reviewed.",
+  "mixUps": {
+    "BIRTH_DEATH_MIXED": {
+      "en": "Mixes up birth rate, death rate and population growth.",
+      "af": "Verwar geboortesyfer, sterftesyfer en bevolkingsgroei."
+    },
+    "CAUSE_EFFECT_MIXED": {
+      "en": "Mixes up a cause of a disaster and an effect of it.",
+      "af": "Verwar 'n oorsaak van 'n ramp met 'n gevolg daarvan."
+    },
+    "COMPASS_MIXED": {
+      "en": "Mixes up the compass directions.",
+      "af": "Verwar die kompasrigtings."
+    },
+    "DIRECT_INDIRECT_MIXED": {
+      "en": "Mixes up a direct route (straight line) and an indirect route (along the roads).",
+      "af": "Verwar 'n direkte roete (reguit lyn) en 'n indirekte roete (langs die paaie)."
+    },
+    "DISEASE_SPREAD_MIXED": {
+      "en": "Mixes up how different illnesses spread (water, mosquitoes, air, body fluids).",
+      "af": "Verwar hoe verskillende siektes versprei (water, muskiete, lug, liggaamsvloeistowwe)."
+    },
+    "EARTH_LAYER_MIXED": {
+      "en": "Mixes up the crust, mantle and core.",
+      "af": "Verwar die kors, mantel en kern."
+    },
+    "GRID_INDEX_MIXED": {
+      "en": "Reads a street-guide index or grid reference the wrong way round.",
+      "af": "Lees 'n straatgids se indeks of ruitverwysing andersom."
+    },
+    "RENEWABLE_MIXED": {
+      "en": "Mixes up renewable and non-renewable resources, or use and abuse of a resource.",
+      "af": "Verwar hernieubare en nie-hernieubare hulpbronne, of gebruik en misbruik van 'n hulpbron."
+    },
+    "SCALE_MATHS_SLIP": {
+      "en": "Measures correctly but does not use the scale, or multiplies when dividing is needed.",
+      "af": "Meet reg maar gebruik nie die skaal nie, of vermenigvuldig waar gedeel moet word."
+    },
+    "WATER_USER_MIXED": {
+      "en": "Thinks households use most of South Africa's water (farming uses the most).",
+      "af": "Dink huishoudings gebruik die meeste van Suid-Afrika se water (landbou gebruik die meeste)."
+    }
+  },
+  "questions": [
+    {
+      "id": "SSG-G7-T1-01-02-Q1",
+      "objective": "SSG-G7-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A news report mentions a city at 1° S, 37° E. In which part of the world is it?",
+        "options": {
+          "a": "East Africa, just south of the equator",
+          "b": "Northern Europe",
+          "c": "South America",
+          "d": "Antarctica"
+        },
+        "hint": "1° S is very close to the equator; 37° E is east of Greenwich.",
+        "why": "1° S, 37° E is just south of the equator in East Africa. Nairobi is near there."
+      },
+      "af": {
+        "prompt": "'n Nuusberig noem 'n stad by 1° S, 37° O. In watter deel van die wêreld is dit?",
+        "options": {
+          "a": "Oos-Afrika, net suid van die ewenaar",
+          "b": "Noord-Europa",
+          "c": "Suid-Amerika",
+          "d": "Antarktika"
+        },
+        "hint": "1° S is baie naby die ewenaar; 37° O is oos van Greenwich.",
+        "why": "1° S, 37° O is net suid van die ewenaar in Oos-Afrika. Nairobi is daar naby."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "COMPASS_MIXED",
+        "c": "COMPASS_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T1-01-02-Q2",
+      "objective": "SSG-G7-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "On your sketch map, the school is to the right of your house and north is at the top. In which direction is the school from your house?",
+        "options": {
+          "a": "east",
+          "b": "west",
+          "c": "north",
+          "d": "south"
+        },
+        "hint": "If north is up, east is to the right.",
+        "why": "With north at the top, the right-hand side of the map is east."
+      },
+      "af": {
+        "prompt": "Op jou sketskaart is die skool regs van jou huis en noord is bo. In watter rigting is die skool vanaf jou huis?",
+        "options": {
+          "a": "oos",
+          "b": "wes",
+          "c": "noord",
+          "d": "suid"
+        },
+        "hint": "As noord bo is, is oos regs.",
+        "why": "Met noord bo is die regterkant van die kaart oos."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "COMPASS_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T1-01-02-Q3",
+      "objective": "SSG-G7-T1-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "A sketch map needs an arrow showing north so that readers can work out directions.",
+        "hint": "How else would you know which way is north?",
+        "why": "True: a north arrow lets anyone reading the map find the compass directions."
+      },
+      "af": {
+        "prompt": "'n Sketskaart het 'n pyl nodig wat noord wys sodat lesers rigtings kan uitwerk.",
+        "hint": "Hoe anders sal jy weet watter kant noord is?",
+        "why": "Waar: 'n noordpyl laat enigiemand wat die kaart lees die kompasrigtings vind."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G7-T1-01-03-Q1",
+      "objective": "SSG-G7-T1-01-03",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps for finding a street in a street guide in order.",
+        "options": {
+          "a": "Find the grid square and the street",
+          "b": "Look up the street name in the index",
+          "c": "Note the page number and grid reference",
+          "d": "Turn to that page"
+        },
+        "hint": "Start with the alphabetical list.",
+        "why": "Use the index to get the page and grid reference, turn to the page, then find the square."
+      },
+      "af": {
+        "prompt": "Rangskik die stappe om 'n straat in 'n straatgids te vind in volgorde.",
+        "options": {
+          "a": "Vind die ruitblok en die straat",
+          "b": "Soek die straatnaam in die indeks op",
+          "c": "Neem die bladsynommer en ruitverwysing",
+          "d": "Blaai na daardie bladsy"
+        },
+        "hint": "Begin met die alfabetiese lys.",
+        "why": "Gebruik die indeks om die bladsy en ruitverwysing te kry, blaai na die bladsy, en vind dan die blok."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSG-G7-T1-01-03-Q2",
+      "objective": "SSG-G7-T1-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The index says 'Church Street ... page 24, D5'. What does D5 tell you?",
+        "options": {
+          "a": "the grid square where the street is on that page",
+          "b": "the house number",
+          "c": "the distance in km",
+          "d": "the speed limit"
+        },
+        "hint": "It is a letter and a number.",
+        "why": "D5 is a grid reference: column D, row 5 on page 24."
+      },
+      "af": {
+        "prompt": "Die indeks sê 'Kerkstraat ... bladsy 24, D5'. Wat sê D5 vir jou?",
+        "options": {
+          "a": "die ruitblok waar die straat op daardie bladsy is",
+          "b": "die huisnommer",
+          "c": "die afstand in km",
+          "d": "die spoedgrens"
+        },
+        "hint": "Dit is 'n letter en 'n syfer.",
+        "why": "D5 is 'n ruitverwysing: kolom D, ry 5 op bladsy 24."
+      },
+      "answer": "a",
+      "mixUps": {
+        "d": "GRID_INDEX_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T1-01-03-Q3",
+      "objective": "SSG-G7-T1-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "An online map on a phone can show your position and a route between two places.",
+        "hint": "Think of map apps.",
+        "why": "True: online maps use your phone's location to show where you are and suggest routes."
+      },
+      "af": {
+        "prompt": "'n Aanlyn kaart op 'n foon kan jou posisie en 'n roete tussen twee plekke wys.",
+        "hint": "Dink aan kaarttoepassings.",
+        "why": "Waar: aanlyn kaarte gebruik jou foon se ligging om te wys waar jy is en roetes voor te stel."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G7-T1-01-04-Q1",
+      "objective": "SSG-G7-T1-01-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the things that make spoken directions clear.",
+        "options": {
+          "a": "landmarks to look out for",
+          "b": "street names",
+          "c": "estimated distances, like 'about 200 m'",
+          "d": "the colour of your shoes"
+        },
+        "hint": "What would help a visitor?",
+        "why": "Landmarks, street names and distances make a route clear."
+      },
+      "af": {
+        "prompt": "Kies AL die dinge wat mondelinge aanwysings duidelik maak.",
+        "options": {
+          "a": "bakens om na uit te kyk",
+          "b": "straatname",
+          "c": "geskatte afstande, soos 'omtrent 200 m'",
+          "d": "die kleur van jou skoene"
+        },
+        "hint": "Wat sal 'n besoeker help?",
+        "why": "Bakens, straatname en afstande maak 'n roete duidelik."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G7-T1-01-04-Q2",
+      "objective": "SSG-G7-T1-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "You walk at about 100 m a minute. The shop is a 5-minute walk away. About how far is it?",
+        "options": {
+          "a": "500 m",
+          "b": "5 m",
+          "c": "5 km",
+          "d": "50 km"
+        },
+        "hint": "5 × 100 m",
+        "why": "5 minutes × 100 m = about 500 m."
+      },
+      "af": {
+        "prompt": "Jy loop omtrent 100 m per minuut. Die winkel is 5 minute se stap weg. Omtrent hoe ver is dit?",
+        "options": {
+          "a": "500 m",
+          "b": "5 m",
+          "c": "5 km",
+          "d": "50 km"
+        },
+        "hint": "5 × 100 m",
+        "why": "5 minute × 100 m = omtrent 500 m."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SCALE_MATHS_SLIP",
+        "c": "SCALE_MATHS_SLIP"
+      }
+    },
+    {
+      "id": "SSG-G7-T1-01-04-Q3",
+      "objective": "SSG-G7-T1-01-04",
+      "format": "order",
+      "en": {
+        "prompt": "Put these route directions in order, from home to the library.",
+        "options": {
+          "a": "The library is opposite the post office",
+          "b": "Leave home and turn left into Oak Road",
+          "c": "Walk about 300 m to the four-way stop",
+          "d": "Turn right at the stop"
+        },
+        "hint": "Start at home, end at the library.",
+        "why": "Good directions go step by step with turns, distances and a landmark at the end."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie roete-aanwysings in volgorde, van die huis tot by die biblioteek.",
+        "options": {
+          "a": "Die biblioteek is oorkant die poskantoor",
+          "b": "Verlaat die huis en draai links in Eikweg",
+          "c": "Stap omtrent 300 m na die vierrigtingstop",
+          "d": "Draai regs by die stop"
+        },
+        "hint": "Begin by die huis, eindig by die biblioteek.",
+        "why": "Goeie aanwysings gaan stap vir stap met draaie, afstande en 'n baken aan die einde."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSG-G7-T1-01-06-Q1",
+      "objective": "SSG-G7-T1-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which map has the LARGEST scale?",
+        "options": {
+          "a": "a plan of your school grounds",
+          "b": "a map of Gauteng",
+          "c": "a map of Africa",
+          "d": "a map of the world"
+        },
+        "hint": "Large scale = small area, much detail.",
+        "why": "A plan of the school shows the smallest area in the most detail, so it has the largest scale."
+      },
+      "af": {
+        "prompt": "Watter kaart het die GROOTSTE skaal?",
+        "options": {
+          "a": "'n plan van jou skoolterrein",
+          "b": "'n kaart van Gauteng",
+          "c": "'n kaart van Afrika",
+          "d": "'n kaart van die wêreld"
+        },
+        "hint": "Grootskaal = klein gebied, baie besonderhede.",
+        "why": "'n Plan van die skool wys die kleinste gebied in die meeste besonderhede, dus het dit die grootste skaal."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G7-T1-01-06-Q2",
+      "objective": "SSG-G7-T1-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A word scale says '1 cm represents 2 km'. Which line scale shows the same thing?",
+        "options": {
+          "a": "a line where every 1 cm is marked 2 km, 4 km, 6 km ...",
+          "b": "a line where every 1 cm is marked 1 km, 2 km, 3 km ...",
+          "c": "a line where every 2 cm is marked 1 km",
+          "d": "a line with no numbers"
+        },
+        "hint": "Each centimetre must stand for 2 km.",
+        "why": "The line scale must show 2 km for every centimetre."
+      },
+      "af": {
+        "prompt": "'n Woordskaal sê '1 cm verteenwoordig 2 km'. Watter lynskaal wys dieselfde?",
+        "options": {
+          "a": "'n lyn waar elke 1 cm gemerk is 2 km, 4 km, 6 km ...",
+          "b": "'n lyn waar elke 1 cm gemerk is 1 km, 2 km, 3 km ...",
+          "c": "'n lyn waar elke 2 cm gemerk is 1 km",
+          "d": "'n lyn sonder getalle"
+        },
+        "hint": "Elke sentimeter moet vir 2 km staan.",
+        "why": "Die lynskaal moet 2 km vir elke sentimeter wys."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SCALE_MATHS_SLIP",
+        "c": "SCALE_MATHS_SLIP"
+      }
+    },
+    {
+      "id": "SSG-G7-T1-01-06-Q3",
+      "objective": "SSG-G7-T1-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "If you enlarge a map on a photocopier, a line scale stays correct but a word scale does not.",
+        "hint": "The line scale grows with the map.",
+        "why": "True: the line is enlarged together with the map, but '1 cm represents 2 km' stays the same and becomes untrue."
+      },
+      "af": {
+        "prompt": "As jy 'n kaart op 'n fotostaatmasjien vergroot, bly 'n lynskaal korrek maar 'n woordskaal nie.",
+        "hint": "Die lynskaal groei saam met die kaart.",
+        "why": "Waar: die lyn word saam met die kaart vergroot, maar '1 cm verteenwoordig 2 km' bly dieselfde en word onwaar."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G7-T1-01-07-Q1",
+      "objective": "SSG-G7-T1-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "On a map, 1 cm represents 25 km. Two towns are 6 cm apart in a straight line. What is the direct distance?",
+        "options": {
+          "a": "150 km",
+          "b": "31 km",
+          "c": "6 km",
+          "d": "250 km"
+        },
+        "hint": "6 × 25",
+        "why": "6 cm × 25 km = 150 km."
+      },
+      "af": {
+        "prompt": "Op 'n kaart verteenwoordig 1 cm 25 km. Twee dorpe is 6 cm uitmekaar in 'n reguit lyn. Wat is die direkte afstand?",
+        "options": {
+          "a": "150 km",
+          "b": "31 km",
+          "c": "6 km",
+          "d": "250 km"
+        },
+        "hint": "6 × 25",
+        "why": "6 cm × 25 km = 150 km."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SCALE_MATHS_SLIP",
+        "c": "SCALE_MATHS_SLIP"
+      }
+    },
+    {
+      "id": "SSG-G7-T1-01-07-Q2",
+      "objective": "SSG-G7-T1-01-07",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps for estimating and then checking a distance in order.",
+        "options": {
+          "a": "Compare your estimate with the measurement",
+          "b": "Look at the scale",
+          "c": "Estimate the distance by eye",
+          "d": "Measure accurately with a ruler"
+        },
+        "hint": "Estimate before you measure.",
+        "why": "Use the scale to estimate, then measure accurately and compare."
+      },
+      "af": {
+        "prompt": "Rangskik die stappe om 'n afstand te skat en dan na te gaan in volgorde.",
+        "options": {
+          "a": "Vergelyk jou skatting met die meting",
+          "b": "Kyk na die skaal",
+          "c": "Skat die afstand met die oog",
+          "d": "Meet akkuraat met 'n liniaal"
+        },
+        "hint": "Skat voordat jy meet.",
+        "why": "Gebruik die skaal om te skat, meet dan akkuraat en vergelyk."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSG-G7-T1-01-07-Q3",
+      "objective": "SSG-G7-T1-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "You estimate a distance as about 300 km. You measure and calculate 280 km. What does this tell you?",
+        "options": {
+          "a": "Your estimate was close",
+          "b": "You must use 300 km",
+          "c": "The map is broken",
+          "d": "Measuring is not needed"
+        },
+        "hint": "280 and 300 are near each other.",
+        "why": "The measured distance (280 km) is close to the estimate, so the estimate was good. Use the measured value."
+      },
+      "af": {
+        "prompt": "Jy skat 'n afstand as omtrent 300 km. Jy meet en bereken 280 km. Wat sê dit vir jou?",
+        "options": {
+          "a": "Jou skatting was naby",
+          "b": "Jy moet 300 km gebruik",
+          "c": "Die kaart is stukkend",
+          "d": "Meting is nie nodig nie"
+        },
+        "hint": "280 en 300 is naby aan mekaar.",
+        "why": "Die gemete afstand (280 km) is naby die skatting, dus was die skatting goed. Gebruik die gemete waarde."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G7-T1-01-08-Q1",
+      "objective": "SSG-G7-T1-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A road between two towns has three straight parts: 2 cm, 3 cm and 1 cm on the map. The scale is 1 cm : 10 km. How long is the road?",
+        "options": {
+          "a": "60 km",
+          "b": "6 km",
+          "c": "30 km",
+          "d": "16 km"
+        },
+        "hint": "Add the parts, then use the scale.",
+        "why": "2 + 3 + 1 = 6 cm; 6 × 10 km = 60 km."
+      },
+      "af": {
+        "prompt": "'n Pad tussen twee dorpe het drie reguit dele: 2 cm, 3 cm en 1 cm op die kaart. Die skaal is 1 cm : 10 km. Hoe lank is die pad?",
+        "options": {
+          "a": "60 km",
+          "b": "6 km",
+          "c": "30 km",
+          "d": "16 km"
+        },
+        "hint": "Tel die dele bymekaar, gebruik dan die skaal.",
+        "why": "2 + 3 + 1 = 6 cm; 6 × 10 km = 60 km."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SCALE_MATHS_SLIP",
+        "c": "SCALE_MATHS_SLIP"
+      }
+    },
+    {
+      "id": "SSG-G7-T1-01-08-Q2",
+      "objective": "SSG-G7-T1-01-08",
+      "format": "true_false",
+      "en": {
+        "prompt": "The indirect (road) distance between two places is usually longer than the direct distance.",
+        "hint": "Roads bend and turn.",
+        "why": "True: roads follow bends and go around obstacles, so they are longer than a straight line."
+      },
+      "af": {
+        "prompt": "Die indirekte (pad-) afstand tussen twee plekke is gewoonlik langer as die direkte afstand.",
+        "hint": "Paaie buig en draai.",
+        "why": "Waar: paaie volg draaie en gaan om hindernisse, dus is hulle langer as 'n reguit lyn."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "DIRECT_INDIRECT_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T1-01-08-Q3",
+      "objective": "SSG-G7-T1-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which distance would a taxi driver care most about?",
+        "options": {
+          "a": "the indirect distance along the roads",
+          "b": "the direct distance in a straight line",
+          "c": "the distance to the moon",
+          "d": "the height of the town"
+        },
+        "hint": "Taxis drive on roads.",
+        "why": "Taxis must follow the roads, so the indirect distance matters for time and fuel."
+      },
+      "af": {
+        "prompt": "Watter afstand is vir 'n taxibestuurder die belangrikste?",
+        "options": {
+          "a": "die indirekte afstand langs die paaie",
+          "b": "die direkte afstand in 'n reguit lyn",
+          "c": "die afstand na die maan",
+          "d": "die hoogte van die dorp"
+        },
+        "hint": "Taxi's ry op paaie.",
+        "why": "Taxi's moet die paaie volg, dus is die indirekte afstand belangrik vir tyd en brandstof."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DIRECT_INDIRECT_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T1-01-09-Q1",
+      "objective": "SSG-G7-T1-01-09",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps for measuring a winding road with string in order.",
+        "options": {
+          "a": "Read the real distance from the scale",
+          "b": "Lay the string along the road on the map",
+          "c": "Mark the string at the end point",
+          "d": "Straighten the string along the line scale"
+        },
+        "hint": "The string follows the bends.",
+        "why": "The string follows every bend; then you straighten it on the line scale and read the distance."
+      },
+      "af": {
+        "prompt": "Rangskik die stappe om 'n kronkelpad met 'n tou te meet in volgorde.",
+        "options": {
+          "a": "Lees die werklike afstand van die skaal af",
+          "b": "Lê die tou langs die pad op die kaart",
+          "c": "Merk die tou by die eindpunt",
+          "d": "Trek die tou reguit langs die lynskaal"
+        },
+        "hint": "Die tou volg die draaie.",
+        "why": "Die tou volg elke draai; dan trek jy dit reguit op die lynskaal en lees die afstand af."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSG-G7-T1-01-09-Q2",
+      "objective": "SSG-G7-T1-01-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why do we use string to measure a winding road on a map?",
+        "options": {
+          "a": "String can follow the bends; a ruler cannot",
+          "b": "String is more colourful",
+          "c": "String measures the direct distance",
+          "d": "Rulers are not allowed"
+        },
+        "hint": "A ruler is straight.",
+        "why": "The string bends with the road, so it measures the real path."
+      },
+      "af": {
+        "prompt": "Waarom gebruik ons 'n tou om 'n kronkelpad op 'n kaart te meet?",
+        "options": {
+          "a": "'n Tou kan die draaie volg; 'n liniaal kan nie",
+          "b": "'n Tou is kleurryker",
+          "c": "'n Tou meet die direkte afstand",
+          "d": "Liniale word nie toegelaat nie"
+        },
+        "hint": "'n Liniaal is reguit.",
+        "why": "Die tou buig saam met die pad, dus meet dit die werklike pad."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "DIRECT_INDIRECT_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T1-01-09-Q3",
+      "objective": "SSG-G7-T1-01-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Your string measures 8 cm along a road. The line scale shows 1 cm = 500 m. How long is the road?",
+        "options": {
+          "a": "4 km",
+          "b": "8 km",
+          "c": "508 m",
+          "d": "40 km"
+        },
+        "hint": "8 × 500 m, then change to km.",
+        "why": "8 × 500 m = 4 000 m = 4 km."
+      },
+      "af": {
+        "prompt": "Jou tou meet 8 cm langs 'n pad. Die lynskaal wys 1 cm = 500 m. Hoe lank is die pad?",
+        "options": {
+          "a": "4 km",
+          "b": "8 km",
+          "c": "508 m",
+          "d": "40 km"
+        },
+        "hint": "8 × 500 m, verander dan na km.",
+        "why": "8 × 500 m = 4 000 m = 4 km."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SCALE_MATHS_SLIP",
+        "c": "SCALE_MATHS_SLIP",
+        "d": "SCALE_MATHS_SLIP"
+      }
+    },
+    {
+      "id": "SSG-G7-T2-01-01-Q1",
+      "objective": "SSG-G7-T2-01-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put the layers of the Earth in order from the outside to the centre.",
+        "options": {
+          "a": "inner core",
+          "b": "crust",
+          "c": "mantle",
+          "d": "outer core"
+        },
+        "hint": "We live on the outside layer.",
+        "why": "From the outside: the thin crust, the thick mantle, the liquid outer core, and the solid inner core."
+      },
+      "af": {
+        "prompt": "Rangskik die lae van die aarde van buite na die middel.",
+        "options": {
+          "a": "binnekern",
+          "b": "kors",
+          "c": "mantel",
+          "d": "buitekern"
+        },
+        "hint": "Ons woon op die buitenste laag.",
+        "why": "Van buite: die dun kors, die dik mantel, die vloeibare buitekern, en die soliede binnekern."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSG-G7-T2-01-01-Q2",
+      "objective": "SSG-G7-T2-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What are tectonic plates?",
+        "options": {
+          "a": "huge pieces of the Earth's crust that slowly move",
+          "b": "plates used for eating",
+          "c": "layers of the core",
+          "d": "clouds that cause rain"
+        },
+        "hint": "The crust is broken into pieces.",
+        "why": "The crust is broken into giant plates that move a few centimetres a year on the mantle."
+      },
+      "af": {
+        "prompt": "Wat is tektoniese plate?",
+        "options": {
+          "a": "groot stukke van die aarde se kors wat stadig beweeg",
+          "b": "borde om van te eet",
+          "c": "lae van die kern",
+          "d": "wolke wat reën veroorsaak"
+        },
+        "hint": "Die kors is in stukke gebreek.",
+        "why": "Die kors is in reuse plate gebreek wat 'n paar sentimeter per jaar op die mantel beweeg."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "EARTH_LAYER_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T2-01-01-Q3",
+      "objective": "SSG-G7-T2-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "The crust is the thinnest layer of the Earth.",
+        "hint": "Compare it to the skin of an apple.",
+        "why": "True: the crust is very thin compared with the mantle and core, like the skin of an apple."
+      },
+      "af": {
+        "prompt": "Die kors is die dunste laag van die aarde.",
+        "hint": "Vergelyk dit met die skil van 'n appel.",
+        "why": "Waar: die kors is baie dun vergeleke met die mantel en kern, soos die skil van 'n appel."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "EARTH_LAYER_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T2-01-02-Q1",
+      "objective": "SSG-G7-T2-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where are most of the world's volcanoes?",
+        "options": {
+          "a": "along the edges of tectonic plates",
+          "b": "in the middle of every desert",
+          "c": "only at the North Pole",
+          "d": "spread evenly everywhere"
+        },
+        "hint": "Think of the Ring of Fire.",
+        "why": "Most volcanoes are at plate boundaries, for example the Ring of Fire around the Pacific Ocean."
+      },
+      "af": {
+        "prompt": "Waar is die meeste van die wêreld se vulkane?",
+        "options": {
+          "a": "langs die rande van tektoniese plate",
+          "b": "in die middel van elke woestyn",
+          "c": "net by die Noordpool",
+          "d": "eweredig oral versprei"
+        },
+        "hint": "Dink aan die Ring van Vuur.",
+        "why": "Die meeste vulkane is by plaatgrense, byvoorbeeld die Ring van Vuur om die Stille Oseaan."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G7-T2-01-02-Q2",
+      "objective": "SSG-G7-T2-01-02",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps of a volcanic eruption in order.",
+        "options": {
+          "a": "Lava, ash and gas burst out",
+          "b": "Rock melts deep underground into magma",
+          "c": "Magma rises and collects under the volcano",
+          "d": "Pressure builds up"
+        },
+        "hint": "Melting comes first.",
+        "why": "Magma forms, rises, builds pressure and finally erupts as lava, ash and gas."
+      },
+      "af": {
+        "prompt": "Rangskik die stappe van 'n vulkaniese uitbarsting in volgorde.",
+        "options": {
+          "a": "Lawa, as en gas bars uit",
+          "b": "Rots smelt diep ondergronds tot magma",
+          "c": "Magma styg en versamel onder die vulkaan",
+          "d": "Druk bou op"
+        },
+        "hint": "Smelt kom eerste.",
+        "why": "Magma vorm, styg, bou druk op en bars uiteindelik uit as lawa, as en gas."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSG-G7-T2-01-02-Q3",
+      "objective": "SSG-G7-T2-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each volcano word to its meaning.",
+        "options": {
+          "a": "magma",
+          "b": "lava",
+          "c": "crater"
+        },
+        "targets": {
+          "1": "the opening at the top of a volcano",
+          "2": "melted rock under the ground",
+          "3": "melted rock on the surface"
+        },
+        "hint": "Under or above the ground?",
+        "why": "Magma is underground, lava has reached the surface, and the crater is the top opening."
+      },
+      "af": {
+        "prompt": "Pas elke vulkaanwoord by sy betekenis.",
+        "options": {
+          "a": "magma",
+          "b": "lawa",
+          "c": "krater"
+        },
+        "targets": {
+          "1": "die opening bo-op 'n vulkaan",
+          "2": "gesmelte rots onder die grond",
+          "3": "gesmelte rots op die oppervlak"
+        },
+        "hint": "Onder of bo die grond?",
+        "why": "Magma is ondergronds, lawa het die oppervlak bereik, en die krater is die opening bo."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G7-T2-01-03-Q1",
+      "objective": "SSG-G7-T2-01-03",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "What causes most earthquakes?",
+        "options": {
+          "a": "Tectonic plates suddenly slip past or push against each other",
+          "b": "Heavy rain",
+          "c": "Strong winds"
+        },
+        "hint": "Link it to plate movement.",
+        "why": "When stress builds up where plates meet and the rock suddenly slips, the ground shakes."
+      },
+      "af": {
+        "prompt": "Wat veroorsaak die meeste aardbewings?",
+        "options": {
+          "a": "Tektoniese plate gly skielik by mekaar verby of druk teen mekaar",
+          "b": "Swaar reën",
+          "c": "Sterk winde"
+        },
+        "hint": "Koppel dit aan plaatbeweging.",
+        "why": "Wanneer spanning opbou waar plate ontmoet en die rots skielik gly, skud die grond."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CAUSE_EFFECT_MIXED",
+        "c": "CAUSE_EFFECT_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T2-01-03-Q2",
+      "objective": "SSG-G7-T2-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Earthquakes and volcanoes are often found in the same areas of the world.",
+        "hint": "Both happen at plate edges.",
+        "why": "True: both are common along plate boundaries, such as around the Pacific."
+      },
+      "af": {
+        "prompt": "Aardbewings en vulkane word dikwels in dieselfde gebiede van die wêreld gevind.",
+        "hint": "Albei gebeur by plaatrande.",
+        "why": "Waar: albei kom algemeen langs plaatgrense voor, soos om die Stille Oseaan."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G7-T2-01-03-Q3",
+      "objective": "SSG-G7-T2-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why does South Africa have few strong earthquakes?",
+        "options": {
+          "a": "It lies in the middle of a plate, far from plate edges",
+          "b": "It has too much rain",
+          "c": "It has no mountains",
+          "d": "It is in the southern hemisphere"
+        },
+        "hint": "Where do most earthquakes happen?",
+        "why": "South Africa is far from plate boundaries, so strong earthquakes are rare. Small tremors can happen, for example near deep mines."
+      },
+      "af": {
+        "prompt": "Waarom het Suid-Afrika min sterk aardbewings?",
+        "options": {
+          "a": "Dit lê in die middel van 'n plaat, ver van plaatrande",
+          "b": "Dit het te veel reën",
+          "c": "Dit het geen berge nie",
+          "d": "Dit is in die suidelike halfrond"
+        },
+        "hint": "Waar gebeur die meeste aardbewings?",
+        "why": "Suid-Afrika is ver van plaatgrense, dus is sterk aardbewings skaars. Klein skuddings kan gebeur, byvoorbeeld naby diep myne."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G7-T2-01-04-Q1",
+      "objective": "SSG-G7-T2-01-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the effects of a strong earthquake.",
+        "options": {
+          "a": "buildings and bridges collapse",
+          "b": "people lose their homes",
+          "c": "fires from broken gas pipes",
+          "d": "tectonic plates stop moving"
+        },
+        "hint": "Which one is not true?",
+        "why": "Earthquakes damage buildings, leave people homeless and can start fires. Plates keep moving."
+      },
+      "af": {
+        "prompt": "Kies AL die gevolge van 'n sterk aardbewing.",
+        "options": {
+          "a": "geboue en brûe stort in",
+          "b": "mense verloor hul huise",
+          "c": "brande van gebreekte gaspype",
+          "d": "tektoniese plate hou op beweeg"
+        },
+        "hint": "Watter een is nie waar nie?",
+        "why": "Aardbewings beskadig geboue, laat mense haweloos en kan brande begin. Plate hou aan beweeg."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G7-T2-01-04-Q2",
+      "objective": "SSG-G7-T2-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a tsunami?",
+        "options": {
+          "a": "a huge sea wave caused by an earthquake under the sea",
+          "b": "a kind of volcano",
+          "c": "a strong wind",
+          "d": "a layer of the Earth"
+        },
+        "hint": "It happens in the ocean.",
+        "why": "An undersea earthquake can push up the water and create enormous waves that flood the coast."
+      },
+      "af": {
+        "prompt": "Wat is 'n tsoenami?",
+        "options": {
+          "a": "'n reuse seegolf wat deur 'n aardbewing onder die see veroorsaak word",
+          "b": "'n soort vulkaan",
+          "c": "'n sterk wind",
+          "d": "'n laag van die aarde"
+        },
+        "hint": "Dit gebeur in die oseaan.",
+        "why": "'n Aardbewing onder die see kan die water opstoot en reuse golwe skep wat die kus oorstroom."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "EARTH_LAYER_MIXED",
+        "d": "EARTH_LAYER_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T2-01-04-Q3",
+      "objective": "SSG-G7-T2-01-04",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why can disease spread after an earthquake?",
+        "options": {
+          "a": "Water pipes and toilets are damaged, so clean water runs short",
+          "b": "Earthquakes carry germs in the air",
+          "c": "The shaking makes people catch colds"
+        },
+        "hint": "Think about clean water and sanitation.",
+        "why": "Broken pipes and sewers mean dirty water, and crowded shelters help diseases spread."
+      },
+      "af": {
+        "prompt": "Waarom kan siekte ná 'n aardbewing versprei?",
+        "options": {
+          "a": "Waterpype en toilette is beskadig, dus raak skoon water min",
+          "b": "Aardbewings dra kieme in die lug",
+          "c": "Die skudding laat mense verkoue kry"
+        },
+        "hint": "Dink aan skoon water en sanitasie.",
+        "why": "Gebreekte pype en riool beteken vuil water, en oorvol skuilings help siektes versprei."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DISEASE_SPREAD_MIXED",
+        "c": "DISEASE_SPREAD_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T2-01-05-Q1",
+      "objective": "SSG-G7-T2-01-05",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the ways a country can prepare for earthquakes.",
+        "options": {
+          "a": "build earthquake-resistant buildings",
+          "b": "hold earthquake drills at schools",
+          "c": "set up warning systems",
+          "d": "build only very tall glass towers"
+        },
+        "hint": "Which one would increase the danger?",
+        "why": "Strong buildings, drills and warning systems reduce the impact of earthquakes."
+      },
+      "af": {
+        "prompt": "Kies AL die maniere waarop 'n land vir aardbewings kan voorberei.",
+        "options": {
+          "a": "bou aardbewingbestande geboue",
+          "b": "hou aardbewingoefeninge by skole",
+          "c": "stel waarskuwingstelsels op",
+          "d": "bou net baie hoë glastorings"
+        },
+        "hint": "Watter een sal die gevaar verhoog?",
+        "why": "Sterk geboue, oefeninge en waarskuwingstelsels verminder die impak van aardbewings."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G7-T2-01-05-Q2",
+      "objective": "SSG-G7-T2-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "You are inside when the ground starts shaking. What should you do?",
+        "options": {
+          "a": "Drop, take cover under a strong table and hold on",
+          "b": "Run outside past the windows",
+          "c": "Use the lift",
+          "d": "Stand next to a tall bookshelf"
+        },
+        "hint": "Protect your head from falling things.",
+        "why": "'Drop, cover and hold on' protects you from falling objects until the shaking stops."
+      },
+      "af": {
+        "prompt": "Jy is binne wanneer die grond begin skud. Wat moet jy doen?",
+        "options": {
+          "a": "Gaan af, skuil onder 'n sterk tafel en hou vas",
+          "b": "Hardloop buitentoe verby die vensters",
+          "c": "Gebruik die hysbak",
+          "d": "Staan langs 'n hoë boekrak"
+        },
+        "hint": "Beskerm jou kop teen dinge wat val.",
+        "why": "'Gaan af, skuil en hou vas' beskerm jou teen vallende voorwerpe totdat die skudding ophou."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G7-T2-01-05-Q3",
+      "objective": "SSG-G7-T2-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "After an earthquake, rescue teams, clean water and shelter are urgent needs.",
+        "hint": "Think of people trapped or homeless.",
+        "why": "True: responding quickly saves lives: rescue, water, medical care and shelter."
+      },
+      "af": {
+        "prompt": "Ná 'n aardbewing is reddingspanne, skoon water en skuiling dringende behoeftes.",
+        "hint": "Dink aan mense wat vasgekeer of haweloos is.",
+        "why": "Waar: om vinnig te reageer red lewens: redding, water, mediese sorg en skuiling."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G7-T2-01-06-Q1",
+      "objective": "SSG-G7-T2-01-06",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the human activities that make floods worse.",
+        "options": {
+          "a": "cutting down plants on slopes",
+          "b": "building homes on flood plains",
+          "c": "covering ground with concrete and tar",
+          "d": "planting trees in catchment areas"
+        },
+        "hint": "Which one helps soak up rain?",
+        "why": "Removing plants, building on flood plains and hard surfaces make floods worse. Trees help slow water down."
+      },
+      "af": {
+        "prompt": "Kies AL die menslike aktiwiteite wat oorstromings erger maak.",
+        "options": {
+          "a": "plante op hellings uitkap",
+          "b": "huise op vloedvlaktes bou",
+          "c": "grond met beton en teer bedek",
+          "d": "bome in opvanggebiede plant"
+        },
+        "hint": "Watter een help om reën op te suig?",
+        "why": "Plante verwyder, op vloedvlaktes bou en harde oppervlaktes maak oorstromings erger. Bome help om water te vertraag."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G7-T2-01-06-Q2",
+      "objective": "SSG-G7-T2-01-06",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why does water run off faster in a city than in a grassland?",
+        "options": {
+          "a": "Roads and roofs stop rain from soaking into the ground",
+          "b": "Cities get no rain",
+          "c": "Grass makes water flow faster"
+        },
+        "hint": "Can water soak through tar?",
+        "why": "Hard surfaces like roads and roofs send rain straight into drains and rivers, so they flood quickly."
+      },
+      "af": {
+        "prompt": "Waarom loop water vinniger af in 'n stad as in 'n grasveld?",
+        "options": {
+          "a": "Paaie en dakke keer dat reën in die grond insypel",
+          "b": "Stede kry geen reën nie",
+          "c": "Gras laat water vinniger vloei"
+        },
+        "hint": "Kan water deur teer sypel?",
+        "why": "Harde oppervlaktes soos paaie en dakke stuur reën reguit na dreine en riviere, dus oorstroom hulle vinnig."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CAUSE_EFFECT_MIXED",
+        "c": "CAUSE_EFFECT_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T2-01-06-Q3",
+      "objective": "SSG-G7-T2-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Unusually heavy rain over a short time is a common cause of floods.",
+        "hint": "Rivers cannot carry all the water.",
+        "why": "True: when a lot of rain falls quickly, rivers overflow."
+      },
+      "af": {
+        "prompt": "Buitengewoon swaar reën oor 'n kort tyd is 'n algemene oorsaak van oorstromings.",
+        "hint": "Riviere kan nie al die water dra nie.",
+        "why": "Waar: wanneer baie reën vinnig val, loop riviere oor."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G7-T2-01-07-Q1",
+      "objective": "SSG-G7-T2-01-07",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the effects of floods.",
+        "options": {
+          "a": "soil erosion",
+          "b": "damaged roads and bridges",
+          "c": "people forced to leave their homes",
+          "d": "more fertile soil everywhere at once"
+        },
+        "hint": "Which one is not an immediate effect?",
+        "why": "Floods wash away soil, damage infrastructure and displace people."
+      },
+      "af": {
+        "prompt": "Kies AL die gevolge van oorstromings.",
+        "options": {
+          "a": "gronderosie",
+          "b": "beskadigde paaie en brûe",
+          "c": "mense wat gedwing word om hul huise te verlaat",
+          "d": "oral dadelik meer vrugbare grond"
+        },
+        "hint": "Watter een is nie 'n onmiddellike gevolg nie?",
+        "why": "Oorstromings spoel grond weg, beskadig infrastruktuur en verplaas mense."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G7-T2-01-07-Q2",
+      "objective": "SSG-G7-T2-01-07",
+      "format": "match",
+      "en": {
+        "prompt": "Match each flood word to its meaning.",
+        "options": {
+          "a": "displacement",
+          "b": "infrastructure",
+          "c": "soil erosion"
+        },
+        "targets": {
+          "1": "topsoil washed away",
+          "2": "people having to leave their homes",
+          "3": "roads, bridges, pipes and power lines"
+        },
+        "hint": "Think about what floods damage.",
+        "why": "Displacement is people moving out, infrastructure is the services we build, and erosion is soil washed away."
+      },
+      "af": {
+        "prompt": "Pas elke oorstromingswoord by sy betekenis.",
+        "options": {
+          "a": "verplasing",
+          "b": "infrastruktuur",
+          "c": "gronderosie"
+        },
+        "targets": {
+          "1": "bogrond wat weggespoel word",
+          "2": "mense wat hul huise moet verlaat",
+          "3": "paaie, brûe, pype en kraglyne"
+        },
+        "hint": "Dink aan wat oorstromings beskadig.",
+        "why": "Verplasing is mense wat uittrek, infrastruktuur is die dienste wat ons bou, en erosie is grond wat wegspoel."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G7-T2-01-07-Q3",
+      "objective": "SSG-G7-T2-01-07",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why can floods damage farms for years afterwards?",
+        "options": {
+          "a": "The fertile topsoil is washed away",
+          "b": "Floods make the soil too dry",
+          "c": "Floods move tectonic plates"
+        },
+        "hint": "Crops need good soil.",
+        "why": "Topsoil takes a very long time to form; when it is washed away, crops grow poorly."
+      },
+      "af": {
+        "prompt": "Waarom kan oorstromings plase vir jare daarna beskadig?",
+        "options": {
+          "a": "Die vrugbare bogrond word weggespoel",
+          "b": "Oorstromings maak die grond te droog",
+          "c": "Oorstromings beweeg tektoniese plate"
+        },
+        "hint": "Gewasse het goeie grond nodig.",
+        "why": "Bogrond neem baie lank om te vorm; as dit wegspoel, groei gewasse nie goed nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CAUSE_EFFECT_MIXED",
+        "c": "EARTH_LAYER_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T2-01-08-Q1",
+      "objective": "SSG-G7-T2-01-08",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the ways to reduce the impact of floods.",
+        "options": {
+          "a": "do not build on flood plains",
+          "b": "give early flood warnings",
+          "c": "keep drains clear of rubbish",
+          "d": "cut down trees along rivers"
+        },
+        "hint": "Which one makes floods worse?",
+        "why": "Safe building places, warnings and clear drains help. Removing trees makes floods worse."
+      },
+      "af": {
+        "prompt": "Kies AL die maniere om die impak van oorstromings te verminder.",
+        "options": {
+          "a": "moenie op vloedvlaktes bou nie",
+          "b": "gee vroeë vloedwaarskuwings",
+          "c": "hou dreine skoon van rommel",
+          "d": "kap bome langs riviere af"
+        },
+        "hint": "Watter een maak oorstromings erger?",
+        "why": "Veilige bouplekke, waarskuwings en skoon dreine help. Om bome te verwyder maak oorstromings erger."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G7-T2-01-08-Q2",
+      "objective": "SSG-G7-T2-01-08",
+      "format": "true_false",
+      "en": {
+        "prompt": "In April 2022, very heavy rain caused deadly floods in KwaZulu-Natal, especially around Durban.",
+        "hint": "A recent South African case study.",
+        "why": "True: the 2022 KwaZulu-Natal floods killed hundreds of people and destroyed thousands of homes and many roads."
+      },
+      "af": {
+        "prompt": "In April 2022 het baie swaar reën dodelike oorstromings in KwaZulu-Natal veroorsaak, veral rondom Durban.",
+        "hint": "'n Onlangse Suid-Afrikaanse gevallestudie.",
+        "why": "Waar: die 2022-oorstromings in KwaZulu-Natal het honderde mense gedood en duisende huise en baie paaie vernietig."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G7-T2-01-08-Q3",
+      "objective": "SSG-G7-T2-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A flood warning is given for your area. What is the safest thing to do?",
+        "options": {
+          "a": "Move to higher ground and never walk or drive through flood water",
+          "b": "Go and look at the river",
+          "c": "Cross the bridge quickly",
+          "d": "Swim in the flood water"
+        },
+        "hint": "Flood water is fast and dangerous.",
+        "why": "Move to high ground. Even shallow, fast water can sweep a person or car away."
+      },
+      "af": {
+        "prompt": "'n Vloedwaarskuwing word vir jou gebied gegee. Wat is die veiligste ding om te doen?",
+        "options": {
+          "a": "Gaan na hoër grond en loop of ry nooit deur vloedwater nie",
+          "b": "Gaan kyk na die rivier",
+          "c": "Gaan vinnig oor die brug",
+          "d": "Swem in die vloedwater"
+        },
+        "hint": "Vloedwater is vinnig en gevaarlik.",
+        "why": "Gaan na hoë grond. Selfs vlak, vinnige water kan 'n mens of motor wegspoel."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G7-T3-01-01-Q1",
+      "objective": "SSG-G7-T3-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A country has 30 births and 10 deaths per 1 000 people in a year. What is its natural growth?",
+        "options": {
+          "a": "20 per 1 000 people",
+          "b": "40 per 1 000 people",
+          "c": "3 per 1 000 people",
+          "d": "10 per 1 000 people"
+        },
+        "hint": "Births minus deaths.",
+        "why": "Natural growth = birth rate − death rate = 30 − 10 = 20 per 1 000 people."
+      },
+      "af": {
+        "prompt": "'n Land het 30 geboortes en 10 sterftes per 1 000 mense in 'n jaar. Wat is sy natuurlike groei?",
+        "options": {
+          "a": "20 per 1 000 mense",
+          "b": "40 per 1 000 mense",
+          "c": "3 per 1 000 mense",
+          "d": "10 per 1 000 mense"
+        },
+        "hint": "Geboortes min sterftes.",
+        "why": "Natuurlike groei = geboortesyfer − sterftesyfer = 30 − 10 = 20 per 1 000 mense."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BIRTH_DEATH_MIXED",
+        "d": "BIRTH_DEATH_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T3-01-01-Q2",
+      "objective": "SSG-G7-T3-01-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each term to its meaning.",
+        "options": {
+          "a": "birth rate",
+          "b": "death rate",
+          "c": "population growth"
+        },
+        "targets": {
+          "1": "how fast the number of people increases",
+          "2": "babies born per 1 000 people in a year",
+          "3": "deaths per 1 000 people in a year"
+        },
+        "hint": "'Per 1 000' compares fairly.",
+        "why": "Birth and death rates count events per 1 000 people; growth is how fast the population rises."
+      },
+      "af": {
+        "prompt": "Pas elke term by sy betekenis.",
+        "options": {
+          "a": "geboortesyfer",
+          "b": "sterftesyfer",
+          "c": "bevolkingsgroei"
+        },
+        "targets": {
+          "1": "hoe vinnig die aantal mense toeneem",
+          "2": "babas gebore per 1 000 mense in 'n jaar",
+          "3": "sterftes per 1 000 mense in 'n jaar"
+        },
+        "hint": "'Per 1 000' vergelyk regverdig.",
+        "why": "Geboorte- en sterftesyfers tel gebeure per 1 000 mense; groei is hoe vinnig die bevolking toeneem."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G7-T3-01-01-Q3",
+      "objective": "SSG-G7-T3-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "If the death rate is higher than the birth rate, the population gets smaller (without migration).",
+        "hint": "More people die than are born.",
+        "why": "True: more deaths than births means the number of people falls."
+      },
+      "af": {
+        "prompt": "As die sterftesyfer hoër as die geboortesyfer is, word die bevolking kleiner (sonder migrasie).",
+        "hint": "Meer mense sterf as wat gebore word.",
+        "why": "Waar: meer sterftes as geboortes beteken die aantal mense daal."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "BIRTH_DEATH_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T3-01-02-Q1",
+      "objective": "SSG-G7-T3-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is infant mortality?",
+        "options": {
+          "a": "the number of babies who die before their first birthday, per 1 000 born",
+          "b": "the number of babies born each year",
+          "c": "how long people live",
+          "d": "the number of schools"
+        },
+        "hint": "'Infant' means a baby.",
+        "why": "Infant mortality counts deaths of babies under one year old per 1 000 live births."
+      },
+      "af": {
+        "prompt": "Wat is babasterftesyfer?",
+        "options": {
+          "a": "die aantal babas wat voor hul eerste verjaarsdag sterf, per 1 000 gebore",
+          "b": "die aantal babas wat elke jaar gebore word",
+          "c": "hoe lank mense leef",
+          "d": "die aantal skole"
+        },
+        "hint": "'Baba' is in die woord.",
+        "why": "Babasterftesyfer tel sterftes van babas onder een jaar per 1 000 lewende geboortes."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BIRTH_DEATH_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T3-01-02-Q2",
+      "objective": "SSG-G7-T3-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is life expectancy?",
+        "options": {
+          "a": "how many years a person born now is expected to live, on average",
+          "b": "how many children a family has",
+          "c": "the age you start school",
+          "d": "the birth rate"
+        },
+        "hint": "Expect to live...",
+        "why": "Life expectancy is the average number of years people are expected to live."
+      },
+      "af": {
+        "prompt": "Wat is lewensverwagting?",
+        "options": {
+          "a": "hoeveel jaar 'n persoon wat nou gebore word gemiddeld verwag word om te lewe",
+          "b": "hoeveel kinders 'n gesin het",
+          "c": "die ouderdom wanneer jy skool begin",
+          "d": "die geboortesyfer"
+        },
+        "hint": "Verwag om te lewe...",
+        "why": "Lewensverwagting is die gemiddelde aantal jare wat mense verwag word om te lewe."
+      },
+      "answer": "a",
+      "mixUps": {
+        "d": "BIRTH_DEATH_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T3-01-02-Q3",
+      "objective": "SSG-G7-T3-01-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why does a low infant mortality rate usually go with a high life expectancy?",
+        "options": {
+          "a": "Both show good health care, clean water and enough food",
+          "b": "Babies live longer than adults",
+          "c": "Fewer babies are born"
+        },
+        "hint": "What keeps people healthy?",
+        "why": "Good health care, clean water and food help babies survive and people live longer."
+      },
+      "af": {
+        "prompt": "Waarom gaan 'n lae babasterftesyfer gewoonlik saam met 'n hoë lewensverwagting?",
+        "options": {
+          "a": "Albei wys goeie gesondheidsorg, skoon water en genoeg voedsel",
+          "b": "Babas leef langer as volwassenes",
+          "c": "Minder babas word gebore"
+        },
+        "hint": "Wat hou mense gesond?",
+        "why": "Goeie gesondheidsorg, skoon water en voedsel help babas oorleef en mense langer lewe."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BIRTH_DEATH_MIXED",
+        "c": "BIRTH_DEATH_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T3-01-03-Q1",
+      "objective": "SSG-G7-T3-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A line graph of world population from 1 AD to today stays almost flat for a long time and then rises steeply. When did it start rising quickly?",
+        "options": {
+          "a": "in the last 200 years or so",
+          "b": "around 1 AD",
+          "c": "around 1000 AD",
+          "d": "it never rose"
+        },
+        "hint": "The curve shoots up near the end.",
+        "why": "World population grew slowly for centuries, then very fast from about 1800."
+      },
+      "af": {
+        "prompt": "'n Lyngrafiek van die wêreldbevolking van 1 nC tot vandag bly lank amper plat en styg dan skerp. Wanneer het dit vinnig begin styg?",
+        "options": {
+          "a": "in die laaste 200 jaar of so",
+          "b": "rondom 1 nC",
+          "c": "rondom 1000 nC",
+          "d": "dit het nooit gestyg nie"
+        },
+        "hint": "Die kurwe skiet aan die einde op.",
+        "why": "Die wêreldbevolking het eeue lank stadig gegroei, en toe baie vinnig vanaf omtrent 1800."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G7-T3-01-03-Q2",
+      "objective": "SSG-G7-T3-01-03",
+      "format": "order",
+      "en": {
+        "prompt": "Put these world population totals in order from earliest to latest.",
+        "options": {
+          "a": "about 8 billion (2022)",
+          "b": "about 300 million (1 AD)",
+          "c": "about 1 billion (around 1800)",
+          "d": "about 4 billion (around 1975)"
+        },
+        "hint": "Population has grown over time.",
+        "why": "The world grew from about 300 million to 8 billion people, most of it in the last 200 years."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie wêreldbevolkingstotale van vroegste tot laaste.",
+        "options": {
+          "a": "omtrent 8 miljard (2022)",
+          "b": "omtrent 300 miljoen (1 nC)",
+          "c": "omtrent 1 miljard (rondom 1800)",
+          "d": "omtrent 4 miljard (rondom 1975)"
+        },
+        "hint": "Die bevolking het oor tyd gegroei.",
+        "why": "Die wêreld het van omtrent 300 miljoen tot 8 miljard mense gegroei, meestal in die laaste 200 jaar."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSG-G7-T3-01-03-Q3",
+      "objective": "SSG-G7-T3-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "It took about 1 800 years for the world to reach 1 billion people, but only about 50 years to go from 4 to 8 billion.",
+        "hint": "Look at how steep the graph gets.",
+        "why": "True: population growth sped up enormously in modern times."
+      },
+      "af": {
+        "prompt": "Dit het omtrent 1 800 jaar geneem vir die wêreld om 1 miljard mense te bereik, maar net omtrent 50 jaar om van 4 tot 8 miljard te gaan.",
+        "hint": "Kyk hoe steil die grafiek word.",
+        "why": "Waar: bevolkingsgroei het in moderne tye geweldig versnel."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G7-T3-01-04-Q1",
+      "objective": "SSG-G7-T3-01-04",
+      "format": "match",
+      "en": {
+        "prompt": "Match each illness to how it mainly spreads.",
+        "options": {
+          "a": "malaria",
+          "b": "tuberculosis (TB)",
+          "c": "diarrhoea",
+          "d": "HIV"
+        },
+        "targets": {
+          "1": "blood and other body fluids",
+          "2": "mosquito bites",
+          "3": "coughing, through the air",
+          "4": "dirty water and food"
+        },
+        "hint": "Think about how each germ travels.",
+        "why": "Malaria spreads by mosquitoes, TB through the air, diarrhoea through dirty water, and HIV through body fluids."
+      },
+      "af": {
+        "prompt": "Pas elke siekte by hoe dit hoofsaaklik versprei.",
+        "options": {
+          "a": "malaria",
+          "b": "tuberkulose (TB)",
+          "c": "diarree",
+          "d": "MIV"
+        },
+        "targets": {
+          "1": "bloed en ander liggaamsvloeistowwe",
+          "2": "muskietbyte",
+          "3": "hoes, deur die lug",
+          "4": "vuil water en voedsel"
+        },
+        "hint": "Dink aan hoe elke kiem beweeg.",
+        "why": "Malaria versprei deur muskiete, TB deur die lug, diarree deur vuil water, en MIV deur liggaamsvloeistowwe."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "4",
+        "d": "1"
+      }
+    },
+    {
+      "id": "SSG-G7-T3-01-04-Q2",
+      "objective": "SSG-G7-T3-01-04",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why is diarrhoea especially dangerous for babies in places without clean water?",
+        "options": {
+          "a": "Babies lose water from their bodies very quickly",
+          "b": "Babies cannot catch it",
+          "c": "It is spread by mosquitoes"
+        },
+        "hint": "Think about dehydration.",
+        "why": "Diarrhoea quickly dehydrates small babies, which is why clean water and oral rehydration save lives."
+      },
+      "af": {
+        "prompt": "Waarom is diarree veral gevaarlik vir babas op plekke sonder skoon water?",
+        "options": {
+          "a": "Babas verloor baie vinnig water uit hul liggame",
+          "b": "Babas kan dit nie kry nie",
+          "c": "Dit word deur muskiete versprei"
+        },
+        "hint": "Dink aan ontwatering.",
+        "why": "Diarree ontwater klein babas vinnig, en daarom red skoon water en mondelinge rehidrasie lewens."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DISEASE_SPREAD_MIXED",
+        "c": "DISEASE_SPREAD_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T3-01-04-Q3",
+      "objective": "SSG-G7-T3-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Malaria occurs in parts of Limpopo, Mpumalanga and northern KwaZulu-Natal.",
+        "hint": "Malaria mosquitoes like warm, wet areas.",
+        "why": "True: the warm north-east of South Africa has malaria risk areas."
+      },
+      "af": {
+        "prompt": "Malaria kom in dele van Limpopo, Mpumalanga en Noord-KwaZulu-Natal voor.",
+        "hint": "Malariamuskiete hou van warm, nat gebiede.",
+        "why": "Waar: die warm noordooste van Suid-Afrika het malariarisikogebiede."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G7-T3-01-05-Q1",
+      "objective": "SSG-G7-T3-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "When did the Spanish flu pandemic happen?",
+        "options": {
+          "a": "1918 to 1920",
+          "b": "1652",
+          "c": "1994",
+          "d": "2010"
+        },
+        "hint": "It came at the end of the First World War.",
+        "why": "The Spanish flu spread around the world from 1918 to 1920."
+      },
+      "af": {
+        "prompt": "Wanneer het die Spaanse griep-pandemie plaasgevind?",
+        "options": {
+          "a": "1918 tot 1920",
+          "b": "1652",
+          "c": "1994",
+          "d": "2010"
+        },
+        "hint": "Dit het aan die einde van die Eerste Wêreldoorlog gekom.",
+        "why": "Die Spaanse griep het van 1918 tot 1920 oor die wêreld versprei."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G7-T3-01-05-Q2",
+      "objective": "SSG-G7-T3-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a pandemic?",
+        "options": {
+          "a": "a disease that spreads across many countries and continents",
+          "b": "a disease in one village only",
+          "c": "a kind of vaccine",
+          "d": "a flood"
+        },
+        "hint": "'Pan' means all.",
+        "why": "A pandemic is an outbreak that spreads over a very large part of the world."
+      },
+      "af": {
+        "prompt": "Wat is 'n pandemie?",
+        "options": {
+          "a": "'n siekte wat oor baie lande en kontinente versprei",
+          "b": "'n siekte in net een dorpie",
+          "c": "'n soort entstof",
+          "d": "'n oorstroming"
+        },
+        "hint": "'Pan' beteken alles.",
+        "why": "'n Pandemie is 'n uitbreking wat oor 'n baie groot deel van die wêreld versprei."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G7-T3-01-05-Q3",
+      "objective": "SSG-G7-T3-01-05",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the ways the Spanish flu and COVID-19 pandemics were alike.",
+        "options": {
+          "a": "both spread through the air from person to person",
+          "b": "both spread around the world along travel routes",
+          "c": "both led to closures of schools and public places",
+          "d": "both were stopped by a vaccine within a month"
+        },
+        "hint": "Which one did not happen?",
+        "why": "Both spread through the air and along travel routes, and both closed schools and gatherings. No vaccine stopped either within a month."
+      },
+      "af": {
+        "prompt": "Kies AL die maniere waarop die Spaanse griep- en COVID-19-pandemies eenders was.",
+        "options": {
+          "a": "albei het van persoon tot persoon deur die lug versprei",
+          "b": "albei het langs reisroetes oor die wêreld versprei",
+          "c": "albei het gelei tot die sluiting van skole en openbare plekke",
+          "d": "albei is binne 'n maand deur 'n entstof gestop"
+        },
+        "hint": "Watter een het nie gebeur nie?",
+        "why": "Albei het deur die lug en langs reisroetes versprei, en albei het skole en byeenkomste gesluit. Geen entstof het een van hulle binne 'n maand gestop nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G7-T3-01-06-Q1",
+      "objective": "SSG-G7-T3-01-06",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do poorer countries often have higher birth rates?",
+        "options": {
+          "a": "Families may need children to help work and to care for parents later, and fewer babies survive",
+          "b": "Poor countries have more hospitals",
+          "c": "Children cost nothing anywhere"
+        },
+        "hint": "Think about work and security.",
+        "why": "Where infant deaths are high and there are no pensions, families often have more children."
+      },
+      "af": {
+        "prompt": "Waarom het armer lande dikwels hoër geboortesyfers?",
+        "options": {
+          "a": "Gesinne het dalk kinders nodig om te help werk en later na ouers te kyk, en minder babas oorleef",
+          "b": "Arm lande het meer hospitale",
+          "c": "Kinders kos nêrens iets nie"
+        },
+        "hint": "Dink aan werk en sekuriteit.",
+        "why": "Waar babasterftes hoog is en daar geen pensioene is nie, het gesinne dikwels meer kinders."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BIRTH_DEATH_MIXED",
+        "c": "BIRTH_DEATH_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T3-01-06-Q2",
+      "objective": "SSG-G7-T3-01-06",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the ways war affects a country's population.",
+        "options": {
+          "a": "many people are killed",
+          "b": "people flee and become refugees",
+          "c": "food and health care become scarce",
+          "d": "life expectancy rises"
+        },
+        "hint": "Which one is the opposite of what happens?",
+        "why": "War causes deaths, refugees, and shortages of food and care, so life expectancy falls."
+      },
+      "af": {
+        "prompt": "Kies AL die maniere waarop oorlog 'n land se bevolking beïnvloed.",
+        "options": {
+          "a": "baie mense word gedood",
+          "b": "mense vlug en word vlugtelinge",
+          "c": "voedsel en gesondheidsorg raak skaars",
+          "d": "lewensverwagting styg"
+        },
+        "hint": "Watter een is die teenoorgestelde van wat gebeur?",
+        "why": "Oorlog veroorsaak sterftes, vlugtelinge, en tekorte aan voedsel en sorg, dus daal lewensverwagting."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G7-T3-01-06-Q3",
+      "objective": "SSG-G7-T3-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Countries with more money can usually afford better health care, which lowers death rates.",
+        "hint": "Health care costs money.",
+        "why": "True: economic status affects health care, clean water and food, and so affects death rates."
+      },
+      "af": {
+        "prompt": "Lande met meer geld kan gewoonlik beter gesondheidsorg bekostig, wat sterftesyfers verlaag.",
+        "hint": "Gesondheidsorg kos geld.",
+        "why": "Waar: ekonomiese status beïnvloed gesondheidsorg, skoon water en voedsel, en dus sterftesyfers."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G7-T3-01-07-Q1",
+      "objective": "SSG-G7-T3-01-07",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the scientific developments that helped the world's population grow.",
+        "options": {
+          "a": "vaccines and antibiotics",
+          "b": "clean water and sewage systems",
+          "c": "canned and frozen food",
+          "d": "bigger cities with no toilets"
+        },
+        "hint": "Which one would spread disease?",
+        "why": "Vaccines, sanitation and food preservation reduced deaths, so populations grew."
+      },
+      "af": {
+        "prompt": "Kies AL die wetenskaplike ontwikkelings wat die wêreld se bevolking help groei het.",
+        "options": {
+          "a": "entstowwe en antibiotika",
+          "b": "skoon water en rioolstelsels",
+          "c": "ingemaakte en bevrore voedsel",
+          "d": "groter stede sonder toilette"
+        },
+        "hint": "Watter een sal siekte versprei?",
+        "why": "Entstowwe, sanitasie en voedselpreservering het sterftes verminder, dus het bevolkings gegroei."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G7-T3-01-07-Q2",
+      "objective": "SSG-G7-T3-01-07",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "How did refrigeration help reduce deaths?",
+        "options": {
+          "a": "Food stayed fresh and safe for longer",
+          "b": "It made people taller",
+          "c": "It stopped earthquakes"
+        },
+        "hint": "Spoiled food makes people sick.",
+        "why": "Keeping food cold slows the growth of germs, so fewer people got sick from spoiled food."
+      },
+      "af": {
+        "prompt": "Hoe het verkoeling gehelp om sterftes te verminder?",
+        "options": {
+          "a": "Voedsel het langer vars en veilig gebly",
+          "b": "Dit het mense langer gemaak",
+          "c": "Dit het aardbewings gestop"
+        },
+        "hint": "Bederfde voedsel maak mense siek.",
+        "why": "Om voedsel koud te hou vertraag die groei van kieme, dus het minder mense van bederfde voedsel siek geword."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CAUSE_EFFECT_MIXED",
+        "c": "CAUSE_EFFECT_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T3-01-07-Q3",
+      "objective": "SSG-G7-T3-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "Improved sanitation, like flush toilets and sewage treatment, reduced diseases such as cholera.",
+        "hint": "Cholera spreads through dirty water.",
+        "why": "True: keeping sewage away from drinking water stopped many water-borne diseases."
+      },
+      "af": {
+        "prompt": "Verbeterde sanitasie, soos spoeltoilette en rioolsuiwering, het siektes soos cholera verminder.",
+        "hint": "Cholera versprei deur vuil water.",
+        "why": "Waar: om riool van drinkwater weg te hou het baie watergedraagde siektes gestop."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G7-T3-01-08-Q1",
+      "objective": "SSG-G7-T3-01-08",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the health care improvements that lower death rates.",
+        "options": {
+          "a": "clinics close to where people live",
+          "b": "vaccinating children",
+          "c": "trained nurses and midwives",
+          "d": "fewer doctors"
+        },
+        "hint": "Which one would make things harder?",
+        "why": "Nearby clinics, vaccines and trained staff save lives."
+      },
+      "af": {
+        "prompt": "Kies AL die gesondheidsorgverbeterings wat sterftesyfers verlaag.",
+        "options": {
+          "a": "klinieke naby waar mense woon",
+          "b": "kinders inent",
+          "c": "opgeleide verpleegsters en vroedvroue",
+          "d": "minder dokters"
+        },
+        "hint": "Watter een sal dinge moeiliker maak?",
+        "why": "Klinieke naby, entstowwe en opgeleide personeel red lewens."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G7-T3-01-08-Q2",
+      "objective": "SSG-G7-T3-01-08",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why does care for mothers during pregnancy and birth lower infant mortality?",
+        "options": {
+          "a": "Problems are found and treated early, so more babies survive",
+          "b": "It makes babies grow faster than adults",
+          "c": "It increases the birth rate only"
+        },
+        "hint": "Early help prevents problems.",
+        "why": "Check-ups and skilled help at birth catch problems early, so more mothers and babies survive."
+      },
+      "af": {
+        "prompt": "Waarom verlaag sorg vir moeders tydens swangerskap en geboorte die babasterftesyfer?",
+        "options": {
+          "a": "Probleme word vroeg gevind en behandel, dus oorleef meer babas",
+          "b": "Dit laat babas vinniger as volwassenes groei",
+          "c": "Dit verhoog net die geboortesyfer"
+        },
+        "hint": "Vroeë hulp voorkom probleme.",
+        "why": "Ondersoeke en bekwame hulp by geboorte vang probleme vroeg, dus oorleef meer moeders en babas."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BIRTH_DEATH_MIXED",
+        "c": "BIRTH_DEATH_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T3-01-08-Q3",
+      "objective": "SSG-G7-T3-01-08",
+      "format": "true_false",
+      "en": {
+        "prompt": "As health care improves, life expectancy usually goes up.",
+        "hint": "Better care, longer lives.",
+        "why": "True: better health care means people live longer on average."
+      },
+      "af": {
+        "prompt": "Soos gesondheidsorg verbeter, gaan lewensverwagting gewoonlik op.",
+        "hint": "Beter sorg, langer lewens.",
+        "why": "Waar: beter gesondheidsorg beteken mense leef gemiddeld langer."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G7-T4-01-01-Q1",
+      "objective": "SSG-G7-T4-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the natural resources.",
+        "options": {
+          "a": "water",
+          "b": "air",
+          "c": "soil",
+          "d": "plastic bags"
+        },
+        "hint": "Which one is made in a factory?",
+        "why": "Water, air and soil come from nature. Plastic bags are manufactured."
+      },
+      "af": {
+        "prompt": "Kies AL die natuurlike hulpbronne.",
+        "options": {
+          "a": "water",
+          "b": "lug",
+          "c": "grond",
+          "d": "plastieksakke"
+        },
+        "hint": "Watter een word in 'n fabriek gemaak?",
+        "why": "Water, lug en grond kom uit die natuur. Plastieksakke word vervaardig."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G7-T4-01-01-Q2",
+      "objective": "SSG-G7-T4-01-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each resource to an example of its abuse.",
+        "options": {
+          "a": "water",
+          "b": "soil",
+          "c": "air",
+          "d": "marine life"
+        },
+        "targets": {
+          "1": "overfishing",
+          "2": "dumping factory waste in rivers",
+          "3": "overgrazing until the ground is bare",
+          "4": "smoke from burning rubbish"
+        },
+        "hint": "How is each one harmed?",
+        "why": "Waste pollutes water, overgrazing ruins soil, smoke pollutes air, and overfishing empties the sea."
+      },
+      "af": {
+        "prompt": "Pas elke hulpbron by 'n voorbeeld van die misbruik daarvan.",
+        "options": {
+          "a": "water",
+          "b": "grond",
+          "c": "lug",
+          "d": "seelewe"
+        },
+        "targets": {
+          "1": "oorbevissing",
+          "2": "fabrieksafval in riviere stort",
+          "3": "oorbeweiding totdat die grond kaal is",
+          "4": "rook van brandende rommel"
+        },
+        "hint": "Hoe word elkeen geskaad?",
+        "why": "Afval besoedel water, oorbeweiding verwoes grond, rook besoedel lug, en oorbevissing maak die see leeg."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "4",
+        "d": "1"
+      }
+    },
+    {
+      "id": "SSG-G7-T4-01-01-Q3",
+      "objective": "SSG-G7-T4-01-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why is soil a resource that must be protected?",
+        "options": {
+          "a": "Topsoil takes hundreds of years to form and we need it to grow food",
+          "b": "Soil grows back in a week",
+          "c": "Soil is only used for building roads"
+        },
+        "hint": "How long does soil take to form?",
+        "why": "Good topsoil forms very slowly, and almost all our food depends on it."
+      },
+      "af": {
+        "prompt": "Waarom is grond 'n hulpbron wat beskerm moet word?",
+        "options": {
+          "a": "Bogrond neem honderde jare om te vorm en ons het dit nodig om voedsel te kweek",
+          "b": "Grond groei in 'n week terug",
+          "c": "Grond word net gebruik om paaie te bou"
+        },
+        "hint": "Hoe lank neem grond om te vorm?",
+        "why": "Goeie bogrond vorm baie stadig, en byna al ons voedsel hang daarvan af."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "RENEWABLE_MIXED",
+        "c": "RENEWABLE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T4-01-02-Q1",
+      "objective": "SSG-G7-T4-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does conservation mean?",
+        "options": {
+          "a": "protecting and carefully managing nature and natural resources",
+          "b": "using resources as fast as possible",
+          "c": "building more factories",
+          "d": "selling wild animals"
+        },
+        "hint": "Conserve = keep safe.",
+        "why": "Conservation is the protection and careful use of the environment so that it lasts."
+      },
+      "af": {
+        "prompt": "Wat beteken bewaring?",
+        "options": {
+          "a": "die beskerming en versigtige bestuur van die natuur en natuurlike hulpbronne",
+          "b": "hulpbronne so vinnig moontlik gebruik",
+          "c": "meer fabrieke bou",
+          "d": "wilde diere verkoop"
+        },
+        "hint": "Bewaar = veilig hou.",
+        "why": "Bewaring is die beskerming en versigtige gebruik van die omgewing sodat dit hou."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "RENEWABLE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T4-01-02-Q2",
+      "objective": "SSG-G7-T4-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the reasons for conservation.",
+        "options": {
+          "a": "to stop plants and animals from dying out",
+          "b": "to keep resources for future generations",
+          "c": "to protect water sources and soil",
+          "d": "to use up resources faster"
+        },
+        "hint": "Which one is the opposite of conservation?",
+        "why": "Conservation protects species, water and soil and keeps resources for the future."
+      },
+      "af": {
+        "prompt": "Kies AL die redes vir bewaring.",
+        "options": {
+          "a": "om te keer dat plante en diere uitsterf",
+          "b": "om hulpbronne vir toekomstige geslagte te bewaar",
+          "c": "om waterbronne en grond te beskerm",
+          "d": "om hulpbronne vinniger op te gebruik"
+        },
+        "hint": "Watter een is die teenoorgestelde van bewaring?",
+        "why": "Bewaring beskerm spesies, water en grond en hou hulpbronne vir die toekoms."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G7-T4-01-02-Q3",
+      "objective": "SSG-G7-T4-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Tourists who visit nature reserves bring money and jobs, which is another reason to conserve nature.",
+        "hint": "Think of the Kruger National Park.",
+        "why": "True: conservation areas support tourism, which creates jobs."
+      },
+      "af": {
+        "prompt": "Toeriste wat natuurreservate besoek, bring geld en werk, wat nog 'n rede is om die natuur te bewaar.",
+        "hint": "Dink aan die Nasionale Krugerwildtuin.",
+        "why": "Waar: bewaringsgebiede ondersteun toerisme, wat werk skep."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G7-T4-01-03-Q1",
+      "objective": "SSG-G7-T4-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the purpose of a marine reserve?",
+        "options": {
+          "a": "to protect sea life by limiting or stopping fishing in an area",
+          "b": "to build harbours",
+          "c": "to mine diamonds",
+          "d": "to grow crops"
+        },
+        "hint": "'Marine' means of the sea.",
+        "why": "Marine reserves protect fish and other sea life so that they can breed and recover."
+      },
+      "af": {
+        "prompt": "Wat is die doel van 'n mariene reservaat?",
+        "options": {
+          "a": "om seelewe te beskerm deur visvang in 'n gebied te beperk of te stop",
+          "b": "om hawens te bou",
+          "c": "om diamante te myn",
+          "d": "om gewasse te verbou"
+        },
+        "hint": "'Marien' beteken van die see.",
+        "why": "Mariene reservate beskerm visse en ander seelewe sodat hulle kan teel en herstel."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G7-T4-01-03-Q2",
+      "objective": "SSG-G7-T4-01-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each conservation area to its province.",
+        "options": {
+          "a": "Kruger National Park",
+          "b": "iSimangaliso Wetland Park",
+          "c": "Table Mountain National Park"
+        },
+        "targets": {
+          "1": "Western Cape",
+          "2": "Limpopo and Mpumalanga",
+          "3": "KwaZulu-Natal"
+        },
+        "hint": "Use a map of South Africa.",
+        "why": "Kruger is in Limpopo and Mpumalanga, iSimangaliso in KwaZulu-Natal, and Table Mountain in the Western Cape."
+      },
+      "af": {
+        "prompt": "Pas elke bewaringsgebied by sy provinsie.",
+        "options": {
+          "a": "Nasionale Krugerwildtuin",
+          "b": "iSimangaliso-vleilandpark",
+          "c": "Tafelberg Nasionale Park"
+        },
+        "targets": {
+          "1": "Wes-Kaap",
+          "2": "Limpopo en Mpumalanga",
+          "3": "KwaZulu-Natal"
+        },
+        "hint": "Gebruik 'n kaart van Suid-Afrika.",
+        "why": "Kruger is in Limpopo en Mpumalanga, iSimangaliso in KwaZulu-Natal, en Tafelberg in die Wes-Kaap."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G7-T4-01-03-Q3",
+      "objective": "SSG-G7-T4-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "The Kruger National Park is one of the largest game reserves in Africa.",
+        "hint": "It is about the size of a small country.",
+        "why": "True: Kruger covers about 2 million hectares and protects many species."
+      },
+      "af": {
+        "prompt": "Die Nasionale Krugerwildtuin is een van die grootste wildreservate in Afrika.",
+        "hint": "Dit is omtrent so groot soos 'n klein land.",
+        "why": "Waar: Kruger beslaan omtrent 2 miljoen hektaar en beskerm baie spesies."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G7-T4-01-04-Q1",
+      "objective": "SSG-G7-T4-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is eco-tourism?",
+        "options": {
+          "a": "tourism that respects nature and benefits local communities",
+          "b": "tourism that builds big hotels in wetlands",
+          "c": "hunting endangered animals",
+          "d": "tourism in factories"
+        },
+        "hint": "'Eco' is about the environment.",
+        "why": "Eco-tourism lets visitors enjoy nature while protecting it and creating jobs for local people."
+      },
+      "af": {
+        "prompt": "Wat is eko-toerisme?",
+        "options": {
+          "a": "toerisme wat die natuur respekteer en plaaslike gemeenskappe bevoordeel",
+          "b": "toerisme wat groot hotelle in vleilande bou",
+          "c": "jag op bedreigde diere",
+          "d": "toerisme in fabrieke"
+        },
+        "hint": "'Eko' gaan oor die omgewing.",
+        "why": "Eko-toerisme laat besoekers die natuur geniet terwyl dit beskerm word en werk vir plaaslike mense geskep word."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G7-T4-01-04-Q2",
+      "objective": "SSG-G7-T4-01-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the examples of community conservation projects.",
+        "options": {
+          "a": "clearing invasive alien plants from a river",
+          "b": "a community recycling project",
+          "c": "local people guiding tourists in a reserve",
+          "d": "dumping rubbish in a wetland"
+        },
+        "hint": "Which one harms nature?",
+        "why": "Clearing aliens, recycling and community guiding all protect nature and involve local people."
+      },
+      "af": {
+        "prompt": "Kies AL die voorbeelde van gemeenskapsbewaringsprojekte.",
+        "options": {
+          "a": "indringerplante uit 'n rivier verwyder",
+          "b": "'n gemeenskapsherwinningsprojek",
+          "c": "plaaslike mense wat toeriste in 'n reservaat lei",
+          "d": "rommel in 'n vleiland stort"
+        },
+        "hint": "Watter een skaad die natuur?",
+        "why": "Indringers verwyder, herwinning en gemeenskapsgidse beskerm almal die natuur en betrek plaaslike mense."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G7-T4-01-04-Q3",
+      "objective": "SSG-G7-T4-01-04",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do conservation projects work better when local communities benefit?",
+        "options": {
+          "a": "People protect nature when it gives them jobs and income",
+          "b": "Communities prefer factories",
+          "c": "Animals only live near cities"
+        },
+        "hint": "Who lives next to the reserve?",
+        "why": "When local people earn from tourism and nature, they have a reason to look after it."
+      },
+      "af": {
+        "prompt": "Waarom werk bewaringsprojekte beter wanneer plaaslike gemeenskappe voordeel trek?",
+        "options": {
+          "a": "Mense beskerm die natuur wanneer dit hulle werk en inkomste gee",
+          "b": "Gemeenskappe verkies fabrieke",
+          "c": "Diere woon net naby stede"
+        },
+        "hint": "Wie woon langs die reservaat?",
+        "why": "Wanneer plaaslike mense uit toerisme en die natuur verdien, het hulle 'n rede om dit op te pas."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "RENEWABLE_MIXED",
+        "c": "RENEWABLE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T4-01-05-Q1",
+      "objective": "SSG-G7-T4-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A pie chart of South Africa's water users has one very large slice, more than half the circle. Which user is it?",
+        "options": {
+          "a": "farming (irrigation)",
+          "b": "households",
+          "c": "mines",
+          "d": "forestry"
+        },
+        "hint": "Crops need a lot of water.",
+        "why": "Irrigation for farming uses more than half of South Africa's water."
+      },
+      "af": {
+        "prompt": "'n Sirkeldiagram van Suid-Afrika se watergebruikers het een baie groot sny, meer as die helfte van die sirkel. Watter gebruiker is dit?",
+        "options": {
+          "a": "landbou (besproeiing)",
+          "b": "huishoudings",
+          "c": "myne",
+          "d": "bosbou"
+        },
+        "hint": "Gewasse het baie water nodig.",
+        "why": "Besproeiing vir landbou gebruik meer as die helfte van Suid-Afrika se water."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WATER_USER_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T4-01-05-Q2",
+      "objective": "SSG-G7-T4-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "On a pie chart, the size of each slice shows how big a share each user has.",
+        "hint": "Bigger slice, bigger share.",
+        "why": "True: a bigger slice means that user takes a bigger part of the water."
+      },
+      "af": {
+        "prompt": "Op 'n sirkeldiagram wys die grootte van elke sny hoe groot 'n deel elke gebruiker het.",
+        "hint": "Groter sny, groter deel.",
+        "why": "Waar: 'n groter sny beteken daardie gebruiker neem 'n groter deel van die water."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G7-T4-01-05-Q3",
+      "objective": "SSG-G7-T4-01-05",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the main users of water in South Africa.",
+        "options": {
+          "a": "agriculture",
+          "b": "towns and households",
+          "c": "industry and mining",
+          "d": "the moon"
+        },
+        "hint": "Which one is not on Earth?",
+        "why": "Agriculture, towns and industry are the main water users."
+      },
+      "af": {
+        "prompt": "Kies AL die hoofgebruikers van water in Suid-Afrika.",
+        "options": {
+          "a": "landbou",
+          "b": "dorpe en huishoudings",
+          "c": "nywerheid en mynbou",
+          "d": "die maan"
+        },
+        "hint": "Watter een is nie op aarde nie?",
+        "why": "Landbou, dorpe en nywerheid is die hoofwatergebruikers."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G7-T4-01-06-Q1",
+      "objective": "SSG-G7-T4-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "South Africa gets less rain on average than the world average, so it is a water-scarce country.",
+        "hint": "Much of the west is dry.",
+        "why": "True: South Africa averages about 450 mm of rain a year, roughly half the world average."
+      },
+      "af": {
+        "prompt": "Suid-Afrika kry gemiddeld minder reën as die wêreldgemiddelde, dus is dit 'n waterskaars land.",
+        "hint": "Baie van die weste is droog.",
+        "why": "Waar: Suid-Afrika kry gemiddeld omtrent 450 mm reën per jaar, ongeveer die helfte van die wêreldgemiddelde."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G7-T4-01-06-Q2",
+      "objective": "SSG-G7-T4-01-06",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do we need to pipe water from wetter areas to places like Gauteng?",
+        "options": {
+          "a": "Many people and industries are in areas without enough local water",
+          "b": "Gauteng has too much rain",
+          "c": "Water is only for farms"
+        },
+        "hint": "Gauteng has the most people.",
+        "why": "Gauteng's demand is far higher than its local rivers supply, so water is brought from Lesotho and elsewhere."
+      },
+      "af": {
+        "prompt": "Waarom moet ons water van natter gebiede na plekke soos Gauteng pyp?",
+        "options": {
+          "a": "Baie mense en nywerhede is in gebiede sonder genoeg plaaslike water",
+          "b": "Gauteng het te veel reën",
+          "c": "Water is net vir plase"
+        },
+        "hint": "Gauteng het die meeste mense.",
+        "why": "Gauteng se aanvraag is baie hoër as wat sy plaaslike riviere voorsien, dus word water van Lesotho en elders gebring."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WATER_USER_MIXED",
+        "c": "WATER_USER_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T4-01-06-Q3",
+      "objective": "SSG-G7-T4-01-06",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the ways households can use water responsibly.",
+        "options": {
+          "a": "fix leaking taps",
+          "b": "take short showers",
+          "c": "collect rainwater for the garden",
+          "d": "water the garden at midday in summer"
+        },
+        "hint": "When does water evaporate fastest?",
+        "why": "Fixing leaks, short showers and rain tanks save water. Watering at midday loses water to evaporation."
+      },
+      "af": {
+        "prompt": "Kies AL die maniere waarop huishoudings water verantwoordelik kan gebruik.",
+        "options": {
+          "a": "herstel lekkende krane",
+          "b": "stort kort",
+          "c": "vang reënwater vir die tuin op",
+          "d": "gee die tuin middag in die somer water"
+        },
+        "hint": "Wanneer verdamp water die vinnigste?",
+        "why": "Lekke herstel, kort stort en reëntenks spaar water. Middag water gee verloor water deur verdamping."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G7-T4-01-07-Q1",
+      "objective": "SSG-G7-T4-01-07",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the signs of an unhealthy river.",
+        "options": {
+          "a": "rubbish and foam in the water",
+          "b": "a bad smell",
+          "c": "few or no insects and fish",
+          "d": "clear water with many different small creatures"
+        },
+        "hint": "Which one shows a healthy river?",
+        "why": "Rubbish, smells and missing life show pollution. Many different small creatures show a healthy river."
+      },
+      "af": {
+        "prompt": "Kies AL die tekens van 'n ongesonde rivier.",
+        "options": {
+          "a": "rommel en skuim in die water",
+          "b": "'n slegte reuk",
+          "c": "min of geen insekte en visse nie",
+          "d": "helder water met baie verskillende klein diertjies"
+        },
+        "hint": "Watter een wys 'n gesonde rivier?",
+        "why": "Rommel, reuke en ontbrekende lewe wys besoedeling. Baie verskillende klein diertjies wys 'n gesonde rivier."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G7-T4-01-07-Q2",
+      "objective": "SSG-G7-T4-01-07",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do wetlands help keep rivers healthy?",
+        "options": {
+          "a": "They filter dirty water and slow down floods",
+          "b": "They make rivers salty",
+          "c": "They add rubbish to rivers"
+        },
+        "hint": "Wetlands are like sponges.",
+        "why": "Wetland plants trap dirt and soak up water like a sponge, cleaning it and reducing floods."
+      },
+      "af": {
+        "prompt": "Waarom help vleilande om riviere gesond te hou?",
+        "options": {
+          "a": "Hulle filtreer vuil water en vertraag oorstromings",
+          "b": "Hulle maak riviere sout",
+          "c": "Hulle voeg rommel by riviere"
+        },
+        "hint": "Vleilande is soos sponse.",
+        "why": "Vleilandplante vang vuil vas en suig water op soos 'n spons, wat dit skoonmaak en oorstromings verminder."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WATER_USER_MIXED",
+        "c": "CAUSE_EFFECT_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G7-T4-01-07-Q3",
+      "objective": "SSG-G7-T4-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "Invasive alien trees along rivers use a lot of water and should be removed.",
+        "hint": "Think of the Working for Water programme.",
+        "why": "True: alien trees like some gums and wattles use much more water than local plants."
+      },
+      "af": {
+        "prompt": "Indringerbome langs riviere gebruik baie water en moet verwyder word.",
+        "hint": "Dink aan die Werk vir Water-program.",
+        "why": "Waar: indringerbome soos sommige bloekoms en wattels gebruik baie meer water as plaaslike plante."
+      },
+      "answer": "true"
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "SSG-G7-T1-01-01",
+      "why": "Orientation to Grade 7 Geography and revision of compass points and latitude and longitude: the teacher talks the class through it."
+    },
+    {
+      "objective": "SSG-G7-T1-01-05",
+      "why": "The Term 1 project: each learner draws a sketch map of their own area from their own observations."
+    }
+  ]
+}

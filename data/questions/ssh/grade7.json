@@ -1,0 +1,2223 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "SSH",
+  "grade": 7,
+  "note": "Grade 7 Social Sciences (History), Terms 1-4: 3 or more questions per objective (Stage 29d). Written by Claude from the objectives' own words; Afrikaans uses the KABV Sosiale Wetenskappe terms. Draft, not teacher-reviewed.",
+  "mixUps": {
+    "COLONIST_GROUP_MIXED": {
+      "en": "Mixes up the groups at the Cape (VOC officials, free burghers, trekboers, Huguenots).",
+      "af": "Verwar die groepe aan die Kaap (VOC-amptenare, vryburgers, trekboere, Hugenote)."
+    },
+    "DATE_ORDER_MIXED": {
+      "en": "Mixes up the order of events in time.",
+      "af": "Verwar die volgorde van gebeure in tyd."
+    },
+    "FRONTIER_MIXED": {
+      "en": "Mixes up the eastern frontier (conflict with the Xhosa) and the northern frontier (trade with the Kora, Griqua and Tswana).",
+      "af": "Verwar die oosgrens (konflik met die Xhosa) en die noordgrens (handel met die Kora, Griekwa en Tswana)."
+    },
+    "PERSON_ROLE_MIXED": {
+      "en": "Mixes up which person did what.",
+      "af": "Verwar watter persoon wat gedoen het."
+    },
+    "SLAVERY_TYPE_MIXED": {
+      "en": "Mixes up slavery in West Africa before Europeans with the Atlantic plantation slavery.",
+      "af": "Verwar slawerny in Wes-Afrika voor die Europeërs met die Atlantiese plantasieslawerny."
+    },
+    "STATIC_SOCIETY": {
+      "en": "Thinks African societies long ago were poor, unchanging or had no learning.",
+      "af": "Dink Afrika-samelewings van lank gelede was arm, het nie verander nie of het geen geleerdheid gehad nie."
+    },
+    "TRADE_GOODS_MIXED": {
+      "en": "Mixes up which goods went north across the Sahara and which went south.",
+      "af": "Verwar watter goedere noord oor die Sahara gegaan het en watter suid."
+    }
+  },
+  "questions": [
+    {
+      "id": "SSH-G7-T1-01-02-Q1",
+      "objective": "SSH-G7-T1-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each good to the direction it travelled across the Sahara.",
+        "options": {
+          "a": "salt",
+          "b": "gold"
+        },
+        "targets": {
+          "1": "north, from Mali to North Africa and Europe",
+          "2": "south, from the Sahara and North Africa into Mali"
+        },
+        "hint": "Mali was rich in gold but needed salt.",
+        "why": "Salt went south into Mali and was exchanged for gold, which went north."
+      },
+      "af": {
+        "prompt": "Pas elke handelsitem by die rigting waarin dit oor die Sahara gereis het.",
+        "options": {
+          "a": "sout",
+          "b": "goud"
+        },
+        "targets": {
+          "1": "noord, van Mali na Noord-Afrika en Europa",
+          "2": "suid, van die Sahara en Noord-Afrika na Mali"
+        },
+        "hint": "Mali was ryk aan goud maar het sout nodig gehad.",
+        "why": "Sout het suid na Mali gegaan en is vir goud verruil, wat noord gegaan het."
+      },
+      "answer": {
+        "a": "2",
+        "b": "1"
+      }
+    },
+    {
+      "id": "SSH-G7-T1-01-02-Q2",
+      "objective": "SSH-G7-T1-01-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why was salt so valuable in West Africa?",
+        "options": {
+          "a": "People needed it in the heat and to preserve food, but there was little locally",
+          "b": "It was used to make gold",
+          "c": "It was used as camel food only"
+        },
+        "hint": "Think of the hot climate.",
+        "why": "People and animals lose salt by sweating, and salt preserves food, so it was in high demand."
+      },
+      "af": {
+        "prompt": "Waarom was sout so waardevol in Wes-Afrika?",
+        "options": {
+          "a": "Mense het dit in die hitte en om voedsel te preserveer nodig gehad, maar daar was min plaaslik",
+          "b": "Dit is gebruik om goud te maak",
+          "c": "Dit is net as kameelkos gebruik"
+        },
+        "hint": "Dink aan die warm klimaat.",
+        "why": "Mense en diere verloor sout deur sweet, en sout preserveer voedsel, dus was daar groot aanvraag daarna."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TRADE_GOODS_MIXED",
+        "c": "TRADE_GOODS_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T1-01-02-Q3",
+      "objective": "SSH-G7-T1-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Muslim traders helped spread Islam across North Africa and into West Africa.",
+        "hint": "Traders brought ideas as well as goods.",
+        "why": "True: from about the 9th century, traders on the caravan routes spread Islam into West Africa."
+      },
+      "af": {
+        "prompt": "Moslemhandelaars het gehelp om Islam oor Noord-Afrika en na Wes-Afrika te versprei.",
+        "hint": "Handelaars het idees sowel as goedere gebring.",
+        "why": "Waar: vanaf omtrent die 9de eeu het handelaars op die karavaanroetes Islam na Wes-Afrika versprei."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G7-T1-01-03-Q1",
+      "objective": "SSH-G7-T1-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who ruled Mali at the height of its power in the early 14th century?",
+        "options": {
+          "a": "Mansa Musa",
+          "b": "Leo Africanus",
+          "c": "Harriet Tubman",
+          "d": "Robert Moffat"
+        },
+        "hint": "'Mansa' means king.",
+        "why": "Mansa Musa ruled Mali at its richest and most powerful."
+      },
+      "af": {
+        "prompt": "Wie het Mali op die hoogtepunt van sy mag in die vroeë 14de eeu regeer?",
+        "options": {
+          "a": "Mansa Musa",
+          "b": "Leo Africanus",
+          "c": "Harriet Tubman",
+          "d": "Robert Moffat"
+        },
+        "hint": "'Mansa' beteken koning.",
+        "why": "Mansa Musa het Mali op sy rykste en magtigste regeer."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PERSON_ROLE_MIXED",
+        "c": "PERSON_ROLE_MIXED",
+        "d": "PERSON_ROLE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T1-01-03-Q2",
+      "objective": "SSH-G7-T1-01-03",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why did Mansa Musa's pilgrimage to Mecca make Mali famous?",
+        "options": {
+          "a": "He travelled with so much gold that people in Cairo and beyond heard of Mali's wealth",
+          "b": "He was the first person to cross the sea",
+          "c": "He found salt in Mecca"
+        },
+        "hint": "He gave away a lot of gold on the way.",
+        "why": "Mansa Musa spent and gave away so much gold that the price of gold in Cairo fell, and Mali appeared on maps of the world."
+      },
+      "af": {
+        "prompt": "Waarom het Mansa Musa se pelgrimstog na Mekka Mali beroemd gemaak?",
+        "options": {
+          "a": "Hy het met soveel goud gereis dat mense in Kaïro en verder van Mali se rykdom gehoor het",
+          "b": "Hy was die eerste persoon wat die see oorgesteek het",
+          "c": "Hy het sout in Mekka gevind"
+        },
+        "hint": "Hy het langs die pad baie goud weggegee.",
+        "why": "Mansa Musa het soveel goud spandeer en weggegee dat die prys van goud in Kaïro gedaal het, en Mali het op wêreldkaarte verskyn."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PERSON_ROLE_MIXED",
+        "c": "TRADE_GOODS_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T1-01-03-Q3",
+      "objective": "SSH-G7-T1-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "A pilgrimage is a journey to a holy place for religious reasons.",
+        "hint": "Mecca is a holy city for Muslims.",
+        "why": "True: Mansa Musa made the pilgrimage (hajj) to Mecca in 1324."
+      },
+      "af": {
+        "prompt": "'n Pelgrimstog is 'n reis na 'n heilige plek om godsdienstige redes.",
+        "hint": "Mekka is 'n heilige stad vir Moslems.",
+        "why": "Waar: Mansa Musa het in 1324 die pelgrimstog (hadj) na Mekka onderneem."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G7-T1-01-04-Q1",
+      "objective": "SSH-G7-T1-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What were the great mosques of Mali, such as the Djinguereber Mosque in Timbuktu, mainly built from?",
+        "options": {
+          "a": "mud bricks and wood",
+          "b": "glass and steel",
+          "c": "gold bars",
+          "d": "plastic"
+        },
+        "hint": "They used local materials.",
+        "why": "The mosques were built of sun-dried mud bricks, with wooden beams sticking out of the walls."
+      },
+      "af": {
+        "prompt": "Waarvan is die groot moskees van Mali, soos die Djinguereber-moskee in Timboektoe, hoofsaaklik gebou?",
+        "options": {
+          "a": "modderstene en hout",
+          "b": "glas en staal",
+          "c": "goudstawe",
+          "d": "plastiek"
+        },
+        "hint": "Hulle het plaaslike materiale gebruik.",
+        "why": "Die moskees is van songedroogde modderstene gebou, met houtbalke wat uit die mure steek."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G7-T1-01-04-Q2",
+      "objective": "SSH-G7-T1-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "The wooden beams sticking out of the walls of Mali's mud mosques are used as scaffolding when the walls are repaired.",
+        "hint": "Mud walls need repairs after the rains.",
+        "why": "True: every year the community replasters the walls, standing on the beams."
+      },
+      "af": {
+        "prompt": "Die houtbalke wat uit die mure van Mali se moddermoskees steek, word as steierwerk gebruik wanneer die mure herstel word.",
+        "hint": "Moddermure moet ná die reëns herstel word.",
+        "why": "Waar: elke jaar pleister die gemeenskap die mure weer, terwyl hulle op die balke staan."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G7-T1-01-04-Q3",
+      "objective": "SSH-G7-T1-01-04",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why did Mansa Musa have a great mosque built in Timbuktu?",
+        "options": {
+          "a": "To show the importance of Islam and Mali's wealth, and for worship and learning",
+          "b": "To store salt",
+          "c": "As a market for camels"
+        },
+        "hint": "Mosques were for prayer and for teaching.",
+        "why": "The mosque was a place of worship and study and a sign of the power of Mali and its faith."
+      },
+      "af": {
+        "prompt": "Waarom het Mansa Musa 'n groot moskee in Timboektoe laat bou?",
+        "options": {
+          "a": "Om die belangrikheid van Islam en Mali se rykdom te wys, en vir aanbidding en leer",
+          "b": "Om sout te stoor",
+          "c": "As 'n mark vir kamele"
+        },
+        "hint": "Moskees was vir gebed en vir onderrig.",
+        "why": "Die moskee was 'n plek van aanbidding en studie en 'n teken van die mag van Mali en sy geloof."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TRADE_GOODS_MIXED",
+        "c": "TRADE_GOODS_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T1-01-05-Q1",
+      "objective": "SSH-G7-T1-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What was Leo Africanus's famous book called?",
+        "options": {
+          "a": "Description of Africa (1550)",
+          "b": "The Underground Railroad",
+          "c": "The Constitution",
+          "d": "Timbuktu Manuscripts"
+        },
+        "hint": "He described what he saw in Africa.",
+        "why": "Leo Africanus wrote Description of Africa, published in 1550, about his travels."
+      },
+      "af": {
+        "prompt": "Wat was Leo Africanus se beroemde boek se naam?",
+        "options": {
+          "a": "Beskrywing van Afrika (1550)",
+          "b": "Die Ondergrondse Spoorweg",
+          "c": "Die Grondwet",
+          "d": "Timboektoe-manuskripte"
+        },
+        "hint": "Hy het beskryf wat hy in Afrika gesien het.",
+        "why": "Leo Africanus het Beskrywing van Afrika geskryf, wat in 1550 gepubliseer is, oor sy reise."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PERSON_ROLE_MIXED",
+        "d": "PERSON_ROLE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T1-01-05-Q2",
+      "objective": "SSH-G7-T1-01-05",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why is Leo Africanus's book a useful historical source?",
+        "options": {
+          "a": "He was an eyewitness who visited Timbuktu himself",
+          "b": "He wrote it 500 years after visiting",
+          "c": "It is a novel with no real places"
+        },
+        "hint": "Who saw it with their own eyes?",
+        "why": "An eyewitness account tells us what someone saw at the time, though historians still check it against other sources."
+      },
+      "af": {
+        "prompt": "Waarom is Leo Africanus se boek 'n nuttige historiese bron?",
+        "options": {
+          "a": "Hy was 'n ooggetuie wat Timboektoe self besoek het",
+          "b": "Hy het dit 500 jaar ná sy besoek geskryf",
+          "c": "Dit is 'n roman sonder werklike plekke"
+        },
+        "hint": "Wie het dit met hul eie oë gesien?",
+        "why": "'n Ooggetuieverslag vertel ons wat iemand destyds gesien het, hoewel historici dit steeds teen ander bronne toets."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DATE_ORDER_MIXED",
+        "c": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G7-T1-01-05-Q3",
+      "objective": "SSH-G7-T1-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "Leo Africanus wrote that books were sold in Timbuktu for more money than other goods.",
+        "hint": "Timbuktu valued learning.",
+        "why": "True: he described a busy book trade, showing how much Timbuktu valued learning."
+      },
+      "af": {
+        "prompt": "Leo Africanus het geskryf dat boeke in Timboektoe vir meer geld as ander goedere verkoop is.",
+        "hint": "Timboektoe het geleerdheid hoog geag.",
+        "why": "Waar: hy het 'n bedrywige boekhandel beskryf, wat wys hoe hoog Timboektoe geleerdheid geag het."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G7-T1-01-06-Q1",
+      "objective": "SSH-G7-T1-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why did Timbuktu become a great trade centre?",
+        "options": {
+          "a": "It was where the desert caravan routes met the Niger River",
+          "b": "It was on the coast of the Atlantic",
+          "c": "It had the only gold mine in the world",
+          "d": "It was in Europe"
+        },
+        "hint": "Camels on one side, boats on the other.",
+        "why": "Timbuktu was near the Niger River at the edge of the Sahara, so goods moved between camels and river boats there."
+      },
+      "af": {
+        "prompt": "Waarom het Timboektoe 'n groot handelsentrum geword?",
+        "options": {
+          "a": "Dit was waar die woestynkaravaanroetes die Nigerrivier ontmoet het",
+          "b": "Dit was aan die kus van die Atlantiese Oseaan",
+          "c": "Dit het die enigste goudmyn in die wêreld gehad",
+          "d": "Dit was in Europa"
+        },
+        "hint": "Kamele aan die een kant, bote aan die ander.",
+        "why": "Timboektoe was naby die Nigerrivier aan die rand van die Sahara, dus het goedere daar tussen kamele en rivierbote beweeg."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G7-T1-01-06-Q2",
+      "objective": "SSH-G7-T1-01-06",
+      "format": "order",
+      "en": {
+        "prompt": "Put the journey of a salt caravan in order.",
+        "options": {
+          "a": "Gold is carried north to the Mediterranean",
+          "b": "Salt is cut in slabs in the Sahara",
+          "c": "Camels carry the salt south across the desert",
+          "d": "The salt is traded for gold in Timbuktu"
+        },
+        "hint": "Salt starts in the desert.",
+        "why": "Salt was mined in the desert, carried south, traded for gold at Timbuktu, and gold went north."
+      },
+      "af": {
+        "prompt": "Rangskik die reis van 'n soutkaravaan in volgorde.",
+        "options": {
+          "a": "Goud word noord na die Middellandse See gedra",
+          "b": "Sout word in blokke in die Sahara gesny",
+          "c": "Kamele dra die sout suid oor die woestyn",
+          "d": "Die sout word in Timboektoe vir goud verhandel"
+        },
+        "hint": "Sout begin in die woestyn.",
+        "why": "Sout is in die woestyn ontgin, suid gedra, in Timboektoe vir goud verhandel, en goud het noord gegaan."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSH-G7-T1-01-06-Q3",
+      "objective": "SSH-G7-T1-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Camels were well suited to desert trade because they can travel long distances with little water.",
+        "hint": "They are called 'ships of the desert'.",
+        "why": "True: camels can go days without water and carry heavy loads across sand."
+      },
+      "af": {
+        "prompt": "Kamele was goed geskik vir woestynhandel omdat hulle lang afstande met min water kan aflê.",
+        "hint": "Hulle word 'skepe van die woestyn' genoem.",
+        "why": "Waar: kamele kan dae sonder water klaarkom en swaar vragte oor sand dra."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G7-T1-01-07-Q1",
+      "objective": "SSH-G7-T1-01-07",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the subjects scholars studied in Timbuktu.",
+        "options": {
+          "a": "mathematics",
+          "b": "astronomy",
+          "c": "medicine",
+          "d": "computer programming"
+        },
+        "hint": "Which one did not exist then?",
+        "why": "Scholars studied mathematics, astronomy, medicine, law, history and much more. Computers did not exist."
+      },
+      "af": {
+        "prompt": "Kies AL die vakke wat geleerdes in Timboektoe bestudeer het.",
+        "options": {
+          "a": "wiskunde",
+          "b": "sterrekunde",
+          "c": "medisyne",
+          "d": "rekenaarprogrammering"
+        },
+        "hint": "Watter een het toe nie bestaan nie?",
+        "why": "Geleerdes het wiskunde, sterrekunde, medisyne, regte, geskiedenis en nog baie meer bestudeer. Rekenaars het nie bestaan nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G7-T1-01-07-Q2",
+      "objective": "SSH-G7-T1-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "Students came from across Africa and the Muslim world to study in Timbuktu.",
+        "hint": "It was a famous centre of learning.",
+        "why": "True: Timbuktu's mosques and scholars attracted thousands of students."
+      },
+      "af": {
+        "prompt": "Studente het van regoor Afrika en die Moslemwêreld gekom om in Timboektoe te studeer.",
+        "hint": "Dit was 'n beroemde opvoedkundige sentrum.",
+        "why": "Waar: Timboektoe se moskees en geleerdes het duisende studente gelok."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G7-T1-01-07-Q3",
+      "objective": "SSH-G7-T1-01-07",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "What does Timbuktu as a centre of learning show about African history?",
+        "options": {
+          "a": "Africa had important centres of science and writing long before colonial times",
+          "b": "Africa had no writing",
+          "c": "Learning only came from Europe"
+        },
+        "hint": "Think of the manuscripts.",
+        "why": "Timbuktu shows that African societies had their own traditions of science, writing and scholarship."
+      },
+      "af": {
+        "prompt": "Wat wys Timboektoe as 'n opvoedkundige sentrum oor die Afrika-geskiedenis?",
+        "options": {
+          "a": "Afrika het belangrike sentrums van wetenskap en skrif gehad lank voor koloniale tye",
+          "b": "Afrika het geen skrif gehad nie",
+          "c": "Geleerdheid het net van Europa gekom"
+        },
+        "hint": "Dink aan die manuskripte.",
+        "why": "Timboektoe wys dat Afrika-samelewings hul eie tradisies van wetenskap, skrif en geleerdheid gehad het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "STATIC_SOCIETY",
+        "c": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G7-T1-01-08-Q1",
+      "objective": "SSH-G7-T1-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What are the Timbuktu manuscripts?",
+        "options": {
+          "a": "hundreds of thousands of old handwritten books and documents",
+          "b": "maps of the Underground Railroad",
+          "c": "photos from 1990",
+          "d": "salt slabs"
+        },
+        "hint": "'Manu' means hand: written by hand.",
+        "why": "The manuscripts are old handwritten texts on science, religion, law and history, kept by Timbuktu families."
+      },
+      "af": {
+        "prompt": "Wat is die Timboektoe-manuskripte?",
+        "options": {
+          "a": "honderdduisende ou handgeskrewe boeke en dokumente",
+          "b": "kaarte van die Ondergrondse Spoorweg",
+          "c": "foto's van 1990",
+          "d": "soutblokke"
+        },
+        "hint": "'Manu' beteken hand: met die hand geskryf.",
+        "why": "Die manuskripte is ou handgeskrewe tekste oor wetenskap, godsdiens, regte en geskiedenis, wat deur Timboektoe-families bewaar word."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G7-T1-01-08-Q2",
+      "objective": "SSH-G7-T1-01-08",
+      "format": "true_false",
+      "en": {
+        "prompt": "South Africa helped Mali to build a new library and to preserve the Timbuktu manuscripts.",
+        "hint": "This was a South Africa–Mali project.",
+        "why": "True: the South Africa–Mali Timbuktu Manuscripts Project helped build a library and train people to conserve the manuscripts."
+      },
+      "af": {
+        "prompt": "Suid-Afrika het Mali gehelp om 'n nuwe biblioteek te bou en die Timboektoe-manuskripte te bewaar.",
+        "hint": "Dit was 'n Suid-Afrika–Mali-projek.",
+        "why": "Waar: die Suid-Afrika–Mali Timboektoe-manuskripteprojek het gehelp om 'n biblioteek te bou en mense op te lei om die manuskripte te bewaar."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G7-T1-01-08-Q3",
+      "objective": "SSH-G7-T1-01-08",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why is Timbuktu a World Heritage Site?",
+        "options": {
+          "a": "Its mosques and history as a centre of learning matter to all people",
+          "b": "It is the newest city in Africa",
+          "c": "It has the tallest buildings in the world"
+        },
+        "hint": "World Heritage is about value to the whole world.",
+        "why": "Timbuktu's mud mosques and its role in learning and trade are important to the history of all humanity."
+      },
+      "af": {
+        "prompt": "Waarom is Timboektoe 'n Wêrelderfenisterrein?",
+        "options": {
+          "a": "Sy moskees en geskiedenis as 'n opvoedkundige sentrum is vir alle mense belangrik",
+          "b": "Dit is die nuutste stad in Afrika",
+          "c": "Dit het die hoogste geboue in die wêreld"
+        },
+        "hint": "Wêrelderfenis gaan oor waarde vir die hele wêreld.",
+        "why": "Timboektoe se moddermoskees en sy rol in leer en handel is belangrik vir die geskiedenis van die hele mensdom."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DATE_ORDER_MIXED",
+        "c": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G7-T2-01-01-Q1",
+      "objective": "SSH-G7-T2-01-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "How was slavery in West Africa before Europeans usually different from slavery on American plantations?",
+        "options": {
+          "a": "Enslaved people could often marry, own property and become part of the family over time",
+          "b": "There was no difference",
+          "c": "Slaves in West Africa were shipped across the ocean"
+        },
+        "hint": "In West Africa, slaves were often part of a household.",
+        "why": "In West Africa many slaves had some rights and their children could be free. Plantation slavery treated people as property for life."
+      },
+      "af": {
+        "prompt": "Hoe het slawerny in Wes-Afrika voor die Europeërs gewoonlik verskil van slawerny op Amerikaanse plantasies?",
+        "options": {
+          "a": "Verslaafde mense kon dikwels trou, eiendom besit en mettertyd deel van die familie word",
+          "b": "Daar was geen verskil nie",
+          "c": "Slawe in Wes-Afrika is oor die oseaan gestuur"
+        },
+        "hint": "In Wes-Afrika was slawe dikwels deel van 'n huishouding.",
+        "why": "In Wes-Afrika het baie slawe sekere regte gehad en hul kinders kon vry wees. Plantasieslawerny het mense lewenslank as eiendom behandel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SLAVERY_TYPE_MIXED",
+        "c": "SLAVERY_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T2-01-01-Q2",
+      "objective": "SSH-G7-T2-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Before the European slave trade, West Africa had wealthy kingdoms and busy trade routes.",
+        "hint": "Think of Mali.",
+        "why": "True: kingdoms such as Mali, Songhai and Benin were rich and organised."
+      },
+      "af": {
+        "prompt": "Voor die Europese slawehandel het Wes-Afrika ryk koninkryke en bedrywige handelsroetes gehad.",
+        "hint": "Dink aan Mali.",
+        "why": "Waar: koninkryke soos Mali, Songhai en Benin was ryk en georganiseerd."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G7-T2-01-01-Q3",
+      "objective": "SSH-G7-T2-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In West Africa before the Europeans, how did people most often become enslaved?",
+        "options": {
+          "a": "as prisoners of war or to pay debts",
+          "b": "by being bought online",
+          "c": "by being born in Europe",
+          "d": "by winning a race"
+        },
+        "hint": "Think about wars between states.",
+        "why": "People often became slaves as war captives or because of debt."
+      },
+      "af": {
+        "prompt": "In Wes-Afrika voor die Europeërs, hoe het mense meestal verslaaf geraak?",
+        "options": {
+          "a": "as krygsgevangenes of om skuld te betaal",
+          "b": "deur aanlyn gekoop te word",
+          "c": "deur in Europa gebore te word",
+          "d": "deur 'n wedren te wen"
+        },
+        "hint": "Dink aan oorloë tussen state.",
+        "why": "Mense het dikwels slawe geword as krygsgevangenes of weens skuld."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G7-T2-01-02-Q1",
+      "objective": "SSH-G7-T2-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the crops grown on plantations in the American South with slave labour.",
+        "options": {
+          "a": "cotton",
+          "b": "tobacco",
+          "c": "rice",
+          "d": "cocoa"
+        },
+        "hint": "One of these grows in West Africa.",
+        "why": "Cotton, tobacco, rice and sugar cane were plantation crops in the American South."
+      },
+      "af": {
+        "prompt": "Kies AL die gewasse wat met slawe-arbeid op plantasies in die Amerikaanse Suide verbou is.",
+        "options": {
+          "a": "katoen",
+          "b": "tabak",
+          "c": "rys",
+          "d": "kakao"
+        },
+        "hint": "Een van hierdie groei in Wes-Afrika.",
+        "why": "Katoen, tabak, rys en suikerriet was plantasiegewasse in die Amerikaanse Suide."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G7-T2-01-02-Q2",
+      "objective": "SSH-G7-T2-01-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why did plantation owners use slave labour?",
+        "options": {
+          "a": "It gave them many workers they did not pay, so they made bigger profits",
+          "b": "Slaves asked to work there",
+          "c": "There was no work to do"
+        },
+        "hint": "Plantations needed huge numbers of workers.",
+        "why": "Enslaved people were forced to work without pay, which made the owners rich."
+      },
+      "af": {
+        "prompt": "Waarom het plantasie-eienaars slawe-arbeid gebruik?",
+        "options": {
+          "a": "Dit het hulle baie werkers gegee wat hulle nie betaal het nie, dus het hulle groter wins gemaak",
+          "b": "Slawe het gevra om daar te werk",
+          "c": "Daar was geen werk om te doen nie"
+        },
+        "hint": "Plantasies het groot getalle werkers nodig gehad.",
+        "why": "Verslaafde mense is gedwing om sonder betaling te werk, wat die eienaars ryk gemaak het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SLAVERY_TYPE_MIXED",
+        "c": "SLAVERY_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T2-01-02-Q3",
+      "objective": "SSH-G7-T2-01-02",
+      "format": "order",
+      "en": {
+        "prompt": "Put the stages of the transatlantic slave trade in order.",
+        "options": {
+          "a": "They are sold at slave markets in the Americas",
+          "b": "People are captured in West Africa",
+          "c": "They are held in forts on the coast",
+          "d": "They are shipped across the Atlantic (the Middle Passage)"
+        },
+        "hint": "Capture comes first.",
+        "why": "People were captured, held on the coast, shipped across the ocean in terrible conditions, and sold."
+      },
+      "af": {
+        "prompt": "Rangskik die fases van die trans-Atlantiese slawehandel in volgorde.",
+        "options": {
+          "a": "Hulle word by slawemarkte in Amerika verkoop",
+          "b": "Mense word in Wes-Afrika gevange geneem",
+          "c": "Hulle word in forte aan die kus aangehou",
+          "d": "Hulle word oor die Atlantiese Oseaan verskeep (die Middelroete)"
+        },
+        "hint": "Gevangeneming kom eerste.",
+        "why": "Mense is gevange geneem, aan die kus aangehou, in verskriklike toestande oor die oseaan verskeep, en verkoop."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSH-G7-T2-01-03-Q1",
+      "objective": "SSH-G7-T2-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "About how many Africans were taken across the Atlantic in the slave trade?",
+        "options": {
+          "a": "about 12 million",
+          "b": "about 1 000",
+          "c": "about 100",
+          "d": "about 50 000"
+        },
+        "hint": "It was the largest forced migration in history.",
+        "why": "Historians estimate about 12 million Africans were forced onto ships; many died on the way."
+      },
+      "af": {
+        "prompt": "Omtrent hoeveel Afrikane is in die slawehandel oor die Atlantiese Oseaan geneem?",
+        "options": {
+          "a": "omtrent 12 miljoen",
+          "b": "omtrent 1 000",
+          "c": "omtrent 100",
+          "d": "omtrent 50 000"
+        },
+        "hint": "Dit was die grootste gedwonge migrasie in die geskiedenis.",
+        "why": "Historici skat omtrent 12 miljoen Afrikane is op skepe gedwing; baie het onderweg gesterf."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G7-T2-01-03-Q2",
+      "objective": "SSH-G7-T2-01-03",
+      "format": "order",
+      "en": {
+        "prompt": "Put the journey of cotton grown by enslaved people in order.",
+        "options": {
+          "a": "The cloth is sold around the world, including in Africa",
+          "b": "Enslaved people pick cotton in the American South",
+          "c": "The cotton is shipped to Britain",
+          "d": "Factories turn it into cloth"
+        },
+        "hint": "Raw material first, then manufacturing.",
+        "why": "Cotton grown by slaves fed British factories, and the cloth was sold worldwide."
+      },
+      "af": {
+        "prompt": "Rangskik die reis van katoen wat deur verslaafde mense verbou is in volgorde.",
+        "options": {
+          "a": "Die lap word oor die wêreld verkoop, ook in Afrika",
+          "b": "Verslaafde mense pluk katoen in die Amerikaanse Suide",
+          "c": "Die katoen word na Brittanje verskeep",
+          "d": "Fabrieke verander dit in lap"
+        },
+        "hint": "Eers grondstof, dan vervaardiging.",
+        "why": "Katoen wat deur slawe verbou is, het Britse fabrieke gevoed, en die lap is wêreldwyd verkoop."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSH-G7-T2-01-03-Q3",
+      "objective": "SSH-G7-T2-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "At slave markets, enslaved people were sold like property and families were often separated.",
+        "hint": "Owners bought individuals.",
+        "why": "True: family members were often sold to different owners and never saw each other again."
+      },
+      "af": {
+        "prompt": "By slawemarkte is verslaafde mense soos eiendom verkoop en gesinne is dikwels geskei.",
+        "hint": "Eienaars het individue gekoop.",
+        "why": "Waar: gesinslede is dikwels aan verskillende eienaars verkoop en het mekaar nooit weer gesien nie."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G7-T2-01-04-Q1",
+      "objective": "SSH-G7-T2-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Enslaved people on plantations sang songs called spirituals. What did these songs often express?",
+        "options": {
+          "a": "hope, faith and longing for freedom",
+          "b": "happiness about slavery",
+          "c": "instructions for growing cotton",
+          "d": "nothing at all"
+        },
+        "hint": "Songs kept spirits up.",
+        "why": "Spirituals expressed faith, sorrow and hope for freedom, and some carried hidden messages about escape."
+      },
+      "af": {
+        "prompt": "Verslaafde mense op plantasies het liedere gesing wat spirituals genoem word. Wat het hierdie liedere dikwels uitgedruk?",
+        "options": {
+          "a": "hoop, geloof en verlange na vryheid",
+          "b": "blydskap oor slawerny",
+          "c": "instruksies om katoen te verbou",
+          "d": "glad niks nie"
+        },
+        "hint": "Liedere het moed gegee.",
+        "why": "Spirituals het geloof, smart en hoop op vryheid uitgedruk, en sommige het versteekte boodskappe oor ontsnapping gedra."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G7-T2-01-04-Q2",
+      "objective": "SSH-G7-T2-01-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the ways enslaved people quietly resisted slavery.",
+        "options": {
+          "a": "working slowly on purpose",
+          "b": "pretending not to understand orders",
+          "c": "running away",
+          "d": "thanking the owners"
+        },
+        "hint": "Resistance pushes back against slavery.",
+        "why": "Working slowly, pretending not to understand and running away were forms of resistance."
+      },
+      "af": {
+        "prompt": "Kies AL die maniere waarop verslaafde mense stilweg teen slawerny weerstand gebied het.",
+        "options": {
+          "a": "doelbewus stadig werk",
+          "b": "maak asof hulle bevele nie verstaan nie",
+          "c": "weghardloop",
+          "d": "die eienaars bedank"
+        },
+        "hint": "Weerstand druk terug teen slawerny.",
+        "why": "Stadig werk, maak asof hulle nie verstaan nie en weghardloop was vorme van weerstand."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G7-T2-01-04-Q3",
+      "objective": "SSH-G7-T2-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Keeping their own stories and songs alive helped enslaved people hold on to their culture.",
+        "hint": "Culture can be a form of resistance.",
+        "why": "True: stories and songs kept memories, identity and hope alive."
+      },
+      "af": {
+        "prompt": "Om hul eie stories en liedere lewend te hou het verslaafde mense gehelp om aan hul kultuur vas te hou.",
+        "hint": "Kultuur kan 'n vorm van weerstand wees.",
+        "why": "Waar: stories en liedere het herinneringe, identiteit en hoop lewend gehou."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G7-T2-01-05-Q1",
+      "objective": "SSH-G7-T2-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who led an armed revolt of enslaved people in Virginia in 1831?",
+        "options": {
+          "a": "Nat Turner",
+          "b": "Harriet Tubman",
+          "c": "John Brown",
+          "d": "Mansa Musa"
+        },
+        "hint": "His revolt was in 1831.",
+        "why": "Nat Turner led a slave rebellion in Virginia in 1831."
+      },
+      "af": {
+        "prompt": "Wie het in 1831 'n gewapende opstand van verslaafde mense in Virginië gelei?",
+        "options": {
+          "a": "Nat Turner",
+          "b": "Harriet Tubman",
+          "c": "John Brown",
+          "d": "Mansa Musa"
+        },
+        "hint": "Sy opstand was in 1831.",
+        "why": "Nat Turner het in 1831 'n slawe-opstand in Virginië gelei."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PERSON_ROLE_MIXED",
+        "c": "PERSON_ROLE_MIXED",
+        "d": "PERSON_ROLE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T2-01-05-Q2",
+      "objective": "SSH-G7-T2-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What happened on the ship Amistad in 1839?",
+        "options": {
+          "a": "Captured Africans led by Joseph Cinque took control of the ship",
+          "b": "Mansa Musa sailed to Mecca",
+          "c": "The first heart transplant took place",
+          "d": "Gold was found"
+        },
+        "hint": "It was a mutiny.",
+        "why": "Captured Africans, led by Joseph Cinque (Sengbe Pieh), rose up and took over the ship."
+      },
+      "af": {
+        "prompt": "Wat het in 1839 op die skip Amistad gebeur?",
+        "options": {
+          "a": "Gevange Afrikane gelei deur Joseph Cinque het beheer van die skip oorgeneem",
+          "b": "Mansa Musa het na Mekka geseil",
+          "c": "Die eerste hartoorplanting het plaasgevind",
+          "d": "Goud is gevind"
+        },
+        "hint": "Dit was 'n muitery.",
+        "why": "Gevange Afrikane, gelei deur Joseph Cinque (Sengbe Pieh), het in opstand gekom en die skip oorgeneem."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PERSON_ROLE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T2-01-05-Q3",
+      "objective": "SSH-G7-T2-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "After a court case in the United States, the Amistad Africans were freed and many returned to Africa.",
+        "hint": "The case went to the highest court.",
+        "why": "True: in 1841 the US Supreme Court ruled they were free, and many went home to Sierra Leone."
+      },
+      "af": {
+        "prompt": "Ná 'n hofsaak in die Verenigde State is die Amistad-Afrikane vrygelaat en baie het na Afrika teruggekeer.",
+        "hint": "Die saak het na die hoogste hof gegaan.",
+        "why": "Waar: in 1841 het die Amerikaanse Hooggeregshof bevind hulle is vry, en baie het na Sierra Leone teruggekeer."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G7-T2-01-06-Q1",
+      "objective": "SSH-G7-T2-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What was the Underground Railroad?",
+        "options": {
+          "a": "a secret network of routes and safe houses that helped enslaved people escape",
+          "b": "a real railway under the ground",
+          "c": "a gold mine",
+          "d": "a slave market"
+        },
+        "hint": "It was neither underground nor a railway.",
+        "why": "It was a secret network of people, routes and hiding places that helped escapees reach freedom in the North and Canada."
+      },
+      "af": {
+        "prompt": "Wat was die Ondergrondse Spoorweg?",
+        "options": {
+          "a": "'n geheime netwerk van roetes en veilige huise wat verslaafde mense gehelp het om te ontsnap",
+          "b": "'n regte spoorweg onder die grond",
+          "c": "'n goudmyn",
+          "d": "'n slawemark"
+        },
+        "hint": "Dit was nie ondergronds nie en ook nie 'n spoorweg nie.",
+        "why": "Dit was 'n geheime netwerk van mense, roetes en wegkruipplekke wat ontsnaptes gehelp het om vryheid in die Noorde en Kanada te bereik."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G7-T2-01-06-Q2",
+      "objective": "SSH-G7-T2-01-06",
+      "format": "match",
+      "en": {
+        "prompt": "Match each Underground Railroad word to its meaning.",
+        "options": {
+          "a": "conductor",
+          "b": "station",
+          "c": "passengers"
+        },
+        "targets": {
+          "1": "the people escaping",
+          "2": "a person who guided escapees",
+          "3": "a safe house to hide in"
+        },
+        "hint": "Railway words were used as a code.",
+        "why": "Conductors guided, stations were safe houses, and passengers were the people escaping."
+      },
+      "af": {
+        "prompt": "Pas elke Ondergrondse Spoorweg-woord by sy betekenis.",
+        "options": {
+          "a": "kondukteur",
+          "b": "stasie",
+          "c": "passasiers"
+        },
+        "targets": {
+          "1": "die mense wat ontsnap het",
+          "2": "'n persoon wat ontsnaptes gelei het",
+          "3": "'n veilige huis om in weg te kruip"
+        },
+        "hint": "Spoorwegwoorde is as 'n kode gebruik.",
+        "why": "Kondukteurs het gelei, stasies was veilige huise, en passasiers was die mense wat ontsnap het."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSH-G7-T2-01-06-Q3",
+      "objective": "SSH-G7-T2-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "People who helped on the Underground Railroad risked punishment by the law.",
+        "hint": "Helping escapees was illegal.",
+        "why": "True: it was against the law to help enslaved people escape, so helpers took great risks."
+      },
+      "af": {
+        "prompt": "Mense wat op die Ondergrondse Spoorweg gehelp het, het straf deur die wet gewaag.",
+        "hint": "Om ontsnaptes te help was onwettig.",
+        "why": "Waar: dit was teen die wet om verslaafde mense te help ontsnap, dus het helpers groot risiko's geneem."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G7-T2-01-07-Q1",
+      "objective": "SSH-G7-T2-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why was Harriet Tubman called 'Moses'?",
+        "options": {
+          "a": "She led many enslaved people to freedom",
+          "b": "She wrote the Constitution",
+          "c": "She sailed the Amistad",
+          "d": "She owned a plantation"
+        },
+        "hint": "Moses led his people out of slavery in the Bible.",
+        "why": "After escaping herself, Tubman returned many times to guide others to freedom."
+      },
+      "af": {
+        "prompt": "Waarom is Harriet Tubman 'Moses' genoem?",
+        "options": {
+          "a": "Sy het baie verslaafde mense na vryheid gelei",
+          "b": "Sy het die Grondwet geskryf",
+          "c": "Sy het die Amistad geseil",
+          "d": "Sy het 'n plantasie besit"
+        },
+        "hint": "Moses het in die Bybel sy volk uit slawerny gelei.",
+        "why": "Nadat sy self ontsnap het, het Tubman baie keer teruggekeer om ander na vryheid te lei."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PERSON_ROLE_MIXED",
+        "c": "PERSON_ROLE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T2-01-07-Q2",
+      "objective": "SSH-G7-T2-01-07",
+      "format": "order",
+      "en": {
+        "prompt": "Put these events in Harriet Tubman's life in order.",
+        "options": {
+          "a": "She returns again and again to lead others out",
+          "b": "She is born into slavery in Maryland",
+          "c": "She escapes to freedom (1849)"
+        },
+        "hint": "She had to be free before she could help others.",
+        "why": "Born enslaved, she escaped in 1849 and then went back many times to rescue others."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie gebeure in Harriet Tubman se lewe in volgorde.",
+        "options": {
+          "a": "Sy keer telkens terug om ander uit te lei",
+          "b": "Sy word in slawerny in Maryland gebore",
+          "c": "Sy ontsnap na vryheid (1849)"
+        },
+        "hint": "Sy moes vry wees voordat sy ander kon help.",
+        "why": "As slaaf gebore, het sy in 1849 ontsnap en toe baie keer teruggegaan om ander te red."
+      },
+      "answer": ["b", "c", "a"]
+    },
+    {
+      "id": "SSH-G7-T2-01-07-Q3",
+      "objective": "SSH-G7-T2-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "Harriet Tubman was a conductor on the Underground Railroad.",
+        "hint": "A conductor guided escapees.",
+        "why": "True: she guided about 70 people to freedom and helped many more."
+      },
+      "af": {
+        "prompt": "Harriet Tubman was 'n kondukteur op die Ondergrondse Spoorweg.",
+        "hint": "'n Kondukteur het ontsnaptes gelei.",
+        "why": "Waar: sy het omtrent 70 mense na vryheid gelei en nog baie meer gehelp."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G7-T2-01-08-Q1",
+      "objective": "SSH-G7-T2-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What did John Brown want to achieve?",
+        "options": {
+          "a": "to end slavery in the United States",
+          "b": "to start new plantations",
+          "c": "to find a sea route to India",
+          "d": "to build a mosque"
+        },
+        "hint": "He was an abolitionist.",
+        "why": "John Brown was an abolitionist: someone who fought to abolish slavery."
+      },
+      "af": {
+        "prompt": "Wat wou John Brown bereik?",
+        "options": {
+          "a": "om slawerny in die Verenigde State te beëindig",
+          "b": "om nuwe plantasies te begin",
+          "c": "om 'n seeroete na Indië te vind",
+          "d": "om 'n moskee te bou"
+        },
+        "hint": "Hy was 'n afskaffer.",
+        "why": "John Brown was 'n afskaffer: iemand wat geveg het om slawerny af te skaf."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PERSON_ROLE_MIXED",
+        "c": "PERSON_ROLE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T2-01-08-Q2",
+      "objective": "SSH-G7-T2-01-08",
+      "format": "true_false",
+      "en": {
+        "prompt": "In 1859 John Brown led an armed raid at Harpers Ferry to start an uprising against slavery.",
+        "hint": "He wanted to arm enslaved people.",
+        "why": "True: the raid did not start an uprising, and Brown was captured and executed, but it increased tension over slavery."
+      },
+      "af": {
+        "prompt": "In 1859 het John Brown 'n gewapende aanval by Harpers Ferry gelei om 'n opstand teen slawerny te begin.",
+        "hint": "Hy wou verslaafde mense bewapen.",
+        "why": "Waar: die aanval het nie 'n opstand begin nie, en Brown is gevang en tereggestel, maar dit het spanning oor slawerny verhoog."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G7-T2-01-08-Q3",
+      "objective": "SSH-G7-T2-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does it mean to abolish slavery?",
+        "options": {
+          "a": "to end it by law",
+          "b": "to make it bigger",
+          "c": "to move it to another country",
+          "d": "to write songs about it"
+        },
+        "hint": "Abolish = do away with.",
+        "why": "To abolish slavery means to end it completely by law."
+      },
+      "af": {
+        "prompt": "Wat beteken dit om slawerny af te skaf?",
+        "options": {
+          "a": "om dit deur die wet te beëindig",
+          "b": "om dit groter te maak",
+          "c": "om dit na 'n ander land te skuif",
+          "d": "om liedere daaroor te skryf"
+        },
+        "hint": "Afskaf = wegdoen met.",
+        "why": "Om slawerny af te skaf beteken om dit heeltemal deur die wet te beëindig."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G7-T3-01-02-Q1",
+      "objective": "SSH-G7-T3-01-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why did the VOC set up a permanent settlement at the Cape in 1652?",
+        "options": {
+          "a": "To supply its ships with fresh food and water on the way to the East",
+          "b": "To mine gold at the Cape",
+          "c": "To start a colony of free burghers right away"
+        },
+        "hint": "It was called a refreshment station.",
+        "why": "The VOC wanted a refreshment station where ships could get fresh food, water and repairs."
+      },
+      "af": {
+        "prompt": "Waarom het die VOC in 1652 'n permanente nedersetting aan die Kaap gestig?",
+        "options": {
+          "a": "Om sy skepe op pad na die Ooste van vars voedsel en water te voorsien",
+          "b": "Om goud aan die Kaap te myn",
+          "c": "Om dadelik 'n kolonie van vryburgers te begin"
+        },
+        "hint": "Dit is 'n verversingspos genoem.",
+        "why": "Die VOC wou 'n verversingspos hê waar skepe vars voedsel, water en herstelwerk kon kry."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "COLONIST_GROUP_MIXED",
+        "c": "COLONIST_GROUP_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T3-01-02-Q2",
+      "objective": "SSH-G7-T3-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who led the VOC party that arrived at the Cape in 1652?",
+        "options": {
+          "a": "Jan van Riebeeck",
+          "b": "Robert Moffat",
+          "c": "Vasco da Gama",
+          "d": "Chief Maqoma"
+        },
+        "hint": "He was the first commander.",
+        "why": "Jan van Riebeeck was the VOC commander who set up the station at the Cape in 1652."
+      },
+      "af": {
+        "prompt": "Wie het die VOC-groep gelei wat in 1652 aan die Kaap aangekom het?",
+        "options": {
+          "a": "Jan van Riebeeck",
+          "b": "Robert Moffat",
+          "c": "Vasco da Gama",
+          "d": "Hoof Maqoma"
+        },
+        "hint": "Hy was die eerste kommandeur.",
+        "why": "Jan van Riebeeck was die VOC-kommandeur wat die pos in 1652 aan die Kaap gestig het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PERSON_ROLE_MIXED",
+        "c": "PERSON_ROLE_MIXED",
+        "d": "PERSON_ROLE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T3-01-02-Q3",
+      "objective": "SSH-G7-T3-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Before 1652, the Khoikhoi already lived and grazed their cattle at the Cape.",
+        "hint": "Revise Grade 5.",
+        "why": "True: the Khoikhoi and San lived at the Cape long before the VOC arrived."
+      },
+      "af": {
+        "prompt": "Voor 1652 het die Khoikhoi reeds aan die Kaap gewoon en hul beeste laat wei.",
+        "hint": "Hersien Graad 5.",
+        "why": "Waar: die Khoikhoi en San het lank voor die VOC se koms aan die Kaap gewoon."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G7-T3-01-03-Q1",
+      "objective": "SSH-G7-T3-01-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the places from which slaves were brought to the Cape.",
+        "options": {
+          "a": "the Indonesian islands",
+          "b": "India",
+          "c": "Madagascar and Mozambique",
+          "d": "Canada"
+        },
+        "hint": "They came from around the Indian Ocean.",
+        "why": "Slaves came from Indonesia, India, Sri Lanka, Madagascar and Mozambique: lands around the Indian Ocean."
+      },
+      "af": {
+        "prompt": "Kies AL die plekke waarvandaan slawe na die Kaap gebring is.",
+        "options": {
+          "a": "die Indonesiese eilande",
+          "b": "Indië",
+          "c": "Madagaskar en Mosambiek",
+          "d": "Kanada"
+        },
+        "hint": "Hulle het van rondom die Indiese Oseaan gekom.",
+        "why": "Slawe het van Indonesië, Indië, Sri Lanka, Madagaskar en Mosambiek gekom: lande rondom die Indiese Oseaan."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G7-T3-01-03-Q2",
+      "objective": "SSH-G7-T3-01-03",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why did the VOC bring slaves to the Cape?",
+        "options": {
+          "a": "The colony needed workers, and the Khoikhoi would not work for the Dutch as labourers",
+          "b": "Slaves came to the Cape to look for gold",
+          "c": "The slaves were free burghers"
+        },
+        "hint": "Farms and buildings needed labour.",
+        "why": "The VOC and farmers wanted cheap labour for farms, building and households, so they imported slaves."
+      },
+      "af": {
+        "prompt": "Waarom het die VOC slawe na die Kaap gebring?",
+        "options": {
+          "a": "Die kolonie het werkers nodig gehad, en die Khoikhoi wou nie as arbeiders vir die Hollanders werk nie",
+          "b": "Slawe het na die Kaap gekom om na goud te soek",
+          "c": "Die slawe was vryburgers"
+        },
+        "hint": "Plase en geboue het arbeid nodig gehad.",
+        "why": "Die VOC en boere wou goedkoop arbeid vir plase, bouwerk en huishoudings hê, dus het hulle slawe ingevoer."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "COLONIST_GROUP_MIXED",
+        "c": "COLONIST_GROUP_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T3-01-03-Q3",
+      "objective": "SSH-G7-T3-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Slaves were brought to the Cape by ship.",
+        "hint": "They came from across the Indian Ocean.",
+        "why": "True: VOC and other ships carried slaves from Asia and East Africa to the Cape."
+      },
+      "af": {
+        "prompt": "Slawe is per skip na die Kaap gebring.",
+        "hint": "Hulle het oor die Indiese Oseaan gekom.",
+        "why": "Waar: VOC- en ander skepe het slawe van Asië en Oos-Afrika na die Kaap vervoer."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G7-T3-01-04-Q1",
+      "objective": "SSH-G7-T3-01-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the parts of the slave legacy at the Cape.",
+        "options": {
+          "a": "the spread of Islam at the Cape",
+          "b": "influence on the development of Afrikaans",
+          "c": "building skills seen in old Cape buildings",
+          "d": "the first heart transplant"
+        },
+        "hint": "Which one is from the 20th century?",
+        "why": "Slaves brought Islam, shaped the Afrikaans language and built much of the early Cape."
+      },
+      "af": {
+        "prompt": "Kies AL die dele van die slawenalatenskap aan die Kaap.",
+        "options": {
+          "a": "die verspreiding van Islam aan die Kaap",
+          "b": "invloed op die ontwikkeling van Afrikaans",
+          "c": "bouvaardighede wat in ou Kaapse geboue gesien word",
+          "d": "die eerste hartoorplanting"
+        },
+        "hint": "Watter een is van die 20ste eeu?",
+        "why": "Slawe het Islam gebring, die Afrikaanse taal gevorm en baie van die vroeë Kaap gebou."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G7-T3-01-04-Q2",
+      "objective": "SSH-G7-T3-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Some of the earliest written Afrikaans was written in Arabic script by Cape Muslims.",
+        "hint": "Think of Arabic-Afrikaans.",
+        "why": "True: Cape Muslims, many descended from slaves, wrote Afrikaans in Arabic script in their schools."
+      },
+      "af": {
+        "prompt": "Van die vroegste geskrewe Afrikaans is deur Kaapse Moslems in Arabiese skrif geskryf.",
+        "hint": "Dink aan Arabies-Afrikaans.",
+        "why": "Waar: Kaapse Moslems, baie afstammelinge van slawe, het Afrikaans in Arabiese skrif in hul skole geskryf."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G7-T3-01-04-Q3",
+      "objective": "SSH-G7-T3-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What was life like for most slaves at the Cape?",
+        "options": {
+          "a": "They worked long hours without pay and could be harshly punished",
+          "b": "They were paid well and could leave at any time",
+          "c": "They owned the farms",
+          "d": "They ruled the colony"
+        },
+        "hint": "Slaves had no freedom.",
+        "why": "Slaves had no freedom, worked without pay and faced harsh punishment."
+      },
+      "af": {
+        "prompt": "Hoe was die lewe vir die meeste slawe aan die Kaap?",
+        "options": {
+          "a": "Hulle het lang ure sonder betaling gewerk en kon hard gestraf word",
+          "b": "Hulle is goed betaal en kon enige tyd vertrek",
+          "c": "Hulle het die plase besit",
+          "d": "Hulle het die kolonie regeer"
+        },
+        "hint": "Slawe het geen vryheid gehad nie.",
+        "why": "Slawe het geen vryheid gehad nie, sonder betaling gewerk en harde straf in die gesig gestaar."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "COLONIST_GROUP_MIXED",
+        "d": "COLONIST_GROUP_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T3-01-05-Q1",
+      "objective": "SSH-G7-T3-01-05",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the ways slaves at the Cape resisted.",
+        "options": {
+          "a": "running away to the mountains, for example Hangklip",
+          "b": "working slowly",
+          "c": "the 1808 slave rebellion",
+          "d": "asking for more slaves to be brought"
+        },
+        "hint": "Which one would not resist slavery?",
+        "why": "Slaves ran away, worked slowly and in 1808 rose up in rebellion."
+      },
+      "af": {
+        "prompt": "Kies AL die maniere waarop slawe aan die Kaap weerstand gebied het.",
+        "options": {
+          "a": "weghardloop na die berge, byvoorbeeld Hangklip",
+          "b": "stadig werk",
+          "c": "die 1808-slawe-opstand",
+          "d": "vra dat meer slawe gebring word"
+        },
+        "hint": "Watter een sou nie teen slawerny weerstand bied nie?",
+        "why": "Slawe het weggehardloop, stadig gewerk en in 1808 in opstand gekom."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G7-T3-01-05-Q2",
+      "objective": "SSH-G7-T3-01-05",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "What was a main cause of slave resistance at the Cape?",
+        "options": {
+          "a": "Harsh treatment and the lack of freedom",
+          "b": "Slaves were paid too much",
+          "c": "Slaves wanted to become VOC officials"
+        },
+        "hint": "What did slaves lack?",
+        "why": "People resisted because they were treated harshly and had no freedom."
+      },
+      "af": {
+        "prompt": "Wat was 'n hoofoorsaak van slaweweerstand aan die Kaap?",
+        "options": {
+          "a": "Harde behandeling en die gebrek aan vryheid",
+          "b": "Slawe is te veel betaal",
+          "c": "Slawe wou VOC-amptenare word"
+        },
+        "hint": "Wat het slawe kortgekom?",
+        "why": "Mense het weerstand gebied omdat hulle hard behandel is en geen vryheid gehad het nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "COLONIST_GROUP_MIXED",
+        "c": "COLONIST_GROUP_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T3-01-05-Q3",
+      "objective": "SSH-G7-T3-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "After slave uprisings, the authorities usually made the laws for slaves even stricter.",
+        "hint": "Think about the effects of resistance.",
+        "why": "True: an effect of resistance was harsher punishment and stricter control by the authorities."
+      },
+      "af": {
+        "prompt": "Ná slawe-opstande het die owerhede gewoonlik die wette vir slawe nog strenger gemaak.",
+        "hint": "Dink aan die gevolge van weerstand.",
+        "why": "Waar: 'n gevolg van weerstand was harder straf en strenger beheer deur die owerhede."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G7-T3-01-06-Q1",
+      "objective": "SSH-G7-T3-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who were the free burghers?",
+        "options": {
+          "a": "former VOC employees allowed to farm for themselves from 1657",
+          "b": "freed slaves who ruled the Cape",
+          "c": "Khoikhoi chiefs",
+          "d": "British soldiers"
+        },
+        "hint": "They were 'freed' from working for the VOC.",
+        "why": "In 1657 the VOC released some employees to farm on their own land and sell produce to the Company."
+      },
+      "af": {
+        "prompt": "Wie was die vryburgers?",
+        "options": {
+          "a": "voormalige VOC-werknemers wat vanaf 1657 vir hulself mag boer",
+          "b": "vrygelate slawe wat die Kaap regeer het",
+          "c": "Khoikhoi-hoofmanne",
+          "d": "Britse soldate"
+        },
+        "hint": "Hulle is 'vrygestel' van werk vir die VOC.",
+        "why": "In 1657 het die VOC sommige werknemers vrygestel om op hul eie grond te boer en produkte aan die Kompanjie te verkoop."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "COLONIST_GROUP_MIXED",
+        "d": "COLONIST_GROUP_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T3-01-06-Q2",
+      "objective": "SSH-G7-T3-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The French Huguenots who came to the Cape in 1688 were...",
+        "options": {
+          "a": "Protestant refugees escaping persecution in France",
+          "b": "VOC soldiers",
+          "c": "slaves from India",
+          "d": "British settlers"
+        },
+        "hint": "Many settled at Franschhoek.",
+        "why": "The Huguenots fled religious persecution in France; many settled at Franschhoek and farmed grapes."
+      },
+      "af": {
+        "prompt": "Die Franse Hugenote wat in 1688 na die Kaap gekom het, was...",
+        "options": {
+          "a": "Protestantse vlugtelinge wat vervolging in Frankryk ontvlug het",
+          "b": "VOC-soldate",
+          "c": "slawe uit Indië",
+          "d": "Britse setlaars"
+        },
+        "hint": "Baie het hulle op Franschhoek gevestig.",
+        "why": "Die Hugenote het godsdiensvervolging in Frankryk ontvlug; baie het hulle op Franschhoek gevestig en druiwe verbou."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "COLONIST_GROUP_MIXED",
+        "d": "COLONIST_GROUP_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T3-01-06-Q3",
+      "objective": "SSH-G7-T3-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "As more European settlers arrived, the colony's frontier moved further inland.",
+        "hint": "Settlers needed more land.",
+        "why": "True: settlers took more land, pushing the frontier of European settlement inland."
+      },
+      "af": {
+        "prompt": "Soos meer Europese setlaars aangekom het, het die kolonie se grens verder landinwaarts geskuif.",
+        "hint": "Setlaars het meer grond nodig gehad.",
+        "why": "Waar: setlaars het meer grond geneem, wat die grens van Europese nedersetting landinwaarts gestoot het."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G7-T3-01-07-Q1",
+      "objective": "SSH-G7-T3-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What were trekboers?",
+        "options": {
+          "a": "stock farmers who moved inland with their animals, slaves and servants",
+          "b": "VOC officials in Cape Town",
+          "c": "sailors on VOC ships",
+          "d": "Khoikhoi herders"
+        },
+        "hint": "'Trek' means to move.",
+        "why": "Trekboers were stock farmers who moved further and further inland looking for grazing."
+      },
+      "af": {
+        "prompt": "Wat was trekboere?",
+        "options": {
+          "a": "veeboere wat met hul diere, slawe en bediendes binneland toe getrek het",
+          "b": "VOC-amptenare in Kaapstad",
+          "c": "seevaarders op VOC-skepe",
+          "d": "Khoikhoi-herders"
+        },
+        "hint": "'Trek' beteken beweeg.",
+        "why": "Trekboere was veeboere wat al verder landinwaarts getrek het op soek na weiding."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "COLONIST_GROUP_MIXED",
+        "d": "COLONIST_GROUP_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T3-01-07-Q2",
+      "objective": "SSH-G7-T3-01-07",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why did trekboers keep moving inland?",
+        "options": {
+          "a": "To find more grazing land for their large herds",
+          "b": "To find the sea",
+          "c": "To work in factories"
+        },
+        "hint": "Their wealth was their animals.",
+        "why": "Their cattle and sheep needed fresh grazing, so they moved on and claimed more land."
+      },
+      "af": {
+        "prompt": "Waarom het trekboere aanhou landinwaarts trek?",
+        "options": {
+          "a": "Om meer weiveld vir hul groot troppe te kry",
+          "b": "Om die see te vind",
+          "c": "Om in fabrieke te werk"
+        },
+        "hint": "Hul rykdom was hul diere.",
+        "why": "Hul beeste en skape het vars weiding nodig gehad, dus het hulle aangetrek en meer grond geneem."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "COLONIST_GROUP_MIXED",
+        "c": "COLONIST_GROUP_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T3-01-07-Q3",
+      "objective": "SSH-G7-T3-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "Trekboers often lived in ox-wagons or simple houses far from Cape Town.",
+        "hint": "They moved often.",
+        "why": "True: their lifestyle was simple and mobile, far from the town and VOC control."
+      },
+      "af": {
+        "prompt": "Trekboere het dikwels in ossewaens of eenvoudige huise ver van Kaapstad gewoon.",
+        "hint": "Hulle het dikwels getrek.",
+        "why": "Waar: hul leefwyse was eenvoudig en beweeglik, ver van die dorp en VOC-beheer."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G7-T3-01-08-Q1",
+      "objective": "SSH-G7-T3-01-08",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the consequences of land dispossession for the Khoikhoi and San.",
+        "options": {
+          "a": "they lost grazing land and water",
+          "b": "many were forced to work on colonists' farms",
+          "c": "their ways of life were destroyed",
+          "d": "they gained more cattle"
+        },
+        "hint": "Dispossession means losing land.",
+        "why": "Losing land and water broke up their way of life and forced many into farm labour."
+      },
+      "af": {
+        "prompt": "Kies AL die gevolge van grondonteiening vir die Khoikhoi en San.",
+        "options": {
+          "a": "hulle het weiveld en water verloor",
+          "b": "baie is gedwing om op kolonistes se plase te werk",
+          "c": "hul leefwyses is vernietig",
+          "d": "hulle het meer beeste gekry"
+        },
+        "hint": "Onteiening beteken grond verloor.",
+        "why": "Om grond en water te verloor het hul leefwyse verbreek en baie in plaasarbeid ingedwing."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G7-T3-01-08-Q2",
+      "objective": "SSH-G7-T3-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What was Genadendal, founded in 1738?",
+        "options": {
+          "a": "the first mission station in southern Africa",
+          "b": "a gold mine",
+          "c": "a VOC fort",
+          "d": "a slave market"
+        },
+        "hint": "Missionaries taught and preached there.",
+        "why": "Genadendal was started by the missionary Georg Schmidt; Khoikhoi people found shelter, schooling and land there."
+      },
+      "af": {
+        "prompt": "Wat was Genadendal, wat in 1738 gestig is?",
+        "options": {
+          "a": "die eerste sendingstasie in Suider-Afrika",
+          "b": "'n goudmyn",
+          "c": "'n VOC-fort",
+          "d": "'n slawemark"
+        },
+        "hint": "Sendelinge het daar onderrig en gepreek.",
+        "why": "Genadendal is deur die sendeling Georg Schmidt begin; Khoikhoi-mense het daar skuiling, skoolonderrig en grond gevind."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "COLONIST_GROUP_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T3-01-08-Q3",
+      "objective": "SSH-G7-T3-01-08",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why is the work of William Bleek and Lucy Lloyd important?",
+        "options": {
+          "a": "They recorded the |Xam San language and stories before they were lost",
+          "b": "They discovered gold",
+          "c": "They led the VOC"
+        },
+        "hint": "Think of language and stories.",
+        "why": "In the 1870s they wrote down thousands of pages of |Xam stories told by San people, preserving their language and beliefs."
+      },
+      "af": {
+        "prompt": "Waarom is die werk van William Bleek en Lucy Lloyd belangrik?",
+        "options": {
+          "a": "Hulle het die |Xam San-taal en stories opgeteken voordat dit verlore gegaan het",
+          "b": "Hulle het goud ontdek",
+          "c": "Hulle het die VOC gelei"
+        },
+        "hint": "Dink aan taal en stories.",
+        "why": "In die 1870's het hulle duisende bladsye |Xam-stories wat deur San-mense vertel is, neergeskryf en so hul taal en gelowe bewaar."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PERSON_ROLE_MIXED",
+        "c": "PERSON_ROLE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T4-01-01-Q1",
+      "objective": "SSH-G7-T4-01-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put these events in order.",
+        "options": {
+          "a": "British settlers arrive in the Eastern Cape (1820)",
+          "b": "The VOC settles at the Cape (1652)",
+          "c": "The British first take the Cape (1795)",
+          "d": "The British take the Cape again and stay (1806)"
+        },
+        "hint": "Use the dates.",
+        "why": "The VOC came in 1652, the British took over in 1795 and again in 1806, and settlers arrived in 1820."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie gebeure in volgorde.",
+        "options": {
+          "a": "Britse setlaars kom in die Oos-Kaap aan (1820)",
+          "b": "Die VOC vestig hom aan die Kaap (1652)",
+          "c": "Die Britte neem die Kaap vir die eerste keer oor (1795)",
+          "d": "Die Britte neem die Kaap weer oor en bly (1806)"
+        },
+        "hint": "Gebruik die datums.",
+        "why": "Die VOC het in 1652 gekom, die Britte het in 1795 en weer in 1806 oorgeneem, en setlaars het in 1820 aangekom."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSH-G7-T4-01-01-Q2",
+      "objective": "SSH-G7-T4-01-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why did Britain want control of the Cape?",
+        "options": {
+          "a": "It was an important stop on the sea route to India",
+          "b": "It had the world's biggest gold mines in 1795",
+          "c": "To find Timbuktu"
+        },
+        "hint": "Britain ruled India.",
+        "why": "The Cape guarded the sea route to Britain's colonies in India and the East."
+      },
+      "af": {
+        "prompt": "Waarom wou Brittanje beheer oor die Kaap hê?",
+        "options": {
+          "a": "Dit was 'n belangrike stop op die seeroete na Indië",
+          "b": "Dit het in 1795 die wêreld se grootste goudmyne gehad",
+          "c": "Om Timboektoe te vind"
+        },
+        "hint": "Brittanje het Indië regeer.",
+        "why": "Die Kaap het die seeroete na Brittanje se kolonies in Indië en die Ooste bewaak."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DATE_ORDER_MIXED",
+        "c": "PERSON_ROLE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T4-01-01-Q3",
+      "objective": "SSH-G7-T4-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Under British rule, the frontiers of European settlement kept expanding into African land.",
+        "hint": "Settlers wanted more land.",
+        "why": "True: the colony grew east and north, leading to both conflict and co-operation on its frontiers."
+      },
+      "af": {
+        "prompt": "Onder Britse bewind het die grense van Europese nedersetting aangehou uitbrei na Afrika-grond.",
+        "hint": "Setlaars wou meer grond hê.",
+        "why": "Waar: die kolonie het oos en noord gegroei, wat tot sowel konflik as samewerking op sy grense gelei het."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G7-T4-01-02-Q1",
+      "objective": "SSH-G7-T4-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who was Chief Maqoma?",
+        "options": {
+          "a": "a Xhosa leader who resisted British rule on the eastern frontier",
+          "b": "a missionary at Kuruman",
+          "c": "a VOC commander",
+          "d": "a Griqua trader"
+        },
+        "hint": "He lived from 1798 to 1873.",
+        "why": "Maqoma was a skilled Xhosa military leader who fought against British rule in the frontier wars."
+      },
+      "af": {
+        "prompt": "Wie was Hoof Maqoma?",
+        "options": {
+          "a": "'n Xhosa-leier wat Britse bewind op die oosgrens teengestaan het",
+          "b": "'n sendeling op Kuruman",
+          "c": "'n VOC-kommandeur",
+          "d": "'n Griekwa-handelaar"
+        },
+        "hint": "Hy het van 1798 tot 1873 gelewe.",
+        "why": "Maqoma was 'n bekwame Xhosa-militêre leier wat in die grensoorloë teen Britse bewind geveg het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PERSON_ROLE_MIXED",
+        "d": "FRONTIER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T4-01-02-Q2",
+      "objective": "SSH-G7-T4-01-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "What was a main cause of the frontier wars on the eastern frontier?",
+        "options": {
+          "a": "Competition between settlers and the Xhosa for land and cattle",
+          "b": "Trade in ostrich feathers in Timbuktu",
+          "c": "Disagreement about the Amistad"
+        },
+        "hint": "Both sides needed land for cattle.",
+        "why": "Settlers and Xhosa farmers both needed land and grazing, which led to cattle raids and wars."
+      },
+      "af": {
+        "prompt": "Wat was 'n hoofoorsaak van die grensoorloë op die oosgrens?",
+        "options": {
+          "a": "Mededinging tussen setlaars en die Xhosa om grond en beeste",
+          "b": "Handel in volstruisvere in Timboektoe",
+          "c": "Onenigheid oor die Amistad"
+        },
+        "hint": "Albei kante het grond vir beeste nodig gehad.",
+        "why": "Setlaars en Xhosa-boere het albei grond en weiding nodig gehad, wat tot veediefstal en oorloë gelei het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FRONTIER_MIXED",
+        "c": "PERSON_ROLE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T4-01-02-Q3",
+      "objective": "SSH-G7-T4-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Maqoma was later imprisoned on Robben Island, where he died in 1873.",
+        "hint": "The British saw him as a threat.",
+        "why": "True: the British held Maqoma on Robben Island, where he died."
+      },
+      "af": {
+        "prompt": "Maqoma is later op Robbeneiland gevange gehou, waar hy in 1873 gesterf het.",
+        "hint": "Die Britte het hom as 'n bedreiging beskou.",
+        "why": "Waar: die Britte het Maqoma op Robbeneiland aangehou, waar hy gesterf het."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G7-T4-01-03-Q1",
+      "objective": "SSH-G7-T4-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why did the British government bring settlers to the Eastern Cape in 1820?",
+        "options": {
+          "a": "To farm and help hold the eastern frontier",
+          "b": "To mine diamonds",
+          "c": "To free the Xhosa",
+          "d": "To study at Timbuktu"
+        },
+        "hint": "They were placed near the frontier.",
+        "why": "The 1820 Settlers were given farms near the frontier to make the area stronger for the colony."
+      },
+      "af": {
+        "prompt": "Waarom het die Britse regering in 1820 setlaars na die Oos-Kaap gebring?",
+        "options": {
+          "a": "Om te boer en te help om die oosgrens te hou",
+          "b": "Om diamante te myn",
+          "c": "Om die Xhosa te bevry",
+          "d": "Om in Timboektoe te studeer"
+        },
+        "hint": "Hulle is naby die grens geplaas.",
+        "why": "Die 1820-setlaars het plase naby die grens gekry om die gebied vir die kolonie sterker te maak."
+      },
+      "answer": "a",
+      "mixUps": {
+        "d": "PERSON_ROLE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T4-01-03-Q2",
+      "objective": "SSH-G7-T4-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "After slavery was abolished at the Cape, freed people had to work as 'apprentices' for their former owners for some years before they were fully free.",
+        "hint": "Full freedom came in 1838.",
+        "why": "True: slavery was abolished by law, but freed people were made to work as apprentices until 1838."
+      },
+      "af": {
+        "prompt": "Nadat slawerny aan die Kaap afgeskaf is, moes vrygestelde mense 'n paar jaar as 'vakleerlinge' vir hul voormalige eienaars werk voordat hulle heeltemal vry was.",
+        "hint": "Volle vryheid het in 1838 gekom.",
+        "why": "Waar: slawerny is deur die wet afgeskaf, maar vrygestelde mense moes tot 1838 as vakleerlinge werk."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G7-T4-01-03-Q3",
+      "objective": "SSH-G7-T4-01-03",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why were many slave owners at the Cape unhappy when slavery was abolished?",
+        "options": {
+          "a": "They lost unpaid workers and the payment they received was small",
+          "b": "They wanted more freedom for slaves",
+          "c": "They had no farms"
+        },
+        "hint": "Think about who did the work.",
+        "why": "Owners lost free labour and received little compensation, which added to anger against British rule."
+      },
+      "af": {
+        "prompt": "Waarom was baie slawe-eienaars aan die Kaap ontevrede toe slawerny afgeskaf is?",
+        "options": {
+          "a": "Hulle het onbetaalde werkers verloor en die vergoeding wat hulle gekry het, was klein",
+          "b": "Hulle wou meer vryheid vir slawe hê",
+          "c": "Hulle het geen plase gehad nie"
+        },
+        "hint": "Dink aan wie die werk gedoen het.",
+        "why": "Eienaars het gratis arbeid verloor en min vergoeding ontvang, wat bygedra het tot woede teen Britse bewind."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "COLONIST_GROUP_MIXED",
+        "c": "COLONIST_GROUP_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T4-01-04-Q1",
+      "objective": "SSH-G7-T4-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who were the Kora and Griqua?",
+        "options": {
+          "a": "groups of mixed descent and runaway slaves living on the northern frontier",
+          "b": "British soldiers",
+          "c": "VOC officials",
+          "d": "Xhosa chiefs on the eastern frontier"
+        },
+        "hint": "They lived north of the colony.",
+        "why": "The Kora and Griqua were communities of mixed descent and escaped slaves who traded on the northern frontier."
+      },
+      "af": {
+        "prompt": "Wie was die Kora en Griekwa?",
+        "options": {
+          "a": "groepe van gemengde afkoms en wegloperslawe wat op die noordgrens gewoon het",
+          "b": "Britse soldate",
+          "c": "VOC-amptenare",
+          "d": "Xhosa-hoofmanne op die oosgrens"
+        },
+        "hint": "Hulle het noord van die kolonie gewoon.",
+        "why": "Die Kora en Griekwa was gemeenskappe van gemengde afkoms en ontsnapte slawe wat op die noordgrens handel gedryf het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "d": "FRONTIER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T4-01-04-Q2",
+      "objective": "SSH-G7-T4-01-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the goods the Kora and Griqua brought north from the Cape to trade.",
+        "options": {
+          "a": "manufactured goods",
+          "b": "tobacco",
+          "c": "pack oxen",
+          "d": "ivory"
+        },
+        "hint": "Ivory came from the north.",
+        "why": "They took manufactured goods, tobacco and pack oxen north, and got ivory and other goods in return."
+      },
+      "af": {
+        "prompt": "Kies AL die goedere wat die Kora en Griekwa van die Kaap af noord gebring het om te verhandel.",
+        "options": {
+          "a": "vervaardigde goedere",
+          "b": "tabak",
+          "c": "pakosse",
+          "d": "ivoor"
+        },
+        "hint": "Ivoor het van die noorde gekom.",
+        "why": "Hulle het vervaardigde goedere, tabak en pakosse noord geneem, en ivoor en ander goedere in ruil gekry."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G7-T4-01-04-Q3",
+      "objective": "SSH-G7-T4-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "The northern frontier was marked more by trade and co-operation than the eastern frontier was.",
+        "hint": "Compare trading with fighting.",
+        "why": "True: there was conflict on both, but the northern frontier is known especially for trade relationships."
+      },
+      "af": {
+        "prompt": "Die noordgrens is meer deur handel en samewerking gekenmerk as die oosgrens.",
+        "hint": "Vergelyk handel met veg.",
+        "why": "Waar: daar was konflik op albei, maar die noordgrens is veral bekend vir handelsverhoudings."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "FRONTIER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T4-01-05-Q1",
+      "objective": "SSH-G7-T4-01-05",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the goods the Tswana traded with the Kora and Griqua.",
+        "options": {
+          "a": "ivory",
+          "b": "hides, skins and furs",
+          "c": "iron and copper",
+          "d": "cell phones"
+        },
+        "hint": "Which one did not exist?",
+        "why": "The Tswana traded ivory, hides, skins, furs, iron and copper."
+      },
+      "af": {
+        "prompt": "Kies AL die goedere wat die Tswana met die Kora en Griekwa verhandel het.",
+        "options": {
+          "a": "ivoor",
+          "b": "huide, velle en pelse",
+          "c": "yster en koper",
+          "d": "selfone"
+        },
+        "hint": "Watter een het nie bestaan nie?",
+        "why": "Die Tswana het ivoor, huide, velle, pelse, yster en koper verhandel."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G7-T4-01-05-Q2",
+      "objective": "SSH-G7-T4-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "Around 1820, some Tswana towns, such as Kaditshwene, were as big as Cape Town.",
+        "hint": "Remember Kaditshwene from Grade 5.",
+        "why": "True: travellers reported Tswana stone-walled towns with many thousands of people."
+      },
+      "af": {
+        "prompt": "Rondom 1820 was sommige Tswana-dorpe, soos Kaditshwene, so groot soos Kaapstad.",
+        "hint": "Onthou Kaditshwene van Graad 5.",
+        "why": "Waar: reisigers het Tswana-klipommuurde dorpe met baie duisende mense beskryf."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G7-T4-01-05-Q3",
+      "objective": "SSH-G7-T4-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who came to the southern Tswana world along with traders in the early 1800s?",
+        "options": {
+          "a": "missionaries",
+          "b": "the VOC army",
+          "c": "pharaohs",
+          "d": "Huguenots from France"
+        },
+        "hint": "They set up mission stations.",
+        "why": "Missionaries came with traders and set up stations such as Kuruman."
+      },
+      "af": {
+        "prompt": "Wie het in die vroeë 1800's saam met handelaars na die suidelike Tswana-wêreld gekom?",
+        "options": {
+          "a": "sendelinge",
+          "b": "die VOC-leër",
+          "c": "farao's",
+          "d": "Hugenote uit Frankryk"
+        },
+        "hint": "Hulle het sendingstasies gestig.",
+        "why": "Sendelinge het saam met handelaars gekom en stasies soos Kuruman gestig."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "COLONIST_GROUP_MIXED",
+        "d": "COLONIST_GROUP_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T4-01-06-Q1",
+      "objective": "SSH-G7-T4-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where did Robert Moffat set up his mission station?",
+        "options": {
+          "a": "Kuruman",
+          "b": "Genadendal",
+          "c": "Timbuktu",
+          "d": "Cape Town"
+        },
+        "hint": "It is in today's Northern Cape.",
+        "why": "Robert Moffat worked at Kuruman, in today's Northern Cape, for about 50 years."
+      },
+      "af": {
+        "prompt": "Waar het Robert Moffat sy sendingstasie gestig?",
+        "options": {
+          "a": "Kuruman",
+          "b": "Genadendal",
+          "c": "Timboektoe",
+          "d": "Kaapstad"
+        },
+        "hint": "Dit is in vandag se Noord-Kaap.",
+        "why": "Robert Moffat het omtrent 50 jaar op Kuruman, in vandag se Noord-Kaap, gewerk."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PERSON_ROLE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T4-01-06-Q2",
+      "objective": "SSH-G7-T4-01-06",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why is Robert Moffat remembered in the history of the Setswana language?",
+        "options": {
+          "a": "He translated the Bible into Setswana and printed it at Kuruman",
+          "b": "He invented Setswana",
+          "c": "He banned Setswana"
+        },
+        "hint": "He worked with printed books.",
+        "why": "Moffat translated the whole Bible into Setswana, one of the first full Bibles in an African language, and printed it on his press."
+      },
+      "af": {
+        "prompt": "Waarom word Robert Moffat in die geskiedenis van die Setswana-taal onthou?",
+        "options": {
+          "a": "Hy het die Bybel in Setswana vertaal en dit op Kuruman gedruk",
+          "b": "Hy het Setswana uitgevind",
+          "c": "Hy het Setswana verbied"
+        },
+        "hint": "Hy het met gedrukte boeke gewerk.",
+        "why": "Moffat het die hele Bybel in Setswana vertaal, een van die eerste volledige Bybels in 'n Afrika-taal, en dit op sy pers gedruk."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PERSON_ROLE_MIXED",
+        "c": "PERSON_ROLE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G7-T4-01-06-Q3",
+      "objective": "SSH-G7-T4-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Missionaries like Moffat also brought new farming methods and trade goods to the area.",
+        "hint": "Kuruman had irrigation channels.",
+        "why": "True: mission stations brought irrigation, schools and trade, and they also changed local ways of life."
+      },
+      "af": {
+        "prompt": "Sendelinge soos Moffat het ook nuwe boerderymetodes en handelsgoedere na die gebied gebring.",
+        "hint": "Kuruman het besproeiingslote gehad.",
+        "why": "Waar: sendingstasies het besproeiing, skole en handel gebring, en het ook plaaslike leefwyses verander."
+      },
+      "answer": "true"
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "SSH-G7-T1-01-01",
+      "why": "Orientation to Grade 7 History, the language of assessment and the introduction to trade across the Sahara: done with the teacher."
+    },
+    {
+      "objective": "SSH-G7-T3-01-01",
+      "why": "Introduction to the colonisation of the Cape and essay writing, with revision of Grade 5: done with the teacher."
+    }
+  ]
+}

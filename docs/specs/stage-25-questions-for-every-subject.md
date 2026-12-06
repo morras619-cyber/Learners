@@ -1,6 +1,6 @@
 # Stage 25 onwards: questions for every subject and grade
 
-**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24; 29b: section 25; 29c: section 26); the Afrikaans languages move to Stage 30.**
+**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24; 29b: section 25; 29c: section 26; 29d: section 27; Stage 29 is complete); the Afrikaans languages move to Stage 30.**
 
 ## 1. What the founder decided (5 December 2026)
 
@@ -964,3 +964,67 @@ Classroom only: orientation, introductions, revision and baseline assessments.
    voting from 18; the Children's Charter written by children in 1992; flag 1994, combined
    anthem 1997, coat of arms 2000; Jenner 1796; smallpox declared gone 1980; Koch 1882;
    Barnard's transplant on 3 December 1967 and Washkansky living 18 days.
+
+## 27. 29d as built: Social Sciences Grade 7, Terms 1-4
+
+Built the same way as 29a-29c (sections 24-26). Grade 7 is in the Senior Phase, so the
+Afrikaans words come from the KABV Sosiale Wetenskappe Grade 7-9 document, for example
+kaartvaardighede, direkte en indirekte skaal, rooster-verwysing, kern, mantel, kors,
+tektoniese plate, aardbewing, vulkaan, geboortesyfer, sterftesyfer, bevolkingsgroei,
+pandemie, hernubare en nie-hernubare hulpbronne, Timboektoe, kameelkaravane,
+trans-Atlantiese slawehandel, Ondergrondse Spoorweg, vryburgers, Franse Hugenote, trekboere,
+grondonteiening, grensoorloë, Kora en Griekwa and sendelinge.
+
+**What was written.** 174 questions: 90 in Geography on 30 objectives and 84 in History on 28
+objectives (plus classroom-only entries).
+
+| Subject   | Term topic                                           | Objectives | Questions | Classroom only |
+| --------- | ---------------------------------------------------- | ---------- | --------- | -------------- |
+| Geography | 1 Map skills (focus: local maps)                     | 9          | 21        | 2              |
+| Geography | 2 Earthquakes, volcanoes and floods                  | 8          | 24        | 0              |
+| Geography | 3 Population growth and change                       | 8          | 24        | 0              |
+| Geography | 4 Natural resources and conservation in South Africa | 7          | 21        | 0              |
+| History   | 1 The kingdom of Mali and the city of Timbuktu       | 8          | 21        | 1              |
+| History   | 2 The transatlantic slave trade                      | 8          | 24        | 0              |
+| History   | 3 Colonisation of the Cape, 17th-18th centuries      | 8          | 21        | 1              |
+| History   | 4 Co-operation and conflict on the Cape frontiers    | 6          | 18        | 0              |
+
+Classroom only: orientation (both subjects), the Geography sketch-map project, and the
+History Term 3 introduction with essay writing and revision.
+
+**For a teacher or the founder to check:**
+
+1. **Pandemics.** The ATP compares the Spanish flu with COVID-19 (and says COVID is not
+   examinable); the KABV names the Black Death and smallpox at the Cape instead. The questions
+   follow the ATP, with one question comparing the Spanish flu and COVID-19.
+2. **In the KABV but not in the ATP**, and not practised: family needs, government policy
+   (China) and increased food production (Geography Term 3); Andries Stockenström, the Great
+   Trek and inboekelinge (History Term 4). Please confirm.
+3. **Compass directions.** The ATP says "eight cardinal directions"; the KABV says four
+   cardinal points. Questions use the four cardinal points plus the in-between directions
+   without calling those "cardinal".
+4. **Date of abolition.** The ATP gives 1836. Slavery at the Cape was abolished by law in 1834,
+   with "apprenticeship" until 1838. The questions avoid the disputed year and mention only the
+   apprenticeship ending in 1838. Please check against the textbook the school uses.
+5. **"The Great Mosque".** The ATP does not say which mosque. Questions name the Djinguereber
+   Mosque in Timbuktu (built in Mansa Musa's time) and describe mud-brick mosques in general.
+6. **Distressing material.** The ATP lists suicide and murder among forms of individual
+   resistance to slavery. These are left for the teacher; the app practises working slowly,
+   running away, songs and stories, revolts, the Amistad and the Underground Railroad, without
+   graphic detail. A teacher should check the slavery questions suit Grade 7.
+7. **No percent sign** on child screens, so water use is given in words ("more than half").
+8. **ATP typos.** "Welcome learners to Grade 6" in the Grade 7 orientation line
+   (SSG-G7-T1-01-01) and "DEIC" for the VOC (SSH-G7-T3-01-02). The questions use the correct
+   names.
+9. **Facts to confirm** before approval: the KwaZulu-Natal floods of April 2022; the size of
+   the Kruger National Park; world population figures; South Africa's average rainfall of about
+   450 mm; Mansa Musa's hajj in 1324; Leo Africanus's book published in 1550; Timbuktu a World
+   Heritage Site since 1988; about 12 million people taken across the Atlantic; Nat Turner 1831;
+   the Amistad 1839 and the court ruling of 1841; Harriet Tubman's escape in 1849 and about 70
+   people guided; Harpers Ferry 1859; free burghers 1657; Huguenots 1688; Genadendal 1738;
+   the slave rebellion of 1808; the British at the Cape in 1795 and 1806; the 1820 settlers;
+   Maqoma's death on Robben Island in 1873; Moffat's Setswana Bible printed at Kuruman.
+10. **Social Sciences terms** are still not in `kabv-word-list.json` (same as 29a-29c).
+
+**Stage 29 is complete:** Social Sciences Grades 4-7, History and Geography, in English and
+Afrikaans, 3 or more questions per objective. All are drafts, not teacher-reviewed.

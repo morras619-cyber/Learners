@@ -610,5 +610,6 @@ that is already in the database.
     29a, Grade 4 Terms 1-4 (151 questions: 93 Geography, 58 History; drafts) - **done**.
     29b, Grade 5 Terms 1-4 (163 questions: 78 Geography, 85 History; drafts) - **done**.
     29c, Grade 6 Terms 1-4 (168 questions: 82 Geography, 86 History; drafts) - **done**.
+    29d, Grade 7 Terms 1-4 (174 questions: 90 Geography, 84 History; drafts) - **done**. Stage 29 complete.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
