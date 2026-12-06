@@ -1,6 +1,6 @@
 # Stage 25 onwards: questions for every subject and grade
 
-**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24; 29b: section 25; 29c: section 26; 29d: section 27; Stage 29 is complete); the Afrikaans languages are Stage 30 (30a: section 28).**
+**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24; 29b: section 25; 29c: section 26; 29d: section 27; Stage 29 is complete); the Afrikaans languages are Stage 30 (30a: section 28; 30b: section 29).**
 
 ## 1. What the founder decided (5 December 2026)
 
@@ -1087,3 +1087,52 @@ T4-04-04). One question is typed (spell: the plural of "dag"); the rest are tapp
 8. **Afrikaans Huistaal Grade 3** has no objectives in the database (Grades 1, 2 and 4-7 do).
    This does not affect Grade 4, but it matters for Stage 32 (Grades 1-3); the Grade 3 ATP
    document may still need to be imported.
+
+## 29. 30b as built: Afrikaans Huistaal Grade 5, Terms 1-4
+
+Built the same way as 30a (section 28): in Afrikaans only, from the Afrikaans ATP objectives'
+own words, with Afrikaans mix-up explanations. New Grade 5 terms include akroniem, verkorting,
+voorletters, komplekse sin, bywoord van graad, ellips, tussenwerpsel, assonansie, oksimoron,
+kommapunt, polisemie and naamwoordfrase. One new mix-up was added (the three kinds of
+sentence: enkelvoudig, saamgestel, kompleks).
+
+**What was written.** 110 questions on 33 objectives, and 16 passages written in Afrikaans for
+the app: an e-mail to a grandmother, a novella extract (an owl in an old pump house), a story
+about cause and effect (a dam wall), a newspaper report (a young inventor's water filter), two
+poems (an old tree, the sea), a weather report with a map described in words, a short drama
+(a hat blown away by the wind), a report with a table (how learners get to school), a legend
+(how the town Rooiklip got its spring), research notes on drama, an advertisement for juice, a
+winter poem, a fable (a baboon who would not share), the butterfly life cycle (diagram
+described in words) and a family's water use in a table.
+
+| Strand                       | Objectives | Questions | Classroom only |
+| ---------------------------- | ---------- | --------- | -------------- |
+| Luister en praat             | 18         | 0         | 18             |
+| Lees en kyk                  | 18         | 49        | 2              |
+| Skryf en aanbied             | 18         | 0         | 18             |
+| Taalstrukture en -konvensies | 18         | 61        | 1              |
+
+Classroom only: as in 30a (listening and speaking, writing whole texts, the Term 3 creative
+writing rubric, and the two Term 4 "Hersiening / Formele assessering van die mondelinge
+aanbieding" lines). One question is typed (spell: "beste").
+
+**For a teacher (Afrikaans first language) or the founder to check:**
+
+1. **Written by Claude in Afrikaans**, as in 30a: a teacher of Afrikaans Huistaal should read
+   it all before approval.
+2. **Unclear ATP terms, not practised yet:** "naamwoordsin, werkwoordsin" (T4-04-03),
+   "verkleinwoorde (Afrikatale)" (T2-04-04) and "toon" (T2-04-01, one easy question about the
+   tone of a friendly letter only). A teacher should say what these mean in the school's
+   textbook.
+3. **Homoniem or polisemie.** "Pad" (a road, and a kind of frog) is used as a homonym and
+   "kop" (a person's head, the head of a nail, the head of a procession) as polisemie. Teachers
+   sometimes draw this line differently.
+4. **Afkorting, akroniem, verkorting.** The questions use mnr. (afkorting), Unisa (akroniem,
+   said as one word) and foto (verkorting of fotografie). Please confirm these match the
+   textbook's definitions.
+5. **Indirect questions** use "of" with the verb at the end ("Ma vra of ek geëet het"), with
+   the reporting verb in the present tense as in 30a.
+6. **ATP typos:** "onbepaalse" (onbepaalde), "Werkwoordee", "intige" (intrige), "onbekendde".
+   The questions use the correct words.
+7. **The juice advertisement** is for a made-up product ("Span-Sap"); its claims are there to
+   be questioned (fact or opinion), not because they are true.

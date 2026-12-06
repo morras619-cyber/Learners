@@ -613,5 +613,6 @@ that is already in the database.
     29d, Grade 7 Terms 1-4 (174 questions: 90 Geography, 84 History; drafts) - **done**. Stage 29 complete.
 30. Afrikaans Huistaal and Eerste Addisionele Taal Grades 4-7, in Afrikaans only.
     30a, Afrikaans Huistaal Grade 4, Terms 1-4 (117 questions, 16 passages; drafts) - **done**.
+    30b, Afrikaans Huistaal Grade 5, Terms 1-4 (110 questions, 16 passages; drafts) - **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
