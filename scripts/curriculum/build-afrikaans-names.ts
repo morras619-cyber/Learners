@@ -97,7 +97,7 @@ export function buildWorkbook(t: Transcription) {
     "",
     "An Afrikaans cell is filled ONLY when the English plan line says the same as an English CAPS",
     `line. ${missing} of ${t.objectives.length} objectives are left EMPTY (the plan reworded, split or`,
-    "added lines, or the KABV has no matching line); the 'Note' column says why. The app shows the",
+    "added lines, the KABV has no matching line, or the line is not matched yet); the 'Note' column says why. The app shows the",
     "English for those.",
     "",
     "Page numbers are the numbers PRINTED on the KABV pages.",

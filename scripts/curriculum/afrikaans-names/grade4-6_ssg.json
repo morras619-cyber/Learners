@@ -1,0 +1,833 @@
+{
+ "key": "grade4-6_ssg",
+ "title": "Grades 4-6 Social Sciences (Geography)",
+ "source": {
+  "language": "af",
+  "curriculumVersion": "2026 ATP",
+  "documentName": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Sosiale Wetenskappe, Intermediêre fase, Graad 4-6",
+  "documentVersion": "KABV 2011",
+  "documentYear": 2011,
+  "documentFile": "docs/sources/KABV_IF_Sosiale_Wetenskappe_Gr4-6_2011.pdf",
+  "documentUrl": "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSIntermediate.aspx (Nonlanguages in Afrikaans: Social Sciences)"
+ },
+ "subject": {
+  "code": "SSG",
+  "en": "Social Sciences (Geography)",
+  "af": "Sosiale Wetenskappe (Geografie)",
+  "page": "cover"
+ },
+ "topics": [
+  {
+   "code": "SSG-G4-T1-01",
+   "en": "Places where people live (settlements)",
+   "af": "Plekke waar mense woon (nedersettings)",
+   "page": "16",
+   "note": "From the KABV topic overview (printed page 16); the topic page itself (page 21) prints only 'Plekke waar mense woon'."
+  },
+  {
+   "code": "SSG-G4-T1-02",
+   "en": "Revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G4-T1-03",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G4-T2-01",
+   "en": "Map skills",
+   "af": "Kaartvaardighede",
+   "page": "22"
+  },
+  {
+   "code": "SSG-G4-T2-02",
+   "en": "Revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G4-T2-03",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G4-T3-01",
+   "en": "Food and farming in South Africa",
+   "af": "Voedsel en boerdery in Suid-Afrika",
+   "page": "23"
+  },
+  {
+   "code": "SSG-G4-T3-02",
+   "en": "Revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G4-T3-03",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G4-T4-01",
+   "en": "Water in South Africa",
+   "af": "Water in Suid-Afrika",
+   "page": "24"
+  },
+  {
+   "code": "SSG-G4-T4-02",
+   "en": "Revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G4-T4-03",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G5-T1-01",
+   "en": "Map skills",
+   "af": "Kaartvaardighede",
+   "page": "25",
+   "note": "The KABV prints a focus in brackets on the next line; the ATP leaves the focus out, so only the main heading is given."
+  },
+  {
+   "code": "SSG-G5-T1-02",
+   "en": "Revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G5-T1-03",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G5-T2-01",
+   "en": "Physical features of South Africa",
+   "af": "Fisiese verskynsels van Suid-Afrika",
+   "page": "26"
+  },
+  {
+   "code": "SSG-G5-T2-02",
+   "en": "Revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G5-T2-03",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G5-T3-01",
+   "en": "Weather, climate and vegetation of South Africa",
+   "af": "Weer, klimaat en plantegroei van Suid-Afrika",
+   "page": "27"
+  },
+  {
+   "code": "SSG-G5-T3-02",
+   "en": "Revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G5-T3-03",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G5-T4-01",
+   "en": "Minerals and mining in South Africa",
+   "af": "Minerale en mynbou in Suid-Afrika",
+   "page": "28"
+  },
+  {
+   "code": "SSG-G5-T4-02",
+   "en": "Revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G5-T4-03",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G6-T1-01",
+   "en": "Map skills",
+   "af": "Kaartvaardighede",
+   "page": "29",
+   "note": "The KABV prints a focus in brackets on the next line; the ATP leaves the focus out, so only the main heading is given."
+  },
+  {
+   "code": "SSG-G6-T1-02",
+   "en": "Revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G6-T1-03",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G6-T2-01",
+   "en": "Trade",
+   "af": "Handel",
+   "page": "30",
+   "note": "The KABV prints a focus in brackets on the next line; the ATP leaves the focus out, so only the main heading is given."
+  },
+  {
+   "code": "SSG-G6-T2-02",
+   "en": "Revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G6-T2-03",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G6-T3-01",
+   "en": "Climate and vegetation around the world",
+   "af": "Klimaat en plantegroei oor die wêreld",
+   "page": "31",
+   "note": "The KABV topic overview (page 16) says 'regoor die wêreld'; the topic page (page 31) says 'oor die wêreld'. The topic page is given."
+  },
+  {
+   "code": "SSG-G6-T3-02",
+   "en": "Revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G6-T3-03",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G6-T4-01",
+   "en": "Population: Why people live where they do",
+   "af": "Bevolking - Waarom mense woon waar hulle dit doen",
+   "page": "32",
+   "note": "The ATP writes 'Population: Why ...'; CAPS writes 'Population – Why ...'. Same words."
+  },
+  {
+   "code": "SSG-G6-T4-02",
+   "en": "Revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSG-G6-T4-03",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  }
+ ],
+ "objectives": [
+  {
+   "code": "SSG-G4-T1-01-01",
+   "en": "Orientation of learners to Grade 4:\nWelcome learners to Grade 4 Social Sciences (Geography) as a subject.\nExplain the programme of assessment (formal and informal).\nManage the transition from Foundation Phase to Intermediate Phase.\nIntroduction to the topic: Places where people live",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T1-01-02",
+   "en": "Places to live in:\n– Farm\n– Village\n– Town\n– City",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T1-01-03",
+   "en": "Work:\nJobs people do in different places\nBuildings in different places and their uses",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T1-01-04",
+   "en": "Buildings such as houses, animal shelters, shops, schools, clinics, banks, offices, places of worship, factories, garages and train stations\nRoads and footpaths: how they are used within settlements",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T1-01-05",
+   "en": "Identifying landmarks (natural and human made) and describing and drawing a short journey, such as the way to school",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T1-01-06",
+   "en": "Explaining how to get from one place to another:\n– Left\n– Right\n– Straight\n– Landmarks and names of roads",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T1-01-07",
+   "en": "What all people need:\n– Water\n– Food\n– Shelter",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T1-01-08",
+   "en": "What all people need:\n– Health\n– Care\n– Energy",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T2-01-01",
+   "en": "Introduction to the topic: Map skills: side views and plan views\nSide views and views from above, such as a cup, hat, shoe, etc.\nPlan views, such as table, classroom, simple buildings, etc.\nPictures showing side views and plan views",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T2-01-02",
+   "en": "– Symbols as simple pictures or letters\n– Symbols on a large-scale map\n– Keys as lists of symbols with their meanings on South African maps",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T2-01-03",
+   "en": "Reading a map of a farm, village or part town using symbols and keys\nDrawing own map using symbols and a key",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T2-01-04",
+   "en": "Concept of alpha-numeric grid references\nReading and giving grid references on a simple large-scale map: north (N), south (S), east (E) and west (W) in a local area",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T2-01-05",
+   "en": "Compass directions (N, S, E and W) on a map",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T2-01-06",
+   "en": "Sea and land on a map: how this is shown\nNames of oceans along South Africa’s coastline",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T2-01-07",
+   "en": "Provinces: names and locations on a map of South Africa",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T2-01-08",
+   "en": "Main cities or towns of own province and location of own settlement",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T3-01-01",
+   "en": "Introduction to the topic:\nFood and farming in South Africa:\nPeople and food\nFood people eat: From plants and animals (classifying)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T3-01-02",
+   "en": "Ways people get their food:\n– Buying\n– Growing\n– Collecting\n– Fishing\n– Hunting",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T3-01-03",
+   "en": "Farming for self and family (subsistence farming)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T3-01-04",
+   "en": "Farming crops and animals to sell (commercial farming)\nGrowing food in towns and cities",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T3-01-05",
+   "en": "Crop farming: important crops of South Africa\nCase study of fruit farming in South Africa",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T3-01-06",
+   "en": "Stock farming: large stock, small stock and poultry",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T3-01-07",
+   "en": "Case study of stock farming in South Africa",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T3-01-08",
+   "en": "Location of main crop and stock farming areas in South Africa (symbols on a map)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T4-01-01",
+   "en": "Introduction to the topic:\nWater in South Africa: Uses of water\nDaily uses in personal lives",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T4-01-02",
+   "en": "Other uses:\n– Farming\n– Factories\n– Mines\n– Electricity generation\n– Gardens\n– Recreation",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T4-01-03",
+   "en": "Salt water and fresh water on earth\nThe natural water cycle: from sea to land and back to sea Fresh water in nature:\n– Rain\n– Rivers\n– Streams\n– Wetlands\n– Lakes\n– Underground",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T4-01-04",
+   "en": "Storing water: why people need to store water\nWays of storing water:\n– Dams\n– Water tanks\n– Buckets\n– Pots",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T4-01-05",
+   "en": "Rivers, streams and springs: people collecting and carrying water directly from natural sources",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T4-01-06",
+   "en": "Boreholes and wells: getting water from underground",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T4-01-07",
+   "en": "Trucks with water containers for places that do not have other sources",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G4-T4-01-08",
+   "en": "Taps: water travels along pipes from big dams to purification plants, reservoirs and finally to taps in communities, homes and other buildings",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T1-01-01",
+   "en": "Orientation of learners to Grade 5:\nWelcome learners to Grade 5 Geography/Social Sciences\nExplain the programme of assessment (formal and informal)\nRevise concepts from Grade 4: compass directions\nIntroduction to the topic:\nMap skills",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T1-01-02",
+   "en": "Position of equator, north and south poles on a globe\nThe seven continents\nEight points on the compass: N/S/E/W/NE/NW/SE/SW\nEight directions from a fixed point on a world map",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T1-01-03",
+   "en": "Position of Africa on a world map and globe\nOceans around Africa (names and location)\nConcepts of countries, capital cities and borders between countries (including physical features like rivers and lakes)\nCountries of Africa: Locations to be incorporated in all content",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T1-01-04",
+   "en": "Features on a physical map: High and low areas, rivers, lakes\nWays of showing height above sea level on a physical map\nLocation on a map",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T1-01-05",
+   "en": "Countries of Africa: Landlocked or with a coastline, north, south or on equator\nMadagascar: A country and an island\nZanzibar: An island of Tanzania\nBig cities of Africa: Cairo, Lagos, Johannesburg, Nairobi",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T1-01-06",
+   "en": "South Africa’s neighbours (Botswana, Lesotho, Mozambique, Namibia, Swaziland, Zimbabwe)\nCapital cities of South Africa and neighbouring countries",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T1-01-07",
+   "en": "Africa’s highest mountains: Kilimanjaro and Mount Kenya\nAfrica’s largest lakes: Lake Victoria, Lake Tanganyika, Lake Malawi",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T1-01-08",
+   "en": "Africa’s great rivers: Nile, Niger, Congo, Zambezi, Limpopo, Gariep-Orange\nSouthern Africa’s famous waterfalls: Victoria, Maletsunyane\nAfrica’s great deserts: The Sahara and the Namib",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T2-01-01",
+   "en": "Introduction to the topic:\nPhysical features of South Africa",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T2-01-02",
+   "en": "High places and low places (review ‘sea level’ and ‘height above sea level’)\nCoastal plain, escarpment, plateau (concepts and location of features in South Africa)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T2-01-03",
+   "en": "Location of the Highveld, Lowveld, Great Karoo, Little Karoo, Kalahari and Namaqualand\nPhysical features of South Africa\nMountains, mountain ranges, valleys and hills, rivers, waterfall, coastlines: capes and bays",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T2-01-04",
+   "en": "Location of main physical features in own province\nLocation of selected physical features in South Africa, such as Table Mountain, the uKhahlamba-Drakensberg, Waterberg, Lake St. Lucia, Augrabies Falls, Cape Point, Algoa Bay.",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T2-01-05",
+   "en": "Where rivers begin and end: Directions of flow from high areas to the sea\nConcept of river systems: tributaries and catchment areas",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T2-01-06",
+   "en": "Main rivers of South Africa: Identifying the sources, major tributaries and directions of flow (map)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T2-01-07",
+   "en": "Links between physical features, where people live and what they do (human activities)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T2-01-08",
+   "en": "Ways in which human activities change the landscapes: Case study of the impact of dams on the physical environment",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T3-01-01",
+   "en": "Introduction to the topic:\nWeather, climate and vegetation of South Africa",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T3-01-02",
+   "en": "Elements of weather: Temperature, wind, cloud cover, rainfall\nPrecipitation: Rain, hail, snow\nHow temperature and rain can be measured: Instruments and units of measurement",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T3-01-03",
+   "en": "Determining and describing wind direction\nWeather maps in the media (newspaper and television)\nHow weather affects the daily lives of people",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T3-01-04",
+   "en": "Observe and record the weather over a two-week period\nReport on temperatures, cloud cover, precipitation and wind using terms such as hot, warm, cold, cool, cloudy, partly cloudy, clear, dry, wet, windy",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T3-01-05",
+   "en": "Include observations of wind direction and weather patterns over the period of observation\nObserve and comment on how weather affects the daily lives of people",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T3-01-06",
+   "en": "Rainfall in South Africa: Distribution maps\nRainfall patterns: Summer, winter, all year (maps and bar graphs for selected places)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T3-01-07",
+   "en": "Difference between climate and weather\nDifferent kinds of climate in South Africa (hot, warm, cold, cool, dry, wet, humid)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T3-01-08",
+   "en": "Concept of natural vegetation\nLinks between natural vegetation and climate: Examples of plants and adaptations to climate around South Africa",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T4-01-01",
+   "en": "Introduction to the topic: Minerals and mining in South Africa\nMinerals as non-renewable resources\nMain minerals mined in South Africa, such as gold, diamonds and coal, and their uses",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T4-01-02",
+   "en": "Coal as a non-renewable resource\nHow coal is formed\nUses of coal",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T4-01-03",
+   "en": "Location of mineral and coal mines and links to settlement patterns (map)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T4-01-04",
+   "en": "Concept of mining\nWays of mining: Open pit, surface mining and shaft and deep level mining",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T4-01-05",
+   "en": "Impact of mining on the environment: Examples to include pollution (water and air)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T4-01-06",
+   "en": "Impact of mining on the environment: Examples to include the destruction of vegetation and wildlife\nWaste and waste disposal",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G5-T4-01-07",
+   "en": "Challenges of working in a deep gold mine, such as ventilation, heat, rock falls, dust\nHealth and safety risks for miners\nRules to protect the health and safety of miners",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T1-01-01",
+   "en": "Orientation of learners for Grade 6: Welcome learners to Grade 6 Geography/Social Sciences as a subject\nRevise concepts from the content of Grade 5, Term 1, e.g. the globe, the position of the equator, north and south poles, points of a compass and eight directions from a fixed point\nIntroduction to the topic: Map skills",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T1-01-02",
+   "en": "Atlases, global statistics and current events\nThe different kinds of information provided in an atlas\nHow the content page of an atlas is organised",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T1-01-03",
+   "en": "Latitude and longitude on a globe (degrees)\nThe concept of a hemisphere:\nThe northern and southern hemispheres are divided by the equator\nThe eastern and western hemispheres are divided by the Greenwich Meridian and 180º longitude",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T1-01-04",
+   "en": "Any place on the globe is in two hemispheres: North or south and east or west\nLocation of South Africa in southern and eastern hemispheres",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T1-01-05",
+   "en": "Latitude and longitude on a map (degrees): From a globe to a flat map\nLocate selected countries and cities in degrees of latitude and longitude\nLocate major current events or places in the news on a map NB: this should be ongoing throughout the year",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T1-01-06",
+   "en": "Concept of scale\nSmall and large-scale maps: Different scale for different maps: From world maps to street maps",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T1-01-07",
+   "en": "Line scales\nWord scales\nMeasuring straight-line distances between cities on a map",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T1-01-08",
+   "en": "Measuring straight-line distances between cities on a map",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T2-01-01",
+   "en": "Introduction to the topic:\nTrade (Focus: South Africa and the world)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T2-01-02",
+   "en": "Trade as the exchange of goods: Buying and selling of goods for money\nExports and imports between South Africa and the world",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T2-01-03",
+   "en": "Goods: Raw materials (primary products)\nManufactured goods (secondary products)\nSkills and services",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T2-01-04",
+   "en": "Values of selected raw materials and manufactured goods",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T2-01-05",
+   "en": "Case study: From cocoa to chocolate",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T2-01-06",
+   "en": "Case study: From gold to jewellery",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T2-01-07",
+   "en": "Concepts of unfair and fair trade\nThe human cost of unfair trade: Work and exploitation",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T2-01-08",
+   "en": "Fair trade: Case of a positive project",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T3-01-01",
+   "en": "Introduction to the topic:\nClimate and vegetation around the world\nLink the revision to Grade 5, Term 3’s topic:\nThe difference between climate and weather",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T3-01-02",
+   "en": "The difference between climate and weather\nHot, mild and cold climates of the world, including temperature maps of January and July",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T3-01-03",
+   "en": "Wet and dry areas of the world, including annual rainfall map",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T3-01-04",
+   "en": "Location on earth\nClimate: Temperature and rainfall patterns (monthly averages)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T3-01-05",
+   "en": "Natural vegetation and wildlife in a rainforest\nDeforestation: Reasons and consequences with a case study",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T3-01-06",
+   "en": "Location on earth\nClimate: Temperature and rainfall patterns (monthly averages)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T3-01-07",
+   "en": "Natural vegetation and wildlife in a desert\nHow people live in a desert: Examples of lifestyles",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T3-01-08",
+   "en": "Location on earth\nClimate: Temperature and rainfall patterns (monthly averages)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T4-01-01",
+   "en": "Introduction to the topic Population: Why people live where they do",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T4-01-02",
+   "en": "Reasons for location of settlements, such as climate, vegetation and natural features",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T4-01-03",
+   "en": "Reasons for location of settlements: Laws (past and present), resources and human activities (such as mining, fishing and trade)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T4-01-04",
+   "en": "Concept of “rural” and “urban”\nWhy people move from rural areas to towns and cities",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T4-01-05",
+   "en": "Population distribution and population density (concepts)\nPopulation distribution in South Africa on a distribution map",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T4-01-06",
+   "en": "Total population figures for each province (reading graphs)\nAverage population density for each province (reading graphs)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSG-G6-T4-01-07",
+   "en": "Population distribution around the world\nMajor cities and their population sizes (map).\nCase study of a major city to highlight the reasons for its location",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  }
+ ]
+}

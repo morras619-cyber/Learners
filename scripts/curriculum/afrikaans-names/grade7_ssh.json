@@ -1,0 +1,285 @@
+{
+ "key": "grade7_ssh",
+ "title": "Grade 7 Social Sciences (History)",
+ "source": {
+  "language": "af",
+  "curriculumVersion": "2026 ATP",
+  "documentName": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Sosiale Wetenskappe, Senior fase, Graad 7-9",
+  "documentVersion": "KABV 2011",
+  "documentYear": 2011,
+  "documentFile": "docs/sources/KABV_SF_Sosiale_Wetenskappe_Gr7-9_2011.pdf",
+  "documentUrl": "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSSenior.aspx (Nonlanguages in Afrikaans: Sosiale Wetenskappe)"
+ },
+ "subject": {
+  "code": "SSH",
+  "en": "Social Sciences (History)",
+  "af": "Sosiale Wetenskappe (Geskiedenis)",
+  "page": "cover"
+ },
+ "topics": [
+  {
+   "code": "SSH-G7-T1-01",
+   "en": "The kingdom of Mali and the city of Timbuktu (14thCentury)",
+   "af": "Die koninkryk van Mali en die stad Timboektoe gedurende die 14de eeu",
+   "page": "34",
+   "note": "The ATP writes '(14thCentury)'; CAPS writes '14th century'. The KABV writes 'gedurende die 14de eeu' (during the 14th century)."
+  },
+  {
+   "code": "SSH-G7-T1-02",
+   "en": "Revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSH-G7-T1-03",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSH-G7-T2-01",
+   "en": "The Transatlantic slave trade",
+   "af": "Die Trans-Atlantiese slawehandel",
+   "page": "35"
+  },
+  {
+   "code": "SSH-G7-T2-02",
+   "en": "Revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSH-G7-T2-03",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSH-G7-T3-01",
+   "en": "Colonisation of the Cape 17th–18th centuries",
+   "af": "Kolonisasie van die Kaap in die 17de en 18de eeu",
+   "page": "36",
+   "note": "The ATP writes '17th–18th centuries'; the KABV writes 'in die 17de en 18de eeu'."
+  },
+  {
+   "code": "SSH-G7-T3-02",
+   "en": "Revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSH-G7-T3-03",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSH-G7-T4-01",
+   "en": "Co-operation and conflict on the frontiers of the Cape colony in the early 19th century",
+   "af": "Samewerking en konflik op die grense van die Kaapkolonie in die vroeë 19de eeu",
+   "page": "37"
+  },
+  {
+   "code": "SSH-G7-T4-02",
+   "en": "Revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  },
+  {
+   "code": "SSH-G7-T4-03",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only heading (revision, assessment or admin; not a CAPS topic): no official Afrikaans wording."
+  }
+ ],
+ "objectives": [
+  {
+   "code": "SSH-G7-T1-01-01",
+   "en": "Orientation of learners for Grade 7:\nExplain the programme of assessment (formal and informal)\nDiscuss the language of assessment\nIntroduce the topic Trade across the Sahara Desert: Camel caravans as the means of transport\nReview the Grade 4 topic\nTransport through time (transport on land: Animals, carts, wagons and coaches)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T1-01-02",
+   "en": "Goods, including salt, brought from Europe and North Africa into Mali where they were exchanged for gold, slaves, ivory and ostrich feathers\nSpread of Islam across North Africa and into West Africa via traders during the ninth century",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T1-01-03",
+   "en": "Mali at the height of its power under Mansa Musa during the early 14th century\nMansa Musa’s pilgrimage to Mecca",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T1-01-04",
+   "en": "Construction of the Great Mosque",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T1-01-05",
+   "en": "Leo Africanus’ eyewitness stories of his travels\nTravel along caravan routes, into the Saharan desert and two visits to Timbuktu\nDescriptions of Timbuktu in his book Description of Africa (1550)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T1-01-06",
+   "en": "Timbuktu as a trade centre on the trans-Saharan caravan route\nGoods coming from the Mediterranean shores and salt being traded in Timbuktu for gold",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T1-01-07",
+   "en": "Timbuktu as a centre of learning: Mathematics, chemistry, physics, optics, astronomy, medicine, history, geography, the traditions of Islam, government, laws and many more",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T1-01-08",
+   "en": "Timbuktu manuscripts project and South African collaboration\nWhy Timbuktu is a World Heritage Site",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T2-01-01",
+   "en": "Introduction to the topic The Transatlantic slave trade\nWest Africa before the European slave trade\nThe nature of slavery in West Africa before Europeans",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T2-01-02",
+   "en": "Plantations: Tobacco, rice, sugar cane and cotton\nReasons for using slave labour\nHow slaves were captured, sold and transported from West Africa",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T2-01-03",
+   "en": "Slave markets\nNumbers of slaves that were taken to America\nWhat happened to the raw materials that slaves produced",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T2-01-04",
+   "en": "What it was like to be a plantation slave in the American South\nSlave culture in songs and stories\nResistance to slavery: Individual responses, e.g. sluggishness, passivity, indifference, shirking, alcoholism, flight, suicide, arson and murdering owners",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T2-01-05",
+   "en": "Rebellion against slavery\nNat Turner’s revolt 1831\nJoseph Cinque and the Amistad Mutiny of 1839",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T2-01-06",
+   "en": "The Underground Railroad (an informal network of secret routes and safe-houses used by escaping slaves)",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T2-01-07",
+   "en": "Harriet Tubman: Slave who escaped to freedom and helped other slaves to escape",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T2-01-08",
+   "en": "The story of John Brown and his mission to abolish slavery",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T3-01-01",
+   "en": "Introduction to the topic: Colonisation of the Cape 17th–18th centuries\nAssist learners with essay writing at the beginning of the term (teachers are to explain to learners what the structure of the essay is and how to compose an essay)\nRevise from Grade 5: Indigenous inhabitants of the Cape during the 17th century\nWhere African farmers were settled: To the east of the Cape because of the climatic constraints of sorghum and millet. They settled in summer rainfall areas that received around 500 mm of rain over the summer growing season",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T3-01-02",
+   "en": "Reasons for the permanent settlement of the VOC (DEIC) at the Cape in 1652",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T3-01-03",
+   "en": "Results of the Dutch slave trade at the Cape:\nWhy slaves were brought to the Cape\nWhere the slaves came from\nHow slaves were brought to the Cape",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T3-01-04",
+   "en": "What it was like to be a slave at the Cape\nSlave legacy at the Cape, including the religion of Islam and the development of the Afrikaans language",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T3-01-05",
+   "en": "Causes and effects of slave resistance in the Cape",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T3-01-06",
+   "en": "Free burghers\nDutch and French Huguenot immigration to the Cape\nExpanding European frontiers",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T3-01-07",
+   "en": "The movement of trekboers with their slaves and servants inland\nLifestyles and stories of trekboers",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T3-01-08",
+   "en": "Land dispossession and consequences for the indigenous population\nGenadendal: The first mission station in southern Africa 1738\nThe work of William Bleek and Lucy Lloyd",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T4-01-01",
+   "en": "Introduction to the topic Co-operation and conflict on the frontiers of the Cape colony in the early 19th century\nArrival of the British and the expanding frontiers of European settlement",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T4-01-02",
+   "en": "Frontier wars on the eastern frontier of European settlement\nCase study: Chief Maqoma (1798–1873) and Xhosa resistance to the British rule\nSoldiers and officials",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T4-01-03",
+   "en": "British immigration\nAbolition of slavery in 1836",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T4-01-04",
+   "en": "Expanding trade relationships on the northern frontier of European settlement\nThe Kora and Griqua, groupings of mixed descent and runaway slaves who had escaped from the colony, traded manufactured goods, tobacco and pack oxen from the Cape",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T4-01-05",
+   "en": "The southern borders of the Tswana world: They traded ivory, hides, skins and furs, iron and copper with the Kora and Griqua\nMissionaries and traders",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  },
+  {
+   "code": "SSH-G7-T4-01-06",
+   "en": "Case study: Robert Moffat (1795–1883) at Kuruman",
+   "af": null,
+   "note": "Not matched yet: Stage 27a gives Social Sciences topic names only. The official Afrikaans (KABV) wording for this line still has to be matched line by line, so the English is shown."
+  }
+ ]
+}

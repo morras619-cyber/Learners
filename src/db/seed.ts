@@ -83,7 +83,18 @@ export const TOPIC_MAPS = [
 export const NAME_FILES = [
   "data/curriculum/grade4_maths_afrikaans_names.xlsx",
   // Stage 27a: official Afrikaans (KABV) names for the other non-language subjects.
-  ...["grade4-6_nst", "grade7_ns"].map((key) => `data/curriculum/${key}_afrikaans_names.xlsx`),
+  ...[
+    "grade4-6_nst",
+    "grade4-6_ssg",
+    "grade4-6_ssh",
+    "grade5_maths",
+    "grade6_maths",
+    "grade7_maths",
+    "grade7_ns",
+    "grade7_ssg",
+    "grade7_ssh",
+    "grade7_tech",
+  ].map((key) => `data/curriculum/${key}_afrikaans_names.xlsx`),
 ];
 /** Maths question links for every grade (which question kinds practise which objective). */
 const QUESTION_TEMPLATE_FILES = [1, 2, 3, 4, 5, 6, 7].map(
