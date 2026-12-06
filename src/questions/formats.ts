@@ -46,6 +46,16 @@ const WORD = /^\p{L}{1,20}$/u;
 
 const Text = (max: number) => z.string().trim().min(1).max(max);
 
+/** A reading passage's id in its file, e.g. "news-1". */
+const PassageId = z.string().regex(/^[a-z0-9][a-z0-9-]{1,29}$/);
+/**
+ * A short reading passage (Stage 28a), shown above the questions that use it: written for this
+ * app (never copied from a book), in the subject's language. Paragraphs are separated by a
+ * blank line.
+ */
+const PassageBlock = z.object({ title: Text(80), text: Text(1500) }).strict();
+export type Passage = z.infer<typeof PassageBlock>;
+
 const LanguageBlock = z.object({
   prompt: Text(300),
   /** The options to tap, by key (not for true/false and spell). Shown in a shuffled order. */
@@ -66,6 +76,8 @@ export const QuestionSchema = z
     /** The objective code this question practises (its source document and page come from it). */
     objective: z.string().min(1),
     format: z.enum(FORMATS),
+    /** Reading questions: the passage (in the file's "passages") shown above the question. */
+    passage: PassageId.optional(),
     en: LanguageBlock,
     af: LanguageBlock,
     /**
@@ -111,6 +123,9 @@ function fillOwnLanguage(json: unknown): unknown {
     }
   };
   if (Array.isArray(file.questions)) file.questions.forEach(fill);
+  if (typeof file.passages === "object" && file.passages !== null) {
+    Object.values(file.passages).forEach(fill);
+  }
   if (typeof file.mixUps === "object" && file.mixUps !== null)
     Object.values(file.mixUps).forEach(fill);
   return file;
@@ -129,6 +144,10 @@ export const QuestionFileSchema = z.preprocess(
       note: z.string().optional(),
       /** Every mix-up code used, with a short explanation for parents in both languages. */
       mixUps: z.record(MixUpCode, z.object({ en: Text(300), af: Text(300) }).strict()).default({}),
+      /** Reading passages used by the questions, by id (Stage 28a). */
+      passages: z
+        .record(PassageId, z.object({ en: PassageBlock, af: PassageBlock }).strict())
+        .default({}),
       questions: z.array(QuestionSchema),
       /** Objectives that cannot be practised by tapping (dance, writing a paragraph...). */
       classroomOnly: z
@@ -278,6 +297,11 @@ export function fileProblems(file: QuestionFile): string[] {
   for (const [code, text] of Object.entries(file.mixUps)) {
     if (!ownOnly(text)) p.push(`mix-up ${code}: a language subject has its own language only`);
   }
+  const used = new Set(file.questions.flatMap((q) => (q.passage ? [q.passage] : [])));
+  for (const [id, passage] of Object.entries(file.passages)) {
+    if (!ownOnly(passage)) p.push(`passage ${id}: a language subject has its own language only`);
+    if (!used.has(id)) p.push(`passage ${id} is not used by any question`);
+  }
   for (const q of file.questions) {
     if (!ownOnly(q)) {
       p.push(`${q.id}: a language subject has its own language only: remove the other block`);
@@ -290,6 +314,9 @@ export function fileProblems(file: QuestionFile): string[] {
       prompts.add(key);
     }
     for (const problem of questionProblems(q)) p.push(`${q.id}: ${problem}`);
+    if (q.passage && !file.passages[q.passage]) {
+      p.push(`${q.id}: passage ${q.passage} is not in "passages"`);
+    }
     for (const code of Object.values(q.mixUps ?? {})) {
       if (!file.mixUps[code]) p.push(`${q.id}: mix-up ${code} is not explained in "mixUps"`);
     }
@@ -444,6 +471,8 @@ export function wrongAnswer(k: MarkKey): string {
 /** What the child's screen gets: no answer key. */
 export type TapView = {
   format: Format;
+  /** Reading questions: the passage to read first, in the child's language. */
+  passage?: Passage;
   prompt: string;
   /** In the order shown (shuffled, except true/false). */
   options: { key: string; text: string }[];

@@ -2,7 +2,7 @@
  * Stage 25a: hand-written tap questions in the browser. A Grade 6 child practises Natural
  * Sciences topics and meets every tap format, answering by tapping only (no dragging, no
  * phone keyboard), plus one spelled word in English. Each format passes the accessibility
- * checks and has big touch targets.
+ * checks and has big touch targets. Stage 28a: a reading question shows its passage.
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
@@ -133,6 +133,25 @@ test("a Grade 6 child meets every tap format and finishes each session", async (
   expect([...seen].sort()).toEqual(ALL);
 });
 
+/** Answer questions (by tapping) until one of this format is shown (Stage 28a: topics are bigger). */
+async function practiseUntil(page: Page, format: string) {
+  for (let n = 0; n < 60; n++) {
+    const card = page.locator("[data-format]");
+    const finish = page.getByRole("button", { name: "Practise again" });
+    await expect(card.or(finish).first()).toBeVisible();
+    if (await finish.isVisible()) {
+      await finish.click();
+      continue;
+    }
+    const shown = (await card.getAttribute("data-format"))!;
+    if (shown === format) return;
+    await answer(page, shown);
+    await page.getByRole("button", { name: /^(Next|See my results)$/ }).click();
+    await expect(page.locator("[data-result]")).toHaveCount(0);
+  }
+  throw new Error(`no ${format} question came up`);
+}
+
 test("spelling: one word on the letter keyboard, right and not yet", async ({ page }) => {
   test.setTimeout(90_000);
   await gradeSixChild(page);
@@ -142,6 +161,7 @@ test("spelling: one word on the letter keyboard, right and not yet", async ({ pa
   };
 
   await startTopic(page, "ENGHL", /language structures/i);
+  await practiseUntil(page, "spell");
   await expect(page.locator('[data-format="spell"]')).toBeVisible();
   await accessible(page, "spell");
   await type("happyness");
@@ -149,14 +169,29 @@ test("spelling: one word on the letter keyboard, right and not yet", async ({ pa
   await page.getByRole("button", { name: "Check answer" }).click();
   await expect(page.locator("[data-result]")).toHaveAttribute("data-result", "wrong");
   await expect(page.getByTestId("right-answer")).toContainText("happiness");
-  await page.getByRole("button", { name: "See my results" }).click();
-
-  await page.getByRole("button", { name: "Practise again" }).click();
-  await expect(page.locator('[data-format="spell"]')).toBeVisible();
+  await page.getByRole("button", { name: /^(Next|See my results)$/ }).click();
+  await expect(page.locator("[data-result]")).toHaveCount(0);
+  await practiseUntil(page, "spell");
   await type("happinesx");
   await page.getByRole("button", { name: "Delete" }).click();
   await type("s");
   await expect(page.getByTestId("spelled")).toHaveText("happiness");
   await page.getByRole("button", { name: "Check answer" }).click();
   await expect(page.locator("[data-result]")).toHaveAttribute("data-result", "right");
+});
+
+test("reading: the passage is shown above the question, and stays after answering", async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  await gradeSixChild(page);
+  await startTopic(page, "ENGHL", /reading and viewing/i);
+  const passage = page.getByTestId("passage");
+  await expect(passage).toBeVisible();
+  await expect(passage.getByRole("heading")).not.toBeEmpty();
+  await accessible(page, "reading passage");
+  const format = (await page.locator("[data-format]").getAttribute("data-format"))!;
+  await answer(page, format);
+  await expect(page.getByRole("status")).toBeVisible();
+  await expect(passage).toBeVisible();
 });

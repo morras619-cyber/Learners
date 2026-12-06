@@ -42,6 +42,29 @@ async function items(sessionId: string) {
   return (s.plan as { items: Item[] }).items;
 }
 
+/**
+ * A session on the topic that includes a question of this format, answered right up to it
+ * (Stage 28a: a topic now has more questions than one session asks).
+ */
+async function sessionUpTo(
+  child: Awaited<ReturnType<typeof makeChild>>,
+  topicId: string,
+  format: string,
+) {
+  for (let seed = 1; seed < 100; seed++) {
+    const id = (await startPractice(db, child, topicId, { ...DRAFTS, rng: seededRng(seed) }))!;
+    const list = await items(id);
+    const at = list.findIndex((i) => i.tap?.format === format);
+    if (at < 0) continue;
+    for (let i = 0; i < at; i++) {
+      const answer = await scriptedAnswer(db, id, i, true);
+      await submitAnswer(db, child.id, { sessionId: id, index: i, answer });
+    }
+    return { id, at };
+  }
+  throw new Error(`no session with a ${format} question`);
+}
+
 beforeAll(async () => {
   await resetDb(db);
   await seedCurriculum(db); // imports data/questions too
@@ -217,34 +240,49 @@ describe("practising tap questions", () => {
 
   it("spelling: stores the one word, in lower case; letters only", async () => {
     const child = await makeChild();
-    const id = (await startPractice(db, child, englishId, { ...DRAFTS, rng: seededRng(2) }))!;
-    const list = await items(id);
-    expect(list[0].tap?.format).toBe("spell");
+    const first = await sessionUpTo(child, englishId, "spell");
     expect(
-      await submitAnswer(db, child.id, { sessionId: id, index: 0, answer: "happy ness" }),
+      await submitAnswer(db, child.id, {
+        sessionId: first.id,
+        index: first.at,
+        answer: "happy ness",
+      }),
     ).toEqual({ ok: false, reason: "cannot_mark" });
-    const r = await submitAnswer(db, child.id, { sessionId: id, index: 0, answer: "Happiness" });
+    const r = await submitAnswer(db, child.id, {
+      sessionId: first.id,
+      index: first.at,
+      answer: "Happiness",
+    });
     expect(r).toMatchObject({ ok: true, correct: true, correctAnswer: "happiness" });
-    const again = (await startPractice(db, child, englishId, DRAFTS))!;
+    const again = await sessionUpTo(child, englishId, "spell");
     const r2 = await submitAnswer(db, child.id, {
-      sessionId: again,
-      index: 0,
+      sessionId: again.id,
+      index: again.at,
       answer: "happyness",
     });
     expect(r2).toMatchObject({ ok: true, correct: false });
-    const given = await db.attempt.findMany({
-      where: { learnerProfileId: child.id },
+    const spelled = await db.attempt.findMany({
+      where: { learnerProfileId: child.id, question: { type: "spell" } },
       orderBy: { answeredAt: "asc" },
       select: { answerGiven: true },
     });
-    expect(given.map((g) => g.answerGiven)).toEqual(["happiness", "happyness"]);
+    expect(spelled.map((g) => g.answerGiven)).toEqual(["happiness", "happyness"]);
   });
 
   it("a language subject is practised in its own language, whatever the child's language", async () => {
     const anri = await makeChild("Anri", 6, "af");
-    const id = (await startPractice(db, anri, englishId, { ...DRAFTS, rng: seededRng(2) }))!;
+    const { id } = await sessionUpTo(anri, englishId, "spell");
     const view = (await practiceView(db, anri.id, id))!;
     expect(view.current?.prompt).toContain("Spell the abstract noun");
+  });
+
+  it("a reading question shows its passage, in the subject's language", async () => {
+    const anri = await makeChild("Anri", 6, "af");
+    const readingId = (await db.topic.findFirstOrThrow({ where: { code: "ENGHL-G6-T1-02" } })).id;
+    const id = (await startPractice(db, anri, readingId, { ...DRAFTS, rng: seededRng(1) }))!;
+    const view = (await practiceView(db, anri.id, id))!;
+    expect(view.current?.tap?.passage?.title).toBeTruthy();
+    expect(view.current?.tap?.passage?.text.length).toBeGreaterThan(100);
   });
 
   it("an Afrikaans child gets the Afrikaans words, with the same keys", async () => {

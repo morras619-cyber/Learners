@@ -39,6 +39,19 @@ export function questionSheet(file: QuestionFile, source: string): string {
   );
   if (file.note) out.push(`Note: ${file.note}`, "");
 
+  const passages = Object.entries(file.passages);
+  /** A passage as a quote, paragraphs kept apart. */
+  const quote = (text: string) =>
+    text.split(/\n\s*\n/).flatMap((x, n) => (n ? [">", `> ${cell(x)}`] : [`> ${cell(x)}`]));
+  if (passages.length) {
+    out.push("## Reading passages", "", "Written for this app, not copied from a book.", "");
+    for (const [id, p] of passages) {
+      out.push(`### Passage ${id}`, "");
+      if (file.language !== "af") out.push(`**${p.en.title}**`, "", ...quote(p.en.text), "");
+      if (file.language !== "en") out.push(`**${p.af.title}**`, "", ...quote(p.af.text), "");
+    }
+  }
+
   const labels = {
     en: { true: "True", false: "False" },
     af: { true: "Waar", false: "Onwaar" },
@@ -59,6 +72,7 @@ export function questionSheet(file: QuestionFile, source: string): string {
             ? `| ${label} | ${cell(one === "en" ? en : af)} |`
             : `| ${label} | ${cell(en)} | ${cell(af)} |`,
         );
+      if (q.passage) row("Passage", q.passage, q.passage);
       row("Question", q.en.prompt, q.af.prompt);
       for (const key of Object.keys(q.en.options ?? {})) {
         const mark =

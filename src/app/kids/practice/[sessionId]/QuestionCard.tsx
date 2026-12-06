@@ -162,6 +162,23 @@ export function QuestionCard(props: Props) {
         }
       />
 
+      {props.tap?.passage && (
+        <article
+          data-testid="passage"
+          aria-labelledby="passage-title"
+          className="w-full rounded-[20px] bg-white p-4 text-left text-xl leading-relaxed text-[#1b2540] ring-1 ring-[#d9d4ec]"
+        >
+          <h2 id="passage-title" className="mb-2 text-2xl font-extrabold">
+            {props.tap.passage.title}
+          </h2>
+          {props.tap.passage.text.split(/\n\s*\n/).map((para, i) => (
+            <p key={i} className="mb-3 whitespace-pre-line last:mb-0">
+              {para}
+            </p>
+          ))}
+        </article>
+      )}
+
       <HelperBubble
         big
         testId="prompt"

@@ -35,7 +35,7 @@ import {
   type MarkKey,
   type TapView,
 } from "@/questions/formats";
-import { fromStored } from "@/questions/import";
+import { fromStored, type StoredContent } from "@/questions/import";
 
 export const SESSION_LENGTH = 10;
 
@@ -229,6 +229,7 @@ export async function startPractice(
 function tapVariant(key: string, content: unknown, language: Language, rng: Rng): Variant {
   const q = fromStored(key, "", content);
   const block = q[language];
+  const passage = (content as StoredContent).passageText?.[language];
   const t = messagesFor(language).kids;
   const entries = (r: Record<string, string> | undefined) =>
     Object.entries(r ?? {}).map(([k, text]) => ({ key: k, text }));
@@ -247,6 +248,7 @@ function tapVariant(key: string, content: unknown, language: Language, rng: Rng)
     workedStep: block.why,
     tap: {
       format: q.format,
+      ...(passage && { passage }),
       prompt: block.prompt,
       options,
       ...(q.format === "match" && { targets: shuffle(rng, entries(block.targets)) }),

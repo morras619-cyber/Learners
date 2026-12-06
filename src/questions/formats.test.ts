@@ -19,7 +19,13 @@ import {
   type QuestionDef,
   type QuestionFile,
 } from "./formats";
-import { parseQuestionFile, readQuestionFile, QuestionImportError } from "./import";
+import {
+  fromStored,
+  parseQuestionFile,
+  readQuestionFile,
+  QuestionImportError,
+  storedContent,
+} from "./import";
 import { questionSheet, sheetPath } from "./review-sheet";
 
 const block = (options?: Record<string, string>, extra: object = {}) => ({
@@ -278,6 +284,7 @@ describe("the checks refuse a badly made question", () => {
     subject: "NST",
     grade: 6,
     mixUps: { SOME_MIX_UP: { en: "Thinks so.", af: "Dink so." } },
+    passages: {},
     questions,
     classroomOnly: [],
     ...extra,
@@ -333,6 +340,45 @@ describe("language subjects are written in their own language only (Stage 27c)",
     expect(() => parseQuestionFile({ ...base, language: undefined })).toThrow(/language subject/);
     expect(() => parseQuestionFile({ ...base, language: "af" })).toThrow(QuestionImportError);
     expect(() => parseQuestionFile({ ...base, subject: "NST" })).toThrow(/only language subjects/);
+  });
+});
+
+describe("reading passages (Stage 28a)", () => {
+  const q = { ...QUESTIONS.choose_one, passage: "story-1" };
+  const passage = {
+    title: "The lost dog",
+    text: "Sipho looked everywhere.\n\nThen he heard a bark.",
+  };
+  const base = {
+    curriculumVersion: "2026 ATP",
+    subject: "ENGHL",
+    grade: 6,
+    language: "en",
+    mixUps: { SOME_MIX_UP: { en: "Thinks so." } },
+    passages: { "story-1": { en: passage } },
+    questions: [{ ...q, af: undefined }],
+  };
+
+  it("a question can use a passage; it is stored with the question", () => {
+    const file = parseQuestionFile(base);
+    expect(file.passages["story-1"].af).toEqual(passage);
+    expect(storedContent(file.questions[0], file).passageText).toEqual({
+      en: passage,
+      af: passage,
+    });
+    expect(fromStored("X", "Y", storedContent(file.questions[0], file))).not.toHaveProperty(
+      "passageText",
+    );
+  });
+
+  it("a missing passage, an unused one or a bad id is refused", () => {
+    expect(() => parseQuestionFile({ ...base, passages: {} })).toThrow(/not in "passages"/);
+    expect(() =>
+      parseQuestionFile({ ...base, passages: { ...base.passages, spare: { en: passage } } }),
+    ).toThrow(/spare is not used/);
+    expect(() =>
+      parseQuestionFile({ ...base, questions: [{ ...q, af: undefined, passage: "Bad Id" }] }),
+    ).toThrow(/Not a question file/);
   });
 });
 

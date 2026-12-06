@@ -1,6 +1,6 @@
 # Stage 25 onwards: questions for every subject and grade
 
-**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15).**
+**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16). Social Sciences questions, first planned as Stage 27, are still to come and will be renumbered.**
 
 ## 1. What the founder decided (5 December 2026)
 
@@ -520,6 +520,62 @@ Grade 4, 26c Grade 5, 26d Grade 7 Natural Sciences, 26e Grade 7 Technology.
    - ontwerpopdrag, spesifikasies, beperkings, ergonomie, estetika;
    - skuinsprojeksie, werkstekening, konstruksielyne, verborge detail;
    - dop-, raam- en soliede strukture, triangulering, hoekplate, kruisstutte;
-   - slinger, katrol, elektromagneet, ysterhoudend, geelkoper, seil.
+   - slinger (now kruk, the KABV word, Stage 27b), katrol, elektromagneet, ysterhoudend, geelkoper, seil.
 
    A first-language Afrikaans teacher should read them.
+
+## 16. 28a as built: English Home Language Grade 6, Terms 1-4
+
+Stage 28 is built in parts, with a report and approval after each: 28a English Home Language
+Grade 6 (with reading passages); 28b-28d English Home Language Grades 4, 5 and 7; 28e-28h
+English First Additional Language Grades 4-7.
+
+**Language subjects in their own language only** (Stage 27c, approved): the file has
+`"language": "en"` and one English block per question. The same words are shown whatever the
+child's app language is.
+
+**Reading passages (new).** A question file can hold short reading passages (a title and at
+most 1,500 characters) and a question can name one. The passage is shown above the question on
+the child's screen and stays there after answering; it is stored with each question that uses
+it, so a stored question is complete on its own. Every passage was written for this app (never
+copied from a book) in the text type the objective names: a newspaper article, a novel extract,
+an advertisement, a short story, a play, a recipe, a poem, a weather report, a fable, research
+notes, a play review, a comic strip (described panel by panel; no pictures yet), a legend and
+directions. The review sheet prints every passage.
+
+**What was written.** 103 new questions (104 with the 25a spelling sampler) on 33 objectives,
+and 16 passages:
+
+| Strand                              | Objectives | Questions | Classroom only |
+| ----------------------------------- | ---------- | --------- | -------------- |
+| Listening and speaking              | 17         | 0         | 17             |
+| Reading and viewing                 | 17         | 48        | 1              |
+| Writing and presenting              | 17         | 0         | 17             |
+| Language structures and conventions | 17         | 56        | 0              |
+
+**Classroom only, and why.**
+
+- Listening and speaking: the app has no listening (audio) yet (decision 25.1).
+- Writing whole texts: done in class with the writing process. The language they use
+  (punctuation, connecting words, tenses, paragraphs) is practised under Language Structures.
+- Term 3 reading, weeks 5-6 (creative writing project stage 2): the teacher guides the writing
+  process and the rubric.
+
+**Mix-ups** (parent explanations): main idea vs a detail, fact vs opinion, an answer the text
+does not support, reading a figure of speech word for word, subject-verb agreement, tense,
+homophones, reported speech, active and passive voice, simile and metaphor, part of speech.
+
+**For the founder and a teacher to check:**
+
+1. **Listening and writing as classroom only.** Half of the Grade 6 objectives have no practice
+   in the app. "Read it to me" (decision 25.1) would allow listening questions; writing could
+   get questions about text features (letter layout, dialogue format) if wanted.
+2. **Bundled objectives.** Each language objective is two weeks of work with several skills;
+   three or four questions cannot cover every skill in it. The questions pick the skills that
+   can be marked by tapping.
+3. **Original texts.** The passages are Claude's own, set in South Africa. The fable about the
+   tortoise and the birds and the Rain Queen legend retell traditional stories in new words; a
+   teacher should check they are told respectfully.
+4. **Grammar terms** follow the ATP's names (e.g. "adverb of duration", "auxiliary verb",
+   "gerund"). Some answers are phrases (e.g. "for hours" as an adverb of duration); a teacher
+   should confirm they match how the terms are taught.

@@ -591,5 +591,9 @@ that is already in the database.
     a KABV word list (`data/questions/kabv-word-list.json`) and the science and technology
     questions corrected to use it; draft questions can have their wording corrected by an
     import - **done**. 27c, language subjects practised in their own language only - **done**.
+28. English Home Language and First Additional Language Grades 4-7. 28a, short reading
+    passages written for the app (shown above a question) and English Home Language Grade 6,
+    Terms 1-4 (104 questions, 16 passages; listening and whole-text writing are classroom only)
+    - **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

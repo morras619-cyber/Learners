@@ -20,6 +20,7 @@ import {
   markKey,
   rightAnswer,
   QuestionFileSchema,
+  type Passage,
   type QuestionDef,
   type QuestionFile,
 } from "./formats";
@@ -49,6 +50,8 @@ export function readQuestionFile(path: string) {
 /** What is stored per question: the whole marking plan, with the parent text of its mix-ups. */
 export type StoredContent = Omit<QuestionDef, "id" | "objective"> & {
   mixUpText?: Record<string, { en: string; af: string }>;
+  /** Reading questions: the passage itself, so a stored question is complete on its own. */
+  passageText?: { en: Passage; af: Passage };
 };
 
 export function storedContent(q: QuestionDef, file: QuestionFile): StoredContent {
@@ -61,6 +64,7 @@ export function storedContent(q: QuestionDef, file: QuestionFile): StoredContent
     ...(codes.length > 0 && {
       mixUpText: Object.fromEntries(codes.map((c) => [c, file.mixUps[c]])),
     }),
+    ...(q.passage && { passageText: file.passages[q.passage] }),
   };
 }
 
@@ -68,6 +72,7 @@ export function storedContent(q: QuestionDef, file: QuestionFile): StoredContent
 export function fromStored(id: string, objective: string, content: unknown): QuestionDef {
   const rest = { ...(content as StoredContent) };
   delete rest.mixUpText;
+  delete rest.passageText;
   return { id, objective, ...rest };
 }
 
