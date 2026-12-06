@@ -1,0 +1,2594 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "SSG",
+  "grade": 4,
+  "note": "Grade 4 Social Sciences (Geography), Terms 1-4: 3 or more questions per objective (Stage 29a). Written by Claude from the objectives' own words; Afrikaans uses the KABV Sosiale Wetenskappe terms. Draft, not teacher-reviewed.",
+  "mixUps": {
+    "COMPASS_MIXED": {
+      "en": "Mixes up the compass directions (for example east and west).",
+      "af": "Verwar die kompasrigtings (byvoorbeeld oos en wes)."
+    },
+    "GRID_ORDER_MIXED": {
+      "en": "Reads a grid reference the wrong way round (number before letter).",
+      "af": "Lees 'n ruitverwysing andersom (die syfer voor die letter)."
+    },
+    "LEFT_RIGHT_MIXED": {
+      "en": "Mixes up left and right.",
+      "af": "Verwar links en regs."
+    },
+    "NEED_WANT_MIXED": {
+      "en": "Mixes up something people need to live with something they would just like to have.",
+      "af": "Verwar iets wat mense nodig het om te lewe met iets wat hulle net graag wil hê."
+    },
+    "PROVINCE_CITY_MIXED": {
+      "en": "Mixes up a province and a city.",
+      "af": "Verwar 'n provinsie en 'n stad."
+    },
+    "SALT_FRESH_MIXED": {
+      "en": "Thinks most of the water on Earth is fresh water we can drink.",
+      "af": "Dink die meeste water op aarde is varswater wat ons kan drink."
+    },
+    "SIDE_PLAN_MIXED": {
+      "en": "Mixes up a side view and a plan view (the view from above).",
+      "af": "Verwar 'n syaansig en 'n planaansig (die aansig van bo)."
+    },
+    "STOCK_SIZE_MIXED": {
+      "en": "Mixes up large stock, small stock and poultry.",
+      "af": "Verwar grootvee, kleinvee en pluimvee."
+    },
+    "SUBSISTENCE_COMMERCIAL_MIXED": {
+      "en": "Mixes up farming for your own family (subsistence) and farming to sell (commercial).",
+      "af": "Verwar boerdery vir jou eie gesin (bestaansboerdery) en boerdery om te verkoop (kommersiële boerdery)."
+    }
+  },
+  "questions": [
+    {
+      "id": "SSG-G4-T1-01-02-Q1",
+      "objective": "SSG-G4-T1-01-02",
+      "format": "order",
+      "en": {
+        "prompt": "Put these places in order from the smallest to the biggest.",
+        "options": {
+          "a": "city",
+          "b": "farm",
+          "c": "village",
+          "d": "town"
+        },
+        "hint": "Which has the fewest people? Which has the most?",
+        "why": "A farm has the fewest people, then a village, then a town. A city has the most people and buildings."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie plekke van die kleinste tot die grootste.",
+        "options": {
+          "a": "stad",
+          "b": "plaas",
+          "c": "boeredorpie",
+          "d": "dorp"
+        },
+        "hint": "Watter een het die minste mense? Watter een het die meeste?",
+        "why": "'n Plaas het die minste mense, dan 'n boeredorpie, dan 'n dorp. 'n Stad het die meeste mense en geboue."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSG-G4-T1-01-02-Q2",
+      "objective": "SSG-G4-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which place has the most people, buildings and traffic?",
+        "options": {
+          "a": "a city",
+          "b": "a farm",
+          "c": "a village",
+          "d": "a town"
+        },
+        "hint": "Think of Johannesburg or Durban.",
+        "why": "A city is the biggest kind of place to live, with many people, buildings and cars."
+      },
+      "af": {
+        "prompt": "Watter plek het die meeste mense, geboue en verkeer?",
+        "options": {
+          "a": "'n stad",
+          "b": "'n plaas",
+          "c": "'n boeredorpie",
+          "d": "'n dorp"
+        },
+        "hint": "Dink aan Johannesburg of Durban.",
+        "why": "'n Stad is die grootste soort plek om te woon, met baie mense, geboue en motors."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T1-01-02-Q3",
+      "objective": "SSG-G4-T1-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "A village is usually smaller than a town.",
+        "hint": "Compare how many people live there.",
+        "why": "True: a village has fewer people and buildings than a town."
+      },
+      "af": {
+        "prompt": "'n Boeredorpie is gewoonlik kleiner as 'n dorp.",
+        "hint": "Vergelyk hoeveel mense daar woon.",
+        "why": "Waar: 'n boeredorpie het minder mense en geboue as 'n dorp."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G4-T1-01-03-Q1",
+      "objective": "SSG-G4-T1-01-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each job to the place where you would most likely find it.",
+        "options": {
+          "a": "farmer",
+          "b": "bank teller",
+          "c": "fisherman"
+        },
+        "targets": {
+          "1": "at the sea",
+          "2": "on a farm",
+          "3": "in a bank in a town or city"
+        },
+        "hint": "Where does each person work?",
+        "why": "A farmer works on a farm, a bank teller in a bank in a town or city, and a fisherman at the sea."
+      },
+      "af": {
+        "prompt": "Pas elke werk by die plek waar jy dit heel waarskynlik sal kry.",
+        "options": {
+          "a": "boer",
+          "b": "bankklerk",
+          "c": "visserman"
+        },
+        "targets": {
+          "1": "by die see",
+          "2": "op 'n plaas",
+          "3": "in 'n bank in 'n dorp of stad"
+        },
+        "hint": "Waar werk elke persoon?",
+        "why": "'n Boer werk op 'n plaas, 'n bankklerk in 'n bank in 'n dorp of stad, en 'n visserman by die see."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G4-T1-01-03-Q2",
+      "objective": "SSG-G4-T1-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where would you most likely find a factory?",
+        "options": {
+          "a": "in a town or city",
+          "b": "in the middle of a river",
+          "c": "on a mountain top",
+          "d": "in a forest with no roads"
+        },
+        "hint": "Factories need workers and roads.",
+        "why": "Factories are mostly in towns and cities, where there are workers, roads and electricity."
+      },
+      "af": {
+        "prompt": "Waar sal jy heel waarskynlik 'n fabriek kry?",
+        "options": {
+          "a": "in 'n dorp of stad",
+          "b": "in die middel van 'n rivier",
+          "c": "op 'n bergtop",
+          "d": "in 'n woud sonder paaie"
+        },
+        "hint": "Fabrieke het werkers en paaie nodig.",
+        "why": "Fabrieke is meestal in dorpe en stede, waar daar werkers, paaie en elektrisiteit is."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T1-01-03-Q3",
+      "objective": "SSG-G4-T1-01-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the jobs people often do in a city.",
+        "options": {
+          "a": "office worker",
+          "b": "taxi driver",
+          "c": "shop assistant",
+          "d": "sheep shearer"
+        },
+        "hint": "Which job needs sheep?",
+        "why": "Office workers, taxi drivers and shop assistants work in cities. Sheep shearers work on farms."
+      },
+      "af": {
+        "prompt": "Kies AL die werke wat mense dikwels in 'n stad doen.",
+        "options": {
+          "a": "kantoorwerker",
+          "b": "taxibestuurder",
+          "c": "winkelassistent",
+          "d": "skaapskeerder"
+        },
+        "hint": "Watter werk het skape nodig?",
+        "why": "Kantoorwerkers, taxibestuurders en winkelassistente werk in stede. Skaapskeerders werk op plase."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G4-T1-01-04-Q1",
+      "objective": "SSG-G4-T1-01-04",
+      "format": "match",
+      "en": {
+        "prompt": "Match each building to what it is used for.",
+        "options": {
+          "a": "clinic",
+          "b": "place of worship",
+          "c": "train station"
+        },
+        "targets": {
+          "1": "to get on and off trains",
+          "2": "to help sick people",
+          "3": "to pray together"
+        },
+        "hint": "Think about what happens inside.",
+        "why": "A clinic helps sick people, people pray at a place of worship, and a train station is where people get on and off trains."
+      },
+      "af": {
+        "prompt": "Pas elke gebou by waarvoor dit gebruik word.",
+        "options": {
+          "a": "kliniek",
+          "b": "plek van aanbidding",
+          "c": "treinstasie"
+        },
+        "targets": {
+          "1": "om op en af treine te klim",
+          "2": "om siek mense te help",
+          "3": "om saam te bid"
+        },
+        "hint": "Dink aan wat binne gebeur.",
+        "why": "'n Kliniek help siek mense, mense bid by 'n plek van aanbidding, en by 'n treinstasie klim mense op en af treine."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G4-T1-01-04-Q2",
+      "objective": "SSG-G4-T1-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a footpath mostly used for?",
+        "options": {
+          "a": "for people to walk on",
+          "b": "for trucks",
+          "c": "for trains",
+          "d": "for aeroplanes"
+        },
+        "hint": "Read the word: foot-path.",
+        "why": "A footpath is a narrow path for people walking."
+      },
+      "af": {
+        "prompt": "Waarvoor word 'n voetpaadjie meestal gebruik?",
+        "options": {
+          "a": "vir mense om op te loop",
+          "b": "vir vragmotors",
+          "c": "vir treine",
+          "d": "vir vliegtuie"
+        },
+        "hint": "Lees die woord: voet-paadjie.",
+        "why": "'n Voetpaadjie is 'n smal paadjie vir mense wat loop."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T1-01-04-Q3",
+      "objective": "SSG-G4-T1-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "A shelter for animals, like a kraal or a stable, is a kind of building in a settlement.",
+        "hint": "Animals need shelter too.",
+        "why": "True: animal shelters such as kraals and stables are buildings people make in settlements."
+      },
+      "af": {
+        "prompt": "'n Skuiling vir diere, soos 'n kraal of 'n stal, is 'n soort gebou in 'n nedersetting.",
+        "hint": "Diere het ook skuiling nodig.",
+        "why": "Waar: diereskuilings soos krale en stalle is geboue wat mense in nedersettings maak."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G4-T1-01-05-Q1",
+      "objective": "SSG-G4-T1-01-05",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the NATURAL landmarks.",
+        "options": {
+          "a": "a big tree",
+          "b": "a river",
+          "c": "a hill",
+          "d": "a church"
+        },
+        "hint": "Natural landmarks are not built by people.",
+        "why": "A tree, a river and a hill are natural. A church is built by people, so it is a human-made landmark."
+      },
+      "af": {
+        "prompt": "Kies AL die NATUURLIKE bakens.",
+        "options": {
+          "a": "'n groot boom",
+          "b": "'n rivier",
+          "c": "'n heuwel",
+          "d": "'n kerk"
+        },
+        "hint": "Natuurlike bakens is nie deur mense gebou nie.",
+        "why": "'n Boom, 'n rivier en 'n heuwel is natuurlik. 'n Kerk is deur mense gebou, dus is dit 'n mensgemaakte baken."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G4-T1-01-05-Q2",
+      "objective": "SSG-G4-T1-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a landmark?",
+        "options": {
+          "a": "something easy to see that helps you find your way",
+          "b": "a mark on the ground",
+          "c": "a kind of map",
+          "d": "a road sign only"
+        },
+        "hint": "Think of how you describe the way to school.",
+        "why": "A landmark is something people know and can see easily, like a tall tower or a big tree, that helps them find the way."
+      },
+      "af": {
+        "prompt": "Wat is 'n baken?",
+        "options": {
+          "a": "iets wat maklik is om te sien en jou help om jou pad te vind",
+          "b": "'n merk op die grond",
+          "c": "'n soort kaart",
+          "d": "slegs 'n padteken"
+        },
+        "hint": "Dink aan hoe jy die pad skool toe beskryf.",
+        "why": "'n Baken is iets wat mense ken en maklik kan sien, soos 'n hoë toring of 'n groot boom, wat hulle help om die pad te vind."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T1-01-05-Q3",
+      "objective": "SSG-G4-T1-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is a HUMAN-MADE landmark?",
+        "options": {
+          "a": "a water tower",
+          "b": "a mountain",
+          "c": "a waterfall",
+          "d": "a rock"
+        },
+        "hint": "Which one did people build?",
+        "why": "People built the water tower. Mountains, waterfalls and rocks are natural."
+      },
+      "af": {
+        "prompt": "Watter een is 'n MENSGEMAAKTE baken?",
+        "options": {
+          "a": "'n watertoring",
+          "b": "'n berg",
+          "c": "'n waterval",
+          "d": "'n rots"
+        },
+        "hint": "Watter een het mense gebou?",
+        "why": "Mense het die watertoring gebou. Berge, watervalle en rotse is natuurlik."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T1-01-06-Q1",
+      "objective": "SSG-G4-T1-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "You walk north and turn RIGHT. Which way are you now walking?",
+        "options": {
+          "a": "east",
+          "b": "west",
+          "c": "south",
+          "d": "north"
+        },
+        "hint": "Face north. Your right hand points...",
+        "why": "If you face north, your right hand points east, so you turn to walk east."
+      },
+      "af": {
+        "prompt": "Jy loop noord en draai REGS. In watter rigting loop jy nou?",
+        "options": {
+          "a": "oos",
+          "b": "wes",
+          "c": "suid",
+          "d": "noord"
+        },
+        "hint": "Kyk noord. Jou regterhand wys...",
+        "why": "As jy noord kyk, wys jou regterhand oos, dus draai jy en loop oos."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LEFT_RIGHT_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G4-T1-01-06-Q2",
+      "objective": "SSG-G4-T1-01-06",
+      "format": "order",
+      "en": {
+        "prompt": "Lebo explains the way from her house to the shop. Put her directions in order.",
+        "options": {
+          "a": "The shop is next to the garage.",
+          "b": "Walk out of the gate.",
+          "c": "Turn left into Main Road.",
+          "d": "Walk straight past the church."
+        },
+        "hint": "Start at the house and end at the shop.",
+        "why": "Good directions start where you are, use left, right and straight, name roads and landmarks, and end at the place."
+      },
+      "af": {
+        "prompt": "Lebo verduidelik die pad van haar huis na die winkel. Rangskik haar aanwysings in volgorde.",
+        "options": {
+          "a": "Die winkel is langs die motorhawe.",
+          "b": "Stap by die hek uit.",
+          "c": "Draai links in Hoofweg.",
+          "d": "Stap reguit verby die kerk."
+        },
+        "hint": "Begin by die huis en eindig by die winkel.",
+        "why": "Goeie aanwysings begin waar jy is, gebruik links, regs en reguit, noem paaie en bakens, en eindig by die plek."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSG-G4-T1-01-06-Q3",
+      "objective": "SSG-G4-T1-01-06",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the things that help to explain a route clearly.",
+        "options": {
+          "a": "the names of roads",
+          "b": "landmarks",
+          "c": "left, right and straight",
+          "d": "your favourite colour"
+        },
+        "hint": "What would help a visitor find the way?",
+        "why": "Road names, landmarks and the words left, right and straight help. Your favourite colour does not."
+      },
+      "af": {
+        "prompt": "Kies AL die dinge wat help om 'n roete duidelik te verduidelik.",
+        "options": {
+          "a": "die name van paaie",
+          "b": "bakens",
+          "c": "links, regs en reguit",
+          "d": "jou gunstelingkleur"
+        },
+        "hint": "Wat sal 'n besoeker help om die pad te vind?",
+        "why": "Padname, bakens en die woorde links, regs en reguit help. Jou gunstelingkleur help nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G4-T1-01-07-Q1",
+      "objective": "SSG-G4-T1-01-07",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the things every person needs to live.",
+        "options": {
+          "a": "water",
+          "b": "food",
+          "c": "shelter",
+          "d": "a cell phone"
+        },
+        "hint": "Can you live without it?",
+        "why": "Everyone needs water, food and shelter. A cell phone is useful, but people can live without it."
+      },
+      "af": {
+        "prompt": "Kies AL die dinge wat elke mens nodig het om te lewe.",
+        "options": {
+          "a": "water",
+          "b": "voedsel",
+          "c": "skuiling",
+          "d": "'n selfoon"
+        },
+        "hint": "Kan jy daarsonder lewe?",
+        "why": "Almal het water, voedsel en skuiling nodig. 'n Selfoon is nuttig, maar mense kan daarsonder lewe."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G4-T1-01-07-Q2",
+      "objective": "SSG-G4-T1-01-07",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do people need shelter?",
+        "options": {
+          "a": "To be safe and protected from the weather",
+          "b": "To have something to sell",
+          "c": "Because shelters are pretty"
+        },
+        "hint": "Think of rain, cold and wind.",
+        "why": "A shelter, like a house, keeps people safe and protects them from rain, cold and heat."
+      },
+      "af": {
+        "prompt": "Waarom het mense skuiling nodig?",
+        "options": {
+          "a": "Om veilig en teen die weer beskerm te wees",
+          "b": "Om iets te hê om te verkoop",
+          "c": "Omdat skuilings mooi is"
+        },
+        "hint": "Dink aan reën, koue en wind.",
+        "why": "'n Skuiling, soos 'n huis, hou mense veilig en beskerm hulle teen reën, koue en hitte."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NEED_WANT_MIXED",
+        "c": "NEED_WANT_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G4-T1-01-07-Q3",
+      "objective": "SSG-G4-T1-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "People in a city and people on a farm both need water and food.",
+        "hint": "Do needs change with where you live?",
+        "why": "True: all people need water and food, wherever they live. They may get it in different ways."
+      },
+      "af": {
+        "prompt": "Mense in 'n stad en mense op 'n plaas het albei water en voedsel nodig.",
+        "hint": "Verander behoeftes volgens waar jy woon?",
+        "why": "Waar: alle mense het water en voedsel nodig, waar hulle ook al woon. Hulle kry dit dalk op verskillende maniere."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G4-T1-01-08-Q1",
+      "objective": "SSG-G4-T1-01-08",
+      "format": "match",
+      "en": {
+        "prompt": "Match each need to a way people meet it.",
+        "options": {
+          "a": "health",
+          "b": "energy",
+          "c": "care"
+        },
+        "targets": {
+          "1": "a family who looks after you",
+          "2": "a clinic",
+          "3": "electricity or firewood"
+        },
+        "hint": "Think of how each need is met.",
+        "why": "Clinics help with health, electricity or firewood give energy, and families give care."
+      },
+      "af": {
+        "prompt": "Pas elke behoefte by 'n manier waarop mense daarin voorsien.",
+        "options": {
+          "a": "gesondheid",
+          "b": "energie",
+          "c": "sorg"
+        },
+        "targets": {
+          "1": "'n gesin wat na jou omsien",
+          "2": "'n kliniek",
+          "3": "elektrisiteit of vuurmaakhout"
+        },
+        "hint": "Dink aan hoe in elke behoefte voorsien word.",
+        "why": "Klinieke help met gesondheid, elektrisiteit of vuurmaakhout gee energie, en gesinne gee sorg."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G4-T1-01-08-Q2",
+      "objective": "SSG-G4-T1-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why do people need energy at home?",
+        "options": {
+          "a": "to cook, keep warm and have light",
+          "b": "to grow taller",
+          "c": "to make it rain",
+          "d": "to build roads"
+        },
+        "hint": "What do we use electricity or fire for?",
+        "why": "People use energy to cook food, keep warm and see at night."
+      },
+      "af": {
+        "prompt": "Waarom het mense energie by die huis nodig?",
+        "options": {
+          "a": "om kos te maak, warm te bly en lig te hê",
+          "b": "om langer te word",
+          "c": "om dit te laat reën",
+          "d": "om paaie te bou"
+        },
+        "hint": "Waarvoor gebruik ons elektrisiteit of vuur?",
+        "why": "Mense gebruik energie om kos te maak, warm te bly en snags te sien."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T1-01-08-Q3",
+      "objective": "SSG-G4-T1-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where would most people in a village go when they are sick?",
+        "options": {
+          "a": "a clinic",
+          "b": "a bank",
+          "c": "a factory",
+          "d": "a garage"
+        },
+        "hint": "Which building is for health?",
+        "why": "A clinic gives health care. Many villages have a clinic rather than a big hospital."
+      },
+      "af": {
+        "prompt": "Waarheen sal die meeste mense in 'n boeredorpie gaan as hulle siek is?",
+        "options": {
+          "a": "'n kliniek",
+          "b": "'n bank",
+          "c": "'n fabriek",
+          "d": "'n motorhawe"
+        },
+        "hint": "Watter gebou is vir gesondheid?",
+        "why": "'n Kliniek gee gesondheidsorg. Baie boeredorpies het eerder 'n kliniek as 'n groot hospitaal."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T2-01-01-Q1",
+      "objective": "SSG-G4-T2-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A plan view shows an object seen from...",
+        "options": {
+          "a": "above",
+          "b": "the side",
+          "c": "below",
+          "d": "inside"
+        },
+        "hint": "Think of a bird looking down.",
+        "why": "A plan view is the view from above, like a bird looking down."
+      },
+      "af": {
+        "prompt": "'n Planaansig wys 'n voorwerp gesien van...",
+        "options": {
+          "a": "bo",
+          "b": "die kant",
+          "c": "onder",
+          "d": "binne"
+        },
+        "hint": "Dink aan 'n voël wat afkyk.",
+        "why": "'n Planaansig is die aansig van bo, soos 'n voël wat afkyk."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SIDE_PLAN_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G4-T2-01-01-Q2",
+      "objective": "SSG-G4-T2-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does a round table look like in a plan view?",
+        "options": {
+          "a": "a circle",
+          "b": "a rectangle with four legs",
+          "c": "a triangle",
+          "d": "a long line"
+        },
+        "hint": "Look at the table from above: you cannot see the legs.",
+        "why": "From above you only see the round top, so it looks like a circle."
+      },
+      "af": {
+        "prompt": "Hoe lyk 'n ronde tafel in 'n planaansig?",
+        "options": {
+          "a": "'n sirkel",
+          "b": "'n reghoek met vier pote",
+          "c": "'n driehoek",
+          "d": "'n lang lyn"
+        },
+        "hint": "Kyk van bo af na die tafel: jy kan nie die pote sien nie.",
+        "why": "Van bo sien jy net die ronde blad, dus lyk dit soos 'n sirkel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SIDE_PLAN_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G4-T2-01-01-Q3",
+      "objective": "SSG-G4-T2-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A side view of a cup shows its handle.",
+        "hint": "Look at a cup from the side.",
+        "why": "True: from the side you can see the shape of the cup and its handle."
+      },
+      "af": {
+        "prompt": "'n Syaansig van 'n koppie wys sy oor.",
+        "hint": "Kyk van die kant na 'n koppie.",
+        "why": "Waar: van die kant kan jy die vorm van die koppie en sy oor sien."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G4-T2-01-02-Q1",
+      "objective": "SSG-G4-T2-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does a key on a map show?",
+        "options": {
+          "a": "what each symbol means",
+          "b": "how to open the map",
+          "c": "who drew the map",
+          "d": "the date today"
+        },
+        "hint": "Look at the box at the side of a map.",
+        "why": "The key is a list of the symbols with their meanings."
+      },
+      "af": {
+        "prompt": "Wat wys die sleutel op 'n kaart?",
+        "options": {
+          "a": "wat elke simbool beteken",
+          "b": "hoe om die kaart oop te maak",
+          "c": "wie die kaart geteken het",
+          "d": "vandag se datum"
+        },
+        "hint": "Kyk na die blokkie aan die kant van 'n kaart.",
+        "why": "Die sleutel is 'n lys van die simbole met hul betekenisse."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T2-01-02-Q2",
+      "objective": "SSG-G4-T2-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why do maps use symbols?",
+        "options": {
+          "a": "Small pictures or letters take less space than words",
+          "b": "To make the map heavier",
+          "c": "Because maps cannot have words",
+          "d": "To hide information"
+        },
+        "hint": "A map has little space.",
+        "why": "Symbols are small pictures or letters that show things on a map without long words."
+      },
+      "af": {
+        "prompt": "Waarom gebruik kaarte simbole?",
+        "options": {
+          "a": "Klein prentjies of letters neem minder plek as woorde",
+          "b": "Om die kaart swaarder te maak",
+          "c": "Omdat kaarte nie woorde kan hê nie",
+          "d": "Om inligting weg te steek"
+        },
+        "hint": "'n Kaart het min plek.",
+        "why": "Simbole is klein prentjies of letters wat dinge op 'n kaart wys sonder lang woorde."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T2-01-02-Q3",
+      "objective": "SSG-G4-T2-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each map symbol to its meaning.",
+        "options": {
+          "a": "a blue line",
+          "b": "a cross on a building",
+          "c": "the letter H"
+        },
+        "targets": {
+          "1": "a hospital",
+          "2": "a river",
+          "3": "a church"
+        },
+        "hint": "Think of what each symbol looks like.",
+        "why": "Blue often shows water, a cross shows a church, and H often stands for a hospital."
+      },
+      "af": {
+        "prompt": "Pas elke kaartsimbool by sy betekenis.",
+        "options": {
+          "a": "'n blou lyn",
+          "b": "'n kruis op 'n gebou",
+          "c": "die letter H"
+        },
+        "targets": {
+          "1": "'n hospitaal",
+          "2": "'n rivier",
+          "3": "'n kerk"
+        },
+        "hint": "Dink aan hoe elke simbool lyk.",
+        "why": "Blou wys dikwels water, 'n kruis wys 'n kerk, en H staan dikwels vir 'n hospitaal."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G4-T2-01-03-Q1",
+      "objective": "SSG-G4-T2-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "On a farm map, the key shows a small green tree for 'orchard'. What do many green trees on the map show?",
+        "options": {
+          "a": "where the orchard is",
+          "b": "where the farmhouse is",
+          "c": "a river",
+          "d": "a road"
+        },
+        "hint": "Use the key.",
+        "why": "The key says the tree symbol means orchard, so the trees show where the orchard is."
+      },
+      "af": {
+        "prompt": "Op 'n plaaskaart wys die sleutel 'n klein groen boompie vir 'boord'. Wat wys baie groen boompies op die kaart?",
+        "options": {
+          "a": "waar die boord is",
+          "b": "waar die plaashuis is",
+          "c": "'n rivier",
+          "d": "'n pad"
+        },
+        "hint": "Gebruik die sleutel.",
+        "why": "Die sleutel sê die boomsimbool beteken boord, dus wys die bome waar die boord is."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T2-01-03-Q2",
+      "objective": "SSG-G4-T2-01-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "You draw a map of your village. Choose ALL the things your map should have.",
+        "options": {
+          "a": "symbols",
+          "b": "a key",
+          "c": "a title",
+          "d": "photos of your friends"
+        },
+        "hint": "What helps someone read your map?",
+        "why": "A map needs symbols, a key that explains them, and a title. Photos of friends do not belong on a map."
+      },
+      "af": {
+        "prompt": "Jy teken 'n kaart van jou boeredorpie. Kies AL die dinge wat jou kaart moet hê.",
+        "options": {
+          "a": "simbole",
+          "b": "'n sleutel",
+          "c": "'n titel",
+          "d": "foto's van jou vriende"
+        },
+        "hint": "Wat help iemand om jou kaart te lees?",
+        "why": "'n Kaart het simbole, 'n sleutel wat hulle verduidelik, en 'n titel nodig. Foto's van vriende hoort nie op 'n kaart nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G4-T2-01-03-Q3",
+      "objective": "SSG-G4-T2-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "You can read a map without its key if you already know what every symbol means.",
+        "hint": "Why do we need a key?",
+        "why": "True: the key tells you what the symbols mean. If you already know them, you can read the map."
+      },
+      "af": {
+        "prompt": "Jy kan 'n kaart sonder sy sleutel lees as jy reeds weet wat elke simbool beteken.",
+        "hint": "Waarom het ons 'n sleutel nodig?",
+        "why": "Waar: die sleutel vertel jou wat die simbole beteken. As jy dit reeds weet, kan jy die kaart lees."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G4-T2-01-04-Q1",
+      "objective": "SSG-G4-T2-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "On a grid map, how do you write the block in column B and row 3?",
+        "options": {
+          "a": "B3",
+          "b": "3B",
+          "c": "B-B",
+          "d": "33"
+        },
+        "hint": "The letter comes first.",
+        "why": "An alpha-numeric grid reference gives the letter first, then the number: B3."
+      },
+      "af": {
+        "prompt": "Op 'n ruitkaart, hoe skryf jy die blok in kolom B en ry 3?",
+        "options": {
+          "a": "B3",
+          "b": "3B",
+          "c": "B-B",
+          "d": "33"
+        },
+        "hint": "Die letter kom eerste.",
+        "why": "'n Alfa-numeriese ruitverwysing gee eers die letter, dan die syfer: B3."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "GRID_ORDER_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G4-T2-01-04-Q2",
+      "objective": "SSG-G4-T2-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "A grid reference uses a letter and a number to show a block on a map.",
+        "hint": "Think of B3.",
+        "why": "True: the letter gives the column and the number gives the row."
+      },
+      "af": {
+        "prompt": "'n Ruitverwysing gebruik 'n letter en 'n syfer om 'n blok op 'n kaart te wys.",
+        "hint": "Dink aan B3.",
+        "why": "Waar: die letter gee die kolom en die syfer gee die ry."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G4-T2-01-04-Q3",
+      "objective": "SSG-G4-T2-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The school is in block C2 and the shop is in block C3. What is the same about them?",
+        "options": {
+          "a": "They are in the same column, C",
+          "b": "They are in the same row",
+          "c": "They are the same building",
+          "d": "Nothing"
+        },
+        "hint": "Look at the letters.",
+        "why": "Both have the letter C, so they are in the same column."
+      },
+      "af": {
+        "prompt": "Die skool is in blok C2 en die winkel in blok C3. Wat is dieselfde van hulle?",
+        "options": {
+          "a": "Hulle is in dieselfde kolom, C",
+          "b": "Hulle is in dieselfde ry",
+          "c": "Hulle is dieselfde gebou",
+          "d": "Niks"
+        },
+        "hint": "Kyk na die letters.",
+        "why": "Albei het die letter C, dus is hulle in dieselfde kolom."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "GRID_ORDER_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G4-T2-01-05-Q1",
+      "objective": "SSG-G4-T2-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "On most maps, which direction is at the top?",
+        "options": {
+          "a": "north",
+          "b": "south",
+          "c": "east",
+          "d": "west"
+        },
+        "hint": "Look for the arrow with N.",
+        "why": "Maps are usually drawn with north at the top."
+      },
+      "af": {
+        "prompt": "Op die meeste kaarte, watter rigting is bo?",
+        "options": {
+          "a": "noord",
+          "b": "suid",
+          "c": "oos",
+          "d": "wes"
+        },
+        "hint": "Soek die pyl met N.",
+        "why": "Kaarte word gewoonlik met noord bo geteken."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "COMPASS_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G4-T2-01-05-Q2",
+      "objective": "SSG-G4-T2-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "If north is at the top of the map, where is east?",
+        "options": {
+          "a": "on the right",
+          "b": "on the left",
+          "c": "at the bottom",
+          "d": "in the middle"
+        },
+        "hint": "Go clockwise: N, E, S, W.",
+        "why": "Going clockwise from north comes east, which is on the right."
+      },
+      "af": {
+        "prompt": "As noord bo op die kaart is, waar is oos?",
+        "options": {
+          "a": "regs",
+          "b": "links",
+          "c": "onder",
+          "d": "in die middel"
+        },
+        "hint": "Gaan kloksgewys: N, O, S, W.",
+        "why": "Kloksgewys na noord kom oos, wat regs is."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "COMPASS_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G4-T2-01-05-Q3",
+      "objective": "SSG-G4-T2-01-05",
+      "format": "match",
+      "en": {
+        "prompt": "Match each letter to its compass direction.",
+        "options": {
+          "a": "N",
+          "b": "S",
+          "c": "W"
+        },
+        "targets": {
+          "1": "west",
+          "2": "north",
+          "3": "south"
+        },
+        "hint": "Each letter is the first letter of the direction.",
+        "why": "N is north, S is south and W is west. (East is E in English and O, for oos, in Afrikaans.)"
+      },
+      "af": {
+        "prompt": "Pas elke letter by sy kompasrigting.",
+        "options": {
+          "a": "N",
+          "b": "S",
+          "c": "W"
+        },
+        "targets": {
+          "1": "wes",
+          "2": "noord",
+          "3": "suid"
+        },
+        "hint": "Elke letter is die eerste letter van die rigting.",
+        "why": "N is noord, S is suid en W is wes. (Oos is O in Afrikaans en E in Engels.)"
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G4-T2-01-06-Q1",
+      "objective": "SSG-G4-T2-01-06",
+      "format": "match",
+      "en": {
+        "prompt": "Match each ocean to the coast of South Africa where you find it.",
+        "options": {
+          "a": "Atlantic Ocean",
+          "b": "Indian Ocean"
+        },
+        "targets": {
+          "1": "the east coast",
+          "2": "the west coast"
+        },
+        "hint": "Cape Town is on the west, Durban on the east.",
+        "why": "The Atlantic Ocean is along the west coast and the Indian Ocean along the east coast."
+      },
+      "af": {
+        "prompt": "Pas elke oseaan by die kus van Suid-Afrika waar jy dit kry.",
+        "options": {
+          "a": "Atlantiese Oseaan",
+          "b": "Indiese Oseaan"
+        },
+        "targets": {
+          "1": "die ooskus",
+          "2": "die weskus"
+        },
+        "hint": "Kaapstad is in die weste, Durban in die ooste.",
+        "why": "Die Atlantiese Oseaan is langs die weskus en die Indiese Oseaan langs die ooskus."
+      },
+      "answer": {
+        "a": "2",
+        "b": "1"
+      }
+    },
+    {
+      "id": "SSG-G4-T2-01-06-Q2",
+      "objective": "SSG-G4-T2-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "On a map, how is the sea usually shown?",
+        "options": {
+          "a": "in blue",
+          "b": "in brown",
+          "c": "in black",
+          "d": "with trees"
+        },
+        "hint": "What colour is water on maps?",
+        "why": "Maps show the sea, lakes and rivers in blue."
+      },
+      "af": {
+        "prompt": "Hoe word die see gewoonlik op 'n kaart gewys?",
+        "options": {
+          "a": "in blou",
+          "b": "in bruin",
+          "c": "in swart",
+          "d": "met bome"
+        },
+        "hint": "Watter kleur is water op kaarte?",
+        "why": "Kaarte wys die see, mere en riviere in blou."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T2-01-06-Q3",
+      "objective": "SSG-G4-T2-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Durban is on the coast of the Indian Ocean.",
+        "hint": "Durban is on the east coast.",
+        "why": "True: Durban is on the east coast, along the Indian Ocean."
+      },
+      "af": {
+        "prompt": "Durban lê aan die kus van die Indiese Oseaan.",
+        "hint": "Durban is aan die ooskus.",
+        "why": "Waar: Durban lê aan die ooskus, langs die Indiese Oseaan."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "COMPASS_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G4-T2-01-07-Q1",
+      "objective": "SSG-G4-T2-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How many provinces does South Africa have?",
+        "options": {
+          "a": "9",
+          "b": "7",
+          "c": "12",
+          "d": "4"
+        },
+        "hint": "Count them on the map.",
+        "why": "South Africa has nine provinces."
+      },
+      "af": {
+        "prompt": "Hoeveel provinsies het Suid-Afrika?",
+        "options": {
+          "a": "9",
+          "b": "7",
+          "c": "12",
+          "d": "4"
+        },
+        "hint": "Tel hulle op die kaart.",
+        "why": "Suid-Afrika het nege provinsies."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T2-01-07-Q2",
+      "objective": "SSG-G4-T2-01-07",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the names that are provinces of South Africa.",
+        "options": {
+          "a": "Limpopo",
+          "b": "Gauteng",
+          "c": "Free State",
+          "d": "Durban"
+        },
+        "hint": "One of them is a city.",
+        "why": "Limpopo, Gauteng and the Free State are provinces. Durban is a city in KwaZulu-Natal."
+      },
+      "af": {
+        "prompt": "Kies AL die name wat provinsies van Suid-Afrika is.",
+        "options": {
+          "a": "Limpopo",
+          "b": "Gauteng",
+          "c": "Vrystaat",
+          "d": "Durban"
+        },
+        "hint": "Een van hulle is 'n stad.",
+        "why": "Limpopo, Gauteng en die Vrystaat is provinsies. Durban is 'n stad in KwaZulu-Natal."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G4-T2-01-07-Q3",
+      "objective": "SSG-G4-T2-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which province is the smallest in size, but has the most people?",
+        "options": {
+          "a": "Gauteng",
+          "b": "Northern Cape",
+          "c": "Limpopo",
+          "d": "Free State"
+        },
+        "hint": "It has Johannesburg and Pretoria.",
+        "why": "Gauteng is the smallest province, but more people live there than in any other province."
+      },
+      "af": {
+        "prompt": "Watter provinsie is die kleinste in grootte, maar het die meeste mense?",
+        "options": {
+          "a": "Gauteng",
+          "b": "Noord-Kaap",
+          "c": "Limpopo",
+          "d": "Vrystaat"
+        },
+        "hint": "Dit het Johannesburg en Pretoria.",
+        "why": "Gauteng is die kleinste provinsie, maar meer mense woon daar as in enige ander provinsie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PROVINCE_CITY_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G4-T2-01-08-Q1",
+      "objective": "SSG-G4-T2-01-08",
+      "format": "match",
+      "en": {
+        "prompt": "Match each province to its capital city.",
+        "options": {
+          "a": "Western Cape",
+          "b": "Free State",
+          "c": "Limpopo"
+        },
+        "targets": {
+          "1": "Polokwane",
+          "2": "Cape Town",
+          "3": "Bloemfontein"
+        },
+        "hint": "Each province has one capital.",
+        "why": "Cape Town is the capital of the Western Cape, Bloemfontein of the Free State and Polokwane of Limpopo."
+      },
+      "af": {
+        "prompt": "Pas elke provinsie by sy hoofstad.",
+        "options": {
+          "a": "Wes-Kaap",
+          "b": "Vrystaat",
+          "c": "Limpopo"
+        },
+        "targets": {
+          "1": "Polokwane",
+          "2": "Kaapstad",
+          "3": "Bloemfontein"
+        },
+        "hint": "Elke provinsie het een hoofstad.",
+        "why": "Kaapstad is die hoofstad van die Wes-Kaap, Bloemfontein van die Vrystaat en Polokwane van Limpopo."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G4-T2-01-08-Q2",
+      "objective": "SSG-G4-T2-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which city is the capital of KwaZulu-Natal?",
+        "options": {
+          "a": "Pietermaritzburg",
+          "b": "Durban",
+          "c": "Polokwane",
+          "d": "Kimberley"
+        },
+        "hint": "It is not the biggest city.",
+        "why": "Pietermaritzburg is the capital of KwaZulu-Natal, although Durban is bigger."
+      },
+      "af": {
+        "prompt": "Watter stad is die hoofstad van KwaZulu-Natal?",
+        "options": {
+          "a": "Pietermaritzburg",
+          "b": "Durban",
+          "c": "Polokwane",
+          "d": "Kimberley"
+        },
+        "hint": "Dit is nie die grootste stad nie.",
+        "why": "Pietermaritzburg is die hoofstad van KwaZulu-Natal, al is Durban groter."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PROVINCE_CITY_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G4-T2-01-08-Q3",
+      "objective": "SSG-G4-T2-01-08",
+      "format": "true_false",
+      "en": {
+        "prompt": "Kimberley is in the Northern Cape.",
+        "hint": "It is the capital of the Northern Cape.",
+        "why": "True: Kimberley is the capital of the Northern Cape."
+      },
+      "af": {
+        "prompt": "Kimberley is in die Noord-Kaap.",
+        "hint": "Dit is die hoofstad van die Noord-Kaap.",
+        "why": "Waar: Kimberley is die hoofstad van die Noord-Kaap."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G4-T3-01-01-Q1",
+      "objective": "SSG-G4-T3-01-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each food to where it comes from.",
+        "options": {
+          "a": "milk",
+          "b": "maize meal"
+        },
+        "targets": {
+          "1": "a plant",
+          "2": "an animal"
+        },
+        "hint": "Did it grow, or did an animal give it?",
+        "why": "Milk comes from cows (animals). Maize meal is made from maize (a plant)."
+      },
+      "af": {
+        "prompt": "Pas elke voedsel by waar dit vandaan kom.",
+        "options": {
+          "a": "melk",
+          "b": "mieliemeel"
+        },
+        "targets": {
+          "1": "'n plant",
+          "2": "'n dier"
+        },
+        "hint": "Het dit gegroei, of het 'n dier dit gegee?",
+        "why": "Melk kom van koeie (diere). Mieliemeel word van mielies ('n plant) gemaak."
+      },
+      "answer": {
+        "a": "2",
+        "b": "1"
+      }
+    },
+    {
+      "id": "SSG-G4-T3-01-01-Q2",
+      "objective": "SSG-G4-T3-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the foods that come from plants.",
+        "options": {
+          "a": "apples",
+          "b": "rice",
+          "c": "spinach",
+          "d": "eggs"
+        },
+        "hint": "Which one comes from a chicken?",
+        "why": "Apples, rice and spinach come from plants. Eggs come from chickens."
+      },
+      "af": {
+        "prompt": "Kies AL die voedsel wat van plante kom.",
+        "options": {
+          "a": "appels",
+          "b": "rys",
+          "c": "spinasie",
+          "d": "eiers"
+        },
+        "hint": "Watter een kom van 'n hoender?",
+        "why": "Appels, rys en spinasie kom van plante. Eiers kom van hoenders."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G4-T3-01-01-Q3",
+      "objective": "SSG-G4-T3-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Cheese comes from an animal.",
+        "hint": "What is cheese made from?",
+        "why": "True: cheese is made from milk, which comes from animals like cows and goats."
+      },
+      "af": {
+        "prompt": "Kaas kom van 'n dier.",
+        "hint": "Waarvan word kaas gemaak?",
+        "why": "Waar: kaas word van melk gemaak, wat van diere soos koeie en bokke kom."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G4-T3-01-02-Q1",
+      "objective": "SSG-G4-T3-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each way of getting food to an example.",
+        "options": {
+          "a": "buying",
+          "b": "growing",
+          "c": "fishing"
+        },
+        "targets": {
+          "1": "catching fish in the sea",
+          "2": "bread from a shop",
+          "3": "spinach in a garden"
+        },
+        "hint": "How does each person get the food?",
+        "why": "People buy bread at a shop, grow spinach in a garden and catch fish in the sea."
+      },
+      "af": {
+        "prompt": "Pas elke manier om voedsel te kry by 'n voorbeeld.",
+        "options": {
+          "a": "koop",
+          "b": "verbou",
+          "c": "visvang"
+        },
+        "targets": {
+          "1": "vis in die see vang",
+          "2": "brood by 'n winkel",
+          "3": "spinasie in 'n tuin"
+        },
+        "hint": "Hoe kry elke persoon die voedsel?",
+        "why": "Mense koop brood by 'n winkel, verbou spinasie in 'n tuin en vang vis in die see."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G4-T3-01-02-Q2",
+      "objective": "SSG-G4-T3-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Picking wild berries in the veld is called:",
+        "options": {
+          "a": "collecting",
+          "b": "buying",
+          "c": "fishing",
+          "d": "hunting"
+        },
+        "hint": "Nobody planted the berries.",
+        "why": "Taking food that grows wild, like berries, is collecting."
+      },
+      "af": {
+        "prompt": "Om wilde bessies in die veld te pluk word genoem:",
+        "options": {
+          "a": "versamel",
+          "b": "koop",
+          "c": "visvang",
+          "d": "jag"
+        },
+        "hint": "Niemand het die bessies geplant nie.",
+        "why": "Om voedsel te neem wat wild groei, soos bessies, is versamel."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T3-01-02-Q3",
+      "objective": "SSG-G4-T3-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Most people in cities get their food by buying it.",
+        "hint": "Where do city people get food?",
+        "why": "True: most city people buy food in shops and markets."
+      },
+      "af": {
+        "prompt": "Die meeste mense in stede kry hul voedsel deur dit te koop.",
+        "hint": "Waar kry mense in die stad voedsel?",
+        "why": "Waar: die meeste stadsmense koop voedsel in winkels en markte."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G4-T3-01-03-Q1",
+      "objective": "SSG-G4-T3-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A family grows maize and keeps a few chickens to feed themselves. What kind of farming is this?",
+        "options": {
+          "a": "subsistence farming",
+          "b": "commercial farming",
+          "c": "fishing",
+          "d": "factory work"
+        },
+        "hint": "Do they sell the food?",
+        "why": "Farming to feed yourself and your family is subsistence farming."
+      },
+      "af": {
+        "prompt": "'n Gesin verbou mielies en hou 'n paar hoenders om hulself te voed. Watter soort boerdery is dit?",
+        "options": {
+          "a": "bestaansboerdery",
+          "b": "kommersiële boerdery",
+          "c": "visvang",
+          "d": "fabriekswerk"
+        },
+        "hint": "Verkoop hulle die voedsel?",
+        "why": "Boerdery om jouself en jou gesin te voed is bestaansboerdery."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SUBSISTENCE_COMMERCIAL_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G4-T3-01-03-Q2",
+      "objective": "SSG-G4-T3-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Subsistence farmers grow food mainly to sell in big shops.",
+        "hint": "Who eats the food?",
+        "why": "False: subsistence farmers grow food mainly for themselves and their families."
+      },
+      "af": {
+        "prompt": "Bestaansboere verbou voedsel hoofsaaklik om aan groot winkels te verkoop.",
+        "hint": "Wie eet die voedsel?",
+        "why": "Onwaar: bestaansboere verbou voedsel hoofsaaklik vir hulself en hul gesinne."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "SUBSISTENCE_COMMERCIAL_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G4-T3-01-03-Q3",
+      "objective": "SSG-G4-T3-01-03",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do subsistence farmers often grow many different crops?",
+        "options": {
+          "a": "So the family has different kinds of food to eat",
+          "b": "Because the shops ask them to",
+          "c": "To sell to other countries"
+        },
+        "hint": "The food is for the family.",
+        "why": "Growing different crops gives the family a mix of food to eat through the year."
+      },
+      "af": {
+        "prompt": "Waarom verbou bestaansboere dikwels baie verskillende gewasse?",
+        "options": {
+          "a": "Sodat die gesin verskillende soorte voedsel het om te eet",
+          "b": "Omdat die winkels hulle vra",
+          "c": "Om aan ander lande te verkoop"
+        },
+        "hint": "Die voedsel is vir die gesin.",
+        "why": "Verskillende gewasse gee die gesin 'n verskeidenheid voedsel om deur die jaar te eet."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SUBSISTENCE_COMMERCIAL_MIXED",
+        "c": "SUBSISTENCE_COMMERCIAL_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G4-T3-01-04-Q1",
+      "objective": "SSG-G4-T3-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A farmer grows 500 hectares of wheat to sell to a mill. What kind of farming is this?",
+        "options": {
+          "a": "commercial farming",
+          "b": "subsistence farming",
+          "c": "collecting",
+          "d": "hunting"
+        },
+        "hint": "The farmer sells the wheat.",
+        "why": "Farming crops or animals to sell is commercial farming."
+      },
+      "af": {
+        "prompt": "'n Boer verbou 500 hektaar koring om aan 'n meule te verkoop. Watter soort boerdery is dit?",
+        "options": {
+          "a": "kommersiële boerdery",
+          "b": "bestaansboerdery",
+          "c": "versameling",
+          "d": "jag"
+        },
+        "hint": "Die boer verkoop die koring.",
+        "why": "Boerdery met gewasse of diere om te verkoop is kommersiële boerdery."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SUBSISTENCE_COMMERCIAL_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G4-T3-01-04-Q2",
+      "objective": "SSG-G4-T3-01-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the ways people grow food in towns and cities.",
+        "options": {
+          "a": "vegetable gardens at home",
+          "b": "community gardens",
+          "c": "school gardens",
+          "d": "large cattle ranches"
+        },
+        "hint": "Which one needs a lot of open land?",
+        "why": "Home, community and school gardens fit in towns and cities. Large cattle farms need much open land."
+      },
+      "af": {
+        "prompt": "Kies AL die maniere waarop mense voedsel in dorpe en stede verbou.",
+        "options": {
+          "a": "groentetuine by die huis",
+          "b": "gemeenskapstuine",
+          "c": "skooltuine",
+          "d": "groot beesplase"
+        },
+        "hint": "Watter een het baie oop grond nodig?",
+        "why": "Huis-, gemeenskaps- en skooltuine pas in dorpe en stede. Groot beesplase het baie oop grond nodig."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G4-T3-01-04-Q3",
+      "objective": "SSG-G4-T3-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Commercial farms are usually bigger than subsistence farms.",
+        "hint": "They grow food to sell to many people.",
+        "why": "True: commercial farms grow a lot of food to sell, so they are usually much bigger."
+      },
+      "af": {
+        "prompt": "Kommersiële plase is gewoonlik groter as bestaansplase.",
+        "hint": "Hulle verbou voedsel om aan baie mense te verkoop.",
+        "why": "Waar: kommersiële plase verbou baie voedsel om te verkoop, dus is hulle gewoonlik baie groter."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G4-T3-01-05-Q1",
+      "objective": "SSG-G4-T3-01-05",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the important crops grown in South Africa.",
+        "options": {
+          "a": "maize",
+          "b": "wheat",
+          "c": "sugar cane",
+          "d": "coffee beans"
+        },
+        "hint": "Which one is not a main South African crop?",
+        "why": "Maize, wheat and sugar cane are important South African crops. Most coffee is grown in other countries."
+      },
+      "af": {
+        "prompt": "Kies AL die belangrike gewasse wat in Suid-Afrika verbou word.",
+        "options": {
+          "a": "mielies",
+          "b": "koring",
+          "c": "suikerriet",
+          "d": "koffiebone"
+        },
+        "hint": "Watter een is nie 'n hoofgewas van Suid-Afrika nie?",
+        "why": "Mielies, koring en suikerriet is belangrike Suid-Afrikaanse gewasse. Die meeste koffie word in ander lande verbou."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G4-T3-01-05-Q2",
+      "objective": "SSG-G4-T3-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which province is well known for growing apples, pears and grapes?",
+        "options": {
+          "a": "Western Cape",
+          "b": "Gauteng",
+          "c": "Free State",
+          "d": "North West"
+        },
+        "hint": "Think of the valleys near Cape Town.",
+        "why": "The Western Cape grows much of South Africa's apples, pears and grapes."
+      },
+      "af": {
+        "prompt": "Watter provinsie is bekend vir appels, pere en druiwe?",
+        "options": {
+          "a": "Wes-Kaap",
+          "b": "Gauteng",
+          "c": "Vrystaat",
+          "d": "Noordwes"
+        },
+        "hint": "Dink aan die valleie naby Kaapstad.",
+        "why": "Die Wes-Kaap verbou baie van Suid-Afrika se appels, pere en druiwe."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T3-01-05-Q3",
+      "objective": "SSG-G4-T3-01-05",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps of fruit farming in order.",
+        "options": {
+          "a": "Send the fruit to shops",
+          "b": "Plant and look after the fruit trees",
+          "c": "Pick the ripe fruit",
+          "d": "Pack the fruit in boxes"
+        },
+        "hint": "From the tree to the shop.",
+        "why": "Trees are planted and cared for, the fruit is picked, packed, then sent to shops."
+      },
+      "af": {
+        "prompt": "Rangskik die stappe van vrugteboerdery in volgorde.",
+        "options": {
+          "a": "Stuur die vrugte na winkels",
+          "b": "Plant en versorg die vrugtebome",
+          "c": "Pluk die ryp vrugte",
+          "d": "Pak die vrugte in kissies"
+        },
+        "hint": "Van die boom tot by die winkel.",
+        "why": "Bome word geplant en versorg, die vrugte word gepluk, verpak en dan na winkels gestuur."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSG-G4-T3-01-06-Q1",
+      "objective": "SSG-G4-T3-01-06",
+      "format": "match",
+      "en": {
+        "prompt": "Match each animal to its kind of stock.",
+        "options": {
+          "a": "cattle",
+          "b": "sheep",
+          "c": "chickens"
+        },
+        "targets": {
+          "1": "poultry",
+          "2": "large stock",
+          "3": "small stock"
+        },
+        "hint": "Think of the size of each animal.",
+        "why": "Cattle are large stock, sheep are small stock and chickens are poultry."
+      },
+      "af": {
+        "prompt": "Pas elke dier by sy soort vee.",
+        "options": {
+          "a": "beeste",
+          "b": "skape",
+          "c": "hoenders"
+        },
+        "targets": {
+          "1": "pluimvee",
+          "2": "grootvee",
+          "3": "kleinvee"
+        },
+        "hint": "Dink aan die grootte van elke dier.",
+        "why": "Beeste is grootvee, skape is kleinvee en hoenders is pluimvee."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G4-T3-01-06-Q2",
+      "objective": "SSG-G4-T3-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Goats are...",
+        "options": {
+          "a": "small stock",
+          "b": "large stock",
+          "c": "poultry",
+          "d": "crops"
+        },
+        "hint": "Goats are about the size of sheep.",
+        "why": "Goats, like sheep, are small stock."
+      },
+      "af": {
+        "prompt": "Bokke is...",
+        "options": {
+          "a": "kleinvee",
+          "b": "grootvee",
+          "c": "pluimvee",
+          "d": "gewasse"
+        },
+        "hint": "Bokke is omtrent so groot soos skape.",
+        "why": "Bokke is, soos skape, kleinvee."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "STOCK_SIZE_MIXED",
+        "c": "STOCK_SIZE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G4-T3-01-06-Q3",
+      "objective": "SSG-G4-T3-01-06",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the animals that are poultry.",
+        "options": {
+          "a": "chickens",
+          "b": "ducks",
+          "c": "turkeys",
+          "d": "pigs"
+        },
+        "hint": "Poultry are farm birds.",
+        "why": "Chickens, ducks and turkeys are poultry (farm birds). Pigs are not birds."
+      },
+      "af": {
+        "prompt": "Kies AL die diere wat pluimvee is.",
+        "options": {
+          "a": "hoenders",
+          "b": "eende",
+          "c": "kalkoene",
+          "d": "varke"
+        },
+        "hint": "Pluimvee is plaasvoëls.",
+        "why": "Hoenders, eende en kalkoene is pluimvee (plaasvoëls). Varke is nie voëls nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G4-T3-01-07-Q1",
+      "objective": "SSG-G4-T3-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Sheep farming is common in the Karoo. Why do sheep do well there?",
+        "options": {
+          "a": "Sheep can live on dry land with small bushes",
+          "b": "It rains every day in the Karoo",
+          "c": "The Karoo has many big cities",
+          "d": "Sheep need snow"
+        },
+        "hint": "The Karoo is dry.",
+        "why": "The Karoo is dry with small bushes, and sheep can live on that kind of land."
+      },
+      "af": {
+        "prompt": "Skaapboerdery kom algemeen in die Karoo voor. Waarom vaar skape goed daar?",
+        "options": {
+          "a": "Skape kan op droë grond met klein bossies lewe",
+          "b": "Dit reën elke dag in die Karoo",
+          "c": "Die Karoo het baie groot stede",
+          "d": "Skape het sneeu nodig"
+        },
+        "hint": "Die Karoo is droog.",
+        "why": "Die Karoo is droog met klein bossies, en skape kan op daardie soort grond lewe."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T3-01-07-Q2",
+      "objective": "SSG-G4-T3-01-07",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the products we get from stock farming.",
+        "options": {
+          "a": "meat",
+          "b": "milk",
+          "c": "wool",
+          "d": "maize"
+        },
+        "hint": "Which one is a plant?",
+        "why": "Stock farming gives meat, milk and wool. Maize is a crop."
+      },
+      "af": {
+        "prompt": "Kies AL die produkte wat ons van veeboerdery kry.",
+        "options": {
+          "a": "vleis",
+          "b": "melk",
+          "c": "wol",
+          "d": "mielies"
+        },
+        "hint": "Watter een is 'n plant?",
+        "why": "Veeboerdery gee vleis, melk en wol. Mielies is 'n gewas."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G4-T3-01-07-Q3",
+      "objective": "SSG-G4-T3-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "A good stock farmer makes sure the animals have water, food and shelter.",
+        "hint": "Animals need care.",
+        "why": "True: caring for animals means giving them water, food, shelter and health care."
+      },
+      "af": {
+        "prompt": "'n Goeie veeboer maak seker die diere het water, voedsel en skuiling.",
+        "hint": "Diere het sorg nodig.",
+        "why": "Waar: om diere te versorg beteken om hulle water, voedsel, skuiling en gesondheidsorg te gee."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G4-T3-01-08-Q1",
+      "objective": "SSG-G4-T3-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A farming map shows many maize symbols in the Free State. What does this tell you?",
+        "options": {
+          "a": "A lot of maize is grown in the Free State",
+          "b": "Nobody farms in the Free State",
+          "c": "The Free State has the most fish",
+          "d": "Maize is sold only in the Free State"
+        },
+        "hint": "A symbol shows where something is.",
+        "why": "Many maize symbols show that the Free State is an important maize-growing area."
+      },
+      "af": {
+        "prompt": "'n Boerderykaart wys baie mieliesimbole in die Vrystaat. Wat vertel dit jou?",
+        "options": {
+          "a": "Baie mielies word in die Vrystaat verbou",
+          "b": "Niemand boer in die Vrystaat nie",
+          "c": "Die Vrystaat het die meeste vis",
+          "d": "Mielies word net in die Vrystaat verkoop"
+        },
+        "hint": "'n Simbool wys waar iets is.",
+        "why": "Baie mieliesimbole wys dat die Vrystaat 'n belangrike mielieverbouingstreek is."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T3-01-08-Q2",
+      "objective": "SSG-G4-T3-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which crop is grown mostly along the warm, wet coast of KwaZulu-Natal?",
+        "options": {
+          "a": "sugar cane",
+          "b": "wheat",
+          "c": "apples",
+          "d": "wool"
+        },
+        "hint": "It is a tall, sweet grass.",
+        "why": "Sugar cane needs warm, wet weather, so it grows along the KwaZulu-Natal coast."
+      },
+      "af": {
+        "prompt": "Watter gewas word meestal langs die warm, nat kus van KwaZulu-Natal verbou?",
+        "options": {
+          "a": "suikerriet",
+          "b": "koring",
+          "c": "appels",
+          "d": "wol"
+        },
+        "hint": "Dit is 'n hoë, soet gras.",
+        "why": "Suikerriet het warm, nat weer nodig, dus groei dit langs die KwaZulu-Natalse kus."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T3-01-08-Q3",
+      "objective": "SSG-G4-T3-01-08",
+      "format": "true_false",
+      "en": {
+        "prompt": "On a farming map, a symbol of a sheep shows an area where sheep are farmed.",
+        "hint": "Read the key.",
+        "why": "True: the key tells you that the sheep symbol shows sheep-farming areas."
+      },
+      "af": {
+        "prompt": "Op 'n boerderykaart wys 'n simbool van 'n skaap 'n gebied waar met skape geboer word.",
+        "hint": "Lees die sleutel.",
+        "why": "Waar: die sleutel vertel jou dat die skaapsimbool gebiede met skaapboerdery wys."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G4-T4-01-01-Q1",
+      "objective": "SSG-G4-T4-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the ways you use water every day.",
+        "options": {
+          "a": "drinking",
+          "b": "washing",
+          "c": "cooking",
+          "d": "charging a phone"
+        },
+        "hint": "Which one uses electricity, not water?",
+        "why": "We use water to drink, wash and cook. Charging a phone uses electricity."
+      },
+      "af": {
+        "prompt": "Kies AL die maniere waarop jy elke dag water gebruik.",
+        "options": {
+          "a": "drink",
+          "b": "was",
+          "c": "kos maak",
+          "d": "'n foon laai"
+        },
+        "hint": "Watter een gebruik elektrisiteit, nie water nie?",
+        "why": "Ons gebruik water om te drink, te was en kos te maak. 'n Foon laai gebruik elektrisiteit."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G4-T4-01-01-Q2",
+      "objective": "SSG-G4-T4-01-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why must we not waste water?",
+        "options": {
+          "a": "Fresh water is limited and everyone needs it",
+          "b": "Water is too heavy",
+          "c": "Water is only for animals"
+        },
+        "hint": "South Africa is a dry country.",
+        "why": "South Africa has little fresh water, and every person needs it to live."
+      },
+      "af": {
+        "prompt": "Waarom moet ons nie water mors nie?",
+        "options": {
+          "a": "Varswater is beperk en almal het dit nodig",
+          "b": "Water is te swaar",
+          "c": "Water is net vir diere"
+        },
+        "hint": "Suid-Afrika is 'n droë land.",
+        "why": "Suid-Afrika het min varswater, en elke mens het dit nodig om te lewe."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NEED_WANT_MIXED",
+        "c": "NEED_WANT_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G4-T4-01-01-Q3",
+      "objective": "SSG-G4-T4-01-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Close the tap while you brush your ___.",
+        "options": {
+          "a": "teeth",
+          "b": "shoes",
+          "c": "books"
+        },
+        "hint": "What do you brush every morning?",
+        "why": "Closing the tap while you brush your teeth saves water."
+      },
+      "af": {
+        "prompt": "Draai die kraan toe terwyl jy jou ___ borsel.",
+        "options": {
+          "a": "tande",
+          "b": "skoene",
+          "c": "boeke"
+        },
+        "hint": "Wat borsel jy elke oggend?",
+        "why": "Om die kraan toe te draai terwyl jy jou tande borsel, spaar water."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T4-01-02-Q1",
+      "objective": "SSG-G4-T4-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each place to how it uses water.",
+        "options": {
+          "a": "farm",
+          "b": "factory",
+          "c": "power station"
+        },
+        "targets": {
+          "1": "to make electricity",
+          "2": "to water crops and animals",
+          "3": "to make and clean products"
+        },
+        "hint": "Think of what each place does.",
+        "why": "Farms water crops and animals, factories use water to make things, and power stations use water to make electricity."
+      },
+      "af": {
+        "prompt": "Pas elke plek by hoe dit water gebruik.",
+        "options": {
+          "a": "plaas",
+          "b": "fabriek",
+          "c": "kragstasie"
+        },
+        "targets": {
+          "1": "om elektrisiteit op te wek",
+          "2": "om gewasse en diere water te gee",
+          "3": "om produkte te maak en skoon te maak"
+        },
+        "hint": "Dink aan wat elke plek doen.",
+        "why": "Plase gee gewasse en diere water, fabrieke gebruik water om dinge te maak, en kragstasies gebruik water om elektrisiteit op te wek."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G4-T4-01-02-Q2",
+      "objective": "SSG-G4-T4-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the ways people use water for recreation (fun).",
+        "options": {
+          "a": "swimming",
+          "b": "fishing for fun",
+          "c": "canoeing",
+          "d": "washing dishes"
+        },
+        "hint": "Recreation is for fun.",
+        "why": "Swimming, fishing for fun and canoeing are recreation. Washing dishes is a daily chore."
+      },
+      "af": {
+        "prompt": "Kies AL die maniere waarop mense water vir ontspanning gebruik.",
+        "options": {
+          "a": "swem",
+          "b": "visvang vir plesier",
+          "c": "kanovaart",
+          "d": "skottelgoed was"
+        },
+        "hint": "Ontspanning is vir plesier.",
+        "why": "Swem, visvang vir plesier en kanovaart is ontspanning. Skottelgoed was is 'n daaglikse taak."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G4-T4-01-02-Q3",
+      "objective": "SSG-G4-T4-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Mines use water.",
+        "hint": "Mines wash rocks and keep dust down.",
+        "why": "True: mines use a lot of water, for example to wash rocks and keep dust down."
+      },
+      "af": {
+        "prompt": "Myne gebruik water.",
+        "hint": "Myne was rotse en hou stof onder beheer.",
+        "why": "Waar: myne gebruik baie water, byvoorbeeld om rotse te was en stof te beheer."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G4-T4-01-03-Q1",
+      "objective": "SSG-G4-T4-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Most of the water on Earth is...",
+        "options": {
+          "a": "salt water in the oceans",
+          "b": "fresh water in rivers",
+          "c": "rain water in tanks",
+          "d": "water in bottles"
+        },
+        "hint": "Think of how big the oceans are.",
+        "why": "Almost all the water on Earth is salt water in the oceans. Only a little is fresh water."
+      },
+      "af": {
+        "prompt": "Die meeste water op aarde is...",
+        "options": {
+          "a": "soutwater in die oseane",
+          "b": "varswater in riviere",
+          "c": "reënwater in tenks",
+          "d": "water in bottels"
+        },
+        "hint": "Dink aan hoe groot die oseane is.",
+        "why": "Byna al die water op aarde is soutwater in die oseane. Net 'n bietjie is varswater."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SALT_FRESH_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G4-T4-01-03-Q2",
+      "objective": "SSG-G4-T4-01-03",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps of the water cycle in order, starting at the sea.",
+        "options": {
+          "a": "Rivers carry the water back to the sea",
+          "b": "The sun heats the sea water",
+          "c": "Water vapour rises and forms clouds",
+          "d": "Rain falls on the land"
+        },
+        "hint": "From the sea to the land and back to the sea.",
+        "why": "The sun heats the sea, vapour forms clouds, rain falls on land, and rivers take the water back to the sea."
+      },
+      "af": {
+        "prompt": "Rangskik die stappe van die watersiklus in volgorde, en begin by die see.",
+        "options": {
+          "a": "Riviere dra die water terug na die see",
+          "b": "Die son verhit die seewater",
+          "c": "Waterdamp styg op en vorm wolke",
+          "d": "Reën val op die land"
+        },
+        "hint": "Van die see na die land en terug na die see.",
+        "why": "Die son verhit die see, damp vorm wolke, reën val op die land, en riviere neem die water terug na die see."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSG-G4-T4-01-03-Q3",
+      "objective": "SSG-G4-T4-01-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the places where we find fresh water in nature.",
+        "options": {
+          "a": "rivers",
+          "b": "wetlands",
+          "c": "under the ground",
+          "d": "the ocean"
+        },
+        "hint": "Which one is salty?",
+        "why": "Rivers, wetlands and underground water are fresh. The ocean is salt water."
+      },
+      "af": {
+        "prompt": "Kies AL die plekke waar ons varswater in die natuur kry.",
+        "options": {
+          "a": "riviere",
+          "b": "vleilande",
+          "c": "ondergronds",
+          "d": "die oseaan"
+        },
+        "hint": "Watter een is souterig?",
+        "why": "Riviere, vleilande en ondergrondse water is vars. Die oseaan is soutwater."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G4-T4-01-04-Q1",
+      "objective": "SSG-G4-T4-01-04",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do people need to store water?",
+        "options": {
+          "a": "So there is water when it does not rain",
+          "b": "Because stored water tastes sweet",
+          "c": "To make the water salty"
+        },
+        "hint": "Rain does not fall every day.",
+        "why": "Storing water means there is still water during dry times."
+      },
+      "af": {
+        "prompt": "Waarom moet mense water stoor?",
+        "options": {
+          "a": "Sodat daar water is wanneer dit nie reën nie",
+          "b": "Omdat gestoorde water soet proe",
+          "c": "Om die water sout te maak"
+        },
+        "hint": "Reën val nie elke dag nie.",
+        "why": "As ons water stoor, is daar steeds water in droë tye."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NEED_WANT_MIXED",
+        "c": "SALT_FRESH_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G4-T4-01-04-Q2",
+      "objective": "SSG-G4-T4-01-04",
+      "format": "order",
+      "en": {
+        "prompt": "Put these ways of storing water in order from the smallest to the biggest.",
+        "options": {
+          "a": "a dam",
+          "b": "a pot",
+          "c": "a bucket",
+          "d": "a water tank"
+        },
+        "hint": "Which holds the least water?",
+        "why": "A pot holds the least, then a bucket, then a tank. A dam holds the most."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie maniere om water te stoor van die kleinste tot die grootste.",
+        "options": {
+          "a": "'n dam",
+          "b": "'n pot",
+          "c": "'n emmer",
+          "d": "'n watertenk"
+        },
+        "hint": "Watter een hou die minste water?",
+        "why": "'n Pot hou die minste, dan 'n emmer, dan 'n tenk. 'n Dam hou die meeste."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSG-G4-T4-01-04-Q3",
+      "objective": "SSG-G4-T4-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "A dam is built across a river to store water.",
+        "hint": "Think of a wall across a river.",
+        "why": "True: a dam wall across a river holds back water so it can be stored."
+      },
+      "af": {
+        "prompt": "'n Dam word oor 'n rivier gebou om water te stoor.",
+        "hint": "Dink aan 'n muur oor 'n rivier.",
+        "why": "Waar: 'n damwal oor 'n rivier hou water terug sodat dit gestoor kan word."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G4-T4-01-05-Q1",
+      "objective": "SSG-G4-T4-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A spring is a place where...",
+        "options": {
+          "a": "water flows out of the ground by itself",
+          "b": "people buy water",
+          "c": "water is made salty",
+          "d": "trucks fill up"
+        },
+        "hint": "It is a natural source of water.",
+        "why": "A spring is where underground water comes out of the ground by itself."
+      },
+      "af": {
+        "prompt": "'n Fontein is 'n plek waar...",
+        "options": {
+          "a": "water vanself uit die grond vloei",
+          "b": "mense water koop",
+          "c": "water sout gemaak word",
+          "d": "vragmotors volmaak"
+        },
+        "hint": "Dit is 'n natuurlike waterbron.",
+        "why": "'n Fontein is waar ondergrondse water vanself uit die grond kom."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T4-01-05-Q2",
+      "objective": "SSG-G4-T4-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "In some rural areas, people carry water from rivers and streams to their homes.",
+        "hint": "Not everyone has a tap at home.",
+        "why": "True: where there are no taps, people collect water from rivers, streams and springs."
+      },
+      "af": {
+        "prompt": "In sommige landelike gebiede dra mense water van riviere en strome na hul huise.",
+        "hint": "Nie almal het 'n kraan by die huis nie.",
+        "why": "Waar: waar daar nie krane is nie, haal mense water uit riviere, strome en fonteine."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G4-T4-01-05-Q3",
+      "objective": "SSG-G4-T4-01-05",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why should river water be boiled before people drink it?",
+        "options": {
+          "a": "It may have germs that can make people sick",
+          "b": "Boiling makes it cold",
+          "c": "River water is salt water"
+        },
+        "hint": "Animals and people use the river too.",
+        "why": "River water can carry germs. Boiling kills germs, so the water is safer to drink."
+      },
+      "af": {
+        "prompt": "Waarom moet rivierwater gekook word voordat mense dit drink?",
+        "options": {
+          "a": "Dit kan kieme hê wat mense siek kan maak",
+          "b": "Kook maak dit koud",
+          "c": "Rivierwater is soutwater"
+        },
+        "hint": "Diere en mense gebruik ook die rivier.",
+        "why": "Rivierwater kan kieme dra. Kook maak kieme dood, dus is die water veiliger om te drink."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NEED_WANT_MIXED",
+        "c": "SALT_FRESH_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G4-T4-01-06-Q1",
+      "objective": "SSG-G4-T4-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a borehole?",
+        "options": {
+          "a": "a deep hole drilled to get water from under the ground",
+          "b": "a hole in a dam wall",
+          "c": "a water tank",
+          "d": "a river"
+        },
+        "hint": "A borehole is drilled.",
+        "why": "A borehole is a deep, narrow hole drilled into the ground to reach underground water."
+      },
+      "af": {
+        "prompt": "Wat is 'n boorgat?",
+        "options": {
+          "a": "'n diep gat wat geboor word om water van onder die grond te kry",
+          "b": "'n gat in 'n damwal",
+          "c": "'n watertenk",
+          "d": "'n rivier"
+        },
+        "hint": "'n Boorgat word geboor.",
+        "why": "'n Boorgat is 'n diep, smal gat wat in die grond geboor word om ondergrondse water te bereik."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T4-01-06-Q2",
+      "objective": "SSG-G4-T4-01-06",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the ways to bring water up from a borehole or well.",
+        "options": {
+          "a": "a windmill pump",
+          "b": "an electric pump",
+          "c": "a bucket on a rope",
+          "d": "a fishing rod"
+        },
+        "hint": "How does water come up?",
+        "why": "Windmill pumps, electric pumps and a bucket on a rope bring water up. A fishing rod does not."
+      },
+      "af": {
+        "prompt": "Kies AL die maniere om water uit 'n boorgat of put op te bring.",
+        "options": {
+          "a": "'n windpomp",
+          "b": "'n elektriese pomp",
+          "c": "'n emmer aan 'n tou",
+          "d": "'n visstok"
+        },
+        "hint": "Hoe kom water op?",
+        "why": "Windpompe, elektriese pompe en 'n emmer aan 'n tou bring water op. 'n Visstok doen dit nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G4-T4-01-06-Q3",
+      "objective": "SSG-G4-T4-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Water from a borehole comes from under the ground.",
+        "hint": "Where is the water found?",
+        "why": "True: boreholes and wells get water from under the ground."
+      },
+      "af": {
+        "prompt": "Water uit 'n boorgat kom van onder die grond.",
+        "hint": "Waar word die water gekry?",
+        "why": "Waar: boorgate en putte kry water van onder die grond."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G4-T4-01-07-Q1",
+      "objective": "SSG-G4-T4-01-07",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do some communities get water from trucks with water tanks?",
+        "options": {
+          "a": "They have no taps, boreholes or rivers nearby",
+          "b": "Truck water is salt water",
+          "c": "Trucks are cheaper than taps"
+        },
+        "hint": "When is a truck needed?",
+        "why": "Water trucks bring water to places that have no other source of clean water."
+      },
+      "af": {
+        "prompt": "Waarom kry sommige gemeenskappe water van vragmotors met watertenks?",
+        "options": {
+          "a": "Hulle het geen krane, boorgate of riviere naby nie",
+          "b": "Water uit vragmotors is soutwater",
+          "c": "Vragmotors is goedkoper as krane"
+        },
+        "hint": "Wanneer is 'n vragmotor nodig?",
+        "why": "Watervragmotors bring water na plekke wat geen ander bron van skoon water het nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SALT_FRESH_MIXED",
+        "c": "NEED_WANT_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G4-T4-01-07-Q2",
+      "objective": "SSG-G4-T4-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "During a drought, water trucks may bring water to towns whose dams are empty.",
+        "hint": "A drought is a long time with no rain.",
+        "why": "True: when dams dry up, trucks can bring water from other places."
+      },
+      "af": {
+        "prompt": "Gedurende 'n droogte kan watervragmotors water na dorpe bring waarvan die damme leeg is.",
+        "hint": "'n Droogte is 'n lang tyd sonder reën.",
+        "why": "Waar: as damme opdroog, kan vragmotors water van ander plekke bring."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G4-T4-01-07-Q3",
+      "objective": "SSG-G4-T4-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What should people bring when the water truck comes?",
+        "options": {
+          "a": "clean containers",
+          "b": "dirty buckets",
+          "c": "paper bags",
+          "d": "nothing"
+        },
+        "hint": "The water must stay clean.",
+        "why": "Clean containers keep the water safe to drink."
+      },
+      "af": {
+        "prompt": "Wat moet mense saambring wanneer die watervragmotor kom?",
+        "options": {
+          "a": "skoon houers",
+          "b": "vuil emmers",
+          "c": "papiersakke",
+          "d": "niks"
+        },
+        "hint": "Die water moet skoon bly.",
+        "why": "Skoon houers hou die water veilig om te drink."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T4-01-08-Q1",
+      "objective": "SSG-G4-T4-01-08",
+      "format": "order",
+      "en": {
+        "prompt": "Put the journey of tap water in order.",
+        "options": {
+          "a": "tap at home",
+          "b": "big dam",
+          "c": "purification plant",
+          "d": "reservoir"
+        },
+        "hint": "Where is the water cleaned?",
+        "why": "Water flows from the dam to the purification plant to be cleaned, then to a reservoir, then through pipes to taps."
+      },
+      "af": {
+        "prompt": "Rangskik die reis van kraanwater in volgorde.",
+        "options": {
+          "a": "kraan by die huis",
+          "b": "groot dam",
+          "c": "suiweringsaanleg",
+          "d": "reservoir"
+        },
+        "hint": "Waar word die water skoongemaak?",
+        "why": "Water vloei van die dam na die suiweringsaanleg om skoongemaak te word, dan na 'n reservoir, en dan deur pype na krane."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSG-G4-T4-01-08-Q2",
+      "objective": "SSG-G4-T4-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What happens at a purification plant?",
+        "options": {
+          "a": "Water is cleaned so it is safe to drink",
+          "b": "Water is made salty",
+          "c": "Water is sold in shops",
+          "d": "Rain is made"
+        },
+        "hint": "'Purify' means to make clean.",
+        "why": "A purification plant cleans water so that it is safe to drink."
+      },
+      "af": {
+        "prompt": "Wat gebeur by 'n suiweringsaanleg?",
+        "options": {
+          "a": "Water word skoongemaak sodat dit veilig is om te drink",
+          "b": "Water word sout gemaak",
+          "c": "Water word in winkels verkoop",
+          "d": "Reën word gemaak"
+        },
+        "hint": "'Suiwer' beteken om skoon te maak.",
+        "why": "'n Suiweringsaanleg maak water skoon sodat dit veilig is om te drink."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G4-T4-01-08-Q3",
+      "objective": "SSG-G4-T4-01-08",
+      "format": "true_false",
+      "en": {
+        "prompt": "Water travels from dams to our taps through pipes.",
+        "hint": "How does water get to a tap?",
+        "why": "True: pipes carry the water from dams and reservoirs to taps."
+      },
+      "af": {
+        "prompt": "Water beweeg deur pype van damme na ons krane.",
+        "hint": "Hoe kom water by 'n kraan?",
+        "why": "Waar: pype dra die water van damme en reservoirs na krane."
+      },
+      "answer": "true"
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "SSG-G4-T1-01-01",
+      "why": "Orientation to Grade 4 Social Sciences (Geography): the teacher introduces the subject and how it is assessed."
+    }
+  ]
+}

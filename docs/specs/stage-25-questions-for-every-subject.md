@@ -1,6 +1,6 @@
 # Stage 25 onwards: questions for every subject and grade
 
-**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are still to come and will be renumbered.**
+**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24); the Afrikaans languages move to Stage 30.**
 
 ## 1. What the founder decided (5 December 2026)
 
@@ -108,12 +108,13 @@ tapping, so about 12,000 questions, each in 2 languages. That is many stages of 
 | **25a** | Question formats and marking plan: schema, importer, marking code, child screens for each format, EN and AF        |
 | **25b** | Pilot: Grade 6 Natural Sciences and Technology, Term 1 (photosynthesis, nutrients, nutrition, food webs)           |
 | 26      | Natural Sciences and Technology Gr 4-6 (rest), Natural Sciences Gr 7, Technology Gr 7                              |
-| 27      | Social Sciences Gr 4-7: History, then Geography                                                                    |
+| 27      | Official Afrikaans names from the KABV (Social Sciences moved to 29)                                               |
 | 28      | English Home Language and FAL Gr 4-7 (spelling, language structures, comprehension with short original texts)      |
-| 29      | Afrikaans Huistaal and EAT Gr 4-7                                                                                  |
-| 30      | Life Skills Gr 4-6 and Life Orientation Gr 7; EMS Gr 7; Creative Arts Gr 7 (the theory parts)                      |
-| 31      | Grades 1-3: Life Skills, English and Afrikaans (after decision 25.1)                                               |
-| 32+     | The full learning loop (check-up, lessons, re-checks, report over time) for more maths topics, then other subjects |
+| 29      | Social Sciences Gr 4-7: History and Geography, one grade at a time (29a Gr 4, 29b Gr 5, 29c Gr 6, 29d Gr 7)        |
+| 30      | Afrikaans Huistaal and EAT Gr 4-7                                                                                  |
+| 31      | Life Skills Gr 4-6 and Life Orientation Gr 7; EMS Gr 7; Creative Arts Gr 7 (the theory parts)                      |
+| 32      | Grades 1-3: Life Skills, English and Afrikaans (after decision 25.1)                                               |
+| 33+     | The full learning loop (check-up, lessons, re-checks, report over time) for more maths topics, then other subjects |
 
 Each stage has a review sheet, the content checks below, and screenshots.
 
@@ -808,3 +809,51 @@ Classroom only: listening and speaking, and writing whole texts.
 3. **Term 3 project language (T3-04-03)** depends on each learner's project topic; the
    questions use the penguin research notes as a sample topic (as in section 19).
 4. **The hyena folktale** was written for this app; it is not a traditional story.
+
+## 24. 29a as built: Social Sciences Grade 4, Terms 1-4
+
+Stage 29 is Social Sciences, built one grade at a time with a report and approval after each:
+29a Grade 4, 29b Grade 5, 29c Grade 6, 29d Grade 7. History (SSH) and Geography (SSG) are
+separate subjects in the curriculum, so each grade has two files:
+`data/questions/ssh/gradeN.json` and `data/questions/ssg/gradeN.json`. Like the science
+files, every question is in English and Afrikaans. The Afrikaans uses the words of the KABV
+Sosiale Wetenskappe Intermediêre Fase (2011), for example nedersetting, baken, planaansig,
+syaansig, ruitverwysing, bestaansboerdery, kommersiële boerdery, grootvee, kleinvee,
+pluimvee, watersiklus, suiweringsaanleg, boorgat, ossewa, stoomenjin, lugskip, telegraaf and
+tikmasjien.
+
+**What was written.** 151 questions: 93 in Geography on 31 objectives and 58 in History on 19
+objectives (one History objective has 4 questions, one each on Mandela and Gandhi).
+
+| Subject   | Term topic                   | Objectives | Questions | Classroom only |
+| --------- | ---------------------------- | ---------- | --------- | -------------- |
+| Geography | 1 Places where people live   | 8          | 21        | 1              |
+| Geography | 2 Map skills                 | 8          | 24        | 0              |
+| Geography | 3 Food and farming in SA     | 8          | 24        | 0              |
+| Geography | 4 Water in South Africa      | 8          | 24        | 0              |
+| History   | 1 Local history              | 6          | 12        | 2              |
+| History   | 2 Learning from leaders      | 3          | 7         | 1              |
+| History   | 3 Transport through time     | 8          | 21        | 1              |
+| History   | 4 Communication through time | 7          | 18        | 1              |
+
+Classroom only: the Geography orientation lesson, the History introductions and baseline
+assessments, and the Term 1 History project.
+
+**For a teacher or the founder to check:**
+
+1. **Mandela OR Gandhi.** The ATP lets the teacher choose one leader. The app has questions on
+   both, so a child whose class studied only Mandela may also meet Gandhi questions.
+   Founder decision: keep both, or let parents pick (as with Creative Arts)?
+2. **"Own province" (SSG-G4-T2-01-08).** The objective is about the child's own province and
+   settlement. The app does not know where a child lives and must not ask, so the questions
+   are about the capital cities of all provinces instead.
+3. **Facts to confirm** before approval: Mandela born 1918, 27 years in prison (18 on Robben
+   Island), freed 1990, president 1994; Gandhi about 21 years in South Africa, put off the train
+   at Pietermaritzburg in 1893; the Wright brothers' first flight in 1903 (about 12 seconds);
+   Bell's telephone 1876; television in South Africa 1976; Gauteng the smallest province with
+   the most people.
+4. **A little beyond the ATP wording:** one question on staying safe on the internet
+   (T4-01-07) and one on ways to cut exhaust fumes (T3-04). A teacher may prefer to drop them.
+5. **Social Sciences words are not yet in the KABV word list** (`kabv-word-list.json`), so no
+   test yet checks the Afrikaans terms automatically; they were checked by hand against the
+   KABV. Adding them is a small follow-up.

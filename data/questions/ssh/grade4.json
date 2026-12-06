@@ -1,0 +1,1586 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "SSH",
+  "grade": 4,
+  "note": "Grade 4 Social Sciences (History), Terms 1-4: 3 or more questions per objective (Stage 29a). Written by Claude from the objectives' own words; Afrikaans uses the KABV Sosiale Wetenskappe terms. Draft, not teacher-reviewed.",
+  "mixUps": {
+    "INVENTION_MIXED": {
+      "en": "Mixes up who invented what, or what an invention does.",
+      "af": "Verwar wie wat uitgevind het, of wat 'n uitvinding doen."
+    },
+    "LEADER_POWER_ONLY": {
+      "en": "Thinks a good leader is someone who just gives orders.",
+      "af": "Dink 'n goeie leier is iemand wat net bevele gee."
+    },
+    "OLD_NEW_MIXED": {
+      "en": "Mixes up what came first and what came later.",
+      "af": "Verwar wat eerste gekom het en wat later gekom het."
+    },
+    "SOURCE_TYPE_MIXED": {
+      "en": "Mixes up kinds of sources (picture, writing, story or object).",
+      "af": "Verwar soorte bronne (prent, skrif, storie of voorwerp)."
+    }
+  },
+  "questions": [
+    {
+      "id": "SSH-G4-T1-01-02-Q1",
+      "objective": "SSH-G4-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "An old photo shows people in long dresses next to a horse cart. What can you learn from it?",
+        "options": {
+          "a": "How people dressed and travelled long ago",
+          "b": "What the people were thinking",
+          "c": "The names of the people",
+          "d": "What they ate for supper"
+        },
+        "hint": "What can you SEE in the photo?",
+        "why": "A picture shows what you can see: clothes and transport. It cannot show thoughts or names."
+      },
+      "af": {
+        "prompt": "'n Ou foto wys mense in lang rokke langs 'n perdekar. Wat kan jy daaruit leer?",
+        "options": {
+          "a": "Hoe mense lank gelede aangetrek en gereis het",
+          "b": "Wat die mense gedink het",
+          "c": "Die name van die mense",
+          "d": "Wat hulle vir aandete geëet het"
+        },
+        "hint": "Wat kan jy in die foto SIEN?",
+        "why": "'n Prent wys wat jy kan sien: klere en vervoer. Dit kan nie gedagtes of name wys nie."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G4-T1-01-02-Q2",
+      "objective": "SSH-G4-T1-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Old photographs can tell us how a place looked long ago.",
+        "hint": "Compare an old photo with the place today.",
+        "why": "True: old photos show buildings, streets and people as they were long ago."
+      },
+      "af": {
+        "prompt": "Ou foto's kan ons vertel hoe 'n plek lank gelede gelyk het.",
+        "hint": "Vergelyk 'n ou foto met die plek vandag.",
+        "why": "Waar: ou foto's wys geboue, strate en mense soos hulle lank gelede was."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G4-T1-01-02-Q3",
+      "objective": "SSH-G4-T1-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the questions you can ask about an old picture.",
+        "options": {
+          "a": "Who or what is in the picture?",
+          "b": "Where was it taken?",
+          "c": "What is different from today?",
+          "d": "What is my favourite food?"
+        },
+        "hint": "Which question is not about the picture?",
+        "why": "Good questions ask who, where and what changed. Your favourite food has nothing to do with the picture."
+      },
+      "af": {
+        "prompt": "Kies AL die vrae wat jy oor 'n ou prent kan vra.",
+        "options": {
+          "a": "Wie of wat is in die prent?",
+          "b": "Waar is dit geneem?",
+          "c": "Wat is anders as vandag?",
+          "d": "Wat is my gunstelingkos?"
+        },
+        "hint": "Watter vraag gaan nie oor die prent nie?",
+        "why": "Goeie vrae vra wie, waar en wat verander het. Jou gunstelingkos het niks met die prent te doen nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G4-T1-01-03-Q1",
+      "objective": "SSH-G4-T1-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is a WRITTEN source about the past?",
+        "options": {
+          "a": "an old letter",
+          "b": "an old clay pot",
+          "c": "a story told by your grandmother",
+          "d": "an old photo"
+        },
+        "hint": "Which one has words on paper?",
+        "why": "A letter is written. A pot is an object, a told story is oral, and a photo is a picture."
+      },
+      "af": {
+        "prompt": "Watter een is 'n GESKREWE bron oor die verlede?",
+        "options": {
+          "a": "'n ou brief",
+          "b": "'n ou kleipot",
+          "c": "'n storie wat jou ouma vertel",
+          "d": "'n ou foto"
+        },
+        "hint": "Watter een het woorde op papier?",
+        "why": "'n Brief is geskryf. 'n Pot is 'n voorwerp, 'n vertelde storie is mondeling, en 'n foto is 'n prent."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOURCE_TYPE_MIXED",
+        "c": "SOURCE_TYPE_MIXED",
+        "d": "SOURCE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G4-T1-01-03-Q2",
+      "objective": "SSH-G4-T1-01-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the written sources that can tell us about the past.",
+        "options": {
+          "a": "old newspapers",
+          "b": "diaries",
+          "c": "old school registers",
+          "d": "an old spade"
+        },
+        "hint": "Which one has no writing?",
+        "why": "Newspapers, diaries and registers are written. A spade is an object."
+      },
+      "af": {
+        "prompt": "Kies AL die geskrewe bronne wat ons van die verlede kan vertel.",
+        "options": {
+          "a": "ou koerante",
+          "b": "dagboeke",
+          "c": "ou skoolregisters",
+          "d": "'n ou graaf"
+        },
+        "hint": "Watter een het geen skrif nie?",
+        "why": "Koerante, dagboeke en registers is geskryf. 'n Graaf is 'n voorwerp."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G4-T1-01-03-Q3",
+      "objective": "SSH-G4-T1-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "An old newspaper can tell us what happened in a town many years ago.",
+        "hint": "Newspapers report news.",
+        "why": "True: old newspapers report what happened at that time."
+      },
+      "af": {
+        "prompt": "'n Ou koerant kan ons vertel wat baie jare gelede in 'n dorp gebeur het.",
+        "hint": "Koerante berig nuus.",
+        "why": "Waar: ou koerante berig wat in daardie tyd gebeur het."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G4-T1-01-04-Q1",
+      "objective": "SSH-G4-T1-01-04",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps of an interview in order.",
+        "options": {
+          "a": "Thank the person",
+          "b": "Write your questions",
+          "c": "Ask the person if you may interview them",
+          "d": "Ask your questions and listen"
+        },
+        "hint": "Plan first, thank last.",
+        "why": "Plan your questions, ask permission, ask and listen carefully, then say thank you."
+      },
+      "af": {
+        "prompt": "Rangskik die stappe van 'n onderhoud in volgorde.",
+        "options": {
+          "a": "Bedank die persoon",
+          "b": "Skryf jou vrae neer",
+          "c": "Vra die persoon of jy 'n onderhoud met hulle mag voer",
+          "d": "Vra jou vrae en luister"
+        },
+        "hint": "Beplan eerste, bedank laaste.",
+        "why": "Beplan jou vrae, vra toestemming, vra en luister mooi, en sê dan dankie."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSH-G4-T1-01-04-Q2",
+      "objective": "SSH-G4-T1-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who would be the best person to interview about your town 50 years ago?",
+        "options": {
+          "a": "an older person who has lived there a long time",
+          "b": "a baby",
+          "c": "a visitor from another country",
+          "d": "a friend in your class"
+        },
+        "hint": "Who remembers that time?",
+        "why": "An older person who lived there long ago can remember how things were."
+      },
+      "af": {
+        "prompt": "Wie sal die beste persoon wees om oor jou dorp 50 jaar gelede te ondervra?",
+        "options": {
+          "a": "'n ouer persoon wat lank daar gewoon het",
+          "b": "'n baba",
+          "c": "'n besoeker van 'n ander land",
+          "d": "'n vriend in jou klas"
+        },
+        "hint": "Wie onthou daardie tyd?",
+        "why": "'n Ouer persoon wat lank gelede daar gewoon het, kan onthou hoe dinge was."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G4-T1-01-04-Q3",
+      "objective": "SSH-G4-T1-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Stories that older people tell us are a source of history.",
+        "hint": "A source tells us about the past.",
+        "why": "True: stories and memories passed on by people (oral history) tell us about the past."
+      },
+      "af": {
+        "prompt": "Stories wat ouer mense vir ons vertel, is 'n bron van geskiedenis.",
+        "hint": "'n Bron vertel ons van die verlede.",
+        "why": "Waar: stories en herinneringe wat mense oorvertel (mondelinge geskiedenis), vertel ons van die verlede."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G4-T1-01-05-Q1",
+      "objective": "SSH-G4-T1-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "You find an old iron in your grandmother's house. It has no plug. What does it tell you?",
+        "options": {
+          "a": "People ironed without electricity long ago",
+          "b": "People never ironed clothes",
+          "c": "Irons were made of plastic",
+          "d": "Your grandmother made it"
+        },
+        "hint": "How was it heated without a plug?",
+        "why": "Old irons were heated on a stove or fire. It shows that people ironed before they had electricity."
+      },
+      "af": {
+        "prompt": "Jy kry 'n ou strykyster in jou ouma se huis. Dit het geen prop nie. Wat vertel dit jou?",
+        "options": {
+          "a": "Mense het lank gelede sonder elektrisiteit gestryk",
+          "b": "Mense het nooit klere gestryk nie",
+          "c": "Strykysters was van plastiek gemaak",
+          "d": "Jou ouma het dit gemaak"
+        },
+        "hint": "Hoe is dit sonder 'n prop warm gemaak?",
+        "why": "Ou strykysters is op 'n stoof of vuur warm gemaak. Dit wys dat mense gestryk het voordat hulle elektrisiteit gehad het."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G4-T1-01-05-Q2",
+      "objective": "SSH-G4-T1-01-05",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the objects that could teach us about life long ago.",
+        "options": {
+          "a": "an old coin",
+          "b": "old tools",
+          "c": "old toys",
+          "d": "a new cell phone"
+        },
+        "hint": "Which one is new?",
+        "why": "Old coins, tools and toys come from the past. A new cell phone tells us about today."
+      },
+      "af": {
+        "prompt": "Kies AL die voorwerpe wat ons van die lewe lank gelede kan leer.",
+        "options": {
+          "a": "'n ou muntstuk",
+          "b": "ou gereedskap",
+          "c": "ou speelgoed",
+          "d": "'n nuwe selfoon"
+        },
+        "hint": "Watter een is nuut?",
+        "why": "Ou munte, gereedskap en speelgoed kom uit die verlede. 'n Nuwe selfoon vertel ons van vandag."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G4-T1-01-05-Q3",
+      "objective": "SSH-G4-T1-01-05",
+      "format": "match",
+      "en": {
+        "prompt": "Match each source to its kind.",
+        "options": {
+          "a": "an old clay pot",
+          "b": "an old map",
+          "c": "grandpa's memories"
+        },
+        "targets": {
+          "1": "a story",
+          "2": "an object",
+          "3": "a picture"
+        },
+        "hint": "Can you hold it, look at it, or listen to it?",
+        "why": "A pot is an object, a map is a picture, and memories told aloud are a story."
+      },
+      "af": {
+        "prompt": "Pas elke bron by sy soort.",
+        "options": {
+          "a": "'n ou kleipot",
+          "b": "'n ou kaart",
+          "c": "oupa se herinneringe"
+        },
+        "targets": {
+          "1": "'n storie",
+          "2": "'n voorwerp",
+          "3": "'n prent"
+        },
+        "hint": "Kan jy dit vashou, daarna kyk, of daarna luister?",
+        "why": "'n Pot is 'n voorwerp, 'n kaart is 'n prent, en herinneringe wat vertel word, is 'n storie."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSH-G4-T2-01-02-Q1",
+      "objective": "SSH-G4-T2-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the qualities of a good leader.",
+        "options": {
+          "a": "listens to people",
+          "b": "works with a team",
+          "c": "has courage",
+          "d": "only thinks of themselves"
+        },
+        "hint": "A good leader works for others.",
+        "why": "Good leaders listen, work with a team and are brave. A leader who only thinks of themselves is not a good leader."
+      },
+      "af": {
+        "prompt": "Kies AL die eienskappe van 'n goeie leier.",
+        "options": {
+          "a": "luister na mense",
+          "b": "werk saam met 'n span",
+          "c": "het moed",
+          "d": "dink net aan hulself"
+        },
+        "hint": "'n Goeie leier werk vir ander.",
+        "why": "Goeie leiers luister, werk saam met 'n span en is dapper. 'n Leier wat net aan hulself dink, is nie 'n goeie leier nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G4-T2-01-02-Q2",
+      "objective": "SSH-G4-T2-01-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Thabo is captain of the soccer team. Which shows he is a good leader?",
+        "options": {
+          "a": "He listens to the team's ideas before deciding",
+          "b": "He tells everyone what to do and never listens",
+          "c": "He only passes the ball to his best friend"
+        },
+        "hint": "Good leaders think of everyone.",
+        "why": "A good leader listens to people and works for the good of the whole team."
+      },
+      "af": {
+        "prompt": "Thabo is kaptein van die sokkerspan. Wat wys dat hy 'n goeie leier is?",
+        "options": {
+          "a": "Hy luister na die span se idees voordat hy besluit",
+          "b": "Hy sê vir almal wat om te doen en luister nooit",
+          "c": "Hy skop die bal net na sy beste vriend"
+        },
+        "hint": "Goeie leiers dink aan almal.",
+        "why": "'n Goeie leier luister na mense en werk vir die beswil van die hele span."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LEADER_POWER_ONLY",
+        "c": "LEADER_POWER_ONLY"
+      }
+    },
+    {
+      "id": "SSH-G4-T2-01-02-Q3",
+      "objective": "SSH-G4-T2-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "A good leader is a servant of the people and works for the good of others.",
+        "hint": "Who does a good leader work for?",
+        "why": "True: a good leader serves others and does not lead only for their own gain."
+      },
+      "af": {
+        "prompt": "'n Goeie leier is 'n dienaar van die mense en werk vir die beswil van ander.",
+        "hint": "Vir wie werk 'n goeie leier?",
+        "why": "Waar: 'n goeie leier dien ander en lei nie net vir eie gewin nie."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G4-T2-01-03-Q1",
+      "objective": "SSH-G4-T2-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Nelson Mandela was in prison for many years. Where was he kept for most of them?",
+        "options": {
+          "a": "Robben Island",
+          "b": "Table Mountain",
+          "c": "Durban harbour",
+          "d": "the Kruger Park"
+        },
+        "hint": "It is an island near Cape Town.",
+        "why": "Mandela spent 27 years in prison, 18 of them on Robben Island near Cape Town."
+      },
+      "af": {
+        "prompt": "Nelson Mandela was baie jare in die tronk. Waar is hy die meeste van daardie jare aangehou?",
+        "options": {
+          "a": "Robbeneiland",
+          "b": "Tafelberg",
+          "c": "Durban-hawe",
+          "d": "die Krugerwildtuin"
+        },
+        "hint": "Dit is 'n eiland naby Kaapstad.",
+        "why": "Mandela was 27 jaar in die tronk, 18 daarvan op Robbeneiland naby Kaapstad."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G4-T2-01-03-Q2",
+      "objective": "SSH-G4-T2-01-03",
+      "format": "order",
+      "en": {
+        "prompt": "Put these events in Nelson Mandela's life in order.",
+        "options": {
+          "a": "He became president (1994)",
+          "b": "He was born in the Eastern Cape (1918)",
+          "c": "He was sent to prison",
+          "d": "He was set free (1990)"
+        },
+        "hint": "Use the dates.",
+        "why": "Mandela was born in 1918, spent 27 years in prison, was freed in 1990 and became South Africa's first democratically elected president in 1994."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie gebeure in Nelson Mandela se lewe in volgorde.",
+        "options": {
+          "a": "Hy het president geword (1994)",
+          "b": "Hy is in die Oos-Kaap gebore (1918)",
+          "c": "Hy is tronk toe gestuur",
+          "d": "Hy is vrygelaat (1990)"
+        },
+        "hint": "Gebruik die datums.",
+        "why": "Mandela is in 1918 gebore, was 27 jaar in die tronk, is in 1990 vrygelaat en het in 1994 Suid-Afrika se eerste demokraties verkose president geword."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSH-G4-T2-01-03-Q3",
+      "objective": "SSH-G4-T2-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Mahatma Gandhi lived in South Africa for about 21 years. How did he fight unfair laws?",
+        "options": {
+          "a": "Peacefully, without violence",
+          "b": "With an army",
+          "c": "By running away",
+          "d": "By hiding the laws"
+        },
+        "hint": "Gandhi believed in peace.",
+        "why": "Gandhi used peaceful protest (non-violent resistance) against unfair laws."
+      },
+      "af": {
+        "prompt": "Mahatma Gandhi het omtrent 21 jaar in Suid-Afrika gewoon. Hoe het hy teen onregverdige wette geveg?",
+        "options": {
+          "a": "Vreedsaam, sonder geweld",
+          "b": "Met 'n leër",
+          "c": "Deur weg te hardloop",
+          "d": "Deur die wette weg te steek"
+        },
+        "hint": "Gandhi het in vrede geglo.",
+        "why": "Gandhi het vreedsame protes (nie-gewelddadige verset) teen onregverdige wette gebruik."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LEADER_POWER_ONLY"
+      }
+    },
+    {
+      "id": "SSH-G4-T2-01-03-Q4",
+      "objective": "SSH-G4-T2-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Gandhi was put off a train in Pietermaritzburg because of the colour of his skin.",
+        "hint": "This happened in 1893.",
+        "why": "True: in 1893 Gandhi was put off a train in Pietermaritzburg. This made him decide to fight unfair treatment."
+      },
+      "af": {
+        "prompt": "Gandhi is op Pietermaritzburg van 'n trein afgesit weens die kleur van sy vel.",
+        "hint": "Dit het in 1893 gebeur.",
+        "why": "Waar: in 1893 is Gandhi op Pietermaritzburg van 'n trein afgesit. Dit het hom laat besluit om teen onregverdige behandeling te veg."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G4-T3-01-02-Q1",
+      "objective": "SSH-G4-T3-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Long ago, what pulled most wagons and carts?",
+        "options": {
+          "a": "animals such as oxen, horses and donkeys",
+          "b": "engines",
+          "c": "electricity",
+          "d": "the wind"
+        },
+        "hint": "There were no engines yet.",
+        "why": "Before engines, animals such as oxen, horses and donkeys pulled carts, wagons and coaches."
+      },
+      "af": {
+        "prompt": "Lank gelede, wat het die meeste waens en karre getrek?",
+        "options": {
+          "a": "diere soos osse, perde en donkies",
+          "b": "enjins",
+          "c": "elektrisiteit",
+          "d": "die wind"
+        },
+        "hint": "Daar was nog nie enjins nie.",
+        "why": "Voor enjins het diere soos osse, perde en donkies karre, waens en koetse getrek."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "OLD_NEW_MIXED",
+        "c": "OLD_NEW_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G4-T3-01-02-Q2",
+      "objective": "SSH-G4-T3-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each vehicle to what it was used for.",
+        "options": {
+          "a": "ox-wagon",
+          "b": "coach",
+          "c": "donkey cart"
+        },
+        "targets": {
+          "1": "carrying small loads",
+          "2": "carrying families and goods over long distances",
+          "3": "carrying passengers and post between towns"
+        },
+        "hint": "Think of the size of each.",
+        "why": "Ox-wagons carried families and goods far, coaches carried passengers and post, and donkey carts carried small loads."
+      },
+      "af": {
+        "prompt": "Pas elke voertuig by waarvoor dit gebruik is.",
+        "options": {
+          "a": "ossewa",
+          "b": "koets",
+          "c": "donkiekar"
+        },
+        "targets": {
+          "1": "om klein vragte te vervoer",
+          "2": "om gesinne en goedere oor lang afstande te vervoer",
+          "3": "om passasiers en pos tussen dorpe te vervoer"
+        },
+        "hint": "Dink aan die grootte van elkeen.",
+        "why": "Ossewaens het gesinne en goedere ver vervoer, koetse het passasiers en pos vervoer, en donkiekarre het klein vragte vervoer."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSH-G4-T3-01-02-Q3",
+      "objective": "SSH-G4-T3-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Donkey carts are still used in some parts of South Africa today.",
+        "hint": "Have you seen one?",
+        "why": "True: in some rural areas people still use donkey carts to carry loads."
+      },
+      "af": {
+        "prompt": "Donkiekarre word vandag nog in sommige dele van Suid-Afrika gebruik.",
+        "hint": "Het jy al een gesien?",
+        "why": "Waar: in sommige landelike gebiede gebruik mense nog donkiekarre om vragte te dra."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G4-T3-01-03-Q1",
+      "objective": "SSH-G4-T3-01-03",
+      "format": "order",
+      "en": {
+        "prompt": "Put these in order from the oldest to the newest.",
+        "options": {
+          "a": "electric car",
+          "b": "ox-wagon",
+          "c": "steam train",
+          "d": "motor car"
+        },
+        "hint": "Which needed no engine?",
+        "why": "The ox-wagon came first, then the steam train, then the motor car. Electric cars are the newest."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie van die oudste tot die nuutste.",
+        "options": {
+          "a": "elektriese motor",
+          "b": "ossewa",
+          "c": "stoomtrein",
+          "d": "motor"
+        },
+        "hint": "Watter een het geen enjin nodig gehad nie?",
+        "why": "Die ossewa het eerste gekom, dan die stoomtrein, dan die motor. Elektriese motors is die nuutste."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSH-G4-T3-01-03-Q2",
+      "objective": "SSH-G4-T3-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What made a steam engine move?",
+        "options": {
+          "a": "steam from water heated by burning coal or wood",
+          "b": "horses",
+          "c": "sunlight",
+          "d": "pedals"
+        },
+        "hint": "The name tells you.",
+        "why": "Burning coal or wood boiled water. The steam pushed the parts that turned the wheels."
+      },
+      "af": {
+        "prompt": "Wat het 'n stoomenjin laat beweeg?",
+        "options": {
+          "a": "stoom van water wat deur brandende steenkool of hout verhit is",
+          "b": "perde",
+          "c": "sonlig",
+          "d": "pedale"
+        },
+        "hint": "Die naam vertel jou.",
+        "why": "Brandende steenkool of hout het water laat kook. Die stoom het die dele gestoot wat die wiele gedraai het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "d": "INVENTION_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G4-T3-01-03-Q3",
+      "objective": "SSH-G4-T3-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "A bicycle needs petrol to move.",
+        "hint": "Who makes a bicycle move?",
+        "why": "False: the rider makes a bicycle move by pushing the pedals."
+      },
+      "af": {
+        "prompt": "'n Fiets het petrol nodig om te beweeg.",
+        "hint": "Wie laat 'n fiets beweeg?",
+        "why": "Onwaar: die fietsryer laat 'n fiets beweeg deur die pedale te trap."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "INVENTION_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G4-T3-01-04-Q1",
+      "objective": "SSH-G4-T3-01-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the ways goods are moved on land today.",
+        "options": {
+          "a": "trucks",
+          "b": "goods trains",
+          "c": "delivery vans",
+          "d": "sailing ships"
+        },
+        "hint": "Which one moves on water?",
+        "why": "Trucks, trains and vans move goods on land. Sailing ships move on water."
+      },
+      "af": {
+        "prompt": "Kies AL die maniere waarop goedere vandag oor land vervoer word.",
+        "options": {
+          "a": "vragmotors",
+          "b": "goederetreine",
+          "c": "afleweringswaens",
+          "d": "seilskepe"
+        },
+        "hint": "Watter een beweeg op water?",
+        "why": "Vragmotors, treine en afleweringswaens vervoer goedere oor land. Seilskepe beweeg op water."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G4-T3-01-04-Q2",
+      "objective": "SSH-G4-T3-01-04",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why is the air in big cities often dirty?",
+        "options": {
+          "a": "Many cars and trucks give off exhaust fumes",
+          "b": "Cities have too many trees",
+          "c": "Bicycles make smoke"
+        },
+        "hint": "What comes out of a car's exhaust pipe?",
+        "why": "Exhaust fumes from many cars and trucks make the air dirty and harm people and the environment."
+      },
+      "af": {
+        "prompt": "Waarom is die lug in groot stede dikwels vuil?",
+        "options": {
+          "a": "Baie motors en vragmotors stel uitlaatgasse vry",
+          "b": "Stede het te veel bome",
+          "c": "Fietse maak rook"
+        },
+        "hint": "Wat kom by 'n motor se uitlaatpyp uit?",
+        "why": "Uitlaatgasse van baie motors en vragmotors maak die lug vuil en skaad mense en die omgewing."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "INVENTION_MIXED",
+        "c": "INVENTION_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G4-T3-01-04-Q3",
+      "objective": "SSH-G4-T3-01-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the ways to make less exhaust pollution.",
+        "options": {
+          "a": "walk or cycle short distances",
+          "b": "share lifts",
+          "c": "use buses and trains",
+          "d": "drive everywhere alone"
+        },
+        "hint": "Fewer cars means less smoke.",
+        "why": "Walking, cycling, sharing lifts and using buses or trains mean fewer cars on the road."
+      },
+      "af": {
+        "prompt": "Kies AL die maniere om minder uitlaatbesoedeling te maak.",
+        "options": {
+          "a": "stap of ry fiets vir kort afstande",
+          "b": "ry saam",
+          "c": "gebruik busse en treine",
+          "d": "ry oral alleen"
+        },
+        "hint": "Minder motors beteken minder rook.",
+        "why": "Stap, fietsry, saamry en busse of treine gebruik beteken minder motors op die pad."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G4-T3-01-05-Q1",
+      "objective": "SSH-G4-T3-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What made the first sailing ships move?",
+        "options": {
+          "a": "the wind",
+          "b": "steam",
+          "c": "petrol",
+          "d": "electricity"
+        },
+        "hint": "What fills a sail?",
+        "why": "The wind blew into the sails and pushed the ship forward."
+      },
+      "af": {
+        "prompt": "Wat het die eerste seilskepe laat beweeg?",
+        "options": {
+          "a": "die wind",
+          "b": "stoom",
+          "c": "petrol",
+          "d": "elektrisiteit"
+        },
+        "hint": "Wat vul 'n seil?",
+        "why": "Die wind het in die seile gewaai en die skip vorentoe gedruk."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "OLD_NEW_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G4-T3-01-05-Q2",
+      "objective": "SSH-G4-T3-01-05",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the early kinds of boats people made.",
+        "options": {
+          "a": "rafts",
+          "b": "canoes",
+          "c": "reed boats",
+          "d": "submarines"
+        },
+        "hint": "Which one is modern?",
+        "why": "Rafts, canoes and reed boats were among the first boats. Submarines are modern."
+      },
+      "af": {
+        "prompt": "Kies AL die vroeë soorte bote wat mense gemaak het.",
+        "options": {
+          "a": "vlotte",
+          "b": "kano's",
+          "c": "rietbote",
+          "d": "duikbote"
+        },
+        "hint": "Watter een is modern?",
+        "why": "Vlotte, kano's en rietbote was van die eerste bote. Duikbote is modern."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G4-T3-01-05-Q3",
+      "objective": "SSH-G4-T3-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "A raft can be made by tying logs together.",
+        "hint": "Wood floats.",
+        "why": "True: early rafts were logs or reeds tied together so they float."
+      },
+      "af": {
+        "prompt": "'n Vlot kan gemaak word deur stompe aanmekaar vas te bind.",
+        "hint": "Hout dryf.",
+        "why": "Waar: vroeë vlotte was stompe of riete wat aanmekaar vasgebind is sodat hulle dryf."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G4-T3-01-06-Q1",
+      "objective": "SSH-G4-T3-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What was better about steam ships than sailing ships?",
+        "options": {
+          "a": "They could move even when there was no wind",
+          "b": "They were made of reeds",
+          "c": "They could fly",
+          "d": "They needed no fuel"
+        },
+        "hint": "What did sailing ships need?",
+        "why": "Steam ships had engines, so they did not have to wait for the wind."
+      },
+      "af": {
+        "prompt": "Wat was beter van stoomskepe as seilskepe?",
+        "options": {
+          "a": "Hulle kon beweeg selfs as daar geen wind was nie",
+          "b": "Hulle was van riete gemaak",
+          "c": "Hulle kon vlieg",
+          "d": "Hulle het geen brandstof nodig gehad nie"
+        },
+        "hint": "Wat het seilskepe nodig gehad?",
+        "why": "Stoomskepe het enjins gehad, dus hoef hulle nie vir die wind te wag nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "d": "INVENTION_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G4-T3-01-06-Q2",
+      "objective": "SSH-G4-T3-01-06",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the modern kinds of water transport.",
+        "options": {
+          "a": "container ships",
+          "b": "ferries",
+          "c": "motor boats",
+          "d": "reed boats"
+        },
+        "hint": "Which is very old?",
+        "why": "Container ships, ferries and motor boats are modern. Reed boats are very old."
+      },
+      "af": {
+        "prompt": "Kies AL die moderne soorte watervervoer.",
+        "options": {
+          "a": "houerskepe",
+          "b": "veerbote",
+          "c": "motorbote",
+          "d": "rietbote"
+        },
+        "hint": "Watter een is baie oud?",
+        "why": "Houerskepe, veerbote en motorbote is modern. Rietbote is baie oud."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G4-T3-01-06-Q3",
+      "objective": "SSH-G4-T3-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Most goods that come to South Africa from other countries arrive on ships.",
+        "hint": "Think of the harbours at Durban and Cape Town.",
+        "why": "True: big container ships carry most goods between countries."
+      },
+      "af": {
+        "prompt": "Die meeste goedere wat van ander lande na Suid-Afrika kom, kom met skepe aan.",
+        "hint": "Dink aan die hawens in Durban en Kaapstad.",
+        "why": "Waar: groot houerskepe vervoer die meeste goedere tussen lande."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G4-T3-01-07-Q1",
+      "objective": "SSH-G4-T3-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who made the first powered aeroplane flight, in 1903?",
+        "options": {
+          "a": "the Wright brothers",
+          "b": "Nelson Mandela",
+          "c": "Alexander Graham Bell",
+          "d": "the Montgolfier brothers"
+        },
+        "hint": "Two brothers from America.",
+        "why": "Orville and Wilbur Wright made the first powered aeroplane flight in 1903."
+      },
+      "af": {
+        "prompt": "Wie het die eerste vlug met 'n aangedrewe vliegtuig in 1903 gemaak?",
+        "options": {
+          "a": "die Wright broers",
+          "b": "Nelson Mandela",
+          "c": "Alexander Graham Bell",
+          "d": "die Montgolfier broers"
+        },
+        "hint": "Twee broers van Amerika.",
+        "why": "Orville en Wilbur Wright het die eerste aangedrewe vliegtuigvlug in 1903 gemaak."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "INVENTION_MIXED",
+        "d": "INVENTION_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G4-T3-01-07-Q2",
+      "objective": "SSH-G4-T3-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "The first aeroplane flight lasted only a few seconds.",
+        "hint": "It was very short.",
+        "why": "True: the first flight in 1903 lasted about 12 seconds."
+      },
+      "af": {
+        "prompt": "Die eerste vliegtuigvlug het net 'n paar sekondes geduur.",
+        "hint": "Dit was baie kort.",
+        "why": "Waar: die eerste vlug in 1903 het omtrent 12 sekondes geduur."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G4-T3-01-07-Q3",
+      "objective": "SSH-G4-T3-01-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The Wright brothers flew the first aeroplane in the year ___.",
+        "options": {
+          "a": "1903",
+          "b": "1803",
+          "c": "2003"
+        },
+        "hint": "It was early in the 1900s.",
+        "why": "The first powered flight was in 1903."
+      },
+      "af": {
+        "prompt": "Die Wright broers het die eerste vliegtuig in die jaar ___ gevlieg.",
+        "options": {
+          "a": "1903",
+          "b": "1803",
+          "c": "2003"
+        },
+        "hint": "Dit was vroeg in die 1900's.",
+        "why": "Die eerste aangedrewe vlug was in 1903."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "OLD_NEW_MIXED",
+        "c": "OLD_NEW_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G4-T3-01-08-Q1",
+      "objective": "SSH-G4-T3-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What makes a hot-air balloon rise?",
+        "options": {
+          "a": "hot air inside it, which is lighter than the cold air outside",
+          "b": "an engine with wings",
+          "c": "a strong rope",
+          "d": "water"
+        },
+        "hint": "The name tells you.",
+        "why": "Hot air is lighter than cold air, so the balloon rises."
+      },
+      "af": {
+        "prompt": "Wat laat 'n warmlugballon opstyg?",
+        "options": {
+          "a": "warm lug binne-in, wat ligter is as die koue lug buite",
+          "b": "'n enjin met vlerke",
+          "c": "'n sterk tou",
+          "d": "water"
+        },
+        "hint": "Die naam vertel jou.",
+        "why": "Warm lug is ligter as koue lug, dus styg die ballon op."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "INVENTION_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G4-T3-01-08-Q2",
+      "objective": "SSH-G4-T3-01-08",
+      "format": "order",
+      "en": {
+        "prompt": "Put these kinds of air transport in order from the oldest to the newest.",
+        "options": {
+          "a": "jet aeroplane",
+          "b": "hot-air balloon",
+          "c": "airship"
+        },
+        "hint": "Balloons came first.",
+        "why": "Balloons came first (1780s), then airships, then jet aeroplanes."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie soorte lugvervoer van die oudste tot die nuutste.",
+        "options": {
+          "a": "straalvliegtuig",
+          "b": "warmlugballon",
+          "c": "lugskip"
+        },
+        "hint": "Ballonne het eerste gekom.",
+        "why": "Ballonne het eerste gekom (1780's), dan lugskepe, dan straalvliegtuie."
+      },
+      "answer": ["b", "c", "a"]
+    },
+    {
+      "id": "SSH-G4-T3-01-08-Q3",
+      "objective": "SSH-G4-T3-01-08",
+      "format": "match",
+      "en": {
+        "prompt": "Match each kind of transport to where it moves.",
+        "options": {
+          "a": "helicopter",
+          "b": "ferry",
+          "c": "train"
+        },
+        "targets": {
+          "1": "on land",
+          "2": "in the air",
+          "3": "on water"
+        },
+        "hint": "Air, water or land?",
+        "why": "A helicopter flies in the air, a ferry moves on water and a train moves on land."
+      },
+      "af": {
+        "prompt": "Pas elke soort vervoer by waar dit beweeg.",
+        "options": {
+          "a": "helikopter",
+          "b": "veerboot",
+          "c": "trein"
+        },
+        "targets": {
+          "1": "op land",
+          "2": "in die lug",
+          "3": "op water"
+        },
+        "hint": "Lug, water of land?",
+        "why": "'n Helikopter vlieg in die lug, 'n veerboot beweeg op water en 'n trein beweeg op land."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSH-G4-T4-01-02-Q1",
+      "objective": "SSH-G4-T4-01-02",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps of sending a letter by post in order.",
+        "options": {
+          "a": "The letter is delivered",
+          "b": "Write the letter and the address",
+          "c": "Put on a stamp",
+          "d": "Post it at the post office"
+        },
+        "hint": "The letter is delivered last.",
+        "why": "You write the letter, add a stamp, post it, and then it is delivered."
+      },
+      "af": {
+        "prompt": "Rangskik die stappe om 'n brief per pos te stuur in volgorde.",
+        "options": {
+          "a": "Die brief word afgelewer",
+          "b": "Skryf die brief en die adres",
+          "c": "Plak 'n seël op",
+          "d": "Pos dit by die poskantoor"
+        },
+        "hint": "Die brief word laaste afgelewer.",
+        "why": "Jy skryf die brief, plak 'n seël op, pos dit, en dan word dit afgelewer."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSH-G4-T4-01-02-Q2",
+      "objective": "SSH-G4-T4-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Long ago, how were letters carried between towns?",
+        "options": {
+          "a": "by runners, horse riders and coaches",
+          "b": "by email",
+          "c": "by aeroplane only",
+          "d": "by radio"
+        },
+        "hint": "There were no cars or planes yet.",
+        "why": "Before cars and planes, people on foot, on horses or in coaches carried the post."
+      },
+      "af": {
+        "prompt": "Lank gelede, hoe is briewe tussen dorpe vervoer?",
+        "options": {
+          "a": "deur hardlopers, perderuiters en koetse",
+          "b": "per e-pos",
+          "c": "net per vliegtuig",
+          "d": "per radio"
+        },
+        "hint": "Daar was nog nie motors of vliegtuie nie.",
+        "why": "Voor motors en vliegtuie het mense te voet, te perd of in koetse die pos gedra."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "OLD_NEW_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G4-T4-01-02-Q3",
+      "objective": "SSH-G4-T4-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "A stamp on a letter shows that the postage has been paid.",
+        "hint": "Why do we buy stamps?",
+        "why": "True: a stamp shows that you have paid to send the letter."
+      },
+      "af": {
+        "prompt": "'n Seël op 'n brief wys dat die posgeld betaal is.",
+        "hint": "Waarom koop ons seëls?",
+        "why": "Waar: 'n seël wys dat jy betaal het om die brief te stuur."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G4-T4-01-03-Q1",
+      "objective": "SSH-G4-T4-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What can a television do that a radio cannot?",
+        "options": {
+          "a": "show moving pictures",
+          "b": "play music",
+          "c": "give the news",
+          "d": "play voices"
+        },
+        "hint": "A radio is only for listening.",
+        "why": "Both can give music, voices and news, but only television shows pictures."
+      },
+      "af": {
+        "prompt": "Wat kan 'n televisie doen wat 'n radio nie kan nie?",
+        "options": {
+          "a": "bewegende beelde wys",
+          "b": "musiek speel",
+          "c": "die nuus gee",
+          "d": "stemme speel"
+        },
+        "hint": "'n Radio is net om na te luister.",
+        "why": "Albei kan musiek, stemme en nuus gee, maar net televisie wys beelde."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G4-T4-01-03-Q2",
+      "objective": "SSH-G4-T4-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Television came to South Africa in 1976, many years after radio.",
+        "hint": "Radio came first.",
+        "why": "True: South Africans had radio long before television started here in 1976."
+      },
+      "af": {
+        "prompt": "Televisie het in 1976 na Suid-Afrika gekom, baie jare ná radio.",
+        "hint": "Radio het eerste gekom.",
+        "why": "Waar: Suid-Afrikaners het radio gehad lank voordat televisie hier in 1976 begin het."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G4-T4-01-03-Q3",
+      "objective": "SSH-G4-T4-01-03",
+      "format": "order",
+      "en": {
+        "prompt": "Put these ways of watching and listening in order from the oldest to the newest.",
+        "options": {
+          "a": "watching shows on a phone",
+          "b": "radio",
+          "c": "black-and-white television",
+          "d": "colour television"
+        },
+        "hint": "Which had no pictures?",
+        "why": "Radio came first, then black-and-white TV, then colour TV. Watching on phones is the newest."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie maniere van kyk en luister van die oudste tot die nuutste.",
+        "options": {
+          "a": "programme op 'n foon kyk",
+          "b": "radio",
+          "c": "swart-en-wit-televisie",
+          "d": "kleurtelevisie"
+        },
+        "hint": "Watter een het geen beelde gehad nie?",
+        "why": "Radio het eerste gekom, dan swart-en-wit-TV, dan kleur-TV. Op fone kyk is die nuutste."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSH-G4-T4-01-04-Q1",
+      "objective": "SSH-G4-T4-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How did an early typewriter work?",
+        "options": {
+          "a": "You pressed keys and metal letters hit an ink ribbon onto paper",
+          "b": "It printed from the internet",
+          "c": "It used a screen",
+          "d": "It needed a battery"
+        },
+        "hint": "There was no electricity in it.",
+        "why": "Pressing a key made a metal letter strike an ink ribbon, which printed the letter on paper."
+      },
+      "af": {
+        "prompt": "Hoe het 'n vroeë tikmasjien gewerk?",
+        "options": {
+          "a": "Jy het sleutels gedruk en metaalletters het 'n inklint op papier getref",
+          "b": "Dit het van die internet gedruk",
+          "c": "Dit het 'n skerm gebruik",
+          "d": "Dit het 'n battery nodig gehad"
+        },
+        "hint": "Daar was geen elektrisiteit in nie.",
+        "why": "As jy 'n sleutel druk, het 'n metaalletter 'n inklint getref, wat die letter op papier gedruk het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "OLD_NEW_MIXED",
+        "c": "OLD_NEW_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G4-T4-01-04-Q2",
+      "objective": "SSH-G4-T4-01-04",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why were typewriters useful?",
+        "options": {
+          "a": "Typing was neater and quicker than handwriting",
+          "b": "They could send messages far away",
+          "c": "They could take photos"
+        },
+        "hint": "Compare typing with writing by hand.",
+        "why": "Typed letters were neat and easy to read, and typing was quicker than writing by hand."
+      },
+      "af": {
+        "prompt": "Waarom was tikmasjiene nuttig?",
+        "options": {
+          "a": "Tik was netjieser en vinniger as handskrif",
+          "b": "Hulle kon boodskappe ver stuur",
+          "c": "Hulle kon foto's neem"
+        },
+        "hint": "Vergelyk tik met skryf met die hand.",
+        "why": "Getikte briewe was netjies en maklik om te lees, en tik was vinniger as om met die hand te skryf."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "INVENTION_MIXED",
+        "c": "INVENTION_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G4-T4-01-04-Q3",
+      "objective": "SSH-G4-T4-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Early typewriters needed electricity.",
+        "hint": "Read the topic name: before electricity.",
+        "why": "False: early typewriters worked by hand, without electricity."
+      },
+      "af": {
+        "prompt": "Vroeë tikmasjiene het elektrisiteit nodig gehad.",
+        "hint": "Lees die onderwerp: voor elektrisiteit.",
+        "why": "Onwaar: vroeë tikmasjiene het met die hand gewerk, sonder elektrisiteit."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "OLD_NEW_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G4-T4-01-05-Q1",
+      "objective": "SSH-G4-T4-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How did the telegraph send messages?",
+        "options": {
+          "a": "as long and short signals along a wire",
+          "b": "as pictures on a screen",
+          "c": "by pigeon",
+          "d": "by ship"
+        },
+        "hint": "Think of Morse code: dots and dashes.",
+        "why": "The telegraph sent short and long electric signals (Morse code) along wires."
+      },
+      "af": {
+        "prompt": "Hoe het die telegraaf boodskappe gestuur?",
+        "options": {
+          "a": "as lang en kort seine langs 'n draad",
+          "b": "as prente op 'n skerm",
+          "c": "per duif",
+          "d": "per skip"
+        },
+        "hint": "Dink aan morsekode: kolletjies en strepies.",
+        "why": "Die telegraaf het kort en lang elektriese seine (morsekode) langs drade gestuur."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "INVENTION_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G4-T4-01-05-Q2",
+      "objective": "SSH-G4-T4-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who is known for inventing the telephone in 1876?",
+        "options": {
+          "a": "Alexander Graham Bell",
+          "b": "the Wright brothers",
+          "c": "Mahatma Gandhi",
+          "d": "Nelson Mandela"
+        },
+        "hint": "His surname is something that rings.",
+        "why": "Alexander Graham Bell is known for inventing the telephone in 1876."
+      },
+      "af": {
+        "prompt": "Wie is bekend daarvoor dat hy die telefoon in 1876 uitgevind het?",
+        "options": {
+          "a": "Alexander Graham Bell",
+          "b": "die Wright broers",
+          "c": "Mahatma Gandhi",
+          "d": "Nelson Mandela"
+        },
+        "hint": "Sy van is iets wat lui.",
+        "why": "Alexander Graham Bell is bekend vir die uitvinding van die telefoon in 1876."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "INVENTION_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G4-T4-01-05-Q3",
+      "objective": "SSH-G4-T4-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "With a telephone, people could talk to each other even when they were far apart.",
+        "hint": "What does 'tele' mean? Far.",
+        "why": "True: the telephone carried people's voices over long distances."
+      },
+      "af": {
+        "prompt": "Met 'n telefoon kon mense met mekaar praat selfs as hulle ver van mekaar was.",
+        "hint": "Wat beteken 'tele'? Ver.",
+        "why": "Waar: die telefoon het mense se stemme oor lang afstande gedra."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G4-T4-01-06-Q1",
+      "objective": "SSH-G4-T4-01-06",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the things most cell phones can do today.",
+        "options": {
+          "a": "make calls",
+          "b": "send messages",
+          "c": "take photos",
+          "d": "cook food"
+        },
+        "hint": "Which is not something a phone does?",
+        "why": "Cell phones make calls, send messages and take photos. They cannot cook food."
+      },
+      "af": {
+        "prompt": "Kies AL die dinge wat die meeste selfone vandag kan doen.",
+        "options": {
+          "a": "oproepe maak",
+          "b": "boodskappe stuur",
+          "c": "foto's neem",
+          "d": "kos maak"
+        },
+        "hint": "Watter een is nie iets wat 'n foon doen nie?",
+        "why": "Selfone maak oproepe, stuur boodskappe en neem foto's. Hulle kan nie kos maak nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G4-T4-01-06-Q2",
+      "objective": "SSH-G4-T4-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How were photos from an old camera seen?",
+        "options": {
+          "a": "The film was taken to be printed on paper",
+          "b": "They appeared on a screen at once",
+          "c": "They were sent by email",
+          "d": "They were posted online"
+        },
+        "hint": "Old cameras used film.",
+        "why": "Old cameras used film, which had to be developed and printed before you could see the photos."
+      },
+      "af": {
+        "prompt": "Hoe is foto's van 'n ou kamera gesien?",
+        "options": {
+          "a": "Die film is weggeneem om op papier gedruk te word",
+          "b": "Hulle het dadelik op 'n skerm verskyn",
+          "c": "Hulle is per e-pos gestuur",
+          "d": "Hulle is aanlyn geplaas"
+        },
+        "hint": "Ou kameras het film gebruik.",
+        "why": "Ou kameras het film gebruik, wat ontwikkel en gedruk moes word voordat jy die foto's kon sien."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "OLD_NEW_MIXED",
+        "c": "OLD_NEW_MIXED",
+        "d": "OLD_NEW_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G4-T4-01-06-Q3",
+      "objective": "SSH-G4-T4-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "The first cell phones were much bigger and heavier than today's phones.",
+        "hint": "Phones have become smaller over time.",
+        "why": "True: early cell phones were big and heavy, and could only make calls."
+      },
+      "af": {
+        "prompt": "Die eerste selfone was baie groter en swaarder as vandag se fone.",
+        "hint": "Fone het met die tyd kleiner geword.",
+        "why": "Waar: vroeë selfone was groot en swaar, en kon net oproepe maak."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G4-T4-01-07-Q1",
+      "objective": "SSH-G4-T4-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does the internet let computers do?",
+        "options": {
+          "a": "share information with other computers around the world",
+          "b": "work without electricity",
+          "c": "print on ink ribbons",
+          "d": "fly"
+        },
+        "hint": "The internet joins computers together.",
+        "why": "The internet links computers everywhere so people can share information and send messages."
+      },
+      "af": {
+        "prompt": "Wat laat die internet rekenaars doen?",
+        "options": {
+          "a": "inligting met ander rekenaars regoor die wêreld deel",
+          "b": "sonder elektrisiteit werk",
+          "c": "op inklinte druk",
+          "d": "vlieg"
+        },
+        "hint": "Die internet verbind rekenaars met mekaar.",
+        "why": "Die internet verbind rekenaars oral sodat mense inligting kan deel en boodskappe kan stuur."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G4-T4-01-07-Q2",
+      "objective": "SSH-G4-T4-01-07",
+      "format": "order",
+      "en": {
+        "prompt": "Put these ways of sending a message in order from the oldest to the newest.",
+        "options": {
+          "a": "an email",
+          "b": "a letter carried by a runner",
+          "c": "a telegram",
+          "d": "a telephone call"
+        },
+        "hint": "Which needed no electricity?",
+        "why": "Runners came first, then the telegraph, then the telephone. Email, using the internet, is the newest."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie maniere om 'n boodskap te stuur van die oudste tot die nuutste.",
+        "options": {
+          "a": "'n e-pos",
+          "b": "'n brief wat deur 'n hardloper gedra is",
+          "c": "'n telegram",
+          "d": "'n telefoonoproep"
+        },
+        "hint": "Watter een het geen elektrisiteit nodig gehad nie?",
+        "why": "Hardlopers het eerste gekom, dan die telegraaf, dan die telefoon. E-pos, wat die internet gebruik, is die nuutste."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSH-G4-T4-01-07-Q3",
+      "objective": "SSH-G4-T4-01-07",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the safe ways to use the internet.",
+        "options": {
+          "a": "keep your password secret",
+          "b": "tell a trusted adult if something upsets you",
+          "c": "never share your address with strangers",
+          "d": "meet people you only know online"
+        },
+        "hint": "Which could put you in danger?",
+        "why": "Keep passwords secret, tell a trusted adult and never share your address. Do not meet people you only know online."
+      },
+      "af": {
+        "prompt": "Kies AL die veilige maniere om die internet te gebruik.",
+        "options": {
+          "a": "hou jou wagwoord geheim",
+          "b": "vertel 'n volwassene wat jy vertrou as iets jou ontstel",
+          "c": "deel nooit jou adres met vreemdelinge nie",
+          "d": "ontmoet mense wat jy net aanlyn ken"
+        },
+        "hint": "Watter een kan jou in gevaar stel?",
+        "why": "Hou wagwoorde geheim, vertel 'n volwassene wat jy vertrou en deel nooit jou adres nie. Moenie mense ontmoet wat jy net aanlyn ken nie."
+      },
+      "answer": ["a", "b", "c"]
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "SSH-G4-T1-01-01",
+      "why": "Revision of Grade 3 and introduction to the topic Local history: the teacher talks the class through it."
+    },
+    {
+      "objective": "SSH-G4-T1-01-06",
+      "why": "The project: the teacher explains the steps, and each learner works on their own local history project in class."
+    },
+    {
+      "objective": "SSH-G4-T2-01-01",
+      "why": "Introduction and baseline assessment for Learning from leaders: done with the teacher in class."
+    },
+    {
+      "objective": "SSH-G4-T3-01-01",
+      "why": "Introduction and baseline assessment for Transport through time: done with the teacher in class."
+    },
+    {
+      "objective": "SSH-G4-T4-01-01",
+      "why": "Introduction and baseline assessment for Communication through time: done with the teacher in class."
+    }
+  ]
+}
