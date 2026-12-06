@@ -4,6 +4,7 @@ import ExcelJS from "exceljs";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { NAME_FILES, seedCurriculum } from "@/db/seed";
+import { readTranscriptions } from "../../scripts/curriculum/build-afrikaans-names";
 import { OBJECTIVES, TOPICS } from "../../scripts/curriculum/g4-maths-caps-afrikaans.transcription";
 import { subjectsForGrade, topicForLearner, topicsForSubject } from "./browse";
 import { ImportConflictError } from "./import";
@@ -38,9 +39,19 @@ const G4_EN = { gradeNumber: 4, allowDraftContent: true, language: "en" as const
 describe("Afrikaans curriculum names", () => {
   it("the seed loads every official name as draft, with its page in the Afrikaans CAPS", async () => {
     expect(NAME_FILES).toContain(FILE);
-    expect(await db.subjectTranslation.count()).toBe(1);
-    expect(await db.topicTranslation.count()).toBe(TOPICS.filter((t) => t.af).length);
-    expect(await db.objectiveTranslation.count()).toBe(OBJECTIVES.filter((o) => o.af).length);
+    // Stage 27a: every non-language subject has its official name (Grade 4 maths is one file).
+    expect(await db.subjectTranslation.count()).toBe(
+      new Set(["MATH", ...readTranscriptions().map((t) => t.subject.code)]).size,
+    );
+    const g4Maths = { topic: { code: { in: TOPICS.map((t) => t.code) } } };
+    expect(await db.topicTranslation.count({ where: g4Maths })).toBe(
+      TOPICS.filter((t) => t.af).length,
+    );
+    expect(
+      await db.objectiveTranslation.count({
+        where: { objective: { code: { in: OBJECTIVES.map((o) => o.code) } } },
+      }),
+    ).toBe(OBJECTIVES.filter((o) => o.af).length);
     expect(await db.topicTranslation.count({ where: { status: { not: "draft" } } })).toBe(0);
     expect(await db.objectiveTranslation.count({ where: { status: { not: "draft" } } })).toBe(0);
 
@@ -105,17 +116,17 @@ describe("Afrikaans curriculum names", () => {
 describe("what an Afrikaans child sees", () => {
   it("subject and topic names come from the Afrikaans CAPS", async () => {
     const home = await subjectsForGrade(db, G4_AF);
-    // Other subjects have no official Afrikaans wording loaded yet: English.
+    // Every subject now has its official Afrikaans name (Stage 27a); a language keeps its own.
     expect(home.subjects.map((s) => s.name)).toEqual([
       "Afrikaans Eerste Addisionele Taal",
       "Afrikaans Huistaal",
       "English First Additional Language",
       "English Home Language",
-      "Life Skills",
+      "Lewensvaardigheid",
       "Wiskunde",
-      "Natural Sciences and Technology",
-      "Social Sciences (Geography)",
-      "Social Sciences (History)",
+      "Natuurwetenskappe en Tegnologie",
+      "Sosiale Wetenskappe (Geografie)",
+      "Sosiale Wetenskappe (Geskiedenis)",
     ]);
     const list = await topicsForSubject(db, "MATH", G4_AF);
     expect(list!.subject.name).toBe("Wiskunde");
