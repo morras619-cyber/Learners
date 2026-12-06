@@ -1,6 +1,6 @@
 # Stage 25 onwards: questions for every subject and grade
 
-**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24; 29b: section 25); the Afrikaans languages move to Stage 30.**
+**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24; 29b: section 25; 29c: section 26); the Afrikaans languages move to Stage 30.**
 
 ## 1. What the founder decided (5 December 2026)
 
@@ -910,3 +910,57 @@ Geography weather project (two weeks of observing and recording the real weather
    1886; Mrs Ples found at Sterkfontein in 1947; Tutankhamun's tomb found by Howard Carter in
    1922; the Castle built 1666-1679; Kaditshwene "as big as Cape Town" around 1820; Makhonjwa
    rocks over 3 billion years old; the coat of arms figures from the Linton panel.
+
+## 26. 29c as built: Social Sciences Grade 6, Terms 1-4
+
+Built the same way as 29a and 29b (sections 24-25), with KABV Afrikaans words such as
+breedtegraad, lengtegraad, halfrond, Greenwich-meridiaan, grootskaalse kaart, woordskaal,
+lynskaal, uitvoer, invoer, grondstowwe, vervaardigde goedere, regverdige handel, uitbuiting,
+tropiese reënwoud, naaldwoud, ontbossing, bevolkingsdigtheid, verstedeliking, Renaissance,
+karaveel, kruit, Grondwet, Konstitusionele Hof, Kinderhandves, landswapen, inenting, narkose
+and hartoorplanting.
+
+**What was written.** 168 questions: 82 in Geography on 27 objectives and 86 in History on 28
+objectives.
+
+| Subject   | Term topic                                   | Objectives | Questions | Classroom only |
+| --------- | -------------------------------------------- | ---------- | --------- | -------------- |
+| Geography | 1 Map skills (focus: world)                  | 8          | 21        | 1              |
+| Geography | 2 Trade                                      | 8          | 21        | 1              |
+| Geography | 3 Climate and vegetation around the world    | 8          | 22        | 1              |
+| Geography | 4 Population                                 | 7          | 18        | 1              |
+| History   | 1 An African kingdom long ago: Mapungubwe    | 7          | 18        | 1              |
+| History   | 2 Explorers from Europe find southern Africa | 9          | 25        | 1              |
+| History   | 3 Democracy and citizenship                  | 9          | 25        | 1              |
+| History   | 4 Medicine through time                      | 7          | 18        | 1              |
+
+Classroom only: orientation, introductions, revision and baseline assessments.
+
+**For a teacher or the founder to check:**
+
+1. **Teacher's choice again.** Leonardo da Vinci OR Galileo (T2-01-03) and Fatima Meer OR Pius
+   Langa (T3-01-07): the app has questions on both people (same decision as 29a and 29b).
+2. **Three identical ATP lines.** Geography T3-01-04, T3-01-06 and T3-01-08 all read
+   "Location on earth / Climate: temperature and rainfall patterns". The KABV shows they belong
+   to tropical rainforests, hot deserts and coniferous forests, in that order, so the questions
+   follow that. The ATP has no "vegetation" line for coniferous forests; T3-01-08 includes one
+   question on conifer trees and one on logging, from the KABV.
+3. **Other repeated ATP lines.** T1-01-08 repeats the last line of T1-01-07 (measuring
+   distances), and T3-01-02 repeats the climate-and-weather line of T3-01-01. The questions on
+   each are different.
+4. **In the KABV but not in the ATP:** Marco Polo, Great Zimbabwe, Alexander Fleming and
+   penicillin, and "life of a sailor on a VOC ship". Only Great Zimbabwe (T1-01-07) and the
+   sailor's life (T2-01-09) have questions, because they fit an ATP line; Marco Polo and Fleming
+   are not practised. Please confirm.
+5. **ATP typos.** "Explores from Europe" (T2-01-01) and "DIEC" (T2-01-09, for the Dutch East
+   India Company, VOC). The questions use the correct names.
+6. **Apartheid laws (Geography T4-01-03).** One question explains that laws such as the Group
+   Areas Act forced people to live in separate areas by race. A teacher should check the
+   wording suits Grade 6.
+7. **Population figures** are not given as numbers; questions ask only which province has the
+   most people or the lowest density, so they do not go out of date with each census.
+8. **Facts to confirm** before approval: about 5 000 people at Mapungubwe; Schroda before K2;
+   Dias at Mossel Bay 1488 and Da Gama in India 1498; the first election on 27 April 1994;
+   voting from 18; the Children's Charter written by children in 1992; flag 1994, combined
+   anthem 1997, coat of arms 2000; Jenner 1796; smallpox declared gone 1980; Koch 1882;
+   Barnard's transplant on 3 December 1967 and Washkansky living 18 days.

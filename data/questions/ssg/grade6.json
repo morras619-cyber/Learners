@@ -1,0 +1,2335 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "SSG",
+  "grade": 6,
+  "note": "Grade 6 Social Sciences (Geography), Terms 1-4: 3 or more questions per objective (Stage 29c). Written by Claude from the objectives' own words; Afrikaans uses the KABV Sosiale Wetenskappe terms. Draft, not teacher-reviewed.",
+  "mixUps": {
+    "BIOME_MIXED": {
+      "en": "Mixes up rainforests, deserts and coniferous forests.",
+      "af": "Verwar reënwoude, woestyne en naaldwoude."
+    },
+    "DENSITY_TOTAL_MIXED": {
+      "en": "Mixes up population density (people per square kilometre) and total population.",
+      "af": "Verwar bevolkingsdigtheid (mense per vierkante kilometer) en totale bevolking."
+    },
+    "EXPORT_IMPORT_MIXED": {
+      "en": "Mixes up exports (sold to other countries) and imports (bought from other countries).",
+      "af": "Verwar uitvoere (aan ander lande verkoop) en invoere (van ander lande gekoop)."
+    },
+    "HEMISPHERE_MIXED": {
+      "en": "Mixes up the hemispheres (for example northern and southern).",
+      "af": "Verwar die halfronde (byvoorbeeld noordelike en suidelike)."
+    },
+    "LAT_LONG_MIXED": {
+      "en": "Mixes up latitude (north-south, from the equator) and longitude (east-west, from Greenwich).",
+      "af": "Verwar breedtegraad (noord-suid, vanaf die ewenaar) en lengtegraad (oos-wes, vanaf Greenwich)."
+    },
+    "RAW_MANUFACTURED_MIXED": {
+      "en": "Mixes up raw materials (primary products) and manufactured goods (secondary products).",
+      "af": "Verwar grondstowwe (primêre produkte) en vervaardigde goedere (sekondêre produkte)."
+    },
+    "RURAL_URBAN_MIXED": {
+      "en": "Mixes up rural areas (countryside) and urban areas (towns and cities).",
+      "af": "Verwar landelike gebiede (platteland) en stedelike gebiede (dorpe en stede)."
+    },
+    "SCALE_MATHS_SLIP": {
+      "en": "Measures correctly but does not multiply by the scale.",
+      "af": "Meet reg maar vermenigvuldig nie met die skaal nie."
+    },
+    "SCALE_SIZE_MIXED": {
+      "en": "Thinks a large-scale map shows a large area (it shows a small area in detail).",
+      "af": "Dink 'n grootskaalse kaart wys 'n groot gebied (dit wys 'n klein gebied in besonderhede)."
+    },
+    "SEASON_HEMISPHERE_MIXED": {
+      "en": "Forgets that seasons are opposite in the two hemispheres (January is summer in the south).",
+      "af": "Vergeet dat seisoene in die twee halfronde teenoorgesteld is (Januarie is somer in die suide)."
+    }
+  },
+  "questions": [
+    {
+      "id": "SSG-G6-T1-01-02-Q1",
+      "objective": "SSG-G6-T1-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the kinds of information you can find in an atlas.",
+        "options": {
+          "a": "maps of countries",
+          "b": "rainfall and temperature maps",
+          "c": "population figures",
+          "d": "today's weather forecast"
+        },
+        "hint": "An atlas is printed once and used for years.",
+        "why": "Atlases have maps, climate maps and statistics. They cannot show today's weather."
+      },
+      "af": {
+        "prompt": "Kies AL die soorte inligting wat jy in 'n atlas kan kry.",
+        "options": {
+          "a": "kaarte van lande",
+          "b": "reënval- en temperatuurkaarte",
+          "c": "bevolkingsyfers",
+          "d": "vandag se weervoorspelling"
+        },
+        "hint": "'n Atlas word een keer gedruk en jare lank gebruik.",
+        "why": "Atlasse het kaarte, klimaatkaarte en statistiek. Hulle kan nie vandag se weer wys nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G6-T1-01-02-Q2",
+      "objective": "SSG-G6-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "You want to find the map of Kenya in an atlas quickly. Where do you look first?",
+        "options": {
+          "a": "the index or the contents page",
+          "b": "the last map",
+          "c": "the cover",
+          "d": "a random page"
+        },
+        "hint": "Which page lists what is in the book?",
+        "why": "The contents page and the index tell you on which page each map is."
+      },
+      "af": {
+        "prompt": "Jy wil die kaart van Kenia vinnig in 'n atlas kry. Waar kyk jy eerste?",
+        "options": {
+          "a": "die indeks of die inhoudsbladsy",
+          "b": "die laaste kaart",
+          "c": "die voorblad",
+          "d": "enige bladsy"
+        },
+        "hint": "Watter bladsy lys wat in die boek is?",
+        "why": "Die inhoudsbladsy en die indeks sê op watter bladsy elke kaart is."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G6-T1-01-02-Q3",
+      "objective": "SSG-G6-T1-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "An atlas contents page is often organised by continent or region.",
+        "hint": "Look at how the maps are grouped.",
+        "why": "True: atlases usually group maps by continent, then by country or region."
+      },
+      "af": {
+        "prompt": "'n Atlas se inhoudsbladsy is dikwels volgens kontinent of streek georganiseer.",
+        "hint": "Kyk hoe die kaarte gegroepeer is.",
+        "why": "Waar: atlasse groepeer kaarte gewoonlik volgens kontinent, en dan volgens land of streek."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G6-T1-01-03-Q1",
+      "objective": "SSG-G6-T1-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the latitude of the equator?",
+        "options": {
+          "a": "0°",
+          "b": "90°",
+          "c": "180°",
+          "d": "45°"
+        },
+        "hint": "Latitude is measured from the equator.",
+        "why": "The equator is 0° latitude. The poles are at 90° north and 90° south."
+      },
+      "af": {
+        "prompt": "Wat is die breedtegraad van die ewenaar?",
+        "options": {
+          "a": "0°",
+          "b": "90°",
+          "c": "180°",
+          "d": "45°"
+        },
+        "hint": "Breedtegraad word vanaf die ewenaar gemeet.",
+        "why": "Die ewenaar is 0° breedtegraad. Die pole is by 90° noord en 90° suid."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LAT_LONG_MIXED",
+        "c": "LAT_LONG_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T1-01-03-Q2",
+      "objective": "SSG-G6-T1-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which line divides the Earth into the eastern and western hemispheres?",
+        "options": {
+          "a": "the Greenwich Meridian (0° longitude) and 180°",
+          "b": "the equator",
+          "c": "the Tropic of Capricorn",
+          "d": "the coastline of Africa"
+        },
+        "hint": "East and west are measured from Greenwich, in London.",
+        "why": "The Greenwich Meridian (0°) and the 180° line divide east from west. The equator divides north from south."
+      },
+      "af": {
+        "prompt": "Watter lyn verdeel die aarde in die oostelike en westelike halfrond?",
+        "options": {
+          "a": "die Greenwich-meridiaan (0° lengtegraad) en 180°",
+          "b": "die ewenaar",
+          "c": "die Steenbokskeerkring",
+          "d": "die kuslyn van Afrika"
+        },
+        "hint": "Oos en wes word vanaf Greenwich, in Londen, gemeet.",
+        "why": "Die Greenwich-meridiaan (0°) en die 180°-lyn skei oos van wes. Die ewenaar skei noord van suid."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HEMISPHERE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T1-01-03-Q3",
+      "objective": "SSG-G6-T1-01-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each word to its meaning.",
+        "options": {
+          "a": "latitude",
+          "b": "longitude",
+          "c": "hemisphere"
+        },
+        "targets": {
+          "1": "half of the Earth",
+          "2": "how far north or south of the equator",
+          "3": "how far east or west of Greenwich"
+        },
+        "hint": "'Hemi' means half.",
+        "why": "Latitude measures north-south, longitude measures east-west, and a hemisphere is half the Earth."
+      },
+      "af": {
+        "prompt": "Pas elke woord by sy betekenis.",
+        "options": {
+          "a": "breedtegraad",
+          "b": "lengtegraad",
+          "c": "halfrond"
+        },
+        "targets": {
+          "1": "helfte van die aarde",
+          "2": "hoe ver noord of suid van die ewenaar",
+          "3": "hoe ver oos of wes van Greenwich"
+        },
+        "hint": "Halfrond: die helfte van die rondte.",
+        "why": "Breedtegraad meet noord-suid, lengtegraad meet oos-wes, en 'n halfrond is die helfte van die aarde."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G6-T1-01-04-Q1",
+      "objective": "SSG-G6-T1-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In which two hemispheres is South Africa?",
+        "options": {
+          "a": "southern and eastern",
+          "b": "northern and western",
+          "c": "northern and eastern",
+          "d": "southern and western"
+        },
+        "hint": "South Africa is south of the equator and east of Greenwich.",
+        "why": "South Africa is south of the equator and east of the Greenwich Meridian."
+      },
+      "af": {
+        "prompt": "In watter twee halfronde is Suid-Afrika?",
+        "options": {
+          "a": "suidelike en oostelike",
+          "b": "noordelike en westelike",
+          "c": "noordelike en oostelike",
+          "d": "suidelike en westelike"
+        },
+        "hint": "Suid-Afrika is suid van die ewenaar en oos van Greenwich.",
+        "why": "Suid-Afrika is suid van die ewenaar en oos van die Greenwich-meridiaan."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HEMISPHERE_MIXED",
+        "c": "HEMISPHERE_MIXED",
+        "d": "HEMISPHERE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T1-01-04-Q2",
+      "objective": "SSG-G6-T1-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Every place on Earth is in two hemispheres at the same time.",
+        "hint": "North or south, AND east or west.",
+        "why": "True: every place is either north or south, and either east or west."
+      },
+      "af": {
+        "prompt": "Elke plek op aarde is terselfdertyd in twee halfronde.",
+        "hint": "Noord of suid, EN oos of wes.",
+        "why": "Waar: elke plek is óf noord óf suid, en óf oos óf wes."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G6-T1-01-04-Q3",
+      "objective": "SSG-G6-T1-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A city is at 40° N, 74° W. In which hemispheres is it?",
+        "options": {
+          "a": "northern and western",
+          "b": "southern and eastern",
+          "c": "southern and western",
+          "d": "northern and eastern"
+        },
+        "hint": "Read the letters N and W.",
+        "why": "N means the northern hemisphere and W means the western hemisphere."
+      },
+      "af": {
+        "prompt": "'n Stad is by 40° N, 74° W. In watter halfronde is dit?",
+        "options": {
+          "a": "noordelike en westelike",
+          "b": "suidelike en oostelike",
+          "c": "suidelike en westelike",
+          "d": "noordelike en oostelike"
+        },
+        "hint": "Lees die letters N en W.",
+        "why": "N beteken die noordelike halfrond en W beteken die westelike halfrond."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HEMISPHERE_MIXED",
+        "c": "HEMISPHERE_MIXED",
+        "d": "HEMISPHERE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T1-01-05-Q1",
+      "objective": "SSG-G6-T1-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Johannesburg is at about 26° S, 28° E. Which number tells you how far it is south of the equator?",
+        "options": {
+          "a": "26°",
+          "b": "28°",
+          "c": "54°",
+          "d": "2°"
+        },
+        "hint": "Latitude is given first and has N or S.",
+        "why": "26° S is the latitude, which tells you how far south of the equator it is."
+      },
+      "af": {
+        "prompt": "Johannesburg is omtrent by 26° S, 28° O. Watter getal sê hoe ver dit suid van die ewenaar is?",
+        "options": {
+          "a": "26°",
+          "b": "28°",
+          "c": "54°",
+          "d": "2°"
+        },
+        "hint": "Breedtegraad word eerste gegee en het N of S.",
+        "why": "26° S is die breedtegraad, wat sê hoe ver suid van die ewenaar dit is."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LAT_LONG_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T1-01-05-Q2",
+      "objective": "SSG-G6-T1-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which city is closest to 34° S, 18° E?",
+        "options": {
+          "a": "Cape Town",
+          "b": "Cairo",
+          "c": "London",
+          "d": "Nairobi"
+        },
+        "hint": "It is far south, near the tip of Africa.",
+        "why": "Cape Town is at about 34° S, 18° E, near the southern tip of Africa."
+      },
+      "af": {
+        "prompt": "Watter stad is die naaste aan 34° S, 18° O?",
+        "options": {
+          "a": "Kaapstad",
+          "b": "Kaïro",
+          "c": "Londen",
+          "d": "Nairobi"
+        },
+        "hint": "Dit is ver suid, naby die punt van Afrika.",
+        "why": "Kaapstad is omtrent by 34° S, 18° O, naby die suidpunt van Afrika."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HEMISPHERE_MIXED",
+        "c": "HEMISPHERE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T1-01-05-Q3",
+      "objective": "SSG-G6-T1-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "On a flat world map, lines of latitude run from east to west across the map.",
+        "hint": "They are parallel to the equator.",
+        "why": "True: lines of latitude run across the map, parallel to the equator. Lines of longitude run from pole to pole."
+      },
+      "af": {
+        "prompt": "Op 'n plat wêreldkaart loop breedtegraadlyne van oos na wes oor die kaart.",
+        "hint": "Hulle is ewewydig aan die ewenaar.",
+        "why": "Waar: breedtegraadlyne loop oor die kaart, ewewydig aan die ewenaar. Lengtegraadlyne loop van pool tot pool."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "LAT_LONG_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T1-01-06-Q1",
+      "objective": "SSG-G6-T1-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which map is a LARGE-scale map?",
+        "options": {
+          "a": "a street map of your town",
+          "b": "a map of the world",
+          "c": "a map of Africa",
+          "d": "a map of South Africa"
+        },
+        "hint": "Large-scale means large detail of a small area.",
+        "why": "A large-scale map shows a small area, like a town, in great detail."
+      },
+      "af": {
+        "prompt": "Watter kaart is 'n GROOTSKAALSE kaart?",
+        "options": {
+          "a": "'n straatkaart van jou dorp",
+          "b": "'n kaart van die wêreld",
+          "c": "'n kaart van Afrika",
+          "d": "'n kaart van Suid-Afrika"
+        },
+        "hint": "Grootskaals beteken baie besonderhede van 'n klein gebied.",
+        "why": "'n Grootskaalse kaart wys 'n klein gebied, soos 'n dorp, in groot besonderhede."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SCALE_SIZE_MIXED",
+        "c": "SCALE_SIZE_MIXED",
+        "d": "SCALE_SIZE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T1-01-06-Q2",
+      "objective": "SSG-G6-T1-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does the scale of a map tell you?",
+        "options": {
+          "a": "how distances on the map compare to real distances",
+          "b": "which way is north",
+          "c": "what the symbols mean",
+          "d": "who drew the map"
+        },
+        "hint": "Maps are much smaller than the real world.",
+        "why": "The scale tells you how much the real world has been made smaller on the map."
+      },
+      "af": {
+        "prompt": "Wat sê die skaal van 'n kaart vir jou?",
+        "options": {
+          "a": "hoe afstande op die kaart met werklike afstande vergelyk",
+          "b": "watter kant noord is",
+          "c": "wat die simbole beteken",
+          "d": "wie die kaart geteken het"
+        },
+        "hint": "Kaarte is baie kleiner as die werklike wêreld.",
+        "why": "Die skaal sê hoeveel die werklike wêreld op die kaart kleiner gemaak is."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G6-T1-01-06-Q3",
+      "objective": "SSG-G6-T1-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "A small-scale map shows a large area with little detail.",
+        "hint": "Think of a world map.",
+        "why": "True: a world map is small-scale: it shows a huge area, so it cannot show streets."
+      },
+      "af": {
+        "prompt": "'n Kleinskaalse kaart wys 'n groot gebied met min besonderhede.",
+        "hint": "Dink aan 'n wêreldkaart.",
+        "why": "Waar: 'n wêreldkaart is kleinskaals: dit wys 'n groot gebied, dus kan dit nie strate wys nie."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "SCALE_SIZE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T1-01-07-Q1",
+      "objective": "SSG-G6-T1-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A map's word scale says '1 cm represents 50 km'. Two towns are 4 cm apart on the map. How far apart are they really?",
+        "options": {
+          "a": "200 km",
+          "b": "4 km",
+          "c": "54 km",
+          "d": "50 km"
+        },
+        "hint": "4 × 50",
+        "why": "Each centimetre is 50 km, so 4 cm is 4 × 50 = 200 km."
+      },
+      "af": {
+        "prompt": "'n Kaart se woordskaal sê '1 cm verteenwoordig 50 km'. Twee dorpe is 4 cm uitmekaar op die kaart. Hoe ver uitmekaar is hulle regtig?",
+        "options": {
+          "a": "200 km",
+          "b": "4 km",
+          "c": "54 km",
+          "d": "50 km"
+        },
+        "hint": "4 × 50",
+        "why": "Elke sentimeter is 50 km, dus is 4 cm 4 × 50 = 200 km."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SCALE_MATHS_SLIP",
+        "d": "SCALE_MATHS_SLIP"
+      }
+    },
+    {
+      "id": "SSG-G6-T1-01-07-Q2",
+      "objective": "SSG-G6-T1-01-07",
+      "format": "match",
+      "en": {
+        "prompt": "Match each kind of scale to an example.",
+        "options": {
+          "a": "word scale",
+          "b": "line scale"
+        },
+        "targets": {
+          "1": "a ruler-like line marked 0, 10, 20 km",
+          "2": "'1 cm represents 10 km'"
+        },
+        "hint": "One uses words, the other a drawn line.",
+        "why": "A word scale says it in words; a line scale shows it as a marked line."
+      },
+      "af": {
+        "prompt": "Pas elke soort skaal by 'n voorbeeld.",
+        "options": {
+          "a": "woordskaal",
+          "b": "lynskaal"
+        },
+        "targets": {
+          "1": "'n liniaal-agtige lyn gemerk 0, 10, 20 km",
+          "2": "'1 cm verteenwoordig 10 km'"
+        },
+        "hint": "Een gebruik woorde, die ander 'n getekende lyn.",
+        "why": "'n Woordskaal sê dit in woorde; 'n lynskaal wys dit as 'n gemerkte lyn."
+      },
+      "answer": {
+        "a": "2",
+        "b": "1"
+      }
+    },
+    {
+      "id": "SSG-G6-T1-01-07-Q3",
+      "objective": "SSG-G6-T1-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "A straight-line distance on a map is usually shorter than the distance by road.",
+        "hint": "Roads bend.",
+        "why": "True: roads go around hills and bends, so they are longer than a straight line."
+      },
+      "af": {
+        "prompt": "'n Reguitlyn-afstand op 'n kaart is gewoonlik korter as die afstand per pad.",
+        "hint": "Paaie draai.",
+        "why": "Waar: paaie gaan om heuwels en draaie, dus is hulle langer as 'n reguit lyn."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G6-T1-01-08-Q1",
+      "objective": "SSG-G6-T1-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "On a line scale, 1 cm stands for 100 km. Durban and Johannesburg are 5 cm apart on the map. What is the straight-line distance?",
+        "options": {
+          "a": "500 km",
+          "b": "5 km",
+          "c": "105 km",
+          "d": "100 km"
+        },
+        "hint": "5 × 100",
+        "why": "5 cm × 100 km = 500 km in a straight line."
+      },
+      "af": {
+        "prompt": "Op 'n lynskaal staan 1 cm vir 100 km. Durban en Johannesburg is 5 cm uitmekaar op die kaart. Wat is die reguitlyn-afstand?",
+        "options": {
+          "a": "500 km",
+          "b": "5 km",
+          "c": "105 km",
+          "d": "100 km"
+        },
+        "hint": "5 × 100",
+        "why": "5 cm × 100 km = 500 km in 'n reguit lyn."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SCALE_MATHS_SLIP",
+        "d": "SCALE_MATHS_SLIP"
+      }
+    },
+    {
+      "id": "SSG-G6-T1-01-08-Q2",
+      "objective": "SSG-G6-T1-01-08",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps for measuring a straight-line distance in order.",
+        "options": {
+          "a": "Multiply the centimetres by the scale",
+          "b": "Find the two cities on the map",
+          "c": "Measure between them with a ruler",
+          "d": "Read the map's scale"
+        },
+        "hint": "You need the measurement before you can use the scale.",
+        "why": "Find the places, measure, read the scale, then multiply to get the real distance."
+      },
+      "af": {
+        "prompt": "Rangskik die stappe om 'n reguitlyn-afstand te meet in volgorde.",
+        "options": {
+          "a": "Vermenigvuldig die sentimeter met die skaal",
+          "b": "Vind die twee stede op die kaart",
+          "c": "Meet tussen hulle met 'n liniaal",
+          "d": "Lees die kaart se skaal"
+        },
+        "hint": "Jy het die meting nodig voordat jy die skaal kan gebruik.",
+        "why": "Vind die plekke, meet, lees die skaal, en vermenigvuldig dan om die werklike afstand te kry."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSG-G6-T1-01-08-Q3",
+      "objective": "SSG-G6-T1-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "On a map where 1 cm represents 20 km, two cities are 150 km apart. How far apart are they on the map?",
+        "options": {
+          "a": "7.5 cm",
+          "b": "150 cm",
+          "c": "20 cm",
+          "d": "3 000 cm"
+        },
+        "hint": "150 ÷ 20",
+        "why": "150 ÷ 20 = 7.5, so they are 7.5 cm apart on the map."
+      },
+      "af": {
+        "prompt": "Op 'n kaart waar 1 cm 20 km verteenwoordig, is twee stede 150 km uitmekaar. Hoe ver uitmekaar is hulle op die kaart?",
+        "options": {
+          "a": "7,5 cm",
+          "b": "150 cm",
+          "c": "20 cm",
+          "d": "3 000 cm"
+        },
+        "hint": "150 ÷ 20",
+        "why": "150 ÷ 20 = 7,5, dus is hulle 7,5 cm uitmekaar op die kaart."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SCALE_MATHS_SLIP",
+        "d": "SCALE_MATHS_SLIP"
+      }
+    },
+    {
+      "id": "SSG-G6-T2-01-02-Q1",
+      "objective": "SSG-G6-T2-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "South Africa sells platinum to Japan. For South Africa, this platinum is an...",
+        "options": {
+          "a": "export",
+          "b": "import",
+          "c": "raw tax",
+          "d": "service"
+        },
+        "hint": "It goes OUT of South Africa.",
+        "why": "Goods sold to other countries are exports."
+      },
+      "af": {
+        "prompt": "Suid-Afrika verkoop platinum aan Japan. Vir Suid-Afrika is hierdie platinum 'n...",
+        "options": {
+          "a": "uitvoer",
+          "b": "invoer",
+          "c": "rou belasting",
+          "d": "diens"
+        },
+        "hint": "Dit gaan UIT Suid-Afrika.",
+        "why": "Goedere wat aan ander lande verkoop word, is uitvoere."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "EXPORT_IMPORT_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T2-01-02-Q2",
+      "objective": "SSG-G6-T2-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Oil that South Africa buys from other countries is an import.",
+        "hint": "It comes INTO South Africa.",
+        "why": "True: goods bought from other countries and brought in are imports."
+      },
+      "af": {
+        "prompt": "Olie wat Suid-Afrika van ander lande koop, is 'n invoer.",
+        "hint": "Dit kom IN Suid-Afrika in.",
+        "why": "Waar: goedere wat van ander lande gekoop en ingebring word, is invoere."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "EXPORT_IMPORT_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T2-01-02-Q3",
+      "objective": "SSG-G6-T2-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Long ago, before money, how did people trade?",
+        "options": {
+          "a": "They exchanged goods, for example cattle for beads",
+          "b": "They used bank cards",
+          "c": "They did not trade",
+          "d": "They used the internet"
+        },
+        "hint": "Trade can be an exchange.",
+        "why": "People exchanged goods directly. This is called barter."
+      },
+      "af": {
+        "prompt": "Lank gelede, voor geld, hoe het mense handel gedryf?",
+        "options": {
+          "a": "Hulle het goedere geruil, byvoorbeeld beeste vir krale",
+          "b": "Hulle het bankkaarte gebruik",
+          "c": "Hulle het nie handel gedryf nie",
+          "d": "Hulle het die internet gebruik"
+        },
+        "hint": "Handel kan 'n ruil wees.",
+        "why": "Mense het goedere direk geruil. Dit word ruilhandel genoem."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G6-T2-01-03-Q1",
+      "objective": "SSG-G6-T2-01-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each item to its kind.",
+        "options": {
+          "a": "cotton picked on a farm",
+          "b": "a T-shirt made in a factory",
+          "c": "a nurse looking after patients"
+        },
+        "targets": {
+          "1": "skill or service",
+          "2": "raw material (primary product)",
+          "3": "manufactured good (secondary product)"
+        },
+        "hint": "Is it from nature, made in a factory, or work done for people?",
+        "why": "Cotton is a raw material, a T-shirt is manufactured, and nursing is a service."
+      },
+      "af": {
+        "prompt": "Pas elke item by sy soort.",
+        "options": {
+          "a": "katoen wat op 'n plaas gepluk is",
+          "b": "'n T-hemp wat in 'n fabriek gemaak is",
+          "c": "'n verpleegster wat na pasiënte kyk"
+        },
+        "targets": {
+          "1": "vaardigheid of diens",
+          "2": "grondstof (primêre produk)",
+          "3": "vervaardigde produk (sekondêre produk)"
+        },
+        "hint": "Kom dit uit die natuur, is dit in 'n fabriek gemaak, of is dit werk wat vir mense gedoen word?",
+        "why": "Katoen is 'n grondstof, 'n T-hemp is vervaardig, en verpleging is 'n diens."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G6-T2-01-03-Q2",
+      "objective": "SSG-G6-T2-01-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the raw materials.",
+        "options": {
+          "a": "iron ore",
+          "b": "timber from trees",
+          "c": "wool from sheep",
+          "d": "a car"
+        },
+        "hint": "Raw materials come straight from nature.",
+        "why": "Iron ore, timber and wool are raw materials. A car is a manufactured good."
+      },
+      "af": {
+        "prompt": "Kies AL die grondstowwe.",
+        "options": {
+          "a": "ystererts",
+          "b": "hout van bome",
+          "c": "wol van skape",
+          "d": "'n motor"
+        },
+        "hint": "Grondstowwe kom direk uit die natuur.",
+        "why": "Ystererts, hout en wol is grondstowwe. 'n Motor is 'n vervaardigde produk."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G6-T2-01-03-Q3",
+      "objective": "SSG-G6-T2-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A bus driver takes people to work. What does the bus driver provide?",
+        "options": {
+          "a": "a service",
+          "b": "a raw material",
+          "c": "a manufactured good",
+          "d": "an import"
+        },
+        "hint": "Nothing is made; something is done for people.",
+        "why": "Driving people is a service: work done for others."
+      },
+      "af": {
+        "prompt": "'n Busbestuurder neem mense werk toe. Wat verskaf die busbestuurder?",
+        "options": {
+          "a": "'n diens",
+          "b": "'n grondstof",
+          "c": "'n vervaardigde produk",
+          "d": "'n invoer"
+        },
+        "hint": "Niks word gemaak nie; iets word vir mense gedoen.",
+        "why": "Om mense te vervoer is 'n diens: werk wat vir ander gedoen word."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "RAW_MANUFACTURED_MIXED",
+        "c": "RAW_MANUFACTURED_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T2-01-04-Q1",
+      "objective": "SSG-G6-T2-01-04",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why is a wooden table worth more than the raw timber it was made from?",
+        "options": {
+          "a": "Work, skill and machines were used to make it",
+          "b": "Timber is worth nothing",
+          "c": "Tables grow on trees"
+        },
+        "hint": "What was added to the wood?",
+        "why": "Manufacturing adds value: workers, skills and machines turn timber into a useful table."
+      },
+      "af": {
+        "prompt": "Waarom is 'n houttafel meer werd as die rou hout waarvan dit gemaak is?",
+        "options": {
+          "a": "Werk, vaardigheid en masjiene is gebruik om dit te maak",
+          "b": "Hout is niks werd nie",
+          "c": "Tafels groei aan bome"
+        },
+        "hint": "Wat is by die hout gevoeg?",
+        "why": "Vervaardiging voeg waarde toe: werkers, vaardighede en masjiene verander hout in 'n nuttige tafel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "RAW_MANUFACTURED_MIXED",
+        "c": "RAW_MANUFACTURED_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T2-01-04-Q2",
+      "objective": "SSG-G6-T2-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Countries that export only raw materials usually earn less than countries that export manufactured goods.",
+        "hint": "Which is worth more: cocoa beans or chocolate?",
+        "why": "True: manufactured goods sell for more, so the country that makes them earns more."
+      },
+      "af": {
+        "prompt": "Lande wat net grondstowwe uitvoer, verdien gewoonlik minder as lande wat vervaardigde goedere uitvoer.",
+        "hint": "Wat is meer werd: kakaobone of sjokolade?",
+        "why": "Waar: vervaardigde goedere verkoop vir meer, dus verdien die land wat hulle maak meer."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G6-T2-01-04-Q3",
+      "objective": "SSG-G6-T2-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "1 kg of raw cotton sells for R30. Ten T-shirts made from it sell for R1 500. How much value did manufacturing add?",
+        "options": {
+          "a": "R1 470",
+          "b": "R1 530",
+          "c": "R30",
+          "d": "R150"
+        },
+        "hint": "Subtract the raw material's price.",
+        "why": "R1 500 − R30 = R1 470 of value was added by making the T-shirts (before costs are paid)."
+      },
+      "af": {
+        "prompt": "1 kg rou katoen verkoop vir R30. Tien T-hemde wat daarvan gemaak is, verkoop vir R1 500. Hoeveel waarde het vervaardiging bygevoeg?",
+        "options": {
+          "a": "R1 470",
+          "b": "R1 530",
+          "c": "R30",
+          "d": "R150"
+        },
+        "hint": "Trek die grondstof se prys af.",
+        "why": "R1 500 − R30 = R1 470 waarde is bygevoeg deur die T-hemde te maak (voordat koste betaal is)."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G6-T2-01-05-Q1",
+      "objective": "SSG-G6-T2-01-05",
+      "format": "order",
+      "en": {
+        "prompt": "Put the journey from cocoa to chocolate in order.",
+        "options": {
+          "a": "Shops sell the chocolate",
+          "b": "Farmers grow and pick cocoa pods",
+          "c": "The beans are dried and sold",
+          "d": "A factory roasts the beans and makes chocolate"
+        },
+        "hint": "From the farm to the shop.",
+        "why": "Cocoa is grown, dried and sold, then made into chocolate in factories and sold in shops."
+      },
+      "af": {
+        "prompt": "Rangskik die reis van kakao tot sjokolade in volgorde.",
+        "options": {
+          "a": "Winkels verkoop die sjokolade",
+          "b": "Boere kweek en pluk kakaopeule",
+          "c": "Die bone word gedroog en verkoop",
+          "d": "'n Fabriek rooster die bone en maak sjokolade"
+        },
+        "hint": "Van die plaas tot by die winkel.",
+        "why": "Kakao word gekweek, gedroog en verkoop, dan in fabrieke in sjokolade verander en in winkels verkoop."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSG-G6-T2-01-05-Q2",
+      "objective": "SSG-G6-T2-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where is most of the world's cocoa grown?",
+        "options": {
+          "a": "in West Africa, for example Côte d'Ivoire and Ghana",
+          "b": "in Antarctica",
+          "c": "in the Sahara",
+          "d": "in Russia"
+        },
+        "hint": "Cocoa trees need hot, wet weather.",
+        "why": "Cocoa grows in hot, wet places near the equator. Most comes from West Africa."
+      },
+      "af": {
+        "prompt": "Waar word die meeste van die wêreld se kakao gekweek?",
+        "options": {
+          "a": "in Wes-Afrika, byvoorbeeld Ivoorkus en Ghana",
+          "b": "in Antarktika",
+          "c": "in die Sahara",
+          "d": "in Rusland"
+        },
+        "hint": "Kakaobome het warm, nat weer nodig.",
+        "why": "Kakao groei op warm, nat plekke naby die ewenaar. Die meeste kom van Wes-Afrika."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BIOME_MIXED",
+        "c": "BIOME_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T2-01-05-Q3",
+      "objective": "SSG-G6-T2-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "Cocoa farmers usually get only a small part of the price of a chocolate bar.",
+        "hint": "Who adds the most value?",
+        "why": "True: most of the money goes to the companies that make, pack, advertise and sell the chocolate."
+      },
+      "af": {
+        "prompt": "Kakaoboere kry gewoonlik net 'n klein deel van die prys van 'n sjokoladestafie.",
+        "hint": "Wie voeg die meeste waarde toe?",
+        "why": "Waar: die meeste van die geld gaan na die maatskappye wat die sjokolade maak, verpak, adverteer en verkoop."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G6-T2-01-06-Q1",
+      "objective": "SSG-G6-T2-01-06",
+      "format": "order",
+      "en": {
+        "prompt": "Put the journey from gold to jewellery in order.",
+        "options": {
+          "a": "A shop sells the ring",
+          "b": "Gold ore is mined",
+          "c": "The gold is separated from the rock and purified",
+          "d": "A jeweller makes a ring"
+        },
+        "hint": "Start underground.",
+        "why": "Gold is mined, purified, made into jewellery and then sold."
+      },
+      "af": {
+        "prompt": "Rangskik die reis van goud tot juweliersware in volgorde.",
+        "options": {
+          "a": "'n Winkel verkoop die ring",
+          "b": "Gouderts word ontgin",
+          "c": "Die goud word van die rots geskei en gesuiwer",
+          "d": "'n Juwelier maak 'n ring"
+        },
+        "hint": "Begin ondergronds.",
+        "why": "Goud word ontgin, gesuiwer, in juweliersware verander en dan verkoop."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSG-G6-T2-01-06-Q2",
+      "objective": "SSG-G6-T2-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "At which step does gold become worth the most?",
+        "options": {
+          "a": "when it is made into jewellery and sold",
+          "b": "when the rock is first dug out",
+          "c": "before it is found",
+          "d": "when it is still mixed with rock"
+        },
+        "hint": "Each step adds value.",
+        "why": "Every step adds value, so the finished jewellery is worth the most."
+      },
+      "af": {
+        "prompt": "By watter stap word goud die meeste werd?",
+        "options": {
+          "a": "wanneer dit in juweliersware verander en verkoop word",
+          "b": "wanneer die rots eerste uitgegrawe word",
+          "c": "voordat dit gevind word",
+          "d": "wanneer dit nog met rots gemeng is"
+        },
+        "hint": "Elke stap voeg waarde toe.",
+        "why": "Elke stap voeg waarde toe, dus is die klaar juweliersware die meeste werd."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "RAW_MANUFACTURED_MIXED",
+        "d": "RAW_MANUFACTURED_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T2-01-06-Q3",
+      "objective": "SSG-G6-T2-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Much of South Africa's gold has been exported and made into jewellery in other countries.",
+        "hint": "Where is the most value added?",
+        "why": "True: South Africa exports gold, and much of the jewellery is made elsewhere, where more value is added."
+      },
+      "af": {
+        "prompt": "Baie van Suid-Afrika se goud is uitgevoer en in ander lande in juweliersware verander.",
+        "hint": "Waar word die meeste waarde toegevoeg?",
+        "why": "Waar: Suid-Afrika voer goud uit, en baie van die juweliersware word elders gemaak, waar meer waarde toegevoeg word."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G6-T2-01-07-Q1",
+      "objective": "SSG-G6-T2-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is an example of UNFAIR trade?",
+        "options": {
+          "a": "Workers are paid too little to buy food for their families",
+          "b": "A farmer is paid a fair price for her crop",
+          "c": "Workers have safe working conditions",
+          "d": "Children go to school instead of working"
+        },
+        "hint": "Unfair trade harms the workers.",
+        "why": "Paying workers too little to live on is exploitation, which is unfair trade."
+      },
+      "af": {
+        "prompt": "Watter een is 'n voorbeeld van ONREGVERDIGE handel?",
+        "options": {
+          "a": "Werkers word te min betaal om voedsel vir hul gesinne te koop",
+          "b": "'n Boer word 'n regverdige prys vir haar oes betaal",
+          "c": "Werkers het veilige werksomstandighede",
+          "d": "Kinders gaan skool toe in plaas daarvan om te werk"
+        },
+        "hint": "Onregverdige handel benadeel die werkers.",
+        "why": "Om werkers te min te betaal om van te lewe, is uitbuiting, wat onregverdige handel is."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G6-T2-01-07-Q2",
+      "objective": "SSG-G6-T2-01-07",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the human costs of unfair trade.",
+        "options": {
+          "a": "very low pay",
+          "b": "children working instead of going to school",
+          "c": "dangerous working conditions",
+          "d": "fair prices for farmers"
+        },
+        "hint": "Which one is good for people?",
+        "why": "Low pay, child labour and danger are the human costs of unfair trade."
+      },
+      "af": {
+        "prompt": "Kies AL die menslike koste van onregverdige handel.",
+        "options": {
+          "a": "baie lae betaling",
+          "b": "kinders wat werk in plaas daarvan om skool toe te gaan",
+          "c": "gevaarlike werksomstandighede",
+          "d": "regverdige pryse vir boere"
+        },
+        "hint": "Watter een is goed vir mense?",
+        "why": "Lae betaling, kinderarbeid en gevaar is die menslike koste van onregverdige handel."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G6-T2-01-07-Q3",
+      "objective": "SSG-G6-T2-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "Exploitation means treating workers unfairly to make more profit.",
+        "hint": "Who benefits from exploitation?",
+        "why": "True: exploitation is using people unfairly, for example by paying very little for hard work."
+      },
+      "af": {
+        "prompt": "Uitbuiting beteken om werkers onregverdig te behandel om meer wins te maak.",
+        "hint": "Wie trek voordeel uit uitbuiting?",
+        "why": "Waar: uitbuiting is om mense onregverdig te gebruik, byvoorbeeld deur baie min vir harde werk te betaal."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G6-T2-01-08-Q1",
+      "objective": "SSG-G6-T2-01-08",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the things a fair trade project promises.",
+        "options": {
+          "a": "a fair price for farmers",
+          "b": "no child labour",
+          "c": "safe working conditions",
+          "d": "the lowest price no matter what"
+        },
+        "hint": "Fair trade is about people.",
+        "why": "Fair trade means fair prices, no child labour and safe work, not the lowest price at any cost."
+      },
+      "af": {
+        "prompt": "Kies AL die dinge wat 'n regverdige-handel-projek belowe.",
+        "options": {
+          "a": "'n regverdige prys vir boere",
+          "b": "geen kinderarbeid nie",
+          "c": "veilige werksomstandighede",
+          "d": "die laagste prys wat ook al"
+        },
+        "hint": "Regverdige handel gaan oor mense.",
+        "why": "Regverdige handel beteken regverdige pryse, geen kinderarbeid nie en veilige werk, nie die laagste prys teen enige koste nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G6-T2-01-08-Q2",
+      "objective": "SSG-G6-T2-01-08",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why might a family choose to buy fair trade tea even if it costs a little more?",
+        "options": {
+          "a": "More of the money reaches the farmers and workers",
+          "b": "Fair trade tea is an import tax",
+          "c": "It is a raw material that never runs out"
+        },
+        "hint": "Who gets the money?",
+        "why": "Buying fair trade means the growers are paid fairly and work in better conditions."
+      },
+      "af": {
+        "prompt": "Waarom sal 'n gesin dalk regverdige-handel-tee kies, al kos dit 'n bietjie meer?",
+        "options": {
+          "a": "Meer van die geld bereik die boere en werkers",
+          "b": "Regverdige-handel-tee is 'n invoerbelasting",
+          "c": "Dit is 'n grondstof wat nooit opraak nie"
+        },
+        "hint": "Wie kry die geld?",
+        "why": "Om regverdige handel te koop beteken die kwekers word regverdig betaal en werk in beter omstandighede."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "EXPORT_IMPORT_MIXED",
+        "c": "RAW_MANUFACTURED_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T2-01-08-Q3",
+      "objective": "SSG-G6-T2-01-08",
+      "format": "true_false",
+      "en": {
+        "prompt": "Some fair trade projects use extra money to build schools or clinics for the farming community.",
+        "hint": "Fair trade can pay a bonus to the community.",
+        "why": "True: many fair trade projects pay an extra amount that the community uses for things like schools and clinics."
+      },
+      "af": {
+        "prompt": "Sommige regverdige-handel-projekte gebruik ekstra geld om skole of klinieke vir die boeregemeenskap te bou.",
+        "hint": "Regverdige handel kan 'n bonus aan die gemeenskap betaal.",
+        "why": "Waar: baie regverdige-handel-projekte betaal 'n ekstra bedrag wat die gemeenskap vir dinge soos skole en klinieke gebruik."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G6-T3-01-02-Q1",
+      "objective": "SSG-G6-T3-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where on Earth are the hottest climates?",
+        "options": {
+          "a": "near the equator",
+          "b": "near the poles",
+          "c": "on the highest mountains",
+          "d": "in Antarctica"
+        },
+        "hint": "The sun shines most directly there.",
+        "why": "Places near the equator get the most direct sunlight, so they are hottest. The poles are coldest."
+      },
+      "af": {
+        "prompt": "Waar op aarde is die warmste klimate?",
+        "options": {
+          "a": "naby die ewenaar",
+          "b": "naby die pole",
+          "c": "op die hoogste berge",
+          "d": "in Antarktika"
+        },
+        "hint": "Die son skyn die meeste direk daar.",
+        "why": "Plekke naby die ewenaar kry die mees direkte sonlig, dus is hulle die warmste. Die pole is die koudste."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSG-G6-T3-01-02-Q2",
+      "objective": "SSG-G6-T3-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "On a January temperature map, the southern hemisphere is warm. Why?",
+        "options": {
+          "a": "January is summer in the southern hemisphere",
+          "b": "January is winter everywhere",
+          "c": "The equator moves south",
+          "d": "It always rains in January"
+        },
+        "hint": "In South Africa, January is hot.",
+        "why": "Seasons are opposite: January is summer in the south and winter in the north."
+      },
+      "af": {
+        "prompt": "Op 'n Januarie-temperatuurkaart is die suidelike halfrond warm. Waarom?",
+        "options": {
+          "a": "Januarie is somer in die suidelike halfrond",
+          "b": "Januarie is oral winter",
+          "c": "Die ewenaar skuif suid",
+          "d": "Dit reën altyd in Januarie"
+        },
+        "hint": "In Suid-Afrika is Januarie warm.",
+        "why": "Seisoene is teenoorgesteld: Januarie is somer in die suide en winter in die noorde."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SEASON_HEMISPHERE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T3-01-02-Q3",
+      "objective": "SSG-G6-T3-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "In July it is summer in Europe and winter in South Africa.",
+        "hint": "Europe is in the northern hemisphere.",
+        "why": "True: in July the northern hemisphere has summer and the southern hemisphere has winter."
+      },
+      "af": {
+        "prompt": "In Julie is dit somer in Europa en winter in Suid-Afrika.",
+        "hint": "Europa is in die noordelike halfrond.",
+        "why": "Waar: in Julie het die noordelike halfrond somer en die suidelike halfrond winter."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "SEASON_HEMISPHERE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T3-01-03-Q1",
+      "objective": "SSG-G6-T3-01-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the very wet areas of the world.",
+        "options": {
+          "a": "the Amazon Basin",
+          "b": "the Congo Basin",
+          "c": "parts of South-East Asia",
+          "d": "the Sahara"
+        },
+        "hint": "Which one is a desert?",
+        "why": "The Amazon, the Congo and South-East Asia get very high rainfall. The Sahara is very dry."
+      },
+      "af": {
+        "prompt": "Kies AL die baie nat gebiede van die wêreld.",
+        "options": {
+          "a": "die Amasone-kom",
+          "b": "die Kongo-kom",
+          "c": "dele van Suidoos-Asië",
+          "d": "die Sahara"
+        },
+        "hint": "Watter een is 'n woestyn?",
+        "why": "Die Amasone, die Kongo en Suidoos-Asië kry baie hoë reënval. Die Sahara is baie droog."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G6-T3-01-03-Q2",
+      "objective": "SSG-G6-T3-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "On an annual rainfall map, dark blue shows over 2 000 mm and yellow shows under 250 mm. A place is yellow. What is it most likely to be?",
+        "options": {
+          "a": "a desert",
+          "b": "a rainforest",
+          "c": "a lake",
+          "d": "a swamp"
+        },
+        "hint": "Under 250 mm a year is very dry.",
+        "why": "Places with less than about 250 mm of rain a year are deserts."
+      },
+      "af": {
+        "prompt": "Op 'n jaarlikse reënvalkaart wys donkerblou meer as 2 000 mm en geel minder as 250 mm. 'n Plek is geel. Wat is dit heel waarskynlik?",
+        "options": {
+          "a": "'n woestyn",
+          "b": "'n reënwoud",
+          "c": "'n meer",
+          "d": "'n moeras"
+        },
+        "hint": "Minder as 250 mm per jaar is baie droog.",
+        "why": "Plekke met minder as omtrent 250 mm reën per jaar is woestyne."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BIOME_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T3-01-03-Q3",
+      "objective": "SSG-G6-T3-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Most of the world's deserts are found about a quarter of the way from the equator to the poles, not at the equator itself.",
+        "hint": "The Sahara and the Kalahari are not on the equator.",
+        "why": "True: big hot deserts lie roughly 15° to 30° north and south of the equator."
+      },
+      "af": {
+        "prompt": "Die meeste van die wêreld se woestyne word omtrent 'n kwart van die pad van die ewenaar na die pole gevind, nie by die ewenaar self nie.",
+        "hint": "Die Sahara en die Kalahari is nie op die ewenaar nie.",
+        "why": "Waar: groot warm woestyne lê omtrent 15° tot 30° noord en suid van die ewenaar."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G6-T3-01-04-Q1",
+      "objective": "SSG-G6-T3-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where are tropical rainforests found?",
+        "options": {
+          "a": "near the equator",
+          "b": "near the poles",
+          "c": "in the middle of the Sahara",
+          "d": "only in Europe"
+        },
+        "hint": "'Tropical' places are near the equator.",
+        "why": "Tropical rainforests grow near the equator, for example in the Amazon and the Congo."
+      },
+      "af": {
+        "prompt": "Waar word tropiese reënwoude gevind?",
+        "options": {
+          "a": "naby die ewenaar",
+          "b": "naby die pole",
+          "c": "in die middel van die Sahara",
+          "d": "net in Europa"
+        },
+        "hint": "'Tropiese' plekke is naby die ewenaar.",
+        "why": "Tropiese reënwoude groei naby die ewenaar, byvoorbeeld in die Amasone en die Kongo."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BIOME_MIXED",
+        "c": "BIOME_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T3-01-04-Q2",
+      "objective": "SSG-G6-T3-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A climate graph shows about 27 °C every month and heavy rain all year. Which place does it match?",
+        "options": {
+          "a": "a tropical rainforest",
+          "b": "a hot desert",
+          "c": "a coniferous forest",
+          "d": "Antarctica"
+        },
+        "hint": "Hot and wet all year.",
+        "why": "Rainforests are hot and wet all year, with little change between months."
+      },
+      "af": {
+        "prompt": "'n Klimaatgrafiek wys omtrent 27 °C elke maand en swaar reën die hele jaar. By watter plek pas dit?",
+        "options": {
+          "a": "'n tropiese reënwoud",
+          "b": "'n warm woestyn",
+          "c": "'n naaldwoud",
+          "d": "Antarktika"
+        },
+        "hint": "Warm en nat die hele jaar.",
+        "why": "Reënwoude is die hele jaar warm en nat, met min verandering tussen maande."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BIOME_MIXED",
+        "c": "BIOME_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T3-01-04-Q3",
+      "objective": "SSG-G6-T3-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "In a tropical rainforest, it rains a lot in every month of the year.",
+        "hint": "There is no dry season.",
+        "why": "True: rainforests get heavy rain all year, often more than 2 000 mm."
+      },
+      "af": {
+        "prompt": "In 'n tropiese reënwoud reën dit baie in elke maand van die jaar.",
+        "hint": "Daar is geen droë seisoen nie.",
+        "why": "Waar: reënwoude kry die hele jaar swaar reën, dikwels meer as 2 000 mm."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G6-T3-01-05-Q1",
+      "objective": "SSG-G6-T3-01-05",
+      "format": "order",
+      "en": {
+        "prompt": "Put the layers of a rainforest in order from the top down.",
+        "options": {
+          "a": "forest floor",
+          "b": "emergent layer (the tallest trees)",
+          "c": "canopy",
+          "d": "understorey"
+        },
+        "hint": "The forest floor is at the bottom.",
+        "why": "From the top: the tallest trees, the thick canopy, the shady understorey, then the dark forest floor."
+      },
+      "af": {
+        "prompt": "Rangskik die lae van 'n reënwoud van bo na onder.",
+        "options": {
+          "a": "woudvloer",
+          "b": "uitsteeklaag (die hoogste bome)",
+          "c": "blaredak",
+          "d": "onderbos"
+        },
+        "hint": "Die woudvloer is onder.",
+        "why": "Van bo: die hoogste bome, die digte blaredak, die skaduryke onderbos, dan die donker woudvloer."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSG-G6-T3-01-05-Q2",
+      "objective": "SSG-G6-T3-01-05",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the reasons rainforests are cut down.",
+        "options": {
+          "a": "to sell timber",
+          "b": "to make farms and cattle ranches",
+          "c": "to build roads and mines",
+          "d": "to make more rain"
+        },
+        "hint": "Deforestation makes money for people.",
+        "why": "Rainforests are cleared for timber, farming, roads and mines."
+      },
+      "af": {
+        "prompt": "Kies AL die redes waarom reënwoude afgekap word.",
+        "options": {
+          "a": "om hout te verkoop",
+          "b": "om plase en beesplase te maak",
+          "c": "om paaie en myne te bou",
+          "d": "om meer reën te maak"
+        },
+        "hint": "Ontbossing maak geld vir mense.",
+        "why": "Reënwoude word skoongemaak vir hout, boerdery, paaie en myne."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G6-T3-01-05-Q3",
+      "objective": "SSG-G6-T3-01-05",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "What is a consequence of deforestation?",
+        "options": {
+          "a": "Animals lose their habitat and some may die out",
+          "b": "The rainforest moves to the poles",
+          "c": "Deserts become rainforests"
+        },
+        "hint": "Where do the animals live?",
+        "why": "When trees are cut, animals lose their homes, soil washes away and the climate is affected."
+      },
+      "af": {
+        "prompt": "Wat is 'n gevolg van ontbossing?",
+        "options": {
+          "a": "Diere verloor hul habitat en sommige kan uitsterf",
+          "b": "Die reënwoud skuif na die pole",
+          "c": "Woestyne word reënwoude"
+        },
+        "hint": "Waar woon die diere?",
+        "why": "As bome afgekap word, verloor diere hul tuistes, grond spoel weg en die klimaat word beïnvloed."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BIOME_MIXED",
+        "c": "BIOME_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T3-01-06-Q1",
+      "objective": "SSG-G6-T3-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A climate graph shows very hot days, almost no rain all year, and cold nights. Which place does it match?",
+        "options": {
+          "a": "a hot desert",
+          "b": "a tropical rainforest",
+          "c": "a coniferous forest",
+          "d": "a swamp"
+        },
+        "hint": "Very little rain.",
+        "why": "Hot deserts get very little rain, are very hot by day and can be cold at night."
+      },
+      "af": {
+        "prompt": "'n Klimaatgrafiek wys baie warm dae, byna geen reën die hele jaar nie, en koue nagte. By watter plek pas dit?",
+        "options": {
+          "a": "'n warm woestyn",
+          "b": "'n tropiese reënwoud",
+          "c": "'n naaldwoud",
+          "d": "'n moeras"
+        },
+        "hint": "Baie min reën.",
+        "why": "Warm woestyne kry baie min reën, is bedags baie warm en kan snags koud wees."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BIOME_MIXED",
+        "c": "BIOME_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T3-01-06-Q2",
+      "objective": "SSG-G6-T3-01-06",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why are deserts often cold at night?",
+        "options": {
+          "a": "There are few clouds to keep the day's heat in",
+          "b": "It snows every night",
+          "c": "The sun shines at night"
+        },
+        "hint": "Clouds act like a blanket.",
+        "why": "With clear skies, the heat escapes quickly after sunset, so nights get cold."
+      },
+      "af": {
+        "prompt": "Waarom is woestyne dikwels snags koud?",
+        "options": {
+          "a": "Daar is min wolke om die dag se hitte in te hou",
+          "b": "Dit sneeu elke nag",
+          "c": "Die son skyn snags"
+        },
+        "hint": "Wolke werk soos 'n kombers.",
+        "why": "Met 'n helder lug ontsnap die hitte vinnig ná sononder, dus word die nagte koud."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BIOME_MIXED",
+        "c": "SEASON_HEMISPHERE_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T3-01-06-Q3",
+      "objective": "SSG-G6-T3-01-06",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the hot deserts.",
+        "options": {
+          "a": "the Sahara",
+          "b": "the Namib",
+          "c": "the Arabian Desert",
+          "d": "the Amazon"
+        },
+        "hint": "Which one is a rainforest?",
+        "why": "The Sahara, Namib and Arabian deserts are hot deserts. The Amazon is a rainforest."
+      },
+      "af": {
+        "prompt": "Kies AL die warm woestyne.",
+        "options": {
+          "a": "die Sahara",
+          "b": "die Namib",
+          "c": "die Arabiese Woestyn",
+          "d": "die Amasone"
+        },
+        "hint": "Watter een is 'n reënwoud?",
+        "why": "Die Sahara-, Namib- en Arabiese woestyne is warm woestyne. Die Amasone is 'n reënwoud."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G6-T3-01-07-Q1",
+      "objective": "SSG-G6-T3-01-07",
+      "format": "match",
+      "en": {
+        "prompt": "Match each desert plant or animal to how it survives.",
+        "options": {
+          "a": "cactus",
+          "b": "camel",
+          "c": "fennec fox"
+        },
+        "targets": {
+          "1": "big ears let out heat",
+          "2": "stores water in its thick stem",
+          "3": "can go many days without drinking"
+        },
+        "hint": "Each one has an adaptation.",
+        "why": "A cactus stores water, a camel can go long without drinking, and a fennec fox's large ears help it cool down."
+      },
+      "af": {
+        "prompt": "Pas elke woestynplant of -dier by hoe dit oorleef.",
+        "options": {
+          "a": "kaktus",
+          "b": "kameel",
+          "c": "woestynjakkals"
+        },
+        "targets": {
+          "1": "groot ore laat hitte uit",
+          "2": "stoor water in sy dik stam",
+          "3": "kan baie dae sonder drink klaarkom"
+        },
+        "hint": "Elkeen het 'n aanpassing.",
+        "why": "'n Kaktus stoor water, 'n kameel kan lank sonder drink klaarkom, en 'n woestynjakkals se groot ore help hom om af te koel."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G6-T3-01-07-Q2",
+      "objective": "SSG-G6-T3-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is an oasis?",
+        "options": {
+          "a": "a place in a desert with water, where plants grow",
+          "b": "a sand storm",
+          "c": "a kind of camel",
+          "d": "a rainforest tree"
+        },
+        "hint": "Desert people often settle there.",
+        "why": "An oasis has water, often from under the ground, so people can grow crops and live there."
+      },
+      "af": {
+        "prompt": "Wat is 'n oase?",
+        "options": {
+          "a": "'n plek in 'n woestyn met water, waar plante groei",
+          "b": "'n sandstorm",
+          "c": "'n soort kameel",
+          "d": "'n reënwoudboom"
+        },
+        "hint": "Woestynmense vestig hulle dikwels daar.",
+        "why": "'n Oase het water, dikwels van onder die grond, sodat mense gewasse kan verbou en daar kan woon."
+      },
+      "answer": "a",
+      "mixUps": {
+        "d": "BIOME_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T3-01-07-Q3",
+      "objective": "SSG-G6-T3-01-07",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do some desert people, like the Tuareg, move from place to place?",
+        "options": {
+          "a": "To find water and grazing for their animals",
+          "b": "Because it rains everywhere",
+          "c": "To find snow"
+        },
+        "hint": "Water is scarce.",
+        "why": "Nomads move with their herds to find water and grazing in a dry land."
+      },
+      "af": {
+        "prompt": "Waarom trek sommige woestynmense, soos die Toeareg, van plek tot plek?",
+        "options": {
+          "a": "Om water en weiding vir hul diere te kry",
+          "b": "Omdat dit oral reën",
+          "c": "Om sneeu te kry"
+        },
+        "hint": "Water is skaars.",
+        "why": "Nomades trek met hul troppe om water en weiding in 'n droë land te kry."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BIOME_MIXED",
+        "c": "BIOME_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T3-01-08-Q1",
+      "objective": "SSG-G6-T3-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where are the large coniferous forests of the world?",
+        "options": {
+          "a": "in the far north, for example Canada, Russia and Scandinavia",
+          "b": "on the equator",
+          "c": "in the Sahara",
+          "d": "in Antarctica"
+        },
+        "hint": "They grow where winters are long and cold.",
+        "why": "Coniferous forests cover large areas of the cold north: Canada, Russia and Scandinavia."
+      },
+      "af": {
+        "prompt": "Waar is die groot naaldwoude van die wêreld?",
+        "options": {
+          "a": "in die verre noorde, byvoorbeeld Kanada, Rusland en Skandinawië",
+          "b": "op die ewenaar",
+          "c": "in die Sahara",
+          "d": "in Antarktika"
+        },
+        "hint": "Hulle groei waar winters lank en koud is.",
+        "why": "Naaldwoude bedek groot gebiede van die koue noorde: Kanada, Rusland en Skandinawië."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BIOME_MIXED",
+        "c": "BIOME_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T3-01-08-Q2",
+      "objective": "SSG-G6-T3-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A climate graph shows long winters far below 0 °C and short, mild summers. Which place does it match?",
+        "options": {
+          "a": "a coniferous forest",
+          "b": "a tropical rainforest",
+          "c": "a hot desert",
+          "d": "Durban"
+        },
+        "hint": "Very cold winters.",
+        "why": "Coniferous forests have long, freezing winters and short summers."
+      },
+      "af": {
+        "prompt": "'n Klimaatgrafiek wys lang winters ver onder 0 °C en kort, matige somers. By watter plek pas dit?",
+        "options": {
+          "a": "'n naaldwoud",
+          "b": "'n tropiese reënwoud",
+          "c": "'n warm woestyn",
+          "d": "Durban"
+        },
+        "hint": "Baie koue winters.",
+        "why": "Naaldwoude het lang, ysige winters en kort somers."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BIOME_MIXED",
+        "c": "BIOME_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T3-01-08-Q3",
+      "objective": "SSG-G6-T3-01-08",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why are many conifer trees shaped like a cone, with needles instead of wide leaves?",
+        "options": {
+          "a": "Snow slides off easily and the needles lose little water",
+          "b": "To catch more rain in the desert",
+          "c": "Because it is hot all year"
+        },
+        "hint": "Think of heavy snow on branches.",
+        "why": "The cone shape lets snow slide off, and thin waxy needles help the tree survive the cold."
+      },
+      "af": {
+        "prompt": "Waarom is baie naaldbome soos 'n keël gevorm, met naalde in plaas van breë blare?",
+        "options": {
+          "a": "Sneeu gly maklik af en die naalde verloor min water",
+          "b": "Om meer reën in die woestyn te vang",
+          "c": "Omdat dit die hele jaar warm is"
+        },
+        "hint": "Dink aan swaar sneeu op takke.",
+        "why": "Die keëlvorm laat sneeu afgly, en dun wasagtige naalde help die boom om die koue te oorleef."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BIOME_MIXED",
+        "c": "BIOME_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T3-01-08-Q4",
+      "objective": "SSG-G6-T3-01-08",
+      "format": "true_false",
+      "en": {
+        "prompt": "Logging for timber and paper is an important human activity in coniferous forests.",
+        "hint": "Much of the world's paper comes from conifers.",
+        "why": "True: conifer wood is used for building timber and paper."
+      },
+      "af": {
+        "prompt": "Houtkappery vir hout en papier is 'n belangrike menslike aktiwiteit in naaldwoude.",
+        "hint": "Baie van die wêreld se papier kom van naaldbome.",
+        "why": "Waar: naaldbomehout word vir bouhout en papier gebruik."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G6-T4-01-02-Q1",
+      "objective": "SSG-G6-T4-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the natural features that attract settlements.",
+        "options": {
+          "a": "a reliable supply of fresh water",
+          "b": "flat, fertile land",
+          "c": "a mild climate",
+          "d": "steep, icy mountains"
+        },
+        "hint": "Where is life easier?",
+        "why": "Water, fertile flat land and a pleasant climate attract people. Steep, icy mountains do not."
+      },
+      "af": {
+        "prompt": "Kies AL die natuurlike kenmerke wat nedersettings aantrek.",
+        "options": {
+          "a": "'n betroubare varswatervoorraad",
+          "b": "plat, vrugbare grond",
+          "c": "'n matige klimaat",
+          "d": "steil, ysige berge"
+        },
+        "hint": "Waar is die lewe makliker?",
+        "why": "Water, vrugbare plat grond en 'n aangename klimaat trek mense aan. Steil, ysige berge doen dit nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G6-T4-01-02-Q2",
+      "objective": "SSG-G6-T4-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why do few people live in the Namib Desert?",
+        "options": {
+          "a": "There is very little water",
+          "b": "It is too crowded",
+          "c": "It rains all the time",
+          "d": "It is too cold"
+        },
+        "hint": "Deserts are dry.",
+        "why": "Without water, it is hard to grow food and live, so few people settle in deserts."
+      },
+      "af": {
+        "prompt": "Waarom woon min mense in die Namibwoestyn?",
+        "options": {
+          "a": "Daar is baie min water",
+          "b": "Dit is te vol",
+          "c": "Dit reën die hele tyd",
+          "d": "Dit is te koud"
+        },
+        "hint": "Woestyne is droog.",
+        "why": "Sonder water is dit moeilik om voedsel te kweek en te lewe, dus vestig min mense hulle in woestyne."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DENSITY_TOTAL_MIXED",
+        "c": "BIOME_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T4-01-02-Q3",
+      "objective": "SSG-G6-T4-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Many settlements started next to rivers.",
+        "hint": "Rivers give water.",
+        "why": "True: rivers give water for drinking, farming and transport."
+      },
+      "af": {
+        "prompt": "Baie nedersettings het langs riviere begin.",
+        "hint": "Riviere gee water.",
+        "why": "Waar: riviere gee water vir drink, boerdery en vervoer."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G6-T4-01-03-Q1",
+      "objective": "SSG-G6-T4-01-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each town to the human activity that made it grow.",
+        "options": {
+          "a": "Johannesburg",
+          "b": "Kimberley",
+          "c": "Durban"
+        },
+        "targets": {
+          "1": "a harbour for trade",
+          "2": "gold mining",
+          "3": "diamond mining"
+        },
+        "hint": "Think of what each place is known for.",
+        "why": "Johannesburg grew from gold, Kimberley from diamonds and Durban from its harbour."
+      },
+      "af": {
+        "prompt": "Pas elke dorp by die menslike aktiwiteit wat dit laat groei het.",
+        "options": {
+          "a": "Johannesburg",
+          "b": "Kimberley",
+          "c": "Durban"
+        },
+        "targets": {
+          "1": "'n hawe vir handel",
+          "2": "goudmynbou",
+          "3": "diamantmynbou"
+        },
+        "hint": "Dink aan waarvoor elke plek bekend is.",
+        "why": "Johannesburg het uit goud gegroei, Kimberley uit diamante en Durban uit sy hawe."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G6-T4-01-03-Q2",
+      "objective": "SSG-G6-T4-01-03",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "How did apartheid laws affect where people lived in South Africa?",
+        "options": {
+          "a": "Laws forced people to live in separate areas by race",
+          "b": "Everyone could live wherever they liked",
+          "c": "Laws only decided which crops farmers grew"
+        },
+        "hint": "Think of the Group Areas Act.",
+        "why": "Apartheid laws, like the Group Areas Act, forced people to live in separate areas by race. Today the law lets people live anywhere."
+      },
+      "af": {
+        "prompt": "Hoe het apartheidswette beïnvloed waar mense in Suid-Afrika gewoon het?",
+        "options": {
+          "a": "Wette het mense gedwing om volgens ras in aparte gebiede te woon",
+          "b": "Almal kon woon waar hulle wou",
+          "c": "Wette het net besluit watter gewasse boere verbou"
+        },
+        "hint": "Dink aan die Groepsgebiedewet.",
+        "why": "Apartheidswette, soos die Groepsgebiedewet, het mense gedwing om volgens ras in aparte gebiede te woon. Vandag laat die wet mense toe om enige plek te woon."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "RURAL_URBAN_MIXED",
+        "c": "RURAL_URBAN_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T4-01-03-Q3",
+      "objective": "SSG-G6-T4-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Fishing villages grew up along the coast.",
+        "hint": "Where are the fish?",
+        "why": "True: people settled where they could fish, so fishing villages are on the coast."
+      },
+      "af": {
+        "prompt": "Vissersdorpies het langs die kus ontstaan.",
+        "hint": "Waar is die visse?",
+        "why": "Waar: mense het hulle gevestig waar hulle kon visvang, dus is vissersdorpies aan die kus."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G6-T4-01-04-Q1",
+      "objective": "SSG-G6-T4-01-04",
+      "format": "match",
+      "en": {
+        "prompt": "Match each settlement word to its meaning.",
+        "options": {
+          "a": "rural",
+          "b": "urban",
+          "c": "urbanisation"
+        },
+        "targets": {
+          "1": "more people moving to towns and cities",
+          "2": "countryside, farms and villages",
+          "3": "towns and cities"
+        },
+        "hint": "'Urban' is about towns.",
+        "why": "Rural means countryside; urban means towns and cities; urbanisation is the move to towns and cities."
+      },
+      "af": {
+        "prompt": "Pas elke nedersettingswoord by sy betekenis.",
+        "options": {
+          "a": "landelik",
+          "b": "stedelik",
+          "c": "verstedeliking"
+        },
+        "targets": {
+          "1": "meer mense wat na dorpe en stede trek",
+          "2": "platteland, plase en boeredorpies",
+          "3": "dorpe en stede"
+        },
+        "hint": "'Stedelik' gaan oor stede.",
+        "why": "Landelik beteken platteland; stedelik beteken dorpe en stede; verstedeliking is die trek na dorpe en stede."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSG-G6-T4-01-04-Q2",
+      "objective": "SSG-G6-T4-01-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the reasons people move from rural areas to cities.",
+        "options": {
+          "a": "to find jobs",
+          "b": "to be closer to schools and hospitals",
+          "c": "droughts that make farming hard",
+          "d": "cities have more open land"
+        },
+        "hint": "Which one is not true of cities?",
+        "why": "Jobs, services and hard times on farms push and pull people to cities. Cities have less open land."
+      },
+      "af": {
+        "prompt": "Kies AL die redes waarom mense van landelike gebiede na stede trek.",
+        "options": {
+          "a": "om werk te kry",
+          "b": "om nader aan skole en hospitale te wees",
+          "c": "droogtes wat boerdery moeilik maak",
+          "d": "stede het meer oop grond"
+        },
+        "hint": "Watter een is nie waar van stede nie?",
+        "why": "Werk, dienste en moeilike tye op plase stoot en trek mense na stede. Stede het minder oop grond."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G6-T4-01-04-Q3",
+      "objective": "SSG-G6-T4-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Thandi's family moves from a farm to Johannesburg to find work. This is an example of...",
+        "options": {
+          "a": "urbanisation",
+          "b": "deforestation",
+          "c": "fair trade",
+          "d": "exporting"
+        },
+        "hint": "Moving to a city.",
+        "why": "Moving from a rural area to a city is urbanisation."
+      },
+      "af": {
+        "prompt": "Thandi se gesin trek van 'n plaas na Johannesburg om werk te kry. Dit is 'n voorbeeld van...",
+        "options": {
+          "a": "verstedeliking",
+          "b": "ontbossing",
+          "c": "regverdige handel",
+          "d": "uitvoer"
+        },
+        "hint": "Trek na 'n stad.",
+        "why": "Om van 'n landelike gebied na 'n stad te trek, is verstedeliking."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "RURAL_URBAN_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T4-01-05-Q1",
+      "objective": "SSG-G6-T4-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is population density?",
+        "options": {
+          "a": "the number of people per square kilometre",
+          "b": "the total number of people in a country",
+          "c": "how tall people are",
+          "d": "how many cities there are"
+        },
+        "hint": "Density is about how crowded a place is.",
+        "why": "Population density tells you how many people live on each square kilometre."
+      },
+      "af": {
+        "prompt": "Wat is bevolkingsdigtheid?",
+        "options": {
+          "a": "die aantal mense per vierkante kilometer",
+          "b": "die totale aantal mense in 'n land",
+          "c": "hoe lank mense is",
+          "d": "hoeveel stede daar is"
+        },
+        "hint": "Digtheid gaan oor hoe vol 'n plek is.",
+        "why": "Bevolkingsdigtheid sê hoeveel mense op elke vierkante kilometer woon."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DENSITY_TOTAL_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T4-01-05-Q2",
+      "objective": "SSG-G6-T4-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A town of 2 000 people covers 10 square kilometres. What is its population density?",
+        "options": {
+          "a": "200 people per km²",
+          "b": "2 000 people per km²",
+          "c": "20 000 people per km²",
+          "d": "10 people per km²"
+        },
+        "hint": "2 000 ÷ 10",
+        "why": "Density = people ÷ area = 2 000 ÷ 10 = 200 people per km²."
+      },
+      "af": {
+        "prompt": "'n Dorp van 2 000 mense beslaan 10 vierkante kilometer. Wat is sy bevolkingsdigtheid?",
+        "options": {
+          "a": "200 mense per km²",
+          "b": "2 000 mense per km²",
+          "c": "20 000 mense per km²",
+          "d": "10 mense per km²"
+        },
+        "hint": "2 000 ÷ 10",
+        "why": "Digtheid = mense ÷ oppervlakte = 2 000 ÷ 10 = 200 mense per km²."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DENSITY_TOTAL_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T4-01-05-Q3",
+      "objective": "SSG-G6-T4-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "On a population distribution map, many dots close together show an area where many people live.",
+        "hint": "Each dot stands for a number of people.",
+        "why": "True: crowded dots show a densely populated area."
+      },
+      "af": {
+        "prompt": "Op 'n bevolkingsverspreidingskaart wys baie kolletjies naby mekaar 'n gebied waar baie mense woon.",
+        "hint": "Elke kolletjie staan vir 'n aantal mense.",
+        "why": "Waar: digte kolletjies wys 'n digbevolkte gebied."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G6-T4-01-06-Q1",
+      "objective": "SSG-G6-T4-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A bar graph shows that Gauteng has the tallest bar for population. What does this mean?",
+        "options": {
+          "a": "More people live in Gauteng than in any other province",
+          "b": "Gauteng is the biggest province in area",
+          "c": "Gauteng has the fewest people",
+          "d": "Gauteng has the most farms"
+        },
+        "hint": "The bar shows the number of people.",
+        "why": "The tallest bar means the largest population. Gauteng is actually the smallest province in area."
+      },
+      "af": {
+        "prompt": "'n Staafgrafiek wys dat Gauteng die hoogste staaf vir bevolking het. Wat beteken dit?",
+        "options": {
+          "a": "Meer mense woon in Gauteng as in enige ander provinsie",
+          "b": "Gauteng is die grootste provinsie in oppervlakte",
+          "c": "Gauteng het die minste mense",
+          "d": "Gauteng het die meeste plase"
+        },
+        "hint": "Die staaf wys die aantal mense.",
+        "why": "Die hoogste staaf beteken die grootste bevolking. Gauteng is eintlik die kleinste provinsie in oppervlakte."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DENSITY_TOTAL_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T4-01-06-Q2",
+      "objective": "SSG-G6-T4-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which province has the lowest population density, because it is very large and has few people?",
+        "options": {
+          "a": "Northern Cape",
+          "b": "Gauteng",
+          "c": "KwaZulu-Natal",
+          "d": "Western Cape"
+        },
+        "hint": "It is the biggest province and very dry.",
+        "why": "The Northern Cape is the largest, driest province with few people, so its density is lowest."
+      },
+      "af": {
+        "prompt": "Watter provinsie het die laagste bevolkingsdigtheid, omdat dit baie groot is en min mense het?",
+        "options": {
+          "a": "Noord-Kaap",
+          "b": "Gauteng",
+          "c": "KwaZulu-Natal",
+          "d": "Wes-Kaap"
+        },
+        "hint": "Dit is die grootste provinsie en baie droog.",
+        "why": "Die Noord-Kaap is die grootste, droogste provinsie met min mense, dus is sy digtheid die laagste."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DENSITY_TOTAL_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T4-01-06-Q3",
+      "objective": "SSG-G6-T4-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Gauteng has the highest population density of all the provinces.",
+        "hint": "Many people in a small area.",
+        "why": "True: Gauteng has the most people on the least land, so it is the most densely populated."
+      },
+      "af": {
+        "prompt": "Gauteng het die hoogste bevolkingsdigtheid van al die provinsies.",
+        "hint": "Baie mense in 'n klein gebied.",
+        "why": "Waar: Gauteng het die meeste mense op die minste grond, dus is dit die digste bevolk."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSG-G6-T4-01-07-Q1",
+      "objective": "SSG-G6-T4-01-07",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the areas of the world where very few people live.",
+        "options": {
+          "a": "Antarctica",
+          "b": "the Sahara",
+          "c": "the far north of Canada",
+          "d": "the east coast of China"
+        },
+        "hint": "Very cold or very dry places.",
+        "why": "Very cold and very dry places have few people. The east coast of China is crowded."
+      },
+      "af": {
+        "prompt": "Kies AL die gebiede van die wêreld waar baie min mense woon.",
+        "options": {
+          "a": "Antarktika",
+          "b": "die Sahara",
+          "c": "die verre noorde van Kanada",
+          "d": "die ooskus van China"
+        },
+        "hint": "Baie koue of baie droë plekke.",
+        "why": "Baie koue en baie droë plekke het min mense. Die ooskus van China is vol mense."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSG-G6-T4-01-07-Q2",
+      "objective": "SSG-G6-T4-01-07",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Cairo, in Egypt, is one of Africa's biggest cities. Why did it grow where it is?",
+        "options": {
+          "a": "It is on the Nile, which gives water in a desert country",
+          "b": "It is in a rainforest",
+          "c": "It is in the far north of Canada"
+        },
+        "hint": "Egypt is mostly desert.",
+        "why": "Cairo grew on the Nile, where there is water and fertile land in the middle of a desert."
+      },
+      "af": {
+        "prompt": "Kaïro, in Egipte, is een van Afrika se grootste stede. Waarom het dit gegroei waar dit is?",
+        "options": {
+          "a": "Dit lê aan die Nyl, wat water gee in 'n woestynland",
+          "b": "Dit is in 'n reënwoud",
+          "c": "Dit is in die verre noorde van Kanada"
+        },
+        "hint": "Egipte is meestal woestyn.",
+        "why": "Kaïro het aan die Nyl gegroei, waar daar water en vrugbare grond in die middel van 'n woestyn is."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BIOME_MIXED",
+        "c": "BIOME_MIXED"
+      }
+    },
+    {
+      "id": "SSG-G6-T4-01-07-Q3",
+      "objective": "SSG-G6-T4-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is one of the biggest cities in the world by population?",
+        "options": {
+          "a": "Tokyo",
+          "b": "Kimberley",
+          "c": "Polokwane",
+          "d": "Windhoek"
+        },
+        "hint": "It is in Japan.",
+        "why": "Tokyo, with its surrounding area, is one of the world's largest cities."
+      },
+      "af": {
+        "prompt": "Watter een is een van die grootste stede in die wêreld volgens bevolking?",
+        "options": {
+          "a": "Tokio",
+          "b": "Kimberley",
+          "c": "Polokwane",
+          "d": "Windhoek"
+        },
+        "hint": "Dit is in Japan.",
+        "why": "Tokio, met sy omliggende gebied, is een van die wêreld se grootste stede."
+      },
+      "answer": "a"
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "SSG-G6-T1-01-01",
+      "why": "Orientation to Grade 6 Geography and revision of Grade 5 map skills: the teacher talks the class through it."
+    },
+    {
+      "objective": "SSG-G6-T2-01-01",
+      "why": "Introduction to the topic Trade: the teacher introduces it in class."
+    },
+    {
+      "objective": "SSG-G6-T3-01-01",
+      "why": "Introduction to the topic Climate and vegetation around the world, linked to Grade 5: done with the teacher (the difference between climate and weather is practised under SSG-G6-T3-01-02)."
+    },
+    {
+      "objective": "SSG-G6-T4-01-01",
+      "why": "Introduction to the topic Population: the teacher introduces it in class."
+    }
+  ]
+}

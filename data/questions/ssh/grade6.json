@@ -1,0 +1,2301 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "SSH",
+  "grade": 6,
+  "note": "Grade 6 Social Sciences (History), Terms 1-4: 3 or more questions per objective (Stage 29c). Written by Claude from the objectives' own words; Afrikaans uses the KABV Sosiale Wetenskappe terms. Draft, not teacher-reviewed.",
+  "mixUps": {
+    "DATE_ORDER_MIXED": {
+      "en": "Mixes up the order of events in time.",
+      "af": "Verwar die volgorde van gebeure in tyd."
+    },
+    "DISCOVERY_MIXED": {
+      "en": "Mixes up which scientist made which medical discovery.",
+      "af": "Verwar watter wetenskaplike watter mediese ontdekking gemaak het."
+    },
+    "EXPLORER_MIXED": {
+      "en": "Mixes up the explorers or what each one did.",
+      "af": "Verwar die ontdekkingsreisigers of wat elkeen gedoen het."
+    },
+    "GOV_ROLE_MIXED": {
+      "en": "Mixes up the roles of parliament, the courts and the Constitution.",
+      "af": "Verwar die rolle van die parlement, die howe en die Grondwet."
+    },
+    "INVENTION_ORIGIN_MIXED": {
+      "en": "Thinks inventions like gunpowder and the compass started in Europe.",
+      "af": "Dink uitvindings soos kruit en die kompas het in Europa begin."
+    },
+    "RIGHT_RESPONSIBILITY_MIXED": {
+      "en": "Mixes up a right (what you are entitled to) and a responsibility (what you must do).",
+      "af": "Verwar 'n reg (waarop jy geregtig is) en 'n verantwoordelikheid (wat jy moet doen)."
+    },
+    "STATIC_SOCIETY": {
+      "en": "Thinks African societies long ago were simple or unchanging.",
+      "af": "Dink Afrika-samelewings van lank gelede was eenvoudig of het nie verander nie."
+    },
+    "TRADE_GOODS_MIXED": {
+      "en": "Mixes up what Mapungubwe sent out (gold, ivory) and what it got (beads, cloth, porcelain).",
+      "af": "Verwar wat Mapungubwe uitgestuur het (goud, ivoor) en wat dit gekry het (krale, lap, porselein)."
+    }
+  },
+  "questions": [
+    {
+      "id": "SSH-G6-T1-01-02-Q1",
+      "objective": "SSH-G6-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Between 900 AD and 1300 AD, how did societies in the Limpopo Valley change?",
+        "options": {
+          "a": "They became bigger, more organised and more complex",
+          "b": "They stayed exactly the same",
+          "c": "Everyone left the valley",
+          "d": "They became smaller and simpler"
+        },
+        "hint": "This led to the kingdom of Mapungubwe.",
+        "why": "Over these centuries the societies grew bigger, more organised and more complex, leading to Mapungubwe."
+      },
+      "af": {
+        "prompt": "Tussen 900 nC en 1300 nC, hoe het samelewings in die Limpopo-vallei verander?",
+        "options": {
+          "a": "Hulle het groter, meer georganiseerd en meer kompleks geword",
+          "b": "Hulle het presies dieselfde gebly",
+          "c": "Almal het die vallei verlaat",
+          "d": "Hulle het kleiner en eenvoudiger geword"
+        },
+        "hint": "Dit het tot die koninkryk van Mapungubwe gelei.",
+        "why": "Oor hierdie eeue het die samelewings groter, meer georganiseerd en meer kompleks geword, wat tot Mapungubwe gelei het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "STATIC_SOCIETY",
+        "d": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G6-T1-01-02-Q2",
+      "objective": "SSH-G6-T1-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Trade helped the societies of the Limpopo Valley grow richer and more powerful.",
+        "hint": "They traded gold and ivory.",
+        "why": "True: trade brought wealth, which leaders used to gain power."
+      },
+      "af": {
+        "prompt": "Handel het die samelewings van die Limpopo-vallei gehelp om ryker en magtiger te word.",
+        "hint": "Hulle het goud en ivoor verhandel.",
+        "why": "Waar: handel het rykdom gebring, wat leiers gebruik het om mag te kry."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T1-01-02-Q3",
+      "objective": "SSH-G6-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does 'AD' (nC) mean in '900 AD'?",
+        "options": {
+          "a": "years counted after the year 1 on the common calendar",
+          "b": "years before the year 1",
+          "c": "900 years ago",
+          "d": "a kind of gold"
+        },
+        "hint": "It is a way of counting years.",
+        "why": "AD (nC, 'na Christus') counts years after the year 1. 900 AD was over 1 100 years ago."
+      },
+      "af": {
+        "prompt": "Wat beteken 'nC' in '900 nC'?",
+        "options": {
+          "a": "jare getel ná die jaar 1 op die algemene kalender",
+          "b": "jare voor die jaar 1",
+          "c": "900 jaar gelede",
+          "d": "'n soort goud"
+        },
+        "hint": "Dit is 'n manier om jare te tel.",
+        "why": "nC ('na Christus') tel jare ná die jaar 1. 900 nC was meer as 1 100 jaar gelede."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "DATE_ORDER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T1-01-03-Q1",
+      "objective": "SSH-G6-T1-01-03",
+      "format": "order",
+      "en": {
+        "prompt": "Put these settlements in the Limpopo Valley in order from the earliest to the latest.",
+        "options": {
+          "a": "Great Zimbabwe",
+          "b": "Schroda",
+          "c": "K2",
+          "d": "Mapungubwe"
+        },
+        "hint": "Mapungubwe came after K2.",
+        "why": "Schroda came first, then K2, then Mapungubwe. Great Zimbabwe later took over as the centre of trade."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie nedersettings in die Limpopo-vallei van die vroegste tot die laaste.",
+        "options": {
+          "a": "Groot Zimbabwe",
+          "b": "Schroda",
+          "c": "K2",
+          "d": "Mapungubwe"
+        },
+        "hint": "Mapungubwe het ná K2 gekom.",
+        "why": "Schroda was eerste, dan K2, dan Mapungubwe. Groot Zimbabwe het later as die handelsentrum oorgeneem."
+      },
+      "answer": ["b", "c", "d", "a"]
+    },
+    {
+      "id": "SSH-G6-T1-01-03-Q2",
+      "objective": "SSH-G6-T1-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "K2 was a large settlement close to Mapungubwe Hill before Mapungubwe became a kingdom.",
+        "hint": "K2 came before Mapungubwe.",
+        "why": "True: K2 was a big settlement nearby; its people later moved to Mapungubwe."
+      },
+      "af": {
+        "prompt": "K2 was 'n groot nedersetting naby Mapungubwe-heuwel voordat Mapungubwe 'n koninkryk geword het.",
+        "hint": "K2 het voor Mapungubwe gekom.",
+        "why": "Waar: K2 was 'n groot nedersetting naby; sy mense het later na Mapungubwe getrek."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T1-01-03-Q3",
+      "objective": "SSH-G6-T1-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What did archaeologists find at Schroda that shows trade with the coast?",
+        "options": {
+          "a": "glass beads from far away",
+          "b": "cell phones",
+          "c": "coins with Mandela's face",
+          "d": "plastic bottles"
+        },
+        "hint": "Beads came by sea.",
+        "why": "Glass beads that came from across the Indian Ocean show that Schroda traded with the coast."
+      },
+      "af": {
+        "prompt": "Wat het argeoloë by Schroda gevind wat handel met die kus wys?",
+        "options": {
+          "a": "glaskrale van ver af",
+          "b": "selfone",
+          "c": "munte met Mandela se gesig",
+          "d": "plastiekbottels"
+        },
+        "hint": "Krale het per see gekom.",
+        "why": "Glaskrale wat oor die Indiese Oseaan gekom het, wys dat Schroda met die kus handel gedryf het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DATE_ORDER_MIXED",
+        "c": "DATE_ORDER_MIXED",
+        "d": "DATE_ORDER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T1-01-04-Q1",
+      "objective": "SSH-G6-T1-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "At Mapungubwe, where did the king live?",
+        "options": {
+          "a": "on top of Mapungubwe Hill",
+          "b": "in the valley with everyone else",
+          "c": "on a ship",
+          "d": "in a cave by the sea"
+        },
+        "hint": "He lived apart, above the people.",
+        "why": "The king lived on the hilltop, above and apart from ordinary people. This showed his special status."
+      },
+      "af": {
+        "prompt": "By Mapungubwe, waar het die koning gewoon?",
+        "options": {
+          "a": "bo-op Mapungubwe-heuwel",
+          "b": "in die vallei saam met almal anders",
+          "c": "op 'n skip",
+          "d": "in 'n grot by die see"
+        },
+        "hint": "Hy het apart, bo die mense, gewoon.",
+        "why": "Die koning het bo-op die heuwel gewoon, bo en apart van gewone mense. Dit het sy spesiale status gewys."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G6-T1-01-04-Q2",
+      "objective": "SSH-G6-T1-01-04",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why was the king's home on the hill so important?",
+        "options": {
+          "a": "It showed the king was sacred and powerful, set apart from ordinary people",
+          "b": "It was closer to the sea",
+          "c": "It was the only place with water"
+        },
+        "hint": "Height showed status.",
+        "why": "Living high up showed sacred leadership: the king was seen as close to the ancestors and above the people."
+      },
+      "af": {
+        "prompt": "Waarom was die koning se tuiste op die heuwel so belangrik?",
+        "options": {
+          "a": "Dit het gewys die koning was heilig en magtig, apart van gewone mense",
+          "b": "Dit was nader aan die see",
+          "c": "Dit was die enigste plek met water"
+        },
+        "hint": "Hoogte het status gewys.",
+        "why": "Om hoog te woon het heilige leierskap gewys: die koning is beskou as naby die voorouers en bo die mense."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "STATIC_SOCIETY",
+        "c": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G6-T1-01-04-Q3",
+      "objective": "SSH-G6-T1-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Mapungubwe had the first stone-walled palace in southern Africa.",
+        "hint": "Stone walls marked the royal area.",
+        "why": "True: stone walls were built around the royal area on the hill."
+      },
+      "af": {
+        "prompt": "Mapungubwe het die eerste klip-ommuurde paleis in Suider-Afrika gehad.",
+        "hint": "Klipmure het die koninklike gebied afgebaken.",
+        "why": "Waar: klipmure is om die koninklike gebied op die heuwel gebou."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T1-01-05-Q1",
+      "objective": "SSH-G6-T1-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What did the golden rhinoceros of Mapungubwe probably stand for?",
+        "options": {
+          "a": "the power of the king and royal leadership",
+          "b": "a toy for children",
+          "c": "money to buy bread",
+          "d": "a farming tool"
+        },
+        "hint": "It was found in a royal grave.",
+        "why": "The golden rhino was found in a royal grave and was a symbol of the king's power."
+      },
+      "af": {
+        "prompt": "Waarvoor het die goue renoster van Mapungubwe waarskynlik gestaan?",
+        "options": {
+          "a": "die mag van die koning en koninklike leierskap",
+          "b": "'n speelding vir kinders",
+          "c": "geld om brood te koop",
+          "d": "'n boerderywerktuig"
+        },
+        "hint": "Dit is in 'n koninklike graf gevind.",
+        "why": "Die goue renoster is in 'n koninklike graf gevind en was 'n simbool van die koning se mag."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G6-T1-01-05-Q2",
+      "objective": "SSH-G6-T1-01-05",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do historians say Mapungubwe had distinct social classes?",
+        "options": {
+          "a": "The royal family lived apart on the hill, while ordinary people lived below",
+          "b": "Everyone lived in exactly the same way",
+          "c": "There were no leaders"
+        },
+        "hint": "Who lived where?",
+        "why": "The elite lived on the hill with gold, while commoners lived in the valley, showing different classes."
+      },
+      "af": {
+        "prompt": "Waarom sê historici Mapungubwe het duidelike sosiale klasse gehad?",
+        "options": {
+          "a": "Die koninklike familie het apart op die heuwel gewoon, terwyl gewone mense onder gewoon het",
+          "b": "Almal het presies dieselfde gewoon",
+          "c": "Daar was geen leiers nie"
+        },
+        "hint": "Wie het waar gewoon?",
+        "why": "Die elite het op die heuwel met goud gewoon, terwyl gewone mense in die vallei gewoon het, wat verskillende klasse wys."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "STATIC_SOCIETY",
+        "c": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G6-T1-01-05-Q3",
+      "objective": "SSH-G6-T1-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "Mapungubwe is often called the first town in southern Africa.",
+        "hint": "Thousands of people lived there.",
+        "why": "True: about 5 000 people lived at Mapungubwe, so it is called southern Africa's first town."
+      },
+      "af": {
+        "prompt": "Mapungubwe word dikwels die eerste dorp in Suider-Afrika genoem.",
+        "hint": "Duisende mense het daar gewoon.",
+        "why": "Waar: omtrent 5 000 mense het by Mapungubwe gewoon, dus word dit Suider-Afrika se eerste dorp genoem."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T1-01-06-Q1",
+      "objective": "SSH-G6-T1-01-06",
+      "format": "match",
+      "en": {
+        "prompt": "Match each trade good to where it came from.",
+        "options": {
+          "a": "gold and ivory",
+          "b": "glass beads",
+          "c": "porcelain"
+        },
+        "targets": {
+          "1": "from China",
+          "2": "from Mapungubwe",
+          "3": "from India and the Middle East"
+        },
+        "hint": "Mapungubwe sent out raw materials.",
+        "why": "Mapungubwe sent gold and ivory to the coast and received beads and porcelain from India, the Middle East and China."
+      },
+      "af": {
+        "prompt": "Pas elke handelsitem by waar dit vandaan gekom het.",
+        "options": {
+          "a": "goud en ivoor",
+          "b": "glaskrale",
+          "c": "porselein"
+        },
+        "targets": {
+          "1": "van China",
+          "2": "van Mapungubwe",
+          "3": "van Indië en die Midde-Ooste"
+        },
+        "hint": "Mapungubwe het grondstowwe uitgestuur.",
+        "why": "Mapungubwe het goud en ivoor na die kus gestuur en krale en porselein van Indië, die Midde-Ooste en China ontvang."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSH-G6-T1-01-06-Q2",
+      "objective": "SSH-G6-T1-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How did traders carry goods from Mapungubwe to the East African coast?",
+        "options": {
+          "a": "on foot, along paths and rivers",
+          "b": "by train",
+          "c": "by aeroplane",
+          "d": "by truck"
+        },
+        "hint": "It was 800 years ago.",
+        "why": "People walked long distances carrying goods, facing dangers like wild animals and rivers in flood."
+      },
+      "af": {
+        "prompt": "Hoe het handelaars goedere van Mapungubwe na die Oos-Afrikaanse kus gedra?",
+        "options": {
+          "a": "te voet, langs paadjies en riviere",
+          "b": "per trein",
+          "c": "per vliegtuig",
+          "d": "per vragmotor"
+        },
+        "hint": "Dit was 800 jaar gelede.",
+        "why": "Mense het lang afstande geloop met goedere, en gevare soos wilde diere en oorstromende riviere gehad."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DATE_ORDER_MIXED",
+        "c": "DATE_ORDER_MIXED",
+        "d": "DATE_ORDER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T1-01-06-Q3",
+      "objective": "SSH-G6-T1-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Mapungubwe's trade linked southern Africa to places as far away as China.",
+        "hint": "Chinese porcelain was found there.",
+        "why": "True: trade across the Indian Ocean connected Mapungubwe to Arabia, India and China. This was an early form of globalisation."
+      },
+      "af": {
+        "prompt": "Mapungubwe se handel het Suider-Afrika met plekke so ver as China verbind.",
+        "hint": "Chinese porselein is daar gevind.",
+        "why": "Waar: handel oor die Indiese Oseaan het Mapungubwe met Arabië, Indië en China verbind. Dit was 'n vroeë vorm van globalisering."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "STATIC_SOCIETY"
+      }
+    },
+    {
+      "id": "SSH-G6-T1-01-07-Q1",
+      "objective": "SSH-G6-T1-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "After Mapungubwe, which place became the main centre of trade with the East Coast?",
+        "options": {
+          "a": "Great Zimbabwe",
+          "b": "Cape Town",
+          "c": "Cairo",
+          "d": "Johannesburg"
+        },
+        "hint": "It is famous for its great stone walls.",
+        "why": "Great Zimbabwe took over as the centre of trade after Mapungubwe declined."
+      },
+      "af": {
+        "prompt": "Ná Mapungubwe, watter plek het die hoofsentrum van handel met die Ooskus geword?",
+        "options": {
+          "a": "Groot Zimbabwe",
+          "b": "Kaapstad",
+          "c": "Kaïro",
+          "d": "Johannesburg"
+        },
+        "hint": "Dit is beroemd vir sy groot klipmure.",
+        "why": "Groot Zimbabwe het as die handelsentrum oorgeneem nadat Mapungubwe agteruitgegaan het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DATE_ORDER_MIXED",
+        "d": "DATE_ORDER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T1-01-07-Q2",
+      "objective": "SSH-G6-T1-01-07",
+      "format": "choose_all",
+      "en": {
+        "prompt": "East Coast trade went on for hundreds of years. Choose ALL the things that stayed the same (continuity).",
+        "options": {
+          "a": "gold was traded to the coast",
+          "b": "ivory was traded",
+          "c": "beads and cloth came inland",
+          "d": "goods were sent by email"
+        },
+        "hint": "Which one is impossible long ago?",
+        "why": "Gold, ivory, beads and cloth were traded through all these years. That is continuity."
+      },
+      "af": {
+        "prompt": "Ooskushandel het honderde jare voortgegaan. Kies AL die dinge wat dieselfde gebly het (kontinuïteit).",
+        "options": {
+          "a": "goud is na die kus verhandel",
+          "b": "ivoor is verhandel",
+          "c": "krale en lap het binneland toe gekom",
+          "d": "goedere is per e-pos gestuur"
+        },
+        "hint": "Watter een is lank gelede onmoontlik?",
+        "why": "Goud, ivoor, krale en lap is deur al hierdie jare verhandel. Dit is kontinuïteit."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G6-T1-01-07-Q3",
+      "objective": "SSH-G6-T1-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "The centre of trade moved from place to place over time, but the trade itself continued.",
+        "hint": "Mapungubwe, then Great Zimbabwe.",
+        "why": "True: the centre changed (change), but trade with the coast went on (continuity)."
+      },
+      "af": {
+        "prompt": "Die handelsentrum het oor tyd van plek tot plek geskuif, maar die handel self het voortgegaan.",
+        "hint": "Mapungubwe, dan Groot Zimbabwe.",
+        "why": "Waar: die sentrum het verander (verandering), maar handel met die kus het voortgegaan (kontinuïteit)."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T2-01-02-Q1",
+      "objective": "SSH-G6-T2-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does 'Renaissance' mean?",
+        "options": {
+          "a": "rebirth",
+          "b": "war",
+          "c": "gold",
+          "d": "ship"
+        },
+        "hint": "It was a rebirth of learning and art.",
+        "why": "Renaissance means rebirth: a time of new interest in learning, art and science in Europe."
+      },
+      "af": {
+        "prompt": "Wat beteken 'Renaissance'?",
+        "options": {
+          "a": "wedergeboorte",
+          "b": "oorlog",
+          "c": "goud",
+          "d": "skip"
+        },
+        "hint": "Dit was 'n wedergeboorte van leer en kuns.",
+        "why": "Renaissance beteken wedergeboorte: 'n tyd van nuwe belangstelling in leer, kuns en wetenskap in Europa."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G6-T2-01-02-Q2",
+      "objective": "SSH-G6-T2-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "The Renaissance took place in Europe in the 15th and 16th centuries.",
+        "hint": "The 1400s and 1500s.",
+        "why": "True: the Renaissance began in Italy in the 1400s and spread through Europe."
+      },
+      "af": {
+        "prompt": "Die Renaissance het in die 15de en 16de eeu in Europa plaasgevind.",
+        "hint": "Die 1400's en 1500's.",
+        "why": "Waar: die Renaissance het in die 1400's in Italië begin en deur Europa versprei."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T2-01-02-Q3",
+      "objective": "SSH-G6-T2-01-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why is the Renaissance called a turning point in European history?",
+        "options": {
+          "a": "New ideas, science and inventions changed how Europeans saw the world",
+          "b": "Europe stopped trading",
+          "c": "Nothing changed"
+        },
+        "hint": "What changed?",
+        "why": "New ideas and inventions led Europeans to explore and to see the world differently."
+      },
+      "af": {
+        "prompt": "Waarom word die Renaissance 'n keerpunt in die Europese geskiedenis genoem?",
+        "options": {
+          "a": "Nuwe idees, wetenskap en uitvindings het verander hoe Europeërs die wêreld gesien het",
+          "b": "Europa het opgehou handel dryf",
+          "c": "Niks het verander nie"
+        },
+        "hint": "Wat het verander?",
+        "why": "Nuwe idees en uitvindings het Europeërs gelei om te verken en die wêreld anders te sien."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "EXPLORER_MIXED",
+        "c": "DATE_ORDER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T2-01-03-Q1",
+      "objective": "SSH-G6-T2-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which famous painting did Leonardo da Vinci make?",
+        "options": {
+          "a": "the Mona Lisa",
+          "b": "the Linton panel",
+          "c": "the South African flag",
+          "d": "the golden rhino"
+        },
+        "hint": "A portrait of a smiling woman.",
+        "why": "Leonardo da Vinci painted the Mona Lisa."
+      },
+      "af": {
+        "prompt": "Watter beroemde skildery het Leonardo da Vinci gemaak?",
+        "options": {
+          "a": "die Mona Lisa",
+          "b": "die Linton-paneel",
+          "c": "die Suid-Afrikaanse vlag",
+          "d": "die goue renoster"
+        },
+        "hint": "'n Portret van 'n glimlaggende vrou.",
+        "why": "Leonardo da Vinci het die Mona Lisa geskilder."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "EXPLORER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T2-01-03-Q2",
+      "objective": "SSH-G6-T2-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Leonardo da Vinci drew plans for flying machines hundreds of years before aeroplanes were built.",
+        "hint": "He was an artist and an inventor.",
+        "why": "True: his notebooks have drawings of flying machines and many other inventions."
+      },
+      "af": {
+        "prompt": "Leonardo da Vinci het planne vir vliegmasjiene geteken honderde jare voordat vliegtuie gebou is.",
+        "hint": "Hy was 'n kunstenaar en 'n uitvinder.",
+        "why": "Waar: sy notaboeke het tekeninge van vliegmasjiene en baie ander uitvindings."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T2-01-03-Q3",
+      "objective": "SSH-G6-T2-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What did Galileo use to study the moons of Jupiter?",
+        "options": {
+          "a": "a telescope he improved",
+          "b": "a compass",
+          "c": "a microscope",
+          "d": "a calendar"
+        },
+        "hint": "It makes faraway things look closer.",
+        "why": "Galileo improved the telescope and used it to see the moons of Jupiter."
+      },
+      "af": {
+        "prompt": "Wat het Galileo gebruik om die mane van Jupiter te bestudeer?",
+        "options": {
+          "a": "'n teleskoop wat hy verbeter het",
+          "b": "'n kompas",
+          "c": "'n mikroskoop",
+          "d": "'n kalender"
+        },
+        "hint": "Dit laat dinge wat ver is, nader lyk.",
+        "why": "Galileo het die teleskoop verbeter en dit gebruik om die mane van Jupiter te sien."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "INVENTION_ORIGIN_MIXED",
+        "c": "DISCOVERY_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T2-01-03-Q4",
+      "objective": "SSH-G6-T2-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Galileo supported the idea that the Earth moves around the Sun.",
+        "hint": "Many people then believed the Sun moved around the Earth.",
+        "why": "True: Galileo's observations supported the idea that the Earth goes around the Sun."
+      },
+      "af": {
+        "prompt": "Galileo het die idee ondersteun dat die aarde om die son beweeg.",
+        "hint": "Baie mense het toe geglo die son beweeg om die aarde.",
+        "why": "Waar: Galileo se waarnemings het die idee ondersteun dat die aarde om die son gaan."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T2-01-04-Q1",
+      "objective": "SSH-G6-T2-01-04",
+      "format": "match",
+      "en": {
+        "prompt": "Match each invention to how it helped European explorers.",
+        "options": {
+          "a": "magnetic compass",
+          "b": "caravel",
+          "c": "gunpowder"
+        },
+        "targets": {
+          "1": "weapons such as cannons",
+          "2": "finding direction at sea",
+          "3": "a ship that could sail against the wind"
+        },
+        "hint": "What did each one do?",
+        "why": "The compass showed direction, the caravel could sail into the wind, and gunpowder was used in weapons."
+      },
+      "af": {
+        "prompt": "Pas elke uitvinding by hoe dit Europese ontdekkingsreisigers gehelp het.",
+        "options": {
+          "a": "magnetiese kompas",
+          "b": "karaveel",
+          "c": "kruit"
+        },
+        "targets": {
+          "1": "wapens soos kanonne",
+          "2": "rigting op see vind",
+          "3": "'n skip wat teen die wind kon seil"
+        },
+        "hint": "Wat het elkeen gedoen?",
+        "why": "Die kompas het rigting gewys, die karaveel kon teen die wind seil, en kruit is in wapens gebruik."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSH-G6-T2-01-04-Q2",
+      "objective": "SSH-G6-T2-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where were gunpowder and the magnetic compass first invented?",
+        "options": {
+          "a": "China",
+          "b": "Portugal",
+          "c": "England",
+          "d": "South Africa"
+        },
+        "hint": "They came to Europe from the East.",
+        "why": "Both were invented in China and reached Europe through trade."
+      },
+      "af": {
+        "prompt": "Waar is kruit en die magnetiese kompas eerste uitgevind?",
+        "options": {
+          "a": "China",
+          "b": "Portugal",
+          "c": "Engeland",
+          "d": "Suid-Afrika"
+        },
+        "hint": "Hulle het uit die Ooste na Europa gekom.",
+        "why": "Albei is in China uitgevind en het Europa deur handel bereik."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "INVENTION_ORIGIN_MIXED",
+        "c": "INVENTION_ORIGIN_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T2-01-04-Q3",
+      "objective": "SSH-G6-T2-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "The triangular sails of the caravel were based on sails used by Arab sailors.",
+        "hint": "Europe learnt from other places.",
+        "why": "True: the lateen (triangular) sail came from Arab ships, showing influence on Europe from elsewhere."
+      },
+      "af": {
+        "prompt": "Die driehoekige seile van die karaveel was gebaseer op seile wat Arabiese seevaarders gebruik het.",
+        "hint": "Europa het by ander plekke geleer.",
+        "why": "Waar: die driehoekige seil kom van Arabiese skepe, wat invloed op Europa van elders wys."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "INVENTION_ORIGIN_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T2-01-05-Q1",
+      "objective": "SSH-G6-T2-01-05",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the reasons Europeans explored the world.",
+        "options": {
+          "a": "curiosity about the world",
+          "b": "to find spices and gold to trade",
+          "c": "to make a profit",
+          "d": "to escape from the Renaissance"
+        },
+        "hint": "Which one makes no sense?",
+        "why": "Curiosity, trade and profit drove European exploration."
+      },
+      "af": {
+        "prompt": "Kies AL die redes waarom Europeërs die wêreld verken het.",
+        "options": {
+          "a": "nuuskierigheid oor die wêreld",
+          "b": "om speserye en goud te vind om te verhandel",
+          "c": "om wins te maak",
+          "d": "om van die Renaissance te ontsnap"
+        },
+        "hint": "Watter een maak nie sin nie?",
+        "why": "Nuuskierigheid, handel en wins het Europese ontdekkingsreise aangedryf."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G6-T2-01-05-Q2",
+      "objective": "SSH-G6-T2-01-05",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why were spices from the East so valuable in Europe?",
+        "options": {
+          "a": "They were used to flavour and preserve food, and were hard to get",
+          "b": "They grew everywhere in Europe",
+          "c": "They were used to build ships"
+        },
+        "hint": "There were no fridges.",
+        "why": "Spices flavoured and helped preserve food, and because they came from far away they were very expensive."
+      },
+      "af": {
+        "prompt": "Waarom was speserye uit die Ooste so waardevol in Europa?",
+        "options": {
+          "a": "Hulle is gebruik om voedsel te geur en te preserveer, en was moeilik om te kry",
+          "b": "Hulle het oral in Europa gegroei",
+          "c": "Hulle is gebruik om skepe te bou"
+        },
+        "hint": "Daar was geen yskaste nie.",
+        "why": "Speserye het voedsel gegeur en help preserveer, en omdat hulle van ver af gekom het, was hulle baie duur."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "INVENTION_ORIGIN_MIXED",
+        "c": "EXPLORER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T2-01-05-Q3",
+      "objective": "SSH-G6-T2-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "Merchants hoped to make big profits by buying goods cheaply in the East and selling them in Europe.",
+        "hint": "Buy low, sell high.",
+        "why": "True: the hope of profit was a big reason for exploration."
+      },
+      "af": {
+        "prompt": "Handelaars het gehoop om groot wins te maak deur goedere goedkoop in die Ooste te koop en in Europa te verkoop.",
+        "hint": "Koop goedkoop, verkoop duur.",
+        "why": "Waar: die hoop op wins was 'n groot rede vir ontdekkingsreise."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T2-01-06-Q1",
+      "objective": "SSH-G6-T2-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Besides trade, what other reason did Portuguese and Spanish explorers have for their voyages?",
+        "options": {
+          "a": "to spread the Christian religion",
+          "b": "to find snow",
+          "c": "to build pyramids",
+          "d": "to visit Mapungubwe's king"
+        },
+        "hint": "Priests often sailed with them.",
+        "why": "Many explorers also wanted to spread Christianity to other lands."
+      },
+      "af": {
+        "prompt": "Behalwe handel, watter ander rede het Portugese en Spaanse ontdekkingsreisigers vir hul reise gehad?",
+        "options": {
+          "a": "om die Christelike godsdiens te versprei",
+          "b": "om sneeu te vind",
+          "c": "om piramides te bou",
+          "d": "om Mapungubwe se koning te besoek"
+        },
+        "hint": "Priesters het dikwels saam geseil.",
+        "why": "Baie ontdekkingsreisigers wou ook die Christendom na ander lande versprei."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G6-T2-01-06-Q2",
+      "objective": "SSH-G6-T2-01-06",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why did Europeans want a sea route to the East?",
+        "options": {
+          "a": "Land routes were long, dangerous and controlled by others",
+          "b": "The East had no goods",
+          "c": "Ships were slower than walking"
+        },
+        "hint": "Think of crossing deserts and mountains.",
+        "why": "Overland routes were long and controlled by other traders, so a sea route would be cheaper and faster."
+      },
+      "af": {
+        "prompt": "Waarom wou Europeërs 'n seeroete na die Ooste hê?",
+        "options": {
+          "a": "Landroetes was lank, gevaarlik en deur ander beheer",
+          "b": "Die Ooste het geen goedere gehad nie",
+          "c": "Skepe was stadiger as om te loop"
+        },
+        "hint": "Dink aan die oorsteek van woestyne en berge.",
+        "why": "Landroetes was lank en deur ander handelaars beheer, dus sou 'n seeroete goedkoper en vinniger wees."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "EXPLORER_MIXED",
+        "c": "EXPLORER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T2-01-06-Q3",
+      "objective": "SSH-G6-T2-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "To reach the East by sea from Europe, ships had to sail around the southern tip of Africa.",
+        "hint": "There was no Suez Canal then.",
+        "why": "True: before the Suez Canal, the sea route to India went around the Cape."
+      },
+      "af": {
+        "prompt": "Om die Ooste per see van Europa af te bereik, moes skepe om die suidpunt van Afrika seil.",
+        "hint": "Daar was toe geen Suezkanaal nie.",
+        "why": "Waar: voor die Suezkanaal het die seeroete na Indië om die Kaap gegaan."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T2-01-07-Q1",
+      "objective": "SSH-G6-T2-01-07",
+      "format": "order",
+      "en": {
+        "prompt": "Put these events in order.",
+        "options": {
+          "a": "The VOC sets up a refreshment station at the Cape (1652)",
+          "b": "Dias sails around the Cape (1488)",
+          "c": "Da Gama reaches India (1498)"
+        },
+        "hint": "Use the dates.",
+        "why": "Dias rounded the Cape in 1488, Da Gama reached India in 1498, and the VOC came to stay at the Cape in 1652."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie gebeure in volgorde.",
+        "options": {
+          "a": "Die VOC stig 'n verversingspos aan die Kaap (1652)",
+          "b": "Dias seil om die Kaap (1488)",
+          "c": "Da Gama bereik Indië (1498)"
+        },
+        "hint": "Gebruik die datums.",
+        "why": "Dias het in 1488 om die Kaap geseil, Da Gama het in 1498 Indië bereik, en die VOC het in 1652 aan die Kaap kom bly."
+      },
+      "answer": ["b", "c", "a"]
+    },
+    {
+      "id": "SSH-G6-T2-01-07-Q2",
+      "objective": "SSH-G6-T2-01-07",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why did ships on the route to the East stop at the Cape?",
+        "options": {
+          "a": "To get fresh water, meat and vegetables",
+          "b": "To mine gold",
+          "c": "To buy spices"
+        },
+        "hint": "The voyages took many months.",
+        "why": "The Cape was halfway, so ships stopped for fresh food and water. Sailors got sick without fresh food."
+      },
+      "af": {
+        "prompt": "Waarom het skepe op die roete na die Ooste by die Kaap gestop?",
+        "options": {
+          "a": "Om vars water, vleis en groente te kry",
+          "b": "Om goud te myn",
+          "c": "Om speserye te koop"
+        },
+        "hint": "Die reise het baie maande geduur.",
+        "why": "Die Kaap was halfpad, dus het skepe gestop vir vars voedsel en water. Seevaarders het sonder vars voedsel siek geword."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TRADE_GOODS_MIXED",
+        "c": "TRADE_GOODS_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T2-01-07-Q3",
+      "objective": "SSH-G6-T2-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "The Cape was a useful halfway stop on the European trade route to the East.",
+        "hint": "Look at a map of the route.",
+        "why": "True: the Cape lies about halfway between Europe and India by sea."
+      },
+      "af": {
+        "prompt": "Die Kaap was 'n nuttige halfpad-stop op die Europese handelsroete na die Ooste.",
+        "hint": "Kyk na 'n kaart van die roete.",
+        "why": "Waar: die Kaap lê omtrent halfpad tussen Europa en Indië per see."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T2-01-08-Q1",
+      "objective": "SSH-G6-T2-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In 1488, whom did Bartolomeu Dias and his crew meet at Mossel Bay?",
+        "options": {
+          "a": "Khoikhoi herders",
+          "b": "the VOC",
+          "c": "the king of Mapungubwe",
+          "d": "Galileo"
+        },
+        "hint": "They were herding cattle near the shore.",
+        "why": "Dias and his crew met Khoikhoi herders who were grazing their cattle at Mossel Bay."
+      },
+      "af": {
+        "prompt": "In 1488, wie het Bartolomeu Dias en sy bemanning by Mosselbaai ontmoet?",
+        "options": {
+          "a": "Khoikhoi-herders",
+          "b": "die VOC",
+          "c": "die koning van Mapungubwe",
+          "d": "Galileo"
+        },
+        "hint": "Hulle het beeste naby die strand opgepas.",
+        "why": "Dias en sy bemanning het Khoikhoi-herders ontmoet wat hul beeste by Mosselbaai laat wei het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DATE_ORDER_MIXED",
+        "c": "DATE_ORDER_MIXED",
+        "d": "EXPLORER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T2-01-08-Q2",
+      "objective": "SSH-G6-T2-01-08",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why did the meeting at Mossel Bay end in conflict?",
+        "options": {
+          "a": "The sailors took water without permission, and neither side understood the other",
+          "b": "The Khoikhoi wanted to sail to Europe",
+          "c": "The sailors were looking for snow"
+        },
+        "hint": "Who did the water belong to?",
+        "why": "The Khoikhoi saw the water as theirs; the sailors took it without asking. There was a fight and a Khoikhoi man was killed."
+      },
+      "af": {
+        "prompt": "Waarom het die ontmoeting by Mosselbaai in konflik geëindig?",
+        "options": {
+          "a": "Die seevaarders het water sonder toestemming geneem, en nie een kant het die ander verstaan nie",
+          "b": "Die Khoikhoi wou na Europa seil",
+          "c": "Die seevaarders het na sneeu gesoek"
+        },
+        "hint": "Aan wie het die water behoort?",
+        "why": "Die Khoikhoi het die water as hulle s'n beskou; die seevaarders het dit sonder vra geneem. Daar was 'n geveg en 'n Khoikhoi-man is doodgemaak."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "EXPLORER_MIXED",
+        "c": "EXPLORER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T2-01-08-Q3",
+      "objective": "SSH-G6-T2-01-08",
+      "format": "true_false",
+      "en": {
+        "prompt": "Mossel Bay is on the southern coast of South Africa.",
+        "hint": "It is in the Western Cape.",
+        "why": "True: Mossel Bay is on the south coast, in the Western Cape."
+      },
+      "af": {
+        "prompt": "Mosselbaai lê aan die suidkus van Suid-Afrika.",
+        "hint": "Dit is in die Wes-Kaap.",
+        "why": "Waar: Mosselbaai lê aan die suidkus, in die Wes-Kaap."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T2-01-09-Q1",
+      "objective": "SSH-G6-T2-01-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What did Vasco da Gama achieve in 1498?",
+        "options": {
+          "a": "He was the first European to sail from Europe to India around Africa",
+          "b": "He built the Castle of Good Hope",
+          "c": "He painted the Mona Lisa",
+          "d": "He found the golden rhino"
+        },
+        "hint": "He went further than Dias.",
+        "why": "Da Gama sailed around the Cape and reached India in 1498, opening a sea route to the East."
+      },
+      "af": {
+        "prompt": "Wat het Vasco da Gama in 1498 bereik?",
+        "options": {
+          "a": "Hy was die eerste Europeër wat van Europa om Afrika na Indië geseil het",
+          "b": "Hy het die Kasteel die Goeie Hoop gebou",
+          "c": "Hy het die Mona Lisa geskilder",
+          "d": "Hy het die goue renoster gevind"
+        },
+        "hint": "Hy het verder as Dias gegaan.",
+        "why": "Da Gama het om die Kaap geseil en in 1498 Indië bereik, wat 'n seeroete na die Ooste oopgemaak het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "EXPLORER_MIXED",
+        "c": "EXPLORER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T2-01-09-Q2",
+      "objective": "SSH-G6-T2-01-09",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the hardships of life for a sailor on a VOC ship.",
+        "options": {
+          "a": "cramped, dirty sleeping places",
+          "b": "illness such as scurvy",
+          "c": "storms at sea",
+          "d": "fresh fruit every day"
+        },
+        "hint": "Which one would have helped sailors stay healthy?",
+        "why": "Sailors lived in cramped, dirty spaces, suffered scurvy from no fresh food, and faced storms."
+      },
+      "af": {
+        "prompt": "Kies AL die swaarkry van die lewe vir 'n seeman op 'n VOC-skip.",
+        "options": {
+          "a": "nou, vuil slaapplekke",
+          "b": "siekte soos skeurbuik",
+          "c": "storms op see",
+          "d": "vars vrugte elke dag"
+        },
+        "hint": "Watter een sou seevaarders help gesond bly?",
+        "why": "Seevaarders het in nou, vuil ruimtes gewoon, aan skeurbuik gely weens geen vars voedsel, en storms trotseer."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G6-T2-01-09-Q3",
+      "objective": "SSH-G6-T2-01-09",
+      "format": "true_false",
+      "en": {
+        "prompt": "The VOC was a Dutch trading company that traded with the East.",
+        "hint": "VOC = Verenigde Oost-Indische Compagnie.",
+        "why": "True: the Dutch East India Company (VOC) sent many ships to the East and set up a station at the Cape in 1652."
+      },
+      "af": {
+        "prompt": "Die VOC was 'n Nederlandse handelsmaatskappy wat met die Ooste handel gedryf het.",
+        "hint": "VOC = Verenigde Oos-Indiese Kompanjie.",
+        "why": "Waar: die Verenigde Oos-Indiese Kompanjie (VOC) het baie skepe na die Ooste gestuur en in 1652 'n pos aan die Kaap gestig."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T3-01-02-Q1",
+      "objective": "SSH-G6-T3-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a democracy?",
+        "options": {
+          "a": "a system where the people choose their government by voting",
+          "b": "a system where one king rules for ever",
+          "c": "a system with no laws",
+          "d": "a kind of court"
+        },
+        "hint": "'Demos' means people.",
+        "why": "In a democracy, citizens vote to choose the people who govern them."
+      },
+      "af": {
+        "prompt": "Wat is 'n demokrasie?",
+        "options": {
+          "a": "'n stelsel waar die mense hul regering deur te stem kies",
+          "b": "'n stelsel waar een koning vir altyd regeer",
+          "c": "'n stelsel sonder wette",
+          "d": "'n soort hof"
+        },
+        "hint": "'Demos' beteken mense.",
+        "why": "In 'n demokrasie stem burgers om die mense te kies wat hulle regeer."
+      },
+      "answer": "a",
+      "mixUps": {
+        "d": "GOV_ROLE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T3-01-02-Q2",
+      "objective": "SSH-G6-T3-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "South Africa's first democratic government was elected in 1994.",
+        "hint": "Nelson Mandela became president.",
+        "why": "True: in 1994 all adult South Africans could vote for the first time, and Nelson Mandela became president."
+      },
+      "af": {
+        "prompt": "Suid-Afrika se eerste demokratiese regering is in 1994 verkies.",
+        "hint": "Nelson Mandela het president geword.",
+        "why": "Waar: in 1994 kon alle volwasse Suid-Afrikaners vir die eerste keer stem, en Nelson Mandela het president geword."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T3-01-02-Q3",
+      "objective": "SSH-G6-T3-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each part of government to its job.",
+        "options": {
+          "a": "Parliament",
+          "b": "the President and Cabinet",
+          "c": "the courts"
+        },
+        "targets": {
+          "1": "decide whether laws were broken",
+          "2": "makes laws",
+          "3": "carry out laws and run the country"
+        },
+        "hint": "Make, carry out, judge.",
+        "why": "Parliament makes laws, the President and Cabinet carry them out, and courts judge whether laws were broken."
+      },
+      "af": {
+        "prompt": "Pas elke deel van die regering by sy werk.",
+        "options": {
+          "a": "Parlement",
+          "b": "die President en Kabinet",
+          "c": "die howe"
+        },
+        "targets": {
+          "1": "besluit of wette oortree is",
+          "2": "maak wette",
+          "3": "voer wette uit en bestuur die land"
+        },
+        "hint": "Maak, uitvoer, oordeel.",
+        "why": "Die Parlement maak wette, die President en Kabinet voer hulle uit, en howe oordeel of wette oortree is."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSH-G6-T3-01-03-Q1",
+      "objective": "SSH-G6-T3-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "On which date in 1994 did South Africa hold its first democratic election?",
+        "options": {
+          "a": "27 April",
+          "b": "16 June",
+          "c": "24 September",
+          "d": "1 January"
+        },
+        "hint": "This is now Freedom Day.",
+        "why": "The first democratic election started on 27 April 1994, which we celebrate as Freedom Day."
+      },
+      "af": {
+        "prompt": "Op watter datum in 1994 het Suid-Afrika sy eerste demokratiese verkiesing gehou?",
+        "options": {
+          "a": "27 April",
+          "b": "16 Junie",
+          "c": "24 September",
+          "d": "1 Januarie"
+        },
+        "hint": "Dit is nou Vryheidsdag.",
+        "why": "Die eerste demokratiese verkiesing het op 27 April 1994 begin, wat ons as Vryheidsdag vier."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DATE_ORDER_MIXED",
+        "c": "DATE_ORDER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T3-01-03-Q2",
+      "objective": "SSH-G6-T3-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a political party?",
+        "options": {
+          "a": "a group of people with shared ideas who try to win votes to govern",
+          "b": "a birthday party for politicians",
+          "c": "a court",
+          "d": "a school club"
+        },
+        "hint": "Voters choose between them.",
+        "why": "Political parties are groups that put forward their ideas and ask voters to elect them."
+      },
+      "af": {
+        "prompt": "Wat is 'n politieke party?",
+        "options": {
+          "a": "'n groep mense met gedeelde idees wat probeer om stemme te wen om te regeer",
+          "b": "'n verjaarsdagpartytjie vir politici",
+          "c": "'n hof",
+          "d": "'n skoolklub"
+        },
+        "hint": "Kiesers kies tussen hulle.",
+        "why": "Politieke partye is groepe wat hul idees voorhou en kiesers vra om hulle te verkies."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "GOV_ROLE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T3-01-03-Q3",
+      "objective": "SSH-G6-T3-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "In South Africa, citizens can vote from the age of 18.",
+        "hint": "You must be an adult.",
+        "why": "True: South African citizens aged 18 and older can register and vote."
+      },
+      "af": {
+        "prompt": "In Suid-Afrika kan burgers vanaf die ouderdom van 18 stem.",
+        "hint": "Jy moet 'n volwassene wees.",
+        "why": "Waar: Suid-Afrikaanse burgers van 18 en ouer kan registreer en stem."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T3-01-04-Q1",
+      "objective": "SSH-G6-T3-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the Constitution?",
+        "options": {
+          "a": "the highest law of the country, which all other laws must follow",
+          "b": "a list of school rules",
+          "c": "the name of Parliament",
+          "d": "a political party"
+        },
+        "hint": "It is the supreme law.",
+        "why": "The Constitution is the supreme law. No other law or government action may go against it."
+      },
+      "af": {
+        "prompt": "Wat is die Grondwet?",
+        "options": {
+          "a": "die hoogste wet van die land, wat alle ander wette moet volg",
+          "b": "'n lys van skoolreëls",
+          "c": "die naam van die Parlement",
+          "d": "'n politieke party"
+        },
+        "hint": "Dit is die hoogste wet.",
+        "why": "Die Grondwet is die hoogste wet. Geen ander wet of regeringsoptrede mag daarteen ingaan nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "GOV_ROLE_MIXED",
+        "d": "GOV_ROLE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T3-01-04-Q2",
+      "objective": "SSH-G6-T3-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the main job of Parliament?",
+        "options": {
+          "a": "to make and change laws",
+          "b": "to arrest people",
+          "c": "to run schools",
+          "d": "to judge court cases"
+        },
+        "hint": "Members of Parliament debate and vote on laws.",
+        "why": "Parliament makes laws and checks that the government does its job."
+      },
+      "af": {
+        "prompt": "Wat is die hoofwerk van die Parlement?",
+        "options": {
+          "a": "om wette te maak en te verander",
+          "b": "om mense in hegtenis te neem",
+          "c": "om skole te bestuur",
+          "d": "om hofsake te beoordeel"
+        },
+        "hint": "Parlementslede debatteer en stem oor wette.",
+        "why": "Die Parlement maak wette en kontroleer dat die regering sy werk doen."
+      },
+      "answer": "a",
+      "mixUps": {
+        "d": "GOV_ROLE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T3-01-04-Q3",
+      "objective": "SSH-G6-T3-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "The Bill of Rights is part of the Constitution.",
+        "hint": "It lists everyone's rights.",
+        "why": "True: the Bill of Rights, in Chapter 2 of the Constitution, protects the rights of everyone in South Africa."
+      },
+      "af": {
+        "prompt": "Die Handves van Regte is deel van die Grondwet.",
+        "hint": "Dit lys almal se regte.",
+        "why": "Waar: die Handves van Regte, in Hoofstuk 2 van die Grondwet, beskerm die regte van almal in Suid-Afrika."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T3-01-05-Q1",
+      "objective": "SSH-G6-T3-01-05",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do we need rules and laws?",
+        "options": {
+          "a": "To keep people safe and treat everyone fairly",
+          "b": "To stop people from having any fun",
+          "c": "So that only the strongest get their way"
+        },
+        "hint": "Think of road rules.",
+        "why": "Rules and laws protect people, keep order and make sure everyone is treated fairly."
+      },
+      "af": {
+        "prompt": "Waarom het ons reëls en wette nodig?",
+        "options": {
+          "a": "Om mense veilig te hou en almal regverdig te behandel",
+          "b": "Om te keer dat mense enige pret het",
+          "c": "Sodat net die sterkstes hul sin kry"
+        },
+        "hint": "Dink aan padreëls.",
+        "why": "Reëls en wette beskerm mense, handhaaf orde en maak seker almal word regverdig behandel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "RIGHT_RESPONSIBILITY_MIXED",
+        "c": "RIGHT_RESPONSIBILITY_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T3-01-05-Q2",
+      "objective": "SSH-G6-T3-01-05",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the examples of laws.",
+        "options": {
+          "a": "Drivers must stop at a red traffic light",
+          "b": "You may not steal",
+          "c": "Children must go to school until Grade 9",
+          "d": "Always eat your vegetables first"
+        },
+        "hint": "Which one is a family rule, not a law?",
+        "why": "Traffic laws, laws against theft and compulsory schooling are laws. Eating vegetables first is a home rule."
+      },
+      "af": {
+        "prompt": "Kies AL die voorbeelde van wette.",
+        "options": {
+          "a": "Bestuurders moet by 'n rooi verkeerslig stop",
+          "b": "Jy mag nie steel nie",
+          "c": "Kinders moet tot Graad 9 skool toe gaan",
+          "d": "Eet altyd eers jou groente"
+        },
+        "hint": "Watter een is 'n gesinsreël, nie 'n wet nie?",
+        "why": "Verkeerswette, wette teen diefstal en verpligte skoolbywoning is wette. Eers groente eet is 'n huisreël."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G6-T3-01-05-Q3",
+      "objective": "SSH-G6-T3-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "Laws apply to everyone, including the President.",
+        "hint": "Nobody is above the law.",
+        "why": "True: in a democracy nobody is above the law."
+      },
+      "af": {
+        "prompt": "Wette geld vir almal, ook die President.",
+        "hint": "Niemand is bo die wet nie.",
+        "why": "Waar: in 'n demokrasie is niemand bo die wet nie."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T3-01-06-Q1",
+      "objective": "SSH-G6-T3-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the Constitutional Court?",
+        "options": {
+          "a": "the highest court on matters about the Constitution",
+          "b": "a part of Parliament that makes laws",
+          "c": "a sports court",
+          "d": "a political party"
+        },
+        "hint": "It protects the Constitution.",
+        "why": "The Constitutional Court decides whether laws and actions agree with the Constitution."
+      },
+      "af": {
+        "prompt": "Wat is die Konstitusionele Hof?",
+        "options": {
+          "a": "die hoogste hof oor sake wat die Grondwet raak",
+          "b": "'n deel van die Parlement wat wette maak",
+          "c": "'n sportbaan",
+          "d": "'n politieke party"
+        },
+        "hint": "Dit beskerm die Grondwet.",
+        "why": "Die Konstitusionele Hof besluit of wette en optrede met die Grondwet ooreenstem."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "GOV_ROLE_MIXED",
+        "d": "GOV_ROLE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T3-01-06-Q2",
+      "objective": "SSH-G6-T3-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Equality under the law means everyone is treated the same by the courts, whatever their race, gender or wealth.",
+        "hint": "Think of a fair referee.",
+        "why": "True: the law must treat all people equally."
+      },
+      "af": {
+        "prompt": "Gelykheid voor die wet beteken almal word deur die howe dieselfde behandel, ongeag hul ras, geslag of rykdom.",
+        "hint": "Dink aan 'n regverdige skeidsregter.",
+        "why": "Waar: die wet moet alle mense gelyk behandel."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T3-01-06-Q3",
+      "objective": "SSH-G6-T3-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In which city is the Constitutional Court?",
+        "options": {
+          "a": "Johannesburg",
+          "b": "Durban",
+          "c": "Polokwane",
+          "d": "Kimberley"
+        },
+        "hint": "It is on Constitution Hill, in an old prison.",
+        "why": "The Constitutional Court is on Constitution Hill in Johannesburg, built on the site of an old prison."
+      },
+      "af": {
+        "prompt": "In watter stad is die Konstitusionele Hof?",
+        "options": {
+          "a": "Johannesburg",
+          "b": "Durban",
+          "c": "Polokwane",
+          "d": "Kimberley"
+        },
+        "hint": "Dit is op Konstitusieheuwel, in 'n ou tronk.",
+        "why": "Die Konstitusionele Hof is op Konstitusieheuwel in Johannesburg, gebou op die terrein van 'n ou tronk."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G6-T3-01-07-Q1",
+      "objective": "SSH-G6-T3-01-07",
+      "format": "match",
+      "en": {
+        "prompt": "Match each right to a responsibility that goes with it.",
+        "options": {
+          "a": "the right to vote",
+          "b": "the right to education",
+          "c": "the right to a clean environment"
+        },
+        "targets": {
+          "1": "not to litter",
+          "2": "to vote and find out about the parties",
+          "3": "to go to school and work hard"
+        },
+        "hint": "Every right comes with a responsibility.",
+        "why": "Rights come with responsibilities: voting wisely, learning, and keeping the environment clean."
+      },
+      "af": {
+        "prompt": "Pas elke reg by 'n verantwoordelikheid wat daarby hoort.",
+        "options": {
+          "a": "die reg om te stem",
+          "b": "die reg op onderwys",
+          "c": "die reg op 'n skoon omgewing"
+        },
+        "targets": {
+          "1": "om nie rommel te strooi nie",
+          "2": "om te stem en uit te vind oor die partye",
+          "3": "om skool toe te gaan en hard te werk"
+        },
+        "hint": "Elke reg kom met 'n verantwoordelikheid.",
+        "why": "Regte kom met verantwoordelikhede: wys stem, leer, en die omgewing skoon hou."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "SSH-G6-T3-01-07-Q2",
+      "objective": "SSH-G6-T3-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Fatima Meer is remembered as...",
+        "options": {
+          "a": "a writer and activist who fought apartheid and helped build democracy",
+          "b": "an explorer who sailed to India",
+          "c": "the inventor of the telescope",
+          "d": "the first heart surgeon"
+        },
+        "hint": "She worked for democracy in South Africa.",
+        "why": "Fatima Meer was a writer, teacher and activist who fought against apartheid and for women's rights."
+      },
+      "af": {
+        "prompt": "Fatima Meer word onthou as...",
+        "options": {
+          "a": "'n skrywer en aktivis wat teen apartheid geveg en gehelp het om demokrasie te bou",
+          "b": "'n ontdekkingsreisiger wat na Indië geseil het",
+          "c": "die uitvinder van die teleskoop",
+          "d": "die eerste hartchirurg"
+        },
+        "hint": "Sy het vir demokrasie in Suid-Afrika gewerk.",
+        "why": "Fatima Meer was 'n skrywer, onderwyser en aktivis wat teen apartheid en vir vroueregte geveg het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "EXPLORER_MIXED",
+        "d": "DISCOVERY_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T3-01-07-Q3",
+      "objective": "SSH-G6-T3-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Pius Langa was the Chief Justice of South Africa from 2005 to 2009. What does a Chief Justice lead?",
+        "options": {
+          "a": "the Constitutional Court and the judges of the country",
+          "b": "Parliament",
+          "c": "the army",
+          "d": "a political party"
+        },
+        "hint": "A justice is a judge.",
+        "why": "The Chief Justice is the head of the Constitutional Court and of South Africa's judges."
+      },
+      "af": {
+        "prompt": "Pius Langa was van 2005 tot 2009 die Hoofregter van Suid-Afrika. Wat lei 'n Hoofregter?",
+        "options": {
+          "a": "die Konstitusionele Hof en die regters van die land",
+          "b": "die Parlement",
+          "c": "die weermag",
+          "d": "'n politieke party"
+        },
+        "hint": "'n Regter beoordeel hofsake.",
+        "why": "Die Hoofregter is die hoof van die Konstitusionele Hof en van Suid-Afrika se regters."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "GOV_ROLE_MIXED",
+        "d": "GOV_ROLE_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T3-01-07-Q4",
+      "objective": "SSH-G6-T3-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "Having the right to free speech also means taking responsibility not to spread hate about others.",
+        "hint": "Rights must respect other people's rights.",
+        "why": "True: your rights come with the responsibility to respect the rights and dignity of others."
+      },
+      "af": {
+        "prompt": "Om die reg op vryheid van spraak te hê, beteken ook om verantwoordelikheid te neem om nie haat oor ander te versprei nie.",
+        "hint": "Regte moet ander mense se regte respekteer.",
+        "why": "Waar: jou regte kom met die verantwoordelikheid om die regte en waardigheid van ander te respekteer."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "RIGHT_RESPONSIBILITY_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T3-01-08-Q1",
+      "objective": "SSH-G6-T3-01-08",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the rights every child in South Africa has.",
+        "options": {
+          "a": "the right to education",
+          "b": "the right to be protected from abuse",
+          "c": "the right to health care",
+          "d": "the right to drive a car"
+        },
+        "hint": "Which one is only for adults?",
+        "why": "Children have rights to education, protection and health care. Driving is for licensed adults."
+      },
+      "af": {
+        "prompt": "Kies AL die regte wat elke kind in Suid-Afrika het.",
+        "options": {
+          "a": "die reg op onderwys",
+          "b": "die reg om teen mishandeling beskerm te word",
+          "c": "die reg op gesondheidsorg",
+          "d": "die reg om 'n motor te bestuur"
+        },
+        "hint": "Watter een is net vir volwassenes?",
+        "why": "Kinders het regte op onderwys, beskerming en gesondheidsorg. Bestuur is vir gelisensieerde volwassenes."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G6-T3-01-08-Q2",
+      "objective": "SSH-G6-T3-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is a RESPONSIBILITY of a child, not a right?",
+        "options": {
+          "a": "to respect other people",
+          "b": "to be given food",
+          "c": "to be safe",
+          "d": "to have a name"
+        },
+        "hint": "A responsibility is something YOU must do.",
+        "why": "Respecting others is something a child must do. The others are rights."
+      },
+      "af": {
+        "prompt": "Watter een is 'n VERANTWOORDELIKHEID van 'n kind, nie 'n reg nie?",
+        "options": {
+          "a": "om ander mense te respekteer",
+          "b": "om voedsel te kry",
+          "c": "om veilig te wees",
+          "d": "om 'n naam te hê"
+        },
+        "hint": "'n Verantwoordelikheid is iets wat JY moet doen.",
+        "why": "Om ander te respekteer is iets wat 'n kind moet doen. Die ander is regte."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "RIGHT_RESPONSIBILITY_MIXED",
+        "c": "RIGHT_RESPONSIBILITY_MIXED",
+        "d": "RIGHT_RESPONSIBILITY_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T3-01-08-Q3",
+      "objective": "SSH-G6-T3-01-08",
+      "format": "true_false",
+      "en": {
+        "prompt": "The Children's Charter of South Africa was written with the help of children.",
+        "hint": "Children met in 1992 to say what rights they needed.",
+        "why": "True: in 1992 children from across South Africa met and wrote the Children's Charter."
+      },
+      "af": {
+        "prompt": "Die Kinderhandves van Suid-Afrika is met die hulp van kinders geskryf.",
+        "hint": "Kinders het in 1992 bymekaargekom om te sê watter regte hulle nodig het.",
+        "why": "Waar: in 1992 het kinders van regoor Suid-Afrika bymekaargekom en die Kinderhandves geskryf."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T3-01-09-Q1",
+      "objective": "SSH-G6-T3-01-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does the motto on South Africa's coat of arms mean?",
+        "options": {
+          "a": "Diverse people unite",
+          "b": "Gold is power",
+          "c": "Only the strong survive",
+          "d": "Sail to the East"
+        },
+        "hint": "It is in the |Xam language of the San.",
+        "why": "The motto '!ke e: |xarra ||ke' is in |Xam and means 'diverse people unite'."
+      },
+      "af": {
+        "prompt": "Wat beteken die leuse op Suid-Afrika se landswapen?",
+        "options": {
+          "a": "Diverse mense verenig",
+          "b": "Goud is mag",
+          "c": "Net die sterkes oorleef",
+          "d": "Seil na die Ooste"
+        },
+        "hint": "Dit is in die |Xam-taal van die San.",
+        "why": "Die leuse '!ke e: |xarra ||ke' is in |Xam en beteken 'diverse mense verenig'."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G6-T3-01-09-Q2",
+      "objective": "SSH-G6-T3-01-09",
+      "format": "true_false",
+      "en": {
+        "prompt": "South Africa's national anthem uses five of the country's languages.",
+        "hint": "Listen to the anthem.",
+        "why": "True: it uses isiXhosa, isiZulu, Sesotho, Afrikaans and English."
+      },
+      "af": {
+        "prompt": "Suid-Afrika se volkslied gebruik vyf van die land se tale.",
+        "hint": "Luister na die volkslied.",
+        "why": "Waar: dit gebruik isiXhosa, isiZulu, Sesotho, Afrikaans en Engels."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T3-01-09-Q3",
+      "objective": "SSH-G6-T3-01-09",
+      "format": "order",
+      "en": {
+        "prompt": "Put these national symbols in the order they were adopted.",
+        "options": {
+          "a": "the new coat of arms (2000)",
+          "b": "the national flag (1994)",
+          "c": "the combined national anthem (1997)"
+        },
+        "hint": "Use the dates.",
+        "why": "The flag came first in 1994, then the combined anthem in 1997, then the coat of arms in 2000."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie nasionale simbole in die volgorde waarin hulle aangeneem is.",
+        "options": {
+          "a": "die nuwe landswapen (2000)",
+          "b": "die nasionale vlag (1994)",
+          "c": "die gekombineerde volkslied (1997)"
+        },
+        "hint": "Gebruik die datums.",
+        "why": "Die vlag het eerste in 1994 gekom, dan die gekombineerde volkslied in 1997, dan die landswapen in 2000."
+      },
+      "answer": ["b", "c", "a"]
+    },
+    {
+      "id": "SSH-G6-T4-01-02-Q1",
+      "objective": "SSH-G6-T4-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Indigenous healers often treat both the body and the spirit of a patient. What is this approach called?",
+        "options": {
+          "a": "holistic",
+          "b": "surgical",
+          "c": "electric",
+          "d": "digital"
+        },
+        "hint": "'Whole' person.",
+        "why": "A holistic approach treats the whole person: body, mind and spirit."
+      },
+      "af": {
+        "prompt": "Inheemse genesers behandel dikwels die liggaam én die gees van 'n pasiënt. Wat word hierdie benadering genoem?",
+        "options": {
+          "a": "holisties",
+          "b": "chirurgies",
+          "c": "elektries",
+          "d": "digitaal"
+        },
+        "hint": "Die 'hele' persoon.",
+        "why": "'n Holistiese benadering behandel die hele persoon: liggaam, verstand en gees."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G6-T4-01-02-Q2",
+      "objective": "SSH-G6-T4-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the ways indigenous healers help patients.",
+        "options": {
+          "a": "using medicinal plants",
+          "b": "helping the patient feel at peace",
+          "c": "making contact with the ancestors",
+          "d": "X-ray machines"
+        },
+        "hint": "Which one is modern Western technology?",
+        "why": "Indigenous healers use plants, care for the patient's peace of mind, and may involve the ancestors."
+      },
+      "af": {
+        "prompt": "Kies AL die maniere waarop inheemse genesers pasiënte help.",
+        "options": {
+          "a": "medisinale plante gebruik",
+          "b": "die pasiënt help om rustig te voel",
+          "c": "kontak met die voorouers maak",
+          "d": "X-straalmasjiene"
+        },
+        "hint": "Watter een is moderne Westerse tegnologie?",
+        "why": "Inheemse genesers gebruik plante, sorg vir die pasiënt se gemoedsrus, en kan die voorouers betrek."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G6-T4-01-02-Q3",
+      "objective": "SSH-G6-T4-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Some medicines sold by companies today were first discovered from indigenous plants.",
+        "hint": "Healers knew plants for generations.",
+        "why": "True: companies keep finding medical uses for plants that indigenous healers have used for a long time."
+      },
+      "af": {
+        "prompt": "Sommige medisyne wat maatskappye vandag verkoop, is eers uit inheemse plante ontdek.",
+        "hint": "Genesers het plante vir geslagte lank geken.",
+        "why": "Waar: maatskappye vind steeds mediese gebruike vir plante wat inheemse genesers al lank gebruik."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T4-01-03-Q1",
+      "objective": "SSH-G6-T4-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What did Edward Jenner develop in 1796?",
+        "options": {
+          "a": "a vaccine against smallpox",
+          "b": "the first heart transplant",
+          "c": "X-rays",
+          "d": "the telescope"
+        },
+        "hint": "He used cowpox.",
+        "why": "Jenner used cowpox to protect people against smallpox: the first vaccine."
+      },
+      "af": {
+        "prompt": "Wat het Edward Jenner in 1796 ontwikkel?",
+        "options": {
+          "a": "'n entstof teen pokke",
+          "b": "die eerste hartoorplanting",
+          "c": "X-strale",
+          "d": "die teleskoop"
+        },
+        "hint": "Hy het koeipokke gebruik.",
+        "why": "Jenner het koeipokke gebruik om mense teen pokke te beskerm: die eerste entstof."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DISCOVERY_MIXED",
+        "c": "DISCOVERY_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T4-01-03-Q2",
+      "objective": "SSH-G6-T4-01-03",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "How does a vaccine protect you?",
+        "options": {
+          "a": "It teaches your body to fight the disease before you catch it",
+          "b": "It cures a disease you already have",
+          "c": "It kills all germs in the world"
+        },
+        "hint": "Vaccines are given to healthy people.",
+        "why": "A vaccine trains the body's defences so that it can fight off the disease later."
+      },
+      "af": {
+        "prompt": "Hoe beskerm 'n entstof jou?",
+        "options": {
+          "a": "Dit leer jou liggaam om die siekte te beveg voordat jy dit kry",
+          "b": "Dit genees 'n siekte wat jy reeds het",
+          "c": "Dit maak alle kieme in die wêreld dood"
+        },
+        "hint": "Entstowwe word aan gesonde mense gegee.",
+        "why": "'n Entstof oefen die liggaam se verdediging sodat dit die siekte later kan afweer."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DISCOVERY_MIXED",
+        "c": "DISCOVERY_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T4-01-03-Q3",
+      "objective": "SSH-G6-T4-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Because of vaccination, smallpox has been wiped out around the world.",
+        "hint": "It was declared gone in 1980.",
+        "why": "True: in 1980 the world was declared free of smallpox, thanks to vaccination."
+      },
+      "af": {
+        "prompt": "Danksy inenting is pokke regoor die wêreld uitgeroei.",
+        "hint": "Dit is in 1980 as verdwene verklaar.",
+        "why": "Waar: in 1980 is die wêreld vry van pokke verklaar, danksy inenting."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T4-01-04-Q1",
+      "objective": "SSH-G6-T4-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What did Louis Pasteur show about germs?",
+        "options": {
+          "a": "that germs cause many diseases",
+          "b": "that germs are good for food",
+          "c": "that germs come from bad air only",
+          "d": "that germs do not exist"
+        },
+        "hint": "This is called germ theory.",
+        "why": "Pasteur showed that tiny living germs cause diseases and make food go off."
+      },
+      "af": {
+        "prompt": "Wat het Louis Pasteur oor kieme gewys?",
+        "options": {
+          "a": "dat kieme baie siektes veroorsaak",
+          "b": "dat kieme goed is vir voedsel",
+          "c": "dat kieme net van slegte lug kom",
+          "d": "dat kieme nie bestaan nie"
+        },
+        "hint": "Dit word die kiemteorie genoem.",
+        "why": "Pasteur het gewys dat klein lewende kieme siektes veroorsaak en voedsel laat bederf."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "DISCOVERY_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T4-01-04-Q2",
+      "objective": "SSH-G6-T4-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Pasteurised milk is named after Louis Pasteur.",
+        "hint": "Heating milk kills germs.",
+        "why": "True: pasteurisation heats milk to kill germs, a method Pasteur developed."
+      },
+      "af": {
+        "prompt": "Gepasteuriseerde melk is na Louis Pasteur vernoem.",
+        "hint": "Om melk te verhit, maak kieme dood.",
+        "why": "Waar: pasteurisering verhit melk om kieme dood te maak, 'n metode wat Pasteur ontwikkel het."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T4-01-04-Q3",
+      "objective": "SSH-G6-T4-01-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the habits that help stop germs from spreading.",
+        "options": {
+          "a": "washing hands with soap",
+          "b": "covering your mouth when you cough",
+          "c": "boiling unsafe water",
+          "d": "sharing a cup with a sick friend"
+        },
+        "hint": "Which one could spread germs?",
+        "why": "Washing hands, covering coughs and boiling water stop germs. Sharing cups spreads them."
+      },
+      "af": {
+        "prompt": "Kies AL die gewoontes wat help keer dat kieme versprei.",
+        "options": {
+          "a": "hande met seep was",
+          "b": "jou mond bedek wanneer jy hoes",
+          "c": "onveilige water kook",
+          "d": "'n koppie met 'n siek vriend deel"
+        },
+        "hint": "Watter een kan kieme versprei?",
+        "why": "Hande was, hoeste bedek en water kook keer kieme. Koppies deel versprei hulle."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "SSH-G6-T4-01-05-Q1",
+      "objective": "SSH-G6-T4-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What did Robert Koch discover in 1882?",
+        "options": {
+          "a": "the germ that causes TB (tuberculosis)",
+          "b": "the smallpox vaccine",
+          "c": "X-rays",
+          "d": "how to transplant a heart"
+        },
+        "hint": "TB is a lung disease.",
+        "why": "Koch found the germ that causes tuberculosis, which helped doctors fight the disease."
+      },
+      "af": {
+        "prompt": "Wat het Robert Koch in 1882 ontdek?",
+        "options": {
+          "a": "die kiem wat TB (tuberkulose) veroorsaak",
+          "b": "die pokke-entstof",
+          "c": "X-strale",
+          "d": "hoe om 'n hart oor te plant"
+        },
+        "hint": "TB is 'n longsiekte.",
+        "why": "Koch het die kiem gevind wat tuberkulose veroorsaak, wat dokters gehelp het om die siekte te beveg."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DISCOVERY_MIXED",
+        "c": "DISCOVERY_MIXED",
+        "d": "DISCOVERY_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T4-01-05-Q2",
+      "objective": "SSH-G6-T4-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "TB mainly affects the lungs and can spread through coughing.",
+        "hint": "It spreads through the air.",
+        "why": "True: TB germs spread through the air when a sick person coughs."
+      },
+      "af": {
+        "prompt": "TB tas hoofsaaklik die longe aan en kan deur hoes versprei.",
+        "hint": "Dit versprei deur die lug.",
+        "why": "Waar: TB-kieme versprei deur die lug wanneer 'n siek persoon hoes."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T4-01-05-Q3",
+      "objective": "SSH-G6-T4-01-05",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why was Koch's discovery important?",
+        "options": {
+          "a": "Knowing the germ helped scientists find ways to test for and treat TB",
+          "b": "It ended all diseases",
+          "c": "It showed that TB is caused by bad luck"
+        },
+        "hint": "You must know the enemy to fight it.",
+        "why": "Once the germ was known, doctors could test for TB and later develop treatments."
+      },
+      "af": {
+        "prompt": "Waarom was Koch se ontdekking belangrik?",
+        "options": {
+          "a": "Om die kiem te ken het wetenskaplikes gehelp om maniere te vind om TB te toets en te behandel",
+          "b": "Dit het alle siektes beëindig",
+          "c": "Dit het gewys dat TB deur ongeluk veroorsaak word"
+        },
+        "hint": "Jy moet die vyand ken om dit te beveg.",
+        "why": "Toe die kiem bekend was, kon dokters vir TB toets en later behandelings ontwikkel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DISCOVERY_MIXED",
+        "c": "DISCOVERY_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T4-01-06-Q1",
+      "objective": "SSH-G6-T4-01-06",
+      "format": "match",
+      "en": {
+        "prompt": "Match each discovery to how it made surgery possible.",
+        "options": {
+          "a": "anaesthetics",
+          "b": "antiseptics",
+          "c": "blood transfusions",
+          "d": "X-rays"
+        },
+        "targets": {
+          "1": "seeing inside the body",
+          "2": "patients feel no pain",
+          "3": "wounds do not get infected",
+          "4": "replacing lost blood"
+        },
+        "hint": "Think of what each solved.",
+        "why": "Anaesthetics stop pain, antiseptics prevent infection, transfusions replace blood and X-rays show the inside of the body."
+      },
+      "af": {
+        "prompt": "Pas elke ontdekking by hoe dit chirurgie moontlik gemaak het.",
+        "options": {
+          "a": "narkose",
+          "b": "antiseptika",
+          "c": "bloedoortappings",
+          "d": "X-strale"
+        },
+        "targets": {
+          "1": "binne die liggaam sien",
+          "2": "pasiënte voel geen pyn nie",
+          "3": "wonde raak nie besmet nie",
+          "4": "verlore bloed vervang"
+        },
+        "hint": "Dink aan wat elkeen opgelos het.",
+        "why": "Narkose keer pyn, antiseptika voorkom infeksie, oortappings vervang bloed en X-strale wys die binnekant van die liggaam."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "4",
+        "d": "1"
+      }
+    },
+    {
+      "id": "SSH-G6-T4-01-06-Q2",
+      "objective": "SSH-G6-T4-01-06",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Before anaesthetics, why did surgeons have to work very fast?",
+        "options": {
+          "a": "Patients were awake and in great pain",
+          "b": "Hospitals closed early",
+          "c": "X-rays were too bright"
+        },
+        "hint": "Anaesthetics stop pain.",
+        "why": "Without anaesthetics patients felt everything, so surgeons operated as quickly as possible."
+      },
+      "af": {
+        "prompt": "Voor narkose, waarom moes chirurge baie vinnig werk?",
+        "options": {
+          "a": "Pasiënte was wakker en in groot pyn",
+          "b": "Hospitale het vroeg gesluit",
+          "c": "X-strale was te helder"
+        },
+        "hint": "Narkose keer pyn.",
+        "why": "Sonder narkose het pasiënte alles gevoel, dus het chirurge so vinnig moontlik geopereer."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DISCOVERY_MIXED",
+        "c": "DISCOVERY_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T4-01-06-Q3",
+      "objective": "SSH-G6-T4-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Before doctors understood germs, many patients died of infections after operations.",
+        "hint": "Instruments were not cleaned.",
+        "why": "True: dirty hands and instruments caused infections until antiseptics and cleaning were used."
+      },
+      "af": {
+        "prompt": "Voordat dokters kieme verstaan het, het baie pasiënte ná operasies aan infeksies gesterf.",
+        "hint": "Instrumente is nie skoongemaak nie.",
+        "why": "Waar: vuil hande en instrumente het infeksies veroorsaak totdat antiseptika en skoonmaak gebruik is."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "SSH-G6-T4-01-07-Q1",
+      "objective": "SSH-G6-T4-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where did Christiaan Barnard perform the world's first human heart transplant?",
+        "options": {
+          "a": "Groote Schuur Hospital in Cape Town",
+          "b": "a hospital in London",
+          "c": "Mapungubwe",
+          "d": "a ship at sea"
+        },
+        "hint": "It happened in South Africa.",
+        "why": "Barnard led the team that did the first human heart transplant at Groote Schuur Hospital, Cape Town."
+      },
+      "af": {
+        "prompt": "Waar het Christiaan Barnard die wêreld se eerste menslike hartoorplanting gedoen?",
+        "options": {
+          "a": "Groote Schuur-hospitaal in Kaapstad",
+          "b": "'n hospitaal in Londen",
+          "c": "Mapungubwe",
+          "d": "'n skip op see"
+        },
+        "hint": "Dit het in Suid-Afrika gebeur.",
+        "why": "Barnard het die span gelei wat die eerste menslike hartoorplanting by Groote Schuur-hospitaal, Kaapstad, gedoen het."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "SSH-G6-T4-01-07-Q2",
+      "objective": "SSH-G6-T4-01-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The first human heart transplant took place in the year ___.",
+        "options": {
+          "a": "1967",
+          "b": "1867",
+          "c": "2007"
+        },
+        "hint": "It was in December, in the 1960s.",
+        "why": "It took place on 3 December 1967."
+      },
+      "af": {
+        "prompt": "Die eerste menslike hartoorplanting het in die jaar ___ plaasgevind.",
+        "options": {
+          "a": "1967",
+          "b": "1867",
+          "c": "2007"
+        },
+        "hint": "Dit was in Desember, in die 1960's.",
+        "why": "Dit het op 3 Desember 1967 plaasgevind."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DATE_ORDER_MIXED",
+        "c": "DATE_ORDER_MIXED"
+      }
+    },
+    {
+      "id": "SSH-G6-T4-01-07-Q3",
+      "objective": "SSH-G6-T4-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "The patient, Louis Washkansky, lived for 18 days after the operation.",
+        "hint": "The new heart worked, but he caught an infection.",
+        "why": "True: the heart worked, but he died of pneumonia 18 days later. Later patients lived for many years."
+      },
+      "af": {
+        "prompt": "Die pasiënt, Louis Washkansky, het 18 dae ná die operasie geleef.",
+        "hint": "Die nuwe hart het gewerk, maar hy het 'n infeksie opgedoen.",
+        "why": "Waar: die hart het gewerk, maar hy is 18 dae later aan longontsteking dood. Latere pasiënte het baie jare geleef."
+      },
+      "answer": "true"
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "SSH-G6-T1-01-01",
+      "why": "Orientation to Grade 6 History, revision of Grade 5 and the baseline assessment: done with the teacher."
+    },
+    {
+      "objective": "SSH-G6-T2-01-01",
+      "why": "Revision of Term 1, baseline assessment and introduction to the topic: done with the teacher."
+    },
+    {
+      "objective": "SSH-G6-T3-01-01",
+      "why": "Introduction and baseline assessment for Democracy and citizenship: done with the teacher."
+    },
+    {
+      "objective": "SSH-G6-T4-01-01",
+      "why": "Revision of Term 3, introduction and baseline assessment for Medicine through time: done with the teacher."
+    }
+  ]
+}
