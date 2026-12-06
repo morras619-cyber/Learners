@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { messagesFor } from "@/i18n";
 
 /**
  * Minutes used out of the suggested time. Only a guide: nothing happens when the time is up,
@@ -9,14 +10,13 @@ import { useEffect, useState } from "react";
 export function GentleClock({
   startedAt,
   minutes,
-  clock,
-  takeYourTime,
+  language,
 }: {
   startedAt: string;
   minutes: number;
-  clock: (used: number, of: number) => string;
-  takeYourTime: string;
+  language: string;
 }) {
+  const { clock, takeYourTime } = messagesFor(language).test;
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
     const tick = () => setNow(Date.now());

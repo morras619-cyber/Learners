@@ -118,8 +118,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
         <GentleClock
           startedAt={view.startedAt.toISOString()}
           minutes={view.minutes}
-          clock={m.test.clock}
-          takeYourTime={m.test.takeYourTime}
+          language={learner.language}
         />
         <TestQuestion
           key={view.index}

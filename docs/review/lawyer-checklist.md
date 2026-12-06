@@ -87,3 +87,7 @@ answers below have been decided. Please mark each item "OK", "change" (with what
 19. The family calendar (Stage 31b): parents type short titles ("Project A", "Rugby") and add
     dates and times of tests, homework and sport for a child. Events are deleted 3 months after
     their date. Is that period right, and do children's activity schedules need extra care?
+20. Practice tests (Stage 31d): each test keeps the questions, the child's answers, right or
+    wrong, the kind of mistake and the time taken. They are kept until the parent deletes the
+    test or the child. Should they be deleted automatically after a time (for example at the
+    end of the school year)?

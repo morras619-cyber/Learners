@@ -23,6 +23,16 @@ import {
   updateEvent,
 } from "@/lib/calendar";
 import { deleteChild, exportChildData } from "@/lib/child-data";
+import {
+  canPracticeTest,
+  deletePracticeTest,
+  practiceTestReport,
+  practiceTestsForParent,
+  startPracticeTest,
+  submitTestAnswer,
+  testResult,
+  testView,
+} from "@/exams/practice-test";
 import { saveAvailability, setStudyDay, studyPlanForParent, todaysSession } from "@/lib/study";
 import { giveAccountConsent, withdrawAccountConsent } from "@/lib/consent";
 import {
@@ -261,6 +271,60 @@ describe("another family cannot reach the owner's STUDY PLAN", () => {
     expect(await db.studyDay.count()).toBe(0);
     const nosyChild = await getChild(db, nosy.parentId, nosy.childId);
     expect((await todaysSession(db, nosyChild, opts)).session).toBeNull();
+  });
+});
+
+describe("another family cannot reach the owner's PRACTICE TESTS", () => {
+  it("cannot start, see, answer, read the results of or delete them", async () => {
+    const opts = { allowDraftContent: true, now: new Date("2027-03-01T10:00:00Z") };
+    const topic = await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } });
+    await createEvent(
+      db,
+      owner.parentId,
+      owner.childId,
+      {
+        kind: "test",
+        title: "Test",
+        date: "2027-03-05",
+        subjectCode: "MATH",
+        topicIds: [topic.id],
+      },
+      opts,
+    );
+    const event = await db.calendarEvent.findFirstOrThrow({
+      where: { learnerProfileId: owner.childId },
+    });
+    const ownerChild = await getChild(db, owner.parentId, owner.childId);
+    const nosyChild = await getChild(db, nosy.parentId, nosy.childId);
+
+    // The nosy child cannot use the owner's calendar to start a test.
+    expect(await canPracticeTest(db, nosyChild, event.id, true)).toBe(false);
+    expect(await startPracticeTest(db, nosyChild, event.id, opts)).toBeNull();
+
+    const id = (await startPracticeTest(db, ownerChild, event.id, opts))!;
+    expect(id).toBeTruthy();
+    const before = await db.practiceTest.findUniqueOrThrow({ where: { id } });
+    expect(await testView(db, nosy.childId, id)).toBeNull();
+    expect(
+      await submitTestAnswer(db, nosy.childId, { testId: id, index: 0, answer: "1" }),
+    ).toMatchObject({ ok: false });
+    expect(await testResult(db, nosy.childId, id)).toBeNull();
+
+    await expect(practiceTestsForParent(db, nosy.parentId, owner.childId)).rejects.toBeInstanceOf(
+      ChildNotFoundError,
+    );
+    await expect(practiceTestReport(db, nosy.parentId, owner.childId, id)).rejects.toBeInstanceOf(
+      ChildNotFoundError,
+    );
+    // Their own child's id with the owner's test id: still nothing.
+    expect(await practiceTestReport(db, nosy.parentId, nosy.childId, id)).toBeNull();
+    await expect(deletePracticeTest(db, nosy.parentId, owner.childId, id)).rejects.toBeInstanceOf(
+      ChildNotFoundError,
+    );
+    expect(await deletePracticeTest(db, nosy.parentId, nosy.childId, id)).toBe(false);
+
+    expect(await db.practiceTest.findUniqueOrThrow({ where: { id } })).toEqual(before);
+    expect(await db.practiceTestAnswer.count()).toBe(0);
   });
 });
 

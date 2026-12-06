@@ -8,8 +8,15 @@ plans (`src/lib/study-plan.ts`, the planner; `src/lib/study.ts`; the parent's
 `/account/calendar/plan/[childId]` and the child's `/kids/study`). Founder decisions for 31c
 (6 December 2026): default study times Monday to Thursday, 20 minutes; a plan starts at most 3
 weeks before a test; topics with no practice questions stay in the plan as "revise from your
-school book"; tests close together share the days; only a parent can skip a day. Until practice
-tests exist (31d), the last study day before a test goes over all its topics.** Question
+school book"; tests close together share the days; only a parent can skip a day. 31d is done:
+practice tests (`src/exams/practice-test.ts`; the child's `/kids/test/[testId]`, started from a
+test or exam on `/kids/calendar` or the study plan's last day; the parent's
+`/account/children/[childId]/tests`). Founder decisions for 31d (6 December 2026): a gentle
+clock that never ends the test, with the time taken shown to the parent; retakes allowed, with
+new questions each time and every attempt kept; started on the plan's last day or any time
+from the calendar; the same XP as a practice round, whatever the mark; topics with no questions
+are left out and listed for the parent, and with no questions at all there is no practice
+test.** Question
 writing (Stage 30, Afrikaans) is paused after 30b until Stage 31 is done. The later stages in the
 Stage 25 plan move up by one number (Life Skills and others become Stage 32, and so on).
 

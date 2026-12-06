@@ -629,5 +629,11 @@ that is already in the database.
     (default Monday to Thursday, 20 minutes), sport days and the child's progress; more time for
     topics found hard; a day to go over everything before the test; adjusts after every session
     and missed day; parents skip or add days; the child's "Today's session" - **done**.
+    31d, practice tests: started from a test or exam on the child's calendar (or the study
+    plan's last day), shaped like the school test from its blueprint, at most 20 questions the
+    app can mark for certain; no hints, a gentle clock, every answer explained at the end; the
+    child sees "x out of y" and last time's mark; parents see marks per topic, kinds of
+    mistakes, time taken and what to work on next, and can delete a test; kept apart from
+    everyday practice - **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
