@@ -1,6 +1,6 @@
 # Stage 25 onwards: questions for every subject and grade
 
-**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16). Social Sciences questions, first planned as Stage 27, are still to come and will be renumbered.**
+**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are still to come and will be renumbered.**
 
 ## 1. What the founder decided (5 December 2026)
 
@@ -579,3 +579,36 @@ homophones, reported speech, active and passive voice, simile and metaphor, part
 4. **Grammar terms** follow the ATP's names (e.g. "adverb of duration", "auxiliary verb",
    "gerund"). Some answers are phrases (e.g. "for hours" as an adverb of duration); a teacher
    should confirm they match how the terms are taught.
+
+## 17. 28b as built: English Home Language Grade 4, Terms 1-4
+
+Built the same way as 28a (section 16), with shorter, simpler passages and Grade 4 grammar.
+
+**What was written.** 100 questions on 33 objectives, and 16 passages written for the app: a
+class-vote table, a novelette extract, a short story (a hen tricks a jackal), a recipe, a
+notice, a limerick, a weather table, a library dialogue, hand-washing instructions, a myth (how
+the zebra got its stripes), research notes on folktales, a poem, an advertisement, a short
+story about a new learner, a short play and a newspaper article.
+
+| Strand                              | Objectives | Questions | Classroom only |
+| ----------------------------------- | ---------- | --------- | -------------- |
+| Listening and speaking              | 17         | 0         | 17             |
+| Reading and viewing                 | 17         | 48        | 1              |
+| Writing and presenting              | 17         | 0         | 17             |
+| Language structures and conventions | 17         | 52        | 0              |
+
+Classroom only: listening and speaking, writing whole texts (as in 28a), and Term 3 reading
+weeks 5-6 (creative writing project, stage 3: the oral presentation and its rubric).
+
+**For a teacher to check:**
+
+1. **Capital letters.** The checks compare options without capitals, so "which sentence uses
+   capitals correctly" cannot be asked with whole sentences; these questions ask the child to
+   choose every word that needs a capital instead.
+2. **Abbreviations (Term 3).** The ATP names acronyms, truncation and initialisation. The
+   question uses SA (said letter by letter), Dr (a word cut short) and UNICEF (said as one
+   word). Teachers differ on whether "SA" is an initialism or an acronym.
+3. **Collective nouns and agreement.** "The team is playing well" follows the usual South
+   African school rule (a collective noun as one group takes a singular verb).
+4. **The zebra myth** is a retelling in new words of a story told in several African
+   traditions; a teacher should check it is told respectfully.

@@ -595,5 +595,6 @@ that is already in the database.
     passages written for the app (shown above a question) and English Home Language Grade 6,
     Terms 1-4 (104 questions, 16 passages; listening and whole-text writing are classroom only)
     - **done**.
+      28b, English Home Language Grade 4, Terms 1-4 (100 questions, 16 passages) - **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
