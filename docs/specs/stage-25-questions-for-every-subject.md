@@ -646,3 +646,38 @@ objective 02-03 (creative writing project: understanding the rubric, guided in c
    from the database in no fixed order, so the demo child's made-up history came out
    differently depending on what ran before. The questions are now read in a fixed order
    (objective, then question id in the file). Children still get them shuffled.
+
+## 19. 28d as built: English Home Language Grade 7, Terms 1-4
+
+Built the same way as 28a-28c (sections 16-18), with longer passages and Grade 7 language work
+(clauses, active and passive voice, reported speech, bias, stereotypes and rhetorical
+questions).
+
+**What was written.** 134 questions on 36 objectives, and 22 passages written for the app: three
+short stories, three poems, two novel extracts, a newspaper article, an advertisement, a recipe,
+a library membership form, a youth drama, research notes, a folktale, social-media posts, a map
+with directions, meeting minutes, a flyer, a diary entry, a comic strip and a bar graph. Some
+objectives name two kinds of text (for example a recipe and a poem), so some objectives have two
+passages.
+
+| Strand                              | Objectives | Questions | Classroom only |
+| ----------------------------------- | ---------- | --------- | -------------- |
+| Listening and speaking              | 18         | 0         | 18             |
+| Reading and viewing                 | 18         | 66        | 0              |
+| Writing and presenting              | 18         | 0         | 18             |
+| Language structures and conventions | 18         | 68        | 0              |
+
+Classroom only: listening and speaking, and writing whole texts (as in 28a).
+
+**For a teacher to check:**
+
+1. **Pictures described in words.** The map (Term 4), the comic strip and the bar graph (Term
+   4 revision) are described in words because the app cannot show them yet. A teacher should
+   say whether that is good enough until there are pictures.
+2. **The tortoise folktale (Term 3)** retells, in new words, a story best known from West
+   Africa, not South Africa. A teacher may prefer a South African folktale.
+3. **Term 3 project language (objective T3-04-03).** The ATP says the language work depends on
+   the topic each learner chose for the project. The questions practise spelling patterns and
+   vocabulary in context for a sample topic (endangered animals).
+4. **Borrowed words.** The question says "indaba" comes from isiZulu; it is also used in
+   isiXhosa.

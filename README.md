@@ -597,5 +597,6 @@ that is already in the database.
     - **done**.
       28b, English Home Language Grade 4, Terms 1-4 (100 questions, 16 passages) - **done**.
       28c, English Home Language Grade 5, Terms 1-4 (99 questions, 16 passages) - **done**.
+      28d, English Home Language Grade 7, Terms 1-4 (134 questions, 22 passages) - **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
