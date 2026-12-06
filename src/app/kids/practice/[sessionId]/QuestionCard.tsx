@@ -49,7 +49,13 @@ type Lesson = { heading: string; prompt: string; steps: Step[] };
 type Feedback = Extract<AnswerResult, { ok: true }>;
 
 /** Big buttons so children don't need the phone's small keyboard. */
-export function NumberPad({ onKey, deleteLabel }: { onKey: (key: string) => void; deleteLabel: string }) {
+export function NumberPad({
+  onKey,
+  deleteLabel,
+}: {
+  onKey: (key: string) => void;
+  deleteLabel: string;
+}) {
   const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "delete", "0"];
   return (
     <div className="grid w-full grid-cols-3 gap-2" data-testid="number-pad">
