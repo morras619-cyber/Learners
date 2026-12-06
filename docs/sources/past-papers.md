@@ -32,8 +32,15 @@ ANA reports: the 2012, 2013 and 2014 diagnostic reports (2014 in two parts: Inte
 Senior Phase, and First Additional Language). They describe, question by question, what
 learners got wrong and why: a source for the app's mix-up (misconception) lists.
 
-193 papers and memos in all; 31 are scanned images and need text recognition (OCR) before they
-can be analysed.
+193 papers and memos in all. 31 were scanned images; their text was recovered with Tesseract OCR
+(English and Afrikaans), on this machine, into `docs/sources/past-papers/txt/` (also not
+committed). What we learned from them, and the flags for the founder, are in
+`docs/research/exam-blueprints.md`.
+
+Some files are mislabelled on the DBE site: the 2015 "Grade 6 Afrikaans HL" paper is the English
+HL paper; the 2015 "Grade 6 English HL memo" is the Grade 7 memo; the 2015 "Grade 5 Afrikaans HL"
+paper is its memo; the 2015 "Grade 7 Afrikaans FAL" paper is the HL paper; the 2013 "Grade 5
+Afrikaans HL" paper is the FAL paper.
 
 ## What is not there (yet)
 

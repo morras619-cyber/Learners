@@ -1,9 +1,9 @@
 # Stage 31: School calendar, exam preparation and practice tests
 
-**Status: draft plan for the founder's approval (6 December 2026). Nothing in this file is built
-yet.** Question writing (Stage 30, Afrikaans) pauses after 30b; it continues after Stage 31 or
-alongside it, as the founder decides. The later stages in the Stage 25 plan move up by one
-number (Life Skills and others become Stage 32, and so on).
+**Status: approved by the founder (6 December 2026). 31a is done: test blueprints in
+`data/exams/blueprints.json`, research and flags in `docs/research/exam-blueprints.md`.** Question
+writing (Stage 30, Afrikaans) is paused after 30b until Stage 31 is done. The later stages in the
+Stage 25 plan move up by one number (Life Skills and others become Stage 32, and so on).
 
 ## 1. What the founder asked for
 

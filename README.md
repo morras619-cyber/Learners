@@ -614,5 +614,12 @@ that is already in the database.
 30. Afrikaans Huistaal and Eerste Addisionele Taal Grades 4-7, in Afrikaans only.
     30a, Afrikaans Huistaal Grade 4, Terms 1-4 (117 questions, 16 passages; drafts) - **done**.
     30b, Afrikaans Huistaal Grade 5, Terms 1-4 (110 questions, 16 passages; drafts) - **done**.
+    30c onwards paused by the founder until Stage 31 is done.
+31. School calendar, exam preparation and practice tests
+    ([plan](docs/specs/stage-31-calendar-and-exam-preparation.md)).
+    31a, past papers and test blueprints: OCR of the scanned DBE papers, 96 blueprints for every
+    subject with a written test in Grades 4-7 (`data/exams/blueprints.json`, each number cited),
+    common mistakes from the ANA reports ([research](docs/research/exam-blueprints.md); drafts) -
+    **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
