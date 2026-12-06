@@ -600,5 +600,7 @@ that is already in the database.
       28d, English Home Language Grade 7, Terms 1-4 (134 questions, 22 passages) - **done**.
       28e, English First Additional Language Grade 4, Terms 1-4 (104 questions, 16 passages) -
       **done**.
+      28f, English First Additional Language Grade 5, Terms 1-4 (101 questions, 16 passages) -
+      **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

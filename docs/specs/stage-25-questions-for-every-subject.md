@@ -717,3 +717,35 @@ objective 02-03 (creative writing project: the rubric and writing frame).
    should say whether they suit Grade 4 FAL learners.
 2. **The Sun and Moon myth (Term 3)** retells, in new words, a story told in West Africa; a
    teacher may prefer a South African myth.
+
+## 21. 28f as built: English First Additional Language Grade 5, Terms 1-4
+
+Built the same way as 28e (section 20), a little harder than Grade 4 FAL.
+
+**What was written.** 101 questions on 33 objectives, and 16 passages written for the app: a
+school-garden text with a picture (described), a novelette extract, a short story, a newspaper
+article about a library, planting instructions, a soccer poem, a weather report, a short play,
+a report with a table, a legend, research notes on folklore, a bicycle advertisement, a poem
+about a baobab, a fable, a water-cycle text with a diagram (described) and a bar graph.
+
+| Strand                              | Objectives | Questions | Classroom only |
+| ----------------------------------- | ---------- | --------- | -------------- |
+| Listening and speaking              | 17         | 0         | 17             |
+| Reading and viewing                 | 17         | 48        | 1              |
+| Writing and presenting              | 17         | 0         | 17             |
+| Language structures and conventions | 17         | 53        | 0              |
+
+Classroom only: listening and speaking, writing whole texts, and Term 3 reading objective
+02-03 (creative writing project: the rubric and writing frame).
+
+**For a teacher to check:**
+
+1. **The ATP repeats itself.** Term 3 language objective 04-02 has the same words as Term 1
+   04-01, and Term 3 04-05 the same as Term 2 04-01. The app keeps both as printed, with
+   different questions for each.
+2. **"Diminutive prefixes (African languages)"** (Term 3, 04-01) is not asked: it is about
+   other languages' word-building, and is better taught in class.
+3. **The fable "The Hare and the Tortoise"** is a very old story told in many countries,
+   retold here in new words. **The legend "Naledi's Spring"** was written for this app; it is
+   not a traditional legend, and a teacher may prefer a real South African one.
+4. **Pictures described in words:** the garden picture and the water-cycle diagram.
