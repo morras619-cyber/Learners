@@ -8,6 +8,7 @@ import { seededRng } from "./numbers";
 import {
   practiceView,
   SESSION_LENGTH,
+  SHORT_SESSION_LENGTH,
   startPractice,
   submitAnswer,
   totalXp,
@@ -128,6 +129,29 @@ describe("starting practice", () => {
     }
     expect(await db.question.count({ where: { status: { notIn: ["draft", "retired"] } } })).toBe(0);
     expect((await practiceView(db, child.id, id!))!.showsDraft).toBe(true);
+  });
+
+  it("a short round (daily missions) has 5 questions and finishes after the fifth", async () => {
+    const child = await makeChild();
+    const id = (await startPractice(db, { id: child.id, gradeNumber: 4 }, multiplicationId, {
+      ...DRAFTS,
+      rng: seededRng(2),
+      size: SHORT_SESSION_LENGTH,
+    }))!;
+    expect(await plan(id)).toHaveLength(SHORT_SESSION_LENGTH);
+    let last;
+    for (let i = 0; i < SHORT_SESSION_LENGTH; i++) {
+      const item = (await plan(id))[i];
+      last = await submitAnswer(db, child.id, {
+        sessionId: id,
+        index: i,
+        answer: answerFor(item, true),
+      });
+    }
+    expect(last).toMatchObject({ ok: true, finished: true });
+    const s = await db.practiceSession.findUniqueOrThrow({ where: { id } });
+    expect(s.completedAt).not.toBeNull();
+    expect(await db.xpLedger.count({ where: { practiceSessionId: id } })).toBeGreaterThan(0);
   });
 
   it("the screen never receives the answer", async () => {

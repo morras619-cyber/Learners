@@ -38,6 +38,9 @@ import {
 import { fromStored, type StoredContent } from "@/questions/import";
 
 export const SESSION_LENGTH = 10;
+/** A short round (Stage 32 daily missions: Remember and Keep it strong). */
+export const SHORT_SESSION_LENGTH = 5;
+export type RoundSize = typeof SESSION_LENGTH | typeof SHORT_SESSION_LENGTH;
 
 /** One question as the child sees it, plus its answer (kept on the server). */
 export type Variant = {
@@ -152,9 +155,10 @@ export async function startPractice(
   db: Db,
   learner: Learner,
   topicId: string,
-  opts: { allowDraftContent: boolean; rng?: Rng; now?: Date },
+  opts: { allowDraftContent: boolean; rng?: Rng; now?: Date; size?: RoundSize },
 ) {
   if (!z.uuid().safeParse(topicId).success) return null;
+  const size = opts.size === SHORT_SESSION_LENGTH ? SHORT_SESSION_LENGTH : SESSION_LENGTH;
   const rng = opts.rng ?? Math.random;
   const language = toLanguage(learner.language);
   const m = messagesFor(language);
@@ -172,12 +176,12 @@ export async function startPractice(
   const reached = new Map(remembered.map((m) => [m.objectiveId, toLevel(m.difficultyLevel)]));
   const startLevel = Math.min(...questions.map((q) => reached.get(q.objectiveId) ?? 1)) as Level;
 
-  // Spread the 10 questions evenly over the available templates, in a random order.
-  // Hand-written questions have one fixed answer, so asking one twice teaches nothing: a topic
-  // with only those gets up to 10, each once.
+  // Spread the questions (10, or 5 in a short round) evenly over the available templates, in a
+  // random order. Hand-written questions have one fixed answer, so asking one twice teaches
+  // nothing: a topic with only those gets up to the round's size, each once.
   const length = questions.every((q) => q.source === "authored")
-    ? Math.min(SESSION_LENGTH, questions.length)
-    : SESSION_LENGTH;
+    ? Math.min(size, questions.length)
+    : size;
   const items: PlanItem[] = [];
   while (items.length < length) {
     for (const q of shuffle(rng, questions)) {
