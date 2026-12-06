@@ -1,0 +1,2442 @@
+{
+ "key": "grade4-6_nst",
+ "title": "Grades 4-6 Natural Sciences and Technology",
+ "source": {
+  "language": "af",
+  "curriculumVersion": "2026 ATP",
+  "documentName": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Natuurwetenskappe en Tegnologie, Intermediêre fase, Graad 4-6",
+  "documentVersion": "KABV 2011",
+  "documentYear": 2011,
+  "documentFile": "docs/sources/KABV_IF_Natuurwetenskappe_en_Tegnologie_Gr4-6_2011.pdf",
+  "documentUrl": "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSIntermediate.aspx (Nonlanguages in Afrikaans: Natural Sciences and Technology)"
+ },
+ "subject": {
+  "code": "NST",
+  "en": "Natural Sciences and Technology",
+  "af": "Natuurwetenskappe en Tegnologie",
+  "page": "cover"
+ },
+ "topics": [
+  {
+   "code": "NST-G4-T1-01",
+   "en": "Living and non-living things",
+   "af": "Lewende en nie-lewende dinge",
+   "page": "17"
+  },
+  {
+   "code": "NST-G4-T1-02",
+   "en": "Structure of plants and animals",
+   "af": null,
+   "page": null,
+   "note": "The Afrikaans CAPS (KABV) leaves this part out (Grade 4 Term 1, 'Structure of plants and animals' is missing from the KABV). No official Afrikaans wording."
+  },
+  {
+   "code": "NST-G4-T1-03",
+   "en": "What plants need to grow",
+   "af": "Wat plante nodig het om te groei",
+   "page": "18"
+  },
+  {
+   "code": "NST-G4-T1-04",
+   "en": "Habitats of animals",
+   "af": "Habitatte van diere",
+   "page": "18"
+  },
+  {
+   "code": "NST-G4-T1-05",
+   "en": "Structures for animal shelters",
+   "af": "Strukture vir diere skuilings",
+   "page": "18"
+  },
+  {
+   "code": "NST-G4-T2-01",
+   "en": "Materials around us",
+   "af": "Materiaal om ons",
+   "page": "20"
+  },
+  {
+   "code": "NST-G4-T2-02",
+   "en": "Solid materials",
+   "af": "Vaste stowwe",
+   "page": "21"
+  },
+  {
+   "code": "NST-G4-T2-03",
+   "en": "Strengthening materials",
+   "af": "Versterking van materiaal",
+   "page": "22"
+  },
+  {
+   "code": "NST-G4-T2-04",
+   "en": "Strong frame structures",
+   "af": "Sterk raamstrukture",
+   "page": "22"
+  },
+  {
+   "code": "NST-G4-T3-01",
+   "en": "Energy and energy transfer",
+   "af": "Energie en Energie-oordrag",
+   "page": "23"
+  },
+  {
+   "code": "NST-G4-T3-02",
+   "en": "Energy around us",
+   "af": "Energie om ons",
+   "page": "23"
+  },
+  {
+   "code": "NST-G4-T3-03",
+   "en": "Movement and energy in a system",
+   "af": "Beweging en Energie in ‘n stelsel",
+   "page": "24"
+  },
+  {
+   "code": "NST-G4-T3-04",
+   "en": "Energy and sound",
+   "af": "Energie en klank",
+   "page": "25"
+  },
+  {
+   "code": "NST-G4-T4-01",
+   "en": "Planet Earth",
+   "af": "Die planeet Aarde",
+   "page": "27"
+  },
+  {
+   "code": "NST-G4-T4-02",
+   "en": "The Sun",
+   "af": "Die Son",
+   "page": "27"
+  },
+  {
+   "code": "NST-G4-T4-03",
+   "en": "The Earth and Sun",
+   "af": "Die Aarde en die Son",
+   "page": "28",
+   "note": "The ATP says 'The Earth and Sun'; CAPS and the KABV say 'The Earth and the Sun'."
+  },
+  {
+   "code": "NST-G4-T4-04",
+   "en": "The Moon",
+   "af": "Die Maan",
+   "page": "29"
+  },
+  {
+   "code": "NST-G4-T4-05",
+   "en": "Rocket systems",
+   "af": "Vuurpylstelsels",
+   "page": "29"
+  },
+  {
+   "code": "NST-G5-T1-01",
+   "en": "Plants and animals on Earth",
+   "af": "Plante en diere op die Aarde",
+   "page": "31"
+  },
+  {
+   "code": "NST-G5-T1-02",
+   "en": "Animal skeletons",
+   "af": "Dieregeraamtes",
+   "page": "32"
+  },
+  {
+   "code": "NST-G5-T1-03",
+   "en": "Skeletons as structures",
+   "af": "Geraamtes as strukture",
+   "page": "33"
+  },
+  {
+   "code": "NST-G5-T1-04",
+   "en": "Food chains",
+   "af": "Voedselkettings",
+   "page": "33"
+  },
+  {
+   "code": "NST-G5-T1-05",
+   "en": "Life cycles",
+   "af": "Lewensiklusse",
+   "page": "34"
+  },
+  {
+   "code": "NST-G5-T2-01",
+   "en": "Metals and non-metals",
+   "af": "Metale en nie-metale",
+   "page": "35"
+  },
+  {
+   "code": "NST-G5-T2-02",
+   "en": "Uses of metals",
+   "af": "Gebruik van metale",
+   "page": "36"
+  },
+  {
+   "code": "NST-G5-T2-03",
+   "en": "Processing materials",
+   "af": "Verwerking van materiale",
+   "page": "15",
+   "note": "The KABV content table prints 'Verwerkte materiale' for both this topic and the next; the name here is from the KABV overview table (printed page 15)."
+  },
+  {
+   "code": "NST-G5-T2-04",
+   "en": "Processed materials",
+   "af": "Verwerkte materiale",
+   "page": "38"
+  },
+  {
+   "code": "NST-G5-T3-01",
+   "en": "Stored energy in fuels",
+   "af": "Gestoorde energie in brandstof",
+   "page": "39"
+  },
+  {
+   "code": "NST-G5-T3-02",
+   "en": "Energy and electricity",
+   "af": "Energie en elektrisiteit",
+   "page": "40"
+  },
+  {
+   "code": "NST-G5-T3-03",
+   "en": "Energy and movement",
+   "af": "Energie en beweging",
+   "page": "41"
+  },
+  {
+   "code": "NST-G5-T4-01",
+   "en": "Planet Earth",
+   "af": "Die planeet Aarde",
+   "page": "42"
+  },
+  {
+   "code": "NST-G5-T4-02",
+   "en": "The surface of the Earth",
+   "af": "Oppervlak van die Aarde",
+   "page": "43",
+   "note": "The ATP says 'The surface of the Earth'; CAPS says 'Surface of the Earth'."
+  },
+  {
+   "code": "NST-G5-T4-03",
+   "en": "Sedimentary rocks",
+   "af": "Sedimentêre gesteentes",
+   "page": "44"
+  },
+  {
+   "code": "NST-G5-T4-04",
+   "en": "Fossils",
+   "af": "Fossiele",
+   "page": "45"
+  },
+  {
+   "code": "NST-G6-T1-01",
+   "en": "Photosynthesis",
+   "af": "Fotosintese",
+   "page": "47"
+  },
+  {
+   "code": "NST-G6-T1-02",
+   "en": "Nutrients in food",
+   "af": "Voedingstowwe in voedsel",
+   "page": "48"
+  },
+  {
+   "code": "NST-G6-T1-03",
+   "en": "Nutrition",
+   "af": "Voedingstowwe",
+   "page": "49"
+  },
+  {
+   "code": "NST-G6-T1-04",
+   "en": "Ecosystems and food webs",
+   "af": "Ekostelsels en voedselwebbe",
+   "page": "50"
+  },
+  {
+   "code": "NST-G6-T2-01",
+   "en": "Solids, Liquids and gases",
+   "af": "Vaste stowwe, vloeistowwe en gasse",
+   "page": "52"
+  },
+  {
+   "code": "NST-G6-T2-02",
+   "en": "Mixtures",
+   "af": "Mengsels",
+   "page": "52"
+  },
+  {
+   "code": "NST-G6-T2-03",
+   "en": "Solutions as special mixtures",
+   "af": "Oplossings as spesiale mengsels",
+   "page": "53"
+  },
+  {
+   "code": "NST-G6-T2-04",
+   "en": "Dissolving",
+   "af": "Oplossing",
+   "page": "54"
+  },
+  {
+   "code": "NST-G6-T2-05",
+   "en": "Mixtures and water resources",
+   "af": "Mengsels en water hulpbronne",
+   "page": "55"
+  },
+  {
+   "code": "NST-G6-T2-06",
+   "en": "Processes to purify water",
+   "af": "Verwerking van om water skoon te maak",
+   "page": "55",
+   "note": "Copied as printed in the KABV ('Verwerking van om water skoon te maak'); a teacher should check this wording."
+  },
+  {
+   "code": "NST-G6-T3-01",
+   "en": "Electric circuits",
+   "af": "Elektriese stroombane",
+   "page": "57"
+  },
+  {
+   "code": "NST-G6-T3-02",
+   "en": "Electrical conductors and insulators",
+   "af": "Elektriese geleiers en nie-geleiers",
+   "page": "58"
+  },
+  {
+   "code": "NST-G6-T3-03",
+   "en": "Systems to solve problems",
+   "af": "Stelsels om ‘n probleem op te los",
+   "page": "58"
+  },
+  {
+   "code": "NST-G6-T3-04",
+   "en": "Mains electricity",
+   "af": "Hoofstroom elektrisiteit",
+   "page": "59"
+  },
+  {
+   "code": "NST-G6-T4-01",
+   "en": "The Solar System",
+   "af": "Die Sonnestelsel",
+   "page": "61"
+  },
+  {
+   "code": "NST-G6-T4-02",
+   "en": "Movements of the Earth and planets",
+   "af": "Bewegings van die Aarde en planeete",
+   "page": "62",
+   "note": "The KABV prints a footnote mark (****) after 'Bewegings'; it is left out, as in the English."
+  },
+  {
+   "code": "NST-G6-T4-03",
+   "en": "The movement of the Moon",
+   "af": "Die beweging van die Maan",
+   "page": "63"
+  },
+  {
+   "code": "NST-G6-T4-04",
+   "en": "Systems for looking into space",
+   "af": "Stelsels om in die ruimte in te kyk",
+   "page": "63"
+  },
+  {
+   "code": "NST-G6-T4-05",
+   "en": "Systems to explore the Moon and Mars",
+   "af": "Stelsels om die Maan en Mars te verken",
+   "page": "64"
+  },
+  {
+   "code": "NST-G4-T1-06",
+   "en": "Remediation, revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G4-T1-07",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G4-T2-05",
+   "en": "Remediation, revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G4-T2-06",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G4-T3-05",
+   "en": "Remediation, revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G4-T3-06",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G4-T4-06",
+   "en": "Remediation, revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G4-T4-07",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G5-T1-06",
+   "en": "Remediation, revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G5-T1-07",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G5-T2-05",
+   "en": "Remediation, revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G5-T2-06",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G5-T3-04",
+   "en": "Remediation, revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G5-T3-05",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G5-T4-05",
+   "en": "Remediation, revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G5-T4-06",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G6-T1-05",
+   "en": "Remediation, revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G6-T1-06",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G6-T2-07",
+   "en": "Remediation, revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G6-T2-08",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G6-T3-05",
+   "en": "Remediation, revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G6-T3-06",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G6-T4-06",
+   "en": "Remediation, revision and consolidation",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  },
+  {
+   "code": "NST-G6-T4-07",
+   "en": "SBA (FORMAL ASSESSMENT)",
+   "af": null,
+   "page": null,
+   "note": "ATP-only topic (not in CAPS): no official Afrikaans wording."
+  }
+ ],
+ "objectives": [
+  {
+   "code": "NST-G4-T1-01-01",
+   "en": "there are many different kinds of living things",
+   "af": {
+    "concept": "Lewende dinge",
+    "text": "daar is baie verskillende soorte lewende dinge",
+    "page": 17
+   }
+  },
+  {
+   "code": "NST-G4-T1-01-02",
+   "en": "living plants and animals can carry out all the seven life processes - feeding, growing, reproducing, breathing, excreting, sensing, moving",
+   "af": {
+    "concept": "Lewende dinge",
+    "text": "lewende plante en diere kan al die sewe lewensprosesse uitvoer; voeding, groei, reproduseer, asemhaling, uitskeiding, sintuie, beweging",
+    "page": 17
+   }
+  },
+  {
+   "code": "NST-G4-T1-01-03",
+   "en": "some things appear not to be living (such as dried beans, dried yeast, a fertilised bird egg), but carry on ‘living’ given the right conditions",
+   "af": {
+    "concept": "Lewende dinge",
+    "text": "sommige dinge lyk nie lewendig nie (soos droë bone, droë gis, ‘n bevrugte voël eier), maar kan weer ‘leef’ in die regte omstandighede",
+    "page": 17
+   }
+  },
+  {
+   "code": "NST-G4-T1-01-04",
+   "en": "non-living things cannot carry out all of the seven life processes",
+   "af": {
+    "concept": "Nie-lewende dinge",
+    "text": "nie-lewende dinge kan nie al sewe die lewensprosesse uitvoer nie",
+    "page": 17
+   }
+  },
+  {
+   "code": "NST-G4-T1-01-05",
+   "en": "some things were living and are now dead: dead wood, dry leaves.",
+   "af": {
+    "concept": "Nie-lewende dinge",
+    "text": "sommige dinge het gelewe en is nou dood: dooie hout, droë blare.",
+    "page": 17
+   }
+  },
+  {
+   "code": "NST-G4-T1-02-01",
+   "en": "basic structure of plants: roots, stems, leaves, flowers, fruits, seeds",
+   "af": null,
+   "note": "The Afrikaans CAPS (KABV) leaves this part out (Grade 4 Term 1, 'Structure of plants and animals' is missing from the KABV). No official Afrikaans wording."
+  },
+  {
+   "code": "NST-G4-T1-02-02",
+   "en": "visible differences between plants: such as size, shape and colour of roots, stems, leaves, flowers, fruits and seeds",
+   "af": null,
+   "note": "The Afrikaans CAPS (KABV) leaves this part out (Grade 4 Term 1, 'Structure of plants and animals' is missing from the KABV). No official Afrikaans wording."
+  },
+  {
+   "code": "NST-G4-T1-02-03",
+   "en": "basic structure of animals: head, tail, body, limbs, sense organs",
+   "af": null,
+   "note": "The Afrikaans CAPS (KABV) leaves this part out (Grade 4 Term 1, 'Structure of plants and animals' is missing from the KABV). No official Afrikaans wording."
+  },
+  {
+   "code": "NST-G4-T1-02-04",
+   "en": "visible differences between animals: such as size, shape, body covering and sense organs",
+   "af": null,
+   "note": "The Afrikaans CAPS (KABV) leaves this part out (Grade 4 Term 1, 'Structure of plants and animals' is missing from the KABV). No official Afrikaans wording."
+  },
+  {
+   "code": "NST-G4-T1-03-01",
+   "en": "plants need light, water and air to grow",
+   "af": {
+    "concept": "Kondisies vir groei",
+    "text": "plante moet lig, water en lug hê om te groei",
+    "page": 18
+   }
+  },
+  {
+   "code": "NST-G4-T1-03-02",
+   "en": "new plants can grow from cuttings and seeds",
+   "af": {
+    "concept": "Kondisies vir groei",
+    "text": "nuwe plante kan groei van steggies en saad",
+    "page": 18
+   }
+  },
+  {
+   "code": "NST-G4-T1-03-03",
+   "en": "seeds need water and warmth to grow (germination of seeds)",
+   "af": {
+    "concept": "Kondisies vir groei",
+    "text": "saad benodig water en warmte om te groei (ontkieming van sade)",
+    "page": 18
+   }
+  },
+  {
+   "code": "NST-G4-T1-04-01",
+   "en": "a habitat is the place where a plant or animal lives",
+   "af": {
+    "concept": "Verskillende habitatte",
+    "text": "‘n habitat is die plek waar ‘n plant of dier lewe",
+    "page": 18
+   }
+  },
+  {
+   "code": "NST-G4-T1-04-02",
+   "en": "there are different kinds of habitats such as grassland, forest, river, sea",
+   "af": {
+    "concept": "Verskillende habitatte",
+    "text": "daar is verskillende tipes van habitatte, soos grasveld, bos, rivier, see",
+    "page": 18
+   }
+  },
+  {
+   "code": "NST-G4-T1-04-03",
+   "en": "animals need a habitat for food, water, a place to shelter, have babies and escape from dangers",
+   "af": {
+    "concept": "Behoefte aan ‘n habitatte",
+    "text": "diere moet ‘n habitat hê vir kos, water, ‘n plek om te skuiling, babas te hê en om veilig te wees",
+    "page": 18
+   }
+  },
+  {
+   "code": "NST-G4-T1-05-01",
+   "en": "animal shelters can be natural including nests, shells, hollow trees, wasp nests or human made including dog kennels, cages, kraals, stables",
+   "af": {
+    "concept": "Diere skuilings",
+    "text": "diere skuilings kan natuurlik wees insluitende neste, skulpe, hol bome, perdeby nes of mensgemaakte hondehokke, hokke, krale, stalle",
+    "page": 18
+   }
+  },
+  {
+   "code": "NST-G4-T1-05-02",
+   "en": "animal shelters can be shell or frame structures, can have different shapes and sizes, and can be made from different materials",
+   "af": {
+    "concept": "Diere skuilings",
+    "text": "diereskuilings kan dop- of raamstrukture wees, kan verskillende vorms en groottes hê, en kan gemaak word van verskillende materiale",
+    "page": 18
+   }
+  },
+  {
+   "code": "NST-G4-T2-01-01",
+   "en": "solids, liquids and gases make up all the materials around us",
+   "af": {
+    "concept": "Vaste stowwe, vloeistowwe en gasse",
+    "text": "vaste stowwe, vloeistowwe en gasse maak al die materiaal rondom ons uit",
+    "page": 20
+   }
+  },
+  {
+   "code": "NST-G4-T2-01-02",
+   "en": "some properties of solids, liquids and gases\n– solids keep their shape\n– liquids flow and take the shape of their container\n– gases, such as air, tend to spread out, have no definite shape but can be contained (like in a balloon)",
+   "af": {
+    "concept": "Vaste stowwe, vloeistowwe en gasse",
+    "text": "‘n paar eienskappe van vastestowwe, vloeistowwe en gasse\n– vastestowwe behou hul vorm\n– vloeistowwe vloei en neem die vorm van die houer aan\n– gasse, soos lug, is geneig om te versprei, het geen definitiewe vorm nie maar kan saamgevat word (soos in ‘n ballon)",
+    "page": 20
+   }
+  },
+  {
+   "code": "NST-G4-T2-01-03",
+   "en": "heating and cooling (removing heat) cause solids, liquids and gases to change state\n– a solid first changes to a liquid (melting) when heated and then the liquid changes to a gas (evaporating) on further heating\n– gas first changes to a liquid (condensing) when cooled and then the liquid changes to a solid (freezing/solidifying) when cooled further",
+   "af": {
+    "concept": "Verandering van die toestand",
+    "text": "verhitting en verkoeling (verwydering van hitte) veroorsaak vastestowwe, vloeistowwe en gasse om hulle toestand te verander\n– ‘n soliede stof sal eerste verander na ‘n vloeistof (smelt) wanneer dit verhit word en dan verander die vloeistof na ‘n gas (verdamp) met verdere verwarming\n– gas verander eerste na ‘n vloeistof (kondensasie) wanneer dit afkoel word en dan verander ‘n vloeistof aan ‘n soliede stof (vries) wanneer dit verder afgekoel word",
+    "page": 20
+   }
+  },
+  {
+   "code": "NST-G4-T2-01-04",
+   "en": "water evaporates, condenses, freezes and melts in the water cycle",
+   "af": {
+    "concept": "Die watersiklus",
+    "text": "water verdamp, kondenseer, vries en smelt in die watersiklus",
+    "page": 20
+   }
+  },
+  {
+   "code": "NST-G4-T2-02-01",
+   "en": "examples of some raw materials we use to make other useful materials\n– sand is used to make glass\n– clay is used to make ceramics\n– coal and oil are used to make plastics, paints and fabrics\n– wood and fibre from plants are used to make paper\n– animal wool and hide are used to make fabrics and leather",
+   "af": {
+    "concept": "Onverwerkte en verwerkte material",
+    "text": "voorbeelde van ‘n onverwerkte materiaal wat gebruik word om ander nuttige material te maak\n– sand word gebruik om glas te maak\n– klei word gebruik om keramiek te maak\n– steenkool en olie wat gebruik word om plastiek, verf en materiale te maak\n– hout en vesel van plante kan gebruik word om papier te maak\n– wol en vel van diere word gebruik om tekstiele en leer te maak",
+    "page": 21
+   }
+  },
+  {
+   "code": "NST-G4-T2-02-02",
+   "en": "raw and manufactured materials have specific properties.",
+   "af": {
+    "concept": "Eienskappe van material",
+    "text": "onverwerkte en verwerkte materiale het spesifieke eienskappe.",
+    "page": 21
+   }
+  },
+  {
+   "code": "NST-G4-T2-02-03",
+   "en": "These properties can include being hard or soft, stiff or flexible, strong or weak, light or heavy, waterproof or absorbent",
+   "af": {
+    "concept": "Eienskappe van material",
+    "text": "Hierdie eienskappe kan hard of sag, styf of buigbare, sterk of swak, lig of swaar, waterdig of absorberende wees",
+    "page": 21
+   }
+  },
+  {
+   "code": "NST-G4-T2-03-01",
+   "en": "there are different ways to strengthen materials (such as paper) to build a strong structure:\n– we can fold paper into hollow pillars which are circular, triangular or square\n– we can roll paper into long thin tubes (struts)",
+   "af": {
+    "concept": "Maniere om materiaal te versterk",
+    "text": "daar is verskillende maniere om materiaal te versterk (soos papier) om ‘n sterk struktuur te bou:\n– ons kan papier vou om hol pilare te vorm wat rond, driehoekige of vierkantige kan wees\n– ons kan die papier in lang, dun buise (stutte) rol",
+    "page": 22
+   }
+  },
+  {
+   "code": "NST-G4-T2-04-01",
+   "en": "struts are joined into triangular shapes making a strong, stable structure, such as in roof trusses, bridges, cranes, pylons and skeletons (limb bones are struts)",
+   "af": {
+    "concept": "Stutte en raamstrukture",
+    "text": "stutte word verbind in driehoekige vorms wat ‘n sterk, stabiele struktuur vorm, soos in dakkappe, brûe, hyskrane, kragmaste en geraamtes (ledemaatbene is stutte)",
+    "page": 22
+   }
+  },
+  {
+   "code": "NST-G4-T2-04-02",
+   "en": "indigenous, traditional homes such as a Zulu hut (uguqa), Xhosa (rontabile and ungqu-phantsi) and Nama (matjieshuis) make use of a framework of struts (such as branches)",
+   "af": {
+    "concept": "Inheemse strukture",
+    "text": "inheemse, tradisionele huise soos ‘n Zoeloe-hut (uguqa), Xhosa (rontabile en ungqu-phantsi) en Nama (matjieshuis) maak gebruik van ‘n raamwerk van stutte (soos takke)",
+    "page": 22
+   }
+  },
+  {
+   "code": "NST-G4-T3-01-01",
+   "en": "we use energy for everything we do",
+   "af": {
+    "concept": "Energie vir lewe",
+    "text": "ons gebruik energie vir alles wat ons doen",
+    "page": 23
+   }
+  },
+  {
+   "code": "NST-G4-T3-01-02",
+   "en": "we get our energy from food",
+   "af": {
+    "concept": "Energie vir lewe",
+    "text": "ons kry energie uit voedsel",
+    "page": 23
+   }
+  },
+  {
+   "code": "NST-G4-T3-01-03",
+   "en": "energy in our food comes from the Sun (plants use the energy from the Sun to make food for themselves and for animals and people)",
+   "af": {
+    "concept": "Energie vir lewe",
+    "text": "energie in ons voedsel kom van die Son (plante gebruik die energie van die Son om voedsel te maak vir hulself en vir diere en mense)",
+    "page": 23
+   }
+  },
+  {
+   "code": "NST-G4-T3-01-04",
+   "en": "energy is transferred from the Sun, to plants, to animals in a sequence known as an energy chain/ food chain",
+   "af": {
+    "concept": "Energie van die Son",
+    "text": "energie word oorgedra van die Son, na plante, na diere in ‘n volgorde wat bekend is as ‘n energie-/ voedselketting",
+    "page": 23
+   }
+  },
+  {
+   "code": "NST-G4-T3-02-01",
+   "en": "we are aware of energy around us, including movement, heat, light, sound energy is also stored in sources such as food, wood, coal, oil products*, natural gas",
+   "af": {
+    "concept": "Energie",
+    "text": "ons is bewus van energie om ons, soos beweging, hitte, lig, klank\nenergie word ook gestoor in bronne soos voedsel, hout, steenkool, olie produkte *, natuurlike gas",
+    "page": 23
+   },
+   "note": "The ATP joins two CAPS bullets into one line; both KABV lines are given."
+  },
+  {
+   "code": "NST-G4-T3-02-02",
+   "en": "energy can be transferred from a source to where it is needed",
+   "af": {
+    "concept": "Energie",
+    "text": "energie kan oorgedra word van een bron tot waar dit benodig word",
+    "page": 23
+   }
+  },
+  {
+   "code": "NST-G4-T3-02-03",
+   "en": "machines and appliances need an input of energy to make them work",
+   "af": {
+    "concept": "Inset en uitset van energie",
+    "text": "masjiene en toerusting benodig energie insette om hulle te laat werk",
+    "page": 23
+   }
+  },
+  {
+   "code": "NST-G4-T3-02-04",
+   "en": "machines and appliances provide an output of energy (work) useful to us",
+   "af": {
+    "concept": "Inset en uitset van energie",
+    "text": "masjiene en toerusting verskaf energie uitsette (werk) wat vir ons nuttig is",
+    "page": 23
+   }
+  },
+  {
+   "code": "NST-G4-T3-03-01",
+   "en": "many musical instruments (systems) use movement input energy (such as blowing, beating and plucking) to make them work",
+   "af": {
+    "concept": "Beweging en musiekinstrumente",
+    "text": "baie musiekinstrumente (stelsels) gebruik bewegings energie insette (soos blaas, klop en pluk) om hulle te laat werk",
+    "page": 24
+   }
+  },
+  {
+   "code": "NST-G4-T3-03-02",
+   "en": "many instruments have parts that can move or vibrate",
+   "af": {
+    "concept": "Beweging en musiekinstrumente",
+    "text": "baie musiekinstrumente het dele wat kan beweeg of vibreer",
+    "page": 24
+   }
+  },
+  {
+   "code": "NST-G4-T3-03-03",
+   "en": "musical instruments produce sound as the main output energy",
+   "af": {
+    "concept": "Beweging en musiekinstrumente",
+    "text": "musiekinstrumente produseer klank as die vernaamste uitset energie",
+    "page": 24
+   }
+  },
+  {
+   "code": "NST-G4-T3-04-01",
+   "en": "musical instruments make sounds through vibrations\n– the sound always moves outwards from the part that is vibrating\n– we can feel or hear vibrations\n– vibrations travel through materials such as air, water, plastic, metal and wood",
+   "af": {
+    "concept": "Vibrasies en klank",
+    "text": "musiekinstrumente maak geluide deur vibrasies\n– die klank beweeg altyd uitwaarts vanaf die deel wat vibreer\n– ons kan vibrasies voel of hoor\n– die vibrasies beweeg deur materiale soos lug, water, plastiek, metaal en hout",
+    "page": 25
+   }
+  },
+  {
+   "code": "NST-G4-T3-04-02",
+   "en": "sounds can be made loud or soft (volume)",
+   "af": {
+    "concept": "Maak geluide",
+    "text": "geluide kan hard of sag (volume) wees",
+    "page": 25
+   }
+  },
+  {
+   "code": "NST-G4-T3-04-03",
+   "en": "sounds can be made high or low (pitch)",
+   "af": {
+    "concept": "Maak geluide",
+    "text": "klanke kan hoog of laag (toonhoogte) wees",
+    "page": 25
+   }
+  },
+  {
+   "code": "NST-G4-T3-04-04",
+   "en": "sound that is loud, unpleasant or harmful to our ears and continues for a long time, is described as noise pollution",
+   "af": {
+    "concept": "Geraasbesoedeling",
+    "text": "klanke wat hard, onaangename of skadelike vir ons ore is of oor ‘n lang periode strek, word beskryf as geraasbesoedeling",
+    "page": 25
+   }
+  },
+  {
+   "code": "NST-G4-T3-04-05",
+   "en": "noise pollution can cause permanent damage to hearing (hearing aids can help people who are hearing-impaired)",
+   "af": {
+    "concept": "Geraasbesoedeling",
+    "text": "geraasbesoedeling kan permanente skade aan die verhoor veroorsaak (gehoorapparate kan help om mense wat gehoorgestremd is te laat hoor)",
+    "page": 25
+   }
+  },
+  {
+   "code": "NST-G4-T4-01-01",
+   "en": "the Earth is round like a ball (sphere) and is made of rock",
+   "af": {
+    "concept": "Kenmerke van die Aarde",
+    "text": "die aarde is rond soos ‘n bal (sfeer) en is gemaak van die rots",
+    "page": 27
+   }
+  },
+  {
+   "code": "NST-G4-T4-01-02",
+   "en": "the main surface features of the Earth are land (rocks and soil), water and air",
+   "af": {
+    "concept": "Kenmerke van die Aarde",
+    "text": "die belangrikste oppervlaktes van die Aarde is land (rotse en grond), water en lug",
+    "page": 27
+   }
+  },
+  {
+   "code": "NST-G4-T4-01-03",
+   "en": "most of the surface of the Earth is covered with water (oceans and seas)",
+   "af": {
+    "concept": "Kenmerke van die Aarde",
+    "text": "die meeste van die oppervlak van die Aarde is bedek met water (oseane en seë)",
+    "page": 27
+   }
+  },
+  {
+   "code": "NST-G4-T4-01-04",
+   "en": "the land we can see is made up of continents* and islands",
+   "af": {
+    "concept": "Kenmerke van die Aarde",
+    "text": "die land wat ons kan sien, is gemaak van kontinente * en eilande",
+    "page": 27
+   }
+  },
+  {
+   "code": "NST-G4-T4-01-05",
+   "en": "there is a thin layer of air surrounding the Earth",
+   "af": {
+    "concept": "Kenmerke van die Aarde",
+    "text": "daar is ‘n dun laag van lug rondom die Aarde",
+    "page": 27
+   }
+  },
+  {
+   "code": "NST-G4-T4-01-06",
+   "en": "the Earth has many different habitats for living things",
+   "af": {
+    "concept": "Kenmerke van die Aarde",
+    "text": "die Aarde het baie verskillende habitatte vir lewende dinge",
+    "page": 27
+   }
+  },
+  {
+   "code": "NST-G4-T4-01-07",
+   "en": "the Earth is a planet in space",
+   "af": {
+    "concept": "Aarde en die Ruimte",
+    "text": "die Aarde is ‘n planeet in die ruimte",
+    "page": 27
+   }
+  },
+  {
+   "code": "NST-G4-T4-01-08",
+   "en": "from the Earth we can see the Sun, Moon and stars",
+   "af": {
+    "concept": "Aarde en die Ruimte",
+    "text": "van die Aarde kan ons die Son, Maan en sterre sien",
+    "page": 27
+   }
+  },
+  {
+   "code": "NST-G4-T4-02-01",
+   "en": "the Sun is a star\n– the Sun is made of hot gas and gives out heat and light\n– the Sun is very big (much bigger than the Earth)\n– the Sun is very far away, but is the closest star to the Earth",
+   "af": {
+    "concept": "Ons naaste ster",
+    "text": "die Son is ‘n ster\n– die Son bestaan uit warm gas en gee hitte en lig af\n– die Son is baie groot (baie groter as die Aarde)\n– die Son is baie ver weg, maar dit is die naaste ster aan die Aarde",
+    "page": 27
+   },
+   "note": "The ATP splits one CAPS bullet into two lines; the matching part of the KABV bullet is given."
+  },
+  {
+   "code": "NST-G4-T4-02-02",
+   "en": "the Sun provides heat and light to the Earth for living things",
+   "af": {
+    "concept": "Ons naaste ster",
+    "text": "die Son verskaf hitte en lig na die Aarde en lewende dinge",
+    "page": 27
+   },
+   "note": "The ATP splits one CAPS bullet into two lines; the matching part of the KABV bullet is given."
+  },
+  {
+   "code": "NST-G4-T4-03-01",
+   "en": "the Earth moves around the Sun in a pathway called the orbit\n– the Sun is a star and is at the centre of the solar system**\n– the Earth is one of eight planets*** in the solar system",
+   "af": {
+    "concept": "Beweging om die Son",
+    "text": "die Aarde beweeg in ‘n baan om die Son wat ‘n wentelbaan genoem word\n– die Son is ‘n ster in die middel van die Sonnestelsel. **\n– die Aarde is een van agt planeete in die Sonnestelsel ***",
+    "page": 28
+   }
+  },
+  {
+   "code": "NST-G4-T4-03-02",
+   "en": "the Earth gets the right amount of light and heat from the Sun for supporting life",
+   "af": {
+    "concept": "Die son en lewe",
+    "text": "die Aarde kry die regte hoeveelheid lig en hitte van die Son vir die ondersteuning van lewe",
+    "page": 28
+   }
+  },
+  {
+   "code": "NST-G4-T4-04-01",
+   "en": "the Moon is a ball of rock in space\n– there is no air and water on the Moon\n– the Moon is smaller than the Earth\n– the Moon is closer to the Earth than the Sun",
+   "af": {
+    "concept": "Kenmerke van die Maan",
+    "text": "die Maan is ‘n bal van rots in die ruimte\n– daar is geen lug en water op die Maan nie\n– die Maan is kleiner as die Aarde\n– die Maan is nader aan die Aarde as die Son",
+    "page": 29
+   }
+  },
+  {
+   "code": "NST-G4-T4-04-02",
+   "en": "the Sun’s light shines onto the surface of the Moon\n– we can only see that part of the Moon which the sunlight shines on\n– the changing pattern of sunlight on the Moon is called the phases of the moon\n– the pattern repeats every 29 ½ days (about a month)",
+   "af": {
+    "concept": "Fases van die Maan",
+    "text": "die Son se lig skyn op die oppervlak van die Maan\n– ons kan net die deel van die Maan sien waaarop die Son skyn\n– die veranderende patroon van sonlig op die Maan word die fases van die Maan genoem\n– die patroon herhaal elke 29 ½ dae (ongeveer ‘n Maand)",
+    "page": 29
+   }
+  },
+  {
+   "code": "NST-G4-T4-04-03",
+   "en": "cultural stories about the Moon tell us about the importance of the Moon in people’s lives",
+   "af": {
+    "concept": "Maan stories",
+    "text": "kulturêle stories oor die Maan vertel ons oor die belangrikheid van die Maan in mense se lewens",
+    "page": 29
+   }
+  },
+  {
+   "code": "NST-G4-T4-05-01",
+   "en": "people have used rockets to go into space and to travel to the Moon",
+   "af": {
+    "concept": "Vuurpylmodel",
+    "text": "mense maak gebruik van vuurpyle om in die ruimte in te gaan en na die Maan te reis",
+    "page": 29
+   }
+  },
+  {
+   "code": "NST-G4-T4-05-02",
+   "en": "a rocket is a system used to propel vehicles into space",
+   "af": {
+    "concept": "Vuurpylmodel",
+    "text": "‘n vuurpyl is ‘n stelsel wat gebruik word om voertuie in die ruimte in te stuur",
+    "page": 29
+   }
+  },
+  {
+   "code": "NST-G4-T4-05-03",
+   "en": "A rocket moves by pushing exhaust gases out through its back end",
+   "af": {
+    "concept": "Vuurpylmodel",
+    "text": "‘n vuurpyl beweeg deur middle van uitlaatgasse wat aan sy agterkant uitgestoot word",
+    "page": 29
+   }
+  },
+  {
+   "code": "NST-G5-T1-01-01",
+   "en": "there are many different plants and animals living in different habitats on Earth* (South Africa has a wide variety of indigenous plants and animals and their habitats)",
+   "af": {
+    "concept": "Baie verskillende plante en diere",
+    "text": "daar is baie verskillende plante en diere wat in verskillende habitatte op die Aarde lewe * (Suid- Afrika het ‘n wye verskeidenheid van inheemse plante en diere en hulle habitatte)",
+    "page": 31
+   }
+  },
+  {
+   "code": "NST-G5-T1-01-02",
+   "en": "plants and animals depend on each other",
+   "af": {
+    "concept": "Inter-afhanklikheid",
+    "text": "plante en diere is afhanklik van mekaar",
+    "page": 31
+   }
+  },
+  {
+   "code": "NST-G5-T1-01-03",
+   "en": "they also depend on the resources available (such as air, water, soil, food, and places to hide) in their own habitats",
+   "af": {
+    "concept": "Inter-afhanklikheid",
+    "text": "hulle is ook afhang van beskikbare hulpbronne (soos lug, water, grond, kos, en plekke om weg te kruip) in hulle eie habitat",
+    "page": 31
+   }
+  },
+  {
+   "code": "NST-G5-T1-01-04",
+   "en": "there are many different kinds of animals,\n– some do not have bones, and some have hard outer ‘skins’ or shells (invertebrates)",
+   "af": {
+    "concept": "Diersoorte",
+    "text": "daar is baie verskillende soorte diere,\n– sommige het geen bene, en ‘n paar ander harde buitenste “velle” of skulpe (invertebrate/ongewerfelde diere)",
+    "page": 31
+   },
+   "note": "CAPS prints these as one bullet with a sub-point; the KABV prints two bullets. Both KABV lines are given."
+  },
+  {
+   "code": "NST-G5-T1-01-05",
+   "en": "some have bones (vertebrates)",
+   "af": {
+    "concept": "Diersoorte",
+    "text": "sommige het bene (vertebrate/werweldiere)",
+    "page": 31
+   }
+  },
+  {
+   "code": "NST-G5-T1-02-01",
+   "en": "a vertebrate skeleton consists of bones and joints, and is inside the body",
+   "af": {
+    "concept": "Geraamtes van werweldiere",
+    "text": "‘n gewerwelde skelet bestaan uit bene en gewrigte, en is binne-in die liggaam",
+    "page": 32
+   }
+  },
+  {
+   "code": "NST-G5-T1-02-02",
+   "en": "bones are hard and form a strong frame structure",
+   "af": {
+    "concept": "Geraamtes van werweldiere",
+    "text": "bene is hard en vorm ‘n sterk raamstruktuur",
+    "page": 32
+   }
+  },
+  {
+   "code": "NST-G5-T1-02-03",
+   "en": "a skeleton provides support for an animal’s body and protection for its organs;\n– skull - protects the brain\n– backbone with vertebrae - protects the spinal cord\n– ribs - protect the lungs and heart\n– shoulder blades, arms, legs, hip bones – for movement",
+   "af": {
+    "concept": "Geraamtes van werweldiere",
+    "text": "‘n geraamte bied ondersteuning vir ‘n dier se liggaam en die beskerming van sy organe\n– skedel - beskerm die brein\n– ruggraat met rugwerwels - beskerm die rugmurg\n– ribbes - die beskerming van die longe en hart\n– skouerblaaie, arms, bene, heupbene - vir beweging",
+    "page": 32
+   }
+  },
+  {
+   "code": "NST-G5-T1-02-04",
+   "en": "vertebrate animals can move because there are\n– muscles attached to the skeleton",
+   "af": {
+    "concept": "Beweging",
+    "text": "gewerwelde diere kan beweeg, want daar is:\n– spiere wat vasgeheg is aan die skelet",
+    "page": 32
+   },
+   "note": "The ATP splits one CAPS bullet into two lines; the matching part of the KABV bullet is given."
+  },
+  {
+   "code": "NST-G5-T1-02-05",
+   "en": "joints between the bones*** (In this grade, details about how muscles are attached, and the structure of joints are not required)",
+   "af": {
+    "concept": "Beweging",
+    "text": "gewrigte tussen die bene ***",
+    "page": 32
+   },
+   "note": "The ATP adds the CAPS footnote in brackets. The KABV prints that footnote separately; only the main line is given here."
+  },
+  {
+   "code": "NST-G5-T1-03-01",
+   "en": "a vertebrate skeleton is a frame structure (also refer to grade 4 Matter & Materials)",
+   "af": {
+    "concept": "Raam en dopstrukture",
+    "text": "‘n gewerwelde skelet is ‘n raamstruktuur (verwys ook na die graad 4 Materie en Materiale)",
+    "page": 33
+   }
+  },
+  {
+   "code": "NST-G5-T1-03-02",
+   "en": "some invertebrate skeletons are shell structures such as that of a crab",
+   "af": {
+    "concept": "Raam en dopstrukture",
+    "text": "sommige ongewerwelde geraamtes is dop strukture soos dié van ‘n krap",
+    "page": 33
+   }
+  },
+  {
+   "code": "NST-G5-T1-04-01",
+   "en": "green plants make their own food** and build their branches and stems using water and carbon dioxide from the air, and energy from sunlight. (This important process is called “photosynthesis.” However no further detail is required in this grade, learners will deal with it in detail only in higher grades). Plants use carbon dioxide from the air and release oxygen into the air",
+   "af": {
+    "concept": "Voedsel en eetgewoontes",
+    "text": "groen plante maak hul eie voedsel ** en bou hulle takke en stingels deur water, koolstofdioksied uit die lug, en die energie van sonlig. Plante gebruik koolsuurgas uit die lug en stel suurstof aan die lug vry",
+    "page": 33
+   },
+   "note": "The ATP adds the CAPS footnote in brackets. The KABV prints that footnote separately; only the main line is given here."
+  },
+  {
+   "code": "NST-G5-T1-04-02",
+   "en": "animals need food to carry out their life processes (to move, feed, grow, sense the environment, excrete, breathe and reproduce)",
+   "af": {
+    "concept": "Voedsel en eetgewoontes",
+    "text": "diere het voedsel nodig om hul lewensprosesse uit te voer (om te beweeg, te eet, te groei, sintuie, uitskeiding, asemhaal en voortplanting)",
+    "page": 33
+   }
+  },
+  {
+   "code": "NST-G5-T1-04-03",
+   "en": "all animals depend on plants as their primary source of food (herbivores, carnivores and omnivores)",
+   "af": {
+    "concept": "Voedsel en eetgewoontes",
+    "text": "alle diere is afhanklik van plante as hulle primêre bron van voedsel (herbivore, karnivore en omnivore)",
+    "page": 33
+   }
+  },
+  {
+   "code": "NST-G5-T1-04-04",
+   "en": "a food chain describes the feeding relationships between plants and animals.",
+   "af": {
+    "concept": "Voedsel en eetgewoontes",
+    "text": "‘n voedselketting beskryf die voedsel verhoudings tussen plante en diere.",
+    "page": 33
+   }
+  },
+  {
+   "code": "NST-G5-T1-04-05",
+   "en": "a food chain\n– starts with a plant, (produces foods)\n– then follows with an animal that eats the plant\n– after that with an animal that eats that animal",
+   "af": {
+    "concept": "Voedsel en eetgewoontes",
+    "text": "‘n voedselketting\n– begin met ‘n plant (produseer kos)\n– dan volg die dier wat die plant vreet\n– daarna ‘n dier wat daardie dier eet",
+    "page": 33
+   },
+   "note": "The ATP splits one CAPS bullet into two lines; the matching part of the KABV bullet is given."
+  },
+  {
+   "code": "NST-G5-T1-04-06",
+   "en": "includes the transfer of energy which flows from the plant through to the last animal in the chain",
+   "af": {
+    "concept": "Voedsel en eetgewoontes",
+    "text": "energie vloei van die plant deur tot by die laaste dier in die ketting",
+    "page": 33
+   },
+   "note": "The ATP splits one CAPS bullet into two lines; the matching part of the KABV bullet is given."
+  },
+  {
+   "code": "NST-G5-T1-05-01",
+   "en": "plants and animals grow and develop throughout their lives",
+   "af": {
+    "concept": "Groei en ontwikkeling",
+    "text": "plante en diere groei en ontwikkel regdeur hulle lewens",
+    "page": 34
+   }
+  },
+  {
+   "code": "NST-G5-T1-05-02",
+   "en": "a life cycle describes the stages and processes that take place as a plant or animal grows and develops",
+   "af": {
+    "concept": "Groei en ontwikkeling",
+    "text": "‘n lewensiklus beskryf die fases en prosesse wat plaasvind as ‘n plant of dier groei en ontwikkel",
+    "page": 34
+   }
+  },
+  {
+   "code": "NST-G5-T1-05-03",
+   "en": "a life cycle describes how one generation of a plant or animal gives rise to the next generation through reproduction",
+   "af": {
+    "concept": "Groei en ontwikkeling",
+    "text": "‘n lewensiklus beskryf hoe een geslag van ‘n plant of dier aanleiding gee tot die volgende generasie deur voortplanting",
+    "page": 34
+   }
+  },
+  {
+   "code": "NST-G5-T1-05-04",
+   "en": "death can occur at any stage of the life cycle",
+   "af": {
+    "concept": "Groei en ontwikkeling",
+    "text": "dood kan op enige stadium van die lewensiklus plaasvind",
+    "page": 34
+   }
+  },
+  {
+   "code": "NST-G5-T1-05-05",
+   "en": "many animals care for their young in order for them to grow and develop",
+   "af": {
+    "concept": "Groei en ontwikkeling",
+    "text": "baie diere sorg vir hul kleintjies sodat hulle kan groei en ontwikkel",
+    "page": 34
+   }
+  },
+  {
+   "code": "NST-G5-T2-01-01",
+   "en": "metals are used to make things because they have certain properties",
+   "af": {
+    "concept": "Eienskappe van metale",
+    "text": "metale word gebruik om dinge te maak, want hulle het sekere eienskappe",
+    "page": 35
+   }
+  },
+  {
+   "code": "NST-G5-T2-01-02",
+   "en": "some properties of metals\n– shiny\n– hard\n– strong\n– can be hammered, shaped (malleable) and made into thin wires without breaking (ductile)\n– melt at high temperatures",
+   "af": {
+    "concept": "Eienskappe van metale",
+    "text": "‘n paar eienskappe van metale is:\n– blink\n– hard\n– sterk\n– kan gevorm word, (smeebaar) en in dun drade gemaak word sonder om te breek (buigbaar)\n– smelt by hoë temperature",
+    "page": 35
+   }
+  },
+  {
+   "code": "NST-G5-T2-01-03",
+   "en": "metals are mined from the Earth* (How and where metals are mined is covered in Social Sciences)",
+   "af": {
+    "concept": "Eienskappe van metale",
+    "text": "metale word uit die Aarde gemyn *",
+    "page": 35
+   },
+   "note": "The ATP adds the CAPS footnote in brackets. The KABV prints that footnote separately; only the main line is given here."
+  },
+  {
+   "code": "NST-G5-T2-01-04",
+   "en": "non-metals are used to make things because they have certain properties",
+   "af": {
+    "concept": "Eienskappe van nie-metale",
+    "text": "nie-metale word gebruik om dinge te maak, want hulle het sekere eienskappe",
+    "page": 35
+   }
+  },
+  {
+   "code": "NST-G5-T2-01-05",
+   "en": "some properties** (There are many different non-metals and they have a variety of different properties. Here the focus is only on two of the most general properties) of solid non-metals\n– dull\n– can break easily (brittle)",
+   "af": {
+    "concept": "Eienskappe van nie-metale",
+    "text": "sommige eienskappe ** van soliede nie-metale:\n– dof\n– kan maklik breek (bros)",
+    "page": 35
+   },
+   "note": "The ATP adds the CAPS footnote in brackets. The KABV prints that footnote separately; only the main line is given here."
+  },
+  {
+   "code": "NST-G5-T2-02-01",
+   "en": "metals are useful because of their special properties\n– metals conduct heat\n– some metals are magnetic and some are not\n– only iron rusts (some metals tarnish or become dull)",
+   "af": {
+    "concept": "Ander eienskappe van metale",
+    "text": "metale is nuttig as gevolg van hulle spesiale eienskappe:\n– metale gelei hitte\n– sommige metale is magneties, en ‘n paar is nie\n– net yster roes (sommige metale vlek en word dof)",
+    "page": 36
+   }
+  },
+  {
+   "code": "NST-G5-T2-02-02",
+   "en": "metals are used to make things such as coins, wire, jewellery, furniture, buildings and bridges, motor cars, kitchen utensils, roofs",
+   "af": {
+    "concept": "Gebruike van metale",
+    "text": "metale word gebruik vir die maak dinge soos munte, draad, juwele, meubels, geboue en brûe, motors, kombuisgereedskap, dakke",
+    "page": 36
+   }
+  },
+  {
+   "code": "NST-G5-T2-03-01",
+   "en": "materials can be processed to make new materials/products, such as\n– mixing and setting (such as plaster of Paris (or Polyfilla) and water to make plaster)\n– mixing and setting (such as sand, gravel, cement and water to make concrete)\n– mixing (such as flour and water to make a sticky paste that can be used as glue)\n– mixing and cooking (such as making dough)\n– mixing and cooling (such as jelly powder and water to make jelly)\n– mixing, drying and/or firing (such as wet clay and straw to make clay bricks)",
+   "af": {
+    "concept": "Kombinasie van materiale",
+    "text": "materiale kan verwerk word om nuwe materiaal/ produkte te maak soos:\n– vermenging en verharding (soos gips of Polyfilla en water om gips te maak)\n– vermenging en verharding (soos sand, gruis, sement en water om beton te maak)\n– vermenging (soos meel en water om ‘n taai pasta te maak wat as gom gebruik kan word)\n– meng en kook (soos die maak van deeg)\n– meng en verkoel (soos jellie poeier en water om jellie te maak)\n– vermenging, droog en/of bak (soos nat klei en strooi om klei bakstene te maak)",
+    "page": 37
+   }
+  },
+  {
+   "code": "NST-G5-T2-03-02",
+   "en": "the properties of the new materials/products may be different from the properties of the materials we started with",
+   "af": {
+    "concept": "Kombinasie van materiale",
+    "text": "die eienskappe van die nuwe materiaal/produkte kan verskil van die eienskappe van die materiaal waarmee ons begin het",
+    "page": 37
+   }
+  },
+  {
+   "code": "NST-G5-T2-04-01",
+   "en": "materials such as plaster of Paris, concrete, fabrics, ceramics and glass, plastics and paints, have their own special properties",
+   "af": {
+    "concept": "Eienskappe en gebruike",
+    "text": "materiaal soos gips, beton, tekstiele, keramiek en glas, plastiek en verf, het hul eie spesiale eienskappe",
+    "page": 38
+   }
+  },
+  {
+   "code": "NST-G5-T2-04-02",
+   "en": "processed materials are useful because of their special properties. They can be strong, durable, waterproof, fire resistant, have interesting colours or textures",
+   "af": {
+    "concept": "Eienskappe en gebruike",
+    "text": "verwerkte materiale is nuttig as gevolg van hulle spesiale eienskappe. Hulle kan sterk, duursame, waterdigte, brandbestand wees, en kom voor in interessante kleure en teksture",
+    "page": 38
+   }
+  },
+  {
+   "code": "NST-G5-T3-01-01",
+   "en": "energy is stored in fuels (including food*)",
+   "af": {
+    "concept": "Brandstof",
+    "text": "energie word gestoor in brandstof (insluitende voedsel *)",
+    "page": 39
+   }
+  },
+  {
+   "code": "NST-G5-T3-01-02",
+   "en": "we use fuels as sources of useful energy",
+   "af": {
+    "concept": "Brandstof",
+    "text": "ons gebruik brandstof as ‘n bron van bruikbare energie",
+    "page": 39
+   }
+  },
+  {
+   "code": "NST-G5-T3-01-03",
+   "en": "everyday fuels that we use include coal, wood, petrol, paraffin, gas and candle wax",
+   "af": {
+    "concept": "Brandstof",
+    "text": "alledaagse brandstof wat ons gebruik sluit steenkool, hout, petrol, paraffien, gas en kerswas in",
+    "page": 39
+   }
+  },
+  {
+   "code": "NST-G5-T3-01-04",
+   "en": "when we burn these fuels we get useful output energy such as heat and light",
+   "af": {
+    "concept": "Brandstof",
+    "text": "wanneer ons hierdie brandstowwe verbrand, kry ons ‘n bruikbare uitset energie soos hitte en lig",
+    "page": 39
+   }
+  },
+  {
+   "code": "NST-G5-T3-01-05",
+   "en": "fuels need heat to set them alight, and air (oxygen) to keep on burning",
+   "af": {
+    "concept": "Brandende brandstof",
+    "text": "brandstof benodig hitte om hulle aan die brand te gesteek, en lug (suurstof) om die brand proses te onderhou",
+    "page": 39
+   }
+  },
+  {
+   "code": "NST-G5-T3-01-06",
+   "en": "fires can be a threat in our communities",
+   "af": {
+    "concept": "Veiligheid met vuur",
+    "text": "vure is ‘n gevaar in ons gemeenskappe",
+    "page": 39
+   }
+  },
+  {
+   "code": "NST-G5-T3-02-01",
+   "en": "energy can be stored in torch cells and batteries",
+   "af": {
+    "concept": "Selle en batterye",
+    "text": "energie kan gestoor word in die selle of battery van ‘n flitslig",
+    "page": 40
+   }
+  },
+  {
+   "code": "NST-G5-T3-02-02",
+   "en": "a circuit is a system that transfers electrical energy to where it is needed",
+   "af": {
+    "concept": "Selle en batterye",
+    "text": "‘n stroombaan is ‘n stelsel wat elektriese energie oordra na waar dit benodig word",
+    "page": 40
+   }
+  },
+  {
+   "code": "NST-G5-T3-02-03",
+   "en": "electricity from the power station is transferred in a circuit to our homes and back to the power station",
+   "af": {
+    "concept": "Hoofstroom elektrisiteit",
+    "text": "elektrisiteit vanaf die kragstasie word oorgedra in ‘n baan na ons huise en terug na die kragstasie",
+    "page": 40
+   }
+  },
+  {
+   "code": "NST-G5-T3-02-04",
+   "en": "a power station needs a source of energy",
+   "af": {
+    "concept": "Hoofstroom elektrisiteit",
+    "text": "‘n kragstasie het ‘n bron van energie nodig",
+    "page": 40
+   }
+  },
+  {
+   "code": "NST-G5-T3-02-05",
+   "en": "the source of energy in a power station can be a fuel such as coal** (The focus here is on coal-fired power stations. There are also other power stations such as hydro-electric and nuclear power stations)",
+   "af": {
+    "concept": "Hoofstroom elektrisiteit",
+    "text": "die bron van energie in ‘n kragstasie kan ‘n brandstof soos steenkool ** wees",
+    "page": 40
+   },
+   "note": "The ATP adds the CAPS footnote in brackets. The KABV prints that footnote separately; only the main line is given here."
+  },
+  {
+   "code": "NST-G5-T3-02-06",
+   "en": "safety precautions should be taken when using electricity",
+   "af": {
+    "concept": "Veiligheid met elektrisiteit",
+    "text": "veiligheidsmaatreëls wat geneem moet word wanneer elektrisiteit gebruik word",
+    "page": 40
+   }
+  },
+  {
+   "code": "NST-G5-T3-03-01",
+   "en": "we can make things move using stretched or twisted elastic and compressed springs",
+   "af": {
+    "concept": "Rekkies en vere",
+    "text": "ons kan dinge maak beweeg met behulp van uitgerek of verdraai rek en saamgeperste vere",
+    "page": 41
+   }
+  },
+  {
+   "code": "NST-G5-T3-03-02",
+   "en": "when we stretch or twist elastic or compress a spring, we store energy in it",
+   "af": {
+    "concept": "Rekkies en vere",
+    "text": "wanneer ons rek uitrek of draai of ‘n veer saamdruk, stoor ons energie daarin",
+    "page": 41
+   }
+  },
+  {
+   "code": "NST-G5-T3-03-03",
+   "en": "when we release the elastic or spring again, we get movement energy",
+   "af": {
+    "concept": "Rekkies en vere",
+    "text": "wanneer ons die rek of veer vrylaat kry ons bewegings energie",
+    "page": 41
+   }
+  },
+  {
+   "code": "NST-G5-T4-01-01",
+   "en": "the Earth travels in an orbit (pathway) around the Sun",
+   "af": {
+    "concept": "Die Aarde beweeg",
+    "text": "die Aarde beweeg in ‘n wentelbaan om die Son",
+    "page": 42
+   }
+  },
+  {
+   "code": "NST-G5-T4-01-02",
+   "en": "the Earth takes about 365 days to travel once around the Sun, this is called a year",
+   "af": {
+    "concept": "Die Aarde beweeg",
+    "text": "die Aarde neem ongeveer 365 dae om een keer rondom die Son te draai, en dit is bekend as ‘n jaar",
+    "page": 42
+   }
+  },
+  {
+   "code": "NST-G5-T4-01-03",
+   "en": "the Earth spins on its own axis",
+   "af": {
+    "concept": "Die Aarde beweeg",
+    "text": "die Aarde draai om sy eie as",
+    "page": 42
+   }
+  },
+  {
+   "code": "NST-G5-T4-01-04",
+   "en": "the Earth takes about 24 hours to spin once, this is called a day",
+   "af": {
+    "concept": "Die Aarde beweeg",
+    "text": "die Aarde neem ongeveer 24 uur om een keer te draai, en dit word ‘n dag genoem",
+    "page": 42
+   }
+  },
+  {
+   "code": "NST-G5-T4-02-01",
+   "en": "the surface of the Earth is called the crust, and consists of rocks (even under the oceans), and soil",
+   "af": {
+    "concept": "Rotse",
+    "text": "die oppervlak van die Aarde word ‘n kors genoem, en bestaan uit rotse (selfs onder die see), en grond",
+    "page": 43
+   }
+  },
+  {
+   "code": "NST-G5-T4-02-02",
+   "en": "soil, air, water and sunlight support life on Earth",
+   "af": {
+    "concept": "Rotse",
+    "text": "grond, lug, water en sonlig ondersteuning lewe op Aarde",
+    "page": 43
+   }
+  },
+  {
+   "code": "NST-G5-T4-02-03",
+   "en": "the land is made up of rocks, subsoil and topsoil",
+   "af": {
+    "concept": "Grond kom van rotse af",
+    "text": "die land bestaan uit rotse, ondergrond en bogrond",
+    "page": 43
+   }
+  },
+  {
+   "code": "NST-G5-T4-02-04",
+   "en": "soil supports life on Earth",
+   "af": {
+    "concept": "Grond kom van rotse af",
+    "text": "grond ondersteun die lewe op Aarde",
+    "page": 43
+   }
+  },
+  {
+   "code": "NST-G5-T4-02-05",
+   "en": "topsoil lies on the surface – topsoil is formed when rocks break into small grains over time",
+   "af": {
+    "concept": "Grond kom van rotse af",
+    "text": "bogrond lê op die oppervlak\n– bogrond word gevorm wanneer die rotse in klein korrels breek met verloop van tyd",
+    "page": 43
+   }
+  },
+  {
+   "code": "NST-G5-T4-02-06",
+   "en": "soil is usually a mixture of different types of soil grains in different proportions\n– sandy soil – has a high proportion of course sand grains\n– clayey soil – has a high proportion of fine grains of clay\n– loamy soil – has a mixture of sand, clay and other soil grains. Loamy soil also contains humus (decomposed compost)",
+   "af": {
+    "concept": "Grondtipes",
+    "text": "grond is gewoonlik ‘n mengsel van verskillende soorte grondkorrels in verskillende verhoudings\n– sanderige grond - het ‘n groot deel van die growwe sandkorrels\n– kleierige grond - het ‘n hoë persentasie van fyn korrels van klei\n– leemgrond - is ‘n mengsel van sand, klei en ander grondkorrels. Leemgrond bevat ook humus (ontbind kompos) grond",
+    "page": 43
+   }
+  },
+  {
+   "code": "NST-G5-T4-02-07",
+   "en": "the soil also has air, water, remains of dead organisms and very small living organisms in it",
+   "af": {
+    "concept": "Grondtipes",
+    "text": "die grond het ook lug, water, oorblyfsels van dooie organismes en baie klein lewende organismes in",
+    "page": 43
+   }
+  },
+  {
+   "code": "NST-G5-T4-02-08",
+   "en": "soil forms very slowly in nature – once topsoil is lost, it cannot be replaced, and thus we need to conserve it",
+   "af": {
+    "concept": "Grondtipes",
+    "text": "grond vorm baie stadig in die natuur - wanneer bogrond verlore gaan, kan dit nie vervang word nie, dus is dit nodig om dit te bewaar",
+    "page": 43
+   }
+  },
+  {
+   "code": "NST-G5-T4-03-01",
+   "en": "sedimentary rocks are formed over a very long time in the following way:\n– first, rocks break down into small grains\n– then, mud and sand is moved by wind and water\n– after that, mud and sand gets deposited in low lying areas\n– over time, new layers of mud and sand are deposited on top of existing layers\n– after a very long time, these layers become compacted and hardened and form sedimentary rock",
+   "af": {
+    "concept": "Vorming van sedimentêre gesteentes",
+    "text": "sedimentêre gesteentes word gevorm oor ‘n baie lang tyd op die volgende manier:\n– eerste breek die rotse in klein korrels\n– dan word die modder en sand deur wind en water versprei\n– daarna, word die modder en sand in laagliggende gebiede gedeponeer\n– met verloop van tyd, word ‘n nuwe laag van modder en sand bo op die bestaande laag gedeponeer\n– na ‘n baie lang tyd, raak hierdie lae gekompakteer en verhard en vorm ‘n sedimentêre rots",
+    "page": 44
+   }
+  },
+  {
+   "code": "NST-G5-T4-03-02",
+   "en": "sedimentary rocks always have visible layers within the rock",
+   "af": {
+    "concept": "Vorming van sedimentêre gesteentes",
+    "text": "sedimentêre gesteentes het altyd sigbaar lae binne die rots",
+    "page": 44
+   }
+  },
+  {
+   "code": "NST-G5-T4-03-03",
+   "en": "examples of sedimentary rock are shale, sandstone and limestone",
+   "af": {
+    "concept": "Vorming van sedimentêre gesteentes",
+    "text": "voorbeelde van sedimentêre gesteentes is leiklip, sandsteen en kalksteen",
+    "page": 44
+   }
+  },
+  {
+   "code": "NST-G5-T4-03-04",
+   "en": "limestone is used to make cement",
+   "af": {
+    "concept": "Gebruike van sedimentêre gesteentes",
+    "text": "kalksteen word gebruik word om sement te maak.",
+    "page": 44
+   }
+  },
+  {
+   "code": "NST-G5-T4-03-05",
+   "en": "sandstone and shale are used in buildings",
+   "af": {
+    "concept": "Gebruike van sedimentêre gesteentes",
+    "text": "sandsteen en leiklip word gebruik in geboue",
+    "page": 44
+   }
+  },
+  {
+   "code": "NST-G5-T4-04-01",
+   "en": "fossils are the remains of ancient plants and animals preserved in rock\n– fossils are found in some layers of sedimentary rock\n– fossils are evidence/a record of the history of life on Earth",
+   "af": {
+    "concept": "Fossiele in die rotse",
+    "text": "fossiele is die oorblyfsels van ou plante en diere wat in die rotse behoue gebly het\n– fossiele word gevind in lae van sedimentêre gesteentes\n– fossiele is bewyse van die geskiedenis van die lewe op aarde",
+    "page": 45
+   }
+  },
+  {
+   "code": "NST-G5-T4-04-02",
+   "en": "there are two main types of fossils; body and trace fossils",
+   "af": {
+    "concept": "Fossiele in die rotse",
+    "text": "daar is twee hoof tipes van fossiele, liggaam- en spoorfossiele",
+    "page": 45
+   }
+  },
+  {
+   "code": "NST-G5-T4-04-03",
+   "en": "body fossils form from the hard parts of plant and animal bodies including teeth, bones, shells, stems, leaves and seeds",
+   "af": {
+    "concept": "Liggaam- en spoorfossiele",
+    "text": "liggaamfossiele vorm van die harde dele van die plant-en dierliggame, insluitend tande, bene, doppe, stingels, blare en sade",
+    "page": 45
+   }
+  },
+  {
+   "code": "NST-G5-T4-04-04",
+   "en": "trace fossils form from traces left by animals including footprints, nests, eggs and droppings",
+   "af": {
+    "concept": "Liggaam- en spoorfossiele",
+    "text": "spoorfossiele vorm van spore deur diere insluitend voetspore, neste, eiers en mis",
+    "page": 45
+   }
+  },
+  {
+   "code": "NST-G5-T4-04-05",
+   "en": "some features of fossils resemble the features of plants and animals living today",
+   "af": {
+    "concept": "Liggaam- en spoorfossiele",
+    "text": "sommige kenmerke van fossiele lyk soos die eienskappe van plante en diere wat vandag lewe",
+    "page": 45
+   }
+  },
+  {
+   "code": "NST-G5-T4-04-06",
+   "en": "South Africa has a particularly rich fossil record of plants, animals and early humans",
+   "af": {
+    "concept": "Die belangrikheid van Suid-Afrikaanse fossiele",
+    "text": "Suid-Afrika het ‘n besonder ryk fossielrekord van plante, diere en vroeë mense",
+    "page": 45
+   }
+  },
+  {
+   "code": "NST-G5-T4-04-07",
+   "en": "important fossils found in South Africa include the Coelacanth and African dinosaurs",
+   "af": {
+    "concept": "Die belangrikheid van Suid-Afrikaanse fossiele",
+    "text": "belangrike fossiele wat in Suid-Afrika aangetref word, sluit in die Coelacanth en Afrikaanse dinosourusse",
+    "page": 45
+   }
+  },
+  {
+   "code": "NST-G5-T4-04-08",
+   "en": "the “Cradle of humankind” is one of the sites where important fossils of humankind have been found in South Africa",
+   "af": {
+    "concept": "Die belangrikheid van Suid-Afrikaanse fossiele",
+    "text": "die “Wieg van die mensdom” is een van die plekke waar belangrike fossiele van die mensdom in Suid- Afrika gevind is",
+    "page": 45
+   }
+  },
+  {
+   "code": "NST-G6-T1-01-01",
+   "en": "plants make their own food (glucose sugar) by a process called photosynthesis",
+   "af": {
+    "concept": "Plante en voedsel",
+    "text": "plante maak hul eie voedsel (glukose suiker) deur ‘n proses genaamd fotosintese",
+    "page": 47
+   }
+  },
+  {
+   "code": "NST-G6-T1-01-02",
+   "en": "photosynthesis takes place mainly in the leaves during photosynthesis the plant uses sunlight energy, carbon dioxide (from the air) and water to make glucose sugar",
+   "af": {
+    "concept": "Plante en voedsel",
+    "text": "fotosintese vind plaas hoofsaaklik in die blare\ntydens fotosintese gebruik die plant sonlig energie, koolstofdioksied (uit die lug) en water om glukose suiker te maak",
+    "page": 47
+   },
+   "note": "The ATP joins two CAPS bullets into one line; both KABV lines are given."
+  },
+  {
+   "code": "NST-G6-T1-01-03",
+   "en": "plants change some of the glucose sugar into starch which they store in their leaves, stems and roots, flowers, fruits and seeds",
+   "af": {
+    "concept": "Plante en voedsel",
+    "text": "plante verander sommige van die glukose suiker na stysel wat in hulle blare, stingels en wortels, blomme, vrugte en sade gestoor word",
+    "page": 47
+   }
+  },
+  {
+   "code": "NST-G6-T1-01-04",
+   "en": "during photosynthesis the plant uses carbon dioxide from the air and gives off oxygen into the air",
+   "af": {
+    "concept": "Plante en lug",
+    "text": "tydens fotosintese gebruik die plant koolstofdioksied uit die lug en gee suurstof aan die lug af",
+    "page": 47
+   }
+  },
+  {
+   "code": "NST-G6-T1-01-05",
+   "en": "animals, including people, use the oxygen from the air for breathing and give out carbon dioxide which is used by plants for photosynthesis",
+   "af": {
+    "concept": "Plante en lug",
+    "text": "diere, insluitend mense, gebruik die suurstof uit die lug vir asemhaling en gee koolstofdioksied af wat deur plante vir fotosintese gebruik word",
+    "page": 47
+   }
+  },
+  {
+   "code": "NST-G6-T1-02-01",
+   "en": "foods can be grouped according to their functions in the body and the main nutrients they supply:\n– foods for energy – carbohydrates\n– foods for growth and repair – proteins\n– foods for storing energy (in the form of body fats) and providing insulation and protection for nerves and organs\n– fats and oils\n– foods for building bones and teeth, and maintaining a healthy immune system - vitamins and minerals",
+   "af": {
+    "concept": "Voedselgroepe",
+    "text": "voedsel kan gegroepeer word volgens hul funksies in die liggaam en die belangrikste voedingstowwe wat hulle verskaf:\n– voedsel vir energie\n– koolhidrate\n– voedsel vir groei en herstel\n– proteïene\n– voedsel vir die stoor van energie (in die vorm van liggaamsvette) en die verskaffing van isolasie en beskerming van senuwees en organe - vette en olies\n– voedsel vir die bou van bene en tande, en die handhawing van ‘n gesonde immuunstelsel - vitamiene en minerale",
+    "page": 48
+   }
+  },
+  {
+   "code": "NST-G6-T1-02-02",
+   "en": "most natural foods contain a mixture of more than one nutrient group",
+   "af": {
+    "concept": "Voedselgroepe",
+    "text": "meeste natuurlike voedsels bevat ‘n mengsel van meer as een voedingstof",
+    "page": 48
+   }
+  },
+  {
+   "code": "NST-G6-T1-02-03",
+   "en": "most processed (manufactured) foods have added salt, sugar, preservatives, flavourings and colourings",
+   "af": {
+    "concept": "Voedselgroepe",
+    "text": "meeste verwerk (vervaardigde) voedsel het bygevoegde sout, suiker, preserveermiddels, geurmiddels en kleursel in",
+    "page": 48
+   }
+  },
+  {
+   "code": "NST-G6-T1-03-01",
+   "en": "a diet refers to the selection of foods we eat everyday",
+   "af": {
+    "concept": "Gebalanseerde diëte",
+    "text": "‘n dieet verwys na die keuse van voedsel wat ons eet elke dag",
+    "page": 49
+   }
+  },
+  {
+   "code": "NST-G6-T1-03-02",
+   "en": "a balanced diet contains sufficient quantities of food from all four nutrient groups, as well as water and fibre",
+   "af": {
+    "concept": "Gebalanseerde diëte",
+    "text": "‘n gebalanseerde dieet bevat voldoende hoeveelhede van voedsel uit al vier voedselgroepe, asook water en vesel",
+    "page": 49
+   }
+  },
+  {
+   "code": "NST-G6-T1-03-03",
+   "en": "some diseases can be related to diet",
+   "af": {
+    "concept": "Gebalanseerde diëte",
+    "text": "sommige siektes kan toegeskryf word aan ‘n swak dieet",
+    "page": 49
+   }
+  },
+  {
+   "code": "NST-G6-T1-04-01",
+   "en": "an ecosystem is an area where living and non-living things depend on each other in many different ways",
+   "af": {
+    "concept": "Verskillende ekostelsels",
+    "text": "‘n ekostelsel is ‘n gebied waar lewende en nie-lewende dinge afhanklik is van mekaar op verskillende maniere",
+    "page": 50
+   }
+  },
+  {
+   "code": "NST-G6-T1-04-02",
+   "en": "there are many different ecosystems such as rivers, mountains, sea, rocky shore, ponds, wetlands, grasslands, forests and deserts, which support different kinds of living things",
+   "af": {
+    "concept": "Verskillende ekostelsels",
+    "text": "daar is baie verskillende ekostelsels, soos riviere, berge, see, rotsagtige kus, damme, vleilande, grasvelde, woude en woestyne, wat verskillende soorte lewende dinge onderhou",
+    "page": 50
+   }
+  },
+  {
+   "code": "NST-G6-T1-04-03",
+   "en": "in an ecosystem there are certain relationships between living things (plants, animals/people, microorganisms), and non-living things (air, water, sunlight, soil) in a particular area* (Healthy ecosystems depend on sufficient biodiversity of plants, animals and their habitats)",
+   "af": {
+    "concept": "Lewende en nie-lewende dinge in ekostelsels",
+    "text": "in ‘n ekostelsel is daar sekere verhoudings tussen lewende dinge (plante, diere/mense, mikro- organismes), en nie-lewende dinge (lug, water, sonlig, grond) in ‘n bepaalde gebied *",
+    "page": 50
+   },
+   "note": "The ATP adds the CAPS footnote in brackets. The KABV prints that footnote separately; only the main line is given here."
+  },
+  {
+   "code": "NST-G6-T1-04-04",
+   "en": "in an ecosystem plants and animals are connected by their feeding relationships. This is called a food web",
+   "af": {
+    "concept": "Voedselwebbe",
+    "text": "in ‘n ekostelsel word plante en diere verbind deur hulle voedingverhoudings. Dit staan bekend as ‘n voedselweb",
+    "page": 50
+   }
+  },
+  {
+   "code": "NST-G6-T1-04-05",
+   "en": "a food web consists of:\n– plants (producers) which produce food for themselves and animals\n– animals (consumers) which are herbivores, carnivores, omnivores",
+   "af": {
+    "concept": "Voedselwebbe",
+    "text": "‘n voedselweb bestaan uit:\n– plante (produsente) wat kos vir hulself en diere maak\n– diere (verbruikers) wat herbivore, karnivore, omnivore",
+    "page": 50
+   },
+   "note": "The ATP splits one CAPS bullet into two lines; the matching part of the KABV bullet is given."
+  },
+  {
+   "code": "NST-G6-T1-04-06",
+   "en": "microorganisms (decomposers) that break down dead plant and animal matter and return nutrients to the soil",
+   "af": {
+    "concept": "Voedselwebbe",
+    "text": "mikro-organismes (ontbinders) wat dooie plant en diere materiaal afbreek en voedingstowwe aan die grond terug gee",
+    "page": 50
+   },
+   "note": "The ATP splits one CAPS bullet into two lines; the matching part of the KABV bullet is given."
+  },
+  {
+   "code": "NST-G6-T2-01-01",
+   "en": "all matter (solids, liquids and gases) is made up of particles",
+   "af": {
+    "concept": "Rangskikking van deeltjies",
+    "text": "alle materie (vaste stowwe, vloeistowwe en gasse) bestaan uit deeltjies",
+    "page": 52
+   }
+  },
+  {
+   "code": "NST-G6-T2-01-02",
+   "en": "the particles are arranged differently in solids, liquids and gases\n– in solids the particles are closely packed in a regular pattern – spaces between the particles are small and particles vibrate in one place\n– in liquids the particles are closely packed in no fixed pattern – spaces between the particles are small but particles can move around each other",
+   "af": {
+    "concept": "Rangskikking van deeltjies",
+    "text": "die deeltjies is verskillend gerangskik in vastestowwe, vloeistowwe en gasse\n– in vaste stowwe is die deeltjies styf gepak in ‘n spesifieke patroon - en die ruimte tussen die deeltjies is klein en die deeltjies vibreer op een plek\n– die deeltjies in vloeistowwe is styf gepak in ‘n spesifieke patroon en deeltjies kan om mekaar beweeg",
+    "page": 52
+   },
+   "note": "The ATP splits one CAPS bullet into two lines; the matching part of the KABV bullet is given."
+  },
+  {
+   "code": "NST-G6-T2-01-03",
+   "en": "in gases the particles are far apart from each other –spaces between the particles are big and particles move in all directions",
+   "af": {
+    "concept": "Rangskikking van deeltjies",
+    "text": "in gasse is die deeltjies ver van mekaar - die ruimtes tussen die deeltjies is groot en deeltjies beweeg in alle rigtings",
+    "page": 52
+   },
+   "note": "The ATP splits one CAPS bullet into two lines; the matching part of the KABV bullet is given."
+  },
+  {
+   "code": "NST-G6-T2-02-01",
+   "en": "a mixture consists of at least two different substances/materials mixed together",
+   "af": {
+    "concept": "Mengsels van materiale",
+    "text": "‘n mengsel bestaan uit ten minste twee verskillende stowwe/materiaal wat saam vermeng is",
+    "page": 52
+   }
+  },
+  {
+   "code": "NST-G6-T2-02-02",
+   "en": "in some mixtures, the different substances are still clearly visible after mixing",
+   "af": {
+    "concept": "Mengsels van materiale",
+    "text": "in sommige mengsels, is die verskillende stowwe nog duidelik sigbaar na vermenging",
+    "page": 52
+   }
+  },
+  {
+   "code": "NST-G6-T2-02-03",
+   "en": "the substances in such mixtures can be separated by physical means such as sieving, filtering, hand sorting, settling and decanting",
+   "af": {
+    "concept": "Mengsels van materiale",
+    "text": "die stowwe in so ‘n mengsel kan geskei word deur fisiese middele soos siwwe, filters, met die hand sorteer, afsakking en oorgieting",
+    "page": 52
+   }
+  },
+  {
+   "code": "NST-G6-T2-03-01",
+   "en": "solutions are also mixtures",
+   "af": {
+    "concept": "Oplossings",
+    "text": "oplossings is ook mengsels",
+    "page": 53
+   }
+  },
+  {
+   "code": "NST-G6-T2-03-02",
+   "en": "some solutions can be made by mixing a solid and a liquid together such as sugar and water, salt and water",
+   "af": {
+    "concept": "Oplossings",
+    "text": "sommige oplossings kan gemaak word deur die vermenging van ‘n vaste en ‘n vloeistof soos suiker en water, sout en water",
+    "page": 53
+   }
+  },
+  {
+   "code": "NST-G6-T2-03-03",
+   "en": "solutions are uniform in appearance and the solid cannot be seen after mixing",
+   "af": {
+    "concept": "Oplossings",
+    "text": "oplossings is eenvormig in voorkoms en die vastestowwe kan nie gesien word na vermenging nie",
+    "page": 53
+   }
+  },
+  {
+   "code": "NST-G6-T2-03-04",
+   "en": "soluble solids (solutes) can dissolve* in water (solvent)",
+   "af": {
+    "concept": "Oplosbare stowwe",
+    "text": "oplosbare vastestowwe (oplossings) * in die water (oplosmiddel)",
+    "page": 53
+   }
+  },
+  {
+   "code": "NST-G6-T2-03-05",
+   "en": "the substances in solutions cannot be separated by sieving, filtering, hand sorting, settling and decanting",
+   "af": {
+    "concept": "Oplosbare stowwe",
+    "text": "die stowwe in oplossing kan nie geskei word deur siwwe, filtrasie, met die hand sorteer, te uitsakking en oorgieting nie",
+    "page": 53
+   }
+  },
+  {
+   "code": "NST-G6-T2-03-06",
+   "en": "some solutes can be recovered (separated) by evaporating the solvent (such as recovering salt from sea water)",
+   "af": {
+    "concept": "Oplosbare stowwe",
+    "text": "sommige oplossings kan herwin word (geskei) deur verdamp van die oplosmiddel (soos die herwinning van sout uit see water)",
+    "page": 53
+   }
+  },
+  {
+   "code": "NST-G6-T2-03-07",
+   "en": "when substances dissolve, solute particles become dispersed in the spaces between the solvent particles",
+   "af": {
+    "concept": "Oplosbare stowwe",
+    "text": "wanneer stowwe oplos, word die opgeloste deeltjies versprei in die ruimtes tussen die oplosmiddel",
+    "page": 53
+   }
+  },
+  {
+   "code": "NST-G6-T2-03-08",
+   "en": "a solution is saturated when no more solute can dissolve in a given amount of solvent",
+   "af": {
+    "concept": "Versadigde oplossings",
+    "text": "‘n versadigde oplossing is wanneer nie meer van die opgeloste stof in ‘n gegewe hoeveelheid van die oplosmiddel kan oplos nie",
+    "page": 53
+   }
+  },
+  {
+   "code": "NST-G6-T2-03-09",
+   "en": "Some solids will not form a solution in water (insoluble solids)",
+   "af": {
+    "concept": "Onoplosbare stowwe",
+    "text": "Sommige vastestowwe sal nie ‘n oplossing in die water vorm nie (onoplosbare vastestowwe)",
+    "page": 53
+   }
+  },
+  {
+   "code": "NST-G6-T2-04-01",
+   "en": "Factors that affect the rate (time taken) of dissolving\n– temperature of the mixture\n– stirring or shaking the mixture",
+   "af": {
+    "concept": "Die tempo van oplossing",
+    "text": "faktore wat die tempo (tyd wat dit neem) van oplossing beïnvloed:\n– temperatuur van die mengsel\n– die mengsel te roer of te skud",
+    "page": 54
+   },
+   "note": "The ATP splits one CAPS bullet into two lines; the matching part of the KABV bullet is given."
+  },
+  {
+   "code": "NST-G6-T2-04-02",
+   "en": "grain size of the solute",
+   "af": {
+    "concept": "Die tempo van oplossing",
+    "text": "korrelgrootte van die opgeloste stof",
+    "page": 54
+   },
+   "note": "The ATP splits one CAPS bullet into two lines; the matching part of the KABV bullet is given."
+  },
+  {
+   "code": "NST-G6-T2-05-01",
+   "en": "in the environment, many things mix or dissolve in water",
+   "af": {
+    "concept": "Waterbesoedeling",
+    "text": "in die omgewing, kan baie dinge meng of oplos in water",
+    "page": 55
+   }
+  },
+  {
+   "code": "NST-G6-T2-05-02",
+   "en": "water can be polluted by\n– insoluble substances, such as oil, plastics, tyres, tins, glass, toilet waste\n– soluble substances such as soaps, fertilizers, insecticides, acids and other poisons\n– living germs from toilet waste causing water-borne illnesses such as diarrhoea",
+   "af": {
+    "concept": "Waterbesoedeling",
+    "text": "water kan besoedel word deur:\n– onoplosbare stowwe, soos olie, plastiek, bande, blikkies, glas, toiletafval\n– oplosbare stowwe soos seep, kunsmis, insekdoders, sure en ander gifstowwe\n– lewende kieme van toiletafval veroorsaak wateroordraagbare siektes soos diarree",
+    "page": 55
+   }
+  },
+  {
+   "code": "NST-G6-T2-05-03",
+   "en": "natural wetlands are important for removing soluble and insoluble substances from water",
+   "af": {
+    "concept": "Die belangrikheid van vleilande",
+    "text": "natuurlike vleilande is belangrik vir:\n– die verwydering van oplosbare en onoplosbare stowwe uit water",
+    "page": 55
+   },
+   "note": "The KABV prints the lead-in 'natuurlike vleilande is belangrik vir:' as its own line; both lines are given."
+  },
+  {
+   "code": "NST-G6-T2-05-04",
+   "en": "acting like sponges and regulating the flow of water",
+   "af": {
+    "concept": "Die belangrikheid van vleilande",
+    "text": "tree op soos sponse en reguleer die vloei van water",
+    "page": 55
+   }
+  },
+  {
+   "code": "NST-G6-T2-06-01",
+   "en": "a clean supply of water is important for people, plants and animals",
+   "af": {
+    "concept": "Skoon water",
+    "text": "voorsiening van skoon water is belangrik vir mense, plante en diere",
+    "page": 55
+   }
+  },
+  {
+   "code": "NST-G6-T2-06-02",
+   "en": "water can be cleaned by processes such as sieving, filtering, settling, decanting, boiling and adding chemicals to kill germs",
+   "af": {
+    "concept": "Skoon water",
+    "text": "water kan skoongemaak word deur prosesse soos sif, filtrasie, uitsakking, oorgieting, kook en die byvoeging van chemikalieë om kieme dood te maak",
+    "page": 55
+   }
+  },
+  {
+   "code": "NST-G6-T2-06-03",
+   "en": "municipal water is cleaned before and after we use it",
+   "af": {
+    "concept": "Skoon water",
+    "text": "munisipale water word skoongemaak voor en na ons dit gebruik het",
+    "page": 55
+   }
+  },
+  {
+   "code": "NST-G6-T3-01-01",
+   "en": "an electric circuit is a system for transferring energy",
+   "af": {
+    "concept": "‘n Eenvoudige stroombaan",
+    "text": "‘n elektriese stroombaan is ‘n stelsel vir die oordrag van energie",
+    "page": 57
+   }
+  },
+  {
+   "code": "NST-G6-T3-01-02",
+   "en": "a simple circuit always has the following components:\n– source of energy (such as a cell/battery)\n– conducting material (such as wires)\n– device (such as a light bulb, buzzers, motors) for changing electricity into a useful output energy",
+   "af": {
+    "concept": "‘n Eenvoudige stroombaan",
+    "text": "‘n eenvoudige stroombaan het altyd die volgende komponente:\n– bron van energie (soos ‘n sel/battery)\n– geleidende materiaal (soos vir drade)\n– ‘n toestel (soos ‘n gloeilamp, sirene, motors) vir die verandering van elektrisiteit in ‘n bruikbare uitset energie",
+    "page": 57
+   }
+  },
+  {
+   "code": "NST-G6-T3-01-03",
+   "en": "a circuit is a complete, unbroken pathway for electricity",
+   "af": {
+    "concept": "‘n Eenvoudige stroombaan",
+    "text": "‘n stroombaan is ‘n volledige, ononderbroke baan vir elektrisiteit",
+    "page": 57
+   }
+  },
+  {
+   "code": "NST-G6-T3-01-04",
+   "en": "a switch can be added to break or complete the circuit pathway",
+   "af": {
+    "concept": "‘n Eenvoudige stroombaan",
+    "text": "‘n skakelaar kan bygevoeg word om die baan te breek",
+    "page": 57
+   }
+  },
+  {
+   "code": "NST-G6-T3-01-05",
+   "en": "symbols are used when drawing circuit diagrams",
+   "af": {
+    "concept": "Stroombaandiagramme",
+    "text": "simbole wat gebruik word wanneer die stroombaandiagramme geteken word",
+    "page": 57
+   }
+  },
+  {
+   "code": "NST-G6-T3-02-01",
+   "en": "some materials conduct electricity and are called conductors\n– most metals, especially copper, conduct electricity",
+   "af": {
+    "concept": "Geleiers",
+    "text": "elektrisiteit kan deur sekere materiale vloei en dit word geleiers genoem\n– die meeste metale, veral koper, gelei elektrisiteit",
+    "page": 58
+   }
+  },
+  {
+   "code": "NST-G6-T3-02-02",
+   "en": "some materials do not conduct electricity and are called insulators",
+   "af": {
+    "concept": "Nie-geleiers",
+    "text": "sommige materiaal gelei nie elektrisiteit nie en word nie-geleiers genoem",
+    "page": 58
+   }
+  },
+  {
+   "code": "NST-G6-T3-02-03",
+   "en": "most non-metals, such as plastics, do not conduct electricity",
+   "af": {
+    "concept": "Nie-geleiers",
+    "text": "die meeste nie-metale, soos plastiek, gelei nie elektrisiteit nie",
+    "page": 58
+   }
+  },
+  {
+   "code": "NST-G6-T3-03-01",
+   "en": "electric circuits are often used to solve problems that require energy, such as street lighting, alarms, electric gates, traffic lights, fans and heaters",
+   "af": {
+    "concept": "Gebruik van elektriese stroombane",
+    "text": "Elektriese stroombane word dikwels gebruik waar energie vereis word om probleme op te los, soos straatligte, alarms, elektriese hekke, verkeersligte, waaiers en verwarmers",
+    "page": 58
+   }
+  },
+  {
+   "code": "NST-G6-T3-03-02",
+   "en": "electric circuits can also be used in models and toys",
+   "af": {
+    "concept": "Gebruik van elektriese stroombane",
+    "text": "elektriese stroombane kan ook gebruik word in modelle en speelgoed",
+    "page": 58
+   }
+  },
+  {
+   "code": "NST-G6-T3-04-01",
+   "en": "fossil fuels were formed in the Earth’s crust millions of years ago from dead plants and animals",
+   "af": {
+    "concept": "Fossielbrandstowwe en elektrisiteit",
+    "text": "fossielbrandstowwe word in die Aarde se kors gevorm van dooie plante en diere reeds vir miljoene jare",
+    "page": 59
+   }
+  },
+  {
+   "code": "NST-G6-T3-04-02",
+   "en": "coal, oil and natural gas are fossil fuels",
+   "af": {
+    "concept": "Fossielbrandstowwe en elektrisiteit",
+    "text": "steenkool, olie en natuurlike gas is fossielbrandstowwe",
+    "page": 59
+   }
+  },
+  {
+   "code": "NST-G6-T3-04-03",
+   "en": "in South Africa coal is mostly used as a fuel in power stations",
+   "af": {
+    "concept": "Fossielbrandstowwe en elektrisiteit",
+    "text": "in Suid-Afrika word steenkool hoofsaaklik gebruik as ‘n brandstof in kragstasies",
+    "page": 59
+   }
+  },
+  {
+   "code": "NST-G6-T3-04-04",
+   "en": "coal was formed from fossilised plants which got their energy from the Sun originally",
+   "af": {
+    "concept": "Fossielbrandstowwe en elektrisiteit",
+    "text": "steenkool word gevorm uit reste van plante wat hulle energie oorspronklik van die Son gekry het",
+    "page": 59
+   }
+  },
+  {
+   "code": "NST-G6-T3-04-05",
+   "en": "in a power station coal is used to boil water, the steam turns a turbine which turns a generator, which produces electricity",
+   "af": {
+    "concept": "Fossielbrandstowwe en elektrisiteit",
+    "text": "in ‘n kragstasie word steenkool gebruik om water te kook, die stoom draai ‘n turbine wat ‘n kragopwekker draai en sodoende elektrisiteit opwek",
+    "page": 59
+   }
+  },
+  {
+   "code": "NST-G6-T3-04-06",
+   "en": "fossil fuels are non-renewable resources",
+   "af": {
+    "concept": "Fossielbrandstowwe en elektrisiteit",
+    "text": "fossielbrandstowwe is nie-hernubare hulpbronne",
+    "page": 59
+   }
+  },
+  {
+   "code": "NST-G6-T3-04-07",
+   "en": "electricity is costly because\n– it requires infrastructure including coal mines, transport, power stations, pylons, substations, wiring\n– some electrical appliances require more electricity than others (heating appliances use the most)",
+   "af": {
+    "concept": "Koste van elektrisiteit",
+    "text": "elektrisiteit is duur omdat:\n– dit infrastruktuur vereis, insluitende steenkoolmyne, vervoer, kragstasies, kabels, substasies, bedrading\n– sommige elektriese toestelle vereis meer elektrisiteit as ander (verhittings toestelle gebruik die meeste)",
+    "page": 59
+   }
+  },
+  {
+   "code": "NST-G6-T3-04-08",
+   "en": "the more electricity we use the more we pay and the more coal is used up",
+   "af": {
+    "concept": "Koste van elektrisiteit",
+    "text": "hoe meer elektrisiteit ons gebruik, hoe meer betaal ons en hoe meer steenkool word gebruik",
+    "page": 59
+   }
+  },
+  {
+   "code": "NST-G6-T3-04-09",
+   "en": "we can save energy in many ways including using energy saving light bulbs and solar water heaters",
+   "af": {
+    "concept": "Koste van elektrisiteit",
+    "text": "ons kan energie bespaar op baie maniere, insluitend die gebruik van energiebesparende gloeilampe en sonkrag waterverwarmers",
+    "page": 59
+   }
+  },
+  {
+   "code": "NST-G6-T3-04-10",
+   "en": "people are looking for renewable ways to generate electricity",
+   "af": {
+    "concept": "Hernubare maniere om elektrisiteit op te wek",
+    "text": "mense is op soek na volhoubare maniere om elektrisiteit te genereer",
+    "page": 59
+   }
+  },
+  {
+   "code": "NST-G6-T4-01-01",
+   "en": "the Sun (a star) is at the centre of our Solar System",
+   "af": {
+    "concept": "Die Son, planeete en asteroïdes",
+    "text": "die Son (‘n ster) is in die middel van ons Sonnestelsel",
+    "page": 61
+   }
+  },
+  {
+   "code": "NST-G6-T4-01-02",
+   "en": "there are eight planets and the asteroid belt (Mercury, Venus, Earth, Mars, Asteroid Belt, Jupiter, Saturn, Uranus, and Neptune) in orbit around the Sun",
+   "af": {
+    "concept": "Die Son, planeete en asteroïdes",
+    "text": "daar is agt planeete (Mercurius, Venus, Aarde, Mars, Jupiter, Saturnus, Uranus en Neptunus), dwergplaneete (soos Pluto) en die asteroïde-gordel in ‘n baan om die Son",
+    "page": 61
+   }
+  },
+  {
+   "code": "NST-G6-T4-01-03",
+   "en": "each planet has its own\n– features, size, orbit and position in relation to the Sun, composition (rocky and gas planets) and number of moons (some have no moons)",
+   "af": {
+    "concept": "Die Son, planeete en asteroïdes",
+    "text": "elke planeet het sy eie\n– kenmerke, grootte, baan en posisie met betrekking tot die Son, samestelling (rotsagtig en gas planeete) en mane (sommige het geen mane)",
+    "page": 61
+   }
+  },
+  {
+   "code": "NST-G6-T4-01-04",
+   "en": "the planets and Asteroids take different amounts of time to revolve around the Sun* (It is not necessary to memorize exact numbers of size of planets, number of moons, and distance from the Sun)",
+   "af": {
+    "concept": "Die Son, planeete en asteroïdes",
+    "text": "die planeete en Asteroïdes neem verskillende tye om om die Son te wentel *",
+    "page": 61
+   },
+   "note": "The ATP adds the CAPS footnote in brackets. The KABV prints that footnote separately; only the main line is given here."
+  },
+  {
+   "code": "NST-G6-T4-01-05",
+   "en": "moons, including our Moon do not give out their own heat and light",
+   "af": {
+    "concept": "Maan",
+    "text": "mane, insluitend ons Maan gee hulle eie hitte en lig af",
+    "page": 61
+   }
+  },
+  {
+   "code": "NST-G6-T4-01-06",
+   "en": "our Moon can be seen from Earth because the light from the Sun shines onto its surface",
+   "af": {
+    "concept": "Maan",
+    "text": "ons Maan kan gesien word vanaf die Aarde, omdat die lig van die Son op sy oppervlak skyn",
+    "page": 61
+   }
+  },
+  {
+   "code": "NST-G6-T4-01-07",
+   "en": "on the Moon we can see craters, lighter areas which are mountains, and darker areas which are flat plains",
+   "af": {
+    "concept": "Maan",
+    "text": "op die Maan kan ons kraters sien, ligter gebiede wat berge is, en donkerder areas wat plat vlaktes is",
+    "page": 61
+   }
+  },
+  {
+   "code": "NST-G6-T4-02-01",
+   "en": "in our Solar System, each planet rotates (spins) on its own axis\n– the planet Earth is spinning, and one complete rotation takes about 24 hours. We experience this as a day and a night\n– during rotation the side of the Earth facing the Sun experiences daytime, and the opposite side of the Earth experiences night-time",
+   "af": {
+    "concept": "Rotasie (Aarde)",
+    "text": "elke planeet in ons Sonnestelsel, roteer (draai) op sy eie as\n– die planeet Aarde draai, en ‘n volledige rotasie duur ongeveer 24 uur. Ons ervaar dit as ‘n dag en ‘n nag\n– tydens die rotsie sal die kant van die Aarde wat na die Son kyk, dag ervaar, en die teenoorgestelde kant van die Aarde ondervind nag",
+    "page": 62
+   }
+  },
+  {
+   "code": "NST-G6-T4-02-02",
+   "en": "all planets also revolve (travel) around the Sun in their own orbits",
+   "af": {
+    "concept": "Rewolusie (Aarde)",
+    "text": "al die planeete wentel (reis) rondom die Son in hul eie wentelbane",
+    "page": 62
+   }
+  },
+  {
+   "code": "NST-G6-T4-02-03",
+   "en": "planet Earth revolves around the Sun in its own orbit (pathway), and one complete revolution takes 365 ¼ days. We experience this as a year",
+   "af": {
+    "concept": "Rewolusie (Aarde)",
+    "text": "planeet Aarde draai om die Son in sy eie baan (pad), en een volledige omwenteling neem 365 ¼ dae. Ons ervaar dit as ‘n jaar",
+    "page": 62
+   }
+  },
+  {
+   "code": "NST-G6-T4-03-01",
+   "en": "the Moon is spinning and one complete rotation takes about 28 days",
+   "af": {
+    "concept": "Rotasie (Maan)",
+    "text": "die Maan maak een volledige omwenteling in 28 dae",
+    "page": 63
+   }
+  },
+  {
+   "code": "NST-G6-T4-03-02",
+   "en": "the Moon revolves around the Earth and one revolution also takes about a month (about 28 days)",
+   "af": {
+    "concept": "Rewolusie (Maan)",
+    "text": "die Maan wentel om die Aarde en ‘n rewolusie neem ook ongeveer ‘n Maand (ongeveer 28 dae)",
+    "page": 63
+   }
+  },
+  {
+   "code": "NST-G6-T4-03-03",
+   "en": "together, the Earth and the Moon revolve around the Sun",
+   "af": {
+    "concept": "Rewolusie (Maan)",
+    "text": "saam wentel die Aarde en die Maan om die Son",
+    "page": 63
+   }
+  },
+  {
+   "code": "NST-G6-T4-04-01",
+   "en": "telescopes are used to look into space and gather information",
+   "af": {
+    "concept": "Teleskope",
+    "text": "teleskope word gebruik om te kyk na die ruimte en inligting te versamel",
+    "page": 63
+   }
+  },
+  {
+   "code": "NST-G6-T4-04-02",
+   "en": "South Africa has built and uses some of the largest telescopes",
+   "af": {
+    "concept": "Teleskope",
+    "text": "Suid-Afrika gebruik teleskope en het sommige van die grootste teleskope gebou",
+    "page": 63
+   }
+  },
+  {
+   "code": "NST-G6-T4-05-01",
+   "en": "a few people have visited the surface of the Moon and explored it using a vehicle called a Moon Rover",
+   "af": {
+    "concept": "Voertuie wat op die Maan gebruik word",
+    "text": "‘n paar mense het die oppervlak van die Maan besoek en dit verken met behulp van ‘n voertuig met die naam van ‘n Maan Rover",
+    "page": 64
+   }
+  },
+  {
+   "code": "NST-G6-T4-05-02",
+   "en": "robots called Mars Rovers have been used to visit and explore the surface of Mars (people have not yet visited Mars)",
+   "af": {
+    "concept": "Voertuie op Mars",
+    "text": "‘n robots genoem Mars Rovers is gebruik om die oppervlak van Mars te ondersoek (mense het nog nie Mars besoek nie)",
+    "page": 64
+   }
+  }
+ ]
+}

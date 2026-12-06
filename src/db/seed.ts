@@ -80,7 +80,11 @@ export const TOPIC_MAPS = [
   ),
 ];
 /** Official names in other languages (loaded after the topic maps they belong to). */
-export const NAME_FILES = ["data/curriculum/grade4_maths_afrikaans_names.xlsx"];
+export const NAME_FILES = [
+  "data/curriculum/grade4_maths_afrikaans_names.xlsx",
+  // Stage 27a: official Afrikaans (KABV) names for the other non-language subjects.
+  ...["grade4-6_nst", "grade7_ns"].map((key) => `data/curriculum/${key}_afrikaans_names.xlsx`),
+];
 /** Maths question links for every grade (which question kinds practise which objective). */
 const QUESTION_TEMPLATE_FILES = [1, 2, 3, 4, 5, 6, 7].map(
   (g) => `data/curriculum/grade${g}_maths_question_templates.json`,
