@@ -779,3 +779,32 @@ Classroom only: listening and speaking, writing whole texts, and Term 3 reading 
 3. **Grammar terms.** Grade 6 FAL names the participle, the past perfect and future perfect
    tenses, and adverbs of duration and frequency; a teacher should check the questions use
    these terms the way South African textbooks do.
+
+## 23. 28h as built: English First Additional Language Grade 7, Terms 1-4
+
+Built the same way as 28e-28g (sections 20-22). The Grade 7 FAL plan has the same topics as
+Grade 7 Home Language (section 19), so the passages are new and written in simpler English.
+
+**What was written.** 111 questions on 36 objectives, and 19 passages written for the app: three
+short stories, a poem, two novel extracts, a magazine article, an anti-bullying poster, a recipe
+(pap and chakalaka), a sports registration form, a radio drama, research notes on penguins, a
+folktale, an infographic with a social-media post, a map (described), a notice and agenda, an
+email to a pen pal, a cartoon (described) and a rainfall graph (described).
+
+| Strand                              | Objectives | Questions | Classroom only |
+| ----------------------------------- | ---------- | --------- | -------------- |
+| Listening and speaking              | 18         | 0         | 18             |
+| Reading and viewing                 | 18         | 56        | 0              |
+| Writing and presenting              | 18         | 0         | 18             |
+| Language structures and conventions | 18         | 55        | 0              |
+
+Classroom only: listening and speaking, and writing whole texts.
+
+**For a teacher to check:**
+
+1. **Childline's number.** The anti-bullying poster gives Childline South Africa's free number
+   as 116. Please confirm it is still correct before the content is approved.
+2. **Pictures described in words:** the map, the cartoon and the rainfall graph.
+3. **Term 3 project language (T3-04-03)** depends on each learner's project topic; the
+   questions use the penguin research notes as a sample topic (as in section 19).
+4. **The hyena folktale** was written for this app; it is not a traditional story.
