@@ -102,3 +102,22 @@ The founder asked for motion that shows exactly how an answer is worked out. Fir
 - Video: `docs/screenshots/stage24-motion-equivalent.mp4`; mid-way:
   `docs/screenshots/stage24-motion-equivalent-mid.png`; end state:
   `docs/screenshots/stage24-motion-equivalent-end.png`.
+
+## Character artwork refresh (founder, 6 December 2026)
+
+The founder shared a mockup of the question screen (lion in a hoodie, "Measurement" label,
+question card, four big answer buttons) and a sheet of characters, expressions, frames, icons and
+scenery. Decisions:
+
+- **When:** a separate stage **after Stage 31** is finished.
+- **Animals:** keep the **12 animals** children choose from today (lion, giraffe, elephant,
+  zebra, rhino, hippo, leopard, penguin, turtle, owl, butterfly, dolphin). The sheet has 7 of
+  them; rhino, leopard, owl, butterfly and dolphin still need drawing in the same style, and
+  its fox is not used.
+- **Use:** full-body characters (home, end card), expression faces for the buddy's moods,
+  frames, bubbles, subject tiles, round buttons, the star XP bar; scenery later and lightly.
+- **Not used (project rules):** hearts (lives), treasure chests, gift boxes, diamonds and crowns
+  (loot boxes or currency), the lightning "energy" bar; no hints in practice tests.
+- **Still open:** who made the artwork and whether it may be used in a paid app (open question
+  72); each character and face as a separate transparent file; a size budget per screen for
+  mobile data.
