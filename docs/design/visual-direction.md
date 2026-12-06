@@ -121,3 +121,9 @@ scenery. Decisions:
 - **Still open:** who made the artwork and whether it may be used in a paid app (open question
   72); each character and face as a separate transparent file; a size budget per screen for
   mobile data.
+
+## The website is for testing; the goal is a phone app (founder, 6 December 2026)
+
+Learners runs as a website for now so everything is easy to test, but it will become a phone app
+(open question 73). Screens are designed phone-first and must work the same when packaged as an
+app: no hover-only actions, big touch targets, pictures sized for phone screens and mobile data.
