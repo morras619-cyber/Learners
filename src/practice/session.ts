@@ -15,7 +15,7 @@ import { z } from "zod";
 import type { Db } from "@/db/client";
 import { topicFilter } from "@/curriculum/browse";
 import { visibleStatuses } from "@/curriculum/status";
-import { Prisma } from "@/generated/prisma/client";
+import { Prisma, type ActivityKind } from "@/generated/prisma/client";
 import { computeMastery, RECENT_WINDOW } from "./mastery";
 import { formatNumber, parseWholeNumber, shuffle, type Rng } from "./numbers";
 import { nextLevel, questionAtLevel, toLevel, TOP_LEVEL, LEVELS, type Level } from "./levels";
@@ -24,7 +24,14 @@ import type { Facts } from "./templates";
 import { explain, type Step } from "./tutor";
 import { messagesFor } from "@/i18n";
 import { toLanguage, type Language } from "@/i18n/languages";
-import { awardXp, XP_SESSION_COMPLETED, XP_WEAK_TOPIC_IMPROVED } from "./xp";
+import { awardXp, XP_QUICK_CHALLENGE, XP_SESSION_COMPLETED, XP_WEAK_TOPIC_IMPROVED } from "./xp";
+
+/** Mastery challenge (Stage 34): passed with at most this many wrong (7 of 8). */
+export const MASTERY_MAX_WRONG = 1;
+
+/** XP for finishing an activity: a quick challenge is half a round, so half the XP. */
+export const activityXp = (activity: ActivityKind | undefined) =>
+  activity === "quick" ? XP_QUICK_CHALLENGE : XP_SESSION_COMPLETED;
 import {
   answerInWords,
   markAnswer,
@@ -88,7 +95,15 @@ type Plan = {
   /** The language the questions were made in; the tutor speaks it too. English if missing. */
   language?: Language;
   /** The round's size as asked for (10, or 5 for a short round); 10 if missing (older rounds). */
-  size?: RoundSize;
+  size?: number;
+  /** Stage 34: the activity (ordinary round if missing). */
+  activity?: ActivityKind;
+  /** Memory and mastery challenges: no Hint and no "Show me how" before answering. */
+  noHints?: boolean;
+  /** Mastery challenge: every question at this level (the ATP's own numbers); no climbing. */
+  fixedLevel?: Level;
+  /** The topics the questions come from (a quick or memory challenge may mix several). */
+  topicIds?: string[];
 };
 
 /** The question the child gets for this slot. */
@@ -161,10 +176,43 @@ export async function startPractice(
 ) {
   if (!z.uuid().safeParse(topicId).success) return null;
   const size = opts.size === SHORT_SESSION_LENGTH ? SHORT_SESSION_LENGTH : SESSION_LENGTH;
+  // Puzzles are their own activity (Stage 34): never part of an ordinary round.
+  const questions = (await practiceQuestions(db, learner, topicId, opts.allowDraftContent)).filter(
+    (q) => !isPuzzle(q),
+  );
+  return createSession(db, learner, topicId, questions, { ...opts, size, activity: "round" });
+}
+
+export type PracticeQuestion = Awaited<ReturnType<typeof questionsForTopics>>[number];
+
+/** A puzzle made by code (Stage 34c): its template key starts with "puzzle.". */
+export const isPuzzle = (q: { templateKey: string | null }) =>
+  !!q.templateKey?.startsWith("puzzle.");
+
+/**
+ * Make the session for a list of questions (ordinary rounds and the Stage 34 activities).
+ * `length` questions are spread evenly over the list in a random order, or the list's own order
+ * with `inOrder` (the memory challenge asks the oldest first). Hand-written questions have one
+ * fixed answer, so asking one twice teaches nothing: a list of only those gets each once.
+ */
+export async function createSession(
+  db: Db,
+  learner: Learner,
+  topicId: string,
+  questions: PracticeQuestion[],
+  opts: {
+    rng?: Rng;
+    now?: Date;
+    size: number;
+    activity: ActivityKind;
+    inOrder?: boolean;
+    noHints?: boolean;
+    fixedLevel?: Level;
+  },
+) {
   const rng = opts.rng ?? Math.random;
   const language = toLanguage(learner.language);
   const m = messagesFor(language);
-  const questions = await practiceQuestions(db, learner, topicId, opts.allowDraftContent);
   if (questions.length === 0) return null;
 
   // Where this child is on each objective (new objectives start at level 1).
@@ -176,17 +224,16 @@ export async function startPractice(
     select: { objectiveId: true, difficultyLevel: true },
   });
   const reached = new Map(remembered.map((m) => [m.objectiveId, toLevel(m.difficultyLevel)]));
-  const startLevel = Math.min(...questions.map((q) => reached.get(q.objectiveId) ?? 1)) as Level;
+  const startLevel =
+    opts.fixedLevel ??
+    (Math.min(...questions.map((q) => reached.get(q.objectiveId) ?? 1)) as Level);
 
-  // Spread the questions (10, or 5 in a short round) evenly over the available templates, in a
-  // random order. Hand-written questions have one fixed answer, so asking one twice teaches
-  // nothing: a topic with only those gets up to the round's size, each once.
   const length = questions.every((q) => q.source === "authored")
-    ? Math.min(size, questions.length)
-    : size;
+    ? Math.min(opts.size, questions.length)
+    : opts.size;
   const items: PlanItem[] = [];
   while (items.length < length) {
-    for (const q of shuffle(rng, questions)) {
+    for (const q of opts.inOrder ? questions : shuffle(rng, questions)) {
       if (items.length === length) break;
       if (q.source === "authored") {
         items.push({
@@ -205,6 +252,7 @@ export async function startPractice(
         objectiveId: q.objectiveId,
         templateKey: q.templateKey!,
         variants,
+        ...(opts.fixedLevel && { level: opts.fixedLevel }),
       });
     }
   }
@@ -222,12 +270,17 @@ export async function startPractice(
     level: { level: startLevel, streak: 0 },
     firstTime: remembered.length === 0,
     language,
-    size,
+    size: opts.size,
+    activity: opts.activity,
+    ...(opts.noHints && { noHints: true }),
+    ...(opts.fixedLevel && { fixedLevel: opts.fixedLevel }),
+    topicIds: [...new Set(questions.map((q) => q.objective.topicId))],
   };
   const session = await db.practiceSession.create({
     data: {
       learnerProfileId: learner.id,
       topicId,
+      activity: opts.activity,
       ...(opts.now && { startedAt: opts.now }),
       plan: plan as unknown as Prisma.InputJsonValue,
     },
@@ -316,6 +369,11 @@ export async function practiceView(db: Db, learnerId: string, sessionId: string)
   return {
     sessionId: s.id,
     topic: s.topic,
+    activity: s.activity,
+    /** Memory and mastery challenges: no Hint and no "Show me how" before answering. */
+    noHints: !!plan.noHints,
+    /** The challenge's pass mark (mastery challenge): at most one wrong. */
+    passMark: s.activity === "mastery" ? Math.max(1, plan.items.length - MASTERY_MAX_WRONG) : null,
     showsDraft: plan.showsDraft,
     total: plan.items.length,
     index,
@@ -323,7 +381,7 @@ export async function practiceView(db: Db, learnerId: string, sessionId: string)
     correctCount: s.correctCount,
     xpEarned: s.xpEntries.reduce((n, x) => n + x.amount, 0),
     /** Open the tutor's example straight away (first question on a new topic). */
-    startWithTutor: index === 0 && !!plan.firstTime && !!item?.facts,
+    startWithTutor: index === 0 && !!plan.firstTime && !!item?.facts && !plan.noHints,
     current: item
       ? {
           type: item.type,
@@ -331,7 +389,7 @@ export async function practiceView(db: Db, learnerId: string, sessionId: string)
           choices: item.choices,
           visual: item.visual ?? null,
           level: slot?.variants ? (slot.level ?? 1) : null,
-          tap: item.tap ?? null,
+          tap: item.tap ? (plan.noHints ? { ...item.tap, hint: "" } : item.tap) : null,
         }
       : null,
   };
@@ -412,7 +470,7 @@ export async function submitAnswer(
   const answeredAt: Level = slot.variants ? (slot.level ?? 1) : TOP_LEVEL;
   let levelNow: Level = answeredAt;
   let levelUp = false;
-  if (plan.level && slot.variants) {
+  if (plan.level && slot.variants && !plan.fixedLevel) {
     plan.level = nextLevel(plan.level, correct);
     levelUp = plan.level.level > answeredAt;
     levelNow = plan.level.level;
@@ -526,7 +584,7 @@ export async function submitAnswer(
 
       if (!finished) return undefined;
       const awards: Parameters<typeof awardXp>[3] = [
-        { reason: "session_completed", amount: XP_SESSION_COMPLETED },
+        { reason: "session_completed", amount: activityXp(plan.activity) },
       ];
       if (plan.improvedObjectiveIds.length > 0) {
         awards.push({ reason: "weak_topic_improved", amount: XP_WEAK_TOPIC_IMPROVED });
@@ -579,6 +637,7 @@ export async function tutorExample(
   const s = await ownSession(db, learnerId, sessionId);
   if (!s || s.completedAt) return null;
   const plan = readPlan(s.plan);
+  if (plan.noHints) return null;
   const slot = plan.items[s._count.attempts];
   if (!slot?.variants) return null;
   const m = messagesFor(plan.language);

@@ -26,6 +26,7 @@ import { checkupTopicIds, topicDiagnosis } from "@/diagnosis/report";
 import { addDays, dateToDay, dayToDate, daysBetween, todayInSA, weekdayOf } from "@/lib/calendar";
 import { getChild } from "@/lib/learners";
 import { planFor } from "@/lib/study";
+import { dueForMemory, startMemory } from "@/practice/activities";
 import { startPractice, type RoundSize } from "@/practice/session";
 import { XP_MISSION_BONUS, awardXp } from "@/practice/xp";
 import { PACE_ANSWERS, secondsPerQuestion } from "./pace";
@@ -76,6 +77,18 @@ const CHECKUP_KINDS = ["lesson", "guided", "independent", "retest", "checkup"] a
 
 /** Start of a South African day as a moment in time (South Africa has no summer time). */
 const saDayStart = (day: string) => new Date(`${day}T00:00:00+02:00`);
+/**
+ * Stage 34: a round ticks a step only if it is an ordinary round, or a memory challenge on that
+ * topic alone (a Remember step started from the mission). Quick and mastery challenges and
+ * puzzles are the child's own choice and never tick a step.
+ */
+const roundForStep = (x: { activity: string; plan: unknown }, topicId: string) => {
+  if (x.activity === "round") return true;
+  const topics = (x.plan as { topicIds?: unknown } | null)?.topicIds;
+  return (
+    x.activity === "memory" && Array.isArray(topics) && topics.length === 1 && topics[0] === topicId
+  );
+};
 const roundSize = (plan: unknown) => {
   const size = (plan as { size?: unknown } | null)?.size;
   return typeof size === "number" ? size : RULES.roundSize;
@@ -392,7 +405,7 @@ async function tick(db: Db, learnerId: string, row: Row, now: Date): Promise<Row
           completedAt: { gte: row.createdAt },
         },
         orderBy: { completedAt: "asc" },
-        select: { id: true, kind: true, topicId: true, plan: true },
+        select: { id: true, kind: true, topicId: true, plan: true, activity: true },
       }),
       db.studyDay.count({
         where: {
@@ -419,7 +432,9 @@ async function tick(db: Db, learnerId: string, row: Row, now: Date): Promise<Row
                   x.topicId === step.topic.id &&
                   (step.kind === "fix"
                     ? (CHECKUP_KINDS as readonly string[]).includes(x.kind)
-                    : x.kind === "practice" && roundSize(x.plan) >= (step.size ?? RULES.roundSize)),
+                    : x.kind === "practice" &&
+                      roundForStep(x, step.topic.id) &&
+                      roundSize(x.plan) >= (step.size ?? RULES.roundSize)),
               );
         if (match) {
           step.doneBy = match.id;
@@ -504,7 +519,13 @@ async function missionView(db: Db, learnerId: string, row: Row) {
       topicId: { in: steps.map((s) => s.topic.id) },
     },
     orderBy: { startedAt: "desc" },
-    select: { id: true, topicId: true, plan: true, _count: { select: { attempts: true } } },
+    select: {
+      id: true,
+      topicId: true,
+      plan: true,
+      activity: true,
+      _count: { select: { attempts: true } },
+    },
   });
   // Any step on a topic no teacher has approved yet: the screen shows the prototype banner.
   const draftTopics = await db.topic.count({
@@ -518,7 +539,12 @@ async function missionView(db: Db, learnerId: string, row: Row) {
     minutes: steps.reduce((s, x) => s + x.minutes, 0),
     steps: steps.map((s, index) => {
       const started = ROUND_KINDS.includes(s.kind)
-        ? open.find((o) => o.topicId === s.topic.id && roundSize(o.plan) >= (s.size ?? 0))
+        ? open.find(
+            (o) =>
+              o.topicId === s.topic.id &&
+              roundForStep(o, s.topic.id) &&
+              roundSize(o.plan) >= (s.size ?? 0),
+          )
         : undefined;
       return {
         index,
@@ -647,16 +673,31 @@ export async function startStep(
       completedAt: null,
     },
     orderBy: { startedAt: "desc" },
-    select: { id: true, plan: true },
+    select: { id: true, plan: true, activity: true },
   });
-  const carryOn = open.find((o) => roundSize(o.plan) >= (step.size ?? RULES.roundSize));
+  const carryOn = open.find(
+    (o) => roundForStep(o, step.topic.id) && roundSize(o.plan) >= (step.size ?? RULES.roundSize),
+  );
   if (carryOn) return { ok: true, to: "session", sessionId: carryOn.id };
-  const sessionId = await startPractice(db, learner, step.topic.id, {
-    allowDraftContent: opts.allowDraftContent,
-    rng: opts.rng,
-    now,
-    size: (step.size ?? RULES.roundSize) as RoundSize,
-  });
+  const size = (step.size ?? RULES.roundSize) as RoundSize;
+  // Stage 34: Remember on a topic last practised a week or more ago is a memory challenge.
+  const memory =
+    step.kind === "remember" && (await dueForMemory(db, learner.id, step.topic.id, now))
+      ? await startMemory(
+          db,
+          learner,
+          { topicId: step.topic.id, size },
+          { allowDraftContent: opts.allowDraftContent, rng: opts.rng, now },
+        )
+      : null;
+  const sessionId =
+    memory ??
+    (await startPractice(db, learner, step.topic.id, {
+      allowDraftContent: opts.allowDraftContent,
+      rng: opts.rng,
+      now,
+      size,
+    }));
   return sessionId ? { ok: true, to: "session", sessionId } : { ok: false };
 }
 

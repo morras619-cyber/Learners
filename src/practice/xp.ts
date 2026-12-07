@@ -5,6 +5,8 @@
 import type { Prisma } from "@/generated/prisma/client";
 
 export const XP_SESSION_COMPLETED = 10;
+/** Stage 34: a quick challenge is 5 questions, half a round. */
+export const XP_QUICK_CHALLENGE = 5;
 export const XP_WEAK_TOPIC_IMPROVED = 5;
 export const XP_DAILY_CAP = 50;
 

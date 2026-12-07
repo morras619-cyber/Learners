@@ -63,6 +63,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
       orderBy: { startedAt: "asc" },
       select: {
         kind: true,
+        activity: true,
         skill: { select: { code: true, name: true } },
         startedAt: true,
         completedAt: true,

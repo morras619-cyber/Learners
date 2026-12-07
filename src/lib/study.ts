@@ -252,6 +252,8 @@ export async function todaysSession(
     where: {
       learnerProfileId: learner.id,
       kind: "practice",
+      // Ordinary rounds only: Stage 34 challenges are the child's own extra choice.
+      activity: "round",
       completedAt: { gte: saDayStart(data.today), lt: saDayStart(addDays(data.today, 1)) },
       topicId: { in: testTopics.map((t) => t.id) },
     },

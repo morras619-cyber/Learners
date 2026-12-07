@@ -802,6 +802,18 @@ enum SessionKind {
   @@schema("app")
 }
 
+/// Which kind of topic practice a "practice" session is (Stage 34). Not about the child: it
+/// only says how the questions were chosen and shown.
+enum ActivityKind {
+  round // an ordinary practice round (10 questions, or 5 in a mission's short round)
+  quick // quick challenge: 5 questions mixed from topics the child has practised in a subject
+  memory // memory challenge: things practised 7 or more days ago, no hints
+  mastery // mastery challenge: a whole topic at the ATP's own numbers, no hints
+  puzzle // a set of Maths puzzles, made by code
+
+  @@schema("app")
+}
+
 model PracticeSession {
   id               String           @id @default(uuid()) @db.Uuid
   learnerProfileId String           @db.Uuid
@@ -817,6 +829,9 @@ model PracticeSession {
   plan             Json             @default("{}")
   /// practice (topic practice), checkup, lesson, guided, independent or retest.
   kind             SessionKind      @default(practice)
+  /// For topic practice: which activity (Stage 34). Multi-topic activities (quick, memory) keep
+  /// the first question's topic in topicId and name the subject on screens.
+  activity         ActivityKind     @default(round)
   /// For lessons, guided/independent practice and retests: the skill being worked on.
   skillId          String?          @db.Uuid
   skill            DiagnosticSkill? @relation(fields: [skillId], references: [id], onDelete: Restrict)
