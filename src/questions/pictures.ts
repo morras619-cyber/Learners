@@ -6,7 +6,10 @@
  * Rules for this list (a teacher checks it, see the Stage 35 review sheet):
  * - each picture has one clear name a South African six-year-old would use;
  * - the word is spelled the South African (British) way;
- * - only emoji that phones have had for years (Unicode 12, 2019, or older).
+ * - only emoji that phones have had for years (Unicode 12, 2019, or older);
+ * - left out on purpose: pictures South African children call something else (the minibus is
+ *   a "taxi", the trainer a "takkie", the corn cob a "mealie", the gift a "present", the coat a
+ *   "jacket", the turtle looks like a tortoise) or that look like another animal (ox, wolf).
  * A question may only use pictures from this list: the file checks refuse any other word.
  */
 export const PICTURES = {
@@ -34,8 +37,6 @@ export const PICTURES = {
   carrot: "🥕",
   cat: "🐈",
   clock: "🕰️",
-  coat: "🧥",
-  corn: "🌽",
   cow: "🐄",
   crab: "🦀",
   // d
@@ -56,7 +57,6 @@ export const PICTURES = {
   fox: "🦊",
   frog: "🐸",
   // g
-  gift: "🎁",
   girl: "👧",
   glasses: "👓",
   goat: "🐐",
@@ -75,13 +75,11 @@ export const PICTURES = {
   // k
   kangaroo: "🦘",
   key: "🔑",
-  king: "🤴",
   kite: "🪁",
   // l
   leaf: "🍃",
   lemon: "🍋",
   lion: "🦁",
-  lips: "👄",
   // m
   mango: "🥭",
   map: "🗺️",
@@ -95,7 +93,6 @@ export const PICTURES = {
   // o
   octopus: "🐙",
   orange: "🍊",
-  ox: "🐂",
   // p
   pear: "🍐",
   pen: "🖊️",
@@ -115,7 +112,7 @@ export const PICTURES = {
   // s
   snail: "🐌",
   snake: "🐍",
-  sock: "🧦",
+  socks: "🧦",
   spider: "🕷️",
   spoon: "🥄",
   star: "⭐",
@@ -128,20 +125,16 @@ export const PICTURES = {
   tooth: "🦷",
   train: "🚆",
   tree: "🌳",
-  turtle: "🐢",
   // u
   umbrella: "☂️",
   // v
-  van: "🚐",
   violin: "🎻",
   volcano: "🌋",
   // w
   watch: "⌚",
   web: "🕸️",
   whale: "🐋",
-  wolf: "🐺",
   // y
-  yarn: "🧶",
   "yo-yo": "🪀",
   // z
   zebra: "🦓",
@@ -153,10 +146,8 @@ export const PICTURES = {
   sheep: "🐑",
   shell: "🐚",
   ship: "🚢",
-  shoe: "👟",
   thumb: "👍",
   // more for rhymes and blends
-  bug: "🐛",
   chair: "🪑",
   crown: "👑",
   ten: "🔟",

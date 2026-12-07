@@ -72,7 +72,7 @@ export const en = {
     yourOrder: "Your order",
     tapToMatch: "Tap one on the left, then its partner on the right.",
     spellIt: "Spell the word with the letters.",
-    makeWord: "Tap the letters to make the word.",
+    makeWord: "Tap the letters in order.",
     readToMe: "Read to me",
     letters: "Letters",
     startAgain: "Start again",

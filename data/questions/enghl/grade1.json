@@ -1,0 +1,3846 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "ENGHL",
+  "grade": 1,
+  "language": "en",
+  "note": "Stage 35b: English Home Language Grade 1, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c). For children who are only starting to read: pictures from the phone's own emoji (src/questions/pictures.ts), short fixed instructions, at most 3 choices, letter tiles. Which letters Term 1 uses is not in the ATP (flag 1, Stage 35 plan): any letter with a clear picture. Stories and posters were written for this app. Listening and speaking, handwriting, and reading with the teacher are classroom only. Draft, not teacher-reviewed.",
+  "passages": {
+    "red-ball": {
+      "en": {
+        "title": "The red ball",
+        "text": "Sipho has a red ball. He kicks it up. The ball is in the tree! Dad gets it."
+      }
+    },
+    "max": {
+      "en": {
+        "title": "Max",
+        "text": "Lerato has a cat. The cat is Max. Max sits in the sun. Max is a fat cat."
+      }
+    },
+    "bike": {
+      "en": {
+        "title": "The bike",
+        "text": "Thabo rides his bike fast down the hill. He falls off. Mom puts a plaster on his knee. Now Thabo rides slowly."
+      }
+    },
+    "party": {
+      "en": {
+        "title": "The party",
+        "text": "Ayesha is six today. Her friends come to her party. They eat cake and play games. Ayesha says thank you."
+      }
+    },
+    "sports-day": {
+      "en": {
+        "title": "SPORTS DAY",
+        "text": "Friday at 9 o'clock\n\nBring a hat and water."
+      }
+    },
+    "my-week": {
+      "en": {
+        "title": "My week",
+        "text": "Monday: swimming\nTuesday: reading\nWednesday: soccer"
+      }
+    },
+    "lunch": {
+      "en": {
+        "title": "Naledi's lunch",
+        "text": "Naledi puts her lunch on the step. A dog runs past. The dog eats the lunch! Naledi is sad. Musa gives her half of his apple."
+      }
+    },
+    "lost-cat": {
+      "en": {
+        "title": "LOST CAT",
+        "text": "Her name is Tiny.\nShe is black and white.\nPlease phone Mrs Dube."
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "ENGHL-G1-T1-02-01-Q1",
+      "objective": "ENGHL-G1-T1-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with s?",
+        "options": {
+          "a": "sun",
+          "b": "moon",
+          "c": "fish"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Sun starts with s."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "sun",
+        "b": "moon",
+        "c": "fish"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T1-02-01-Q2",
+      "objective": "ENGHL-G1-T1-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with m?",
+        "options": {
+          "a": "moon",
+          "b": "sun",
+          "c": "dog"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Moon starts with m."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "moon",
+        "b": "sun",
+        "c": "dog"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T1-02-01-Q3",
+      "objective": "ENGHL-G1-T1-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it start with?",
+        "options": {
+          "a": "d",
+          "b": "b",
+          "c": "p"
+        },
+        "hint": "Say the name of the picture slowly. What is the first sound?",
+        "why": "Dog starts with d."
+      },
+      "answer": "a",
+      "picture": "dog",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T1-02-02-Q1",
+      "objective": "ENGHL-G1-T1-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one rhymes with cat?",
+        "options": {
+          "a": "hat",
+          "b": "dog",
+          "c": "sun"
+        },
+        "hint": "Say cat. Then say each word. Which one ends with the same sound?",
+        "why": "Cat and hat rhyme: they end with the same sound."
+      },
+      "answer": "a",
+      "picture": "cat",
+      "pictures": {
+        "a": "hat",
+        "b": "dog",
+        "c": "sun"
+      }
+    },
+    {
+      "id": "ENGHL-G1-T1-02-02-Q2",
+      "objective": "ENGHL-G1-T1-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one rhymes with bee?",
+        "options": {
+          "a": "tree",
+          "b": "ball",
+          "c": "cake"
+        },
+        "hint": "Say bee. Then say each word. Which one ends with the same sound?",
+        "why": "Bee and tree rhyme: they end with the same sound."
+      },
+      "answer": "a",
+      "picture": "bee",
+      "pictures": {
+        "a": "tree",
+        "b": "ball",
+        "c": "cake"
+      }
+    },
+    {
+      "id": "ENGHL-G1-T1-02-02-Q3",
+      "objective": "ENGHL-G1-T1-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one rhymes with car?",
+        "options": {
+          "a": "star",
+          "b": "cow",
+          "c": "bus"
+        },
+        "hint": "Say car. Then say each word. Which one ends with the same sound?",
+        "why": "Car and star rhyme: they end with the same sound."
+      },
+      "answer": "a",
+      "picture": "car",
+      "pictures": {
+        "a": "star",
+        "b": "cow",
+        "c": "bus"
+      }
+    },
+    {
+      "id": "ENGHL-G1-T1-02-03-Q1",
+      "objective": "ENGHL-G1-T1-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with a?",
+        "options": {
+          "a": "apple",
+          "b": "egg",
+          "c": "octopus"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Apple starts with a."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "apple",
+        "b": "egg",
+        "c": "octopus"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T1-02-03-Q2",
+      "objective": "ENGHL-G1-T1-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with t?",
+        "options": {
+          "a": "tent",
+          "b": "dog",
+          "c": "pig"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Tent starts with t."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "tent",
+        "b": "dog",
+        "c": "pig"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T1-02-03-Q3",
+      "objective": "ENGHL-G1-T1-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it start with?",
+        "options": {
+          "a": "p",
+          "b": "b",
+          "c": "d"
+        },
+        "hint": "Say the name of the picture slowly. What is the first sound?",
+        "why": "Pig starts with p."
+      },
+      "answer": "a",
+      "picture": "pig",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T1-02-04-Q1",
+      "objective": "ENGHL-G1-T1-02-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with c?",
+        "options": {
+          "a": "cat",
+          "b": "dog",
+          "c": "pig"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Cat starts with c."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "cat",
+        "b": "dog",
+        "c": "pig"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T1-02-04-Q2",
+      "objective": "ENGHL-G1-T1-02-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it start with?",
+        "options": {
+          "a": "s",
+          "b": "m",
+          "c": "t"
+        },
+        "hint": "Say the name of the picture slowly. What is the first sound?",
+        "why": "Sun starts with s."
+      },
+      "answer": "a",
+      "picture": "sun",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T1-02-04-Q3",
+      "objective": "ENGHL-G1-T1-02-04",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "a",
+          "b": "n",
+          "c": "t",
+          "d": "s"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Ant: a-n-t."
+      },
+      "answer": "ant",
+      "picture": "ant",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T1-02-05-Q1",
+      "objective": "ENGHL-G1-T1-02-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with h?",
+        "options": {
+          "a": "hat",
+          "b": "bat",
+          "c": "cat"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Hat starts with h."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "hat",
+        "b": "bat",
+        "c": "cat"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T1-02-05-Q2",
+      "objective": "ENGHL-G1-T1-02-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it start with?",
+        "options": {
+          "a": "m",
+          "b": "n",
+          "c": "w"
+        },
+        "hint": "Say the name of the picture slowly. What is the first sound?",
+        "why": "Moon starts with m."
+      },
+      "answer": "a",
+      "picture": "moon",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T1-02-05-Q3",
+      "objective": "ENGHL-G1-T1-02-05",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "s",
+          "b": "u",
+          "c": "n",
+          "d": "m"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Sun: s-u-n."
+      },
+      "answer": "sun",
+      "picture": "sun",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T1-02-06-Q1",
+      "objective": "ENGHL-G1-T1-02-06",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "c",
+          "b": "a",
+          "c": "t",
+          "d": "m"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Cat: c-a-t."
+      },
+      "answer": "cat",
+      "picture": "cat",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T1-02-06-Q2",
+      "objective": "ENGHL-G1-T1-02-06",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "h",
+          "b": "a",
+          "c": "t",
+          "d": "s"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Hat: h-a-t."
+      },
+      "answer": "hat",
+      "picture": "hat",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T1-02-06-Q3",
+      "objective": "ENGHL-G1-T1-02-06",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "b",
+          "b": "a",
+          "c": "t",
+          "d": "d"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Bat: b-a-t."
+      },
+      "answer": "bat",
+      "picture": "bat",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T1-02-07-Q1",
+      "objective": "ENGHL-G1-T1-02-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with b?",
+        "options": {
+          "a": "ball",
+          "b": "dog",
+          "c": "pear"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Ball starts with b."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "ball",
+        "b": "dog",
+        "c": "pear"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T1-02-07-Q2",
+      "objective": "ENGHL-G1-T1-02-07",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "d",
+          "b": "o",
+          "c": "g",
+          "d": "b"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Dog: d-o-g."
+      },
+      "answer": "dog",
+      "picture": "dog",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T1-02-07-Q3",
+      "objective": "ENGHL-G1-T1-02-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one rhymes with mouse?",
+        "options": {
+          "a": "house",
+          "b": "horse",
+          "c": "moon"
+        },
+        "hint": "Say mouse. Then say each word. Which one ends with the same sound?",
+        "why": "Mouse and house rhyme: they end with the same sound."
+      },
+      "answer": "a",
+      "picture": "mouse",
+      "pictures": {
+        "a": "house",
+        "b": "horse",
+        "c": "moon"
+      }
+    },
+    {
+      "id": "ENGHL-G1-T1-03-03-Q1",
+      "objective": "ENGHL-G1-T1-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one is a word?",
+        "options": {
+          "a": "dog",
+          "b": "🐕",
+          "c": "5"
+        },
+        "hint": "A word is made of letters.",
+        "why": "dog is a word. 🐕 is a picture and 5 is a number."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T1-03-03-Q2",
+      "objective": "ENGHL-G1-T1-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one is a picture?",
+        "options": {
+          "a": "🍎",
+          "b": "apple",
+          "c": "a"
+        },
+        "hint": "A picture shows the thing. A word is made of letters.",
+        "why": "🍎 is a picture. apple is a word."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T1-03-03-Q3",
+      "objective": "ENGHL-G1-T1-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with e?",
+        "options": {
+          "a": "egg",
+          "b": "apple",
+          "c": "umbrella"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Egg starts with e."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "egg",
+        "b": "apple",
+        "c": "umbrella"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T1-03-04-Q1",
+      "objective": "ENGHL-G1-T1-03-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one is a capital letter?",
+        "options": {
+          "a": "M",
+          "b": "n",
+          "c": "a"
+        },
+        "hint": "Capital letters are the big ones at the start of a sentence or a name.",
+        "why": "M is a capital letter."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T1-03-04-Q2",
+      "objective": "ENGHL-G1-T1-03-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one is a full stop?",
+        "options": {
+          "a": ".",
+          "b": ",",
+          "c": "?"
+        },
+        "hint": "A full stop is a small dot at the end of a sentence.",
+        "why": "This is a full stop: ."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T1-03-04-Q3",
+      "objective": "ENGHL-G1-T1-03-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one is a question mark?",
+        "options": {
+          "a": "?",
+          "b": ".",
+          "c": ","
+        },
+        "hint": "A question mark comes at the end of a question.",
+        "why": "This is a question mark: ?"
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T1-03-13-Q1",
+      "objective": "ENGHL-G1-T1-03-13",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which name starts with S?",
+        "options": {
+          "a": "Sipho",
+          "b": "Lerato",
+          "c": "Thabo"
+        },
+        "hint": "Look at the first letter of each name.",
+        "why": "Sipho starts with S."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T1-03-13-Q2",
+      "objective": "ENGHL-G1-T1-03-13",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one is a small letter?",
+        "options": {
+          "a": "b",
+          "b": "D",
+          "c": "T"
+        },
+        "hint": "Small letters are the ones we write most of the time.",
+        "why": "b is a small letter. D and T are capital letters."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T1-03-13-Q3",
+      "objective": "ENGHL-G1-T1-03-13",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word starts with m?",
+        "options": {
+          "a": "mat",
+          "b": "sat",
+          "c": "bat"
+        },
+        "hint": "Look at the first letter of each word.",
+        "why": "mat starts with m."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T1-03-14-Q1",
+      "objective": "ENGHL-G1-T1-03-14",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which way do we read?",
+        "options": {
+          "a": "➡️",
+          "b": "⬅️",
+          "c": "⬆️"
+        },
+        "hint": "We start on the left side of the page.",
+        "why": "We read from left to right ➡️."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T1-03-14-Q2",
+      "objective": "ENGHL-G1-T1-03-14",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it start with?",
+        "options": {
+          "a": "f",
+          "b": "v",
+          "c": "s"
+        },
+        "hint": "Say the name of the picture slowly. What is the first sound?",
+        "why": "Fox starts with f."
+      },
+      "answer": "a",
+      "picture": "fox",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T1-03-14-Q3",
+      "objective": "ENGHL-G1-T1-03-14",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with f?",
+        "options": {
+          "a": "fish",
+          "b": "violin",
+          "c": "sun"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Fish starts with f."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "fish",
+        "b": "violin",
+        "c": "sun"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T1-04-01-Q1",
+      "objective": "ENGHL-G1-T1-04-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which ones rhyme with cat?",
+        "options": {
+          "a": "hat",
+          "b": "bat",
+          "c": "dog",
+          "d": "sun"
+        },
+        "hint": "Say cat. Then say each word. Tap every one that ends with the same sound.",
+        "why": "Cat rhymes with hat and bat."
+      },
+      "answer": ["a", "b"],
+      "picture": "cat",
+      "pictures": {
+        "a": "hat",
+        "b": "bat",
+        "c": "dog",
+        "d": "sun"
+      }
+    },
+    {
+      "id": "ENGHL-G1-T1-04-01-Q2",
+      "objective": "ENGHL-G1-T1-04-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which ones rhyme with cake?",
+        "options": {
+          "a": "snake",
+          "b": "car",
+          "c": "cow",
+          "d": "egg"
+        },
+        "hint": "Say cake. Then say each word. Tap every one that ends with the same sound.",
+        "why": "Cake rhymes with snake."
+      },
+      "answer": ["a"],
+      "picture": "cake",
+      "pictures": {
+        "a": "snake",
+        "b": "car",
+        "c": "cow",
+        "d": "egg"
+      }
+    },
+    {
+      "id": "ENGHL-G1-T1-04-01-Q3",
+      "objective": "ENGHL-G1-T1-04-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which ones rhyme with moon?",
+        "options": {
+          "a": "spoon",
+          "b": "mouse",
+          "c": "sun",
+          "d": "star"
+        },
+        "hint": "Say moon. Then say each word. Tap every one that ends with the same sound.",
+        "why": "Moon rhymes with spoon."
+      },
+      "answer": ["a"],
+      "picture": "moon",
+      "pictures": {
+        "a": "spoon",
+        "b": "mouse",
+        "c": "sun",
+        "d": "star"
+      }
+    },
+    {
+      "id": "ENGHL-G1-T2-02-01-Q1",
+      "objective": "ENGHL-G1-T2-02-01",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "p",
+          "b": "i",
+          "c": "g",
+          "d": "b"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Pig: p-i-g."
+      },
+      "answer": "pig",
+      "picture": "pig",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T2-02-01-Q2",
+      "objective": "ENGHL-G1-T2-02-01",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "b",
+          "b": "e",
+          "c": "d",
+          "d": "p"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Bed: b-e-d."
+      },
+      "answer": "bed",
+      "picture": "bed",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T2-02-01-Q3",
+      "objective": "ENGHL-G1-T2-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with r?",
+        "options": {
+          "a": "rabbit",
+          "b": "horse",
+          "c": "lion"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Rabbit starts with r."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "rabbit",
+        "b": "horse",
+        "c": "lion"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T2-02-02-Q1",
+      "objective": "ENGHL-G1-T2-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one ends with t?",
+        "options": {
+          "a": "cat",
+          "b": "sun",
+          "c": "dog"
+        },
+        "hint": "Say the name of each picture. Listen to the last sound.",
+        "why": "Cat ends with t."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "cat",
+        "b": "sun",
+        "c": "dog"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T2-02-02-Q2",
+      "objective": "ENGHL-G1-T2-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it end with?",
+        "options": {
+          "a": "g",
+          "b": "d",
+          "c": "b"
+        },
+        "hint": "Say the name of the picture slowly. What is the last sound?",
+        "why": "Dog ends with g."
+      },
+      "answer": "a",
+      "picture": "dog",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T2-02-02-Q3",
+      "objective": "ENGHL-G1-T2-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word starts like hop?",
+        "options": {
+          "a": "hot",
+          "b": "top",
+          "c": "pop"
+        },
+        "hint": "Say hop. Listen to the start: h-o.",
+        "why": "hop and hot both start with h-o."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T2-02-03-Q1",
+      "objective": "ENGHL-G1-T2-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one ends with n?",
+        "options": {
+          "a": "sun",
+          "b": "bus",
+          "c": "cat"
+        },
+        "hint": "Say the name of each picture. Listen to the last sound.",
+        "why": "Sun ends with n."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "sun",
+        "b": "bus",
+        "c": "cat"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T2-02-03-Q2",
+      "objective": "ENGHL-G1-T2-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word rhymes with cat?",
+        "options": {
+          "a": "mat",
+          "b": "man",
+          "c": "cot"
+        },
+        "hint": "Rhyming words end with the same sound.",
+        "why": "cat and mat both end with -at."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T2-02-03-Q3",
+      "objective": "ENGHL-G1-T2-02-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "A pig can ___.",
+        "options": {
+          "a": "dig",
+          "b": "dog",
+          "c": "pin"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "A pig can dig."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T2-02-04-Q1",
+      "objective": "ENGHL-G1-T2-02-04",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "p",
+          "b": "e",
+          "c": "n",
+          "d": "h"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Pen: p-e-n."
+      },
+      "answer": "pen",
+      "picture": "pen",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T2-02-04-Q2",
+      "objective": "ENGHL-G1-T2-02-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word rhymes with hen?",
+        "options": {
+          "a": "pen",
+          "b": "pin",
+          "c": "hat"
+        },
+        "hint": "Rhyming words end with the same sound.",
+        "why": "hen and pen both end with -en."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T2-02-04-Q3",
+      "objective": "ENGHL-G1-T2-02-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Change h in hop to m.",
+        "options": {
+          "a": "mop",
+          "b": "map",
+          "c": "hot"
+        },
+        "hint": "Take away h. Put m at the start.",
+        "why": "h-op becomes m-op: mop."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T2-02-05-Q1",
+      "objective": "ENGHL-G1-T2-02-05",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "t",
+          "b": "e",
+          "c": "n",
+          "d": "p"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Ten: t-e-n."
+      },
+      "answer": "ten",
+      "picture": "ten",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T2-02-05-Q2",
+      "objective": "ENGHL-G1-T2-02-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word rhymes with tin?",
+        "options": {
+          "a": "pin",
+          "b": "pan",
+          "c": "ten"
+        },
+        "hint": "Rhyming words end with the same sound.",
+        "why": "tin and pin both end with -in."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T2-02-05-Q3",
+      "objective": "ENGHL-G1-T2-02-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Change c in cat to h.",
+        "options": {
+          "a": "hat",
+          "b": "cot",
+          "c": "hut"
+        },
+        "hint": "Take away c. Put h at the start.",
+        "why": "c-at becomes h-at: hat."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T2-02-06-Q1",
+      "objective": "ENGHL-G1-T2-02-06",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "f",
+          "b": "o",
+          "c": "x",
+          "d": "b"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Fox: f-o-x."
+      },
+      "answer": "fox",
+      "picture": "fox",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T2-02-06-Q2",
+      "objective": "ENGHL-G1-T2-02-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word starts like pen?",
+        "options": {
+          "a": "pet",
+          "b": "ten",
+          "c": "hen"
+        },
+        "hint": "Say pen. Listen to the start: p-e.",
+        "why": "pen and pet both start with p-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T2-02-06-Q3",
+      "objective": "ENGHL-G1-T2-02-06",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I can ___ the ball.",
+        "options": {
+          "a": "hit",
+          "b": "hot",
+          "c": "hat"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "I can hit the ball."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T2-03-05-Q1",
+      "objective": "ENGHL-G1-T2-03-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What colour is the ball?",
+        "options": {
+          "a": "red",
+          "b": "blue",
+          "c": "green"
+        },
+        "hint": "Read the first sentence again.",
+        "why": "Sipho has a red ball."
+      },
+      "answer": "a",
+      "passage": "red-ball"
+    },
+    {
+      "id": "ENGHL-G1-T2-03-05-Q2",
+      "objective": "ENGHL-G1-T2-03-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where is the ball?",
+        "options": {
+          "a": "in the tree",
+          "b": "in the bag",
+          "c": "on the bed"
+        },
+        "hint": "Read the story again.",
+        "why": "The ball is in the tree!"
+      },
+      "answer": "a",
+      "passage": "red-ball"
+    },
+    {
+      "id": "ENGHL-G1-T2-03-05-Q3",
+      "objective": "ENGHL-G1-T2-03-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who gets the ball?",
+        "options": {
+          "a": "Dad",
+          "b": "Sipho",
+          "c": "Lerato"
+        },
+        "hint": "Read the last sentence.",
+        "why": "Dad gets it."
+      },
+      "answer": "a",
+      "passage": "red-ball"
+    },
+    {
+      "id": "ENGHL-G1-T2-03-06-Q1",
+      "objective": "ENGHL-G1-T2-03-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who has a cat?",
+        "options": {
+          "a": "Lerato",
+          "b": "Sipho",
+          "c": "Max"
+        },
+        "hint": "Read the first sentence.",
+        "why": "Lerato has a cat."
+      },
+      "answer": "a",
+      "passage": "max"
+    },
+    {
+      "id": "ENGHL-G1-T2-03-06-Q2",
+      "objective": "ENGHL-G1-T2-03-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the cat's name?",
+        "options": {
+          "a": "Max",
+          "b": "Lerato",
+          "c": "Sam"
+        },
+        "hint": "Read the second sentence.",
+        "why": "The cat is Max."
+      },
+      "answer": "a",
+      "passage": "max"
+    },
+    {
+      "id": "ENGHL-G1-T2-03-06-Q3",
+      "objective": "ENGHL-G1-T2-03-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the story about?",
+        "options": {
+          "a": "a cat",
+          "b": "a ball",
+          "c": "a tree"
+        },
+        "hint": "Who is in every sentence?",
+        "why": "The story is about Max the cat."
+      },
+      "answer": "a",
+      "passage": "max"
+    },
+    {
+      "id": "ENGHL-G1-T2-03-07-Q1",
+      "objective": "ENGHL-G1-T2-03-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which sentence is right?",
+        "options": {
+          "a": "Max is a cat.",
+          "b": "max is a cat.",
+          "c": "Max is a cat"
+        },
+        "hint": "A sentence starts with a capital letter and ends with a full stop.",
+        "why": "“Max is a cat.” starts with a capital letter and ends with a full stop."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T2-03-07-Q2",
+      "objective": "ENGHL-G1-T2-03-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one is a full stop?",
+        "options": {
+          "a": ".",
+          "b": "!",
+          "c": "?"
+        },
+        "hint": "A full stop is a small dot at the end of a sentence.",
+        "why": "This is a full stop: ."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T2-03-07-Q3",
+      "objective": "ENGHL-G1-T2-03-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does Sipho kick?",
+        "options": {
+          "a": "the ball",
+          "b": "the cat",
+          "c": "the tree"
+        },
+        "hint": "Read the story again.",
+        "why": "Sipho kicks the ball."
+      },
+      "answer": "a",
+      "passage": "red-ball"
+    },
+    {
+      "id": "ENGHL-G1-T2-03-08-Q1",
+      "objective": "ENGHL-G1-T2-03-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which name is written right?",
+        "options": {
+          "a": "Lerato",
+          "b": "lerato"
+        },
+        "hint": "A name starts with a capital letter.",
+        "why": "Names start with a capital letter: Lerato."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T2-03-08-Q2",
+      "objective": "ENGHL-G1-T2-03-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which sentence is right?",
+        "options": {
+          "a": "The sun is hot.",
+          "b": "the sun is hot.",
+          "c": "The sun is hot"
+        },
+        "hint": "A sentence starts with a capital letter and ends with a full stop.",
+        "why": "“The sun is hot.” starts with a capital letter and ends with a full stop."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T2-03-08-Q3",
+      "objective": "ENGHL-G1-T2-03-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What ends a sentence?",
+        "options": {
+          "a": "a full stop",
+          "b": "a capital letter",
+          "c": "a comma"
+        },
+        "hint": "Look at the end of a sentence.",
+        "why": "A sentence ends with a full stop."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T2-04-03-Q1",
+      "objective": "ENGHL-G1-T2-04-03",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "n",
+          "b": "e",
+          "c": "t",
+          "d": "m"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Net: n-e-t."
+      },
+      "answer": "net",
+      "picture": "net",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T2-04-03-Q2",
+      "objective": "ENGHL-G1-T2-04-03",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "m",
+          "b": "a",
+          "c": "p",
+          "d": "n"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Map: m-a-p."
+      },
+      "answer": "map",
+      "picture": "map",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T2-04-03-Q3",
+      "objective": "ENGHL-G1-T2-04-03",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "w",
+          "b": "e",
+          "c": "b",
+          "d": "d"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Web: w-e-b."
+      },
+      "answer": "web",
+      "picture": "web",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T2-04-04-Q1",
+      "objective": "ENGHL-G1-T2-04-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which ones are food?",
+        "options": {
+          "a": "banana",
+          "b": "bread",
+          "c": "apple",
+          "d": "ball",
+          "e": "car"
+        },
+        "hint": "Look at each picture. Tap every one that belongs.",
+        "why": "Banana, bread and apple are food."
+      },
+      "answer": ["a", "b", "c"],
+      "pictures": {
+        "a": "banana",
+        "b": "bread",
+        "c": "apple",
+        "d": "ball",
+        "e": "car"
+      }
+    },
+    {
+      "id": "ENGHL-G1-T2-04-04-Q2",
+      "objective": "ENGHL-G1-T2-04-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which ones are animals?",
+        "options": {
+          "a": "cow",
+          "b": "pig",
+          "c": "duck",
+          "d": "bed",
+          "e": "book"
+        },
+        "hint": "Look at each picture. Tap every one that belongs.",
+        "why": "A cow, a pig and a duck are animals."
+      },
+      "answer": ["a", "b", "c"],
+      "pictures": {
+        "a": "cow",
+        "b": "pig",
+        "c": "duck",
+        "d": "bed",
+        "e": "book"
+      }
+    },
+    {
+      "id": "ENGHL-G1-T2-04-04-Q3",
+      "objective": "ENGHL-G1-T2-04-04",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "b",
+          "b": "u",
+          "c": "s",
+          "d": "d"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Bus: b-u-s."
+      },
+      "answer": "bus",
+      "picture": "bus",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T2-04-05-Q1",
+      "objective": "ENGHL-G1-T2-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with d?",
+        "options": {
+          "a": "duck",
+          "b": "bird",
+          "c": "pig"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Duck starts with d."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "duck",
+        "b": "bird",
+        "c": "pig"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T2-04-05-Q2",
+      "objective": "ENGHL-G1-T2-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it start with?",
+        "options": {
+          "a": "b",
+          "b": "d",
+          "c": "p"
+        },
+        "hint": "Say the name of the picture slowly. What is the first sound?",
+        "why": "Book starts with b."
+      },
+      "answer": "a",
+      "picture": "book",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T2-04-05-Q3",
+      "objective": "ENGHL-G1-T2-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with c?",
+        "options": {
+          "a": "cow",
+          "b": "horse",
+          "c": "sheep"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Cow starts with c."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "cow",
+        "b": "horse",
+        "c": "sheep"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T2-04-06-Q1",
+      "objective": "ENGHL-G1-T2-04-06",
+      "format": "order",
+      "en": {
+        "prompt": "Put the words in order.",
+        "options": {
+          "a": "I",
+          "b": "can",
+          "c": "run."
+        },
+        "hint": "The first word has a capital letter. The last word has a full stop.",
+        "why": "I can run."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "ENGHL-G1-T2-04-06-Q2",
+      "objective": "ENGHL-G1-T2-04-06",
+      "format": "order",
+      "en": {
+        "prompt": "Put the words in order.",
+        "options": {
+          "a": "The",
+          "b": "cat",
+          "c": "sat."
+        },
+        "hint": "The first word has a capital letter. The last word has a full stop.",
+        "why": "The cat sat."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "ENGHL-G1-T2-04-06-Q3",
+      "objective": "ENGHL-G1-T2-04-06",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The dog can ___.",
+        "options": {
+          "a": "run",
+          "b": "rug",
+          "c": "red"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "The dog can run."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T2-04-07-Q1",
+      "objective": "ENGHL-G1-T2-04-07",
+      "format": "order",
+      "en": {
+        "prompt": "Put the words in order.",
+        "options": {
+          "a": "A",
+          "b": "pig",
+          "c": "is",
+          "d": "in",
+          "e": "the",
+          "f": "mud."
+        },
+        "hint": "The first word has a capital letter. The last word has a full stop.",
+        "why": "A pig is in the mud."
+      },
+      "answer": ["a", "b", "c", "d", "e", "f"]
+    },
+    {
+      "id": "ENGHL-G1-T2-04-07-Q2",
+      "objective": "ENGHL-G1-T2-04-07",
+      "format": "order",
+      "en": {
+        "prompt": "Put the words in order.",
+        "options": {
+          "a": "Sam",
+          "b": "has",
+          "c": "a",
+          "d": "hat."
+        },
+        "hint": "The first word has a capital letter. The last word has a full stop.",
+        "why": "Sam has a hat."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "ENGHL-G1-T2-04-07-Q3",
+      "objective": "ENGHL-G1-T2-04-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I sleep in my ___.",
+        "options": {
+          "a": "bed",
+          "b": "bat",
+          "c": "bud"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "I sleep in my bed."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-02-01-Q1",
+      "objective": "ENGHL-G1-T3-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one ends with g?",
+        "options": {
+          "a": "dog",
+          "b": "cat",
+          "c": "sun"
+        },
+        "hint": "Say the name of each picture. Listen to the last sound.",
+        "why": "Dog ends with g."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "dog",
+        "b": "cat",
+        "c": "sun"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T3-02-01-Q2",
+      "objective": "ENGHL-G1-T3-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it end with?",
+        "options": {
+          "a": "s",
+          "b": "z",
+          "c": "t"
+        },
+        "hint": "Say the name of the picture slowly. What is the last sound?",
+        "why": "Bus ends with s."
+      },
+      "answer": "a",
+      "picture": "bus",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T3-02-01-Q3",
+      "objective": "ENGHL-G1-T3-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word rhymes with pen?",
+        "options": {
+          "a": "hen",
+          "b": "pin",
+          "c": "pan"
+        },
+        "hint": "Rhyming words end with the same sound.",
+        "why": "pen and hen both end with -en."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-02-02-Q1",
+      "objective": "ENGHL-G1-T3-02-02",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "b",
+          "b": "o",
+          "c": "x",
+          "d": "d"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Box: b-o-x."
+      },
+      "answer": "box",
+      "picture": "box",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T3-02-02-Q2",
+      "objective": "ENGHL-G1-T3-02-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The ___ is hot.",
+        "options": {
+          "a": "sun",
+          "b": "sit",
+          "c": "sat"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "The sun is hot."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-02-02-Q3",
+      "objective": "ENGHL-G1-T3-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word rhymes with hop?",
+        "options": {
+          "a": "top",
+          "b": "tip",
+          "c": "hat"
+        },
+        "hint": "Rhyming words end with the same sound.",
+        "why": "hop and top both end with -op."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-02-03-Q1",
+      "objective": "ENGHL-G1-T3-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with fl?",
+        "options": {
+          "a": "flag",
+          "b": "fish",
+          "c": "leaf"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Flag starts with fl."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "flag",
+        "b": "fish",
+        "c": "leaf"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T3-02-03-Q2",
+      "objective": "ENGHL-G1-T3-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word starts with bl?",
+        "options": {
+          "a": "black",
+          "b": "back",
+          "c": "lack"
+        },
+        "hint": "Look for b and l together at the start.",
+        "why": "black starts with bl: bl-ack."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-02-03-Q3",
+      "objective": "ENGHL-G1-T3-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word starts with sl?",
+        "options": {
+          "a": "slip",
+          "b": "sip",
+          "c": "lip"
+        },
+        "hint": "Look for s and l together at the start.",
+        "why": "slip starts with sl: sl-ip."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-02-04-Q1",
+      "objective": "ENGHL-G1-T3-02-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with sh?",
+        "options": {
+          "a": "ship",
+          "b": "chair",
+          "c": "sun"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Ship starts with sh."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "ship",
+        "b": "chair",
+        "c": "sun"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T3-02-04-Q2",
+      "objective": "ENGHL-G1-T3-02-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with ch?",
+        "options": {
+          "a": "cheese",
+          "b": "sheep",
+          "c": "cat"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Cheese starts with ch."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "cheese",
+        "b": "sheep",
+        "c": "cat"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T3-02-04-Q3",
+      "objective": "ENGHL-G1-T3-02-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word starts with th?",
+        "options": {
+          "a": "thin",
+          "b": "chin",
+          "c": "pin"
+        },
+        "hint": "Look for t and h together at the start.",
+        "why": "thin starts with th: th-in."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-02-05-Q1",
+      "objective": "ENGHL-G1-T3-02-05",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "sh",
+          "b": "i",
+          "c": "p",
+          "d": "ch"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Ship: sh-i-p."
+      },
+      "answer": "ship",
+      "picture": "ship",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T3-02-05-Q2",
+      "objective": "ENGHL-G1-T3-02-05",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "f",
+          "b": "r",
+          "c": "o",
+          "d": "g",
+          "e": "l"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Frog: f-r-o-g."
+      },
+      "answer": "frog",
+      "picture": "frog",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T3-02-05-Q3",
+      "objective": "ENGHL-G1-T3-02-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with sh?",
+        "options": {
+          "a": "shell",
+          "b": "cheese",
+          "c": "snake"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Shell starts with sh."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "shell",
+        "b": "cheese",
+        "c": "snake"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T3-02-06-Q1",
+      "objective": "ENGHL-G1-T3-02-06",
+      "format": "word_bank",
+      "en": {
+        "prompt": "A ___ sails on the sea.",
+        "options": {
+          "a": "ship",
+          "b": "chip",
+          "c": "shop"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "A ship sails on the sea."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-02-06-Q2",
+      "objective": "ENGHL-G1-T3-02-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with th?",
+        "options": {
+          "a": "thumb",
+          "b": "tree",
+          "c": "sun"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Thumb starts with th."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "thumb",
+        "b": "tree",
+        "c": "sun"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T3-02-06-Q3",
+      "objective": "ENGHL-G1-T3-02-06",
+      "format": "order",
+      "en": {
+        "prompt": "Put the words in order.",
+        "options": {
+          "a": "The",
+          "b": "ship",
+          "c": "is",
+          "d": "big."
+        },
+        "hint": "The first word has a capital letter. The last word has a full stop.",
+        "why": "The ship is big."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "ENGHL-G1-T3-03-02-Q1",
+      "objective": "ENGHL-G1-T3-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who rides a bike?",
+        "options": {
+          "a": "Thabo",
+          "b": "Mom",
+          "c": "Ayesha"
+        },
+        "hint": "Read the first sentence.",
+        "why": "Thabo rides his bike."
+      },
+      "answer": "a",
+      "passage": "bike"
+    },
+    {
+      "id": "ENGHL-G1-T3-03-02-Q2",
+      "objective": "ENGHL-G1-T3-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word needs a capital letter?",
+        "options": {
+          "a": "thabo",
+          "b": "bike",
+          "c": "hill"
+        },
+        "hint": "Names start with a capital letter.",
+        "why": "Thabo is a name, so it needs a capital letter."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-03-02-Q3",
+      "objective": "ENGHL-G1-T3-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which sentence is right?",
+        "options": {
+          "a": "Thabo has a bike.",
+          "b": "thabo has a bike.",
+          "c": "Thabo has a bike"
+        },
+        "hint": "A sentence starts with a capital letter and ends with a full stop.",
+        "why": "“Thabo has a bike.” starts with a capital letter and ends with a full stop."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-03-03-Q1",
+      "objective": "ENGHL-G1-T3-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who is six today?",
+        "options": {
+          "a": "Ayesha",
+          "b": "Thabo",
+          "c": "Mom"
+        },
+        "hint": "Read the first sentence.",
+        "why": "Ayesha is six today."
+      },
+      "answer": "a",
+      "passage": "party"
+    },
+    {
+      "id": "ENGHL-G1-T3-03-03-Q2",
+      "objective": "ENGHL-G1-T3-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What do they eat?",
+        "options": {
+          "a": "cake",
+          "b": "chips",
+          "c": "bread"
+        },
+        "hint": "Read the third sentence.",
+        "why": "They eat cake and play games."
+      },
+      "answer": "a",
+      "passage": "party"
+    },
+    {
+      "id": "ENGHL-G1-T3-03-03-Q3",
+      "objective": "ENGHL-G1-T3-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the story about?",
+        "options": {
+          "a": "a party",
+          "b": "a bike",
+          "c": "a dog"
+        },
+        "hint": "What happens in the story?",
+        "why": "The story is about Ayesha's party."
+      },
+      "answer": "a",
+      "passage": "party"
+    },
+    {
+      "id": "ENGHL-G1-T3-03-04-Q1",
+      "objective": "ENGHL-G1-T3-03-04",
+      "format": "order",
+      "en": {
+        "prompt": "Put the story in order.",
+        "options": {
+          "a": "Thabo rides fast.",
+          "b": "Thabo falls off.",
+          "c": "Mom helps Thabo."
+        },
+        "hint": "What happened first? Read the story again.",
+        "why": "Thabo rode fast, then he fell off, then Mom helped him."
+      },
+      "answer": ["a", "b", "c"],
+      "passage": "bike"
+    },
+    {
+      "id": "ENGHL-G1-T3-03-04-Q2",
+      "objective": "ENGHL-G1-T3-03-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why did Thabo fall off?",
+        "options": {
+          "a": "He rode too fast.",
+          "b": "He was asleep.",
+          "c": "He was eating."
+        },
+        "hint": "Read the first two sentences.",
+        "why": "Thabo rode fast down the hill, so he fell off."
+      },
+      "answer": "a",
+      "passage": "bike"
+    },
+    {
+      "id": "ENGHL-G1-T3-03-04-Q3",
+      "objective": "ENGHL-G1-T3-03-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where does Thabo ride?",
+        "options": {
+          "a": "down the hill",
+          "b": "in the sea",
+          "c": "in the house"
+        },
+        "hint": "Read the first sentence.",
+        "why": "Thabo rides his bike down the hill."
+      },
+      "answer": "a",
+      "passage": "bike"
+    },
+    {
+      "id": "ENGHL-G1-T3-03-05-Q1",
+      "objective": "ENGHL-G1-T3-03-05",
+      "format": "order",
+      "en": {
+        "prompt": "Put the story in order.",
+        "options": {
+          "a": "Friends come.",
+          "b": "They eat cake.",
+          "c": "Ayesha says thank you."
+        },
+        "hint": "What happened first? Read the story again.",
+        "why": "The friends came, they ate cake, then Ayesha said thank you."
+      },
+      "answer": ["a", "b", "c"],
+      "passage": "party"
+    },
+    {
+      "id": "ENGHL-G1-T3-03-05-Q2",
+      "objective": "ENGHL-G1-T3-03-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why do her friends come?",
+        "options": {
+          "a": "for her party",
+          "b": "for school",
+          "c": "to sleep"
+        },
+        "hint": "Read the second sentence.",
+        "why": "Her friends come to her party."
+      },
+      "answer": "a",
+      "passage": "party"
+    },
+    {
+      "id": "ENGHL-G1-T3-03-05-Q3",
+      "objective": "ENGHL-G1-T3-03-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How old is Ayesha?",
+        "options": {
+          "a": "six",
+          "b": "five",
+          "c": "seven"
+        },
+        "hint": "Read the first sentence.",
+        "why": "Ayesha is six today."
+      },
+      "answer": "a",
+      "passage": "party"
+    },
+    {
+      "id": "ENGHL-G1-T3-03-06-Q1",
+      "objective": "ENGHL-G1-T3-03-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What day is Sports Day?",
+        "options": {
+          "a": "Friday",
+          "b": "Monday",
+          "c": "Sunday"
+        },
+        "hint": "Read the poster.",
+        "why": "Sports Day is on Friday."
+      },
+      "answer": "a",
+      "passage": "sports-day"
+    },
+    {
+      "id": "ENGHL-G1-T3-03-06-Q2",
+      "objective": "ENGHL-G1-T3-03-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What must you bring?",
+        "options": {
+          "a": "a hat",
+          "b": "a bag",
+          "c": "a book"
+        },
+        "hint": "Read the last line of the poster.",
+        "why": "Bring a hat and water."
+      },
+      "answer": "a",
+      "passage": "sports-day"
+    },
+    {
+      "id": "ENGHL-G1-T3-03-06-Q3",
+      "objective": "ENGHL-G1-T3-03-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What time does it start?",
+        "options": {
+          "a": "9 o'clock",
+          "b": "6 o'clock",
+          "c": "12 o'clock"
+        },
+        "hint": "Read the poster.",
+        "why": "Sports Day starts at 9 o'clock."
+      },
+      "answer": "a",
+      "passage": "sports-day"
+    },
+    {
+      "id": "ENGHL-G1-T3-03-07-Q1",
+      "objective": "ENGHL-G1-T3-03-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "When is soccer?",
+        "options": {
+          "a": "Wednesday",
+          "b": "Monday",
+          "c": "Tuesday"
+        },
+        "hint": "Find soccer in the list.",
+        "why": "Wednesday: soccer."
+      },
+      "answer": "a",
+      "passage": "my-week"
+    },
+    {
+      "id": "ENGHL-G1-T3-03-07-Q2",
+      "objective": "ENGHL-G1-T3-03-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is on Monday?",
+        "options": {
+          "a": "swimming",
+          "b": "soccer",
+          "c": "reading"
+        },
+        "hint": "Find Monday in the list.",
+        "why": "Monday: swimming."
+      },
+      "answer": "a",
+      "passage": "my-week"
+    },
+    {
+      "id": "ENGHL-G1-T3-03-07-Q3",
+      "objective": "ENGHL-G1-T3-03-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "When is reading?",
+        "options": {
+          "a": "Tuesday",
+          "b": "Monday",
+          "c": "Wednesday"
+        },
+        "hint": "Find reading in the list.",
+        "why": "Tuesday: reading."
+      },
+      "answer": "a",
+      "passage": "my-week"
+    },
+    {
+      "id": "ENGHL-G1-T3-04-02-Q1",
+      "objective": "ENGHL-G1-T3-04-02",
+      "format": "order",
+      "en": {
+        "prompt": "Put the words in order.",
+        "options": {
+          "a": "I",
+          "b": "like",
+          "c": "my",
+          "d": "dog."
+        },
+        "hint": "The first word has a capital letter. The last word has a full stop.",
+        "why": "I like my dog."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "ENGHL-G1-T3-04-02-Q2",
+      "objective": "ENGHL-G1-T3-04-02",
+      "format": "order",
+      "en": {
+        "prompt": "Put the words in order.",
+        "options": {
+          "a": "We",
+          "b": "go",
+          "c": "to",
+          "d": "school."
+        },
+        "hint": "The first word has a capital letter. The last word has a full stop.",
+        "why": "We go to school."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "ENGHL-G1-T3-04-02-Q3",
+      "objective": "ENGHL-G1-T3-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I ___ a cat.",
+        "options": {
+          "a": "have",
+          "b": "hat",
+          "c": "has"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "I have a cat."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-04-03-Q1",
+      "objective": "ENGHL-G1-T3-04-03",
+      "format": "order",
+      "en": {
+        "prompt": "Put the words in order.",
+        "options": {
+          "a": "The",
+          "b": "sun",
+          "c": "is",
+          "d": "hot."
+        },
+        "hint": "The first word has a capital letter. The last word has a full stop.",
+        "why": "The sun is hot."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "ENGHL-G1-T3-04-03-Q2",
+      "objective": "ENGHL-G1-T3-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with e?",
+        "options": {
+          "a": "elephant",
+          "b": "apple",
+          "c": "octopus"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Elephant starts with e."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "elephant",
+        "b": "apple",
+        "c": "octopus"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T3-04-03-Q3",
+      "objective": "ENGHL-G1-T3-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word starts with d?",
+        "options": {
+          "a": "dog",
+          "b": "pot",
+          "c": "bin"
+        },
+        "hint": "Look at the first letter of each word.",
+        "why": "dog starts with d."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-04-04-Q1",
+      "objective": "ENGHL-G1-T3-04-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which sentence is right?",
+        "options": {
+          "a": "Naledi can swim.",
+          "b": "naledi can swim.",
+          "c": "Naledi can swim"
+        },
+        "hint": "A sentence starts with a capital letter and ends with a full stop.",
+        "why": "“Naledi can swim.” starts with a capital letter and ends with a full stop."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-04-04-Q2",
+      "objective": "ENGHL-G1-T3-04-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which name is written right?",
+        "options": {
+          "a": "Pieter",
+          "b": "pieter"
+        },
+        "hint": "A name starts with a capital letter.",
+        "why": "Names start with a capital letter: Pieter."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-04-04-Q3",
+      "objective": "ENGHL-G1-T3-04-04",
+      "format": "order",
+      "en": {
+        "prompt": "Put the words in order.",
+        "options": {
+          "a": "My",
+          "b": "name",
+          "c": "is",
+          "d": "Musa."
+        },
+        "hint": "The first word has a capital letter. The last word has a full stop.",
+        "why": "My name is Musa."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "ENGHL-G1-T3-04-05-Q1",
+      "objective": "ENGHL-G1-T3-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which sentence is right?",
+        "options": {
+          "a": "We play in the park.",
+          "b": "we play in the park.",
+          "c": "We play in the park"
+        },
+        "hint": "A sentence starts with a capital letter and ends with a full stop.",
+        "why": "“We play in the park.” starts with a capital letter and ends with a full stop."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-04-05-Q2",
+      "objective": "ENGHL-G1-T3-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How does a sentence end?",
+        "options": {
+          "a": "a full stop",
+          "b": "a capital letter",
+          "c": "a name"
+        },
+        "hint": "Look at the end of a sentence.",
+        "why": "A sentence ends with a full stop."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-04-05-Q3",
+      "objective": "ENGHL-G1-T3-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word needs a capital letter?",
+        "options": {
+          "a": "zinhle",
+          "b": "ball",
+          "c": "tree"
+        },
+        "hint": "Names start with a capital letter.",
+        "why": "Zinhle is a name, so it needs a capital letter."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-04-06-Q1",
+      "objective": "ENGHL-G1-T3-04-06",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Sipho is tall. ___ is my friend.",
+        "options": {
+          "a": "He",
+          "b": "She",
+          "c": "It"
+        },
+        "hint": "Who is the sentence about? A boy, a girl or a thing?",
+        "why": "Sipho is a boy, so we say he."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-04-06-Q2",
+      "objective": "ENGHL-G1-T3-04-06",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Lerato has a hat. ___ likes it.",
+        "options": {
+          "a": "She",
+          "b": "He",
+          "c": "It"
+        },
+        "hint": "Who is the sentence about? A boy, a girl or a thing?",
+        "why": "Lerato is a girl, so we say she."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-04-06-Q3",
+      "objective": "ENGHL-G1-T3-04-06",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The ball is red. ___ is big.",
+        "options": {
+          "a": "It",
+          "b": "She",
+          "c": "He"
+        },
+        "hint": "Who is the sentence about? A boy, a girl or a thing?",
+        "why": "A ball is a thing, so we say it."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-04-07-Q1",
+      "objective": "ENGHL-G1-T3-04-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Gogo is sick. ___ is in bed.",
+        "options": {
+          "a": "She",
+          "b": "He",
+          "c": "It"
+        },
+        "hint": "Who is the sentence about? A boy, a girl or a thing?",
+        "why": "Gogo is a grandmother, so we say she."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-04-07-Q2",
+      "objective": "ENGHL-G1-T3-04-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Look at me! ___ can jump.",
+        "options": {
+          "a": "I",
+          "b": "It",
+          "c": "She"
+        },
+        "hint": "Who is talking?",
+        "why": "When you talk about yourself, you say I."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T3-04-07-Q3",
+      "objective": "ENGHL-G1-T3-04-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Musa, can ___ help me?",
+        "options": {
+          "a": "you",
+          "b": "it",
+          "c": "he"
+        },
+        "hint": "Who is being asked?",
+        "why": "We are talking to Musa, so we say you."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-02-01-Q1",
+      "objective": "ENGHL-G1-T4-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with ch?",
+        "options": {
+          "a": "chips",
+          "b": "ship",
+          "c": "cake"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Chips starts with ch."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "chips",
+        "b": "ship",
+        "c": "cake"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T4-02-01-Q2",
+      "objective": "ENGHL-G1-T4-02-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I eat ___ for lunch.",
+        "options": {
+          "a": "chips",
+          "b": "ships",
+          "c": "chins"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "I eat chips for lunch."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-02-01-Q3",
+      "objective": "ENGHL-G1-T4-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word starts with ch?",
+        "options": {
+          "a": "chop",
+          "b": "shop",
+          "c": "top"
+        },
+        "hint": "Look for c and h together at the start.",
+        "why": "chop starts with ch: ch-op."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-02-02-Q1",
+      "objective": "ENGHL-G1-T4-02-02",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "d",
+          "b": "r",
+          "c": "u",
+          "d": "m",
+          "e": "b"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Drum: d-r-u-m."
+      },
+      "answer": "drum",
+      "picture": "drum",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T4-02-02-Q2",
+      "objective": "ENGHL-G1-T4-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with sp?",
+        "options": {
+          "a": "spoon",
+          "b": "snake",
+          "c": "sun"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Spoon starts with sp."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "spoon",
+        "b": "snake",
+        "c": "sun"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T4-02-02-Q3",
+      "objective": "ENGHL-G1-T4-02-02",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "f",
+          "b": "l",
+          "c": "a",
+          "d": "g",
+          "e": "t"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Flag: f-l-a-g."
+      },
+      "answer": "flag",
+      "picture": "flag",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T4-02-03-Q1",
+      "objective": "ENGHL-G1-T4-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one ends with sh?",
+        "options": {
+          "a": "fish",
+          "b": "frog",
+          "c": "fox"
+        },
+        "hint": "Say the name of each picture. Listen to the last sound.",
+        "why": "Fish ends with sh."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "fish",
+        "b": "frog",
+        "c": "fox"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T4-02-03-Q2",
+      "objective": "ENGHL-G1-T4-02-03",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "f",
+          "b": "i",
+          "c": "sh",
+          "d": "ch"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Fish: f-i-sh."
+      },
+      "answer": "fish",
+      "picture": "fish",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T4-02-03-Q3",
+      "objective": "ENGHL-G1-T4-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word ends with th?",
+        "options": {
+          "a": "with",
+          "b": "win",
+          "c": "wish"
+        },
+        "hint": "Look for t and h together at the end.",
+        "why": "with ends with th: wi-th."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-02-04-Q1",
+      "objective": "ENGHL-G1-T4-02-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One dog, two ___.",
+        "options": {
+          "a": "dogs",
+          "b": "doges",
+          "c": "dog"
+        },
+        "hint": "More than one: add s. After x, sh, ch or s, add es.",
+        "why": "One dog, two dogs."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-02-04-Q2",
+      "objective": "ENGHL-G1-T4-02-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One box, two ___.",
+        "options": {
+          "a": "boxes",
+          "b": "boxs",
+          "c": "box"
+        },
+        "hint": "More than one: add s. After x, sh, ch or s, add es.",
+        "why": "Box ends with x, so we add es: boxes."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-02-04-Q3",
+      "objective": "ENGHL-G1-T4-02-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word means more than one?",
+        "options": {
+          "a": "cats",
+          "b": "cat",
+          "c": "hat"
+        },
+        "hint": "Look for the s at the end.",
+        "why": "cats means more than one cat."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-02-05-Q1",
+      "objective": "ENGHL-G1-T4-02-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One fox, two ___.",
+        "options": {
+          "a": "foxes",
+          "b": "foxs",
+          "c": "fox"
+        },
+        "hint": "More than one: add s. After x, sh, ch or s, add es.",
+        "why": "Fox ends with x, so we add es: foxes."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-02-05-Q2",
+      "objective": "ENGHL-G1-T4-02-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One bus, two ___.",
+        "options": {
+          "a": "buses",
+          "b": "buss",
+          "c": "bus"
+        },
+        "hint": "More than one: add s. After x, sh, ch or s, add es.",
+        "why": "Bus ends with s, so we add es: buses."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-02-05-Q3",
+      "objective": "ENGHL-G1-T4-02-05",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "fr",
+          "b": "o",
+          "c": "g",
+          "d": "fl"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Frog: fr-o-g."
+      },
+      "answer": "frog",
+      "picture": "frog",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T4-02-06-Q1",
+      "objective": "ENGHL-G1-T4-02-06",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "c",
+          "b": "r",
+          "c": "a",
+          "d": "b",
+          "e": "d"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Crab: c-r-a-b."
+      },
+      "answer": "crab",
+      "picture": "crab",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T4-02-06-Q2",
+      "objective": "ENGHL-G1-T4-02-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word rhymes with stick?",
+        "options": {
+          "a": "kick",
+          "b": "sock",
+          "c": "stop"
+        },
+        "hint": "Rhyming words end with the same sound.",
+        "why": "stick and kick both end with -ick."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-02-06-Q3",
+      "objective": "ENGHL-G1-T4-02-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word starts with fr?",
+        "options": {
+          "a": "from",
+          "b": "fun",
+          "c": "run"
+        },
+        "hint": "Look for f and r together at the start.",
+        "why": "from starts with fr: fr-om."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-03-03-Q1",
+      "objective": "ENGHL-G1-T4-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the problem?",
+        "options": {
+          "a": "A dog eats the lunch.",
+          "b": "Naledi is late.",
+          "c": "It is raining."
+        },
+        "hint": "What is the trouble in the story?",
+        "why": "The dog eats Naledi's lunch."
+      },
+      "answer": "a",
+      "passage": "lunch"
+    },
+    {
+      "id": "ENGHL-G1-T4-03-03-Q2",
+      "objective": "ENGHL-G1-T4-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who eats the lunch?",
+        "options": {
+          "a": "a dog",
+          "b": "Musa",
+          "c": "Naledi"
+        },
+        "hint": "Read the third sentence.",
+        "why": "The dog eats the lunch!"
+      },
+      "answer": "a",
+      "passage": "lunch"
+    },
+    {
+      "id": "ENGHL-G1-T4-03-03-Q3",
+      "objective": "ENGHL-G1-T4-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who helps Naledi?",
+        "options": {
+          "a": "Musa",
+          "b": "the dog",
+          "c": "Mrs Dube"
+        },
+        "hint": "Read the last sentence.",
+        "why": "Musa gives her half of his apple."
+      },
+      "answer": "a",
+      "passage": "lunch"
+    },
+    {
+      "id": "ENGHL-G1-T4-03-04-Q1",
+      "objective": "ENGHL-G1-T4-03-04",
+      "format": "order",
+      "en": {
+        "prompt": "Put the story in order.",
+        "options": {
+          "a": "Naledi puts down her lunch.",
+          "b": "A dog eats it.",
+          "c": "Musa gives her an apple."
+        },
+        "hint": "What happened first? Read the story again.",
+        "why": "Naledi put down her lunch, the dog ate it, then Musa gave her some apple."
+      },
+      "answer": ["a", "b", "c"],
+      "passage": "lunch"
+    },
+    {
+      "id": "ENGHL-G1-T4-03-04-Q2",
+      "objective": "ENGHL-G1-T4-03-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why is Naledi sad?",
+        "options": {
+          "a": "A dog ate her lunch.",
+          "b": "She lost her cat.",
+          "c": "She fell."
+        },
+        "hint": "Read what happens before Naledi is sad.",
+        "why": "Naledi is sad because the dog ate her lunch."
+      },
+      "answer": "a",
+      "passage": "lunch"
+    },
+    {
+      "id": "ENGHL-G1-T4-03-04-Q3",
+      "objective": "ENGHL-G1-T4-03-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does Musa give her?",
+        "options": {
+          "a": "half of his apple",
+          "b": "a cake",
+          "c": "a ball"
+        },
+        "hint": "Read the last sentence.",
+        "why": "Musa gives her half of his apple."
+      },
+      "answer": "a",
+      "passage": "lunch"
+    },
+    {
+      "id": "ENGHL-G1-T4-03-05-Q1",
+      "objective": "ENGHL-G1-T4-03-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is lost?",
+        "options": {
+          "a": "a cat",
+          "b": "a dog",
+          "c": "a hat"
+        },
+        "hint": "Read the poster's title.",
+        "why": "The poster says LOST CAT."
+      },
+      "answer": "a",
+      "passage": "lost-cat"
+    },
+    {
+      "id": "ENGHL-G1-T4-03-05-Q2",
+      "objective": "ENGHL-G1-T4-03-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the cat's name?",
+        "options": {
+          "a": "Tiny",
+          "b": "Max",
+          "c": "Dube"
+        },
+        "hint": "Read the first line.",
+        "why": "Her name is Tiny."
+      },
+      "answer": "a",
+      "passage": "lost-cat"
+    },
+    {
+      "id": "ENGHL-G1-T4-03-05-Q3",
+      "objective": "ENGHL-G1-T4-03-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What colour is the cat?",
+        "options": {
+          "a": "black and white",
+          "b": "brown",
+          "c": "orange"
+        },
+        "hint": "Read the second line.",
+        "why": "She is black and white."
+      },
+      "answer": "a",
+      "passage": "lost-cat"
+    },
+    {
+      "id": "ENGHL-G1-T4-03-06-Q1",
+      "objective": "ENGHL-G1-T4-03-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who must you phone?",
+        "options": {
+          "a": "Mrs Dube",
+          "b": "Tiny",
+          "c": "the teacher"
+        },
+        "hint": "Read the last line.",
+        "why": "Please phone Mrs Dube."
+      },
+      "answer": "a",
+      "passage": "lost-cat"
+    },
+    {
+      "id": "ENGHL-G1-T4-03-06-Q2",
+      "objective": "ENGHL-G1-T4-03-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why does Musa share his apple?",
+        "options": {
+          "a": "Naledi has no lunch.",
+          "b": "Naledi is his teacher.",
+          "c": "The apple is bad."
+        },
+        "hint": "Think about what the dog did.",
+        "why": "The dog ate Naledi's lunch, so Musa shares his apple."
+      },
+      "answer": "a",
+      "passage": "lunch"
+    },
+    {
+      "id": "ENGHL-G1-T4-03-06-Q3",
+      "objective": "ENGHL-G1-T4-03-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where does Naledi put her lunch?",
+        "options": {
+          "a": "on the step",
+          "b": "in her bag",
+          "c": "on the bus"
+        },
+        "hint": "Read the first sentence.",
+        "why": "Naledi puts her lunch on the step."
+      },
+      "answer": "a",
+      "passage": "lunch"
+    },
+    {
+      "id": "ENGHL-G1-T4-04-02-Q1",
+      "objective": "ENGHL-G1-T4-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Musa has a ball. ___ kicks it.",
+        "options": {
+          "a": "He",
+          "b": "She",
+          "c": "It"
+        },
+        "hint": "Who is the sentence about? A boy, a girl or a thing?",
+        "why": "Musa is a boy, so we say he."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-04-02-Q2",
+      "objective": "ENGHL-G1-T4-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I have a kite. ___ is red.",
+        "options": {
+          "a": "It",
+          "b": "He",
+          "c": "She"
+        },
+        "hint": "Who is the sentence about? A boy, a girl or a thing?",
+        "why": "A kite is a thing, so we say it."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-04-02-Q3",
+      "objective": "ENGHL-G1-T4-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Can ___ help me, Mom?",
+        "options": {
+          "a": "you",
+          "b": "it",
+          "c": "she"
+        },
+        "hint": "Who is being asked?",
+        "why": "We are talking to Mom, so we say you."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-04-03-Q1",
+      "objective": "ENGHL-G1-T4-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which sentence is right?",
+        "options": {
+          "a": "I like to play.",
+          "b": "i like to play.",
+          "c": "I like to play"
+        },
+        "hint": "A sentence starts with a capital letter and ends with a full stop.",
+        "why": "“I like to play.” starts with a capital letter and ends with a full stop."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-04-03-Q2",
+      "objective": "ENGHL-G1-T4-04-03",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "m",
+          "b": "i",
+          "c": "l",
+          "d": "k",
+          "e": "n"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Milk: m-i-l-k."
+      },
+      "answer": "milk",
+      "picture": "milk",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T4-04-03-Q3",
+      "objective": "ENGHL-G1-T4-04-03",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "h",
+          "b": "a",
+          "c": "n",
+          "d": "d",
+          "e": "m"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Hand: h-a-n-d."
+      },
+      "answer": "hand",
+      "picture": "hand",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T4-04-04-Q1",
+      "objective": "ENGHL-G1-T4-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One cat, two ___.",
+        "options": {
+          "a": "cats",
+          "b": "cates",
+          "c": "cat"
+        },
+        "hint": "More than one: add s. After x, sh, ch or s, add es.",
+        "why": "One cat, two cats."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-04-04-Q2",
+      "objective": "ENGHL-G1-T4-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One dish, two ___.",
+        "options": {
+          "a": "dishes",
+          "b": "dishs",
+          "c": "dish"
+        },
+        "hint": "More than one: add s. After x, sh, ch or s, add es.",
+        "why": "Dish ends with sh, so we add es: dishes."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-04-04-Q3",
+      "objective": "ENGHL-G1-T4-04-04",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "t",
+          "b": "e",
+          "c": "n",
+          "d": "t",
+          "e": "d"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Tent: t-e-n-t."
+      },
+      "answer": "tent",
+      "picture": "tent",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G1-T4-04-05-Q1",
+      "objective": "ENGHL-G1-T4-04-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Yesterday I ___ to the shop.",
+        "options": {
+          "a": "walked",
+          "b": "walk",
+          "c": "walks"
+        },
+        "hint": "Is it happening now, or did it happen before?",
+        "why": "Yesterday is before now: walked."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-04-05-Q2",
+      "objective": "ENGHL-G1-T4-04-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Every day I ___ my teeth.",
+        "options": {
+          "a": "brush",
+          "b": "brushed",
+          "c": "brushing"
+        },
+        "hint": "Is it happening now, or did it happen before?",
+        "why": "Every day I brush my teeth."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-04-05-Q3",
+      "objective": "ENGHL-G1-T4-04-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Last night we ___ TV.",
+        "options": {
+          "a": "watched",
+          "b": "watch",
+          "c": "watches"
+        },
+        "hint": "Is it happening now, or did it happen before?",
+        "why": "Last night is before now: watched."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-04-06-Q1",
+      "objective": "ENGHL-G1-T4-04-06",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Birds fly ___ the sky.",
+        "options": {
+          "a": "in",
+          "b": "on",
+          "c": "under"
+        },
+        "hint": "Think about where it is.",
+        "why": "Birds fly in the sky."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-04-06-Q2",
+      "objective": "ENGHL-G1-T4-04-06",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Yesterday it ___ a lot.",
+        "options": {
+          "a": "rained",
+          "b": "rains",
+          "c": "rain"
+        },
+        "hint": "Is it happening now, or did it happen before?",
+        "why": "Yesterday is before now: rained."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-04-06-Q3",
+      "objective": "ENGHL-G1-T4-04-06",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Put your hat ___ your head.",
+        "options": {
+          "a": "on",
+          "b": "in",
+          "c": "under"
+        },
+        "hint": "Think about where it is.",
+        "why": "Put your hat on your head."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-04-07-Q1",
+      "objective": "ENGHL-G1-T4-04-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "We jump ___ the pool.",
+        "options": {
+          "a": "into",
+          "b": "under",
+          "c": "on"
+        },
+        "hint": "Think about where it is.",
+        "why": "We jump into the pool."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-04-07-Q2",
+      "objective": "ENGHL-G1-T4-04-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The sun is ___ the sky.",
+        "options": {
+          "a": "in",
+          "b": "on",
+          "c": "under"
+        },
+        "hint": "Think about where it is.",
+        "why": "The sun is in the sky."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T4-04-07-Q3",
+      "objective": "ENGHL-G1-T4-04-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Fish live ___ water.",
+        "options": {
+          "a": "in",
+          "b": "on",
+          "c": "at"
+        },
+        "hint": "Think about where it is.",
+        "why": "Fish live in water."
+      },
+      "answer": "a"
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "ENGHL-G1-T1-01-01",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T1-01-02",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T1-01-03",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T1-01-04",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T1-01-05",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T1-01-06",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T1-01-07",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T1-03-01",
+      "why": "Reading picture books and acting out stories in class."
+    },
+    {
+      "objective": "ENGHL-G1-T1-03-02",
+      "why": "Reading the labels and sentences in the child's own classroom."
+    },
+    {
+      "objective": "ENGHL-G1-T1-03-05",
+      "why": "Shared reading of a big book with the whole class and the teacher, and talking about it."
+    },
+    {
+      "objective": "ENGHL-G1-T1-03-06",
+      "why": "Shared reading of a big book with the whole class and the teacher, and talking about it."
+    },
+    {
+      "objective": "ENGHL-G1-T1-03-07",
+      "why": "Shared reading of a big book with the whole class and the teacher, and talking about it."
+    },
+    {
+      "objective": "ENGHL-G1-T1-03-08",
+      "why": "Shared reading of a big book with the whole class and the teacher, and talking about it."
+    },
+    {
+      "objective": "ENGHL-G1-T1-03-09",
+      "why": "Shared reading of a big book with the whole class and the teacher, and talking about it."
+    },
+    {
+      "objective": "ENGHL-G1-T1-03-10",
+      "why": "Shared reading of a big book with the whole class and the teacher, and talking about it."
+    },
+    {
+      "objective": "ENGHL-G1-T1-03-11",
+      "why": "Shared reading of a big book with the whole class and the teacher, and talking about it."
+    },
+    {
+      "objective": "ENGHL-G1-T1-03-12",
+      "why": "Holding a book, turning pages and finding own name: done with real books in class."
+    },
+    {
+      "objective": "ENGHL-G1-T1-03-15",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T1-03-16",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T1-03-17",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T1-03-18",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T1-03-19",
+      "why": "Reading picture books and acting out stories in class."
+    },
+    {
+      "objective": "ENGHL-G1-T1-03-20",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T1-03-21",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T1-03-22",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T1-03-23",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T1-03-24",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T1-03-25",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T1-04-02",
+      "why": "Drawing, copying from the board and writing own news on paper, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T1-04-03",
+      "why": "Drawing, copying from the board and writing own news on paper, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T1-04-04",
+      "why": "Drawing, copying from the board and writing own news on paper, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T1-04-05",
+      "why": "Drawing, copying from the board and writing own news on paper, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T1-04-06",
+      "why": "Drawing, copying from the board and writing own news on paper, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T1-04-07",
+      "why": "Drawing, copying from the board and writing own news on paper, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T1-05-01",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T1-05-02",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T1-05-03",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T1-05-04",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T1-05-05",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T1-05-06",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T1-05-07",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T2-01-01",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T2-01-02",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T2-01-03",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T2-01-04",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T2-01-05",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T2-01-06",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T2-03-01",
+      "why": "A note for the teacher on how reading is taught this term."
+    },
+    {
+      "objective": "ENGHL-G1-T2-03-02",
+      "why": "A note for the teacher on how reading is taught this term."
+    },
+    {
+      "objective": "ENGHL-G1-T2-03-03",
+      "why": "Shared reading of a big book with the whole class and the teacher, and talking about it."
+    },
+    {
+      "objective": "ENGHL-G1-T2-03-04",
+      "why": "Shared reading of a big book with the whole class and the teacher, and talking about it."
+    },
+    {
+      "objective": "ENGHL-G1-T2-03-09",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T2-03-10",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T2-03-11",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T2-03-12",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T2-03-13",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T2-03-14",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T2-03-15",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T2-03-16",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T2-03-17",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T2-03-18",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T2-03-19",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T2-03-20",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T2-04-01",
+      "why": "A note for the teacher on how writing is taught this term."
+    },
+    {
+      "objective": "ENGHL-G1-T2-04-02",
+      "why": "Drawing, copying from the board and writing own news on paper, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T2-05-01",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T2-05-02",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T2-05-03",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T2-05-04",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T2-05-05",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T2-05-06",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T2-05-07",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T3-01-01",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T3-01-02",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T3-01-03",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T3-01-04",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T3-01-05",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T3-01-06",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T3-03-01",
+      "why": "A note for the teacher on how reading is taught this term."
+    },
+    {
+      "objective": "ENGHL-G1-T3-03-08",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T3-03-09",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T3-03-10",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T3-03-11",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T3-03-12",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T3-03-13",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T3-03-14",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T3-03-15",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T3-03-16",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T3-03-17",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T3-03-18",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T3-03-19",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T3-04-01",
+      "why": "A note for the teacher on how writing is taught this term."
+    },
+    {
+      "objective": "ENGHL-G1-T3-05-01",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T3-05-02",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T3-05-03",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T3-05-04",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T3-05-05",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T3-05-06",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T4-01-01",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T4-01-02",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T4-01-03",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T4-01-04",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T4-01-05",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T4-01-06",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G1-T4-03-01",
+      "why": "A note for the teacher on how reading is taught this term."
+    },
+    {
+      "objective": "ENGHL-G1-T4-03-02",
+      "why": "Shared reading of a big book with the whole class and the teacher, and talking about it."
+    },
+    {
+      "objective": "ENGHL-G1-T4-03-07",
+      "why": "Shared reading of a big book with the whole class and the teacher, and talking about it."
+    },
+    {
+      "objective": "ENGHL-G1-T4-03-08",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T4-03-09",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T4-03-10",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T4-03-11",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T4-03-12",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T4-03-13",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T4-03-14",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T4-03-15",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T4-03-16",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T4-03-17",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T4-03-18",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T4-03-19",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G1-T4-04-01",
+      "why": "A note for the teacher on how writing is taught this term."
+    },
+    {
+      "objective": "ENGHL-G1-T4-05-01",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T4-05-02",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T4-05-03",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T4-05-04",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T4-05-05",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G1-T4-05-06",
+      "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
+    }
+  ]
+}

@@ -72,7 +72,7 @@ export const af: Messages = {
     yourOrder: "Jou volgorde",
     tapToMatch: "Tik een links, dan sy maat regs.",
     spellIt: "Spel die woord met die letters.",
-    makeWord: "Tik die letters om die woord te bou.",
+    makeWord: "Tik die letters in volgorde.",
     readToMe: "Lees vir my",
     letters: "Letters",
     startAgain: "Begin weer",

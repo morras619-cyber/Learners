@@ -240,13 +240,14 @@ export function questionProblems(q: QuestionDef): string[] {
     p.push(`${format} has no options`);
   }
   if (format !== "match" && (en.targets || af.targets)) p.push("only match has targets");
-  // No two options the same (so a wrong option is never the right text again).
+  // No two options the same (so a wrong option is never the right text again). Capitals count:
+  // "The dog ran." and "the dog ran." are different answers to a capital-letter question.
   for (const [lang, block] of [
     ["en", en],
     ["af", af],
   ] as const) {
     for (const part of format === "build_word" ? [] : [block.options, block.targets]) {
-      const texts = Object.values(part ?? {}).map((t) => t.toLocaleLowerCase("en"));
+      const texts = Object.values(part ?? {}).map((t) => t.trim());
       if (new Set(texts).size !== texts.length) p.push(`${lang}: two options are the same`);
     }
     if (format === "word_bank" && count(block.prompt, GAP) !== 1) {
@@ -394,7 +395,9 @@ export function fileProblems(file: QuestionFile): string[] {
     if (ids.has(q.id)) p.push(`${q.id}: the id is used twice`);
     ids.add(q.id);
     for (const lang of ["en", "af"] as const) {
-      const key = `${lang} ${q.format} ${q[lang].prompt.toLocaleLowerCase("en")}`;
+      // The same instruction with other pictures or options ("Make the word.") is another question.
+      const shown = JSON.stringify([q.picture, q[lang].options, q.passage]);
+      const key = `${lang} ${q.format} ${q[lang].prompt.toLocaleLowerCase("en")} ${shown}`;
       if (prompts.has(key)) p.push(`${q.id}: the same question twice (${lang})`);
       prompts.add(key);
     }

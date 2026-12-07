@@ -249,7 +249,7 @@ describe("the checks refuse a badly made question", () => {
     ],
     [
       "two options the same",
-      { ...QUESTIONS.choose_one, ...both({ a: "same", b: "Same", c: "other" }) },
+      { ...QUESTIONS.choose_one, ...both({ a: "same", b: "same", c: "other" }) },
       /two options are the same/,
     ],
     [
@@ -424,9 +424,10 @@ describe("every question file in data/questions", () => {
           expect(markAnswer(k, rightAnswer(k)).status, q.id).toBe("right");
           expect(markAnswer(k, wrongAnswer(k)).status, q.id).toBe("wrong");
           const all = everyTapAnswer(k);
-          expect(all.filter((a) => markAnswer(k, a).status === "right").length, q.id).toBe(
-            all.length ? 1 : 0,
-          );
+          const rights = all.filter((a) => markAnswer(k, a).status === "right").length;
+          // Make the word: two tiles with the same letter ("t" in tent) are both right.
+          if (q.format === "build_word") expect(rights, q.id).toBeGreaterThanOrEqual(1);
+          else expect(rights, q.id).toBe(all.length ? 1 : 0);
         }
       });
 
@@ -489,7 +490,9 @@ describe("Grades 1-3: pictures and make the word (Stage 35)", () => {
     expect(questionProblems({ ...pictureQ, picture: "dragon" })).toContain(
       'picture "dragon" is not on the picture list',
     );
-    expect(questionProblems({ ...pictureQ, pictures: undefined })).toContain("showWords is only for questions with pictures");
+    expect(questionProblems({ ...pictureQ, pictures: undefined })).toContain(
+      "showWords is only for questions with pictures",
+    );
   });
 
   it("make the word: two tiles with the same letter are both right", () => {
