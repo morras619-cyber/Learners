@@ -1,8 +1,8 @@
 # Stages 39 and 40: Grades 1-3 Life Skills and Grades 1-3 Afrikaans questions
 
 Status: **approved** (founder, 7 December 2026, with the proposals for all flags); Stage 39 built
-(section 8) and approved (founder, 7 December 2026); Stage 40 built (section 9), waiting for
-approval.
+(section 8) and approved (founder, 7 December 2026); Stage 40 built (section 9) and approved
+(founder, 7 December 2026).
 
 ## 1. Why, and why two stages
 

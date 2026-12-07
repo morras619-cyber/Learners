@@ -723,6 +723,6 @@ that is already in the database.
     Grade 2: 261, Grade 3: 390); the Afrikaans read-along note for parents of Grade 1 EAT
     children; Afrikaans picture-words and instructions in the recording list; browser test,
     screenshots (`docs/screenshots/stage40-*.png`). Huistaal Grade 3 and EAT Grade 1 Term 4 wait
-    for published plans (open question 80) - **built, waiting for approval**.
+    for published plans (open question 80) - **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
