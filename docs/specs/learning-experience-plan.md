@@ -78,6 +78,7 @@ Additional Language Grades 4-7 now match English: practice for every reading and
 | 43    | Game    | **Collections and the animal's home:** achievements for things learned; decorating, cosmetic only                                                                                                                                                     |
 | 44    | Game    | **Age-adapted look:** Grades 1-3 (discovery), 4-5 (adventure), 6-7 (mastery), same parts underneath                                                                                                                                                   |
 | 45    | Game    | **In-house measurement:** return rates, finished sessions, built from our own data, after the lawyer review                                                                                                                                           |
+| 46    | Product | **Written answers in practice tests:** typed answers the app marks only when certain; a grown-up marks the rest with a memo; no AI (founder request, 7 December 2026; plan in `stage-46-written-answers-in-practice-tests.md`, waiting for approval)  |
 
 Content stages follow the content plan of Stage 25 (`docs/specs/stage-25-questions-for-every-subject.md`):
 drafts, the prototype banner, nothing invented about CAPS, and only what the app can mark for
