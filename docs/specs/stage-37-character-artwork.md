@@ -1,6 +1,6 @@
 # Stage 37: Character artwork and companion reactions
 
-Status: **built**, waiting for founder approval (plan approved 7 December 2026, with proposals for flags 2 and 3).
+Status: **built and approved** (founder, 7 December 2026; plan approved the same day with proposals for flags 2 and 3).
 
 ## 1. Founder decisions (7 December 2026)
 
