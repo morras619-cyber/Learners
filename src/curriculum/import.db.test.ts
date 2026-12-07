@@ -142,33 +142,46 @@ describe("Grade 4 topic map import", () => {
   });
 });
 
-describe("seed", () => {
-  it("activates the 2026 ATP and creates the made-up demo family once", async () => {
-    await seedCurriculum(db);
-    await seedDemoFamily(db, { isProduction: false });
-    await seedDemoFamily(db, { isProduction: false });
-    expect((await db.curriculumVersion.findFirstOrThrow({ where: { isActive: true } })).name).toBe(
-      "2026 ATP",
-    );
-    expect(await db.grade.count()).toBe(7);
-    expect(await db.user.count()).toBe(1);
-    expect(await db.learnerProfile.count()).toBe(DEMO_CHILDREN.length);
-    expect(await db.guardianLink.count()).toBe(DEMO_CHILDREN.length);
-    expect(await db.consentRecord.count({ where: { type: "child_data_processing" } })).toBe(
-      DEMO_CHILDREN.length,
-    );
-    expect(await db.account.count({ where: { providerId: "credential" } })).toBe(1);
-  });
+// Loading the whole curriculum (every subject's topics and question files) into an empty
+// database takes longer than the usual 30 seconds now that Grades 1-3 languages have
+// questions (Stage 35), so these tests get two minutes.
+const FULL_SEED = 120_000;
 
-  it("adds demo children that an older demo family is missing (Anri, in Afrikaans)", async () => {
-    await seedCurriculum(db);
-    await seedDemoFamily(db, { isProduction: false });
-    await db.learnerProfile.deleteMany({ where: { nickname: "Anri" } });
-    await seedDemoFamily(db, { isProduction: false });
-    const anri = await db.learnerProfile.findFirstOrThrow({ where: { nickname: "Anri" } });
-    expect(anri.language).toBe("af");
-    expect(await db.learnerProfile.count()).toBe(DEMO_CHILDREN.length);
-  });
+describe("seed", () => {
+  it(
+    "activates the 2026 ATP and creates the made-up demo family once",
+    async () => {
+      await seedCurriculum(db);
+      await seedDemoFamily(db, { isProduction: false });
+      await seedDemoFamily(db, { isProduction: false });
+      expect(
+        (await db.curriculumVersion.findFirstOrThrow({ where: { isActive: true } })).name,
+      ).toBe("2026 ATP");
+      expect(await db.grade.count()).toBe(7);
+      expect(await db.user.count()).toBe(1);
+      expect(await db.learnerProfile.count()).toBe(DEMO_CHILDREN.length);
+      expect(await db.guardianLink.count()).toBe(DEMO_CHILDREN.length);
+      expect(await db.consentRecord.count({ where: { type: "child_data_processing" } })).toBe(
+        DEMO_CHILDREN.length,
+      );
+      expect(await db.account.count({ where: { providerId: "credential" } })).toBe(1);
+    },
+    FULL_SEED,
+  );
+
+  it(
+    "adds demo children that an older demo family is missing (Anri, in Afrikaans)",
+    async () => {
+      await seedCurriculum(db);
+      await seedDemoFamily(db, { isProduction: false });
+      await db.learnerProfile.deleteMany({ where: { nickname: "Anri" } });
+      await seedDemoFamily(db, { isProduction: false });
+      const anri = await db.learnerProfile.findFirstOrThrow({ where: { nickname: "Anri" } });
+      expect(anri.language).toBe("af");
+      expect(await db.learnerProfile.count()).toBe(DEMO_CHILDREN.length);
+    },
+    FULL_SEED,
+  );
 
   it("refuses to create the demo family in production", async () => {
     await expect(seedDemoFamily(db, { isProduction: true })).rejects.toThrow(/production/);
