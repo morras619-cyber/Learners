@@ -130,12 +130,7 @@
         "hint": "Jy het 'n doelwit nodig voordat jy stappe kan beplan.",
         "why": "'n Aksieplan begin met 'n doelwit, dan stappe, dit doen en nagaan."
       },
-      "answer": [
-        "c",
-        "d",
-        "a",
-        "b"
-      ]
+      "answer": ["c", "d", "a", "b"]
     },
     {
       "id": "LS-G5-T1-01-02-Q3",
@@ -279,11 +274,7 @@
         "hint": "Watter een wys dat jy oop is om te leer?",
         "why": "Luister, vra en dankie sê wys jy is oop om te leer. Skree doen dit nie."
       },
-      "answer": [
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["b", "c", "d"]
     },
     {
       "id": "LS-G5-T1-01-04-Q3",
@@ -411,11 +402,7 @@
         "hint": "Watter een kalmeer jou sonder om iemand seer te maak?",
         "why": "Tel, asemhaal en praat help om woede te hanteer. Slaan kan mense seermaak."
       },
-      "answer": [
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["b", "c", "d"]
     },
     {
       "id": "LS-G5-T1-01-06-Q2",
@@ -531,11 +518,7 @@
         "hint": "Watter een bou vertroue?",
         "why": "Luister, beloftes hou en help wys 'n goeie vriend. Gerugte breek vertroue."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G5-T1-01-08-Q1",
@@ -675,11 +658,7 @@
         "hint": "Veilige verhoudings laat jou nooit bang voel nie.",
         "why": "Respek, nee kan sê en veilig voel is tekens van 'n veilige verhouding. Kommerwekkende geheime is 'n waarskuwing: vertel 'n volwassene wat jy vertrou."
       },
-      "answer": [
-        "a",
-        "b",
-        "d"
-      ]
+      "answer": ["a", "b", "d"]
     },
     {
       "id": "LS-G5-T1-01-09-Q3",
@@ -723,11 +702,7 @@
         "hint": "Wat gee goeie verhoudings vir ons?",
         "why": "Veilige verhoudings bring ondersteuning, geluk en iemand om na toe te gaan."
       },
-      "answer": [
-        "a",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "c", "d"]
     },
     {
       "id": "LS-G5-T1-01-10-Q2",
@@ -1327,11 +1302,7 @@
         "hint": "Watter een is giftig?",
         "why": "Bleikmiddel, paraffien en ander mense se medisyne kan jou vergiftig. Skoon water is veilig."
       },
-      "answer": [
-        "a",
-        "b",
-        "d"
-      ]
+      "answer": ["a", "b", "d"]
     },
     {
       "id": "LS-G5-T3-02-01-Q2",
@@ -1401,11 +1372,7 @@
         "hint": "Dit is 'n bekende reël van drie woorde.",
         "why": "Stop, val en rol: hardloop maak die vuur erger, en rol blus dit."
       },
-      "answer": [
-        "b",
-        "c",
-        "a"
-      ]
+      "answer": ["b", "c", "a"]
     },
     {
       "id": "LS-G5-T3-02-02-Q2",
@@ -1461,11 +1428,7 @@
         "hint": "Paraffien laat vure meer brand.",
         "why": "Geen vuurhoutjies nie, kerse weg van gordyne en die stoof dophou keer brande. Paraffien voed 'n vuur."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G5-T3-02-03-Q1",
@@ -1493,11 +1456,7 @@
         "hint": "Watter een gebruik minder water?",
         "why": "Kraan toedraai, lekkasies regmaak en kort storte spaar water. Om 'n motor elke dag af te spuit, mors dit."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G5-T3-02-03-Q2",
@@ -1569,11 +1528,7 @@
         "hint": "Watter een hou vuilgoed en chemikalieë uit?",
         "why": "Om rommel, olie en riool uit riviere te hou, beskerm watergehalte. Verf besoedel water."
       },
-      "answer": [
-        "a",
-        "b",
-        "d"
-      ]
+      "answer": ["a", "b", "d"]
     },
     {
       "id": "LS-G5-T3-02-04-Q2",
@@ -1645,11 +1600,7 @@
         "hint": "Die riglyne help mense om gesond te eet.",
         "why": "Groente en vrugte, skoon water en 'n verskeidenheid kos is deel van die riglyne. Suiker moet spaarsaam gebruik word."
       },
-      "answer": [
-        "a",
-        "b",
-        "d"
-      ]
+      "answer": ["a", "b", "d"]
     },
     {
       "id": "LS-G5-T3-02-05-Q2",
@@ -1805,11 +1756,7 @@
         "hint": "Watter een beïnvloed voedselkeuses?",
         "why": "Advertensies, vriende en koste beïnvloed almal voedselkeuses. Skoenkleur doen dit nie."
       },
-      "answer": [
-        "a",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "c", "d"]
     },
     {
       "id": "LS-G5-T3-02-07-Q2",
@@ -1909,11 +1856,7 @@
         "hint": "TB raak die longe en die hele liggaam.",
         "why": "'n Lang hoes, nagsweet en gewigsverlies is TB-simptome. Laat jou by 'n kliniek ondersoek."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G5-T4-01-01-Q3",
@@ -2057,11 +2000,7 @@
         "hint": "Muskiete broei in stilstaande water.",
         "why": "Nette, weermiddel en bedek keer byte. Stilstaande water laat muskiete broei."
       },
-      "answer": [
-        "a",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "c", "d"]
     },
     {
       "id": "LS-G5-T4-01-03-Q3",
@@ -2133,11 +2072,7 @@
         "hint": "Soek tekens van siekte.",
         "why": "Masels veroorsaak 'n rooi uitslag, koors en rooi, waterige oë."
       },
-      "answer": [
-        "a",
-        "b",
-        "d"
-      ]
+      "answer": ["a", "b", "d"]
     },
     {
       "id": "LS-G5-T4-01-04-Q3",
@@ -2452,13 +2387,7 @@
         "hint": "\"Every Good Boy Deserves Fruit.\"",
         "why": "Van onder af is die lyne E, G, B, D, F (Every Good Boy Deserves Fruit)."
       },
-      "answer": [
-        "d",
-        "c",
-        "b",
-        "a",
-        "e"
-      ]
+      "answer": ["d", "c", "b", "a", "e"]
     },
     {
       "id": "LS-G5-T2-08-01-Q2",
@@ -2558,11 +2487,7 @@
         "hint": "Klem het iets anders nodig.",
         "why": "Kleur, grootte of vorm wat anders is, skep klem. As alles dieselfde is, staan niks uit nie."
       },
-      "answer": [
-        "a",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "c", "d"]
     },
     {
       "id": "LS-G5-T2-04-01-Q3",

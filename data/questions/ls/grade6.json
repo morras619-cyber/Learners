@@ -186,11 +186,7 @@
         "hint": "Watter een skep nuwe kanse om te leer?",
         "why": "Klubs, boeke en raad is bronne wat geleenthede skep. Om nooit iets nuuts te probeer nie, doen dit nie."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G6-T1-01-04-Q2",
@@ -262,12 +258,7 @@
         "hint": "Begin met wat jy wil bereik.",
         "why": "Stel 'n doelwit, beplan stappe met tye, doen dit en gaan jou vordering na."
       },
-      "answer": [
-        "b",
-        "d",
-        "a",
-        "c"
-      ]
+      "answer": ["b", "d", "a", "c"]
     },
     {
       "id": "LS-G6-T1-01-05-Q2",
@@ -367,11 +358,7 @@
         "hint": "Watter een kan jou of ander seermaak of in die moeilikheid bring?",
         "why": "Stokkiesdraai, terg en kul is negatiewe groepsdruk. Om jou na 'n koor te nooi, is positief."
       },
-      "answer": [
-        "a",
-        "b",
-        "d"
-      ]
+      "answer": ["a", "b", "d"]
     },
     {
       "id": "LS-G6-T1-01-06-Q3",
@@ -443,11 +430,7 @@
         "hint": "Watter een hou jou in beheer van jou keuses?",
         "why": "Nee sê, 'n ander plan voorstel en goeie vriende kies, help jou om te weerstaan."
       },
-      "answer": [
-        "a",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "c", "d"]
     },
     {
       "id": "LS-G6-T1-01-07-Q3",
@@ -491,12 +474,7 @@
         "hint": "Jy kan nie 'n probleem oplos wat jy nie benoem het nie.",
         "why": "Noem die probleem, dink aan oplossings, kies een, probeer dit dan en kyk."
       },
-      "answer": [
-        "b",
-        "d",
-        "a",
-        "c"
-      ]
+      "answer": ["b", "d", "a", "c"]
     },
     {
       "id": "LS-G6-T1-01-08-Q2",
@@ -596,11 +574,7 @@
         "hint": "Albei kante moet 'n bemiddelaar vertrou.",
         "why": "Luister, kalmte en regverdigheid maak 'n goeie bemiddelaar. Om kant te kies, doen dit nie."
       },
-      "answer": [
-        "a",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "c", "d"]
     },
     {
       "id": "LS-G6-T1-01-09-Q3",
@@ -644,11 +618,7 @@
         "hint": "Die ATP noem respek, samewerking, verantwoordelikheid en luister.",
         "why": "Respek, samewerking en luister hou die vrede. Om ander te blameer, doen dit nie."
       },
-      "answer": [
-        "a",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "c", "d"]
     },
     {
       "id": "LS-G6-T1-01-10-Q2",
@@ -720,11 +690,7 @@
         "hint": "Watter een kan 'n leerder doen?",
         "why": "Huiswerk, betyds wees en na boeke kyk is 'n leerder se verantwoordelikhede. Vakansies word deur die regering bepaal."
       },
-      "answer": [
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["b", "c", "d"]
     },
     {
       "id": "LS-G6-T2-01-01-Q2",
@@ -822,11 +788,7 @@
         "hint": "Wat moet die gouste klaar wees?",
         "why": "Huiswerk vir môre eerste, dan die tas pak, dan lees vir pret."
       },
-      "answer": [
-        "b",
-        "a",
-        "c"
-      ]
+      "answer": ["b", "a", "c"]
     },
     {
       "id": "LS-G6-T2-01-02-Q3",
@@ -870,11 +832,7 @@
         "hint": "Die ATP noem drie dele.",
         "why": "'n Gebalanseerde plan het huiswerk, take en speeltyd, en genoeg slaap."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G6-T2-01-03-Q2",
@@ -1074,11 +1032,7 @@
         "hint": "Persoonlike en sosiale betekenis.",
         "why": "Seremonies dra kultuur oor, wys behoort en vier nuwe fases."
       },
-      "answer": [
-        "a",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "c", "d"]
     },
     {
       "id": "LS-G6-T2-02-04-Q1",
@@ -1178,11 +1132,7 @@
         "hint": "Watter een veroorsaak pyn of lyding vir 'n dier?",
         "why": "Verwaarlosing, skop en vasketting sonder skuiling is wreed. Om 'n siek troeteldier na 'n veearts te neem, is sorgsaam."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G6-T3-01-01-Q2",
@@ -1254,11 +1204,7 @@
         "hint": "Dink aan basiese behoeftes.",
         "why": "Kos, water, skuiling en veeartsorg is basiese behoeftes. Om 'n troeteldier vir dae alleen te los, is verwaarlosing."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G6-T3-01-02-Q2",
@@ -1374,11 +1320,7 @@
         "hint": "Watter een help iemand anders?",
         "why": "'n Sitplek gee, deel en stadig praat help ander. Indruk doen dit nie."
       },
-      "answer": [
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["b", "c", "d"]
     },
     {
       "id": "LS-G6-T3-01-04-Q1",
@@ -1434,11 +1376,7 @@
         "hint": "Watter een maak iemand se dag beter?",
         "why": "Help, skenk en bedank is vriendelike dade. Om iemand wat geval het, te ignoreer, is nie."
       },
-      "answer": [
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["b", "c", "d"]
     },
     {
       "id": "LS-G6-T3-01-04-Q3",
@@ -1772,11 +1710,7 @@
         "hint": "Stereotipes beperk mense.",
         "why": "Stereotipes keer dat mense dinge probeer, lei tot onregverdige behandeling en skaad verhoudings."
       },
-      "answer": [
-        "a",
-        "b",
-        "d"
-      ]
+      "answer": ["a", "b", "d"]
     },
     {
       "id": "LS-G6-T3-01-09-Q3",
@@ -1916,11 +1850,7 @@
         "hint": "Watter een keer dat kieme na kos versprei?",
         "why": "Skoon hande, rou vleis apart hou en produkte was keer kieme. 'n Ongewaste plank deel versprei hulle."
       },
-      "answer": [
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["b", "c", "d"]
     },
     {
       "id": "LS-G6-T4-01-02-Q2",
@@ -2036,12 +1966,7 @@
         "hint": "Skoon hande kom eerste.",
         "why": "Was hande, was groente, sny en kook, en bedek en bêre dan wat oorbly."
       },
-      "answer": [
-        "a",
-        "c",
-        "b",
-        "d"
-      ]
+      "answer": ["a", "c", "b", "d"]
     },
     {
       "id": "LS-G6-T4-01-04-Q1",
@@ -2097,11 +2022,7 @@
         "hint": "Dit raak die maag.",
         "why": "Opgooi, diarree en krampe is algemene simptome van voedselvergiftiging."
       },
-      "answer": [
-        "a",
-        "b",
-        "d"
-      ]
+      "answer": ["a", "b", "d"]
     },
     {
       "id": "LS-G6-T4-01-04-Q3",
@@ -2213,11 +2134,7 @@
         "hint": "Watter een word deur kieme veroorsaak?",
         "why": "Waterpokkies, pampoentjies en COVID-19 versprei tussen mense. 'n Gebreekte arm kan nie versprei nie."
       },
-      "answer": [
-        "a",
-        "b",
-        "d"
-      ]
+      "answer": ["a", "b", "d"]
     },
     {
       "id": "LS-G6-T4-01-06-Q1",
@@ -2285,11 +2202,7 @@
         "hint": "Verkoue raak die neus en keel.",
         "why": "'n Loopneus, nies en 'n seer keel is verkouesimptome."
       },
-      "answer": [
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["b", "c", "d"]
     },
     {
       "id": "LS-G6-T4-01-06-Q3",
@@ -2333,11 +2246,7 @@
         "hint": "Watter een keer dat kieme oorgedra word?",
         "why": "Hande was, in jou elmboog hoes en inenting keer verspreiding. Bottels deel versprei kieme."
       },
-      "answer": [
-        "a",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "c", "d"]
     },
     {
       "id": "LS-G6-T4-01-07-Q2",
@@ -2409,11 +2318,7 @@
         "hint": "Een hiervan is 'n instrument.",
         "why": "Toonwaarde, tekstuur en ruimte is kunselemente. 'n Verfkwas is 'n instrument."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G6-T1-08-01-Q2",
@@ -2613,11 +2518,7 @@
         "hint": "Soek 'n middelpunt met dele wat uitsprei.",
         "why": "Sonneblomme, spinnerakke en deurgesnyde lemoene straal uit 'n middelpunt. 'n Heining is in 'n reguit lyn."
       },
-      "answer": [
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["b", "c", "d"]
     },
     {
       "id": "LS-G6-T4-04-02-Q1",

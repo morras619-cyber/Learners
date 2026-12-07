@@ -454,6 +454,44 @@ describe("every question file in data/questions", () => {
   }
 });
 
+describe("Life Skills and Life Orientation never ask about the child's own life (Stage 38)", () => {
+  // Questions are about ideas and made-up people, never the child's own feelings, body,
+  // family or home. A teacher or parent talks about those, not a tap question.
+  const ASKS_ABOUT_CHILD = {
+    en: /\b(do|did|have|are|were) you\b|\bhow (do|did) you feel\b|\byour (family|home|house|parents?|mother|father|mom|mum|dad|body|feelings?)\b/i,
+    af: /\b(voel jy|het jy|is jy|was jy)\b|\bjou (gesin|familie|huis|ouers?|ma|pa|liggaam|gevoelens?)\b/i,
+  };
+  const files = questionFiles().filter((p) => /\/(ls|lo)\/grade[4-7]\.json$/.test(p));
+
+  it("finds the Grade 4-7 Life Skills and Grade 7 LO files", () => expect(files).toHaveLength(4));
+
+  it.each(files)("%s", (path) => {
+    const f = readQuestionFile(path);
+    const found: string[] = [];
+    for (const q of f.questions) {
+      for (const lang of ["en", "af"] as const) {
+        const b = q[lang];
+        if (!b) continue;
+        const texts = [
+          b.prompt,
+          ...Object.values(b.options ?? {}),
+          ...Object.values(b.targets ?? {}),
+        ];
+        for (const t of texts)
+          if (ASKS_ABOUT_CHILD[lang].test(String(t))) found.push(`${q.id} ${lang}: ${t}`);
+      }
+    }
+    expect(found).toEqual([]);
+  });
+
+  it("the check catches a question about the child", () => {
+    expect(ASKS_ABOUT_CHILD.en.test("How do you feel when you are sad?")).toBe(true);
+    expect(ASKS_ABOUT_CHILD.en.test("Who lives in your house?")).toBe(true);
+    expect(ASKS_ABOUT_CHILD.af.test("Hoe voel jy as jy hartseer is?")).toBe(true);
+    expect(ASKS_ABOUT_CHILD.en.test("How does Sipho feel when he wins?")).toBe(false);
+  });
+});
+
 describe("the review sheets", () => {
   for (const source of questionFiles()) {
     it(`the sheet for ${source} is up to date (npm run review:questions)`, async () => {

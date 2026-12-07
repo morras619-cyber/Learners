@@ -1,0 +1,884 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "CAVISUAL",
+  "grade": 7,
+  "note": "Grade 7 Creative Arts: Visual Arts (Stage 38e). Theory only (Stage 38 flag 4: music in words, no staff drawing); making and performing stay in class. Afrikaans terms follow the KABV Skeppende Kunste (2011). Draft, not teacher-reviewed.",
+  "questions": [
+    {
+      "id": "CAVISUAL-G7-T1-01-02-Q1",
+      "objective": "CAVISUAL-G7-T1-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each design principle to its meaning.",
+        "options": {
+          "a": "Contrast",
+          "b": "Emphasis",
+          "c": "Balance"
+        },
+        "targets": {
+          "p": "One part stands out and catches the eye first",
+          "q": "Parts are evenly spread so nothing looks heavy on one side",
+          "r": "Strong differences, like light and dark"
+        },
+        "hint": "Difference, evenness, focus.",
+        "why": "Contrast, balance and emphasis help artists arrange a composition."
+      },
+      "af": {
+        "prompt": "Pas elke ontwerpbeginsel by sy betekenis.",
+        "options": {
+          "a": "Kontras",
+          "b": "Klem",
+          "c": "Balans"
+        },
+        "targets": {
+          "p": "Een deel staan uit en trek eerste die oog",
+          "q": "Dele is eweredig versprei sodat niks aan een kant swaar lyk nie",
+          "r": "Sterk verskille, soos lig en donker"
+        },
+        "hint": "Verskil, eweredigheid, fokus.",
+        "why": "Kontras, balans en klem help kunstenaars om 'n komposisie te rangskik."
+      },
+      "answer": {
+        "a": "r",
+        "c": "q",
+        "b": "p"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-01-02-Q2",
+      "objective": "CAVISUAL-G7-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a photo, one bright red flower stands out among grey stones. Which design principle is this?",
+        "options": {
+          "a": "Line",
+          "b": "Texture",
+          "c": "Balance",
+          "d": "Emphasis"
+        },
+        "hint": "What catches the eye first?",
+        "why": "Emphasis makes one part the centre of interest."
+      },
+      "af": {
+        "prompt": "In 'n foto staan een helderrooi blom tussen grys klippe uit. Watter ontwerpbeginsel is dit?",
+        "options": {
+          "a": "Lyn",
+          "b": "Tekstuur",
+          "c": "Balans",
+          "d": "Klem"
+        },
+        "hint": "Wat trek eerste die oog?",
+        "why": "Klem maak een deel die middelpunt van belangstelling."
+      },
+      "answer": "d"
+    },
+    {
+      "id": "CAVISUAL-G7-T1-01-02-Q3",
+      "objective": "CAVISUAL-G7-T1-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Black next to white shows strong contrast.",
+        "hint": "Contrast means difference.",
+        "why": "The more different two things are, the stronger the contrast."
+      },
+      "af": {
+        "prompt": "Swart langs wit wys sterk kontras.",
+        "hint": "Kontras beteken verskil.",
+        "why": "Hoe meer twee dinge verskil, hoe sterker die kontras."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "CAVISUAL-G7-T1-02-01-Q1",
+      "objective": "CAVISUAL-G7-T1-02-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each art element to its meaning.",
+        "options": {
+          "a": "Shape",
+          "b": "Tone",
+          "c": "Texture",
+          "d": "Line"
+        },
+        "targets": {
+          "p": "How light or dark something is",
+          "q": "How a surface feels or looks like it feels",
+          "r": "A flat area with edges",
+          "s": "A mark made by a moving point"
+        },
+        "hint": "Mark, light/dark, feel, area.",
+        "why": "Line, tone, texture and shape are art elements."
+      },
+      "af": {
+        "prompt": "Pas elke kunselement by sy betekenis.",
+        "options": {
+          "a": "Vorm",
+          "b": "Toonwaarde",
+          "c": "Tekstuur",
+          "d": "Lyn"
+        },
+        "targets": {
+          "p": "Hoe lig of donker iets is",
+          "q": "Hoe 'n oppervlak voel of lyk of dit voel",
+          "r": "'n Plat area met rande",
+          "s": "'n Merk wat deur 'n bewegende punt gemaak word"
+        },
+        "hint": "Merk, lig/donker, voel, area.",
+        "why": "Lyn, toonwaarde, tekstuur en vorm is kunselemente."
+      },
+      "answer": {
+        "d": "s",
+        "b": "p",
+        "c": "q",
+        "a": "r"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-02-01-Q2",
+      "objective": "CAVISUAL-G7-T1-02-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are art elements?",
+        "options": {
+          "a": "Line",
+          "b": "Tone",
+          "c": "Colour",
+          "d": "Frame"
+        },
+        "hint": "Elements are the building blocks of art.",
+        "why": "Line, tone and colour are art elements. A frame goes around a picture."
+      },
+      "af": {
+        "prompt": "Watter is kunselemente?",
+        "options": {
+          "a": "Lyn",
+          "b": "Toonwaarde",
+          "c": "Kleur",
+          "d": "Raam"
+        },
+        "hint": "Elemente is die boustene van kuns.",
+        "why": "Lyn, toonwaarde en kleur is kunselemente. 'n Raam gaan om 'n prent."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "CAVISUAL-G7-T1-02-01-Q3",
+      "objective": "CAVISUAL-G7-T1-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Cross-hatching (lines crossing each other) can make an area look darker.",
+        "hint": "More lines, more dark.",
+        "why": "Close or crossing lines build up tone."
+      },
+      "af": {
+        "prompt": "Kruisarsering (lyne wat mekaar kruis) kan 'n area donkerder laat lyk.",
+        "hint": "Meer lyne, meer donker.",
+        "why": "Lyne naby aan of oor mekaar bou toonwaarde op."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "CAVISUAL-G7-T1-04-01-Q1",
+      "objective": "CAVISUAL-G7-T1-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A picture has a big tree on the left and three small houses on the right, so it feels even. This is ...",
+        "options": {
+          "a": "texture",
+          "b": "contrast",
+          "c": "line",
+          "d": "balance"
+        },
+        "hint": "Does one side feel heavier?",
+        "why": "Balance spreads visual weight so the picture feels even."
+      },
+      "af": {
+        "prompt": "'n Prent het 'n groot boom links en drie klein huisies regs, so dit voel eweredig. Dit is ...",
+        "options": {
+          "a": "tekstuur",
+          "b": "kontras",
+          "c": "lyn",
+          "d": "balans"
+        },
+        "hint": "Voel een kant swaarder?",
+        "why": "Balans versprei visuele gewig sodat die prent eweredig voel."
+      },
+      "answer": "d"
+    },
+    {
+      "id": "CAVISUAL-G7-T1-04-01-Q2",
+      "objective": "CAVISUAL-G7-T1-04-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each kind of balance to an example.",
+        "options": {
+          "a": "Symmetrical balance",
+          "b": "Asymmetrical balance"
+        },
+        "targets": {
+          "p": "A butterfly: both sides the same",
+          "q": "Different things on each side that still feel even"
+        },
+        "hint": "Symmetrical = mirror image.",
+        "why": "Symmetry mirrors both sides; asymmetry balances different things."
+      },
+      "af": {
+        "prompt": "Pas elke soort balans by 'n voorbeeld.",
+        "options": {
+          "a": "Simmetriese balans",
+          "b": "Asimmetriese balans"
+        },
+        "targets": {
+          "p": "'n Skoenlapper: albei kante dieselfde",
+          "q": "Verskillende dinge aan elke kant wat steeds eweredig voel"
+        },
+        "hint": "Simmetries = spieëlbeeld.",
+        "why": "Simmetrie weerspieël albei kante; asimmetrie balanseer verskillende dinge."
+      },
+      "answer": {
+        "a": "p",
+        "b": "q"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-04-01-Q3",
+      "objective": "CAVISUAL-G7-T1-04-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Emphasis is used to lead the viewer's eye to the most important part.",
+        "hint": "Where should the viewer look first?",
+        "why": "Emphasis creates a focal point."
+      },
+      "af": {
+        "prompt": "Klem word gebruik om die kyker se oog na die belangrikste deel te lei.",
+        "hint": "Waarheen moet die kyker eerste kyk?",
+        "why": "Klem skep 'n fokuspunt."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "CAVISUAL-G7-T1-07-01-Q1",
+      "objective": "CAVISUAL-G7-T1-07-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a monochromatic colour scheme?",
+        "options": {
+          "a": "Only black and white with red",
+          "b": "Different tones of one colour",
+          "c": "Colours opposite each other",
+          "d": "All the colours of the rainbow"
+        },
+        "hint": "Mono means 'one'.",
+        "why": "Monochromatic means one colour, with lighter and darker tones of it."
+      },
+      "af": {
+        "prompt": "Wat is 'n monochromatiese kleurskema?",
+        "options": {
+          "a": "Net swart en wit met rooi",
+          "b": "Verskillende tone van een kleur",
+          "c": "Kleure oorkant mekaar",
+          "d": "Al die kleure van die reënboog"
+        },
+        "hint": "Mono beteken 'een'.",
+        "why": "Monochromaties beteken een kleur, met ligter en donkerder tone daarvan."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "CAVISUAL-G7-T1-07-01-Q2",
+      "objective": "CAVISUAL-G7-T1-07-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Light blue, blue and navy together make a monochromatic picture.",
+        "hint": "Are they all one colour?",
+        "why": "These are all tones of blue, so they are monochromatic."
+      },
+      "af": {
+        "prompt": "Ligblou, blou en vlootblou saam maak 'n monochromatiese prent.",
+        "hint": "Is hulle almal een kleur?",
+        "why": "Dit is almal tone van blou, so hulle is monochromaties."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "CAVISUAL-G7-T1-07-01-Q3",
+      "objective": "CAVISUAL-G7-T1-07-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which could be in a monochromatic green artwork?",
+        "options": {
+          "a": "Orange",
+          "b": "Dark green",
+          "c": "Light green",
+          "d": "Bright green"
+        },
+        "hint": "Only one colour, in different tones.",
+        "why": "Light, dark and bright green are all green. Orange is a different colour."
+      },
+      "af": {
+        "prompt": "Watter kan in 'n monochromatiese groen kunswerk wees?",
+        "options": {
+          "a": "Oranje",
+          "b": "Donkergroen",
+          "c": "Liggroen",
+          "d": "Heldergroen"
+        },
+        "hint": "Net een kleur, in verskillende tone.",
+        "why": "Lig-, donker- en heldergroen is almal groen. Oranje is 'n ander kleur."
+      },
+      "answer": ["b", "c", "d"]
+    },
+    {
+      "id": "CAVISUAL-G7-T1-09-01-Q1",
+      "objective": "CAVISUAL-G7-T1-09-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each design principle to its meaning.",
+        "options": {
+          "a": "Harmony",
+          "b": "Proportion",
+          "c": "Rhythm"
+        },
+        "targets": {
+          "p": "Repeated shapes or lines that lead the eye",
+          "q": "Parts that look as if they belong together",
+          "r": "The size of parts compared to each other"
+        },
+        "hint": "Size, fitting together, repeating.",
+        "why": "Proportion, harmony and rhythm are design principles."
+      },
+      "af": {
+        "prompt": "Pas elke ontwerpbeginsel by sy betekenis.",
+        "options": {
+          "a": "Harmonie",
+          "b": "Proporsie",
+          "c": "Ritme"
+        },
+        "targets": {
+          "p": "Herhaalde vorms of lyne wat die oog lei",
+          "q": "Dele wat lyk asof hulle bymekaar hoort",
+          "r": "Die grootte van dele vergeleke met mekaar"
+        },
+        "hint": "Grootte, saampas, herhaal.",
+        "why": "Proporsie, harmonie en ritme is ontwerpbeginsels."
+      },
+      "answer": {
+        "b": "r",
+        "a": "q",
+        "c": "p"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-09-01-Q2",
+      "objective": "CAVISUAL-G7-T1-09-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a drawing, a person's head is bigger than their whole body. Which principle is not realistic?",
+        "options": {
+          "a": "Harmony",
+          "b": "Colour",
+          "c": "Proportion",
+          "d": "Texture"
+        },
+        "hint": "It is about sizes compared.",
+        "why": "Proportion compares sizes; here the head and body are out of proportion."
+      },
+      "af": {
+        "prompt": "In 'n tekening is 'n persoon se kop groter as die hele liggaam. Watter beginsel is nie realisties nie?",
+        "options": {
+          "a": "Harmonie",
+          "b": "Kleur",
+          "c": "Proporsie",
+          "d": "Tekstuur"
+        },
+        "hint": "Dit gaan oor groottes vergelyk.",
+        "why": "Proporsie vergelyk groottes; hier is die kop en liggaam buite proporsie."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "CAVISUAL-G7-T1-09-01-Q3",
+      "objective": "CAVISUAL-G7-T1-09-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A repeated pattern on a woven basket can create rhythm.",
+        "hint": "Repetition makes rhythm.",
+        "why": "Repeating shapes and lines create visual rhythm."
+      },
+      "af": {
+        "prompt": "'n Herhaalde patroon op 'n gevlegte mandjie kan ritme skep.",
+        "hint": "Herhaling maak ritme.",
+        "why": "Herhaalde vorms en lyne skep visuele ritme."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "CAVISUAL-G7-T2-02-03-Q1",
+      "objective": "CAVISUAL-G7-T2-02-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each colour to its complementary colour.",
+        "options": {
+          "a": "Blue",
+          "b": "Red",
+          "c": "Yellow"
+        },
+        "targets": {
+          "p": "Green",
+          "q": "Orange",
+          "r": "Purple"
+        },
+        "hint": "Complementary colours are opposite on the colour wheel.",
+        "why": "Red-green, blue-orange and yellow-purple are complementary pairs."
+      },
+      "af": {
+        "prompt": "Pas elke kleur by sy komplementêre kleur.",
+        "options": {
+          "a": "Blou",
+          "b": "Rooi",
+          "c": "Geel"
+        },
+        "targets": {
+          "p": "Groen",
+          "q": "Oranje",
+          "r": "Pers"
+        },
+        "hint": "Komplementêre kleure is oorkant mekaar op die kleurwiel.",
+        "why": "Rooi-groen, blou-oranje en geel-pers is komplementêre pare."
+      },
+      "answer": {
+        "b": "p",
+        "a": "q",
+        "c": "r"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T2-02-03-Q2",
+      "objective": "CAVISUAL-G7-T2-02-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Complementary colours next to each other create strong contrast.",
+        "hint": "They are opposites.",
+        "why": "Opposite colours make each other look brighter."
+      },
+      "af": {
+        "prompt": "Komplementêre kleure langs mekaar skep sterk kontras.",
+        "hint": "Hulle is teenoorgesteldes.",
+        "why": "Teenoorgestelde kleure laat mekaar helderder lyk."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "CAVISUAL-G7-T2-02-03-Q3",
+      "objective": "CAVISUAL-G7-T2-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where are complementary colours found on the colour wheel?",
+        "options": {
+          "a": "They are not on it",
+          "b": "In the middle",
+          "c": "Next to each other",
+          "d": "Opposite each other"
+        },
+        "hint": "Think of red and green.",
+        "why": "Complementary colours sit opposite each other on the colour wheel."
+      },
+      "af": {
+        "prompt": "Waar is komplementêre kleure op die kleurwiel?",
+        "options": {
+          "a": "Hulle is nie daarop nie",
+          "b": "In die middel",
+          "c": "Langs mekaar",
+          "d": "Oorkant mekaar"
+        },
+        "hint": "Dink aan rooi en groen.",
+        "why": "Komplementêre kleure lê oorkant mekaar op die kleurwiel."
+      },
+      "answer": "d"
+    },
+    {
+      "id": "CAVISUAL-G7-T2-02-07-Q1",
+      "objective": "CAVISUAL-G7-T2-02-07",
+      "format": "match",
+      "en": {
+        "prompt": "Match each colour-mixing word to its meaning.",
+        "options": {
+          "a": "Shade",
+          "b": "Tint",
+          "c": "Tonal range"
+        },
+        "targets": {
+          "p": "A colour with black added",
+          "q": "A colour with white added",
+          "r": "Steps from very light to very dark"
+        },
+        "hint": "White lightens, black darkens.",
+        "why": "Tints are lighter, shades are darker, and a tonal range shows all the steps."
+      },
+      "af": {
+        "prompt": "Pas elke kleurmengwoord by sy betekenis.",
+        "options": {
+          "a": "Skakering",
+          "b": "Tint",
+          "c": "Tonale reeks"
+        },
+        "targets": {
+          "p": "'n Kleur met swart bygevoeg",
+          "q": "'n Kleur met wit bygevoeg",
+          "r": "Stappe van baie lig tot baie donker"
+        },
+        "hint": "Wit maak ligter, swart maak donkerder.",
+        "why": "Tinte is ligter, skakerings is donkerder, en 'n tonale reeks wys al die stappe."
+      },
+      "answer": {
+        "b": "q",
+        "a": "p",
+        "c": "r"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T2-02-07-Q2",
+      "objective": "CAVISUAL-G7-T2-02-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Mixing white into red makes ...",
+        "options": {
+          "a": "black",
+          "b": "pink, a tint of red",
+          "c": "dark red, a shade",
+          "d": "green"
+        },
+        "hint": "White makes colours lighter.",
+        "why": "Adding white makes a tint."
+      },
+      "af": {
+        "prompt": "Om wit by rooi te meng, maak ...",
+        "options": {
+          "a": "swart",
+          "b": "pienk, 'n tint van rooi",
+          "c": "donkerrooi, 'n skakering",
+          "d": "groen"
+        },
+        "hint": "Wit maak kleure ligter.",
+        "why": "Om wit by te voeg, maak 'n tint."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "CAVISUAL-G7-T2-02-07-Q3",
+      "objective": "CAVISUAL-G7-T2-02-07",
+      "format": "order",
+      "en": {
+        "prompt": "Put these from lightest to darkest.",
+        "options": {
+          "a": "Pure blue",
+          "b": "Blue + lots of white",
+          "c": "Blue + a little white",
+          "d": "Blue + a little black"
+        },
+        "hint": "White makes lighter; black makes darker.",
+        "why": "This is a tonal range from tint to shade."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie van ligste na donkerste.",
+        "options": {
+          "a": "Suiwer blou",
+          "b": "Blou + baie wit",
+          "c": "Blou + 'n bietjie wit",
+          "d": "Blou + 'n bietjie swart"
+        },
+        "hint": "Wit maak ligter; swart maak donkerder.",
+        "why": "Dit is 'n tonale reeks van tint tot skakering."
+      },
+      "answer": ["b", "c", "a", "d"]
+    },
+    {
+      "id": "CAVISUAL-G7-T3-03-01-Q1",
+      "objective": "CAVISUAL-G7-T3-03-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are geometric shapes?",
+        "options": {
+          "a": "Leaf",
+          "b": "Square",
+          "c": "Circle",
+          "d": "Cloud",
+          "e": "Triangle"
+        },
+        "hint": "Geometric shapes have exact, regular edges.",
+        "why": "Squares, triangles and circles are geometric. Leaves and clouds are organic."
+      },
+      "af": {
+        "prompt": "Watter is geometriese vorms?",
+        "options": {
+          "a": "Blaar",
+          "b": "Vierkant",
+          "c": "Sirkel",
+          "d": "Wolk",
+          "e": "Driehoek"
+        },
+        "hint": "Geometriese vorms het presiese, reëlmatige rande.",
+        "why": "Vierkante, driehoeke en sirkels is geometries. Blare en wolke is organies."
+      },
+      "answer": ["b", "c", "e"]
+    },
+    {
+      "id": "CAVISUAL-G7-T3-03-01-Q2",
+      "objective": "CAVISUAL-G7-T3-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Organic shapes are ...",
+        "options": {
+          "a": "perfect squares",
+          "b": "free-flowing shapes like those in nature",
+          "c": "only triangles",
+          "d": "always made by rulers"
+        },
+        "hint": "Organic means 'living'.",
+        "why": "Organic shapes are irregular and natural, like leaves and rocks."
+      },
+      "af": {
+        "prompt": "Organiese vorms is ...",
+        "options": {
+          "a": "perfekte vierkante",
+          "b": "vrylopende vorms soos dié in die natuur",
+          "c": "net driehoeke",
+          "d": "altyd met liniale gemaak"
+        },
+        "hint": "Organies beteken 'lewend'.",
+        "why": "Organiese vorms is onreëlmatig en natuurlik, soos blare en rotse."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "CAVISUAL-G7-T3-03-01-Q3",
+      "objective": "CAVISUAL-G7-T3-03-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A collage of a building will mostly use geometric shapes for walls and windows.",
+        "hint": "Walls and windows have straight edges.",
+        "why": "Buildings are made of rectangles and other geometric shapes."
+      },
+      "af": {
+        "prompt": "'n Collage van 'n gebou sal meestal geometriese vorms vir mure en vensters gebruik.",
+        "hint": "Mure en vensters het reguit rande.",
+        "why": "Geboue bestaan uit reghoeke en ander geometriese vorms."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "CAVISUAL-G7-T3-04-01-Q1",
+      "objective": "CAVISUAL-G7-T3-04-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "How do artists contribute to society?",
+        "options": {
+          "a": "They keep heritage and traditions alive",
+          "b": "They make buildings and spaces beautiful",
+          "c": "They share messages and ideas",
+          "d": "They stop people from seeing art"
+        },
+        "hint": "Think of murals, crafts and buildings.",
+        "why": "Artists beautify, preserve heritage and communicate ideas."
+      },
+      "af": {
+        "prompt": "Hoe dra kunstenaars by tot die samelewing?",
+        "options": {
+          "a": "Hulle hou erfenis en tradisies lewendig",
+          "b": "Hulle maak geboue en ruimtes mooi",
+          "c": "Hulle deel boodskappe en idees",
+          "d": "Hulle keer dat mense kuns sien"
+        },
+        "hint": "Dink aan muurskilderings, kunsvlyt en geboue.",
+        "why": "Kunstenaars maak mooi, bewaar erfenis en deel idees."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "CAVISUAL-G7-T3-04-01-Q2",
+      "objective": "CAVISUAL-G7-T3-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why can traditional beadwork be called heritage?",
+        "options": {
+          "a": "It has no meaning",
+          "b": "It carries culture and skills passed down over generations",
+          "c": "It is only for sale overseas",
+          "d": "It was made last week in a factory"
+        },
+        "hint": "Heritage is what is handed down.",
+        "why": "Crafts like beadwork carry a community's history and identity."
+      },
+      "af": {
+        "prompt": "Hoekom kan tradisionele kralewerk erfenis genoem word?",
+        "options": {
+          "a": "Dit het geen betekenis nie",
+          "b": "Dit dra kultuur en vaardighede wat oor geslagte oorgedra is",
+          "c": "Dit is net vir verkoop oorsee",
+          "d": "Dit is verlede week in 'n fabriek gemaak"
+        },
+        "hint": "Erfenis is wat oorgedra word.",
+        "why": "Kunsvlyt soos kralewerk dra 'n gemeenskap se geskiedenis en identiteit."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "CAVISUAL-G7-T3-04-01-Q3",
+      "objective": "CAVISUAL-G7-T3-04-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "When people discuss an artwork, it is important to respect other people's opinions.",
+        "hint": "People see art differently.",
+        "why": "Respect for others' opinions is part of talking about art."
+      },
+      "af": {
+        "prompt": "Wanneer mense 'n kunswerk bespreek, is dit belangrik om ander se menings te respekteer.",
+        "hint": "Mense sien kuns verskillend.",
+        "why": "Respek vir ander se menings is deel van gesprekke oor kuns."
+      },
+      "answer": "true"
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "CAVISUAL-G7-T1-01-01",
+      "why": "An assessment, revision or task row, not a new skill."
+    },
+    {
+      "objective": "CAVISUAL-G7-T1-03-01",
+      "why": "Describing real artworks and local craft in the child's own words: done in class by looking and talking. The art elements and design principles it uses are practised elsewhere."
+    },
+    {
+      "objective": "CAVISUAL-G7-T1-05-01",
+      "why": "Describing real artworks and local craft in the child's own words: done in class by looking and talking. The art elements and design principles it uses are practised elsewhere."
+    },
+    {
+      "objective": "CAVISUAL-G7-T1-06-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T1-08-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T2-01-01",
+      "why": "Revision of earlier terms: the earlier objectives already have questions."
+    },
+    {
+      "objective": "CAVISUAL-G7-T2-02-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T2-02-02",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T2-02-04",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T2-02-05",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T2-02-06",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T2-02-08",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T2-02-09",
+      "why": "Describing real artworks and local craft in the child's own words: done in class by looking and talking. The art elements and design principles it uses are practised elsewhere."
+    },
+    {
+      "objective": "CAVISUAL-G7-T2-02-10",
+      "why": "Describing real artworks and local craft in the child's own words: done in class by looking and talking. The art elements and design principles it uses are practised elsewhere."
+    },
+    {
+      "objective": "CAVISUAL-G7-T2-02-11",
+      "why": "Describing real artworks and local craft in the child's own words: done in class by looking and talking. The art elements and design principles it uses are practised elsewhere."
+    },
+    {
+      "objective": "CAVISUAL-G7-T2-03-01",
+      "why": "An assessment, revision or task row, not a new skill."
+    },
+    {
+      "objective": "CAVISUAL-G7-T3-01-01",
+      "why": "Revision of earlier terms: the earlier objectives already have questions."
+    },
+    {
+      "objective": "CAVISUAL-G7-T3-02-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T3-02-02",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T3-02-03",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T3-02-04",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T3-02-05",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T3-03-02",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T3-03-03",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T3-03-04",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T4-01-01",
+      "why": "Revision of earlier terms: the earlier objectives already have questions."
+    },
+    {
+      "objective": "CAVISUAL-G7-T4-02-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T4-02-02",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T4-02-03",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T4-03-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T4-03-02",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T4-03-03",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T4-03-04",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAVISUAL-G7-T4-04-01",
+      "why": "An assessment, revision or task row, not a new skill."
+    },
+    {
+      "objective": "CAVISUAL-G7-T4-04-02",
+      "why": "An assessment, revision or task row, not a new skill."
+    }
+  ]
+}

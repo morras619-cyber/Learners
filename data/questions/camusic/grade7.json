@@ -1,0 +1,780 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "CAMUSIC",
+  "grade": 7,
+  "note": "Grade 7 Creative Arts: Music (Stage 38e). Theory only (Stage 38 flag 4: music in words, no staff drawing); making and performing stay in class. Afrikaans terms follow the KABV Skeppende Kunste (2011). Draft, not teacher-reviewed.",
+  "questions": [
+    {
+      "id": "CAMUSIC-G7-T1-01-01-Q1",
+      "objective": "CAMUSIC-G7-T1-01-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put these note values from longest to shortest.",
+        "options": {
+          "a": "Minim",
+          "b": "Crotchet",
+          "c": "Semibreve",
+          "d": "Semiquaver",
+          "e": "Quaver"
+        },
+        "hint": "Each note is half as long as the one before.",
+        "why": "Semibreve, minim, crotchet, quaver, semiquaver: each lasts half as long as the one before."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie nootwaardes van langste na kortste.",
+        "options": {
+          "a": "Halfnoot",
+          "b": "Kwartnoot",
+          "c": "Heelnoot",
+          "d": "Sestiendenoot",
+          "e": "Agstenoot"
+        },
+        "hint": "Elke noot is half so lank as die een voor dit.",
+        "why": "Heelnoot, halfnoot, kwartnoot, agstenoot, sestiendenoot: elkeen duur half so lank as die vorige een."
+      },
+      "answer": ["c", "a", "b", "e", "d"]
+    },
+    {
+      "id": "CAMUSIC-G7-T1-01-01-Q2",
+      "objective": "CAMUSIC-G7-T1-01-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each note to how many crotchet beats it lasts.",
+        "options": {
+          "a": "Semibreve",
+          "b": "Quaver",
+          "c": "Crotchet",
+          "d": "Minim"
+        },
+        "targets": {
+          "p": "Half a beat",
+          "q": "1 beat",
+          "r": "2 beats",
+          "s": "4 beats"
+        },
+        "hint": "A crotchet is one beat.",
+        "why": "Semibreve 4, minim 2, crotchet 1, quaver a half."
+      },
+      "af": {
+        "prompt": "Pas elke noot by hoeveel kwartnootslae dit duur.",
+        "options": {
+          "a": "Heelnoot",
+          "b": "Agstenoot",
+          "c": "Kwartnoot",
+          "d": "Halfnoot"
+        },
+        "targets": {
+          "p": "'n Halwe slag",
+          "q": "1 slag",
+          "r": "2 slae",
+          "s": "4 slae"
+        },
+        "hint": "'n Kwartnoot is een slag.",
+        "why": "Heelnoot 4, halfnoot 2, kwartnoot 1, agstenoot 'n half."
+      },
+      "answer": {
+        "a": "s",
+        "d": "r",
+        "c": "q",
+        "b": "p"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T1-01-01-Q3",
+      "objective": "CAMUSIC-G7-T1-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The notes on the five lines of the treble clef, from bottom to top, are ...",
+        "options": {
+          "a": "E, G, B, D, F",
+          "b": "G, B, D, F, A",
+          "c": "F, A, C, E, G",
+          "d": "A, B, C, D, E"
+        },
+        "hint": "Every Good Boy Deserves Fruit.",
+        "why": "Treble clef lines are E, G, B, D, F. The spaces spell F, A, C, E."
+      },
+      "af": {
+        "prompt": "Die note op die vyf lyne van die diskantsleutel, van onder na bo, is ...",
+        "options": {
+          "a": "E, G, B, D, F",
+          "b": "G, B, D, F, A",
+          "c": "F, A, C, E, G",
+          "d": "A, B, C, D, E"
+        },
+        "hint": "Every Good Boy Deserves Fruit (Engelse geheuehulp).",
+        "why": "Die diskantsleutel se lyne is E, G, B, D, F. Die spasies spel F, A, C, E."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "CAMUSIC-G7-T1-01-01-Q4",
+      "objective": "CAMUSIC-G7-T1-01-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The four spaces of the treble clef, from bottom to top, spell the word ___.",
+        "options": {
+          "a": "CAFE",
+          "b": "FACE",
+          "c": "BEAD"
+        },
+        "hint": "It is something on the front of your head.",
+        "why": "The treble clef spaces are F, A, C, E."
+      },
+      "af": {
+        "prompt": "Die vier spasies van die diskantsleutel, van onder na bo, spel die woord ___.",
+        "options": {
+          "a": "CAFE",
+          "b": "FACE",
+          "c": "BEAD"
+        },
+        "hint": "Dit is die Engelse woord vir 'gesig'.",
+        "why": "Die diskantsleutel se spasies is F, A, C, E."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "CAMUSIC-G7-T1-03-01-Q1",
+      "objective": "CAMUSIC-G7-T1-03-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each meter to the number of beats in a bar.",
+        "options": {
+          "a": "Quadruple time",
+          "b": "Duple time",
+          "c": "Triple time"
+        },
+        "targets": {
+          "p": "4 beats",
+          "q": "2 beats",
+          "r": "3 beats"
+        },
+        "hint": "Du = 2, tri = 3, quad = 4.",
+        "why": "Duple has 2 beats, triple 3 and quadruple 4 in each bar."
+      },
+      "af": {
+        "prompt": "Pas elke tydmaat by die getal slae in 'n maat.",
+        "options": {
+          "a": "Vierslagmaat",
+          "b": "Tweeslagmaat",
+          "c": "Drieslagmaat"
+        },
+        "targets": {
+          "p": "4 slae",
+          "q": "2 slae",
+          "r": "3 slae"
+        },
+        "hint": "Twee, drie, vier.",
+        "why": "Tweeslagmaat het 2 slae, drieslagmaat 3 en vierslagmaat 4 in elke maat."
+      },
+      "answer": {
+        "b": "q",
+        "c": "r",
+        "a": "p"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T1-03-01-Q2",
+      "objective": "CAMUSIC-G7-T1-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A waltz is counted 1-2-3, 1-2-3. Its meter is ...",
+        "options": {
+          "a": "triple time",
+          "b": "no meter",
+          "c": "quadruple time",
+          "d": "duple time"
+        },
+        "hint": "How many counts before 1 comes again?",
+        "why": "Three beats in a bar is triple time."
+      },
+      "af": {
+        "prompt": "'n Wals word 1-2-3, 1-2-3 getel. Sy tydmaat is ...",
+        "options": {
+          "a": "drieslagmaat",
+          "b": "geen tydmaat",
+          "c": "vierslagmaat",
+          "d": "tweeslagmaat"
+        },
+        "hint": "Hoeveel tellings voor 1 weer kom?",
+        "why": "Drie slae in 'n maat is drieslagmaat."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "CAMUSIC-G7-T1-03-01-Q3",
+      "objective": "CAMUSIC-G7-T1-03-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put the tonic sol-fa names in order, going up.",
+        "options": {
+          "a": "so",
+          "b": "mi",
+          "c": "la",
+          "d": "fa",
+          "e": "re",
+          "f": "do"
+        },
+        "hint": "Think of the song 'Do-Re-Mi'.",
+        "why": "Tonic sol-fa goes do, re, mi, fa, so, la, ti, do."
+      },
+      "af": {
+        "prompt": "Rangskik die solfa-name in volgorde, opwaarts.",
+        "options": {
+          "a": "so",
+          "b": "mi",
+          "c": "la",
+          "d": "fa",
+          "e": "re",
+          "f": "do"
+        },
+        "hint": "Dink aan die liedjie 'Do-Re-Mi'.",
+        "why": "Solfa gaan do, re, mi, fa, so, la, ti, do."
+      },
+      "answer": ["f", "e", "b", "d", "a", "c"]
+    },
+    {
+      "id": "CAMUSIC-G7-T1-03-01-Q4",
+      "objective": "CAMUSIC-G7-T1-03-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A march is usually in duple or quadruple time, to match marching feet.",
+        "hint": "Left, right, left, right.",
+        "why": "Marching steps come in twos, so marches use duple or quadruple time."
+      },
+      "af": {
+        "prompt": "'n Mars is gewoonlik in tweeslag- of vierslagmaat, om by marsjerende voete te pas.",
+        "hint": "Links, regs, links, regs.",
+        "why": "Marspassies kom in tweës, so marse gebruik twee- of vierslagmaat."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "CAMUSIC-G7-T2-01-01-Q1",
+      "objective": "CAMUSIC-G7-T2-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A dot after a note makes it ...",
+        "options": {
+          "a": "twice as short",
+          "b": "half as long again",
+          "c": "higher",
+          "d": "silent"
+        },
+        "hint": "A dot adds half the note's value.",
+        "why": "A dotted note lasts its own value plus half of it."
+      },
+      "af": {
+        "prompt": "'n Punt agter 'n noot maak dit ...",
+        "options": {
+          "a": "twee keer korter",
+          "b": "die helfte langer",
+          "c": "hoër",
+          "d": "stil"
+        },
+        "hint": "'n Punt voeg die helfte van die noot se waarde by.",
+        "why": "'n Gepunteerde noot duur sy eie waarde plus die helfte daarvan."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "CAMUSIC-G7-T2-01-01-Q2",
+      "objective": "CAMUSIC-G7-T2-01-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each dotted note to how many crotchet beats it lasts.",
+        "options": {
+          "a": "Dotted crotchet",
+          "b": "Dotted minim",
+          "c": "Dotted semibreve"
+        },
+        "targets": {
+          "p": "3 beats",
+          "q": "1 and a half beats",
+          "r": "6 beats"
+        },
+        "hint": "Add half again: 2 + 1, 1 + a half, 4 + 2.",
+        "why": "A dot adds half: minim 2 + 1 = 3, crotchet 1 + a half, semibreve 4 + 2 = 6."
+      },
+      "af": {
+        "prompt": "Pas elke gepunteerde noot by hoeveel kwartnootslae dit duur.",
+        "options": {
+          "a": "Gepunteerde kwartnoot",
+          "b": "Gepunteerde halfnoot",
+          "c": "Gepunteerde heelnoot"
+        },
+        "targets": {
+          "p": "3 slae",
+          "q": "1 en 'n half slae",
+          "r": "6 slae"
+        },
+        "hint": "Tel die helfte by: 2 + 1, 1 + 'n half, 4 + 2.",
+        "why": "'n Punt tel die helfte by: halfnoot 2 + 1 = 3, kwartnoot 1 + 'n half, heelnoot 4 + 2 = 6."
+      },
+      "answer": {
+        "b": "p",
+        "a": "q",
+        "c": "r"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T2-01-01-Q3",
+      "objective": "CAMUSIC-G7-T2-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A dotted minim fills one whole bar of triple time.",
+        "hint": "A dotted minim lasts 3 beats.",
+        "why": "Triple time has 3 beats in a bar, and a dotted minim lasts 3 beats."
+      },
+      "af": {
+        "prompt": "'n Gepunteerde halfnoot vul een hele maat drieslagmaat.",
+        "hint": "'n Gepunteerde halfnoot duur 3 slae.",
+        "why": "Drieslagmaat het 3 slae in 'n maat, en 'n gepunteerde halfnoot duur 3 slae."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "CAMUSIC-G7-T2-01-03-Q1",
+      "objective": "CAMUSIC-G7-T2-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is tonic sol-fa used for?",
+        "options": {
+          "a": "Tuning a drum",
+          "b": "Naming the notes of a scale so they can be sung",
+          "c": "Writing lyrics",
+          "d": "Counting bars"
+        },
+        "hint": "do, re, mi...",
+        "why": "Sol-fa names (do, re, mi...) help singers read and sing melodies."
+      },
+      "af": {
+        "prompt": "Waarvoor word solfa gebruik?",
+        "options": {
+          "a": "Om 'n drom te stem",
+          "b": "Om die note van 'n toonleer te benoem sodat dit gesing kan word",
+          "c": "Om liedwoorde te skryf",
+          "d": "Om mate te tel"
+        },
+        "hint": "do, re, mi ...",
+        "why": "Solfa-name (do, re, mi ...) help sangers om melodieë te lees en te sing."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "CAMUSIC-G7-T2-01-03-Q2",
+      "objective": "CAMUSIC-G7-T2-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "In tonic sol-fa, 'do' is the home note of the scale.",
+        "hint": "Tonic means home note.",
+        "why": "'do' is the tonic, the note the scale starts and ends on."
+      },
+      "af": {
+        "prompt": "In solfa is 'do' die tuisnoot van die toonleer.",
+        "hint": "Tonika beteken tuisnoot.",
+        "why": "'do' is die tonika, die noot waarop die toonleer begin en eindig."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "CAMUSIC-G7-T2-01-03-Q3",
+      "objective": "CAMUSIC-G7-T2-01-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "In tonic sol-fa, the note after 'la' is ___.",
+        "options": {
+          "a": "ti",
+          "b": "re",
+          "c": "do"
+        },
+        "hint": "do, re, mi, fa, so, la, ...",
+        "why": "The scale goes do, re, mi, fa, so, la, ti, then do again."
+      },
+      "af": {
+        "prompt": "In solfa is die noot ná 'la' ___.",
+        "options": {
+          "a": "ti",
+          "b": "re",
+          "c": "do"
+        },
+        "hint": "do, re, mi, fa, so, la, ...",
+        "why": "Die toonleer gaan do, re, mi, fa, so, la, ti, dan weer do."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-01-Q1",
+      "objective": "CAMUSIC-G7-T3-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The notes on the five lines of the bass clef, from bottom to top, are ...",
+        "options": {
+          "a": "G, B, D, F, A",
+          "b": "E, G, B, D, F",
+          "c": "A, C, E, G, B",
+          "d": "F, A, C, E, G"
+        },
+        "hint": "Good Boys Deserve Fruit Always.",
+        "why": "Bass clef lines are G, B, D, F, A. The spaces are A, C, E, G."
+      },
+      "af": {
+        "prompt": "Die note op die vyf lyne van die bassleutel, van onder na bo, is ...",
+        "options": {
+          "a": "G, B, D, F, A",
+          "b": "E, G, B, D, F",
+          "c": "A, C, E, G, B",
+          "d": "F, A, C, E, G"
+        },
+        "hint": "Good Boys Deserve Fruit Always (Engelse geheuehulp).",
+        "why": "Die bassleutel se lyne is G, B, D, F, A. Die spasies is A, C, E, G."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-01-Q2",
+      "objective": "CAMUSIC-G7-T3-01-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each music word to its meaning.",
+        "options": {
+          "a": "Tempo",
+          "b": "Dynamics",
+          "c": "Meter"
+        },
+        "targets": {
+          "p": "How fast or slow",
+          "q": "How loud or soft",
+          "r": "How the beats are grouped"
+        },
+        "hint": "Speed, volume, beats.",
+        "why": "Tempo is speed, dynamics is volume and meter is the grouping of beats."
+      },
+      "af": {
+        "prompt": "Pas elke musiekwoord by sy betekenis.",
+        "options": {
+          "a": "Tempo",
+          "b": "Dinamiek",
+          "c": "Tydmaat"
+        },
+        "targets": {
+          "p": "Hoe vinnig of stadig",
+          "q": "Hoe hard of sag",
+          "r": "Hoe die slae gegroepeer is"
+        },
+        "hint": "Spoed, volume, slae.",
+        "why": "Tempo is spoed, dinamiek is volume en tydmaat is die groepering van slae."
+      },
+      "answer": {
+        "a": "p",
+        "b": "q",
+        "c": "r"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-01-Q3",
+      "objective": "CAMUSIC-G7-T3-01-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each dynamics word to its meaning.",
+        "options": {
+          "a": "Piano (p)",
+          "b": "Forte (f)"
+        },
+        "targets": {
+          "p": "Loud",
+          "q": "Soft"
+        },
+        "hint": "These are Italian words.",
+        "why": "Piano means soft and forte means loud."
+      },
+      "af": {
+        "prompt": "Pas elke dinamiekwoord by sy betekenis.",
+        "options": {
+          "a": "Piano (p)",
+          "b": "Forte (f)"
+        },
+        "targets": {
+          "p": "Hard",
+          "q": "Sag"
+        },
+        "hint": "Dit is Italiaanse woorde.",
+        "why": "Piano beteken sag en forte beteken hard."
+      },
+      "answer": {
+        "a": "q",
+        "b": "p"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-01-Q4",
+      "objective": "CAMUSIC-G7-T3-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "The bass clef is used for low notes, such as those of a bass guitar.",
+        "hint": "Bass means low.",
+        "why": "The bass clef shows lower notes; the treble clef shows higher notes."
+      },
+      "af": {
+        "prompt": "Die bassleutel word vir lae note gebruik, soos dié van 'n baskitaar.",
+        "hint": "Bas beteken laag.",
+        "why": "Die bassleutel wys laer note; die diskantsleutel wys hoër note."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-03-Q1",
+      "objective": "CAMUSIC-G7-T3-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a polyrhythm?",
+        "options": {
+          "a": "Two or more different rhythms played at the same time",
+          "b": "A song with no rhythm",
+          "c": "A very loud note",
+          "d": "One rhythm played very slowly"
+        },
+        "hint": "Poly means 'many'.",
+        "why": "A polyrhythm layers different rhythms at the same time."
+      },
+      "af": {
+        "prompt": "Wat is 'n poliritme?",
+        "options": {
+          "a": "Twee of meer verskillende ritmes wat gelyk gespeel word",
+          "b": "'n Liedjie sonder ritme",
+          "c": "'n Baie harde noot",
+          "d": "Een ritme wat baie stadig gespeel word"
+        },
+        "hint": "Poli beteken 'baie'.",
+        "why": "'n Poliritme lê verskillende ritmes gelyktydig oor mekaar."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-03-Q2",
+      "objective": "CAMUSIC-G7-T3-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Polyrhythms are common in African drumming.",
+        "hint": "Think of several drummers playing different patterns.",
+        "why": "African drum ensembles often play interlocking rhythms together."
+      },
+      "af": {
+        "prompt": "Poliritmes kom algemeen in Afrika-tromspel voor.",
+        "hint": "Dink aan verskeie tromspelers wat verskillende patrone speel.",
+        "why": "Afrika-tromgroepe speel dikwels inmekaargrypende ritmes saam."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-03-Q3",
+      "objective": "CAMUSIC-G7-T3-01-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which describe a polyrhythm?",
+        "options": {
+          "a": "Everyone claps exactly the same",
+          "b": "Layers of rhythm",
+          "c": "Different patterns at once",
+          "d": "Players must keep a steady beat"
+        },
+        "hint": "Many rhythms together, kept in time.",
+        "why": "Polyrhythms layer different patterns over a steady beat."
+      },
+      "af": {
+        "prompt": "Watter beskryf 'n poliritme?",
+        "options": {
+          "a": "Almal klap presies dieselfde",
+          "b": "Lae ritme",
+          "c": "Verskillende patrone gelyktydig",
+          "d": "Spelers moet 'n vaste slag hou"
+        },
+        "hint": "Baie ritmes saam, in tyd gehou.",
+        "why": "Poliritmes lê verskillende patrone oor 'n vaste slag."
+      },
+      "answer": ["b", "c", "d"]
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-04-Q1",
+      "objective": "CAMUSIC-G7-T3-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a graphic score?",
+        "options": {
+          "a": "A score in a soccer match",
+          "b": "Music written with pictures and shapes instead of notes",
+          "c": "A list of instruments",
+          "d": "Notes on the treble clef only"
+        },
+        "hint": "Graphic means 'drawn'.",
+        "why": "A graphic score (sound picture) uses symbols that players interpret."
+      },
+      "af": {
+        "prompt": "Wat is 'n grafiese partituur?",
+        "options": {
+          "a": "'n Telling in 'n sokkerwedstryd",
+          "b": "Musiek wat met prente en vorms in plaas van note geskryf word",
+          "c": "'n Lys instrumente",
+          "d": "Net note op die diskantsleutel"
+        },
+        "hint": "Grafies beteken 'geteken'.",
+        "why": "'n Grafiese partituur (klankprent) gebruik simbole wat spelers vertolk."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-04-Q2",
+      "objective": "CAMUSIC-G7-T3-01-04",
+      "format": "match",
+      "en": {
+        "prompt": "In a graphic score of a storm, match each symbol to a sound.",
+        "options": {
+          "a": "A big zigzag",
+          "b": "Small dots",
+          "c": "A long wavy line"
+        },
+        "targets": {
+          "p": "Wind blowing",
+          "q": "Light raindrops",
+          "r": "A crash of thunder"
+        },
+        "hint": "What does each shape look like?",
+        "why": "Graphic scores match the look of a symbol to the sound it stands for."
+      },
+      "af": {
+        "prompt": "In 'n grafiese partituur van 'n storm, pas elke simbool by 'n klank.",
+        "options": {
+          "a": "'n Groot sigsag",
+          "b": "Klein kolletjies",
+          "c": "'n Lang golwende lyn"
+        },
+        "targets": {
+          "p": "Wind wat waai",
+          "q": "Ligte reëndruppels",
+          "r": "'n Donderslag"
+        },
+        "hint": "Hoe lyk elke vorm?",
+        "why": "Grafiese partiture pas die voorkoms van 'n simbool by die klank wat dit voorstel."
+      },
+      "answer": {
+        "b": "q",
+        "a": "r",
+        "c": "p"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-04-Q3",
+      "objective": "CAMUSIC-G7-T3-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "A bigger symbol in a graphic score often means a louder sound.",
+        "hint": "Bigger = more.",
+        "why": "Size often shows dynamics in a graphic score."
+      },
+      "af": {
+        "prompt": "'n Groter simbool in 'n grafiese partituur beteken dikwels 'n harder klank.",
+        "hint": "Groter = meer.",
+        "why": "Grootte wys dikwels dinamiek in 'n grafiese partituur."
+      },
+      "answer": "true"
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "CAMUSIC-G7-T1-02-01",
+      "why": "Repeats theory practised in an earlier week (clefs, note values, sol-fa, graphic scores), with singing, clapping or playing done in class."
+    },
+    {
+      "objective": "CAMUSIC-G7-T1-03-02",
+      "why": "Listening to real music and responding by clapping, humming, moving or describing it: needs live or recorded music, done in class."
+    },
+    {
+      "objective": "CAMUSIC-G7-T1-03-03",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAMUSIC-G7-T1-04-01",
+      "why": "An assessment, revision or task row, not a new skill."
+    },
+    {
+      "objective": "CAMUSIC-G7-T2-01-02",
+      "why": "Listening to real music and responding by clapping, humming, moving or describing it: needs live or recorded music, done in class."
+    },
+    {
+      "objective": "CAMUSIC-G7-T2-01-04",
+      "why": "Listening to real music and responding by clapping, humming, moving or describing it: needs live or recorded music, done in class."
+    },
+    {
+      "objective": "CAMUSIC-G7-T2-01-05",
+      "why": "Listening to real music and responding by clapping, humming, moving or describing it: needs live or recorded music, done in class."
+    },
+    {
+      "objective": "CAMUSIC-G7-T2-01-06",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAMUSIC-G7-T2-01-07",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAMUSIC-G7-T2-01-08",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAMUSIC-G7-T2-02-01",
+      "why": "An assessment, revision or task row, not a new skill."
+    },
+    {
+      "objective": "CAMUSIC-G7-T3-01-02",
+      "why": "Repeats theory practised in an earlier week (clefs, note values, sol-fa, graphic scores), with singing, clapping or playing done in class."
+    },
+    {
+      "objective": "CAMUSIC-G7-T3-01-05",
+      "why": "Repeats theory practised in an earlier week (clefs, note values, sol-fa, graphic scores), with singing, clapping or playing done in class."
+    },
+    {
+      "objective": "CAMUSIC-G7-T3-01-06",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAMUSIC-G7-T3-01-07",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAMUSIC-G7-T3-02-01",
+      "why": "An assessment, revision or task row, not a new skill."
+    },
+    {
+      "objective": "CAMUSIC-G7-T4-01-01",
+      "why": "Repeats theory practised in an earlier week (clefs, note values, sol-fa, graphic scores), with singing, clapping or playing done in class."
+    },
+    {
+      "objective": "CAMUSIC-G7-T4-01-02",
+      "why": "Repeats theory practised in an earlier week (clefs, note values, sol-fa, graphic scores), with singing, clapping or playing done in class."
+    },
+    {
+      "objective": "CAMUSIC-G7-T4-01-03",
+      "why": "Repeats theory practised in an earlier week (clefs, note values, sol-fa, graphic scores), with singing, clapping or playing done in class."
+    },
+    {
+      "objective": "CAMUSIC-G7-T4-01-04",
+      "why": "Repeats theory practised in an earlier week (clefs, note values, sol-fa, graphic scores), with singing, clapping or playing done in class."
+    },
+    {
+      "objective": "CAMUSIC-G7-T4-01-05",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAMUSIC-G7-T4-01-06",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAMUSIC-G7-T4-01-07",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CAMUSIC-G7-T4-02-01",
+      "why": "An assessment, revision or task row, not a new skill."
+    }
+  ]
+}

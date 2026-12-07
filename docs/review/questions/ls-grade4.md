@@ -162,7 +162,7 @@ Note: Stage 38a draft, written for this app, not teacher-reviewed. Personal and 
 
 |                       | English                                                                                          | Afrikaans                                                                                             |
 | --------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| Question              | Which are ways to care for your body?                                                            | Watter is maniere om na jou liggaam om te sien?                                                       |
+| Question              | Which are ways people can care for their bodies?                                                 | Watter is maniere waarop mense na hul liggame kan omsien?                                             |
 | Option a ✔            | Eating healthy food                                                                              | Gesonde kos eet                                                                                       |
 | Option b ✔            | Washing every day                                                                                | Elke dag was                                                                                          |
 | Option c ✔            | Sleeping enough                                                                                  | Genoeg slaap                                                                                          |

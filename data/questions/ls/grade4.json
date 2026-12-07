@@ -58,10 +58,7 @@
         "hint": "Soek die eienskappe en vaardighede.",
         "why": "Vriendelikheid is 'n goeie eienskap en wiskunde is 'n vaardigheid, so albei is sterk punte. 'n Pet en 'n verjaarsdag is nie."
       },
-      "answer": [
-        "a",
-        "d"
-      ]
+      "answer": ["a", "d"]
     },
     {
       "id": "LS-G4-T1-01-01-Q3",
@@ -133,11 +130,7 @@
         "hint": "'n Prestasie is iets waarvoor jy gewerk het en reggekry het.",
         "why": "Om te leer swem, 'n moeilike legkaart klaar te maak en 'n sertifikaat te verdien, verg almal moeite. Laat slaap is nie 'n prestasie nie."
       },
-      "answer": [
-        "a",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "c", "d"]
     },
     {
       "id": "LS-G4-T1-01-02-Q3",
@@ -281,12 +274,7 @@
         "hint": "Jy moet weet wat gebeur het voordat jy kan beplan.",
         "why": "Dink eers na oor wat gebeur het, beplan dan, oefen en probeer weer."
       },
-      "answer": [
-        "d",
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["d", "a", "b", "c"]
     },
     {
       "id": "LS-G4-T1-01-04-Q3",
@@ -309,7 +297,7 @@
       "objective": "LS-G4-T1-01-06",
       "format": "choose_all",
       "en": {
-        "prompt": "Which are ways to care for your body?",
+        "prompt": "Which are ways people can care for their bodies?",
         "options": {
           "a": "Eating healthy food",
           "b": "Washing every day",
@@ -320,7 +308,7 @@
         "why": "Healthy food, enough sleep and washing care for the body. Skipping breakfast every day does not."
       },
       "af": {
-        "prompt": "Watter is maniere om na jou liggaam om te sien?",
+        "prompt": "Watter is maniere waarop mense na hul liggame kan omsien?",
         "options": {
           "a": "Gesonde kos eet",
           "b": "Elke dag was",
@@ -330,11 +318,7 @@
         "hint": "Watter een hou jou sterk en gesond?",
         "why": "Gesonde kos, genoeg slaap en was sorg vir die liggaam. Om elke dag ontbyt oor te slaan, doen dit nie."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G4-T1-01-06-Q2",
@@ -504,11 +488,7 @@
         "hint": "Soek na meningsverskille.",
         "why": "Stry oor die TV, 'n bal of 'n beurt is konflik. Kos deel is nie."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G4-T1-01-08-Q3",
@@ -552,11 +532,7 @@
         "hint": "Watter een keer 'n rusie voordat dit begin?",
         "why": "Beurte maak, deel en luister help om konflik te vermy. Skree maak dit erger."
       },
-      "answer": [
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["b", "c", "d"]
     },
     {
       "id": "LS-G4-T1-01-09-Q2",
@@ -656,12 +632,7 @@
         "hint": "Jy kan nie goed luister as jy baie kwaad is nie.",
         "why": "Word eers kalm, luister dan, dink aan oplossings en kom ooreen oor een."
       },
-      "answer": [
-        "c",
-        "d",
-        "a",
-        "b"
-      ]
+      "answer": ["c", "d", "a", "b"]
     },
     {
       "id": "LS-G4-T1-01-10-Q3",
@@ -806,11 +777,7 @@
         "hint": "Wat kry jy as mense saamwerk?",
         "why": "In 'n groep deel julle idees en werk en leer by mekaar. As een persoon alles doen, is dit nie spanwerk nie."
       },
-      "answer": [
-        "a",
-        "b",
-        "d"
-      ]
+      "answer": ["a", "b", "d"]
     },
     {
       "id": "LS-G4-T2-01-03-Q2",
@@ -880,11 +847,7 @@
         "hint": "Watter een maak groepwerk moeiliker?",
         "why": "Om nie jou deel te doen nie, te verskil en gelyk te praat, maak groepwerk moeilik. Help en luister maak dit makliker."
       },
-      "answer": [
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["b", "c", "d"]
     },
     {
       "id": "LS-G4-T2-01-04-Q2",
@@ -984,11 +947,7 @@
         "hint": "Wat doen goeie spanne?",
         "why": "Om take te gee, te luister en mekaar te help, laat 'n groep goed werk. Om vir idees te lag, doen dit nie."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G4-T2-01-05-Q3",
@@ -1032,11 +991,7 @@
         "hint": "Regte is dinge wat elke kind nodig het om veilig en gesond groot te word.",
         "why": "'n Naam, onderwys, kos en skuiling is kinders se regte. 'n Selfoon is nie 'n reg nie."
       },
-      "answer": [
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["b", "c", "d"]
     },
     {
       "id": "LS-G4-T2-02-01-Q2",
@@ -1225,11 +1180,7 @@
         "hint": "Een hiervan word meestal in ander lande gepraat.",
         "why": "isiZulu, Sesotho en Afrikaans is amptelike tale van Suid-Afrika. Frans is nie."
       },
-      "answer": [
-        "a",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "c", "d"]
     },
     {
       "id": "LS-G4-T3-01-01-Q3",
@@ -1495,10 +1446,7 @@
         "hint": "Twee hiervan is Joodse simbole.",
         "why": "Die Dawidster en die menora is Joodse simbole. Die kruis is 'n Christelike simbool."
       },
-      "answer": [
-        "b",
-        "c"
-      ]
+      "answer": ["b", "c"]
     },
     {
       "id": "LS-G4-T3-01-05-Q1",
@@ -1737,11 +1685,7 @@
         "hint": "Watter een kan 'n val of verdrinking veroorsaak?",
         "why": "Hardloop, alleen swem en in vlak water duik is gevaarlik. 'n Sonhoed is veilig."
       },
-      "answer": [
-        "a",
-        "b",
-        "d"
-      ]
+      "answer": ["a", "b", "d"]
     },
     {
       "id": "LS-G4-T3-02-01-Q2",
@@ -1813,11 +1757,7 @@
         "hint": "Wat kan jy nie onder die water sien nie?",
         "why": "Strome, versteekte rotse en diep modderige water maak riviere en damme gevaarlik."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G4-T3-02-02-Q2",
@@ -1889,11 +1829,7 @@
         "hint": "Watter een hou mense veilig?",
         "why": "Swem waar iemand kyk, leer swem en 'n reddingsbaadjie dra, hou jou veilig. Om mense in te stamp, is gevaarlik."
       },
-      "answer": [
-        "a",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "c", "d"]
     },
     {
       "id": "LS-G4-T3-02-03-Q2",
@@ -1993,11 +1929,7 @@
         "hint": "Watter een hou passasiers en die bestuurder veilig?",
         "why": "Gordels, arms binne en die bestuurder se aandag nie aftrek nie, hou almal veilig. Opstaan is gevaarlik."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G4-T4-01-01-Q3",
@@ -2041,11 +1973,7 @@
         "hint": "Watter een raak direk aan jou mond, hare of liggaam?",
         "why": "Tandeborsels, kamme en handdoeke kan kieme versprei, so moenie dit deel nie."
       },
-      "answer": [
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["b", "c", "d"]
     },
     {
       "id": "LS-G4-T4-01-02-Q2",
@@ -2073,11 +2001,7 @@
         "hint": "Watter een word deur baie hande aangeraak, of het kos daarop?",
         "why": "Deurhandvatsels, toonbanke en tafels word baie aangeraak en kan kieme kweek. Maak hulle gereeld skoon."
       },
-      "answer": [
-        "a",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "c", "d"]
     },
     {
       "id": "LS-G4-T4-01-02-Q3",
@@ -2165,11 +2089,7 @@
         "hint": "Watter een beskerm jou tande?",
         "why": "Borsel, water en tandkontroles hou tande gesond. Heeldag lekkers maak hulle seer."
       },
-      "answer": [
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["b", "c", "d"]
     },
     {
       "id": "LS-G4-T4-01-04-Q1",
@@ -2365,11 +2285,7 @@
         "hint": "Watter een maak minder rommel of skoner lug?",
         "why": "Herwinning, bome plant en dromme gebruik hou die omgewing gesond. Plastiek verbrand besoedel die lug."
       },
-      "answer": [
-        "a",
-        "b",
-        "d"
-      ]
+      "answer": ["a", "b", "d"]
     },
     {
       "id": "LS-G4-T4-01-06-Q2",
@@ -2395,11 +2311,7 @@
         "hint": "Om glad nie rommel te maak nie, is die beste.",
         "why": "Verminder spaar die meeste, dan hergebruik, dan herwin."
       },
-      "answer": [
-        "c",
-        "a",
-        "b"
-      ]
+      "answer": ["c", "a", "b"]
     },
     {
       "id": "LS-G4-T4-01-06-Q3",
@@ -2443,11 +2355,7 @@
         "hint": "Kunselemente is die boustene van 'n prent.",
         "why": "Lyn, vorm en kleur is kunselemente (saam met tekstuur, vorm, ruimte en toonwaarde). Gom is 'n materiaal."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G4-T1-07-01-Q2",
@@ -2559,11 +2467,7 @@
         "hint": "Sekondêre kleure word gemaak deur twee primêre kleure te meng.",
         "why": "Oranje, groen en pers is sekondêr. Rooi is 'n primêre kleur."
       },
-      "answer": [
-        "a",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "c", "d"]
     },
     {
       "id": "LS-G4-T1-07-02-Q3",
@@ -2659,11 +2563,7 @@
         "hint": "Slaginstrumente word geslaan, geskud of geskraap.",
         "why": "Tromme, skudders en ratels is slaginstrumente. 'n Fluit word geblaas, so dit is 'n blaasinstrument."
       },
-      "answer": [
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["b", "c", "d"]
     },
     {
       "id": "LS-G4-T1-05-01-Q3",
@@ -2793,13 +2693,7 @@
         "hint": "Sing hulle: die liedjie gaan trap vir trap op.",
         "why": "Van laag na hoog: do, re, mi, fa, so."
       },
-      "answer": [
-        "b",
-        "a",
-        "d",
-        "e",
-        "c"
-      ]
+      "answer": ["b", "a", "d", "e", "c"]
     },
     {
       "id": "LS-G4-T2-08-01-Q2",
@@ -3053,11 +2947,7 @@
         "hint": "'n Halwe slag, 1 slag, 2 slae.",
         "why": "'n Agtstenoot ('n halwe slag) is die kortste, dan 'n kwartnoot (1), dan 'n halfnoot (2)."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G4-T4-11-01-Q3",

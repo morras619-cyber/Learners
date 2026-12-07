@@ -1,0 +1,785 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "CADANCE",
+  "grade": 7,
+  "note": "Grade 7 Creative Arts: Dance (Stage 38e). Theory only (Stage 38 flag 4: music in words, no staff drawing); making and performing stay in class. Afrikaans terms follow the KABV Skeppende Kunste (2011). Draft, not teacher-reviewed.",
+  "questions": [
+    {
+      "id": "CADANCE-G7-T1-01-01-Q1",
+      "objective": "CADANCE-G7-T1-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are locomotor movements (moving from one place to another)?",
+        "options": {
+          "a": "Twisting on the spot",
+          "b": "Walking",
+          "c": "Skipping",
+          "d": "Galloping",
+          "e": "Bending on the spot"
+        },
+        "hint": "Does the dancer travel across the space?",
+        "why": "Locomotor movements travel. Bending and twisting on the spot are non-locomotor."
+      },
+      "af": {
+        "prompt": "Watter is lokomotoriese bewegings (van een plek na 'n ander)?",
+        "options": {
+          "a": "Op die plek draai",
+          "b": "Loop",
+          "c": "Huppel",
+          "d": "Galop",
+          "e": "Op die plek buig"
+        },
+        "hint": "Beweeg die danser deur die ruimte?",
+        "why": "Lokomotoriese bewegings beweeg van plek. Buig en draai op die plek is nie-lokomotories."
+      },
+      "answer": ["b", "c", "d"]
+    },
+    {
+      "id": "CADANCE-G7-T1-01-01-Q2",
+      "objective": "CADANCE-G7-T1-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A dance class needs a safe space with no objects on the floor.",
+        "hint": "What could cause a fall?",
+        "why": "A clear, safe space and a code of conduct prevent injuries."
+      },
+      "af": {
+        "prompt": "'n Dansklas het 'n veilige ruimte sonder voorwerpe op die vloer nodig.",
+        "hint": "Wat kan 'n val veroorsaak?",
+        "why": "'n Oop, veilige ruimte en 'n gedragskode voorkom beserings."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "CADANCE-G7-T1-01-01-Q3",
+      "objective": "CADANCE-G7-T1-01-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each dance element word to its example.",
+        "options": {
+          "a": "Direction",
+          "b": "Shape",
+          "c": "Level"
+        },
+        "targets": {
+          "p": "Forwards, backwards or sideways",
+          "q": "Curved, straight or twisted",
+          "r": "High, middle or low"
+        },
+        "hint": "These are parts of the element of space.",
+        "why": "Space in dance includes levels, directions and shapes."
+      },
+      "af": {
+        "prompt": "Pas elke danselement-woord by sy voorbeeld.",
+        "options": {
+          "a": "Rigting",
+          "b": "Vorm",
+          "c": "Vlak"
+        },
+        "targets": {
+          "p": "Vorentoe, agtertoe of sywaarts",
+          "q": "Geboë, reguit of gedraai",
+          "r": "Hoog, middel of laag"
+        },
+        "hint": "Dit is dele van die element ruimte.",
+        "why": "Ruimte in dans sluit vlakke, rigtings en vorms in."
+      },
+      "answer": {
+        "c": "r",
+        "a": "p",
+        "b": "q"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T1-01-02-Q1",
+      "objective": "CADANCE-G7-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why do dancers warm up before dancing?",
+        "options": {
+          "a": "Because it is the end of the class",
+          "b": "To cool the body down",
+          "c": "To get tired before the dance",
+          "d": "To prepare the muscles and help prevent injury"
+        },
+        "hint": "Warm muscles stretch more easily.",
+        "why": "A warm-up raises the heart rate and warms the muscles, which helps prevent injury."
+      },
+      "af": {
+        "prompt": "Hoekom warm dansers op voor hulle dans?",
+        "options": {
+          "a": "Omdat dit die einde van die klas is",
+          "b": "Om die liggaam af te koel",
+          "c": "Om moeg te word voor die dans",
+          "d": "Om die spiere voor te berei en beserings te help voorkom"
+        },
+        "hint": "Warm spiere rek makliker.",
+        "why": "'n Opwarming verhoog die hartklop en maak die spiere warm, wat beserings help voorkom."
+      },
+      "answer": "d"
+    },
+    {
+      "id": "CADANCE-G7-T1-01-02-Q2",
+      "objective": "CADANCE-G7-T1-01-02",
+      "format": "order",
+      "en": {
+        "prompt": "Put the parts of a dance class in order.",
+        "options": {
+          "a": "Warm-up",
+          "b": "Main dance work",
+          "c": "Cooling down"
+        },
+        "hint": "Warm up first, cool down last.",
+        "why": "Classes start with a warm-up and end with a cool-down."
+      },
+      "af": {
+        "prompt": "Rangskik die dele van 'n dansklas.",
+        "options": {
+          "a": "Opwarming",
+          "b": "Hoof-danswerk",
+          "c": "Afkoeling"
+        },
+        "hint": "Warm eers op, koel laaste af.",
+        "why": "Klasse begin met opwarming en eindig met afkoeling."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "CADANCE-G7-T1-01-02-Q3",
+      "objective": "CADANCE-G7-T1-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "A warm-up should start gently and slowly get more energetic.",
+        "hint": "Think of walks before runs.",
+        "why": "A gradual warm-up prepares the body safely."
+      },
+      "af": {
+        "prompt": "'n Opwarming moet saggies begin en stadig meer energiek word.",
+        "hint": "Dink aan loop voor hardloop.",
+        "why": "'n Geleidelike opwarming berei die liggaam veilig voor."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "CADANCE-G7-T1-02-01-Q1",
+      "objective": "CADANCE-G7-T1-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does good posture and alignment mean for a dancer?",
+        "options": {
+          "a": "Slouching with round shoulders",
+          "b": "Locking the knees backwards",
+          "c": "Standing tall with head, shoulders and hips lined up",
+          "d": "Looking at the floor"
+        },
+        "hint": "Think of a straight line from head to feet.",
+        "why": "Good alignment keeps the body balanced and protects the back and joints."
+      },
+      "af": {
+        "prompt": "Wat beteken goeie postuur en liggaamsbelyning vir 'n danser?",
+        "options": {
+          "a": "Krom staan met geboë skouers",
+          "b": "Die knieë agtertoe sluit",
+          "c": "Regop staan met kop, skouers en heupe in lyn",
+          "d": "Na die vloer kyk"
+        },
+        "hint": "Dink aan 'n reguit lyn van kop tot voete.",
+        "why": "Goeie belyning hou die liggaam in balans en beskerm die rug en gewrigte."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "CADANCE-G7-T1-02-01-Q2",
+      "objective": "CADANCE-G7-T1-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Good posture helps dancers balance and avoid injury.",
+        "hint": "A lined-up body is stable.",
+        "why": "Correct alignment spreads the body's weight safely."
+      },
+      "af": {
+        "prompt": "Goeie postuur help dansers om te balanseer en beserings te vermy.",
+        "hint": "'n Liggaam in lyn is stabiel.",
+        "why": "Korrekte belyning versprei die liggaam se gewig veilig."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "CADANCE-G7-T1-02-01-Q3",
+      "objective": "CADANCE-G7-T1-02-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Dance words that dancers use to name steps and ideas are called dance ___.",
+        "options": {
+          "a": "terminology",
+          "b": "costumes",
+          "c": "music"
+        },
+        "hint": "It means special words for a subject.",
+        "why": "Terminology is the special vocabulary of dance."
+      },
+      "af": {
+        "prompt": "Danswoorde wat dansers gebruik om passies en idees te benoem, word dans___ genoem.",
+        "options": {
+          "a": "terminologie",
+          "b": "kostuums",
+          "c": "musiek"
+        },
+        "hint": "Dit beteken spesiale woorde vir 'n vak.",
+        "why": "Terminologie is die spesiale woordeskat van dans."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "CADANCE-G7-T1-04-01-Q1",
+      "objective": "CADANCE-G7-T1-04-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each dance element to what it is about.",
+        "options": {
+          "a": "Force",
+          "b": "Time",
+          "c": "Space"
+        },
+        "targets": {
+          "p": "How fast or slow: tempo and rhythm",
+          "q": "Where the body moves: levels, directions, pathways",
+          "r": "How much energy: strong or light"
+        },
+        "hint": "Where, when and how.",
+        "why": "Space, time and force (energy) are elements of dance."
+      },
+      "af": {
+        "prompt": "Pas elke danselement by waaroor dit gaan.",
+        "options": {
+          "a": "Krag",
+          "b": "Tyd",
+          "c": "Ruimte"
+        },
+        "targets": {
+          "p": "Hoe vinnig of stadig: tempo en ritme",
+          "q": "Waar die liggaam beweeg: vlakke, rigtings, bane",
+          "r": "Hoeveel energie: sterk of lig"
+        },
+        "hint": "Waar, wanneer en hoe.",
+        "why": "Ruimte, tyd en krag (energie) is elemente van dans."
+      },
+      "answer": {
+        "c": "q",
+        "b": "p",
+        "a": "r"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T1-04-01-Q2",
+      "objective": "CADANCE-G7-T1-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A dancer moves very slowly, then suddenly fast. Which element is being explored?",
+        "options": {
+          "a": "Space",
+          "b": "Level",
+          "c": "Costume",
+          "d": "Time"
+        },
+        "hint": "Fast and slow are about speed.",
+        "why": "Speed and tempo belong to the element of time."
+      },
+      "af": {
+        "prompt": "'n Danser beweeg baie stadig, dan skielik vinnig. Watter element word ondersoek?",
+        "options": {
+          "a": "Ruimte",
+          "b": "Vlak",
+          "c": "Kostuum",
+          "d": "Tyd"
+        },
+        "hint": "Vinnig en stadig gaan oor spoed.",
+        "why": "Spoed en tempo behoort tot die element tyd."
+      },
+      "answer": "d"
+    },
+    {
+      "id": "CADANCE-G7-T1-04-01-Q3",
+      "objective": "CADANCE-G7-T1-04-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Moving along a curved pathway on the floor is part of the element of space.",
+        "hint": "Pathways are where the dancer travels.",
+        "why": "Pathways, levels and directions are all about space."
+      },
+      "af": {
+        "prompt": "Om langs 'n geboë baan op die vloer te beweeg, is deel van die element ruimte.",
+        "hint": "Bane is waar die danser beweeg.",
+        "why": "Bane, vlakke en rigtings gaan almal oor ruimte."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "CADANCE-G7-T2-01-01-Q1",
+      "objective": "CADANCE-G7-T2-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why do dancers cool down at the end of a class?",
+        "options": {
+          "a": "To skip stretching",
+          "b": "To get the heart beating faster",
+          "c": "To let the heart rate slow down and stretch the muscles",
+          "d": "To learn new steps"
+        },
+        "hint": "Cool means slowing down.",
+        "why": "A cool-down slowly brings the body back to rest and reduces stiffness."
+      },
+      "af": {
+        "prompt": "Hoekom koel dansers af aan die einde van 'n klas?",
+        "options": {
+          "a": "Om strek oor te slaan",
+          "b": "Om die hart vinniger te laat klop",
+          "c": "Om die hartklop te laat afneem en die spiere te rek",
+          "d": "Om nuwe passies te leer"
+        },
+        "hint": "Afkoel beteken stadiger word.",
+        "why": "'n Afkoeling bring die liggaam stadig terug na rus en verminder styfheid."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "CADANCE-G7-T2-01-01-Q2",
+      "objective": "CADANCE-G7-T2-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which belong in a cool-down?",
+        "options": {
+          "a": "Slow stretches",
+          "b": "Deep breathing",
+          "c": "Big, fast jumps",
+          "d": "Gentle, flowing movements"
+        },
+        "hint": "Which movements calm the body?",
+        "why": "Stretches, breathing and gentle movement cool the body. Fast jumps warm it up."
+      },
+      "af": {
+        "prompt": "Watter hoort by 'n afkoeling?",
+        "options": {
+          "a": "Stadige strekke",
+          "b": "Diep asemhaling",
+          "c": "Groot, vinnige spronge",
+          "d": "Sagte, vloeiende bewegings"
+        },
+        "hint": "Watter bewegings kalmeer die liggaam?",
+        "why": "Strek, asemhaling en sagte bewegings koel die liggaam af. Vinnige spronge warm dit op."
+      },
+      "answer": ["a", "b", "d"]
+    },
+    {
+      "id": "CADANCE-G7-T2-01-01-Q3",
+      "objective": "CADANCE-G7-T2-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Skipping the cool-down can leave muscles stiff.",
+        "hint": "Muscles need a slow finish.",
+        "why": "Cooling down and stretching help muscles recover."
+      },
+      "af": {
+        "prompt": "As die afkoeling oorgeslaan word, kan spiere styf wees.",
+        "hint": "Spiere het 'n stadige einde nodig.",
+        "why": "Afkoeling en strek help spiere om te herstel."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "CADANCE-G7-T2-02-01-Q1",
+      "objective": "CADANCE-G7-T2-02-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each movement to the energy it shows.",
+        "options": {
+          "a": "Punching the air",
+          "b": "Shaking all over",
+          "c": "Floating like a feather"
+        },
+        "targets": {
+          "p": "Vibrating",
+          "q": "Strong and sharp",
+          "r": "Light and smooth"
+        },
+        "hint": "How much force does each use?",
+        "why": "The element of force describes how energy is used: strong, light, sharp, smooth."
+      },
+      "af": {
+        "prompt": "Pas elke beweging by die energie wat dit wys.",
+        "options": {
+          "a": "Die lug stamp",
+          "b": "Oral skud",
+          "c": "Dryf soos 'n veer"
+        },
+        "targets": {
+          "p": "Vibrerend",
+          "q": "Sterk en skerp",
+          "r": "Lig en glad"
+        },
+        "hint": "Hoeveel krag gebruik elkeen?",
+        "why": "Die element krag beskryf hoe energie gebruik word: sterk, lig, skerp, glad."
+      },
+      "answer": {
+        "a": "q",
+        "c": "r",
+        "b": "p"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T2-02-01-Q2",
+      "objective": "CADANCE-G7-T2-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A dancer stamps hard and fast. This shows ... energy.",
+        "options": {
+          "a": "floating",
+          "b": "strong",
+          "c": "no",
+          "d": "light"
+        },
+        "hint": "Stamping hard needs force.",
+        "why": "Hard, fast movements show strong energy."
+      },
+      "af": {
+        "prompt": "'n Danser stamp hard en vinnig. Dit wys ... energie.",
+        "options": {
+          "a": "dryfende",
+          "b": "sterk",
+          "c": "geen",
+          "d": "ligte"
+        },
+        "hint": "Hard stamp vra krag.",
+        "why": "Harde, vinnige bewegings wys sterk energie."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "CADANCE-G7-T2-02-01-Q3",
+      "objective": "CADANCE-G7-T2-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "The same step can look different when danced with strong or light energy.",
+        "hint": "Energy changes the feel of a movement.",
+        "why": "Force and energy change how a movement looks and what it says."
+      },
+      "af": {
+        "prompt": "Dieselfde passie kan anders lyk wanneer dit met sterk of ligte energie gedans word.",
+        "hint": "Energie verander die gevoel van 'n beweging.",
+        "why": "Krag en energie verander hoe 'n beweging lyk en wat dit sê."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "CADANCE-G7-T2-02-02-Q1",
+      "objective": "CADANCE-G7-T2-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is 'spotting' during a turn?",
+        "options": {
+          "a": "Closing the eyes",
+          "b": "Looking at the floor",
+          "c": "Keeping the eyes on one point and whipping the head round last",
+          "d": "Painting spots on a costume"
+        },
+        "hint": "It is about where the eyes look.",
+        "why": "Spotting means fixing the eyes on a point while turning."
+      },
+      "af": {
+        "prompt": "Wat is oogfokus ('spotting') tydens 'n draai?",
+        "options": {
+          "a": "Die oë toemaak",
+          "b": "Na die vloer kyk",
+          "c": "Die oë op een punt hou en die kop laaste omswaai",
+          "d": "Kolle op 'n kostuum verf"
+        },
+        "hint": "Dit gaan oor waarheen die oë kyk.",
+        "why": "Oogfokus beteken die oë op 'n punt hou terwyl jy draai."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "CADANCE-G7-T2-02-02-Q2",
+      "objective": "CADANCE-G7-T2-02-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Spotting helps dancers stay balanced and not get dizzy when turning.",
+        "hint": "What happens when spinning without a focus?",
+        "why": "A fixed focus point helps balance and reduces dizziness."
+      },
+      "af": {
+        "prompt": "Oogfokus help dansers om balans te hou en nie duiselig te word wanneer hulle draai nie.",
+        "hint": "Wat gebeur as jy draai sonder 'n fokus?",
+        "why": "'n Vaste fokuspunt help met balans en verminder duiseligheid."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "CADANCE-G7-T2-02-02-Q3",
+      "objective": "CADANCE-G7-T2-02-02",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps of spotting a turn in order.",
+        "options": {
+          "a": "Find the point again",
+          "b": "Whip the head round quickly",
+          "c": "Start turning the body, keeping the eyes on the point",
+          "d": "Pick a point to look at"
+        },
+        "hint": "The head moves last and fastest.",
+        "why": "The eyes stay on the spot as long as possible, then the head turns quickly to find it again."
+      },
+      "af": {
+        "prompt": "Rangskik die stappe van oogfokus tydens 'n draai.",
+        "options": {
+          "a": "Vind die punt weer",
+          "b": "Swaai die kop vinnig om",
+          "c": "Begin die liggaam draai en hou die oë op die punt",
+          "d": "Kies 'n punt om na te kyk"
+        },
+        "hint": "Die kop beweeg laaste en vinnigste.",
+        "why": "Die oë bly so lank moontlik op die punt, dan draai die kop vinnig om dit weer te vind."
+      },
+      "answer": ["d", "c", "b", "a"]
+    },
+    {
+      "id": "CADANCE-G7-T3-01-01-Q1",
+      "objective": "CADANCE-G7-T3-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A dancer slowly lowers the head and drops the shoulders. What might this movement show?",
+        "options": {
+          "a": "Sadness",
+          "b": "Anger",
+          "c": "Excitement",
+          "d": "Surprise"
+        },
+        "hint": "Think of how a sad person stands.",
+        "why": "Movements can carry meaning and feeling without words."
+      },
+      "af": {
+        "prompt": "'n Danser laat die kop stadig sak en laat die skouers hang. Wat kan hierdie beweging wys?",
+        "options": {
+          "a": "Hartseer",
+          "b": "Woede",
+          "c": "Opgewondenheid",
+          "d": "Verrassing"
+        },
+        "hint": "Dink aan hoe 'n hartseer mens staan.",
+        "why": "Bewegings kan betekenis en gevoel sonder woorde oordra."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "CADANCE-G7-T3-01-01-Q2",
+      "objective": "CADANCE-G7-T3-01-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each movement to the meaning it may show.",
+        "options": {
+          "a": "Jumping with arms high",
+          "b": "Stamping and clenched fists",
+          "c": "Curling up small"
+        },
+        "targets": {
+          "p": "Fear",
+          "q": "Joy",
+          "r": "Anger"
+        },
+        "hint": "How would each feeling look in the body?",
+        "why": "Dancers use the body to tell stories and show feelings."
+      },
+      "af": {
+        "prompt": "Pas elke beweging by die betekenis wat dit kan wys.",
+        "options": {
+          "a": "Spring met arms hoog",
+          "b": "Stamp en gebalde vuiste",
+          "c": "Klein opkrul"
+        },
+        "targets": {
+          "p": "Vrees",
+          "q": "Vreugde",
+          "r": "Woede"
+        },
+        "hint": "Hoe sal elke gevoel in die liggaam lyk?",
+        "why": "Dansers gebruik die liggaam om stories te vertel en gevoelens te wys."
+      },
+      "answer": {
+        "a": "q",
+        "b": "r",
+        "c": "p"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T3-01-01-Q3",
+      "objective": "CADANCE-G7-T3-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Dance can tell a story without any spoken words.",
+        "hint": "Think of a ballet or a traditional dance.",
+        "why": "Movement, gesture and energy can convey meaning."
+      },
+      "af": {
+        "prompt": "Dans kan 'n storie vertel sonder enige gesproke woorde.",
+        "hint": "Dink aan 'n ballet of 'n tradisionele dans.",
+        "why": "Beweging, gebaar en energie kan betekenis oordra."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "CADANCE-G7-T3-01-02-Q1",
+      "objective": "CADANCE-G7-T3-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each dance style to a feature.",
+        "options": {
+          "a": "Gumboot dance",
+          "b": "Ballet",
+          "c": "Hip hop",
+          "d": "Ballroom"
+        },
+        "targets": {
+          "p": "Stamping and slapping boots",
+          "q": "Couples dancing together",
+          "r": "Street style with popping and locking",
+          "s": "Pointed feet and turned-out legs"
+        },
+        "hint": "Think of what each style looks like.",
+        "why": "Different dance styles have their own steps, music and history."
+      },
+      "af": {
+        "prompt": "Pas elke dansstyl by 'n kenmerk.",
+        "options": {
+          "a": "Gumboot-dans",
+          "b": "Ballet",
+          "c": "Hiphop",
+          "d": "Baldans"
+        },
+        "targets": {
+          "p": "Stamp en klap op stewels",
+          "q": "Paartjies wat saam dans",
+          "r": "Straatstyl met 'popping' en 'locking'",
+          "s": "Gepunte voete en uitgedraaide bene"
+        },
+        "hint": "Dink aan hoe elke styl lyk.",
+        "why": "Verskillende dansstyle het hul eie passies, musiek en geskiedenis."
+      },
+      "answer": {
+        "b": "s",
+        "c": "r",
+        "d": "q",
+        "a": "p"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T3-01-02-Q2",
+      "objective": "CADANCE-G7-T3-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Gumboot dancing started among mine workers in South Africa.",
+        "hint": "Gumboots were worn in the mines.",
+        "why": "Gumboot dance grew from the boots and signals of mine workers."
+      },
+      "af": {
+        "prompt": "Gumboot-dans het onder mynwerkers in Suid-Afrika ontstaan.",
+        "hint": "Rubberstewels is in die myne gedra.",
+        "why": "Gumboot-dans het gegroei uit die stewels en seine van mynwerkers."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "CADANCE-G7-T3-01-02-Q3",
+      "objective": "CADANCE-G7-T3-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are similarities that most dance styles share?",
+        "options": {
+          "a": "They use the body to move",
+          "b": "They use the elements of space, time and force",
+          "c": "They often move to music or rhythm",
+          "d": "They are always danced on pointe shoes"
+        },
+        "hint": "Which is true for ballet, hip hop and African dance?",
+        "why": "All styles use the body, the dance elements and rhythm. Pointe shoes belong to ballet only."
+      },
+      "af": {
+        "prompt": "Watter ooreenkomste deel die meeste dansstyle?",
+        "options": {
+          "a": "Hulle gebruik die liggaam om te beweeg",
+          "b": "Hulle gebruik die elemente ruimte, tyd en krag",
+          "c": "Hulle beweeg dikwels op musiek of ritme",
+          "d": "Hulle word altyd op spitsskoene gedans"
+        },
+        "hint": "Watter is waar vir ballet, hiphop en Afrika-dans?",
+        "why": "Alle style gebruik die liggaam, die danselemente en ritme. Spitsskoene behoort net tot ballet."
+      },
+      "answer": ["a", "b", "c"]
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "CADANCE-G7-T1-03-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CADANCE-G7-T1-04-02",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CADANCE-G7-T1-05-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CADANCE-G7-T1-05-02",
+      "why": "An assessment, revision or task row, not a new skill."
+    },
+    {
+      "objective": "CADANCE-G7-T2-02-03",
+      "why": "Reflecting on the child's own work or experiences: done in class or in a journal, not tapped (Stage 38 rule: no questions about the child's own feelings)."
+    },
+    {
+      "objective": "CADANCE-G7-T2-02-04",
+      "why": "Revision of earlier terms: the earlier objectives already have questions."
+    },
+    {
+      "objective": "CADANCE-G7-T2-02-05",
+      "why": "An assessment, revision or task row, not a new skill."
+    },
+    {
+      "objective": "CADANCE-G7-T3-02-01",
+      "why": "Reflecting on the child's own work or experiences: done in class or in a journal, not tapped (Stage 38 rule: no questions about the child's own feelings)."
+    },
+    {
+      "objective": "CADANCE-G7-T3-02-02",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CADANCE-G7-T3-03-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+    },
+    {
+      "objective": "CADANCE-G7-T3-03-02",
+      "why": "An assessment, revision or task row, not a new skill."
+    },
+    {
+      "objective": "CADANCE-G7-T4-01-01",
+      "why": "Revision of earlier terms: the earlier objectives already have questions."
+    },
+    {
+      "objective": "CADANCE-G7-T4-01-02",
+      "why": "Reflecting on the child's own work or experiences: done in class or in a journal, not tapped (Stage 38 rule: no questions about the child's own feelings)."
+    },
+    {
+      "objective": "CADANCE-G7-T4-01-03",
+      "why": "Reflecting on the child's own work or experiences: done in class or in a journal, not tapped (Stage 38 rule: no questions about the child's own feelings)."
+    },
+    {
+      "objective": "CADANCE-G7-T4-01-04",
+      "why": "Revision of earlier terms: the earlier objectives already have questions."
+    },
+    {
+      "objective": "CADANCE-G7-T4-01-05",
+      "why": "An assessment, revision or task row, not a new skill."
+    }
+  ]
+}
