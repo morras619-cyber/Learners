@@ -729,6 +729,6 @@ that is already in the database.
     own phone, which then shows only the children chosen for it; the parent can remove a phone
     at once. One shared device still works as before. Two home-screen apps, Learners and
     Learners Kids. Browser test with separate parent and child phones, screenshots
-    (`docs/screenshots/stage41-*.png`) - **built, waiting for approval**.
+    (`docs/screenshots/stage41-*.png`) - **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

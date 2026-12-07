@@ -1,7 +1,8 @@
 # Stage 41: Children's own phones, linked with a code from the parent's phone
 
 Status: **approved** (founder, 7 December 2026, with the proposals for all flags: this is Stage 41
-and the world map moves to Stage 42); **built** (section 8), waiting for approval.
+and the world map moves to Stage 42); **built** (section 8) and approved (founder,
+7 December 2026).
 
 ## 1. What the founder asked (7 December 2026)
 
