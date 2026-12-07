@@ -1,0 +1,5536 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "ENGFAL",
+  "grade": 1,
+  "language": "en",
+  "note": "Stage 36b: English First Additional Language Grade 1, Terms 1-4, written by Claude week by week from the 2021 revised ATP (its sounds, sight words and theme words), in English only. Pictures from the phone's own emoji, short fixed instructions, letter tiles. Stories were written for this app. Greetings, songs, rhymes, the question of the day, shared reading of the teacher's book and writing frames are classroom only. Draft, not teacher-reviewed.",
+  "passages": {
+    "hello": {
+      "en": {
+        "title": "At the park",
+        "text": "Lebo and Sam are at the park. Lebo says hello. Sam says hello. They play ball. They are happy."
+      }
+    },
+    "cake": {
+      "en": {
+        "title": "Zola's birthday",
+        "text": "It is Zola's birthday. She is six. Her friends eat cake. They sing. Zola is happy."
+      }
+    },
+    "kite": {
+      "en": {
+        "title": "The kite",
+        "text": "Ben has a red kite. The wind is strong. The kite flies up, up, up! It gets stuck in a tree."
+      }
+    },
+    "rain": {
+      "en": {
+        "title": "Rain",
+        "text": "Dark clouds come. Mia runs inside. Drip, drop! Rain falls on the roof. Mia puts on her boots."
+      }
+    },
+    "paint": {
+      "en": {
+        "title": "Lost brush",
+        "text": "Thandi wants to paint. She cannot find her brush. She looks under the bed. She looks in her bag. There it is!"
+      }
+    },
+    "mango": {
+      "en": {
+        "title": "The mango tree",
+        "text": "Two boys sit under a mango tree. They both want the last mango. Gogo cuts it in half. Now they are both happy."
+      }
+    },
+    "jersey": {
+      "en": {
+        "title": "Too small",
+        "text": "It is winter. Tom puts on his old jersey. Oh no! It is too small. Tom has grown so much!"
+      }
+    },
+    "biscuits": {
+      "en": {
+        "title": "Baking day",
+        "text": "Aisha and her mother bake biscuits. They mix, roll and cut. The kitchen smells sweet. They share the biscuits with the neighbours."
+      }
+    },
+    "rainbow": {
+      "en": {
+        "title": "After the rain",
+        "text": "The rain stops. The sun comes out. Look! A rainbow is in the sky. It has many colours."
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "ENGFAL-G1-T1-02-21-Q1",
+      "objective": "ENGFAL-G1-T1-02-21",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who is happy?",
+        "options": {
+          "a": "happy",
+          "b": "sad",
+          "c": "angry"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This one is happy."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "happy",
+        "b": "sad",
+        "c": "angry"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-21-Q2",
+      "objective": "ENGFAL-G1-T1-02-21",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who is sad?",
+        "options": {
+          "a": "sad",
+          "b": "happy",
+          "c": "scared"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This one is sad."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "sad",
+        "b": "happy",
+        "c": "scared"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-23-Q1",
+      "objective": "ENGFAL-G1-T1-02-23",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the bag.",
+        "options": {
+          "a": "bag",
+          "b": "book",
+          "c": "bus"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a bag."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bag",
+        "b": "book",
+        "c": "bus"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-23-Q2",
+      "objective": "ENGFAL-G1-T1-02-23",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the dog.",
+        "options": {
+          "a": "dog",
+          "b": "cat",
+          "c": "pig"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a dog."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "dog",
+        "b": "cat",
+        "c": "pig"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-23-Q3",
+      "objective": "ENGFAL-G1-T1-02-23",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who is happy?",
+        "options": {
+          "a": "happy",
+          "b": "sad",
+          "c": "scared"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This one is happy."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "happy",
+        "b": "sad",
+        "c": "scared"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-24-Q1",
+      "objective": "ENGFAL-G1-T1-02-24",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the book.",
+        "options": {
+          "a": "book",
+          "b": "bag",
+          "c": "pen"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a book."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "book",
+        "b": "bag",
+        "c": "pen"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-24-Q2",
+      "objective": "ENGFAL-G1-T1-02-24",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the pencil.",
+        "options": {
+          "a": "pencil",
+          "b": "book",
+          "c": "bus"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a pencil."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "pencil",
+        "b": "book",
+        "c": "bus"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-24-Q3",
+      "objective": "ENGFAL-G1-T1-02-24",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the bus.",
+        "options": {
+          "a": "bus",
+          "b": "car",
+          "c": "bike"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a bus."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bus",
+        "b": "car",
+        "c": "bike"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-25-Q1",
+      "objective": "ENGFAL-G1-T1-02-25",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the baby.",
+        "options": {
+          "a": "baby",
+          "b": "boy",
+          "c": "grandmother"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a baby."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "baby",
+        "b": "boy",
+        "c": "grandmother"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-25-Q2",
+      "objective": "ENGFAL-G1-T1-02-25",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the grandmother.",
+        "options": {
+          "a": "grandmother",
+          "b": "baby",
+          "c": "grandfather"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a grandmother."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "grandmother",
+        "b": "baby",
+        "c": "grandfather"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-25-Q3",
+      "objective": "ENGFAL-G1-T1-02-25",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the grandfather.",
+        "options": {
+          "a": "grandfather",
+          "b": "boy",
+          "c": "grandmother"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a grandfather."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "grandfather",
+        "b": "boy",
+        "c": "grandmother"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-27-Q1",
+      "objective": "ENGFAL-G1-T1-02-27",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the ball.",
+        "options": {
+          "a": "ball",
+          "b": "tree",
+          "c": "sun"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a ball."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "ball",
+        "b": "tree",
+        "c": "sun"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-27-Q2",
+      "objective": "ENGFAL-G1-T1-02-27",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the tree.",
+        "options": {
+          "a": "tree",
+          "b": "ball",
+          "c": "flower"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a tree."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "tree",
+        "b": "ball",
+        "c": "flower"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-27-Q3",
+      "objective": "ENGFAL-G1-T1-02-27",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the sun.",
+        "options": {
+          "a": "sun",
+          "b": "moon",
+          "c": "star"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a sun."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "sun",
+        "b": "moon",
+        "c": "star"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-28-Q1",
+      "objective": "ENGFAL-G1-T1-02-28",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the flower.",
+        "options": {
+          "a": "flower",
+          "b": "leaf",
+          "c": "tree"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a flower."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "flower",
+        "b": "leaf",
+        "c": "tree"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-28-Q2",
+      "objective": "ENGFAL-G1-T1-02-28",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the leaf.",
+        "options": {
+          "a": "leaf",
+          "b": "flower",
+          "c": "sun"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a leaf."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "leaf",
+        "b": "flower",
+        "c": "sun"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-29-Q1",
+      "objective": "ENGFAL-G1-T1-02-29",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who is sad?",
+        "options": {
+          "a": "sad",
+          "b": "happy",
+          "c": "angry"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This one is sad."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "sad",
+        "b": "happy",
+        "c": "angry"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-29-Q2",
+      "objective": "ENGFAL-G1-T1-02-29",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the bus.",
+        "options": {
+          "a": "bus",
+          "b": "bag",
+          "c": "car"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a bus."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bus",
+        "b": "bag",
+        "c": "car"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-29-Q3",
+      "objective": "ENGFAL-G1-T1-02-29",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the bag.",
+        "options": {
+          "a": "bag",
+          "b": "bus",
+          "c": "book"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a bag."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bag",
+        "b": "bus",
+        "c": "book"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-30-Q1",
+      "objective": "ENGFAL-G1-T1-02-30",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who is scared?",
+        "options": {
+          "a": "scared",
+          "b": "happy",
+          "c": "sad"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This one is scared."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "scared",
+        "b": "happy",
+        "c": "sad"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-30-Q2",
+      "objective": "ENGFAL-G1-T1-02-30",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who is happy?",
+        "options": {
+          "a": "happy",
+          "b": "scared",
+          "c": "angry"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This one is happy."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "happy",
+        "b": "scared",
+        "c": "angry"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-31-Q1",
+      "objective": "ENGFAL-G1-T1-02-31",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: like",
+        "options": {
+          "a": "like",
+          "b": "lake",
+          "c": "look"
+        },
+        "hint": "Look at every letter.",
+        "why": "like is the same word: l-i-k-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-31-Q2",
+      "objective": "ENGFAL-G1-T1-02-31",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: play",
+        "options": {
+          "a": "play",
+          "b": "pay",
+          "c": "plan"
+        },
+        "hint": "Look at every letter.",
+        "why": "play is the same word: p-l-a-y."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-32-Q1",
+      "objective": "ENGFAL-G1-T1-02-32",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: day",
+        "options": {
+          "a": "day",
+          "b": "dog",
+          "c": "bay"
+        },
+        "hint": "Look at every letter.",
+        "why": "day is the same word: d-a-y."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-32-Q2",
+      "objective": "ENGFAL-G1-T1-02-32",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: school",
+        "options": {
+          "a": "school",
+          "b": "shoal",
+          "c": "stool"
+        },
+        "hint": "Look at every letter.",
+        "why": "school is the same word: s-c-h-o-o-l."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-33-Q1",
+      "objective": "ENGFAL-G1-T1-02-33",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: Mom",
+        "options": {
+          "a": "Mom",
+          "b": "Mon",
+          "c": "Mop"
+        },
+        "hint": "Look at every letter.",
+        "why": "Mom is the same word: M-o-m."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-33-Q2",
+      "objective": "ENGFAL-G1-T1-02-33",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: and",
+        "options": {
+          "a": "and",
+          "b": "an",
+          "c": "end"
+        },
+        "hint": "Look at every letter.",
+        "why": "and is the same word: a-n-d."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-34-Q1",
+      "objective": "ENGFAL-G1-T1-02-34",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: have",
+        "options": {
+          "a": "have",
+          "b": "hive",
+          "c": "gave"
+        },
+        "hint": "Look at every letter.",
+        "why": "have is the same word: h-a-v-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-34-Q2",
+      "objective": "ENGFAL-G1-T1-02-34",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: family",
+        "options": {
+          "a": "family",
+          "b": "famous",
+          "c": "fancy"
+        },
+        "hint": "Look at every letter.",
+        "why": "family is the same word: f-a-m-i-l-y."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-35-Q1",
+      "objective": "ENGFAL-G1-T1-02-35",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: the",
+        "options": {
+          "a": "the",
+          "b": "tie",
+          "c": "then"
+        },
+        "hint": "Look at every letter.",
+        "why": "the is the same word: t-h-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-35-Q2",
+      "objective": "ENGFAL-G1-T1-02-35",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: sun",
+        "options": {
+          "a": "sun",
+          "b": "sum",
+          "c": "run"
+        },
+        "hint": "Look at every letter.",
+        "why": "sun is the same word: s-u-n."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-36-Q1",
+      "objective": "ENGFAL-G1-T1-02-36",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: you",
+        "options": {
+          "a": "you",
+          "b": "yes",
+          "c": "your"
+        },
+        "hint": "Look at every letter.",
+        "why": "you is the same word: y-o-u."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-36-Q2",
+      "objective": "ENGFAL-G1-T1-02-36",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: run",
+        "options": {
+          "a": "run",
+          "b": "ran",
+          "c": "rub"
+        },
+        "hint": "Look at every letter.",
+        "why": "run is the same word: r-u-n."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-37-Q1",
+      "objective": "ENGFAL-G1-T1-02-37",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: said",
+        "options": {
+          "a": "said",
+          "b": "sad",
+          "c": "sail"
+        },
+        "hint": "Look at every letter.",
+        "why": "said is the same word: s-a-i-d."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-37-Q2",
+      "objective": "ENGFAL-G1-T1-02-37",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: am",
+        "options": {
+          "a": "am",
+          "b": "an",
+          "c": "me"
+        },
+        "hint": "Look at every letter.",
+        "why": "am is the same word: a-m."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-38-Q1",
+      "objective": "ENGFAL-G1-T1-02-38",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: happy",
+        "options": {
+          "a": "happy",
+          "b": "hippo",
+          "c": "puppy"
+        },
+        "hint": "Look at every letter.",
+        "why": "happy is the same word: h-a-p-p-y."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-38-Q2",
+      "objective": "ENGFAL-G1-T1-02-38",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: she",
+        "options": {
+          "a": "she",
+          "b": "see",
+          "c": "shoe"
+        },
+        "hint": "Look at every letter.",
+        "why": "she is the same word: s-h-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T1-03-01-Q1",
+      "objective": "ENGFAL-G1-T1-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where are Lebo and Sam?",
+        "options": {
+          "a": "at the park",
+          "b": "at school",
+          "c": "at home"
+        },
+        "hint": "Read the first sentence.",
+        "why": "Lebo and Sam are at the park."
+      },
+      "answer": "a",
+      "passage": "hello"
+    },
+    {
+      "id": "ENGFAL-G1-T1-03-01-Q2",
+      "objective": "ENGFAL-G1-T1-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What do they play?",
+        "options": {
+          "a": "ball",
+          "b": "tag",
+          "c": "cards"
+        },
+        "hint": "Read the story again.",
+        "why": "They play ball."
+      },
+      "answer": "a",
+      "passage": "hello"
+    },
+    {
+      "id": "ENGFAL-G1-T1-03-02-Q1",
+      "objective": "ENGFAL-G1-T1-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How old is Zola?",
+        "options": {
+          "a": "six",
+          "b": "five",
+          "c": "seven"
+        },
+        "hint": "Read the second sentence.",
+        "why": "She is six."
+      },
+      "answer": "a",
+      "passage": "cake"
+    },
+    {
+      "id": "ENGFAL-G1-T1-03-02-Q2",
+      "objective": "ENGFAL-G1-T1-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What do the friends eat?",
+        "options": {
+          "a": "cake",
+          "b": "bread",
+          "c": "fruit"
+        },
+        "hint": "Read the story again.",
+        "why": "Her friends eat cake."
+      },
+      "answer": "a",
+      "passage": "cake"
+    },
+    {
+      "id": "ENGFAL-G1-T1-03-09-Q1",
+      "objective": "ENGFAL-G1-T1-03-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What colour is the kite?",
+        "options": {
+          "a": "red",
+          "b": "blue",
+          "c": "green"
+        },
+        "hint": "Read the first sentence.",
+        "why": "Ben has a red kite."
+      },
+      "answer": "a",
+      "passage": "kite"
+    },
+    {
+      "id": "ENGFAL-G1-T1-03-09-Q2",
+      "objective": "ENGFAL-G1-T1-03-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What will Ben do next?",
+        "options": {
+          "a": "get help",
+          "b": "go to sleep",
+          "c": "eat lunch"
+        },
+        "hint": "The kite is stuck in a tree.",
+        "why": "The kite is stuck, so Ben will ask someone to get it down."
+      },
+      "answer": "a",
+      "passage": "kite"
+    },
+    {
+      "id": "ENGFAL-G1-T1-03-10-Q1",
+      "objective": "ENGFAL-G1-T1-03-10",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why does Mia run inside?",
+        "options": {
+          "a": "Rain is coming.",
+          "b": "It is hot.",
+          "c": "She is hungry."
+        },
+        "hint": "Look at the clouds in the story.",
+        "why": "Dark clouds mean rain is coming."
+      },
+      "answer": "a",
+      "passage": "rain"
+    },
+    {
+      "id": "ENGFAL-G1-T1-03-10-Q2",
+      "objective": "ENGFAL-G1-T1-03-10",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why does Mia put on boots?",
+        "options": {
+          "a": "to play in the wet",
+          "b": "to go to bed",
+          "c": "to swim"
+        },
+        "hint": "What is it like outside after rain?",
+        "why": "Boots keep her feet dry in the wet."
+      },
+      "answer": "a",
+      "passage": "rain"
+    },
+    {
+      "id": "ENGFAL-G1-T1-04-06-Q1",
+      "objective": "ENGFAL-G1-T1-04-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with a?",
+        "options": {
+          "a": "ant",
+          "b": "sun",
+          "c": "pig"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Ant starts with a."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "ant",
+        "b": "sun",
+        "c": "pig"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-04-06-Q2",
+      "objective": "ENGFAL-G1-T1-04-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with a?",
+        "options": {
+          "a": "apple",
+          "b": "tree",
+          "c": "snake"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Apple starts with a."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "apple",
+        "b": "tree",
+        "c": "snake"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-04-06-Q3",
+      "objective": "ENGFAL-G1-T1-04-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it start with?",
+        "options": {
+          "a": "a",
+          "b": "s",
+          "c": "t"
+        },
+        "hint": "Say the name of the picture slowly. What is the first sound?",
+        "why": "Axe starts with a."
+      },
+      "answer": "a",
+      "picture": "axe",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-04-07-Q1",
+      "objective": "ENGFAL-G1-T1-04-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with s?",
+        "options": {
+          "a": "snake",
+          "b": "ant",
+          "c": "pig"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Snake starts with s."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "snake",
+        "b": "ant",
+        "c": "pig"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-04-07-Q2",
+      "objective": "ENGFAL-G1-T1-04-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with s?",
+        "options": {
+          "a": "sun",
+          "b": "apple",
+          "c": "tree"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Sun starts with s."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "sun",
+        "b": "apple",
+        "c": "tree"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-04-07-Q3",
+      "objective": "ENGFAL-G1-T1-04-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it start with?",
+        "options": {
+          "a": "s",
+          "b": "a",
+          "c": "t"
+        },
+        "hint": "Say the name of the picture slowly. What is the first sound?",
+        "why": "Snail starts with s."
+      },
+      "answer": "a",
+      "picture": "snail",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-04-08-Q1",
+      "objective": "ENGFAL-G1-T1-04-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with t?",
+        "options": {
+          "a": "tiger",
+          "b": "snake",
+          "c": "apple"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Tiger starts with t."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "tiger",
+        "b": "snake",
+        "c": "apple"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-04-08-Q2",
+      "objective": "ENGFAL-G1-T1-04-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it start with?",
+        "options": {
+          "a": "t",
+          "b": "s",
+          "c": "a"
+        },
+        "hint": "Say the name of the picture slowly. What is the first sound?",
+        "why": "Tent starts with t."
+      },
+      "answer": "a",
+      "picture": "tent",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-04-08-Q3",
+      "objective": "ENGFAL-G1-T1-04-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word starts with t?",
+        "options": {
+          "a": "tap",
+          "b": "sat",
+          "c": "pat"
+        },
+        "hint": "Look at the first letter.",
+        "why": "tap starts with t."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T1-04-09-Q1",
+      "objective": "ENGFAL-G1-T1-04-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with p?",
+        "options": {
+          "a": "pencil",
+          "b": "snake",
+          "c": "tiger"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Pencil starts with p."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "pencil",
+        "b": "snake",
+        "c": "tiger"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-04-09-Q2",
+      "objective": "ENGFAL-G1-T1-04-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with p?",
+        "options": {
+          "a": "pig",
+          "b": "ant",
+          "c": "sun"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Pig starts with p."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "pig",
+        "b": "ant",
+        "c": "sun"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-04-09-Q3",
+      "objective": "ENGFAL-G1-T1-04-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one rhymes with cat?",
+        "options": {
+          "a": "hat",
+          "b": "pig",
+          "c": "sun"
+        },
+        "hint": "Say cat. Then say each word. Which one ends with the same sound?",
+        "why": "Cat and hat rhyme: they end with the same sound."
+      },
+      "answer": "a",
+      "picture": "cat",
+      "pictures": {
+        "a": "hat",
+        "b": "pig",
+        "c": "sun"
+      }
+    },
+    {
+      "id": "ENGFAL-G1-T1-04-10-Q1",
+      "objective": "ENGFAL-G1-T1-04-10",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one rhymes with bee?",
+        "options": {
+          "a": "tree",
+          "b": "ball",
+          "c": "cat"
+        },
+        "hint": "Say bee. Then say each word. Which one ends with the same sound?",
+        "why": "Bee and tree rhyme: they end with the same sound."
+      },
+      "answer": "a",
+      "picture": "bee",
+      "pictures": {
+        "a": "tree",
+        "b": "ball",
+        "c": "cat"
+      }
+    },
+    {
+      "id": "ENGFAL-G1-T1-04-10-Q2",
+      "objective": "ENGFAL-G1-T1-04-10",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one rhymes with star?",
+        "options": {
+          "a": "car",
+          "b": "sun",
+          "c": "dog"
+        },
+        "hint": "Say star. Then say each word. Which one ends with the same sound?",
+        "why": "Star and car rhyme: they end with the same sound."
+      },
+      "answer": "a",
+      "picture": "star",
+      "pictures": {
+        "a": "car",
+        "b": "sun",
+        "c": "dog"
+      }
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-33-Q1",
+      "objective": "ENGFAL-G1-T2-02-33",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the bread.",
+        "options": {
+          "a": "bread",
+          "b": "cake",
+          "c": "milk"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a bread."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bread",
+        "b": "cake",
+        "c": "milk"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-33-Q2",
+      "objective": "ENGFAL-G1-T2-02-33",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the rain.",
+        "options": {
+          "a": "rain",
+          "b": "sun",
+          "c": "snow"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a rain."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "rain",
+        "b": "sun",
+        "c": "snow"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-34-Q1",
+      "objective": "ENGFAL-G1-T2-02-34",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the carrot.",
+        "options": {
+          "a": "carrot",
+          "b": "tomato",
+          "c": "potato"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a carrot."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "carrot",
+        "b": "tomato",
+        "c": "potato"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-34-Q2",
+      "objective": "ENGFAL-G1-T2-02-34",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the tomato.",
+        "options": {
+          "a": "tomato",
+          "b": "carrot",
+          "c": "apple"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a tomato."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "tomato",
+        "b": "carrot",
+        "c": "apple"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-35-Q1",
+      "objective": "ENGFAL-G1-T2-02-35",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the zebra.",
+        "options": {
+          "a": "zebra",
+          "b": "horse",
+          "c": "lion"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a zebra."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "zebra",
+        "b": "horse",
+        "c": "lion"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-35-Q2",
+      "objective": "ENGFAL-G1-T2-02-35",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the lion.",
+        "options": {
+          "a": "lion",
+          "b": "tiger",
+          "c": "elephant"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a lion."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "lion",
+        "b": "tiger",
+        "c": "elephant"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-35-Q3",
+      "objective": "ENGFAL-G1-T2-02-35",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the snake.",
+        "options": {
+          "a": "snake",
+          "b": "rabbit",
+          "c": "zebra"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a snake."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "snake",
+        "b": "rabbit",
+        "c": "zebra"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-36-Q1",
+      "objective": "ENGFAL-G1-T2-02-36",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the cow.",
+        "options": {
+          "a": "cow",
+          "b": "goat",
+          "c": "pig"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a cow."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "cow",
+        "b": "goat",
+        "c": "pig"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-36-Q2",
+      "objective": "ENGFAL-G1-T2-02-36",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the sheep.",
+        "options": {
+          "a": "sheep",
+          "b": "goat",
+          "c": "cow"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a sheep."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "sheep",
+        "b": "goat",
+        "c": "cow"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-36-Q3",
+      "objective": "ENGFAL-G1-T2-02-36",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the chicken.",
+        "options": {
+          "a": "chicken",
+          "b": "duck",
+          "c": "pig"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a chicken."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "chicken",
+        "b": "duck",
+        "c": "pig"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-38-Q1",
+      "objective": "ENGFAL-G1-T2-02-38",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the duck.",
+        "options": {
+          "a": "duck",
+          "b": "chicken",
+          "c": "swan"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a duck."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "duck",
+        "b": "chicken",
+        "c": "swan"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-38-Q2",
+      "objective": "ENGFAL-G1-T2-02-38",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the tin.",
+        "options": {
+          "a": "tin",
+          "b": "box",
+          "c": "bag"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a tin."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "tin",
+        "b": "box",
+        "c": "bag"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-39-Q1",
+      "objective": "ENGFAL-G1-T2-02-39",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the house.",
+        "options": {
+          "a": "house",
+          "b": "tent",
+          "c": "door"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a house."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "house",
+        "b": "tent",
+        "c": "door"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-39-Q2",
+      "objective": "ENGFAL-G1-T2-02-39",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the brick.",
+        "options": {
+          "a": "brick",
+          "b": "box",
+          "c": "door"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a brick."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "brick",
+        "b": "box",
+        "c": "door"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-39-Q3",
+      "objective": "ENGFAL-G1-T2-02-39",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the door.",
+        "options": {
+          "a": "door",
+          "b": "house",
+          "c": "chair"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a door."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "door",
+        "b": "house",
+        "c": "chair"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-40-Q1",
+      "objective": "ENGFAL-G1-T2-02-40",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the mouse.",
+        "options": {
+          "a": "mouse",
+          "b": "rat",
+          "c": "rabbit"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a mouse."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "mouse",
+        "b": "rat",
+        "c": "rabbit"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-40-Q2",
+      "objective": "ENGFAL-G1-T2-02-40",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the snake.",
+        "options": {
+          "a": "snake",
+          "b": "mouse",
+          "c": "frog"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a snake."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "snake",
+        "b": "mouse",
+        "c": "frog"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-41-Q1",
+      "objective": "ENGFAL-G1-T2-02-41",
+      "format": "word_bank",
+      "en": {
+        "prompt": "You are my ___.",
+        "options": {
+          "a": "friend",
+          "b": "very",
+          "c": "good"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "You are my friend."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-41-Q2",
+      "objective": "ENGFAL-G1-T2-02-41",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: very",
+        "options": {
+          "a": "very",
+          "b": "vary",
+          "c": "every"
+        },
+        "hint": "Look at every letter.",
+        "why": "very is the same word: v-e-r-y."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-42-Q1",
+      "objective": "ENGFAL-G1-T2-02-42",
+      "format": "word_bank",
+      "en": {
+        "prompt": "They ___ my friends.",
+        "options": {
+          "a": "are",
+          "b": "and",
+          "c": "love"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "They are my friends."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-42-Q2",
+      "objective": "ENGFAL-G1-T2-02-42",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I ___ my Mom.",
+        "options": {
+          "a": "love",
+          "b": "they",
+          "c": "are"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "I love my Mom."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-43-Q1",
+      "objective": "ENGFAL-G1-T2-02-43",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The ___ hen is little.",
+        "options": {
+          "a": "red",
+          "b": "there",
+          "c": "little"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "The red hen is little."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-43-Q2",
+      "objective": "ENGFAL-G1-T2-02-43",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: there",
+        "options": {
+          "a": "there",
+          "b": "three",
+          "c": "where"
+        },
+        "hint": "Look at every letter.",
+        "why": "there is the same word: t-h-e-r-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-44-Q1",
+      "objective": "ENGFAL-G1-T2-02-44",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I ___ a worm.",
+        "options": {
+          "a": "saw",
+          "b": "that",
+          "c": "didn't"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "I saw a worm."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-44-Q2",
+      "objective": "ENGFAL-G1-T2-02-44",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: didn't",
+        "options": {
+          "a": "didn't",
+          "b": "don't",
+          "c": "did"
+        },
+        "hint": "Look at every letter.",
+        "why": "didn't is the same word: d-i-d-n-'-t."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-45-Q1",
+      "objective": "ENGFAL-G1-T2-02-45",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I ___ some birds.",
+        "options": {
+          "a": "see",
+          "b": "some",
+          "c": "pretty"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "I see some birds."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-45-Q2",
+      "objective": "ENGFAL-G1-T2-02-45",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: pretty",
+        "options": {
+          "a": "pretty",
+          "b": "party",
+          "c": "petty"
+        },
+        "hint": "Look at every letter.",
+        "why": "pretty is the same word: p-r-e-t-t-y."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-46-Q1",
+      "objective": "ENGFAL-G1-T2-02-46",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The pig is ___.",
+        "options": {
+          "a": "small",
+          "b": "can",
+          "c": "cow"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "The pig is small."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-46-Q2",
+      "objective": "ENGFAL-G1-T2-02-46",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: can",
+        "options": {
+          "a": "can",
+          "b": "cat",
+          "c": "car"
+        },
+        "hint": "Look at every letter.",
+        "why": "can is the same word: c-a-n."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-47-Q1",
+      "objective": "ENGFAL-G1-T2-02-47",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Do you want to play ___ me?",
+        "options": {
+          "a": "with",
+          "b": "want",
+          "c": "do"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "Do you want to play with me?"
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-47-Q2",
+      "objective": "ENGFAL-G1-T2-02-47",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: want",
+        "options": {
+          "a": "want",
+          "b": "went",
+          "c": "what"
+        },
+        "hint": "Look at every letter.",
+        "why": "want is the same word: w-a-n-t."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-48-Q1",
+      "objective": "ENGFAL-G1-T2-02-48",
+      "format": "word_bank",
+      "en": {
+        "prompt": "What game ___ we play today?",
+        "options": {
+          "a": "should",
+          "b": "what",
+          "c": "game"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "What game should we play today?"
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-48-Q2",
+      "objective": "ENGFAL-G1-T2-02-48",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: today",
+        "options": {
+          "a": "today",
+          "b": "toad",
+          "c": "tidy"
+        },
+        "hint": "Look at every letter.",
+        "why": "today is the same word: t-o-d-a-y."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-49-Q1",
+      "objective": "ENGFAL-G1-T2-02-49",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I see ___ pigs.",
+        "options": {
+          "a": "three",
+          "b": "think",
+          "c": "funny"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "I see three pigs."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-49-Q2",
+      "objective": "ENGFAL-G1-T2-02-49",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: funny",
+        "options": {
+          "a": "funny",
+          "b": "sunny",
+          "c": "fun"
+        },
+        "hint": "Look at every letter.",
+        "why": "funny is the same word: f-u-n-n-y."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-50-Q1",
+      "objective": "ENGFAL-G1-T2-02-50",
+      "format": "word_bank",
+      "en": {
+        "prompt": "We ___ all about mice.",
+        "options": {
+          "a": "read",
+          "b": "about",
+          "c": "all"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "We read all about mice."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-50-Q2",
+      "objective": "ENGFAL-G1-T2-02-50",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: about",
+        "options": {
+          "a": "about",
+          "b": "above",
+          "c": "abut"
+        },
+        "hint": "Look at every letter.",
+        "why": "about is the same word: a-b-o-u-t."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-01-Q1",
+      "objective": "ENGFAL-G1-T2-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word has i?",
+        "options": {
+          "a": "sit",
+          "b": "sat",
+          "c": "tap"
+        },
+        "hint": "Look for the letter i.",
+        "why": "sit has i."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-01-Q2",
+      "objective": "ENGFAL-G1-T2-04-01",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "p",
+          "b": "i",
+          "c": "n",
+          "d": "a"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Pin: p-i-n."
+      },
+      "answer": "pin",
+      "picture": "pin",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-02-Q1",
+      "objective": "ENGFAL-G1-T2-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with n?",
+        "options": {
+          "a": "net",
+          "b": "pig",
+          "c": "sun"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Net starts with n."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "net",
+        "b": "pig",
+        "c": "sun"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-02-Q2",
+      "objective": "ENGFAL-G1-T2-04-02",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "t",
+          "b": "i",
+          "c": "n",
+          "d": "p"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Tin: t-i-n."
+      },
+      "answer": "tin",
+      "picture": "tin",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-02-Q3",
+      "objective": "ENGFAL-G1-T2-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it start with?",
+        "options": {
+          "a": "n",
+          "b": "m",
+          "c": "s"
+        },
+        "hint": "Say the name of the picture slowly. What is the first sound?",
+        "why": "Nose starts with n."
+      },
+      "answer": "a",
+      "picture": "nose",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-03-Q1",
+      "objective": "ENGFAL-G1-T2-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with m?",
+        "options": {
+          "a": "moon",
+          "b": "net",
+          "c": "sun"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Moon starts with m."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "moon",
+        "b": "net",
+        "c": "sun"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-03-Q2",
+      "objective": "ENGFAL-G1-T2-04-03",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "m",
+          "b": "a",
+          "c": "p",
+          "d": "n"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Map: m-a-p."
+      },
+      "answer": "map",
+      "picture": "map",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-03-Q3",
+      "objective": "ENGFAL-G1-T2-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it start with?",
+        "options": {
+          "a": "m",
+          "b": "n",
+          "c": "s"
+        },
+        "hint": "Say the name of the picture slowly. What is the first sound?",
+        "why": "Milk starts with m."
+      },
+      "answer": "a",
+      "picture": "milk",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-04-Q1",
+      "objective": "ENGFAL-G1-T2-04-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with h?",
+        "options": {
+          "a": "hat",
+          "b": "dog",
+          "c": "pig"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Hat starts with h."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "hat",
+        "b": "dog",
+        "c": "pig"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-04-Q2",
+      "objective": "ENGFAL-G1-T2-04-04",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "h",
+          "b": "a",
+          "c": "t",
+          "d": "d"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Hat: h-a-t."
+      },
+      "answer": "hat",
+      "picture": "hat",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-04-Q3",
+      "objective": "ENGFAL-G1-T2-04-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it start with?",
+        "options": {
+          "a": "h",
+          "b": "d",
+          "c": "b"
+        },
+        "hint": "Say the name of the picture slowly. What is the first sound?",
+        "why": "Horse starts with h."
+      },
+      "answer": "a",
+      "picture": "horse",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-05-Q1",
+      "objective": "ENGFAL-G1-T2-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with o?",
+        "options": {
+          "a": "octopus",
+          "b": "ant",
+          "c": "dog"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Octopus starts with o."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "octopus",
+        "b": "ant",
+        "c": "dog"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-05-Q2",
+      "objective": "ENGFAL-G1-T2-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word has o?",
+        "options": {
+          "a": "pot",
+          "b": "pat",
+          "c": "pit"
+        },
+        "hint": "Look for the letter o.",
+        "why": "pot has o."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-05-Q3",
+      "objective": "ENGFAL-G1-T2-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word rhymes with top?",
+        "options": {
+          "a": "mop",
+          "b": "map",
+          "c": "tip"
+        },
+        "hint": "Rhyming words end with the same sound.",
+        "why": "top and mop both end with -op."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-06-Q1",
+      "objective": "ENGFAL-G1-T2-04-06",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "b",
+          "b": "e",
+          "c": "d",
+          "d": "h"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Bed: b-e-d."
+      },
+      "answer": "bed",
+      "picture": "bed",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-06-Q2",
+      "objective": "ENGFAL-G1-T2-04-06",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "b",
+          "b": "i",
+          "c": "n",
+          "d": "d"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Bin: b-i-n."
+      },
+      "answer": "bin",
+      "picture": "bin",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-06-Q3",
+      "objective": "ENGFAL-G1-T2-04-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with b?",
+        "options": {
+          "a": "ball",
+          "b": "hat",
+          "c": "house"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Ball starts with b."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "ball",
+        "b": "hat",
+        "c": "house"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-07-Q1",
+      "objective": "ENGFAL-G1-T2-04-07",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "c",
+          "b": "a",
+          "c": "t",
+          "d": "o"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Cat: c-a-t."
+      },
+      "answer": "cat",
+      "picture": "cat",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-07-Q2",
+      "objective": "ENGFAL-G1-T2-04-07",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "c",
+          "b": "a",
+          "c": "p",
+          "d": "o"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Cap: c-a-p."
+      },
+      "answer": "cap",
+      "picture": "cap",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-07-Q3",
+      "objective": "ENGFAL-G1-T2-04-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one rhymes with cat?",
+        "options": {
+          "a": "bat",
+          "b": "cap",
+          "c": "cow"
+        },
+        "hint": "Say cat. Then say each word. Which one ends with the same sound?",
+        "why": "Cat and bat rhyme: they end with the same sound."
+      },
+      "answer": "a",
+      "picture": "cat",
+      "pictures": {
+        "a": "bat",
+        "b": "cap",
+        "c": "cow"
+      }
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-08-Q1",
+      "objective": "ENGFAL-G1-T2-04-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with k?",
+        "options": {
+          "a": "kite",
+          "b": "octopus",
+          "c": "ant"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Kite starts with k."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "kite",
+        "b": "octopus",
+        "c": "ant"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-08-Q2",
+      "objective": "ENGFAL-G1-T2-04-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with k?",
+        "options": {
+          "a": "key",
+          "b": "octopus",
+          "c": "egg"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Key starts with k."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "key",
+        "b": "octopus",
+        "c": "egg"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-08-Q3",
+      "objective": "ENGFAL-G1-T2-04-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it start with?",
+        "options": {
+          "a": "k",
+          "b": "o",
+          "c": "c"
+        },
+        "hint": "Say the name of the picture slowly. What is the first sound?",
+        "why": "Kangaroo starts with k."
+      },
+      "answer": "a",
+      "picture": "kangaroo",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-09-Q1",
+      "objective": "ENGFAL-G1-T2-04-09",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "t",
+          "b": "e",
+          "c": "n",
+          "d": "k"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Ten: t-e-n."
+      },
+      "answer": "ten",
+      "picture": "ten",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-09-Q2",
+      "objective": "ENGFAL-G1-T2-04-09",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "p",
+          "b": "e",
+          "c": "n",
+          "d": "a"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Pen: p-e-n."
+      },
+      "answer": "pen",
+      "picture": "pen",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-09-Q3",
+      "objective": "ENGFAL-G1-T2-04-09",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "n",
+          "b": "e",
+          "c": "t",
+          "d": "k"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Net: n-e-t."
+      },
+      "answer": "net",
+      "picture": "net",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-10-Q1",
+      "objective": "ENGFAL-G1-T2-04-10",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with d?",
+        "options": {
+          "a": "dog",
+          "b": "fish",
+          "c": "frog"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Dog starts with d."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "dog",
+        "b": "fish",
+        "c": "frog"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-10-Q2",
+      "objective": "ENGFAL-G1-T2-04-10",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with f?",
+        "options": {
+          "a": "fish",
+          "b": "dog",
+          "c": "duck"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Fish starts with f."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "fish",
+        "b": "dog",
+        "c": "duck"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-10-Q3",
+      "objective": "ENGFAL-G1-T2-04-10",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "t",
+          "b": "i",
+          "c": "n",
+          "d": "f"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Tin: t-i-n."
+      },
+      "answer": "tin",
+      "picture": "tin",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-34-Q1",
+      "objective": "ENGFAL-G1-T3-02-34",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the box.",
+        "options": {
+          "a": "box",
+          "b": "bag",
+          "c": "tin"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a box."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "box",
+        "b": "bag",
+        "c": "tin"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-35-Q1",
+      "objective": "ENGFAL-G1-T3-02-35",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the dress.",
+        "options": {
+          "a": "dress",
+          "b": "shirt",
+          "c": "boot"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a dress."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "dress",
+        "b": "shirt",
+        "c": "boot"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-35-Q2",
+      "objective": "ENGFAL-G1-T3-02-35",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the shirt.",
+        "options": {
+          "a": "shirt",
+          "b": "dress",
+          "c": "socks"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a shirt."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "shirt",
+        "b": "dress",
+        "c": "socks"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-35-Q3",
+      "objective": "ENGFAL-G1-T3-02-35",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the boot.",
+        "options": {
+          "a": "boot",
+          "b": "socks",
+          "c": "hat"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a boot."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "boot",
+        "b": "socks",
+        "c": "hat"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-36-Q1",
+      "objective": "ENGFAL-G1-T3-02-36",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the boy.",
+        "options": {
+          "a": "boy",
+          "b": "girl",
+          "c": "baby"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a boy."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "boy",
+        "b": "girl",
+        "c": "baby"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-36-Q2",
+      "objective": "ENGFAL-G1-T3-02-36",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the girl.",
+        "options": {
+          "a": "girl",
+          "b": "boy",
+          "c": "baby"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a girl."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "girl",
+        "b": "boy",
+        "c": "baby"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-36-Q3",
+      "objective": "ENGFAL-G1-T3-02-36",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the car.",
+        "options": {
+          "a": "car",
+          "b": "bus",
+          "c": "bike"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a car."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "car",
+        "b": "bus",
+        "c": "bike"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-38-Q1",
+      "objective": "ENGFAL-G1-T3-02-38",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the phone.",
+        "options": {
+          "a": "phone",
+          "b": "book",
+          "c": "watch"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a phone."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "phone",
+        "b": "book",
+        "c": "watch"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-39-Q1",
+      "objective": "ENGFAL-G1-T3-02-39",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the bike.",
+        "options": {
+          "a": "bike",
+          "b": "car",
+          "c": "bus"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a bike."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bike",
+        "b": "car",
+        "c": "bus"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-41-Q1",
+      "objective": "ENGFAL-G1-T3-02-41",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The taxi ___ around.",
+        "options": {
+          "a": "drives",
+          "b": "all",
+          "c": "around"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "The taxi drives around."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-41-Q2",
+      "objective": "ENGFAL-G1-T3-02-41",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: around",
+        "options": {
+          "a": "around",
+          "b": "round",
+          "c": "ground"
+        },
+        "hint": "Look at every letter.",
+        "why": "around is the same word: a-r-o-u-n-d."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-42-Q1",
+      "objective": "ENGFAL-G1-T3-02-42",
+      "format": "word_bank",
+      "en": {
+        "prompt": "We go to the shop ___.",
+        "options": {
+          "a": "together",
+          "b": "friend",
+          "c": "sister"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "We go to the shop together."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-42-Q2",
+      "objective": "ENGFAL-G1-T3-02-42",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: sister",
+        "options": {
+          "a": "sister",
+          "b": "sitter",
+          "c": "mister"
+        },
+        "hint": "Look at every letter.",
+        "why": "sister is the same word: s-i-s-t-e-r."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-43-Q1",
+      "objective": "ENGFAL-G1-T3-02-43",
+      "format": "word_bank",
+      "en": {
+        "prompt": "___ help me!",
+        "options": {
+          "a": "Please",
+          "b": "Here",
+          "c": "Dog"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "Please help me!"
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-43-Q2",
+      "objective": "ENGFAL-G1-T3-02-43",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: here",
+        "options": {
+          "a": "here",
+          "b": "her",
+          "c": "hare"
+        },
+        "hint": "Look at every letter.",
+        "why": "here is the same word: h-e-r-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-44-Q1",
+      "objective": "ENGFAL-G1-T3-02-44",
+      "format": "word_bank",
+      "en": {
+        "prompt": "They ___ and pull.",
+        "options": {
+          "a": "work",
+          "b": "they",
+          "c": "beetroot"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "They work and pull."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-44-Q2",
+      "objective": "ENGFAL-G1-T3-02-44",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: pull",
+        "options": {
+          "a": "pull",
+          "b": "pill",
+          "c": "full"
+        },
+        "hint": "Look at every letter.",
+        "why": "pull is the same word: p-u-l-l."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-45-Q1",
+      "objective": "ENGFAL-G1-T3-02-45",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I go ___ and down.",
+        "options": {
+          "a": "up",
+          "b": "in",
+          "c": "boots"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "I go up and down."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-45-Q2",
+      "objective": "ENGFAL-G1-T3-02-45",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: down",
+        "options": {
+          "a": "down",
+          "b": "dawn",
+          "c": "town"
+        },
+        "hint": "Look at every letter.",
+        "why": "down is the same word: d-o-w-n."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-46-Q1",
+      "objective": "ENGFAL-G1-T3-02-46",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I buy ___ shirts.",
+        "options": {
+          "a": "two",
+          "b": "what",
+          "c": "buy"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "I buy two shirts."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-46-Q2",
+      "objective": "ENGFAL-G1-T3-02-46",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: shirts",
+        "options": {
+          "a": "shirts",
+          "b": "shorts",
+          "c": "skirts"
+        },
+        "hint": "Look at every letter.",
+        "why": "shirts is the same word: s-h-i-r-t-s."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-47-Q1",
+      "objective": "ENGFAL-G1-T3-02-47",
+      "format": "word_bank",
+      "en": {
+        "prompt": "This is a fun ___.",
+        "options": {
+          "a": "book",
+          "b": "this",
+          "c": "fun"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "This is a fun book."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-47-Q2",
+      "objective": "ENGFAL-G1-T3-02-47",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: this",
+        "options": {
+          "a": "this",
+          "b": "his",
+          "c": "thin"
+        },
+        "hint": "Look at every letter.",
+        "why": "this is the same word: t-h-i-s."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-48-Q1",
+      "objective": "ENGFAL-G1-T3-02-48",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Mia ___ to read books.",
+        "options": {
+          "a": "wants",
+          "b": "for",
+          "c": "read"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "Mia wants to read books."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-48-Q2",
+      "objective": "ENGFAL-G1-T3-02-48",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: books",
+        "options": {
+          "a": "books",
+          "b": "boots",
+          "c": "looks"
+        },
+        "hint": "Look at every letter.",
+        "why": "books is the same word: b-o-o-k-s."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-49-Q1",
+      "objective": "ENGFAL-G1-T3-02-49",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I ___ my helmet on my bike.",
+        "options": {
+          "a": "wear",
+          "b": "ride",
+          "c": "helmet"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "I wear my helmet on my bike."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-49-Q2",
+      "objective": "ENGFAL-G1-T3-02-49",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: ride",
+        "options": {
+          "a": "ride",
+          "b": "rid",
+          "c": "side"
+        },
+        "hint": "Look at every letter.",
+        "why": "ride is the same word: r-i-d-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-50-Q1",
+      "objective": "ENGFAL-G1-T3-02-50",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I tell my ___ how I feel.",
+        "options": {
+          "a": "mother",
+          "b": "feel",
+          "c": "tell"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "I tell my mother how I feel."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-50-Q2",
+      "objective": "ENGFAL-G1-T3-02-50",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: father",
+        "options": {
+          "a": "father",
+          "b": "farther",
+          "c": "feather"
+        },
+        "hint": "Look at every letter.",
+        "why": "father is the same word: f-a-t-h-e-r."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-01-Q1",
+      "objective": "ENGFAL-G1-T3-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word ends with ck?",
+        "options": {
+          "a": "sock",
+          "b": "sit",
+          "c": "sun"
+        },
+        "hint": "Look for c and k together at the end.",
+        "why": "sock ends with ck."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-01-Q2",
+      "objective": "ENGFAL-G1-T3-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word rhymes with pack?",
+        "options": {
+          "a": "sack",
+          "b": "sick",
+          "c": "pick"
+        },
+        "hint": "Rhyming words end with the same sound.",
+        "why": "pack and sack both end with -ack."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-01-Q3",
+      "objective": "ENGFAL-G1-T3-04-01",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "s",
+          "b": "o",
+          "c": "ck",
+          "d": "s",
+          "e": "k"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Socks: s-o-ck-s."
+      },
+      "answer": "socks",
+      "picture": "socks",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-02-Q1",
+      "objective": "ENGFAL-G1-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with g?",
+        "options": {
+          "a": "goat",
+          "b": "cat",
+          "c": "kite"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Goat starts with g."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "goat",
+        "b": "cat",
+        "c": "kite"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-02-Q2",
+      "objective": "ENGFAL-G1-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with g?",
+        "options": {
+          "a": "girl",
+          "b": "key",
+          "c": "cow"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Girl starts with g."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "girl",
+        "b": "key",
+        "c": "cow"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-02-Q3",
+      "objective": "ENGFAL-G1-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it start with?",
+        "options": {
+          "a": "g",
+          "b": "c",
+          "c": "k"
+        },
+        "hint": "Say the name of the picture slowly. What is the first sound?",
+        "why": "Grapes starts with g."
+      },
+      "answer": "a",
+      "picture": "grapes",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-03-Q1",
+      "objective": "ENGFAL-G1-T3-04-03",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "d",
+          "b": "o",
+          "c": "g",
+          "d": "b"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Dog: d-o-g."
+      },
+      "answer": "dog",
+      "picture": "dog",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-03-Q2",
+      "objective": "ENGFAL-G1-T3-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with d?",
+        "options": {
+          "a": "duck",
+          "b": "bus",
+          "c": "pig"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Duck starts with d."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "duck",
+        "b": "bus",
+        "c": "pig"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-03-Q3",
+      "objective": "ENGFAL-G1-T3-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it start with?",
+        "options": {
+          "a": "d",
+          "b": "b",
+          "c": "g"
+        },
+        "hint": "Say the name of the picture slowly. What is the first sound?",
+        "why": "Drum starts with d."
+      },
+      "answer": "a",
+      "picture": "drum",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-04-Q1",
+      "objective": "ENGFAL-G1-T3-04-04",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "s",
+          "b": "u",
+          "c": "n",
+          "d": "a"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Sun: s-u-n."
+      },
+      "answer": "sun",
+      "picture": "sun",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-04-Q2",
+      "objective": "ENGFAL-G1-T3-04-04",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "b",
+          "b": "u",
+          "c": "s",
+          "d": "o"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Bus: b-u-s."
+      },
+      "answer": "bus",
+      "picture": "bus",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-04-Q3",
+      "objective": "ENGFAL-G1-T3-04-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word rhymes with bun?",
+        "options": {
+          "a": "sun",
+          "b": "bug",
+          "c": "bin"
+        },
+        "hint": "Rhyming words end with the same sound.",
+        "why": "bun and sun both end with -un."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-05-Q1",
+      "objective": "ENGFAL-G1-T3-04-05",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "r",
+          "b": "a",
+          "c": "t",
+          "d": "n"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Rat: r-a-t."
+      },
+      "answer": "rat",
+      "picture": "rat",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-05-Q2",
+      "objective": "ENGFAL-G1-T3-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with r?",
+        "options": {
+          "a": "rabbit",
+          "b": "net",
+          "c": "nose"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Rabbit starts with r."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "rabbit",
+        "b": "net",
+        "c": "nose"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-05-Q3",
+      "objective": "ENGFAL-G1-T3-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it start with?",
+        "options": {
+          "a": "r",
+          "b": "n",
+          "c": "w"
+        },
+        "hint": "Say the name of the picture slowly. What is the first sound?",
+        "why": "Ring starts with r."
+      },
+      "answer": "a",
+      "picture": "ring",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-06-Q1",
+      "objective": "ENGFAL-G1-T3-04-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with f?",
+        "options": {
+          "a": "fish",
+          "b": "rat",
+          "c": "ring"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Fish starts with f."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "fish",
+        "b": "rat",
+        "c": "ring"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-06-Q2",
+      "objective": "ENGFAL-G1-T3-04-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with f?",
+        "options": {
+          "a": "frog",
+          "b": "rabbit",
+          "c": "rose"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Frog starts with f."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "frog",
+        "b": "rabbit",
+        "c": "rose"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-06-Q3",
+      "objective": "ENGFAL-G1-T3-04-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it start with?",
+        "options": {
+          "a": "f",
+          "b": "r",
+          "c": "v"
+        },
+        "hint": "Say the name of the picture slowly. What is the first sound?",
+        "why": "Fire starts with f."
+      },
+      "answer": "a",
+      "picture": "fire",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-07-Q1",
+      "objective": "ENGFAL-G1-T3-04-07",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "l",
+          "b": "e",
+          "c": "g",
+          "d": "f"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Leg: l-e-g."
+      },
+      "answer": "leg",
+      "picture": "leg",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-07-Q2",
+      "objective": "ENGFAL-G1-T3-04-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with l?",
+        "options": {
+          "a": "lion",
+          "b": "fish",
+          "c": "fox"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Lion starts with l."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "lion",
+        "b": "fish",
+        "c": "fox"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-07-Q3",
+      "objective": "ENGFAL-G1-T3-04-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it start with?",
+        "options": {
+          "a": "l",
+          "b": "f",
+          "c": "r"
+        },
+        "hint": "Say the name of the picture slowly. What is the first sound?",
+        "why": "Lemon starts with l."
+      },
+      "answer": "a",
+      "picture": "lemon",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-08-Q1",
+      "objective": "ENGFAL-G1-T3-04-08",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One dog, two ___.",
+        "options": {
+          "a": "dogs",
+          "b": "doges",
+          "c": "dog"
+        },
+        "hint": "More than one: add s, or es after x, sh, ch or s.",
+        "why": "One dog, two dogs."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-08-Q2",
+      "objective": "ENGFAL-G1-T3-04-08",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One cat, two ___.",
+        "options": {
+          "a": "cats",
+          "b": "cates",
+          "c": "cat"
+        },
+        "hint": "More than one: add s, or es after x, sh, ch or s.",
+        "why": "One cat, two cats."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-08-Q3",
+      "objective": "ENGFAL-G1-T3-04-08",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One book, two ___.",
+        "options": {
+          "a": "books",
+          "b": "bookes",
+          "c": "book"
+        },
+        "hint": "More than one: add s, or es after x, sh, ch or s.",
+        "why": "One book, two books."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-09-Q1",
+      "objective": "ENGFAL-G1-T3-04-09",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One box, two ___.",
+        "options": {
+          "a": "boxes",
+          "b": "boxs",
+          "c": "box"
+        },
+        "hint": "More than one: add s, or es after x, sh, ch or s.",
+        "why": "One box, two boxes."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-09-Q2",
+      "objective": "ENGFAL-G1-T3-04-09",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One dress, two ___.",
+        "options": {
+          "a": "dresses",
+          "b": "dresss",
+          "c": "dress"
+        },
+        "hint": "More than one: add s, or es after x, sh, ch or s.",
+        "why": "One dress, two dresses."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-09-Q3",
+      "objective": "ENGFAL-G1-T3-04-09",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One watch, two ___.",
+        "options": {
+          "a": "watches",
+          "b": "watchs",
+          "c": "watch"
+        },
+        "hint": "More than one: add s, or es after x, sh, ch or s.",
+        "why": "One watch, two watches."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-10-Q1",
+      "objective": "ENGFAL-G1-T3-04-10",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "b",
+          "b": "a",
+          "c": "ll",
+          "d": "l"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Ball: b-a-ll."
+      },
+      "answer": "ball",
+      "picture": "ball",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-10-Q2",
+      "objective": "ENGFAL-G1-T3-04-10",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "b",
+          "b": "e",
+          "c": "ll",
+          "d": "l"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Bell: b-e-ll."
+      },
+      "answer": "bell",
+      "picture": "bell",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-04-10-Q3",
+      "objective": "ENGFAL-G1-T3-04-10",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word rhymes with hill?",
+        "options": {
+          "a": "pill",
+          "b": "hall",
+          "c": "help"
+        },
+        "hint": "Rhyming words end with the same sound.",
+        "why": "hill and pill both end with -ill."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-29-Q1",
+      "objective": "ENGFAL-G1-T4-02-29",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the mango.",
+        "options": {
+          "a": "mango",
+          "b": "banana",
+          "c": "apple"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a mango."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "mango",
+        "b": "banana",
+        "c": "apple"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-29-Q2",
+      "objective": "ENGFAL-G1-T4-02-29",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the tree.",
+        "options": {
+          "a": "tree",
+          "b": "leaf",
+          "c": "flower"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a tree."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "tree",
+        "b": "leaf",
+        "c": "flower"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-33-Q1",
+      "objective": "ENGFAL-G1-T4-02-33",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the grandmother.",
+        "options": {
+          "a": "grandmother",
+          "b": "girl",
+          "c": "baby"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a grandmother."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "grandmother",
+        "b": "girl",
+        "c": "baby"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-33-Q2",
+      "objective": "ENGFAL-G1-T4-02-33",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the ring.",
+        "options": {
+          "a": "ring",
+          "b": "watch",
+          "c": "crown"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a ring."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "ring",
+        "b": "watch",
+        "c": "crown"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-35-Q1",
+      "objective": "ENGFAL-G1-T4-02-35",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the rainbow.",
+        "options": {
+          "a": "rainbow",
+          "b": "rain",
+          "c": "sun"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a rainbow."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "rainbow",
+        "b": "rain",
+        "c": "sun"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-35-Q2",
+      "objective": "ENGFAL-G1-T4-02-35",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the rain.",
+        "options": {
+          "a": "rain",
+          "b": "snow",
+          "c": "cloud"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a rain."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "rain",
+        "b": "snow",
+        "c": "cloud"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-35-Q3",
+      "objective": "ENGFAL-G1-T4-02-35",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the sun.",
+        "options": {
+          "a": "sun",
+          "b": "cloud",
+          "c": "moon"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a sun."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "sun",
+        "b": "cloud",
+        "c": "moon"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-37-Q1",
+      "objective": "ENGFAL-G1-T4-02-37",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I ___ find my bag.",
+        "options": {
+          "a": "can't",
+          "b": "but",
+          "c": "it"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "I can't find my bag."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-37-Q2",
+      "objective": "ENGFAL-G1-T4-02-37",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: find",
+        "options": {
+          "a": "find",
+          "b": "fine",
+          "c": "kind"
+        },
+        "hint": "Look at every letter.",
+        "why": "find is the same word: f-i-n-d."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-38-Q1",
+      "objective": "ENGFAL-G1-T4-02-38",
+      "format": "word_bank",
+      "en": {
+        "prompt": "That tree is ___!",
+        "options": {
+          "a": "mine",
+          "b": "no",
+          "c": "that"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "That tree is mine!"
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-38-Q2",
+      "objective": "ENGFAL-G1-T4-02-38",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: that",
+        "options": {
+          "a": "that",
+          "b": "than",
+          "c": "hat"
+        },
+        "hint": "Look at every letter.",
+        "why": "that is the same word: t-h-a-t."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-39-Q1",
+      "objective": "ENGFAL-G1-T4-02-39",
+      "format": "word_bank",
+      "en": {
+        "prompt": "It grows every ___.",
+        "options": {
+          "a": "day",
+          "b": "very",
+          "c": "grow"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "It grows every day."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-39-Q2",
+      "objective": "ENGFAL-G1-T4-02-39",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: every",
+        "options": {
+          "a": "every",
+          "b": "very",
+          "c": "ever"
+        },
+        "hint": "Look at every letter.",
+        "why": "every is the same word: e-v-e-r-y."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-40-Q1",
+      "objective": "ENGFAL-G1-T4-02-40",
+      "format": "word_bank",
+      "en": {
+        "prompt": "It does not fit. It is too ___.",
+        "options": {
+          "a": "small",
+          "b": "not",
+          "c": "does"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "It does not fit. It is too small."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-40-Q2",
+      "objective": "ENGFAL-G1-T4-02-40",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: does",
+        "options": {
+          "a": "does",
+          "b": "dose",
+          "c": "goes"
+        },
+        "hint": "Look at every letter.",
+        "why": "does is the same word: d-o-e-s."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-41-Q1",
+      "objective": "ENGFAL-G1-T4-02-41",
+      "format": "word_bank",
+      "en": {
+        "prompt": "My family is ___.",
+        "options": {
+          "a": "special",
+          "b": "your",
+          "c": "about"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "My family is special."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-41-Q2",
+      "objective": "ENGFAL-G1-T4-02-41",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: your",
+        "options": {
+          "a": "your",
+          "b": "you",
+          "c": "four"
+        },
+        "hint": "Look at every letter.",
+        "why": "your is the same word: y-o-u-r."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-42-Q1",
+      "objective": "ENGFAL-G1-T4-02-42",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Her mother ___ on Friday.",
+        "options": {
+          "a": "bakes",
+          "b": "her",
+          "c": "Friday"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "Her mother bakes on Friday."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-42-Q2",
+      "objective": "ENGFAL-G1-T4-02-42",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: Friday",
+        "options": {
+          "a": "Friday",
+          "b": "Fridge",
+          "c": "Fried"
+        },
+        "hint": "Look at every letter.",
+        "why": "Friday is the same word: F-r-i-d-a-y."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-43-Q1",
+      "objective": "ENGFAL-G1-T4-02-43",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Cows give us ___.",
+        "options": {
+          "a": "milk",
+          "b": "sick",
+          "c": "get"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "Cows give us milk."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-43-Q2",
+      "objective": "ENGFAL-G1-T4-02-43",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: sick",
+        "options": {
+          "a": "sick",
+          "b": "sock",
+          "c": "stick"
+        },
+        "hint": "Look at every letter.",
+        "why": "sick is the same word: s-i-c-k."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-44-Q1",
+      "objective": "ENGFAL-G1-T4-02-44",
+      "format": "word_bank",
+      "en": {
+        "prompt": "She ___ to learn.",
+        "options": {
+          "a": "loves",
+          "b": "just",
+          "c": "learn"
+        },
+        "hint": "Read the sentence. Which word fits?",
+        "why": "She loves to learn."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-44-Q2",
+      "objective": "ENGFAL-G1-T4-02-44",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: learn",
+        "options": {
+          "a": "learn",
+          "b": "lean",
+          "c": "earn"
+        },
+        "hint": "Look at every letter.",
+        "why": "learn is the same word: l-e-a-r-n."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-01-Q1",
+      "objective": "ENGFAL-G1-T4-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does Thandi want to do?",
+        "options": {
+          "a": "paint",
+          "b": "sing",
+          "c": "swim"
+        },
+        "hint": "Read the first sentence.",
+        "why": "Thandi wants to paint."
+      },
+      "answer": "a",
+      "passage": "paint"
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-01-Q2",
+      "objective": "ENGFAL-G1-T4-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where is the brush?",
+        "options": {
+          "a": "in her bag",
+          "b": "under the bed",
+          "c": "in the kitchen"
+        },
+        "hint": "Read the last two sentences.",
+        "why": "She looks in her bag. There it is!"
+      },
+      "answer": "a",
+      "passage": "paint"
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-02-Q1",
+      "objective": "ENGFAL-G1-T4-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Was Gogo fair?",
+        "options": {
+          "a": "Yes, each got half.",
+          "b": "No, one got all.",
+          "c": "No, she ate it."
+        },
+        "hint": "What did Gogo do with the mango?",
+        "why": "Gogo cut it in half, so it was fair."
+      },
+      "answer": "a",
+      "passage": "mango"
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-02-Q2",
+      "objective": "ENGFAL-G1-T4-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How many boys are there?",
+        "options": {
+          "a": "two",
+          "b": "one",
+          "c": "three"
+        },
+        "hint": "Read the first sentence.",
+        "why": "Two boys sit under a mango tree."
+      },
+      "answer": "a",
+      "passage": "mango"
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-03-Q1",
+      "objective": "ENGFAL-G1-T4-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What season is it?",
+        "options": {
+          "a": "winter",
+          "b": "summer",
+          "c": "spring"
+        },
+        "hint": "Read the first sentence.",
+        "why": "It is winter."
+      },
+      "answer": "a",
+      "passage": "jersey"
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-03-Q2",
+      "objective": "ENGFAL-G1-T4-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why is the jersey small?",
+        "options": {
+          "a": "Tom has grown.",
+          "b": "Tom is cold.",
+          "c": "The jersey is new."
+        },
+        "hint": "Read the last sentence.",
+        "why": "Tom has grown so much!"
+      },
+      "answer": "a",
+      "passage": "jersey"
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-04-Q1",
+      "objective": "ENGFAL-G1-T4-03-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What do they bake?",
+        "options": {
+          "a": "biscuits",
+          "b": "bread",
+          "c": "cake"
+        },
+        "hint": "Read the first sentence.",
+        "why": "They bake biscuits."
+      },
+      "answer": "a",
+      "passage": "biscuits"
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-04-Q2",
+      "objective": "ENGFAL-G1-T4-03-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who gets some biscuits?",
+        "options": {
+          "a": "the neighbours",
+          "b": "the teacher",
+          "c": "the dog"
+        },
+        "hint": "Read the last sentence.",
+        "why": "They share the biscuits with the neighbours."
+      },
+      "answer": "a",
+      "passage": "biscuits"
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-05-Q1",
+      "objective": "ENGFAL-G1-T4-03-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where is the rainbow?",
+        "options": {
+          "a": "in the sky",
+          "b": "in the tree",
+          "c": "in the house"
+        },
+        "hint": "Read the story.",
+        "why": "A rainbow is in the sky."
+      },
+      "answer": "a",
+      "passage": "rainbow"
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-05-Q2",
+      "objective": "ENGFAL-G1-T4-03-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What comes out?",
+        "options": {
+          "a": "the sun",
+          "b": "the moon",
+          "c": "a dog"
+        },
+        "hint": "Read the second sentence.",
+        "why": "The sun comes out."
+      },
+      "answer": "a",
+      "passage": "rainbow"
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-06-Q1",
+      "objective": "ENGFAL-G1-T4-03-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who helps Thandi?",
+        "options": {
+          "a": "Nobody, she finds it.",
+          "b": "Her mother",
+          "c": "Her teacher"
+        },
+        "hint": "Read the story again.",
+        "why": "Thandi looks and finds the brush herself."
+      },
+      "answer": "a",
+      "passage": "paint"
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-07-Q1",
+      "objective": "ENGFAL-G1-T4-03-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Do the boys share?",
+        "options": {
+          "a": "Yes, they each get half.",
+          "b": "No, they fight.",
+          "c": "No, Gogo eats it."
+        },
+        "hint": "What happens at the end?",
+        "why": "Gogo cuts the mango in half and they are both happy."
+      },
+      "answer": "a",
+      "passage": "mango"
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-08-Q1",
+      "objective": "ENGFAL-G1-T4-03-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How does Tom feel?",
+        "options": {
+          "a": "surprised",
+          "b": "sleepy",
+          "c": "hungry"
+        },
+        "hint": "Oh no! It is too small.",
+        "why": "Tom did not know he had grown so much."
+      },
+      "answer": "a",
+      "passage": "jersey"
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-09-Q1",
+      "objective": "ENGFAL-G1-T4-03-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the kitchen like?",
+        "options": {
+          "a": "It smells sweet.",
+          "b": "It is cold.",
+          "c": "It is dark."
+        },
+        "hint": "Read the third sentence.",
+        "why": "The kitchen smells sweet."
+      },
+      "answer": "a",
+      "passage": "biscuits"
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-01-Q1",
+      "objective": "ENGFAL-G1-T4-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with j?",
+        "options": {
+          "a": "jeans",
+          "b": "goat",
+          "c": "girl"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Jeans starts with j."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "jeans",
+        "b": "goat",
+        "c": "girl"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-01-Q2",
+      "objective": "ENGFAL-G1-T4-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it start with?",
+        "options": {
+          "a": "j",
+          "b": "g",
+          "c": "y"
+        },
+        "hint": "Say the name of the picture slowly. What is the first sound?",
+        "why": "Juice starts with j."
+      },
+      "answer": "a",
+      "picture": "juice",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-02-Q1",
+      "objective": "ENGFAL-G1-T4-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with v?",
+        "options": {
+          "a": "violin",
+          "b": "web",
+          "c": "fish"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Violin starts with v."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "violin",
+        "b": "web",
+        "c": "fish"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-02-Q2",
+      "objective": "ENGFAL-G1-T4-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it start with?",
+        "options": {
+          "a": "v",
+          "b": "f",
+          "c": "w"
+        },
+        "hint": "Say the name of the picture slowly. What is the first sound?",
+        "why": "Volcano starts with v."
+      },
+      "answer": "a",
+      "picture": "volcano",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-03-Q1",
+      "objective": "ENGFAL-G1-T4-04-03",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "w",
+          "b": "e",
+          "c": "b",
+          "d": "v"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Web: w-e-b."
+      },
+      "answer": "web",
+      "picture": "web",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-03-Q2",
+      "objective": "ENGFAL-G1-T4-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with w?",
+        "options": {
+          "a": "watch",
+          "b": "violin",
+          "c": "yo-yo"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Watch starts with w."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "watch",
+        "b": "violin",
+        "c": "yo-yo"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-04-Q1",
+      "objective": "ENGFAL-G1-T4-04-04",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "f",
+          "b": "o",
+          "c": "x",
+          "d": "s"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Fox: f-o-x."
+      },
+      "answer": "fox",
+      "picture": "fox",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-04-Q2",
+      "objective": "ENGFAL-G1-T4-04-04",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "b",
+          "b": "o",
+          "c": "x",
+          "d": "s"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Box: b-o-x."
+      },
+      "answer": "box",
+      "picture": "box",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-04-Q3",
+      "objective": "ENGFAL-G1-T4-04-04",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "s",
+          "b": "i",
+          "c": "x",
+          "d": "k"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Six: s-i-x."
+      },
+      "answer": "six",
+      "picture": "six",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-05-Q1",
+      "objective": "ENGFAL-G1-T4-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with y?",
+        "options": {
+          "a": "yo-yo",
+          "b": "web",
+          "c": "jeans"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Yo-yo starts with y."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "yo-yo",
+        "b": "web",
+        "c": "jeans"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-05-Q2",
+      "objective": "ENGFAL-G1-T4-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word starts with y?",
+        "options": {
+          "a": "yes",
+          "b": "jet",
+          "c": "wet"
+        },
+        "hint": "Look at the first letter.",
+        "why": "yes starts with y."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-06-Q1",
+      "objective": "ENGFAL-G1-T4-04-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word rhymes with my?",
+        "options": {
+          "a": "sky",
+          "b": "sea",
+          "c": "say"
+        },
+        "hint": "Rhyming words end with the same sound.",
+        "why": "my and sky both end with the y sound, like eye."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-06-Q2",
+      "objective": "ENGFAL-G1-T4-04-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word ends like fly?",
+        "options": {
+          "a": "cry",
+          "b": "cat",
+          "c": "fun"
+        },
+        "hint": "Rhyming words end with the same sound.",
+        "why": "fly and cry both end with -y."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-07-Q1",
+      "objective": "ENGFAL-G1-T4-04-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One fox, two ___.",
+        "options": {
+          "a": "foxes",
+          "b": "foxs",
+          "c": "fox"
+        },
+        "hint": "More than one: add s, or es after x, sh, ch or s.",
+        "why": "One fox, two foxes."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-07-Q2",
+      "objective": "ENGFAL-G1-T4-04-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One pen, two ___.",
+        "options": {
+          "a": "pens",
+          "b": "penes",
+          "c": "pen"
+        },
+        "hint": "More than one: add s, or es after x, sh, ch or s.",
+        "why": "One pen, two pens."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-08-Q1",
+      "objective": "ENGFAL-G1-T4-04-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with b?",
+        "options": {
+          "a": "bus",
+          "b": "dog",
+          "c": "pig"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Bus starts with b."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bus",
+        "b": "dog",
+        "c": "pig"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-08-Q2",
+      "objective": "ENGFAL-G1-T4-04-08",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One bus, two ___.",
+        "options": {
+          "a": "buses",
+          "b": "buss",
+          "c": "bus"
+        },
+        "hint": "More than one: add s, or es after x, sh, ch or s.",
+        "why": "One bus, two buses."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-09-Q1",
+      "objective": "ENGFAL-G1-T4-04-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one rhymes with cake?",
+        "options": {
+          "a": "snake",
+          "b": "cat",
+          "c": "car"
+        },
+        "hint": "Say cake. Then say each word. Which one ends with the same sound?",
+        "why": "Cake and snake rhyme: they end with the same sound."
+      },
+      "answer": "a",
+      "picture": "cake",
+      "pictures": {
+        "a": "snake",
+        "b": "cat",
+        "c": "car"
+      }
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-09-Q2",
+      "objective": "ENGFAL-G1-T4-04-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one rhymes with moon?",
+        "options": {
+          "a": "spoon",
+          "b": "mouse",
+          "c": "milk"
+        },
+        "hint": "Say moon. Then say each word. Which one ends with the same sound?",
+        "why": "Moon and spoon rhyme: they end with the same sound."
+      },
+      "answer": "a",
+      "picture": "moon",
+      "pictures": {
+        "a": "spoon",
+        "b": "mouse",
+        "c": "milk"
+      }
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-10-Q1",
+      "objective": "ENGFAL-G1-T4-04-10",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "p",
+          "b": "i",
+          "c": "g",
+          "d": "b"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Pig: p-i-g."
+      },
+      "answer": "pig",
+      "picture": "pig",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-10-Q2",
+      "objective": "ENGFAL-G1-T4-04-10",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "h",
+          "b": "a",
+          "c": "t",
+          "d": "e"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Hat: h-a-t."
+      },
+      "answer": "hat",
+      "picture": "hat",
+      "showWords": false
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "ENGFAL-G1-T1-01-01",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-01-02",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-01-03",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-01-04",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-01-05",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-01-06",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-01-07",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-01-08",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-01-09",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-01-10",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-01",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-02",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-03",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-04",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-05",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-06",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-07",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-08",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-09",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-10",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-11",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-12",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-13",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-14",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-15",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-16",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-17",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-18",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-19",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-20",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-22",
+      "why": "Theme words taught aloud in class; the words this week have no clear picture."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-02-26",
+      "why": "Theme words taught aloud in class; the words this week have no clear picture."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-03-03",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-03-04",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-03-05",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-03-06",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-03-07",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-03-08",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-04-01",
+      "why": "Listening games with sounds made in class (attention getters, claps, environmental sounds)."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-04-02",
+      "why": "Listening games with sounds made in class (attention getters, claps, environmental sounds)."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-04-03",
+      "why": "Listening games with sounds made in class (attention getters, claps, environmental sounds)."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-04-04",
+      "why": "Listening games with sounds made in class (attention getters, claps, environmental sounds)."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-04-05",
+      "why": "Listening games with sounds made in class (attention getters, claps, environmental sounds)."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-05-01",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-05-02",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-05-03",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-05-04",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-05-05",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-05-06",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-05-07",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-05-08",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-05-09",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T1-05-10",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-01-01",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-01-02",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-01-03",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-01-04",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-01-05",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-01-06",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-01-07",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-01-08",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-01-09",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-01-10",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-01",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-02",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-03",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-04",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-05",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-06",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-07",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-08",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-09",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-10",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-11",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-12",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-13",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-14",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-15",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-16",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-17",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-18",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-19",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-20",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-21",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-22",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-23",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-24",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-25",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-26",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-27",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-28",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-29",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-30",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-31",
+      "why": "Theme words taught aloud in class; the words this week have no clear picture."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-32",
+      "why": "Theme words taught aloud in class; the words this week have no clear picture."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-02-37",
+      "why": "Theme words taught aloud in class; the words this week have no clear picture."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-03-01",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-03-02",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-03-03",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-03-04",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-03-05",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-03-06",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-03-07",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-03-08",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-03-09",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-03-10",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-05-01",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-05-02",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-05-03",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-05-04",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-05-05",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-05-06",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-05-07",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-05-08",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-05-09",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T2-05-10",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-01-01",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-01-02",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-01-03",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-01-04",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-01-05",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-01-06",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-01-07",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-01-08",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-01-09",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-01-10",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-01",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-02",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-03",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-04",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-05",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-06",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-07",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-08",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-09",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-10",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-11",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-12",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-13",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-14",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-15",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-16",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-17",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-18",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-19",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-20",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-21",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-22",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-23",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-24",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-25",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-26",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-27",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-28",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-29",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-30",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-31",
+      "why": "Theme words taught aloud in class; the words this week have no clear picture."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-32",
+      "why": "Theme words taught aloud in class; the words this week have no clear picture."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-33",
+      "why": "Theme words taught aloud in class; the words this week have no clear picture."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-37",
+      "why": "Theme words taught aloud in class; the words this week have no clear picture."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-02-40",
+      "why": "Theme words taught aloud in class; the words this week have no clear picture."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-03-01",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-03-02",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-03-03",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-03-04",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-03-05",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-03-06",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-03-07",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-03-08",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-03-09",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-03-10",
+      "why": "Shared reading of the teacher's own book with the whole class (drawing, recounting, acting out)."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-05-01",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-05-02",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-05-03",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-05-04",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-05-05",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-05-06",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-05-07",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-05-08",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-05-09",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T3-05-10",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-01-01",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-01-02",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-01-03",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-01-04",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-01-05",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-01-06",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-01-07",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-01-08",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-01-09",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-01-10",
+      "why": "The week's theme: a heading for the teacher, not a skill on its own."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-01",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-02",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-03",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-04",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-05",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-06",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-07",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-08",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-09",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-10",
+      "why": "Greetings and routines, done aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-11",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-12",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-13",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-14",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-15",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-16",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-17",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-18",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-19",
+      "why": "A song or rhyme with actions, sung in class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-20",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-21",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-22",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-23",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-24",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-25",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-26",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-27",
+      "why": "The question of the day, answered aloud in class."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-28",
+      "why": "Theme words taught aloud in class; the words this week have no clear picture."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-30",
+      "why": "Theme words taught aloud in class; the words this week have no clear picture."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-31",
+      "why": "Theme words taught aloud in class; the words this week have no clear picture."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-32",
+      "why": "Theme words taught aloud in class; the words this week have no clear picture."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-34",
+      "why": "Theme words taught aloud in class; the words this week have no clear picture."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-36",
+      "why": "Theme words taught aloud in class; the words this week have no clear picture."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-02-45",
+      "why": "Sight words revised in class (no new list this week)."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-05-01",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-05-02",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-05-03",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-05-04",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-05-05",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-05-06",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-05-07",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-05-08",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-05-09",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    },
+    {
+      "objective": "ENGFAL-G1-T4-05-10",
+      "why": "Drawing and writing with a writing frame, on paper with the teacher."
+    }
+  ]
+}
