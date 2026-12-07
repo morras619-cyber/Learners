@@ -454,16 +454,17 @@ describe("every question file in data/questions", () => {
   }
 });
 
-describe("Life Skills and Life Orientation never ask about the child's own life (Stage 38)", () => {
+describe("Life Skills and Life Orientation never ask about the child's own life (Stages 38-39)", () => {
   // Questions are about ideas and made-up people, never the child's own feelings, body,
   // family or home. A teacher or parent talks about those, not a tap question.
   const ASKS_ABOUT_CHILD = {
     en: /\b(do|did|have|are|were) you\b|\bhow (do|did) you feel\b|\byour (family|home|house|parents?|mother|father|mom|mum|dad|body|feelings?)\b/i,
     af: /\b(voel jy|het jy|is jy|was jy)\b|\bjou (gesin|familie|huis|ouers?|ma|pa|liggaam|gevoelens?)\b/i,
   };
-  const files = questionFiles().filter((p) => /\/(ls|lo)\/grade[4-7]\.json$/.test(p));
+  const files = questionFiles().filter((p) => /\/(ls|lo)\/grade[1-7]\.json$/.test(p));
 
-  it("finds the Grade 4-7 Life Skills and Grade 7 LO files", () => expect(files).toHaveLength(4));
+  it("finds the Grade 1-6 Life Skills and Grade 7 LO files (Stage 39: Grades 1-3)", () =>
+    expect(files).toHaveLength(5));
 
   it.each(files)("%s", (path) => {
     const f = readQuestionFile(path);
