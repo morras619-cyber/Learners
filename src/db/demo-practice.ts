@@ -5,10 +5,13 @@
  *
  * Lindi's story: good at multiplication, still finding division hard (2 sessions, so the
  * cautious rule flags it), one session of addition, and one session she stopped early.
+ * Stage 34: yesterday she passed a mastery challenge on multiplication (7 of 8), so the star
+ * shows on her topic page and her parent's progress list.
  */
 import type { Db } from "@/db/client";
 import { seededRng } from "@/practice/numbers";
 import { scriptedAnswer, startPractice, submitAnswer } from "@/practice/session";
+import { startMastery } from "@/practice/activities";
 
 const HOUR = 3600_000;
 const DAY = 24 * HOUR;
@@ -63,6 +66,30 @@ export async function seedDemoPractice(
       await submitAnswer(db, lindi.id, { sessionId: id, index: i, answer, timeTakenMs }, at);
     }
     created++;
+  }
+  const multiplication = await db.topic.findUnique({
+    where: { curriculumVersionId_code: { curriculumVersionId: version.id, code: "G4-T1-05" } },
+  });
+  if (multiplication) {
+    let at = new Date(Math.floor((now.getTime() - DAY) / DAY) * DAY + 14 * HOUR);
+    const id = await startMastery(db, lindi, multiplication.id, {
+      allowDraftContent: true,
+      rng,
+      now: at,
+    });
+    if (id) {
+      const n = (
+        (await db.practiceSession.findUniqueOrThrow({ where: { id } })).plan as {
+          items: unknown[];
+        }
+      ).items.length;
+      for (let i = 0; i < n; i++) {
+        const answer = await scriptedAnswer(db, id, i, i !== 3);
+        at = new Date(at.getTime() + 20_000);
+        await submitAnswer(db, lindi.id, { sessionId: id, index: i, answer }, at);
+      }
+      created++;
+    }
   }
   return { created };
 }

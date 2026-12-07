@@ -197,5 +197,9 @@ describe("demo practice history", () => {
     const p = await childProgress(db, parent.id, lindi.id);
     expect(p.suggestions.length).toBeGreaterThan(0);
     expect(p.recent.length).toBeGreaterThan(5);
+    // Stage 34: a passed mastery challenge on multiplication shows the star.
+    expect(p.recent.some((r) => r.activity === "mastery")).toBe(true);
+    const topics = p.subjects.flatMap((s) => s.terms.flatMap((t) => t.topics));
+    expect(topics.some((t) => t.masteryStar)).toBe(true);
   });
 });

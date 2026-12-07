@@ -672,5 +672,16 @@ that is already in the database.
     drafts) - **done**.
     33f, Afrikaans Eerste Addisionele Taal Grade 7, Terms 1-4 (173 questions, 18 passages;
     drafts) - **done**.
+34. Different activity types ([plan](docs/specs/stage-34-activity-types.md), part of the
+    [learning-experience plan](docs/specs/learning-experience-plan.md)).
+    34a, the rules: quick challenge (5 questions from practised topics, 5 XP), memory
+    challenge (things practised a week or more ago, no hints), mastery challenge (8 questions
+    at the ATP's own numbers, no hints, once a day, a star at 7 of 8), puzzles; a mission's
+    Remember step a week later is a memory challenge; database and family tests - **done**.
+    34b, the screens for children and parents, English and Afrikaans - **done**.
+    34c, Maths puzzles made by code: number chain, code breaker, number square, balance (24
+    links to existing objectives; drafts) - **done**.
+    34d, browser and accessibility tests, the demo child's star, screenshots
+    (`docs/screenshots/stage34-*.png`) - **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

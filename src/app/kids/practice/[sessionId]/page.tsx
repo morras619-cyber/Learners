@@ -85,7 +85,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
         closeLabel={t.close}
       />
       {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
-      {activity !== "round" && (
+      {activity !== "round" && view.current && (
         <p
           data-testid="activity"
           className="rounded-full bg-[#efedfd] px-4 py-1 text-lg font-extrabold text-[#2d2670] ring-1 ring-[#8b80e8]/40"

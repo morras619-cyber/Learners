@@ -1,6 +1,9 @@
 # Stage 34: Different activity types (plan for the founder's approval)
 
-**Status: plan, waiting for the founder's approval (7 December 2026). Nothing is built yet.**
+**Status: built (Stage 34a-34d, December 2026), waiting for the founder's review. The founder
+approved the plan with the recommendations of section 6 on 7 December 2026: quick challenge
+5 XP, the mastery star now, pass mark 7 of 8, puzzles in Maths only. Changes made while
+building are in section 7.**
 
 Stage 34 is a game stage in the learning-experience plan
 ([learning-experience-plan.md](learning-experience-plan.md)). Today a child has one way to
@@ -135,3 +138,63 @@ choice.
 3. **Mastery challenge pass mark:** 7 of 8 (recommended). This is a starting number, for a
    teacher to review, like the other learning rules.
 4. **Puzzles:** Maths only for now (recommended), or a few language puzzles as well.
+
+## 7. As built
+
+**Changes from the plan (small, for the founder to know):**
+
+1. **Memory challenge hints.** Each question is answered once, so "the hint comes after the
+   first try" cannot work. Built: memory and mastery challenges have **no Hint and no "Show me
+   how" before answering**, and say so ("No hints in this challenge. Try your best!"). After
+   each answer the explanation is shown as usual.
+2. **Quick challenge, Maths.** Maths questions are made by code and typed on the app's own
+   number buttons (no phone keyboard), so they are allowed. Only the spelling keyboard and
+   reading passages are left out.
+3. **Code breaker** uses shapes (★, ▲, ●, ■) instead of letters, and asks for a number, so
+   the app can mark it for certain. For example: ★ + ★ = 14, ★ + ▲ = 20, what is ▲?
+4. **Number square** is Grades 4-6 and **balance** Grades 5-7 (see the links below). Grade 7
+   has no number sentence objective in its ATP lines, so its puzzles use "determine input
+   values" (G7-T2-05-01).
+5. **A memory challenge or quick challenge changes what is "a week ago".** Their answers count
+   as practice today, like all practice. So after one, the memory challenge may not be offered
+   again in that subject until a week has passed. This is the intended spacing.
+6. **The mastery challenge** covers every practised objective when there are 8 or fewer; with
+   more, 8 are chosen evenly. Questions made by code never run out; a topic with only
+   hand-written questions needs at least 5 of them.
+
+**Where the activities appear:**
+
+- **Home screen:** a Quick challenge card. It opens a list of subjects where one is possible,
+  or explains how to get one.
+- **Subject page:** "More ways to practise": quick and memory challenges, when offered. Stars
+  are shown next to topics passed.
+- **Topic page:** Mastery challenge and Puzzles, when offered. The star "Mastery challenge
+  done" is shown, or "You did the mastery challenge today. Try again tomorrow!"
+- **Missions:** a Remember step on a topic last practised 7 or more days ago is a memory
+  challenge (5 questions, no hints), named "Memory challenge" on the end-of-adventure screen.
+  Quick and mastery challenges and puzzles never tick a mission step, and the study plan
+  counts only ordinary rounds.
+- **Parents:** recent activity says, for example, "Mastery challenge: NUMBER SENTENCES, 7 of 8
+  right" or "Quick challenge: Mathematics". The progress list shows "★ Mastery challenge done".
+- **Demo:** the demo child Lindi passed a mastery challenge on multiplication yesterday.
+
+**Puzzle links (for a teacher to check).** These link only to existing ATP objectives. The
+numbers stay within each objective's range, as for its other questions. Where the objective
+gives no range, this is marked "NOT FROM ATP" in the data file.
+
+| Puzzle        | Objectives                                                                                                                                                 |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Number chain  | G1-T1-14-02, G1-T4-12-04, G2-T1-13-02, G2-T2-12-02, G2-T3-11-02, G2-T4-12-02, G3-T2-01-02, G3-T4-01-03, G4-T2-04-01, G5-T2-05-01, G6-T2-03-01, G7-T2-04-01 |
+| Code breaker  | G3-T1-08-01, G3-T2-08-01, G4-T1-02-02, G5-T1-02-02, G6-T2-02-02, G7-T2-05-01                                                                               |
+| Number square | G4-T1-02-02, G5-T1-02-02, G6-T2-02-02                                                                                                                      |
+| Balance       | G5-T1-02-02, G6-T2-02-02, G7-T2-05-01                                                                                                                      |
+
+**For a teacher or the founder to check:**
+
+1. **The puzzle wording** in English and Afrikaans ("Kodebreker", "Getalvierkant",
+   "Weegskaalraaisel", "albasters"). Also whether "Raaisels" is the right Afrikaans name for
+   the activity: "raaisel" can also mean a riddle.
+2. **Whether the puzzle shapes suit each grade.** This matters most for the Grade 3 code
+   breaker and the Grade 7 links to "input values".
+3. **The numbers in `RULES`** (`src/practice/activities.ts`): 5 / 6 / 8 / 3 questions, 7 days
+   for memory, 2 sessions and 15 answers before a mastery challenge, the pass mark.
