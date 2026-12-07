@@ -1,0 +1,5374 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "AFRFAL",
+  "grade": 2,
+  "language": "af",
+  "note": "Stage 40d: Afrikaans First Additional Language Grade 2, Terms 1-4, from the 2021 revised ATP, written by Claude in Afrikaans only. The ATP's own theme words (tap the picture, choose the word, opposites), sight words (find the same word), the sounds it names (a, e, i, o, y, aa, ee, oo, uu, ie; Term 4 short and long vowels, oe, eu, i and u) with letter tiles and rhymes, and mixed-up sentences to put in order. At most 4 choices, short fixed instructions. Greetings, songs, news, shared and group reading, phonics weeks where no sound is named, and writing with a frame are classroom only. Draft, not teacher-reviewed.",
+  "passages": {},
+  "questions": [
+    {
+      "id": "AFRFAL-G2-T1-02-31-Q1",
+      "objective": "AFRFAL-G2-T1-02-31",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een is dieselfde?",
+        "options": {
+          "a": "hond",
+          "b": "kat",
+          "c": "koei"
+        },
+        "hint": "Kyk na die prent bo.",
+        "why": "Hond en hond is dieselfde."
+      },
+      "answer": "a",
+      "picture": "dog",
+      "pictures": {
+        "a": "dog",
+        "b": "cat",
+        "c": "cow"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-31-Q2",
+      "objective": "AFRFAL-G2-T1-02-31",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een is dieselfde?",
+        "options": {
+          "a": "appel",
+          "b": "peer",
+          "c": "piesang"
+        },
+        "hint": "Kyk na die prent bo.",
+        "why": "Appel en appel is dieselfde."
+      },
+      "answer": "a",
+      "picture": "apple",
+      "pictures": {
+        "a": "apple",
+        "b": "pear",
+        "c": "banana"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-31-Q3",
+      "objective": "AFRFAL-G2-T1-02-31",
+      "format": "true_false",
+      "af": {
+        "prompt": "2 en 2 is dieselfde getal.",
+        "hint": "Kyk na die twee getalle.",
+        "why": "2 en 2 is dieselfde."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-32-Q1",
+      "objective": "AFRFAL-G2-T1-02-32",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een is anders?",
+        "options": {
+          "a": "bus",
+          "b": "appel",
+          "c": "peer",
+          "d": "piesang"
+        },
+        "hint": "Kyk na elke prent.",
+        "why": "Die bus is anders: die ander is vrugte."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bus",
+        "b": "apple",
+        "c": "pear",
+        "d": "banana"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-32-Q2",
+      "objective": "AFRFAL-G2-T1-02-32",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een is anders?",
+        "options": {
+          "a": "vis",
+          "b": "motor",
+          "c": "bus",
+          "d": "trein"
+        },
+        "hint": "Kyk na elke prent.",
+        "why": "Die vis is anders: die ander is vervoer."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "fish",
+        "b": "car",
+        "c": "bus",
+        "d": "train"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-32-Q3",
+      "objective": "AFRFAL-G2-T1-02-32",
+      "format": "true_false",
+      "af": {
+        "prompt": "Kat en hond is dieselfde.",
+        "hint": "Kyk goed na 'n kat en 'n hond.",
+        "why": "'n Kat en 'n hond is anders."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-33-Q1",
+      "objective": "AFRFAL-G2-T1-02-33",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Kat en kat: dieselfde of anders?",
+        "options": {
+          "a": "Dieselfde",
+          "b": "Anders"
+        },
+        "hint": "Is dit twee keer dieselfde woord?",
+        "why": "Kat en kat is dieselfde."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-33-Q2",
+      "objective": "AFRFAL-G2-T1-02-33",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Bus en boot: dieselfde of anders?",
+        "options": {
+          "a": "Anders",
+          "b": "Dieselfde"
+        },
+        "hint": "Is dit dieselfde woord?",
+        "why": "Bus en boot is anders."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-33-Q3",
+      "objective": "AFRFAL-G2-T1-02-33",
+      "format": "true_false",
+      "af": {
+        "prompt": "Appel en appel is dieselfde.",
+        "hint": "Is dit dieselfde ding?",
+        "why": "'n Appel en 'n appel is dieselfde."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-34-Q1",
+      "objective": "AFRFAL-G2-T1-02-34",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat is meer: 3 of 5?",
+        "options": {
+          "a": "5",
+          "b": "3"
+        },
+        "hint": "Tel tot by elke getal.",
+        "why": "5 is meer."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-34-Q2",
+      "objective": "AFRFAL-G2-T1-02-34",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat is meer: 9 of 4?",
+        "options": {
+          "a": "9",
+          "b": "4"
+        },
+        "hint": "Tel tot by elke getal.",
+        "why": "9 is meer."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-34-Q3",
+      "objective": "AFRFAL-G2-T1-02-34",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat is meer: 1 of 10?",
+        "options": {
+          "a": "10",
+          "b": "1"
+        },
+        "hint": "Tel tot by elke getal.",
+        "why": "10 is meer."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-35-Q1",
+      "objective": "AFRFAL-G2-T1-02-35",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat is minder: 4 of 2?",
+        "options": {
+          "a": "2",
+          "b": "4"
+        },
+        "hint": "Tel tot by elke getal.",
+        "why": "2 is minder."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-35-Q2",
+      "objective": "AFRFAL-G2-T1-02-35",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat is minder: 7 of 9?",
+        "options": {
+          "a": "7",
+          "b": "9"
+        },
+        "hint": "Tel tot by elke getal.",
+        "why": "7 is minder."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-35-Q3",
+      "objective": "AFRFAL-G2-T1-02-35",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat is minder: 6 of 3?",
+        "options": {
+          "a": "3",
+          "b": "6"
+        },
+        "hint": "Tel tot by elke getal.",
+        "why": "3 is minder."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-36-Q1",
+      "objective": "AFRFAL-G2-T1-02-36",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat eet ons by die partytjie?",
+        "options": {
+          "a": "koek",
+          "b": "boek",
+          "c": "stoel"
+        },
+        "hint": "Kyk na elke prent.",
+        "why": "Ons eet koek by die partytjie."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "cake",
+        "b": "book",
+        "c": "chair"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-36-Q2",
+      "objective": "AFRFAL-G2-T1-02-36",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek blaas die ___ op die koek dood.",
+        "options": {
+          "a": "kersies",
+          "b": "boeke",
+          "c": "skoene"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ons blaas die kersies op die verjaarsdagkoek dood."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-36-Q3",
+      "objective": "AFRFAL-G2-T1-02-36",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek maak my ___ oop.",
+        "options": {
+          "a": "geskenk",
+          "b": "water",
+          "c": "boom"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ek maak my geskenk oop."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-37-Q1",
+      "objective": "AFRFAL-G2-T1-02-37",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waar is die lepel?",
+        "options": {
+          "a": "lepel",
+          "b": "pen",
+          "c": "potlood"
+        },
+        "hint": "Lees die woord. Kyk na elke prent.",
+        "why": "Dit is 'n lepel."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "spoon",
+        "b": "pen",
+        "c": "pencil"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-37-Q2",
+      "objective": "AFRFAL-G2-T1-02-37",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek sny die koek met 'n ___.",
+        "options": {
+          "a": "mes",
+          "b": "lepel",
+          "c": "boek"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ons sny met 'n mes."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-37-Q3",
+      "objective": "AFRFAL-G2-T1-02-37",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek eet my sop met 'n ___.",
+        "options": {
+          "a": "lepel",
+          "b": "mes",
+          "c": "pen"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ons eet sop met 'n lepel."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-38-Q1",
+      "objective": "AFRFAL-G2-T1-02-38",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waar is die motor?",
+        "options": {
+          "a": "motor",
+          "b": "bus",
+          "c": "fiets"
+        },
+        "hint": "Lees die woord. Kyk na elke prent.",
+        "why": "Dit is 'n motor."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "car",
+        "b": "bus",
+        "c": "bike"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-38-Q2",
+      "objective": "AFRFAL-G2-T1-02-38",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waar is die vragmotor?",
+        "options": {
+          "a": "vragmotor",
+          "b": "motor",
+          "c": "trein"
+        },
+        "hint": "Lees die woord. Kyk na elke prent.",
+        "why": "Dit is 'n vragmotor."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "truck",
+        "b": "car",
+        "c": "train"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-38-Q3",
+      "objective": "AFRFAL-G2-T1-02-38",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat is stadig?",
+        "options": {
+          "a": "slak",
+          "b": "motor",
+          "c": "trein"
+        },
+        "hint": "Kyk na elke prent.",
+        "why": "Die slak is stadig."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "snail",
+        "b": "car",
+        "c": "train"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-39-Q1",
+      "objective": "AFRFAL-G2-T1-02-39",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waar is die boot?",
+        "options": {
+          "a": "boot",
+          "b": "bus",
+          "c": "fiets"
+        },
+        "hint": "Lees die woord. Kyk na elke prent.",
+        "why": "Dit is 'n boot."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "boat",
+        "b": "bus",
+        "c": "bike"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-39-Q2",
+      "objective": "AFRFAL-G2-T1-02-39",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waar is die fiets?",
+        "options": {
+          "a": "fiets",
+          "b": "motor",
+          "c": "boot"
+        },
+        "hint": "Lees die woord. Kyk na elke prent.",
+        "why": "Dit is 'n fiets."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bike",
+        "b": "car",
+        "c": "boat"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T1-02-39-Q3",
+      "objective": "AFRFAL-G2-T1-02-39",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek stap te ___ skool toe.",
+        "options": {
+          "a": "voet",
+          "b": "hand",
+          "c": "kop"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Te voet beteken ons stap."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T1-05-02-Q1",
+      "objective": "AFRFAL-G2-T1-05-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Met watter letter begin dit?",
+        "options": {
+          "a": "s",
+          "b": "z",
+          "c": "c"
+        },
+        "hint": "Sê die prent se naam stadig. Wat is die eerste klank?",
+        "why": "Son begin met s."
+      },
+      "answer": "a",
+      "picture": "sun",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T1-05-02-Q2",
+      "objective": "AFRFAL-G2-T1-05-02",
+      "format": "build_word",
+      "af": {
+        "prompt": "Maak die woord.",
+        "options": {
+          "a": "b",
+          "b": "a",
+          "c": "l",
+          "d": "d",
+          "e": "e"
+        },
+        "hint": "Sê die prent se naam stadig. Soek elke klank.",
+        "why": "Bal: b-a-l."
+      },
+      "answer": "bal",
+      "picture": "ball",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T1-05-02-Q3",
+      "objective": "AFRFAL-G2-T1-05-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Met watter letter begin dit?",
+        "options": {
+          "a": "m",
+          "b": "n",
+          "c": "w"
+        },
+        "hint": "Sê die prent se naam stadig. Wat is die eerste klank?",
+        "why": "Muis begin met m."
+      },
+      "answer": "a",
+      "picture": "mouse",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T1-05-03-Q1",
+      "objective": "AFRFAL-G2-T1-05-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter naam begin met s?",
+        "options": {
+          "a": "Sipho",
+          "b": "Thabo",
+          "c": "Lerato"
+        },
+        "hint": "Kyk na die eerste letter van elke naam.",
+        "why": "Sipho begin met s."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T1-05-03-Q2",
+      "objective": "AFRFAL-G2-T1-05-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een begin met t?",
+        "options": {
+          "a": "tent",
+          "b": "hond",
+          "c": "bal"
+        },
+        "hint": "Sê elke prent se naam. Luister na die eerste klank.",
+        "why": "Tent begin met t."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "tent",
+        "b": "dog",
+        "c": "ball"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T1-05-03-Q3",
+      "objective": "AFRFAL-G2-T1-05-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een begin met k?",
+        "options": {
+          "a": "kat",
+          "b": "hond",
+          "c": "pen"
+        },
+        "hint": "Sê elke prent se naam. Luister na die eerste klank.",
+        "why": "Kat begin met k."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "cat",
+        "b": "dog",
+        "c": "pen"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T1-05-04-Q1",
+      "objective": "AFRFAL-G2-T1-05-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een eindig met t?",
+        "options": {
+          "a": "kat",
+          "b": "bal",
+          "c": "pen"
+        },
+        "hint": "Sê elke prent se naam. Luister na die laaste klank.",
+        "why": "Kat eindig met t."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "cat",
+        "b": "ball",
+        "c": "pen"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T1-05-04-Q2",
+      "objective": "AFRFAL-G2-T1-05-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een eindig met s?",
+        "options": {
+          "a": "bus",
+          "b": "bal",
+          "c": "pen"
+        },
+        "hint": "Sê elke prent se naam. Luister na die laaste klank.",
+        "why": "Bus eindig met s."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bus",
+        "b": "ball",
+        "c": "pen"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T1-05-04-Q3",
+      "objective": "AFRFAL-G2-T1-05-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "In watter een hoor jy o?",
+        "options": {
+          "a": "bok",
+          "b": "bal",
+          "c": "pen"
+        },
+        "hint": "Sê elke prent se naam stadig.",
+        "why": "Ons hoor o in bok."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "goat",
+        "b": "ball",
+        "c": "pen"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-21-Q1",
+      "objective": "AFRFAL-G2-T2-02-21",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat is speelgoed?",
+        "options": {
+          "a": "bal",
+          "b": "brood",
+          "c": "seep"
+        },
+        "hint": "Kyk na elke prent.",
+        "why": "'n Bal is speelgoed."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "ball",
+        "b": "bread",
+        "c": "soap"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-21-Q2",
+      "objective": "AFRFAL-G2-T2-02-21",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ons speel ___ in die son.",
+        "options": {
+          "a": "buite",
+          "b": "binne",
+          "c": "onder"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ons speel buite in die son."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-21-Q3",
+      "objective": "AFRFAL-G2-T2-02-21",
+      "format": "true_false",
+      "af": {
+        "prompt": "Maats help mekaar.",
+        "hint": "Wat doen goeie maats?",
+        "why": "Goeie maats help mekaar."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-22-Q1",
+      "objective": "AFRFAL-G2-T2-02-22",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat doen 'n goeie maat?",
+        "options": {
+          "a": "Deel",
+          "b": "Boelie",
+          "c": "Slaan"
+        },
+        "hint": "Wat is gaaf?",
+        "why": "'n Goeie maat deel."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-22-Q2",
+      "objective": "AFRFAL-G2-T2-02-22",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek gee my ma 'n ___.",
+        "options": {
+          "a": "drukkie",
+          "b": "boelie",
+          "c": "geheim"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ek gee my ma 'n drukkie."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-22-Q3",
+      "objective": "AFRFAL-G2-T2-02-22",
+      "format": "true_false",
+      "af": {
+        "prompt": "'n Boelie is gaaf.",
+        "hint": "Wat doen 'n boelie?",
+        "why": "'n Boelie is gemeen, nie gaaf nie."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-23-Q1",
+      "objective": "AFRFAL-G2-T2-02-23",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek ___ geld om 'n bal te koop.",
+        "options": {
+          "a": "spaar",
+          "b": "eet",
+          "c": "slaap"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ek spaar geld om 'n bal te koop."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-23-Q2",
+      "objective": "AFRFAL-G2-T2-02-23",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waarmee koop ons?",
+        "options": {
+          "a": "Geld",
+          "b": "Blare",
+          "c": "Klippe"
+        },
+        "hint": "By die winkel betaal ons met ...",
+        "why": "Ons koop met geld."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-23-Q3",
+      "objective": "AFRFAL-G2-T2-02-23",
+      "format": "word_bank",
+      "af": {
+        "prompt": "My doel is om my lees te ___.",
+        "options": {
+          "a": "verbeter",
+          "b": "verloor",
+          "c": "vergeet"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ek wil beter lees: ek wil my lees verbeter."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-24-Q1",
+      "objective": "AFRFAL-G2-T2-02-24",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek ___ elke dag om beter te lees.",
+        "options": {
+          "a": "oefen",
+          "b": "slaap",
+          "c": "eet"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ek oefen elke dag."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-24-Q2",
+      "objective": "AFRFAL-G2-T2-02-24",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Maklik se teenoorgestelde is ...",
+        "options": {
+          "a": "moeilik",
+          "b": "mooi",
+          "c": "maak"
+        },
+        "hint": "Wat is die teenoorgestelde van maklik?",
+        "why": "Maklik en moeilik is teenoorgesteldes."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-24-Q3",
+      "objective": "AFRFAL-G2-T2-02-24",
+      "format": "true_false",
+      "af": {
+        "prompt": "Ek gee nie maklik op nie.",
+        "hint": "Wat doen ons as iets moeilik is?",
+        "why": "Ons probeer weer en gee nie maklik op nie."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-25-Q1",
+      "objective": "AFRFAL-G2-T2-02-25",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wie is bang?",
+        "options": {
+          "a": "bang",
+          "b": "bly",
+          "c": "kwaad"
+        },
+        "hint": "Kyk na elke prent.",
+        "why": "Dié kind is bang."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "scared",
+        "b": "happy",
+        "c": "angry"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-25-Q2",
+      "objective": "AFRFAL-G2-T2-02-25",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Ek is dors. Ek wil ...",
+        "options": {
+          "a": "drink",
+          "b": "slaap",
+          "c": "skryf"
+        },
+        "hint": "Wat doen ons as ons dors is?",
+        "why": "As ons dors is, drink ons."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-25-Q3",
+      "objective": "AFRFAL-G2-T2-02-25",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Ek is honger. Ek wil ...",
+        "options": {
+          "a": "eet",
+          "b": "swem",
+          "c": "lees"
+        },
+        "hint": "Wat doen ons as ons honger is?",
+        "why": "As ons honger is, eet ons."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-26-Q1",
+      "objective": "AFRFAL-G2-T2-02-26",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waar is die boetie?",
+        "options": {
+          "a": "seun",
+          "b": "meisie",
+          "c": "oupa"
+        },
+        "hint": "'n Boetie is 'n seun.",
+        "why": "Die boetie is 'n seun."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "boy",
+        "b": "girl",
+        "c": "grandfather"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-26-Q2",
+      "objective": "AFRFAL-G2-T2-02-26",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek ___ as ek moeg is.",
+        "options": {
+          "a": "gaap",
+          "b": "lag",
+          "c": "hardloop"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ons gaap as ons moeg is."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-26-Q3",
+      "objective": "AFRFAL-G2-T2-02-26",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek staan ___ in die oggend op.",
+        "options": {
+          "a": "vroeg",
+          "b": "laat",
+          "c": "nat"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ek staan vroeg op."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-27-Q1",
+      "objective": "AFRFAL-G2-T2-02-27",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek het jou gestamp. ___!",
+        "options": {
+          "a": "Ekskuus",
+          "b": "Dankie",
+          "c": "Totsiens"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ons sê ekskuus as ons iemand gestamp het."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-27-Q2",
+      "objective": "AFRFAL-G2-T2-02-27",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Loop ___ oor die pad.",
+        "options": {
+          "a": "versigtig",
+          "b": "agteruit",
+          "c": "blind"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ons loop versigtig oor die pad."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-27-Q3",
+      "objective": "AFRFAL-G2-T2-02-27",
+      "format": "true_false",
+      "af": {
+        "prompt": "Almal maak foute.",
+        "hint": "Maak grootmense ook foute?",
+        "why": "Almal maak foute. Ons leer daaruit."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-28-Q1",
+      "objective": "AFRFAL-G2-T2-02-28",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek het my boek by die huis ___.",
+        "options": {
+          "a": "vergeet",
+          "b": "geëet",
+          "c": "gesing"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ek het my boek vergeet."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-28-Q2",
+      "objective": "AFRFAL-G2-T2-02-28",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wie is kwaad?",
+        "options": {
+          "a": "kwaad",
+          "b": "bly",
+          "c": "hartseer"
+        },
+        "hint": "Kyk na elke prent.",
+        "why": "Dié kind is kwaad."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "angry",
+        "b": "happy",
+        "c": "sad"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-28-Q3",
+      "objective": "AFRFAL-G2-T2-02-28",
+      "format": "true_false",
+      "af": {
+        "prompt": "Ek kan seerkry as ek val.",
+        "hint": "Wat gebeur as ons val?",
+        "why": "As ons val, kan ons seerkry."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-29-Q1",
+      "objective": "AFRFAL-G2-T2-02-29",
+      "format": "word_bank",
+      "af": {
+        "prompt": "In die motor dra ek my ___.",
+        "options": {
+          "a": "veiligheidsgordel",
+          "b": "hoed",
+          "c": "skoene"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "In die motor dra ons 'n veiligheidsgordel."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-29-Q2",
+      "objective": "AFRFAL-G2-T2-02-29",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waar is die dogter?",
+        "options": {
+          "a": "meisie",
+          "b": "seun",
+          "c": "oupa"
+        },
+        "hint": "'n Dogter is 'n meisie.",
+        "why": "Die dogter is 'n meisie."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "girl",
+        "b": "boy",
+        "c": "grandfather"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-29-Q3",
+      "objective": "AFRFAL-G2-T2-02-29",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Ek is verdwaal. Wat doen ek?",
+        "options": {
+          "a": "Vra 'n polisiebeampte",
+          "b": "Loop alleen weg",
+          "c": "Klim in 'n vreemde motor"
+        },
+        "hint": "Wie kan veilig help?",
+        "why": "As ons verdwaal is, vra ons 'n polisiebeampte of 'n winkelassistent om hulp."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-30-Q1",
+      "objective": "AFRFAL-G2-T2-02-30",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek gee my hond ___.",
+        "options": {
+          "a": "kos",
+          "b": "seep",
+          "c": "boeke"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ek gee my hond kos."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-30-Q2",
+      "objective": "AFRFAL-G2-T2-02-30",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die kat ___ in die boom.",
+        "options": {
+          "a": "klim",
+          "b": "swem",
+          "c": "vlieg"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Die kat klim in die boom."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-30-Q3",
+      "objective": "AFRFAL-G2-T2-02-30",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Vuil se teenoorgestelde is ...",
+        "options": {
+          "a": "skoon",
+          "b": "vol",
+          "c": "vinnig"
+        },
+        "hint": "Wat is die teenoorgestelde van vuil?",
+        "why": "Vuil en skoon is teenoorgesteldes."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-31-Q1",
+      "objective": "AFRFAL-G2-T2-02-31",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: wiel",
+        "options": {
+          "a": "wiel",
+          "b": "wil",
+          "c": "wiek"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "wiel is dieselfde woord: w-i-e-l."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-31-Q2",
+      "objective": "AFRFAL-G2-T2-02-31",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: hoe",
+        "options": {
+          "a": "hoe",
+          "b": "hoed",
+          "c": "toe"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "hoe is dieselfde woord: h-o-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-31-Q3",
+      "objective": "AFRFAL-G2-T2-02-31",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: wag",
+        "options": {
+          "a": "wag",
+          "b": "was",
+          "c": "waag"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "wag is dieselfde woord: w-a-g."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-32-Q1",
+      "objective": "AFRFAL-G2-T2-02-32",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: met",
+        "options": {
+          "a": "met",
+          "b": "mes",
+          "c": "net"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "met is dieselfde woord: m-e-t."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-32-Q2",
+      "objective": "AFRFAL-G2-T2-02-32",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: kom",
+        "options": {
+          "a": "kom",
+          "b": "kop",
+          "c": "som"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "kom is dieselfde woord: k-o-m."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-32-Q3",
+      "objective": "AFRFAL-G2-T2-02-32",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: boom",
+        "options": {
+          "a": "boom",
+          "b": "boot",
+          "c": "room"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "boom is dieselfde woord: b-o-o-m."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-33-Q1",
+      "objective": "AFRFAL-G2-T2-02-33",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: asseblief",
+        "options": {
+          "a": "asseblief",
+          "b": "asblik",
+          "c": "altyd"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "asseblief is dieselfde woord: a-s-s-e-b-l-i-e-f."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-33-Q2",
+      "objective": "AFRFAL-G2-T2-02-33",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: tuin",
+        "options": {
+          "a": "tuin",
+          "b": "tuit",
+          "c": "tyd"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "tuin is dieselfde woord: t-u-i-n."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-33-Q3",
+      "objective": "AFRFAL-G2-T2-02-33",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: idee",
+        "options": {
+          "a": "idee",
+          "b": "ietsie",
+          "c": "iemand"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "idee is dieselfde woord: i-d-e-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-34-Q1",
+      "objective": "AFRFAL-G2-T2-02-34",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: saam",
+        "options": {
+          "a": "saam",
+          "b": "saad",
+          "c": "sag"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "saam is dieselfde woord: s-a-a-m."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-34-Q2",
+      "objective": "AFRFAL-G2-T2-02-34",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: genoeg",
+        "options": {
+          "a": "genoeg",
+          "b": "geneem",
+          "c": "genees"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "genoeg is dieselfde woord: g-e-n-o-e-g."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-34-Q3",
+      "objective": "AFRFAL-G2-T2-02-34",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: geraas",
+        "options": {
+          "a": "geraas",
+          "b": "gras",
+          "c": "geraak"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "geraas is dieselfde woord: g-e-r-a-a-s."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-35-Q1",
+      "objective": "AFRFAL-G2-T2-02-35",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: mier",
+        "options": {
+          "a": "mier",
+          "b": "meer",
+          "c": "mees"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "mier is dieselfde woord: m-i-e-r."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-35-Q2",
+      "objective": "AFRFAL-G2-T2-02-35",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: gelukkig",
+        "options": {
+          "a": "gelukkig",
+          "b": "geluk",
+          "c": "geleentheid"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "gelukkig is dieselfde woord: g-e-l-u-k-k-i-g."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-35-Q3",
+      "objective": "AFRFAL-G2-T2-02-35",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: niggie",
+        "options": {
+          "a": "niggie",
+          "b": "nefie",
+          "c": "niks"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "niggie is dieselfde woord: n-i-g-g-i-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-36-Q1",
+      "objective": "AFRFAL-G2-T2-02-36",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: mooi",
+        "options": {
+          "a": "mooi",
+          "b": "moeg",
+          "c": "rooi"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "mooi is dieselfde woord: m-o-o-i."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-36-Q2",
+      "objective": "AFRFAL-G2-T2-02-36",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: blomme",
+        "options": {
+          "a": "blomme",
+          "b": "blom",
+          "c": "bome"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "blomme is dieselfde woord: b-l-o-m-m-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-36-Q3",
+      "objective": "AFRFAL-G2-T2-02-36",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: luister",
+        "options": {
+          "a": "luister",
+          "b": "lyster",
+          "c": "lekker"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "luister is dieselfde woord: l-u-i-s-t-e-r."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-37-Q1",
+      "objective": "AFRFAL-G2-T2-02-37",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: vriende",
+        "options": {
+          "a": "vriende",
+          "b": "vriend",
+          "c": "vrede"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "vriende is dieselfde woord: v-r-i-e-n-d-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-37-Q2",
+      "objective": "AFRFAL-G2-T2-02-37",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: dosyn",
+        "options": {
+          "a": "dosyn",
+          "b": "doos",
+          "c": "dorp"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "dosyn is dieselfde woord: d-o-s-y-n."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-37-Q3",
+      "objective": "AFRFAL-G2-T2-02-37",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: nie",
+        "options": {
+          "a": "nie",
+          "b": "nee",
+          "c": "nag"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "nie is dieselfde woord: n-i-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-38-Q1",
+      "objective": "AFRFAL-G2-T2-02-38",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: probeer",
+        "options": {
+          "a": "probeer",
+          "b": "probleem",
+          "c": "proe"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "probeer is dieselfde woord: p-r-o-b-e-e-r."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-38-Q2",
+      "objective": "AFRFAL-G2-T2-02-38",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: grap",
+        "options": {
+          "a": "grap",
+          "b": "gras",
+          "c": "greep"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "grap is dieselfde woord: g-r-a-p."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-38-Q3",
+      "objective": "AFRFAL-G2-T2-02-38",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: gelag",
+        "options": {
+          "a": "gelag",
+          "b": "geslag",
+          "c": "gelê"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "gelag is dieselfde woord: g-e-l-a-g."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-39-Q1",
+      "objective": "AFRFAL-G2-T2-02-39",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: pakkie",
+        "options": {
+          "a": "pakkie",
+          "b": "pak",
+          "c": "pakhuis"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "pakkie is dieselfde woord: p-a-k-k-i-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-39-Q2",
+      "objective": "AFRFAL-G2-T2-02-39",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: plaas",
+        "options": {
+          "a": "plaas",
+          "b": "plas",
+          "c": "plaat"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "plaas is dieselfde woord: p-l-a-a-s."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-39-Q3",
+      "objective": "AFRFAL-G2-T2-02-39",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: kort",
+        "options": {
+          "a": "kort",
+          "b": "korf",
+          "c": "koord"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "kort is dieselfde woord: k-o-r-t."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-40-Q1",
+      "objective": "AFRFAL-G2-T2-02-40",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: ekskuus",
+        "options": {
+          "a": "ekskuus",
+          "b": "eksamen",
+          "c": "ekstra"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "ekskuus is dieselfde woord: e-k-s-k-u-u-s."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-40-Q2",
+      "objective": "AFRFAL-G2-T2-02-40",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: baie",
+        "options": {
+          "a": "baie",
+          "b": "bad",
+          "c": "baai"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "baie is dieselfde woord: b-a-i-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-02-40-Q3",
+      "objective": "AFRFAL-G2-T2-02-40",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: moeg",
+        "options": {
+          "a": "moeg",
+          "b": "moet",
+          "c": "mooi"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "moeg is dieselfde woord: m-o-e-g."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-01-Q1",
+      "objective": "AFRFAL-G2-T2-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "In watter een hoor jy a?",
+        "options": {
+          "a": "pan",
+          "b": "pen",
+          "c": "vis"
+        },
+        "hint": "Sê elke prent se naam stadig.",
+        "why": "Ons hoor a in pan."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "pan",
+        "b": "pen",
+        "c": "fish"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-01-Q2",
+      "objective": "AFRFAL-G2-T2-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "In watter een hoor jy e?",
+        "options": {
+          "a": "bed",
+          "b": "bad",
+          "c": "vis"
+        },
+        "hint": "Sê elke prent se naam stadig.",
+        "why": "Ons hoor e in bed."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bed",
+        "b": "bath",
+        "c": "fish"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-01-Q3",
+      "objective": "AFRFAL-G2-T2-04-01",
+      "format": "build_word",
+      "af": {
+        "prompt": "Maak die woord.",
+        "options": {
+          "a": "p",
+          "b": "e",
+          "c": "n",
+          "d": "a",
+          "e": "i"
+        },
+        "hint": "Sê die prent se naam stadig. Soek elke klank.",
+        "why": "Pen: p-e-n."
+      },
+      "answer": "pen",
+      "picture": "pen",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-02-Q1",
+      "objective": "AFRFAL-G2-T2-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "In watter een hoor jy i?",
+        "options": {
+          "a": "vis",
+          "b": "bal",
+          "c": "son"
+        },
+        "hint": "Sê elke prent se naam stadig.",
+        "why": "Ons hoor i in vis."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "fish",
+        "b": "ball",
+        "c": "sun"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-02-Q2",
+      "objective": "AFRFAL-G2-T2-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "In watter een hoor jy o?",
+        "options": {
+          "a": "son",
+          "b": "bal",
+          "c": "pen"
+        },
+        "hint": "Sê elke prent se naam stadig.",
+        "why": "Ons hoor o in son."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "sun",
+        "b": "ball",
+        "c": "pen"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-02-Q3",
+      "objective": "AFRFAL-G2-T2-04-02",
+      "format": "build_word",
+      "af": {
+        "prompt": "Maak die woord.",
+        "options": {
+          "a": "b",
+          "b": "o",
+          "c": "k",
+          "d": "a",
+          "e": "i"
+        },
+        "hint": "Sê die prent se naam stadig. Soek elke klank.",
+        "why": "Bok: b-o-k."
+      },
+      "answer": "bok",
+      "picture": "goat",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-03-Q1",
+      "objective": "AFRFAL-G2-T2-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "In watter een hoor jy y?",
+        "options": {
+          "a": "by",
+          "b": "bal",
+          "c": "pen"
+        },
+        "hint": "Sê elke prent se naam stadig.",
+        "why": "Ons hoor y in by."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bee",
+        "b": "ball",
+        "c": "pen"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-03-Q2",
+      "objective": "AFRFAL-G2-T2-04-03",
+      "format": "build_word",
+      "af": {
+        "prompt": "Maak die woord.",
+        "options": {
+          "a": "b",
+          "b": "y",
+          "c": "l",
+          "d": "i",
+          "e": "a"
+        },
+        "hint": "Sê die prent se naam stadig. Soek elke klank.",
+        "why": "Byl: b-y-l."
+      },
+      "answer": "byl",
+      "picture": "axe",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-03-Q3",
+      "objective": "AFRFAL-G2-T2-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord het y?",
+        "options": {
+          "a": "lys",
+          "b": "las",
+          "c": "los"
+        },
+        "hint": "Soek die letters y.",
+        "why": "Lys het y."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-04-Q1",
+      "objective": "AFRFAL-G2-T2-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "In watter een hoor jy aa?",
+        "options": {
+          "a": "maan",
+          "b": "kat",
+          "c": "pen"
+        },
+        "hint": "Sê elke prent se naam stadig.",
+        "why": "Ons hoor aa in maan."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "moon",
+        "b": "cat",
+        "c": "pen"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-04-Q2",
+      "objective": "AFRFAL-G2-T2-04-04",
+      "format": "build_word",
+      "af": {
+        "prompt": "Maak die woord.",
+        "options": {
+          "a": "aa",
+          "b": "p",
+          "c": "a",
+          "d": "oo"
+        },
+        "hint": "Sê die prent se naam stadig. Soek elke klank.",
+        "why": "Aap: aa-p."
+      },
+      "answer": "aap",
+      "picture": "monkey",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-04-Q3",
+      "objective": "AFRFAL-G2-T2-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord het aa?",
+        "options": {
+          "a": "kaas",
+          "b": "kas",
+          "c": "kos"
+        },
+        "hint": "Soek die letters aa.",
+        "why": "Kaas het aa."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-05-Q1",
+      "objective": "AFRFAL-G2-T2-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "In watter een hoor jy ee?",
+        "options": {
+          "a": "been",
+          "b": "bal",
+          "c": "vis"
+        },
+        "hint": "Sê elke prent se naam stadig.",
+        "why": "Ons hoor ee in been."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "leg",
+        "b": "ball",
+        "c": "fish"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-05-Q2",
+      "objective": "AFRFAL-G2-T2-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord het ee?",
+        "options": {
+          "a": "keel",
+          "b": "kol",
+          "c": "kil"
+        },
+        "hint": "Soek die letters ee.",
+        "why": "Keel het ee."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-05-Q3",
+      "objective": "AFRFAL-G2-T2-04-05",
+      "format": "build_word",
+      "af": {
+        "prompt": "Maak die woord.",
+        "options": {
+          "a": "ee",
+          "b": "n",
+          "c": "d",
+          "d": "e",
+          "e": "a"
+        },
+        "hint": "Sê die prent se naam stadig. Soek elke klank.",
+        "why": "Eend: ee-n-d."
+      },
+      "answer": "eend",
+      "picture": "duck",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-06-Q1",
+      "objective": "AFRFAL-G2-T2-04-06",
+      "format": "build_word",
+      "af": {
+        "prompt": "Maak die woord.",
+        "options": {
+          "a": "b",
+          "b": "oo",
+          "c": "t",
+          "d": "o",
+          "e": "a"
+        },
+        "hint": "Sê die prent se naam stadig. Soek elke klank.",
+        "why": "Boot: b-oo-t."
+      },
+      "answer": "boot",
+      "picture": "boat",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-06-Q2",
+      "objective": "AFRFAL-G2-T2-04-06",
+      "format": "choose_one",
+      "af": {
+        "prompt": "In watter een hoor jy oo?",
+        "options": {
+          "a": "boom",
+          "b": "bal",
+          "c": "vis"
+        },
+        "hint": "Sê elke prent se naam stadig.",
+        "why": "Ons hoor oo in boom."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "tree",
+        "b": "ball",
+        "c": "fish"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-06-Q3",
+      "objective": "AFRFAL-G2-T2-04-06",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord het oo?",
+        "options": {
+          "a": "loop",
+          "b": "lop",
+          "c": "lap"
+        },
+        "hint": "Soek die letters oo.",
+        "why": "Loop het oo."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-07-Q1",
+      "objective": "AFRFAL-G2-T2-04-07",
+      "format": "build_word",
+      "af": {
+        "prompt": "Maak die woord.",
+        "options": {
+          "a": "v",
+          "b": "uu",
+          "c": "r",
+          "d": "u",
+          "e": "o"
+        },
+        "hint": "Sê die prent se naam stadig. Soek elke klank.",
+        "why": "Vuur: v-uu-r."
+      },
+      "answer": "vuur",
+      "picture": "fire",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-07-Q2",
+      "objective": "AFRFAL-G2-T2-04-07",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord het uu?",
+        "options": {
+          "a": "muur",
+          "b": "mur",
+          "c": "mier"
+        },
+        "hint": "Soek die letters uu.",
+        "why": "Muur het uu."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-07-Q3",
+      "objective": "AFRFAL-G2-T2-04-07",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord rym met muur?",
+        "options": {
+          "a": "suur",
+          "b": "maan",
+          "c": "muis"
+        },
+        "hint": "Woorde wat rym, klink aan die einde dieselfde.",
+        "why": "Muur en suur rym."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-08-Q1",
+      "objective": "AFRFAL-G2-T2-04-08",
+      "format": "choose_one",
+      "af": {
+        "prompt": "In watter een hoor jy ie?",
+        "options": {
+          "a": "fiets",
+          "b": "bus",
+          "c": "boot"
+        },
+        "hint": "Sê elke prent se naam stadig.",
+        "why": "Ons hoor ie in fiets."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bike",
+        "b": "bus",
+        "c": "boat"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-08-Q2",
+      "objective": "AFRFAL-G2-T2-04-08",
+      "format": "build_word",
+      "af": {
+        "prompt": "Maak die woord.",
+        "options": {
+          "a": "t",
+          "b": "ie",
+          "c": "r",
+          "d": "i",
+          "e": "e"
+        },
+        "hint": "Sê die prent se naam stadig. Soek elke klank.",
+        "why": "Tier: t-ie-r."
+      },
+      "answer": "tier",
+      "picture": "tiger",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-08-Q3",
+      "objective": "AFRFAL-G2-T2-04-08",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord het ie?",
+        "options": {
+          "a": "mier",
+          "b": "mer",
+          "c": "mor"
+        },
+        "hint": "Soek die letters ie.",
+        "why": "Mier het ie."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-09-Q1",
+      "objective": "AFRFAL-G2-T2-04-09",
+      "format": "build_word",
+      "af": {
+        "prompt": "Maak die woord.",
+        "options": {
+          "a": "k",
+          "b": "a",
+          "c": "t",
+          "d": "e",
+          "e": "o"
+        },
+        "hint": "Sê die prent se naam stadig. Soek elke klank.",
+        "why": "Kat: k-a-t."
+      },
+      "answer": "kat",
+      "picture": "cat",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-09-Q2",
+      "objective": "AFRFAL-G2-T2-04-09",
+      "format": "order",
+      "af": {
+        "prompt": "Sit die woorde in volgorde.",
+        "options": {
+          "a": "Die",
+          "b": "kat",
+          "c": "sit",
+          "d": "op",
+          "e": "die",
+          "f": "mat."
+        },
+        "hint": "Die eerste woord begin met 'n hoofletter. Die laaste woord het 'n punt.",
+        "why": "Die kat sit op die mat."
+      },
+      "answer": ["a", "b", "c", "d", "e", "f"]
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-09-Q3",
+      "objective": "AFRFAL-G2-T2-04-09",
+      "format": "build_word",
+      "af": {
+        "prompt": "Maak die woord.",
+        "options": {
+          "a": "s",
+          "b": "o",
+          "c": "n",
+          "d": "a",
+          "e": "e"
+        },
+        "hint": "Sê die prent se naam stadig. Soek elke klank.",
+        "why": "Son: s-o-n."
+      },
+      "answer": "son",
+      "picture": "sun",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-10-Q1",
+      "objective": "AFRFAL-G2-T2-04-10",
+      "format": "build_word",
+      "af": {
+        "prompt": "Maak die woord.",
+        "options": {
+          "a": "v",
+          "b": "i",
+          "c": "s",
+          "d": "a",
+          "e": "o"
+        },
+        "hint": "Sê die prent se naam stadig. Soek elke klank.",
+        "why": "Vis: v-i-s."
+      },
+      "answer": "vis",
+      "picture": "fish",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-10-Q2",
+      "objective": "AFRFAL-G2-T2-04-10",
+      "format": "order",
+      "af": {
+        "prompt": "Sit die woorde in volgorde.",
+        "options": {
+          "a": "Ek",
+          "b": "sien",
+          "c": "'n",
+          "d": "boot."
+        },
+        "hint": "Die eerste woord begin met 'n hoofletter. Die laaste woord het 'n punt.",
+        "why": "Ek sien 'n boot."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "AFRFAL-G2-T2-04-10-Q3",
+      "objective": "AFRFAL-G2-T2-04-10",
+      "format": "build_word",
+      "af": {
+        "prompt": "Maak die woord.",
+        "options": {
+          "a": "b",
+          "b": "e",
+          "c": "d",
+          "d": "a",
+          "e": "i"
+        },
+        "hint": "Sê die prent se naam stadig. Soek elke klank.",
+        "why": "Bed: b-e-d."
+      },
+      "answer": "bed",
+      "picture": "bed",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-21-Q1",
+      "objective": "AFRFAL-G2-T3-02-21",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ons ___ op die musiek.",
+        "options": {
+          "a": "dans",
+          "b": "slaap",
+          "c": "eet"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ons dans op die musiek."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-21-Q2",
+      "objective": "AFRFAL-G2-T3-02-21",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ouma maak 'n pot van ___.",
+        "options": {
+          "a": "klei",
+          "b": "water",
+          "c": "papier"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ouma maak 'n pot van klei."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-21-Q3",
+      "objective": "AFRFAL-G2-T3-02-21",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat sing ons?",
+        "options": {
+          "a": "'n Lied",
+          "b": "'n Pot",
+          "c": "'n Stoel"
+        },
+        "hint": "Ons sing met ons stem.",
+        "why": "Ons sing 'n lied."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-22-Q1",
+      "objective": "AFRFAL-G2-T3-02-22",
+      "format": "word_bank",
+      "af": {
+        "prompt": "In die ___ gaan ons see toe.",
+        "options": {
+          "a": "vakansie",
+          "b": "huiswerk",
+          "c": "toets"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "In die vakansie gaan ons see toe."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-22-Q2",
+      "objective": "AFRFAL-G2-T3-02-22",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat dra ons?",
+        "options": {
+          "a": "rok",
+          "b": "brood",
+          "c": "stoel"
+        },
+        "hint": "Kyk na elke prent.",
+        "why": "Ons dra 'n rok. 'n Rok is klere."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "dress",
+        "b": "bread",
+        "c": "chair"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-22-Q3",
+      "objective": "AFRFAL-G2-T3-02-22",
+      "format": "true_false",
+      "af": {
+        "prompt": "Mense bid in kerke en moskees.",
+        "hint": "Waar bid mense saam?",
+        "why": "Baie mense bid in 'n kerk, 'n moskee of 'n ander plek van aanbidding."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-23-Q1",
+      "objective": "AFRFAL-G2-T3-02-23",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wie werk op 'n plaas?",
+        "options": {
+          "a": "'n Boer",
+          "b": "'n Onderwyser",
+          "c": "'n Dokter"
+        },
+        "hint": "Waar is die koeie en skape?",
+        "why": "'n Boer werk op 'n plaas."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-23-Q2",
+      "objective": "AFRFAL-G2-T3-02-23",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wie werk by die skool?",
+        "options": {
+          "a": "'n Onderwyser",
+          "b": "'n Boer",
+          "c": "'n Bakker"
+        },
+        "hint": "Wie leer ons lees?",
+        "why": "'n Onderwyser werk by die skool."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-23-Q3",
+      "objective": "AFRFAL-G2-T3-02-23",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ons koop kos by die ___.",
+        "options": {
+          "a": "winkel",
+          "b": "kerk",
+          "c": "skool"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ons koop kos by die winkel."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-24-Q1",
+      "objective": "AFRFAL-G2-T3-02-24",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ma ___ die sop.",
+        "options": {
+          "a": "roer",
+          "b": "lees",
+          "c": "skop"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ma roer die sop met 'n lepel."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-24-Q2",
+      "objective": "AFRFAL-G2-T3-02-24",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Ryk se teenoorgestelde is ...",
+        "options": {
+          "a": "arm",
+          "b": "rooi",
+          "c": "ry"
+        },
+        "hint": "Wat is die teenoorgestelde van ryk?",
+        "why": "Ryk en arm is teenoorgesteldes."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-24-Q3",
+      "objective": "AFRFAL-G2-T3-02-24",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Dun se teenoorgestelde is ...",
+        "options": {
+          "a": "dik",
+          "b": "dag",
+          "c": "dans"
+        },
+        "hint": "Wat is die teenoorgestelde van dun?",
+        "why": "Dun en dik is teenoorgesteldes."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-25-Q1",
+      "objective": "AFRFAL-G2-T3-02-25",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Oud se teenoorgestelde is ...",
+        "options": {
+          "a": "nuut",
+          "b": "ouma",
+          "c": "oor"
+        },
+        "hint": "Wat is die teenoorgestelde van oud?",
+        "why": "Oud en nuut is teenoorgesteldes."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-25-Q2",
+      "objective": "AFRFAL-G2-T3-02-25",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Pa lees die ___.",
+        "options": {
+          "a": "koerant",
+          "b": "bed",
+          "c": "brood"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Pa lees die koerant."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-25-Q3",
+      "objective": "AFRFAL-G2-T3-02-25",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek ___ my skoen onder die bed.",
+        "options": {
+          "a": "soek",
+          "b": "sing",
+          "c": "swem"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ek soek my skoen."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-26-Q1",
+      "objective": "AFRFAL-G2-T3-02-26",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waar is die asblik?",
+        "options": {
+          "a": "asblik",
+          "b": "bed",
+          "c": "stoel"
+        },
+        "hint": "Lees die woord. Kyk na elke prent.",
+        "why": "Dit is 'n asblik."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bin",
+        "b": "bed",
+        "c": "chair"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-26-Q2",
+      "objective": "AFRFAL-G2-T3-02-26",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een is 'n instrument?",
+        "options": {
+          "a": "kitaar",
+          "b": "stoel",
+          "c": "boek"
+        },
+        "hint": "Kyk na elke prent.",
+        "why": "'n Kitaar is 'n instrument."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "guitar",
+        "b": "chair",
+        "c": "book"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-26-Q3",
+      "objective": "AFRFAL-G2-T3-02-26",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waarmee maak ons musiek?",
+        "options": {
+          "a": "trom",
+          "b": "lepel",
+          "c": "boek"
+        },
+        "hint": "Kyk na elke prent.",
+        "why": "Ons maak musiek met 'n trom."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "drum",
+        "b": "spoon",
+        "c": "book"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-27-Q1",
+      "objective": "AFRFAL-G2-T3-02-27",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat is gesond?",
+        "options": {
+          "a": "wortel",
+          "b": "lekkers",
+          "c": "sjokolade"
+        },
+        "hint": "Kyk na elke prent.",
+        "why": "'n Wortel is gesond."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "carrot",
+        "b": "sweets",
+        "c": "chocolate"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-27-Q2",
+      "objective": "AFRFAL-G2-T3-02-27",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter kos maak jou sterk?",
+        "options": {
+          "a": "eier",
+          "b": "lekkers",
+          "c": "roomys"
+        },
+        "hint": "Kyk na elke prent.",
+        "why": "Eiers het proteïen. Dit maak ons sterk."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "egg",
+        "b": "sweets",
+        "c": "ice cream"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-27-Q3",
+      "objective": "AFRFAL-G2-T3-02-27",
+      "format": "true_false",
+      "af": {
+        "prompt": "Gesonde kos maak ons sterk.",
+        "hint": "Wat doen gesonde kos?",
+        "why": "Gesonde kos maak ons liggaam en brein sterk."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-28-Q1",
+      "objective": "AFRFAL-G2-T3-02-28",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ons kook in die ___.",
+        "options": {
+          "a": "kombuis",
+          "b": "badkamer",
+          "c": "tuin"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ons kook in die kombuis."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-28-Q2",
+      "objective": "AFRFAL-G2-T3-02-28",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek het klaar geëet. Ek is ___.",
+        "options": {
+          "a": "vol",
+          "b": "honger",
+          "c": "dors"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Na ete is ons vol."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-28-Q3",
+      "objective": "AFRFAL-G2-T3-02-28",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Heerlik se teenoorgestelde is ...",
+        "options": {
+          "a": "walglik",
+          "b": "lekker",
+          "c": "heel"
+        },
+        "hint": "Wat is die teenoorgestelde van heerlik?",
+        "why": "Heerlik en walglik is teenoorgesteldes."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-29-Q1",
+      "objective": "AFRFAL-G2-T3-02-29",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waar is die spinnekop?",
+        "options": {
+          "a": "spinnekop",
+          "b": "slak",
+          "c": "by"
+        },
+        "hint": "Lees die woord. Kyk na elke prent.",
+        "why": "Dit is 'n spinnekop."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "spider",
+        "b": "snail",
+        "c": "bee"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-29-Q2",
+      "objective": "AFRFAL-G2-T3-02-29",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waar is die slang?",
+        "options": {
+          "a": "slang",
+          "b": "muis",
+          "c": "voël"
+        },
+        "hint": "Lees die woord. Kyk na elke prent.",
+        "why": "Dit is 'n slang."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "snake",
+        "b": "mouse",
+        "c": "bird"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-29-Q3",
+      "objective": "AFRFAL-G2-T3-02-29",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wie is bang?",
+        "options": {
+          "a": "bang",
+          "b": "hartseer",
+          "c": "bly"
+        },
+        "hint": "Kyk na elke prent.",
+        "why": "Dié kind is bang."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "scared",
+        "b": "sad",
+        "c": "happy"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-30-Q1",
+      "objective": "AFRFAL-G2-T3-02-30",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die baba ___ want hy is honger.",
+        "options": {
+          "a": "huil",
+          "b": "lag",
+          "c": "dans"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Die baba huil want hy is honger."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-30-Q2",
+      "objective": "AFRFAL-G2-T3-02-30",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek ___ my maat as sy hartseer is.",
+        "options": {
+          "a": "troos",
+          "b": "terg",
+          "c": "skop"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ons troos 'n hartseer maat."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-30-Q3",
+      "objective": "AFRFAL-G2-T3-02-30",
+      "format": "true_false",
+      "af": {
+        "prompt": "Ons skree in die biblioteek.",
+        "hint": "Hoe is ons in die biblioteek?",
+        "why": "In die biblioteek is ons stil."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-31-Q1",
+      "objective": "AFRFAL-G2-T3-02-31",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: grond",
+        "options": {
+          "a": "grond",
+          "b": "groen",
+          "c": "grot"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "grond is dieselfde woord: g-r-o-n-d."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-31-Q2",
+      "objective": "AFRFAL-G2-T3-02-31",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: nag",
+        "options": {
+          "a": "nag",
+          "b": "nat",
+          "c": "nog"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "nag is dieselfde woord: n-a-g."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-31-Q3",
+      "objective": "AFRFAL-G2-T3-02-31",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: ronde",
+        "options": {
+          "a": "ronde",
+          "b": "rand",
+          "c": "rooie"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "ronde is dieselfde woord: r-o-n-d-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-32-Q1",
+      "objective": "AFRFAL-G2-T3-02-32",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: reën",
+        "options": {
+          "a": "reën",
+          "b": "reis",
+          "c": "reg"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "reën is dieselfde woord: r-e-ë-n."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-32-Q2",
+      "objective": "AFRFAL-G2-T3-02-32",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: wakker",
+        "options": {
+          "a": "wakker",
+          "b": "water",
+          "c": "wakend"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "wakker is dieselfde woord: w-a-k-k-e-r."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-32-Q3",
+      "objective": "AFRFAL-G2-T3-02-32",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: eerste",
+        "options": {
+          "a": "eerste",
+          "b": "eers",
+          "c": "ernstig"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "eerste is dieselfde woord: e-e-r-s-t-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-33-Q1",
+      "objective": "AFRFAL-G2-T3-02-33",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: spaar",
+        "options": {
+          "a": "spaar",
+          "b": "spaan",
+          "c": "spar"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "spaar is dieselfde woord: s-p-a-a-r."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-33-Q2",
+      "objective": "AFRFAL-G2-T3-02-33",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: vinnig",
+        "options": {
+          "a": "vinnig",
+          "b": "vinger",
+          "c": "vind"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "vinnig is dieselfde woord: v-i-n-n-i-g."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-33-Q3",
+      "objective": "AFRFAL-G2-T3-02-33",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: dorpie",
+        "options": {
+          "a": "dorpie",
+          "b": "dorp",
+          "c": "doppie"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "dorpie is dieselfde woord: d-o-r-p-i-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-34-Q1",
+      "objective": "AFRFAL-G2-T3-02-34",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: deel",
+        "options": {
+          "a": "deel",
+          "b": "deur",
+          "c": "deeg"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "deel is dieselfde woord: d-e-e-l."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-34-Q2",
+      "objective": "AFRFAL-G2-T3-02-34",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: lekker",
+        "options": {
+          "a": "lekker",
+          "b": "lepel",
+          "c": "lekke"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "lekker is dieselfde woord: l-e-k-k-e-r."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-34-Q3",
+      "objective": "AFRFAL-G2-T3-02-34",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: meer",
+        "options": {
+          "a": "meer",
+          "b": "mier",
+          "c": "meel"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "meer is dieselfde woord: m-e-e-r."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-35-Q1",
+      "objective": "AFRFAL-G2-T3-02-35",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: daar",
+        "options": {
+          "a": "daar",
+          "b": "daag",
+          "c": "dier"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "daar is dieselfde woord: d-a-a-r."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-35-Q2",
+      "objective": "AFRFAL-G2-T3-02-35",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: dink",
+        "options": {
+          "a": "dink",
+          "b": "ding",
+          "c": "drink"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "dink is dieselfde woord: d-i-n-k."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-35-Q3",
+      "objective": "AFRFAL-G2-T3-02-35",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: vriend",
+        "options": {
+          "a": "vriend",
+          "b": "vreemd",
+          "c": "vries"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "vriend is dieselfde woord: v-r-i-e-n-d."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-36-Q1",
+      "objective": "AFRFAL-G2-T3-02-36",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: want",
+        "options": {
+          "a": "want",
+          "b": "wand",
+          "c": "wat"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "want is dieselfde woord: w-a-n-t."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-36-Q2",
+      "objective": "AFRFAL-G2-T3-02-36",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: gevra",
+        "options": {
+          "a": "gevra",
+          "b": "gevang",
+          "c": "gevat"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "gevra is dieselfde woord: g-e-v-r-a."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-36-Q3",
+      "objective": "AFRFAL-G2-T3-02-36",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: was",
+        "options": {
+          "a": "was",
+          "b": "wat",
+          "c": "waar"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "was is dieselfde woord: w-a-s."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-37-Q1",
+      "objective": "AFRFAL-G2-T3-02-37",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: tannie",
+        "options": {
+          "a": "tannie",
+          "b": "tafel",
+          "c": "tande"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "tannie is dieselfde woord: t-a-n-n-i-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-37-Q2",
+      "objective": "AFRFAL-G2-T3-02-37",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: beter",
+        "options": {
+          "a": "beter",
+          "b": "beker",
+          "c": "bitter"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "beter is dieselfde woord: b-e-t-e-r."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-37-Q3",
+      "objective": "AFRFAL-G2-T3-02-37",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: ander",
+        "options": {
+          "a": "ander",
+          "b": "anders",
+          "c": "aand"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "ander is dieselfde woord: a-n-d-e-r."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-38-Q1",
+      "objective": "AFRFAL-G2-T3-02-38",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: kombuis",
+        "options": {
+          "a": "kombuis",
+          "b": "kombers",
+          "c": "koppie"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "kombuis is dieselfde woord: k-o-m-b-u-i-s."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-38-Q2",
+      "objective": "AFRFAL-G2-T3-02-38",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: gekook",
+        "options": {
+          "a": "gekook",
+          "b": "gekyk",
+          "c": "gekoop"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "gekook is dieselfde woord: g-e-k-o-o-k."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-38-Q3",
+      "objective": "AFRFAL-G2-T3-02-38",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: sterk",
+        "options": {
+          "a": "sterk",
+          "b": "ster",
+          "c": "stert"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "sterk is dieselfde woord: s-t-e-r-k."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-39-Q1",
+      "objective": "AFRFAL-G2-T3-02-39",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: gehoor",
+        "options": {
+          "a": "gehoor",
+          "b": "geheim",
+          "c": "gehou"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "gehoor is dieselfde woord: g-e-h-o-o-r."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-39-Q2",
+      "objective": "AFRFAL-G2-T3-02-39",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: stem",
+        "options": {
+          "a": "stem",
+          "b": "ster",
+          "c": "stel"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "stem is dieselfde woord: s-t-e-m."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-39-Q3",
+      "objective": "AFRFAL-G2-T3-02-39",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: betaal",
+        "options": {
+          "a": "betaal",
+          "b": "beter",
+          "c": "bestel"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "betaal is dieselfde woord: b-e-t-a-a-l."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-40-Q1",
+      "objective": "AFRFAL-G2-T3-02-40",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: ooit",
+        "options": {
+          "a": "ooit",
+          "b": "ook",
+          "c": "ooi"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "ooit is dieselfde woord: o-o-i-t."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-40-Q2",
+      "objective": "AFRFAL-G2-T3-02-40",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: nuut",
+        "options": {
+          "a": "nuut",
+          "b": "nuus",
+          "c": "nooit"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "nuut is dieselfde woord: n-u-u-t."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T3-02-40-Q3",
+      "objective": "AFRFAL-G2-T3-02-40",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: volgende",
+        "options": {
+          "a": "volgende",
+          "b": "volg",
+          "c": "volgens"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "volgende is dieselfde woord: v-o-l-g-e-n-d-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-19-Q1",
+      "objective": "AFRFAL-G2-T4-02-19",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die prent hang aan die ___.",
+        "options": {
+          "a": "muur",
+          "b": "vloer",
+          "c": "kos"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Die prent hang aan die muur."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-19-Q2",
+      "objective": "AFRFAL-G2-T4-02-19",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat los ons op?",
+        "options": {
+          "a": "'n Probleem",
+          "b": "'n Appel",
+          "c": "'n Bal"
+        },
+        "hint": "Ons dink 'n plan uit vir ...",
+        "why": "Ons los 'n probleem op."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-19-Q3",
+      "objective": "AFRFAL-G2-T4-02-19",
+      "format": "word_bank",
+      "af": {
+        "prompt": "In ___ tel ons.",
+        "options": {
+          "a": "wiskunde",
+          "b": "musiek",
+          "c": "sport"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "In wiskunde tel ons."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-20-Q1",
+      "objective": "AFRFAL-G2-T4-02-20",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Gelukkig, gelukkiger, ...",
+        "options": {
+          "a": "gelukkigste",
+          "b": "gelukkig",
+          "c": "gelukkiger"
+        },
+        "hint": "Wat kom na gelukkiger?",
+        "why": "Gelukkig, gelukkiger, gelukkigste."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-20-Q2",
+      "objective": "AFRFAL-G2-T4-02-20",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Groot, groter, ...",
+        "options": {
+          "a": "grootste",
+          "b": "groot",
+          "c": "groter"
+        },
+        "hint": "Wat kom na groter?",
+        "why": "Groot, groter, grootste."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-20-Q3",
+      "objective": "AFRFAL-G2-T4-02-20",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek ___ as ek bly is.",
+        "options": {
+          "a": "glimlag",
+          "b": "huil",
+          "c": "frons"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ons glimlag as ons bly is."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-21-Q1",
+      "objective": "AFRFAL-G2-T4-02-21",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waar is die kroon?",
+        "options": {
+          "a": "kroon",
+          "b": "hoed",
+          "c": "pet"
+        },
+        "hint": "Lees die woord. Kyk na elke prent.",
+        "why": "Dit is 'n kroon."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "crown",
+        "b": "hat",
+        "c": "cap"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-21-Q2",
+      "objective": "AFRFAL-G2-T4-02-21",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wie dra 'n kroon?",
+        "options": {
+          "a": "'n Koning",
+          "b": "'n Kok",
+          "c": "'n Boer"
+        },
+        "hint": "Wie sit op 'n troon?",
+        "why": "'n Koning of koningin dra 'n kroon."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-21-Q3",
+      "objective": "AFRFAL-G2-T4-02-21",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Geskiedenis vertel van die ...",
+        "options": {
+          "a": "verlede",
+          "b": "môre",
+          "c": "weer"
+        },
+        "hint": "Dit het lank gelede gebeur.",
+        "why": "Geskiedenis vertel van die verlede."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-22-Q1",
+      "objective": "AFRFAL-G2-T4-02-22",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ons koop vrugte by die ___.",
+        "options": {
+          "a": "mark",
+          "b": "see",
+          "c": "bed"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ons koop vrugte by die mark."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-22-Q2",
+      "objective": "AFRFAL-G2-T4-02-22",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wie lei die span?",
+        "options": {
+          "a": "Die leier",
+          "b": "Die bal",
+          "c": "Die gras"
+        },
+        "hint": "Lei en leier ...",
+        "why": "Die leier lei die span."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-22-Q3",
+      "objective": "AFRFAL-G2-T4-02-22",
+      "format": "true_false",
+      "af": {
+        "prompt": "Ons voorouers het lank gelede gelewe.",
+        "hint": "Wie is ons voorouers?",
+        "why": "Ons voorouers is die mense in ons familie wat lank gelede gelewe het."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-23-Q1",
+      "objective": "AFRFAL-G2-T4-02-23",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek kyk na myself in die ___.",
+        "options": {
+          "a": "spieël",
+          "b": "sop",
+          "c": "sak"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Ons sien onsself in die spieël."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-23-Q2",
+      "objective": "AFRFAL-G2-T4-02-23",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Gooi die vullis in die ___.",
+        "options": {
+          "a": "asblik",
+          "b": "bed",
+          "c": "bad"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Vullis gaan in die asblik."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-23-Q3",
+      "objective": "AFRFAL-G2-T4-02-23",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Skoon se teenoorgestelde is ...",
+        "options": {
+          "a": "vuil",
+          "b": "skool",
+          "c": "skoen"
+        },
+        "hint": "Wat is die teenoorgestelde van skoon?",
+        "why": "Skoon en vuil is teenoorgesteldes."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-24-Q1",
+      "objective": "AFRFAL-G2-T4-02-24",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Iemand terg jou. Wat sê jy?",
+        "options": {
+          "a": "Stop, asseblief!",
+          "b": "Dankie!",
+          "c": "Nog!"
+        },
+        "hint": "Ons sê duidelik dat dit moet ophou.",
+        "why": "Ons sê: Stop, asseblief! En ons vertel vir 'n grootmens."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-24-Q2",
+      "objective": "AFRFAL-G2-T4-02-24",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Groot se teenoorgestelde is ...",
+        "options": {
+          "a": "klein",
+          "b": "goud",
+          "c": "gras"
+        },
+        "hint": "Wat is die teenoorgestelde van groot?",
+        "why": "Groot en klein is teenoorgesteldes."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-24-Q3",
+      "objective": "AFRFAL-G2-T4-02-24",
+      "format": "true_false",
+      "af": {
+        "prompt": "Ons terg nie ander nie.",
+        "hint": "Is terg gaaf?",
+        "why": "Terg maak ander seer. Ons terg nie."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-25-Q1",
+      "objective": "AFRFAL-G2-T4-02-25",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waar is die foon?",
+        "options": {
+          "a": "foon",
+          "b": "boek",
+          "c": "radio"
+        },
+        "hint": "Lees die woord. Kyk na elke prent.",
+        "why": "Dit is 'n foon."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "phone",
+        "b": "book",
+        "c": "radio"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-25-Q2",
+      "objective": "AFRFAL-G2-T4-02-25",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waarmee neem ons 'n foto?",
+        "options": {
+          "a": "'n Foon",
+          "b": "'n Lepel",
+          "c": "'n Bal"
+        },
+        "hint": "Die foon het 'n kamera.",
+        "why": "Ons neem 'n foto met 'n foon."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-25-Q3",
+      "objective": "AFRFAL-G2-T4-02-25",
+      "format": "true_false",
+      "af": {
+        "prompt": "Plastiek in die see is sleg.",
+        "hint": "Wat gebeur met die diere?",
+        "why": "Plastiek in die see maak die diere seer."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-26-Q1",
+      "objective": "AFRFAL-G2-T4-02-26",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat lees ons in die koerant?",
+        "options": {
+          "a": "'n Artikel",
+          "b": "'n Lied",
+          "c": "'n Dans"
+        },
+        "hint": "Die koerant het berigte.",
+        "why": "In die koerant lees ons artikels."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-26-Q2",
+      "objective": "AFRFAL-G2-T4-02-26",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wie hou 'n toespraak?",
+        "options": {
+          "a": "'n Spreker",
+          "b": "'n Hond",
+          "c": "'n Boom"
+        },
+        "hint": "Wie praat voor mense?",
+        "why": "'n Spreker praat voor mense: hy hou 'n toespraak."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-26-Q3",
+      "objective": "AFRFAL-G2-T4-02-26",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die ___ vertel ons van die fees.",
+        "options": {
+          "a": "pamflet",
+          "b": "appel",
+          "c": "pen"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "'n Pamflet is 'n blaadjie met nuus."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-28-Q1",
+      "objective": "AFRFAL-G2-T4-02-28",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: dan",
+        "options": {
+          "a": "dan",
+          "b": "dat",
+          "c": "dag"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "dan is dieselfde woord: d-a-n."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-28-Q2",
+      "objective": "AFRFAL-G2-T4-02-28",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: skool",
+        "options": {
+          "a": "skool",
+          "b": "skoot",
+          "c": "stoel"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "skool is dieselfde woord: s-k-o-o-l."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-28-Q3",
+      "objective": "AFRFAL-G2-T4-02-28",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: beurt",
+        "options": {
+          "a": "beurt",
+          "b": "berg",
+          "c": "buurt"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "beurt is dieselfde woord: b-e-u-r-t."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-29-Q1",
+      "objective": "AFRFAL-G2-T4-02-29",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: gedink",
+        "options": {
+          "a": "gedink",
+          "b": "gedans",
+          "c": "gedrink"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "gedink is dieselfde woord: g-e-d-i-n-k."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-29-Q2",
+      "objective": "AFRFAL-G2-T4-02-29",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: naweek",
+        "options": {
+          "a": "naweek",
+          "b": "nadeel",
+          "c": "nagwag"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "naweek is dieselfde woord: n-a-w-e-e-k."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-29-Q3",
+      "objective": "AFRFAL-G2-T4-02-29",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: storie",
+        "options": {
+          "a": "storie",
+          "b": "stoel",
+          "c": "storm"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "storie is dieselfde woord: s-t-o-r-i-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-30-Q1",
+      "objective": "AFRFAL-G2-T4-02-30",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: totdat",
+        "options": {
+          "a": "totdat",
+          "b": "tot",
+          "c": "tafel"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "totdat is dieselfde woord: t-o-t-d-a-t."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-30-Q2",
+      "objective": "AFRFAL-G2-T4-02-30",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: gebeur",
+        "options": {
+          "a": "gebeur",
+          "b": "gebou",
+          "c": "gebed"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "gebeur is dieselfde woord: g-e-b-e-u-r."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-30-Q3",
+      "objective": "AFRFAL-G2-T4-02-30",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: verlede",
+        "options": {
+          "a": "verlede",
+          "b": "verlore",
+          "c": "vergeet"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "verlede is dieselfde woord: v-e-r-l-e-d-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-31-Q1",
+      "objective": "AFRFAL-G2-T4-02-31",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: jonk",
+        "options": {
+          "a": "jonk",
+          "b": "jok",
+          "c": "bonk"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "jonk is dieselfde woord: j-o-n-k."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-31-Q2",
+      "objective": "AFRFAL-G2-T4-02-31",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: hoe",
+        "options": {
+          "a": "hoe",
+          "b": "hoek",
+          "c": "hoed"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "hoe is dieselfde woord: h-o-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-31-Q3",
+      "objective": "AFRFAL-G2-T4-02-31",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: gesien",
+        "options": {
+          "a": "gesien",
+          "b": "gesin",
+          "c": "gesig"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "gesien is dieselfde woord: g-e-s-i-e-n."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-32-Q1",
+      "objective": "AFRFAL-G2-T4-02-32",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: pouse",
+        "options": {
+          "a": "pouse",
+          "b": "pous",
+          "c": "pons"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "pouse is dieselfde woord: p-o-u-s-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-32-Q2",
+      "objective": "AFRFAL-G2-T4-02-32",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: onthou",
+        "options": {
+          "a": "onthou",
+          "b": "ontbyt",
+          "c": "onthaal"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "onthou is dieselfde woord: o-n-t-h-o-u."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-32-Q3",
+      "objective": "AFRFAL-G2-T4-02-32",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: help",
+        "options": {
+          "a": "help",
+          "b": "hemp",
+          "c": "hele"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "help is dieselfde woord: h-e-l-p."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-33-Q1",
+      "objective": "AFRFAL-G2-T4-02-33",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: idee",
+        "options": {
+          "a": "idee",
+          "b": "idees",
+          "c": "ietsie"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "idee is dieselfde woord: i-d-e-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-33-Q2",
+      "objective": "AFRFAL-G2-T4-02-33",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: klink",
+        "options": {
+          "a": "klink",
+          "b": "klim",
+          "c": "klip"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "klink is dieselfde woord: k-l-i-n-k."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-33-Q3",
+      "objective": "AFRFAL-G2-T4-02-33",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: vertel",
+        "options": {
+          "a": "vertel",
+          "b": "verf",
+          "c": "vertrek"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "vertel is dieselfde woord: v-e-r-t-e-l."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-34-Q1",
+      "objective": "AFRFAL-G2-T4-02-34",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: maklik",
+        "options": {
+          "a": "maklik",
+          "b": "mak",
+          "c": "makelaar"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "maklik is dieselfde woord: m-a-k-l-i-k."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-34-Q2",
+      "objective": "AFRFAL-G2-T4-02-34",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: brein",
+        "options": {
+          "a": "brein",
+          "b": "brief",
+          "c": "bruin"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "brein is dieselfde woord: b-r-e-i-n."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-34-Q3",
+      "objective": "AFRFAL-G2-T4-02-34",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: mense",
+        "options": {
+          "a": "mense",
+          "b": "mens",
+          "c": "meng"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "mense is dieselfde woord: m-e-n-s-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-35-Q1",
+      "objective": "AFRFAL-G2-T4-02-35",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: energie",
+        "options": {
+          "a": "energie",
+          "b": "ergens",
+          "c": "eerste"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "energie is dieselfde woord: e-n-e-r-g-i-e."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-35-Q2",
+      "objective": "AFRFAL-G2-T4-02-35",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: geskenk",
+        "options": {
+          "a": "geskenk",
+          "b": "gesig",
+          "c": "geskeur"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "geskenk is dieselfde woord: g-e-s-k-e-n-k."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-02-35-Q3",
+      "objective": "AFRFAL-G2-T4-02-35",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Soek dié woord: oor",
+        "options": {
+          "a": "oor",
+          "b": "oog",
+          "c": "oom"
+        },
+        "hint": "Kyk na elke letter.",
+        "why": "oor is dieselfde woord: o-o-r."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-05-01-Q1",
+      "objective": "AFRFAL-G2-T4-05-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord rym met mat?",
+        "options": {
+          "a": "lat",
+          "b": "mes",
+          "c": "mik"
+        },
+        "hint": "Woorde wat rym, klink aan die einde dieselfde.",
+        "why": "Mat en lat rym."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-05-01-Q2",
+      "objective": "AFRFAL-G2-T4-05-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord rym met mes?",
+        "options": {
+          "a": "ses",
+          "b": "mat",
+          "c": "bok"
+        },
+        "hint": "Woorde wat rym, klink aan die einde dieselfde.",
+        "why": "Mes en ses rym."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-05-01-Q3",
+      "objective": "AFRFAL-G2-T4-05-01",
+      "format": "build_word",
+      "af": {
+        "prompt": "Maak die woord.",
+        "options": {
+          "a": "b",
+          "b": "a",
+          "c": "d",
+          "d": "e",
+          "e": "o"
+        },
+        "hint": "Sê die prent se naam stadig. Soek elke klank.",
+        "why": "Bad: b-a-d."
+      },
+      "answer": "bad",
+      "picture": "bath",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T4-05-02-Q1",
+      "objective": "AFRFAL-G2-T4-05-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord rym met tik?",
+        "options": {
+          "a": "hik",
+          "b": "bok",
+          "c": "bus"
+        },
+        "hint": "Woorde wat rym, klink aan die einde dieselfde.",
+        "why": "Tik en hik rym."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-05-02-Q2",
+      "objective": "AFRFAL-G2-T4-05-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord rym met rok?",
+        "options": {
+          "a": "bok",
+          "b": "tik",
+          "c": "mes"
+        },
+        "hint": "Woorde wat rym, klink aan die einde dieselfde.",
+        "why": "Rok en bok rym."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-05-02-Q3",
+      "objective": "AFRFAL-G2-T4-05-02",
+      "format": "build_word",
+      "af": {
+        "prompt": "Maak die woord.",
+        "options": {
+          "a": "r",
+          "b": "o",
+          "c": "k",
+          "d": "i",
+          "e": "a"
+        },
+        "hint": "Sê die prent se naam stadig. Soek elke klank.",
+        "why": "Rok: r-o-k."
+      },
+      "answer": "rok",
+      "picture": "dress",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T4-05-03-Q1",
+      "objective": "AFRFAL-G2-T4-05-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord rym met bus?",
+        "options": {
+          "a": "lus",
+          "b": "bok",
+          "c": "mes"
+        },
+        "hint": "Woorde wat rym, klink aan die einde dieselfde.",
+        "why": "Bus en lus rym."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-05-03-Q2",
+      "objective": "AFRFAL-G2-T4-05-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "In watter een hoor jy u?",
+        "options": {
+          "a": "bus",
+          "b": "bal",
+          "c": "pen"
+        },
+        "hint": "Sê elke prent se naam stadig.",
+        "why": "Ons hoor u in bus."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bus",
+        "b": "ball",
+        "c": "pen"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T4-05-03-Q3",
+      "objective": "AFRFAL-G2-T4-05-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord het u?",
+        "options": {
+          "a": "mus",
+          "b": "mos",
+          "c": "mis"
+        },
+        "hint": "Soek die letters u.",
+        "why": "Mus het u."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-05-04-Q1",
+      "objective": "AFRFAL-G2-T4-05-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord rym met aap?",
+        "options": {
+          "a": "gaap",
+          "b": "gaan",
+          "c": "gee"
+        },
+        "hint": "Woorde wat rym, klink aan die einde dieselfde.",
+        "why": "Aap en gaap rym."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-05-04-Q2",
+      "objective": "AFRFAL-G2-T4-05-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord rym met tee?",
+        "options": {
+          "a": "see",
+          "b": "teen",
+          "c": "toe"
+        },
+        "hint": "Woorde wat rym, klink aan die einde dieselfde.",
+        "why": "Tee en see rym."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-05-04-Q3",
+      "objective": "AFRFAL-G2-T4-05-04",
+      "format": "build_word",
+      "af": {
+        "prompt": "Maak die woord.",
+        "options": {
+          "a": "m",
+          "b": "aa",
+          "c": "n",
+          "d": "a",
+          "e": "ee"
+        },
+        "hint": "Sê die prent se naam stadig. Soek elke klank.",
+        "why": "Maan: m-aa-n."
+      },
+      "answer": "maan",
+      "picture": "moon",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T4-05-05-Q1",
+      "objective": "AFRFAL-G2-T4-05-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord rym met boog?",
+        "options": {
+          "a": "oog",
+          "b": "boot",
+          "c": "bus"
+        },
+        "hint": "Woorde wat rym, klink aan die einde dieselfde.",
+        "why": "Boog en oog rym."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-05-05-Q2",
+      "objective": "AFRFAL-G2-T4-05-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord rym met muur?",
+        "options": {
+          "a": "duur",
+          "b": "maan",
+          "c": "mes"
+        },
+        "hint": "Woorde wat rym, klink aan die einde dieselfde.",
+        "why": "Muur en duur rym."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-05-05-Q3",
+      "objective": "AFRFAL-G2-T4-05-05",
+      "format": "build_word",
+      "af": {
+        "prompt": "Maak die woord.",
+        "options": {
+          "a": "oo",
+          "b": "g",
+          "c": "o",
+          "d": "uu"
+        },
+        "hint": "Sê die prent se naam stadig. Soek elke klank.",
+        "why": "Oog: oo-g."
+      },
+      "answer": "oog",
+      "picture": "eye",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T4-05-06-Q1",
+      "objective": "AFRFAL-G2-T4-05-06",
+      "format": "build_word",
+      "af": {
+        "prompt": "Maak die woord.",
+        "options": {
+          "a": "b",
+          "b": "oe",
+          "c": "k",
+          "d": "o",
+          "e": "e"
+        },
+        "hint": "Sê die prent se naam stadig. Soek elke klank.",
+        "why": "Boek: b-oe-k."
+      },
+      "answer": "boek",
+      "picture": "book",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T4-05-06-Q2",
+      "objective": "AFRFAL-G2-T4-05-06",
+      "format": "build_word",
+      "af": {
+        "prompt": "Maak die woord.",
+        "options": {
+          "a": "d",
+          "b": "eu",
+          "c": "r",
+          "d": "e",
+          "e": "u"
+        },
+        "hint": "Sê die prent se naam stadig. Soek elke klank.",
+        "why": "Deur: d-eu-r."
+      },
+      "answer": "deur",
+      "picture": "door",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G2-T4-05-06-Q3",
+      "objective": "AFRFAL-G2-T4-05-06",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord rym met koek?",
+        "options": {
+          "a": "boek",
+          "b": "kok",
+          "c": "kaas"
+        },
+        "hint": "Woorde wat rym, klink aan die einde dieselfde.",
+        "why": "Koek en boek rym."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-05-08-Q1",
+      "objective": "AFRFAL-G2-T4-05-08",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord het i?",
+        "options": {
+          "a": "pit",
+          "b": "put",
+          "c": "pot"
+        },
+        "hint": "Soek die letters i.",
+        "why": "Pit het i."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-05-08-Q2",
+      "objective": "AFRFAL-G2-T4-05-08",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord het u?",
+        "options": {
+          "a": "put",
+          "b": "pit",
+          "c": "pet"
+        },
+        "hint": "Soek die letters u.",
+        "why": "Put het u."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-05-08-Q3",
+      "objective": "AFRFAL-G2-T4-05-08",
+      "format": "true_false",
+      "af": {
+        "prompt": "Bus het 'n i.",
+        "hint": "Sê bus stadig.",
+        "why": "B-u-s: bus het 'n u, nie 'n i nie."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "AFRFAL-G2-T4-06-06-Q1",
+      "objective": "AFRFAL-G2-T4-06-06",
+      "format": "order",
+      "af": {
+        "prompt": "Sit die woorde in volgorde.",
+        "options": {
+          "a": "Die",
+          "b": "boelie",
+          "c": "terg",
+          "d": "die",
+          "e": "kinders."
+        },
+        "hint": "Die eerste woord begin met 'n hoofletter. Die laaste woord het 'n punt.",
+        "why": "Die boelie terg die kinders."
+      },
+      "answer": ["a", "b", "c", "d", "e"]
+    },
+    {
+      "id": "AFRFAL-G2-T4-06-06-Q2",
+      "objective": "AFRFAL-G2-T4-06-06",
+      "format": "order",
+      "af": {
+        "prompt": "Sit die woorde in volgorde.",
+        "options": {
+          "a": "Ek",
+          "b": "is",
+          "c": "baie",
+          "d": "kwaad."
+        },
+        "hint": "Die eerste woord begin met 'n hoofletter. Die laaste woord het 'n punt.",
+        "why": "Ek is baie kwaad."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "AFRFAL-G2-T4-06-06-Q3",
+      "objective": "AFRFAL-G2-T4-06-06",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter sin is in volgorde?",
+        "options": {
+          "a": "Ons los die probleem op.",
+          "b": "Ons die probleem los op.",
+          "c": "Probleem ons los die op."
+        },
+        "hint": "Die sin moet sin maak.",
+        "why": "Ons los die probleem op."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G2-T4-06-07-Q1",
+      "objective": "AFRFAL-G2-T4-06-07",
+      "format": "order",
+      "af": {
+        "prompt": "Sit die woorde in volgorde.",
+        "options": {
+          "a": "My",
+          "b": "foon",
+          "c": "is",
+          "d": "nuut."
+        },
+        "hint": "Die eerste woord begin met 'n hoofletter. Die laaste woord het 'n punt.",
+        "why": "My foon is nuut."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "AFRFAL-G2-T4-06-07-Q2",
+      "objective": "AFRFAL-G2-T4-06-07",
+      "format": "order",
+      "af": {
+        "prompt": "Sit die woorde in volgorde.",
+        "options": {
+          "a": "Ons",
+          "b": "kyk",
+          "c": "na",
+          "d": "'n",
+          "e": "video."
+        },
+        "hint": "Die eerste woord begin met 'n hoofletter. Die laaste woord het 'n punt.",
+        "why": "Ons kyk na 'n video."
+      },
+      "answer": ["a", "b", "c", "d", "e"]
+    },
+    {
+      "id": "AFRFAL-G2-T4-06-07-Q3",
+      "objective": "AFRFAL-G2-T4-06-07",
+      "format": "order",
+      "af": {
+        "prompt": "Sit die woorde in volgorde.",
+        "options": {
+          "a": "Pa",
+          "b": "stuur",
+          "c": "vir",
+          "d": "Ma",
+          "e": "'n",
+          "f": "boodskap."
+        },
+        "hint": "Die eerste woord begin met 'n hoofletter. Die laaste woord het 'n punt.",
+        "why": "Pa stuur vir Ma 'n boodskap."
+      },
+      "answer": ["a", "b", "c", "d", "e", "f"]
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "AFRFAL-G2-T1-01-01",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-01-02",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-01-03",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-01",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-02",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-03",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-04",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-05",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-06",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-07",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-08",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-09",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-10",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-11",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-12",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-13",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-14",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-15",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-16",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-17",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-18",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-19",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-20",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-21",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-22",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-23",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-24",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-25",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-26",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-27",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-28",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-29",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-30",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-40",
+      "why": "Sight words for this week: the ATP leaves them to the theme or to revision, so there is no list to practise from."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-41",
+      "why": "Sight words for this week: the ATP leaves them to the theme or to revision, so there is no list to practise from."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-42",
+      "why": "Sight words for this week: the ATP leaves them to the theme or to revision, so there is no list to practise from."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-02-43",
+      "why": "Sight words for this week: the ATP leaves them to the theme or to revision, so there is no list to practise from."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-03-01",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-03-02",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-03-03",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-03-04",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-03-05",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-04-01",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-04-02",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-04-03",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-04-04",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-04-05",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-04-06",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-05-01",
+      "why": "Phonics with the teacher this week: a baseline check, revision or assessment, or a sound the ATP does not name, so there is nothing fixed to practise. The named sounds are practised in their own weeks."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-05-05",
+      "why": "Phonics with the teacher this week: a baseline check, revision or assessment, or a sound the ATP does not name, so there is nothing fixed to practise. The named sounds are practised in their own weeks."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-05-06",
+      "why": "Phonics with the teacher this week: a baseline check, revision or assessment, or a sound the ATP does not name, so there is nothing fixed to practise. The named sounds are practised in their own weeks."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-05-07",
+      "why": "Phonics with the teacher this week: a baseline check, revision or assessment, or a sound the ATP does not name, so there is nothing fixed to practise. The named sounds are practised in their own weeks."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-05-08",
+      "why": "Phonics with the teacher this week: a baseline check, revision or assessment, or a sound the ATP does not name, so there is nothing fixed to practise. The named sounds are practised in their own weeks."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-05-09",
+      "why": "Phonics with the teacher this week: a baseline check, revision or assessment, or a sound the ATP does not name, so there is nothing fixed to practise. The named sounds are practised in their own weeks."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-05-10",
+      "why": "Phonics with the teacher this week: a baseline check, revision or assessment, or a sound the ATP does not name, so there is nothing fixed to practise. The named sounds are practised in their own weeks."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-06-01",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-06-02",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-06-03",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-06-04",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-06-05",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-06-06",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-06-07",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-06-08",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-06-09",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T1-06-10",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-01-01",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-01-02",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-01-03",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-01",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-02",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-03",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-04",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-05",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-06",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-07",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-08",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-09",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-10",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-11",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-12",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-13",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-14",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-15",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-16",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-17",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-18",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-19",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-20",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-41",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-02-42",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-03-01",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-03-02",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-03-03",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-03-04",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-03-05",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-03-06",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-05-01",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-05-02",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-05-03",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-05-04",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-05-05",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-05-06",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-05-07",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-05-08",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-05-09",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T2-05-10",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-01-01",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-01-02",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-01-03",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-01-04",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-01-05",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-01-06",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-01-07",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-01-08",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-01-09",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-01-10",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-02-01",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-02-02",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-02-03",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-02-04",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-02-05",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-02-06",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-02-07",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-02-08",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-02-09",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-02-10",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-02-11",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-02-12",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-02-13",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-02-14",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-02-15",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-02-16",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-02-17",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-02-18",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-02-19",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-02-20",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-03-01",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-03-02",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-03-03",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-03-04",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-03-05",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-03-06",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-03-07",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-03-08",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-03-09",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-03-10",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-04-01",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-05-01",
+      "why": "Phonics with the teacher this week: a baseline check, revision or assessment, or a sound the ATP does not name, so there is nothing fixed to practise. The named sounds are practised in their own weeks."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-05-02",
+      "why": "Phonics with the teacher this week: a baseline check, revision or assessment, or a sound the ATP does not name, so there is nothing fixed to practise. The named sounds are practised in their own weeks."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-05-03",
+      "why": "Phonics with the teacher this week: a baseline check, revision or assessment, or a sound the ATP does not name, so there is nothing fixed to practise. The named sounds are practised in their own weeks."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-05-04",
+      "why": "Phonics with the teacher this week: a baseline check, revision or assessment, or a sound the ATP does not name, so there is nothing fixed to practise. The named sounds are practised in their own weeks."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-05-05",
+      "why": "Phonics with the teacher this week: a baseline check, revision or assessment, or a sound the ATP does not name, so there is nothing fixed to practise. The named sounds are practised in their own weeks."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-05-06",
+      "why": "Phonics with the teacher this week: a baseline check, revision or assessment, or a sound the ATP does not name, so there is nothing fixed to practise. The named sounds are practised in their own weeks."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-05-07",
+      "why": "Phonics with the teacher this week: a baseline check, revision or assessment, or a sound the ATP does not name, so there is nothing fixed to practise. The named sounds are practised in their own weeks."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-05-08",
+      "why": "Phonics with the teacher this week: a baseline check, revision or assessment, or a sound the ATP does not name, so there is nothing fixed to practise. The named sounds are practised in their own weeks."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-05-09",
+      "why": "Phonics with the teacher this week: a baseline check, revision or assessment, or a sound the ATP does not name, so there is nothing fixed to practise. The named sounds are practised in their own weeks."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-05-10",
+      "why": "Phonics with the teacher this week: a baseline check, revision or assessment, or a sound the ATP does not name, so there is nothing fixed to practise. The named sounds are practised in their own weeks."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-06-01",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-06-02",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-06-03",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-06-04",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-06-05",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-06-06",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-06-07",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-06-08",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-06-09",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-06-10",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-06-11",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-06-12",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-06-13",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-06-14",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-06-15",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-06-16",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-06-17",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-06-18",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-06-19",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T3-06-20",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-01-01",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-01-02",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-01-03",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-01-04",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-01-05",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-01-06",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-01-07",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-01-08",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-01-09",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-01-10",
+      "why": "The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-02-01",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-02-02",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-02-03",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-02-04",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-02-05",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-02-06",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-02-07",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-02-08",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-02-09",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-02-10",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-02-11",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-02-12",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-02-13",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-02-14",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-02-15",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-02-16",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-02-17",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-02-18",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-02-27",
+      "why": "Listening and speaking: greetings, routines, songs, rhymes, news and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-02-36",
+      "why": "Sight words for this week: the ATP leaves them to the theme or to revision, so there is no list to practise from."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-03-01",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-04-01",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-04-02",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-04-03",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-04-04",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-04-05",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-04-06",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-04-07",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-04-08",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-04-09",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-04-10",
+      "why": "Reading with the teacher: shared reading of the teacher's book, or group guided reading at the group's level. The sight words and theme words in it are practised."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-05-07",
+      "why": "Phonics with the teacher this week: a baseline check, revision or assessment, or a sound the ATP does not name, so there is nothing fixed to practise. The named sounds are practised in their own weeks."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-05-09",
+      "why": "Phonics with the teacher this week: a baseline check, revision or assessment, or a sound the ATP does not name, so there is nothing fixed to practise. The named sounds are practised in their own weeks."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-05-10",
+      "why": "Phonics with the teacher this week: a baseline check, revision or assessment, or a sound the ATP does not name, so there is nothing fixed to practise. The named sounds are practised in their own weeks."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-06-01",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-06-02",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-06-03",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-06-04",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-06-05",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-06-08",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-06-09",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-06-10",
+      "why": "Writing: the children draw and write their own sentences with a writing frame, on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G2-T4-06-11",
+      "why": "The teacher's resources (big books, flash cards, posters, readers): not a skill to practise."
+    }
+  ]
+}
