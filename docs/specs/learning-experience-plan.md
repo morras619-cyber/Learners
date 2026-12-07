@@ -101,7 +101,7 @@ re-measured at the end of every content stage and reported.
   founder).
 - ~~Grades 1-3 read-aloud~~ decided 7 December 2026: recordings later; start without sound,
   with a hidden "Read to me" button (Stage 35).
-- A costed plan for teacher review: how many questions, roughly how many hours, in what order
-  (offered to the founder; needed for the coverage target).
+- A costed plan for teacher review: written 7 December 2026, `docs/review/teacher-review-plan.md`
+  (open question 78; waiting for the founder's decisions).
 - The artwork: source, right to use it, separate files (open question 72).
 - Measurement and watching children test the app: lawyer and privacy notice (Stage 38).

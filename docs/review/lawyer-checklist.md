@@ -91,3 +91,7 @@ answers below have been decided. Please mark each item "OK", "change" (with what
     wrong, the kind of mistake and the time taken. They are kept until the parent deletes the
     test or the child. Should they be deleted automatically after a time (for example at the
     end of the school year)?
+21. Paid teacher reviewers (`docs/review/teacher-review-plan.md`): what should their contract
+    say about who owns their corrections (they should become ours), confidentiality, working as
+    a contractor rather than an employee, and never seeing learner data? Does a teacher at a
+    public school need anything from their employer before doing paid review work?
