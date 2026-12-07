@@ -1,0 +1,933 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "LO",
+  "grade": 7,
+  "note": "Draft (Stage 38d). Grade 7 Life Orientation, 2026 ATP. Questions are about ideas and made-up people, never about the child's own feelings, body, family or home. Sensitive topics (puberty, peer pressure, abuse, substances, diseases and grief) stay classroom only until the founder decides (Stage 38 flag 2). Physical Education is done, not tapped. Afrikaans terms follow the KABV Lewensoriëntering (2011).",
+  "questions": [
+    {
+      "id": "LO-G7-T1-01-01-Q1",
+      "objective": "LO-G7-T1-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is self-image?",
+        "options": {
+          "a": "How tall a person is",
+          "b": "The clothes a person wears",
+          "c": "How a person sees and thinks about themselves",
+          "d": "A photo of a person"
+        },
+        "hint": "Self means 'me'. Image means 'picture'.",
+        "why": "Self-image is the picture a person has of themselves in their mind."
+      },
+      "af": {
+        "prompt": "Wat is selfbeeld?",
+        "options": {
+          "a": "Hoe lank 'n mens is",
+          "b": "Die klere wat 'n mens dra",
+          "c": "Hoe 'n mens jouself sien en oor jouself dink",
+          "d": "'n Foto van 'n mens"
+        },
+        "hint": "Self beteken 'ek'. Beeld beteken 'prent'.",
+        "why": "Selfbeeld is die prent wat 'n mens in jou gedagtes van jouself het."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "LO-G7-T1-01-01-Q2",
+      "objective": "LO-G7-T1-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which actions help build another person's self-image?",
+        "options": {
+          "a": "Leaving them out of games",
+          "b": "Respecting their culture",
+          "c": "Listening when they speak",
+          "d": "Praising their hard work",
+          "e": "Laughing at their accent"
+        },
+        "hint": "Which actions make someone feel valued?",
+        "why": "Praise, listening and respect for difference build self-image. Teasing and leaving people out break it down."
+      },
+      "af": {
+        "prompt": "Watter optrede help om iemand anders se selfbeeld te bou?",
+        "options": {
+          "a": "Hulle uit speletjies uitlos",
+          "b": "Hulle kultuur respekteer",
+          "c": "Luister wanneer hulle praat",
+          "d": "Hulle prys vir harde werk",
+          "e": "Vir hulle aksent lag"
+        },
+        "hint": "Watter optrede laat iemand waardeer voel?",
+        "why": "Lof, luister en respek vir verskille bou selfbeeld. Spot en uitsluit breek dit af."
+      },
+      "answer": ["b", "c", "d"]
+    },
+    {
+      "id": "LO-G7-T1-01-01-Q3",
+      "objective": "LO-G7-T1-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Respect for diversity means treating people fairly even when they are different from us.",
+        "hint": "Diversity means 'differences'.",
+        "why": "People differ in language, culture, religion and ability. Respect means fair treatment for all."
+      },
+      "af": {
+        "prompt": "Respek vir diversiteit beteken om mense regverdig te behandel, selfs al verskil hulle van ons.",
+        "hint": "Diversiteit beteken 'verskille'.",
+        "why": "Mense verskil in taal, kultuur, geloof en vermoë. Respek beteken almal word regverdig behandel."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LO-G7-T1-01-01-Q4",
+      "objective": "LO-G7-T1-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Zola is good at drawing and enjoys helping younger children. These are Zola's ...",
+        "options": {
+          "a": "positive qualities and interests",
+          "b": "responsibilities",
+          "c": "rights",
+          "d": "weaknesses"
+        },
+        "hint": "Is drawing well a good thing about Zola?",
+        "why": "Abilities and kind habits are positive qualities. Knowing them helps a person's self-image."
+      },
+      "af": {
+        "prompt": "Zola kan goed teken en help graag jonger kinders. Dit is Zola se ...",
+        "options": {
+          "a": "positiewe eienskappe en belangstellings",
+          "b": "verantwoordelikhede",
+          "c": "regte",
+          "d": "tekortkominge"
+        },
+        "hint": "Is goed teken iets goeds van Zola?",
+        "why": "Vermoëns en vriendelike gewoontes is positiewe eienskappe. Om dit te ken, help 'n mens se selfbeeld."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LO-G7-T1-02-01-Q1",
+      "objective": "LO-G7-T1-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does 'reading with understanding' mean?",
+        "options": {
+          "a": "Reading the last page first",
+          "b": "Reading only the pictures",
+          "c": "Knowing what the text means, not only saying the words",
+          "d": "Reading as fast as possible"
+        },
+        "hint": "Understanding is about meaning.",
+        "why": "Reading with understanding means a reader can explain what the text is about."
+      },
+      "af": {
+        "prompt": "Wat beteken 'lees met begrip'?",
+        "options": {
+          "a": "Die laaste bladsy eerste lees",
+          "b": "Net die prente lees",
+          "c": "Weet wat die teks beteken, nie net die woorde sê nie",
+          "d": "So vinnig moontlik lees"
+        },
+        "hint": "Begrip gaan oor betekenis.",
+        "why": "Lees met begrip beteken die leser kan verduidelik waaroor die teks gaan."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "LO-G7-T1-02-01-Q2",
+      "objective": "LO-G7-T1-02-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are good ways to help memory when studying?",
+        "options": {
+          "a": "Making a mind map",
+          "b": "Studying all night before the test",
+          "c": "Studying with the TV on loud",
+          "d": "Studying in short sessions with breaks",
+          "e": "Explaining the work to someone else"
+        },
+        "hint": "Which ways help the brain store and recall facts?",
+        "why": "Mind maps, short sessions and explaining help recall. Tiredness and noise make it harder."
+      },
+      "af": {
+        "prompt": "Watter is goeie maniere om die geheue te help wanneer jy leer?",
+        "options": {
+          "a": "'n Breinkaart maak",
+          "b": "Die hele nag voor die toets leer",
+          "c": "Leer met die TV hard aan",
+          "d": "In kort sessies met pouses leer",
+          "e": "Die werk aan iemand anders verduidelik"
+        },
+        "hint": "Watter maniere help die brein om feite te stoor en te herroep?",
+        "why": "Breinkaarte, kort sessies en verduidelik help om te herroep. Moegheid en geraas maak dit moeiliker."
+      },
+      "answer": ["a", "d", "e"]
+    },
+    {
+      "id": "LO-G7-T1-02-01-Q3",
+      "objective": "LO-G7-T1-02-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put these study steps in a sensible order.",
+        "options": {
+          "a": "Test yourself without looking",
+          "b": "Read the section once to get the main idea",
+          "c": "Make a summary or mind map",
+          "d": "Underline the key words"
+        },
+        "hint": "First understand, then pick out, then summarise, then check.",
+        "why": "Understanding comes first. Testing at the end shows what is remembered."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie studiestappe in 'n sinvolle volgorde.",
+        "options": {
+          "a": "Toets jouself sonder om te kyk",
+          "b": "Lees die afdeling een keer om die hoofgedagte te kry",
+          "c": "Maak 'n opsomming of breinkaart",
+          "d": "Onderstreep die sleutelwoorde"
+        },
+        "hint": "Eers verstaan, dan uitsoek, dan opsom, dan toets.",
+        "why": "Begrip kom eerste. Toets aan die einde wys wat onthou is."
+      },
+      "answer": ["b", "d", "c", "a"]
+    },
+    {
+      "id": "LO-G7-T1-02-01-Q4",
+      "objective": "LO-G7-T1-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Reading for enjoyment can also help a learner read better at school.",
+        "hint": "More reading means more practice.",
+        "why": "Reading for fun builds vocabulary and speed, which helps with school reading too."
+      },
+      "af": {
+        "prompt": "Lees vir genot kan 'n leerder ook help om beter op skool te lees.",
+        "hint": "Meer lees beteken meer oefening.",
+        "why": "Lees vir pret bou woordeskat en spoed, wat ook help met lees op skool."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LO-G7-T2-01-01-Q1",
+      "objective": "LO-G7-T2-01-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each right to a responsibility that goes with it.",
+        "options": {
+          "a": "The right to a clean environment",
+          "b": "The right to freedom of speech",
+          "c": "The right to safety",
+          "d": "The right to education"
+        },
+        "targets": {
+          "p": "Do not hurt other people",
+          "q": "Do not spread hate about others",
+          "r": "Do not litter",
+          "s": "Attend school and do the work"
+        },
+        "hint": "Every right comes with a duty to respect it for others.",
+        "why": "Rights and responsibilities go together: what a person may have, they must also let others have."
+      },
+      "af": {
+        "prompt": "Pas elke reg by 'n verantwoordelikheid wat daarby hoort.",
+        "options": {
+          "a": "Die reg op 'n skoon omgewing",
+          "b": "Die reg op vryheid van spraak",
+          "c": "Die reg op veiligheid",
+          "d": "Die reg op onderwys"
+        },
+        "targets": {
+          "p": "Moenie ander mense seermaak nie",
+          "q": "Moenie haat oor ander versprei nie",
+          "r": "Moenie rommel strooi nie",
+          "s": "Gaan skool toe en doen die werk"
+        },
+        "hint": "Elke reg kom met 'n plig om dit vir ander te respekteer.",
+        "why": "Regte en verantwoordelikhede gaan saam: wat 'n mens mag hê, moet jy ook ander laat hê."
+      },
+      "answer": {
+        "d": "s",
+        "b": "q",
+        "a": "r",
+        "c": "p"
+      }
+    },
+    {
+      "id": "LO-G7-T2-01-01-Q2",
+      "objective": "LO-G7-T2-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where are the human rights of all South Africans written down?",
+        "options": {
+          "a": "In a dictionary",
+          "b": "In the school timetable",
+          "c": "In the newspaper",
+          "d": "In the Bill of Rights in the Constitution"
+        },
+        "hint": "It is the highest law of the country.",
+        "why": "The Bill of Rights is Chapter 2 of the Constitution of South Africa."
+      },
+      "af": {
+        "prompt": "Waar is die menseregte van alle Suid-Afrikaners neergeskryf?",
+        "options": {
+          "a": "In 'n woordeboek",
+          "b": "In die skoolrooster",
+          "c": "In die koerant",
+          "d": "In die Handves van Regte in die Grondwet"
+        },
+        "hint": "Dit is die hoogste wet van die land.",
+        "why": "Die Handves van Regte is Hoofstuk 2 van die Grondwet van Suid-Afrika."
+      },
+      "answer": "d"
+    },
+    {
+      "id": "LO-G7-T2-01-01-Q3",
+      "objective": "LO-G7-T2-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which show fair play in sport?",
+        "options": {
+          "a": "Following the referee's decision",
+          "b": "Shaking hands with the other team",
+          "c": "Giving everyone a turn",
+          "d": "Tripping a player on purpose"
+        },
+        "hint": "Fair play means values, trust and respect.",
+        "why": "Respecting opponents, rules and turns is fair play. Hurting a player on purpose is not."
+      },
+      "af": {
+        "prompt": "Watter wys regverdige spel in sport?",
+        "options": {
+          "a": "Die skeidsregter se besluit volg",
+          "b": "Hande skud met die ander span",
+          "c": "Almal 'n beurt gee",
+          "d": "'n Speler doelbewus pootjie"
+        },
+        "hint": "Regverdige spel beteken waardes, vertroue en respek.",
+        "why": "Respek vir teenstanders, reëls en beurte is regverdige spel. 'n Speler doelbewus seermaak is nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "LO-G7-T2-01-01-Q4",
+      "objective": "LO-G7-T2-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Only adults have human rights in South Africa.",
+        "hint": "Think about the word 'everyone' in the Bill of Rights.",
+        "why": "Everyone has human rights, and the Constitution has a section on children's rights too."
+      },
+      "af": {
+        "prompt": "Net volwassenes het menseregte in Suid-Afrika.",
+        "hint": "Dink aan die woord 'almal' in die Handves van Regte.",
+        "why": "Almal het menseregte, en die Grondwet het ook 'n artikel oor kinders se regte."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "LO-G7-T2-02-01-Q1",
+      "objective": "LO-G7-T2-02-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each career to a career field.",
+        "options": {
+          "a": "Teacher",
+          "b": "Accountant",
+          "c": "Electrician",
+          "d": "Nurse"
+        },
+        "targets": {
+          "p": "Health",
+          "q": "Business and finance",
+          "r": "Engineering and technology",
+          "s": "Education"
+        },
+        "hint": "Where does each person work, and with what?",
+        "why": "Careers are grouped into fields that share skills and work environments."
+      },
+      "af": {
+        "prompt": "Pas elke beroep by 'n loopbaanveld.",
+        "options": {
+          "a": "Onderwyser",
+          "b": "Rekenmeester",
+          "c": "Elektrisiën",
+          "d": "Verpleegster"
+        },
+        "targets": {
+          "p": "Gesondheid",
+          "q": "Sake en finansies",
+          "r": "Ingenieurswese en tegnologie",
+          "s": "Onderwys"
+        },
+        "hint": "Waar werk elke persoon, en waarmee?",
+        "why": "Beroepe word in velde gegroepeer wat vaardighede en werksomgewings deel."
+      },
+      "answer": {
+        "d": "p",
+        "c": "r",
+        "b": "q",
+        "a": "s"
+      }
+    },
+    {
+      "id": "LO-G7-T2-02-01-Q2",
+      "objective": "LO-G7-T2-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Thabo enjoys Natural Sciences and Maths and likes caring for people. Which career field may suit him?",
+        "options": {
+          "a": "Law",
+          "b": "Health",
+          "c": "Arts and music",
+          "d": "Tourism"
+        },
+        "hint": "Which field uses science and caring for people?",
+        "why": "Interests and school subjects point to career fields. Science plus caring points to health careers."
+      },
+      "af": {
+        "prompt": "Thabo geniet Natuurwetenskappe en Wiskunde en sorg graag vir mense. Watter loopbaanveld kan hom pas?",
+        "options": {
+          "a": "Regte",
+          "b": "Gesondheid",
+          "c": "Kuns en musiek",
+          "d": "Toerisme"
+        },
+        "hint": "Watter veld gebruik wetenskap en sorg vir mense?",
+        "why": "Belangstellings en skoolvakke wys na loopbaanvelde. Wetenskap plus sorg wys na gesondheidsberoepe."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "LO-G7-T2-02-01-Q3",
+      "objective": "LO-G7-T2-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Some careers need many years of study after school.",
+        "hint": "Think of doctors and engineers.",
+        "why": "Each career field has its own requirements: level of schooling and how long the study takes."
+      },
+      "af": {
+        "prompt": "Sommige beroepe vereis baie jare studie ná skool.",
+        "hint": "Dink aan dokters en ingenieurs.",
+        "why": "Elke loopbaanveld het sy eie vereistes: skoolvlak en hoe lank die studie duur."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LO-G7-T3-01-02-Q1",
+      "objective": "LO-G7-T3-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are local environmental health problems?",
+        "options": {
+          "a": "A new library opening",
+          "b": "Smoke from burning tyres",
+          "c": "Illegal dumping of rubbish",
+          "d": "Dirty water in a river"
+        },
+        "hint": "Which make people's surroundings unhealthy?",
+        "why": "Dumping, dirty water and smoke can make people ill. A library is not a health problem."
+      },
+      "af": {
+        "prompt": "Watter is plaaslike omgewingsgesondheidsprobleme?",
+        "options": {
+          "a": "'n Nuwe biblioteek wat oopmaak",
+          "b": "Rook van brandende bande",
+          "c": "Onwettige storting van vullis",
+          "d": "Vuil water in 'n rivier"
+        },
+        "hint": "Watter maak mense se omgewing ongesond?",
+        "why": "Storting, vuil water en rook kan mense siek maak. 'n Biblioteek is nie 'n gesondheidsprobleem nie."
+      },
+      "answer": ["b", "c", "d"]
+    },
+    {
+      "id": "LO-G7-T3-01-02-Q2",
+      "objective": "LO-G7-T3-01-02",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps of an action plan for a dirty park in order.",
+        "options": {
+          "a": "Check if the park stays clean",
+          "b": "Identify the problem: rubbish in the park",
+          "c": "Find out the causes",
+          "d": "Plan a clean-up and ask for bins",
+          "e": "Carry out the plan"
+        },
+        "hint": "Problem, causes, plan, act, check.",
+        "why": "Problem-solving starts with naming the problem and ends with checking whether the plan worked."
+      },
+      "af": {
+        "prompt": "Rangskik die stappe van 'n aksieplan vir 'n vuil park.",
+        "options": {
+          "a": "Kyk of die park skoon bly",
+          "b": "Identifiseer die probleem: vullis in die park",
+          "c": "Vind die oorsake uit",
+          "d": "Beplan 'n skoonmaak en vra vir vullisdromme",
+          "e": "Voer die plan uit"
+        },
+        "hint": "Probleem, oorsake, plan, doen, kyk.",
+        "why": "Probleemoplossing begin deur die probleem te benoem en eindig deur te kyk of die plan gewerk het."
+      },
+      "answer": ["b", "c", "d", "e", "a"]
+    },
+    {
+      "id": "LO-G7-T3-01-02-Q3",
+      "objective": "LO-G7-T3-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is an environmentally sound choice?",
+        "options": {
+          "a": "Leaving taps running",
+          "b": "Recycling cans and paper",
+          "c": "Throwing oil down the drain",
+          "d": "Burning plastic bags"
+        },
+        "hint": "Which choice protects the environment?",
+        "why": "Recycling reduces waste. The others pollute air or water or waste resources."
+      },
+      "af": {
+        "prompt": "Watter is 'n omgewingsvriendelike keuse?",
+        "options": {
+          "a": "Krane laat loop",
+          "b": "Blikkies en papier herwin",
+          "c": "Olie in die drein gooi",
+          "d": "Plastieksakke verbrand"
+        },
+        "hint": "Watter keuse beskerm die omgewing?",
+        "why": "Herwinning verminder afval. Die ander besoedel lug of water of mors hulpbronne."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "LO-G7-T3-02-01-Q1",
+      "objective": "LO-G7-T3-02-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each career to its tools.",
+        "options": {
+          "a": "Chef",
+          "b": "Plumber",
+          "c": "Farmer",
+          "d": "Doctor"
+        },
+        "targets": {
+          "p": "Knives, pots and an oven",
+          "q": "A stethoscope",
+          "r": "A tractor and seeds",
+          "s": "Pipes and a wrench"
+        },
+        "hint": "What does each person use every day at work?",
+        "why": "Each career has its own tools or working equipment."
+      },
+      "af": {
+        "prompt": "Pas elke beroep by sy gereedskap.",
+        "options": {
+          "a": "Sjef",
+          "b": "Loodgieter",
+          "c": "Boer",
+          "d": "Dokter"
+        },
+        "targets": {
+          "p": "Messe, potte en 'n oond",
+          "q": "'n Stetoskoop",
+          "r": "'n Trekker en saad",
+          "s": "Pype en 'n moersleutel"
+        },
+        "hint": "Wat gebruik elke persoon elke dag by die werk?",
+        "why": "Elke beroep het sy eie gereedskap of werkstoerusting."
+      },
+      "answer": {
+        "a": "p",
+        "b": "s",
+        "d": "q",
+        "c": "r"
+      }
+    },
+    {
+      "id": "LO-G7-T3-02-01-Q2",
+      "objective": "LO-G7-T3-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A firefighter wears special clothes at work. This is part of the career's ...",
+        "options": {
+          "a": "employer",
+          "b": "salary",
+          "c": "dress code",
+          "d": "school subjects"
+        },
+        "hint": "What a person must wear at work.",
+        "why": "Many careers have a dress code, often for safety, like a firefighter's protective suit."
+      },
+      "af": {
+        "prompt": "'n Brandweerman dra spesiale klere by die werk. Dit is deel van die beroep se ...",
+        "options": {
+          "a": "werkgewer",
+          "b": "salaris",
+          "c": "kleredrag",
+          "d": "skoolvakke"
+        },
+        "hint": "Wat 'n mens by die werk moet dra.",
+        "why": "Baie beroepe het 'n kleredrag, dikwels vir veiligheid, soos 'n brandweerman se beskermende pak."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "LO-G7-T3-02-01-Q3",
+      "objective": "LO-G7-T3-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A person's employer is the person or organisation that pays them to work.",
+        "hint": "Employ means 'give work to'.",
+        "why": "The employer gives the work and pays the employee."
+      },
+      "af": {
+        "prompt": "'n Persoon se werkgewer is die persoon of organisasie wat hulle betaal om te werk.",
+        "hint": "In diens neem beteken 'werk gee'.",
+        "why": "Die werkgewer gee die werk en betaal die werknemer."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LO-G7-T3-02-01-Q4",
+      "objective": "LO-G7-T3-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why is work important for people, besides earning money?",
+        "options": {
+          "a": "It means they never have to learn again",
+          "b": "It stops them from having friends",
+          "c": "It is only important for adults over 60",
+          "d": "It helps people use their talents and reach their potential"
+        },
+        "hint": "The ATP speaks of 'personal needs and potential'.",
+        "why": "Work can meet personal needs and help people grow and use their abilities."
+      },
+      "af": {
+        "prompt": "Hoekom is werk belangrik vir mense, behalwe om geld te verdien?",
+        "options": {
+          "a": "Dit beteken hulle hoef nooit weer te leer nie",
+          "b": "Dit keer dat hulle vriende het",
+          "c": "Dit is net belangrik vir volwassenes oor 60",
+          "d": "Dit help mense om hul talente te gebruik en hul potensiaal te bereik"
+        },
+        "hint": "Dink aan 'persoonlike behoeftes en potensiaal'.",
+        "why": "Werk kan persoonlike behoeftes bevredig en mense help groei en hul vermoëns gebruik."
+      },
+      "answer": "d"
+    },
+    {
+      "id": "LO-G7-T4-01-01-Q1",
+      "objective": "LO-G7-T4-01-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each example to the factor that influences food choice.",
+        "options": {
+          "a": "A festival has special traditional food",
+          "b": "Mangoes grow well where a family lives",
+          "c": "Friends all buy chips at break",
+          "d": "Meat costs a lot this month"
+        },
+        "targets": {
+          "p": "Ecological",
+          "q": "Economic",
+          "r": "Social",
+          "s": "Cultural"
+        },
+        "hint": "Ecological = nature, social = people, economic = money, cultural = traditions.",
+        "why": "Many factors shape what people eat: environment, friends, money and culture."
+      },
+      "af": {
+        "prompt": "Pas elke voorbeeld by die faktor wat voedselkeuse beïnvloed.",
+        "options": {
+          "a": "'n Fees het spesiale tradisionele kos",
+          "b": "Mango's groei goed waar 'n gesin woon",
+          "c": "Vriende koop almal skyfies met pouse",
+          "d": "Vleis kos baie hierdie maand"
+        },
+        "targets": {
+          "p": "Ekologies",
+          "q": "Ekonomies",
+          "r": "Sosiaal",
+          "s": "Kultureel"
+        },
+        "hint": "Ekologies = natuur, sosiaal = mense, ekonomies = geld, kultureel = tradisies.",
+        "why": "Baie faktore bepaal wat mense eet: omgewing, vriende, geld en kultuur."
+      },
+      "answer": {
+        "b": "p",
+        "c": "r",
+        "d": "q",
+        "a": "s"
+      }
+    },
+    {
+      "id": "LO-G7-T4-01-01-Q2",
+      "objective": "LO-G7-T4-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which ideas improve the nutritional value of a diet?",
+        "options": {
+          "a": "Eating sweets at every meal",
+          "b": "Choosing brown bread instead of white",
+          "c": "Drinking water instead of fizzy drinks",
+          "d": "Eating more vegetables and fruit"
+        },
+        "hint": "Which choices add goodness and cut sugar?",
+        "why": "Vegetables, water and whole grains add nutrients. Sweets add sugar and little else."
+      },
+      "af": {
+        "prompt": "Watter idees verbeter die voedingswaarde van 'n dieet?",
+        "options": {
+          "a": "Lekkers by elke maaltyd eet",
+          "b": "Bruinbrood kies in plaas van witbrood",
+          "c": "Water drink in plaas van gaskoeldrank",
+          "d": "Meer groente en vrugte eet"
+        },
+        "hint": "Watter keuses voeg voedingstowwe by en sny suiker?",
+        "why": "Groente, water en volgraan voeg voedingstowwe by. Lekkers voeg suiker by en min anders."
+      },
+      "answer": ["b", "c", "d"]
+    },
+    {
+      "id": "LO-G7-T4-01-01-Q3",
+      "objective": "LO-G7-T4-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A plan for healthy eating can include eating breakfast every day.",
+        "hint": "Breakfast gives energy for the school day.",
+        "why": "Regular meals, starting with breakfast, are part of healthy eating habits."
+      },
+      "af": {
+        "prompt": "'n Plan vir gesonde eetgewoontes kan insluit om elke dag ontbyt te eet.",
+        "hint": "Ontbyt gee energie vir die skooldag.",
+        "why": "Gereelde maaltye, wat met ontbyt begin, is deel van gesonde eetgewoontes."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LO-G7-T4-03-01-Q1",
+      "objective": "LO-G7-T4-03-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each religion to its scripture.",
+        "options": {
+          "a": "Islam",
+          "b": "Hinduism",
+          "c": "Christianity",
+          "d": "Judaism"
+        },
+        "targets": {
+          "p": "The Qur'an",
+          "q": "The Bible",
+          "r": "The Vedas",
+          "s": "The Torah"
+        },
+        "hint": "Scriptures are holy writings.",
+        "why": "Each major religion has holy writings that believers read and respect."
+      },
+      "af": {
+        "prompt": "Pas elke geloof by sy geskrif.",
+        "options": {
+          "a": "Islam",
+          "b": "Hindoeïsme",
+          "c": "Christendom",
+          "d": "Judaïsme"
+        },
+        "targets": {
+          "p": "Die Koran",
+          "q": "Die Bybel",
+          "r": "Die Vedas",
+          "s": "Die Torah"
+        },
+        "hint": "Geskrifte is heilige geskrifte.",
+        "why": "Elke groot geloof het heilige geskrifte wat gelowiges lees en respekteer."
+      },
+      "answer": {
+        "c": "q",
+        "a": "p",
+        "d": "s",
+        "b": "r"
+      }
+    },
+    {
+      "id": "LO-G7-T4-03-01-Q2",
+      "objective": "LO-G7-T4-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In African religion, teachings are mostly passed on through ...",
+        "options": {
+          "a": "television",
+          "b": "one printed holy book",
+          "c": "text messages",
+          "d": "oral traditions: stories, songs and sayings"
+        },
+        "hint": "Oral means 'spoken'.",
+        "why": "Oral traditions are teachings handed down by word of mouth from elders."
+      },
+      "af": {
+        "prompt": "In Afrika-geloof word leringe meestal oorgedra deur ...",
+        "options": {
+          "a": "televisie",
+          "b": "een gedrukte heilige boek",
+          "c": "teksboodskappe",
+          "d": "mondelinge tradisies: stories, liedere en gesegdes"
+        },
+        "hint": "Mondeling beteken 'gesproke'.",
+        "why": "Mondelinge tradisies is leringe wat mondeling deur ouer mense oorgedra word."
+      },
+      "answer": "d"
+    },
+    {
+      "id": "LO-G7-T4-03-01-Q3",
+      "objective": "LO-G7-T4-03-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "South Africa has people of many different religions.",
+        "hint": "The ATP lists seven religions.",
+        "why": "Judaism, Christianity, Islam, Hinduism, Buddhism, the Bahá'í faith and African religion are all practised here."
+      },
+      "af": {
+        "prompt": "Suid-Afrika het mense van baie verskillende gelowe.",
+        "hint": "Die ATP noem sewe gelowe.",
+        "why": "Judaïsme, Christendom, Islam, Hindoeïsme, Boeddhisme, die Bahá'í-geloof en Afrika-geloof word almal hier beoefen."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LO-G7-T4-03-01-Q4",
+      "objective": "LO-G7-T4-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which religion's teachings come from the Buddha?",
+        "options": {
+          "a": "Buddhism",
+          "b": "Judaism",
+          "c": "Islam",
+          "d": "Christianity"
+        },
+        "hint": "The name of the religion comes from his name.",
+        "why": "Buddhism follows the teachings of the Buddha, written in texts such as the Tripitaka."
+      },
+      "af": {
+        "prompt": "Watter geloof se leringe kom van die Boeddha?",
+        "options": {
+          "a": "Boeddhisme",
+          "b": "Judaïsme",
+          "c": "Islam",
+          "d": "Christendom"
+        },
+        "hint": "Die geloof se naam kom van sy naam.",
+        "why": "Boeddhisme volg die leringe van die Boeddha, neergeskryf in tekste soos die Tripitaka."
+      },
+      "answer": "a"
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "LO-G7-T1-01-02",
+      "why": "Classroom only for now (Stage 38 flag 2): a sensitive topic (body privacy, substances, bullying, abuse, HIV and AIDS, puberty, grief or crime). Waiting for the founder's decision on sensitive topics, which may need a teacher's and a lawyer's view."
+    },
+    {
+      "objective": "LO-G7-T1-01-03",
+      "why": "Classroom only for now (Stage 38 flag 2): a sensitive topic (body privacy, substances, bullying, abuse, HIV and AIDS, puberty, grief or crime). Waiting for the founder's decision on sensitive topics, which may need a teacher's and a lawyer's view."
+    },
+    {
+      "objective": "LO-G7-T1-03-01",
+      "why": "Physical Education: the child takes part in movement, games or athletics. Done, not tapped."
+    },
+    {
+      "objective": "LO-G7-T1-03-02",
+      "why": "Physical Education: the child takes part in movement, games or athletics. Done, not tapped."
+    },
+    {
+      "objective": "LO-G7-T1-03-03",
+      "why": "Physical Education: the child takes part in movement, games or athletics. Done, not tapped."
+    },
+    {
+      "objective": "LO-G7-T1-03-04",
+      "why": "Physical Education: the child takes part in movement, games or athletics. Done, not tapped."
+    },
+    {
+      "objective": "LO-G7-T2-01-02",
+      "why": "Classroom only for now (Stage 38 flag 2): a sensitive topic (body privacy, substances, bullying, abuse, HIV and AIDS, puberty, grief or crime). Waiting for the founder's decision on sensitive topics, which may need a teacher's and a lawyer's view."
+    },
+    {
+      "objective": "LO-G7-T2-03-01",
+      "why": "An assessment, revision or task row, not a new skill."
+    },
+    {
+      "objective": "LO-G7-T2-03-02",
+      "why": "An assessment, revision or task row, not a new skill."
+    },
+    {
+      "objective": "LO-G7-T2-03-03",
+      "why": "An assessment, revision or task row, not a new skill."
+    },
+    {
+      "objective": "LO-G7-T2-03-04",
+      "why": "An assessment, revision or task row, not a new skill."
+    },
+    {
+      "objective": "LO-G7-T2-04-01",
+      "why": "Physical Education: the child takes part in movement, games or athletics. Done, not tapped."
+    },
+    {
+      "objective": "LO-G7-T2-04-02",
+      "why": "Physical Education: the child takes part in movement, games or athletics. Done, not tapped."
+    },
+    {
+      "objective": "LO-G7-T2-04-03",
+      "why": "Physical Education: the child takes part in movement, games or athletics. Done, not tapped."
+    },
+    {
+      "objective": "LO-G7-T3-01-01",
+      "why": "Classroom only for now (Stage 38 flag 2): a sensitive topic (body privacy, substances, bullying, abuse, HIV and AIDS, puberty, grief or crime). Waiting for the founder's decision on sensitive topics, which may need a teacher's and a lawyer's view."
+    },
+    {
+      "objective": "LO-G7-T3-03-01",
+      "why": "Physical Education: the child takes part in movement, games or athletics. Done, not tapped."
+    },
+    {
+      "objective": "LO-G7-T3-03-02",
+      "why": "Physical Education: the child takes part in movement, games or athletics. Done, not tapped."
+    },
+    {
+      "objective": "LO-G7-T3-03-03",
+      "why": "Physical Education: the child takes part in movement, games or athletics. Done, not tapped."
+    },
+    {
+      "objective": "LO-G7-T4-02-01",
+      "why": "Classroom only for now (Stage 38 flag 2): a sensitive topic (body privacy, substances, bullying, abuse, HIV and AIDS, puberty, grief or crime). Waiting for the founder's decision on sensitive topics, which may need a teacher's and a lawyer's view."
+    },
+    {
+      "objective": "LO-G7-T4-04-01",
+      "why": "An assessment, revision or task row, not a new skill."
+    },
+    {
+      "objective": "LO-G7-T4-04-02",
+      "why": "An assessment, revision or task row, not a new skill."
+    },
+    {
+      "objective": "LO-G7-T4-04-03",
+      "why": "An assessment, revision or task row, not a new skill."
+    },
+    {
+      "objective": "LO-G7-T4-04-04",
+      "why": "An assessment, revision or task row, not a new skill."
+    },
+    {
+      "objective": "LO-G7-T4-05-01",
+      "why": "Physical Education: the child takes part in movement, games or athletics. Done, not tapped."
+    },
+    {
+      "objective": "LO-G7-T4-05-02",
+      "why": "Physical Education: the child takes part in movement, games or athletics. Done, not tapped."
+    },
+    {
+      "objective": "LO-G7-T4-05-03",
+      "why": "Physical Education: the child takes part in movement, games or athletics. Done, not tapped."
+    }
+  ]
+}

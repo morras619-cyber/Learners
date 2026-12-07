@@ -2,7 +2,8 @@
  * The maths link files (data/curriculum/grade{1..7}_maths_question_templates.json):
  *  - every ATP maths objective is covered exactly once: quizzed, an at-home activity, or
  *    waiting for a question kind ("later");
- *  - every link really makes sound questions, at every level, in English and Afrikaans.
+ *  - every link really makes sound questions, at every level, in English and Afrikaans (the
+ *    Grade 7 EMS money-sum links too).
  */
 import { readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -46,6 +47,18 @@ describe.each([1, 2, 3, 4, 5, 6, 7])("Grade %i maths links", (grade) => {
       "codes not in the ATP",
     ).toEqual([]);
   });
+});
+
+/** Every link file: the maths ones, and the Grade 7 EMS money sums (Stage 38d). */
+const LINK_FILES = [
+  ...[1, 2, 3, 4, 5, 6, 7].map((g) => `grade${g}_maths_question_templates.json`),
+  "grade7_ems_question_templates.json",
+];
+
+describe.each(LINK_FILES)("%s", (name) => {
+  const file = readTemplateFile(`${DIR}/${name}`);
+  // The same random draws as before for the maths files (seed = grade).
+  const seed = Number(/grade(\d)/.exec(name)![1]) + (name.includes("_ems_") ? 100 : 0);
 
   it("says where every range comes from", () => {
     for (const q of file.questions) expect(q.basis.length, q.objectiveCode).toBeGreaterThan(10);
@@ -55,7 +68,7 @@ describe.each([1, 2, 3, 4, 5, 6, 7])("Grade %i maths links", (grade) => {
     ["en", en],
     ["af", af],
   ] as const)("makes sound questions at every level (%s)", (lang, m) => {
-    const rng = seededRng(grade * 31 + (lang === "af" ? 1 : 0));
+    const rng = seededRng(seed * 31 + (lang === "af" ? 1 : 0));
     const problems: string[] = [];
     const check = (ok: boolean, what: string) => {
       if (!ok && problems.length < 20) problems.push(what);

@@ -4,6 +4,7 @@
  */
 import { ALGEBRA_TEMPLATES } from "./algebra";
 import { DATA_TEMPLATES } from "./data";
+import { EMS_TEMPLATES } from "./ems";
 import { FRACTION_TEMPLATES } from "./fractions";
 import { MEASUREMENT_TEMPLATES } from "./measurement";
 import { NUMBER_TEMPLATES } from "./number";
@@ -20,4 +21,5 @@ export const MORE_TEMPLATES = {
   ...SHAPE_TEMPLATES,
   ...DATA_TEMPLATES,
   ...PUZZLE_TEMPLATES,
+  ...EMS_TEMPLATES,
 } as const;

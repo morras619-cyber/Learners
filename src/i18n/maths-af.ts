@@ -713,4 +713,41 @@ export const mathsAf: MathsMessages = {
     cubes: "'n Boks gebou van klein blokkies",
     cuboid: (l: S, w: S, h: S) => `'n Boks ${l} cm lank, ${w} cm breed en ${h} cm hoog`,
   },
+  /** Stage 38d: Graad 7 EBW-geldsomme (src/practice/maths/ems.ts). Konsep, vir 'n onderwyser om na te gaan. */
+  ems: {
+    profitOf: (r: S) => `Wins van ${r}`,
+    lossOf: (r: S) => `Verlies van ${r}`,
+    profitLoss: (income: S, expenses: S) =>
+      `'n Klein besigheid het hierdie maand 'n inkomste van ${income} en uitgawes van ${expenses} gehad. Het dit 'n wins of 'n verlies gemaak?`,
+    compareIncome: (profit: boolean) =>
+      profit
+        ? "Die inkomste is meer as die uitgawes, so daar is 'n wins."
+        : "Die uitgawes is meer as die inkomste, so daar is 'n verlies.",
+    profitLossStep: (profit: boolean, sum: S) =>
+      profit ? `Wins = inkomste − uitgawes: ${sum}.` : `Verlies = uitgawes − inkomste: ${sum}.`,
+    assets: ["'n fiets", "spaargeld in die bank", "'n selfoon", "'n skoolbaadjie", "'n sokkerbal"],
+    liabilities: [
+      "geld wat aan 'n vriend geskuld word",
+      "'n onbetaalde winkelrekening",
+      "geld wat by 'n broer geleen is",
+    ],
+    netWorth: (a1: S, x: S, a2: S, y: S, l1: S, owe: S) =>
+      `Sam se bates is ${a1} ter waarde van ${x} en ${a2} ter waarde van ${y}. Sam se las is ${l1} van ${owe}. Wat is Sam se netto verdienste, in rand?`,
+    addAssets: "Tel die bates bymekaar (wat Sam besit).",
+    netWorthStep: (sum: S) => `Netto verdienste = bates − laste: ${sum}.`,
+    spending: ["vervoer", "middagete", "lugtyd", "skryfbehoeftes", "'n geskenk"],
+    budget: (income: S, e1: S, a: S, e2: S, b: S) =>
+      `Lerato se maandelikse begroting: inkomste ${income}. Sy beplan om ${a} aan ${e1} en ${b} aan ${e2} te spandeer. Hoeveel rand bly oor om te spaar?`,
+    addExpenses: "Tel die beplande uitgawes bymekaar.",
+    budgetStep: (sum: S) => `Inkomste − uitgawes = spaargeld: ${sum}.`,
+    stock: ["muffins", "armbande", "bottels sap", "pakkies springmielies", "boekmerke"],
+    trading: (thing: S, n: S, cost: S, sell: S) =>
+      `Op Entrepreneursdag koop Musa ${n} ${thing} teen 'n kosprys van ${cost} elk en verkoop hulle almal teen ${sell} elk. Wat is sy wins, in rand?`,
+    profitEach: "Wins op een item = verkoopsprys − kosprys.",
+    tradingStep: (each: S, n: S, total: S) => `${each} wins op elk van ${n} items = ${total}.`,
+    totalCost: (fixed: S, thing: S, n: S, each: S) =>
+      `Dit kos ${fixed} om 'n stalletjie te huur ('n vaste koste). Om ${thing} te maak, kos ${each} elk ('n veranderlike koste). Wat is die totale koste om ${n} ${thing} te maak, in rand?`,
+    variableCost: "Veranderlike koste = aantal items × koste van elkeen.",
+    totalCostStep: (sum: S) => `Totale koste = vaste koste + veranderlike koste: ${sum}.`,
+  },
 };

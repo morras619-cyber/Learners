@@ -1,0 +1,2497 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "EMS",
+  "grade": 7,
+  "note": "Draft (Stage 38d). Grade 7 Economic and Management Sciences, 2026 ATP. Concept questions only: every money sum comes from a template where the code works out the answer (data/curriculum/grade7_ems_question_templates.json). Afrikaans terms follow the KABV Ekonomiese en Bestuurswetenskappe (2011).",
+  "questions": [
+    {
+      "id": "EMS-G7-T1-01-01-Q1",
+      "objective": "EMS-G7-T1-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Before money, how did people get the things they needed?",
+        "options": {
+          "a": "By using bank cards",
+          "b": "By swapping goods with each other",
+          "c": "By writing cheques",
+          "d": "By buying online"
+        },
+        "hint": "Think of a time long before shops and banks.",
+        "why": "Without money, people traded goods directly. This is called bartering."
+      },
+      "af": {
+        "prompt": "Hoe het mense, voor geld, die dinge gekry wat hulle nodig gehad het?",
+        "options": {
+          "a": "Deur bankkaarte te gebruik",
+          "b": "Deur goedere met mekaar te ruil",
+          "c": "Deur tjeks te skryf",
+          "d": "Deur aanlyn te koop"
+        },
+        "hint": "Dink aan 'n tyd lank voor winkels en banke.",
+        "why": "Sonder geld het mense goedere direk geruil. Dit word ruilhandel genoem."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "EMS-G7-T1-01-01-Q2",
+      "objective": "EMS-G7-T1-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Life without money is harder because a trader must find someone who has the right goods and also wants what the trader offers.",
+        "hint": "A farmer with goats wants shoes. Does the shoemaker want a goat?",
+        "why": "Both people must want what the other has. Money solves this problem."
+      },
+      "af": {
+        "prompt": "Lewe sonder geld is moeiliker omdat 'n handelaar iemand moet kry wat die regte goedere het en ook wil hê wat die handelaar aanbied.",
+        "hint": "'n Boer met bokke wil skoene hê. Wil die skoenmaker 'n bok hê?",
+        "why": "Albei mense moet wil hê wat die ander het. Geld los hierdie probleem op."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T1-01-01-Q3",
+      "objective": "EMS-G7-T1-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are part of the economy?",
+        "options": {
+          "a": "Providing services",
+          "b": "Buying and selling",
+          "c": "Making goods",
+          "d": "Sleeping"
+        },
+        "hint": "The economy is about producing and exchanging.",
+        "why": "The economy is how people make, buy, sell and use goods and services."
+      },
+      "af": {
+        "prompt": "Watter is deel van die ekonomie?",
+        "options": {
+          "a": "Dienste lewer",
+          "b": "Koop en verkoop",
+          "c": "Goedere maak",
+          "d": "Slaap"
+        },
+        "hint": "Die ekonomie gaan oor produseer en ruil.",
+        "why": "Die ekonomie is hoe mense goedere en dienste maak, koop, verkoop en gebruik."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "EMS-G7-T1-02-01-Q1",
+      "objective": "EMS-G7-T1-02-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put the history of money in order, from oldest to newest.",
+        "options": {
+          "a": "Bartering",
+          "b": "Paper money",
+          "c": "Coins",
+          "d": "Electronic banking"
+        },
+        "hint": "Swapping came first. Computers came last.",
+        "why": "People bartered first, then used coins, then paper money, and now electronic banking."
+      },
+      "af": {
+        "prompt": "Rangskik die geskiedenis van geld van oudste tot nuutste.",
+        "options": {
+          "a": "Ruilhandel",
+          "b": "Papiergeld",
+          "c": "Munte",
+          "d": "Elektroniese bankwese"
+        },
+        "hint": "Ruil het eerste gekom. Rekenaars het laaste gekom.",
+        "why": "Mense het eers geruil, toe munte gebruik, toe papiergeld, en nou elektroniese bankwese."
+      },
+      "answer": ["a", "c", "b", "d"]
+    },
+    {
+      "id": "EMS-G7-T1-02-01-Q2",
+      "objective": "EMS-G7-T1-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a promissory note?",
+        "options": {
+          "a": "A shopping list",
+          "b": "A written promise to pay someone later",
+          "c": "A coin made of gold",
+          "d": "A school report"
+        },
+        "hint": "'Promissory' comes from 'promise'.",
+        "why": "A promissory note is a written promise to pay. It was an early step towards paper money."
+      },
+      "af": {
+        "prompt": "Wat is 'n promesse?",
+        "options": {
+          "a": "'n Inkopielys",
+          "b": "'n Geskrewe belofte om iemand later te betaal",
+          "c": "'n Munt van goud",
+          "d": "'n Skoolrapport"
+        },
+        "hint": "Dink aan 'n skuldbewys.",
+        "why": "'n Promesse (skuldbewys) is 'n geskrewe belofte om te betaal. Dit was 'n vroeë stap na papiergeld."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "EMS-G7-T1-02-01-Q3",
+      "objective": "EMS-G7-T1-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "In bartering, people use coins to pay for goods.",
+        "hint": "Bartering is swapping.",
+        "why": "Bartering means exchanging goods or services directly, with no money."
+      },
+      "af": {
+        "prompt": "By ruilhandel gebruik mense munte om vir goedere te betaal.",
+        "hint": "Ruilhandel is ruil.",
+        "why": "Ruilhandel beteken om goedere of dienste direk te ruil, sonder geld."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "EMS-G7-T1-02-01-Q4",
+      "objective": "EMS-G7-T1-02-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each society to how people mostly got goods.",
+        "options": {
+          "a": "Modern society",
+          "b": "Traditional society"
+        },
+        "targets": {
+          "p": "Buy goods with money in shops",
+          "q": "Made or swapped what they needed"
+        },
+        "hint": "Which one has shops and money?",
+        "why": "Traditional societies produced for themselves and bartered. Modern societies use money."
+      },
+      "af": {
+        "prompt": "Pas elke samelewing by hoe mense meestal goedere gekry het.",
+        "options": {
+          "a": "Moderne samelewing",
+          "b": "Tradisionele samelewing"
+        },
+        "targets": {
+          "p": "Koop goedere met geld in winkels",
+          "q": "Het gemaak of geruil wat hulle nodig gehad het"
+        },
+        "hint": "Watter een het winkels en geld?",
+        "why": "Tradisionele samelewings het vir hulself geproduseer en geruil. Moderne samelewings gebruik geld."
+      },
+      "answer": {
+        "b": "q",
+        "a": "p"
+      }
+    },
+    {
+      "id": "EMS-G7-T1-02-02-Q1",
+      "objective": "EMS-G7-T1-02-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are examples of electronic banking?",
+        "options": {
+          "a": "Drawing cash at an ATM",
+          "b": "Paying with a bank card",
+          "c": "Swapping a goat for a bag of maize",
+          "d": "Sending money with a banking app"
+        },
+        "hint": "Electronic means using computers and machines.",
+        "why": "Cards, apps and ATMs use computers. Swapping goods is bartering."
+      },
+      "af": {
+        "prompt": "Watter is voorbeelde van elektroniese bankwese?",
+        "options": {
+          "a": "Kontant by 'n OTM trek",
+          "b": "Met 'n bankkaart betaal",
+          "c": "'n Bok vir 'n sak mielies ruil",
+          "d": "Geld met 'n bankprogram stuur"
+        },
+        "hint": "Elektronies beteken met rekenaars en masjiene.",
+        "why": "Kaarte, programme en OTM's gebruik rekenaars. Goedere ruil is ruilhandel."
+      },
+      "answer": ["a", "b", "d"]
+    },
+    {
+      "id": "EMS-G7-T1-02-02-Q2",
+      "objective": "EMS-G7-T1-02-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each role of money to its meaning.",
+        "options": {
+          "a": "Store of value",
+          "b": "Measure of value",
+          "c": "Medium of exchange"
+        },
+        "targets": {
+          "p": "Used to buy and sell",
+          "q": "Shows what things are worth",
+          "r": "Can be saved for later"
+        },
+        "hint": "Think about buying, saving and pricing.",
+        "why": "Money helps people buy, save and compare the value of things."
+      },
+      "af": {
+        "prompt": "Pas elke rol van geld by sy betekenis.",
+        "options": {
+          "a": "Bewaarder van waarde",
+          "b": "Maatstaf van waarde",
+          "c": "Ruilmiddel"
+        },
+        "targets": {
+          "p": "Gebruik om te koop en te verkoop",
+          "q": "Wys wat dinge werd is",
+          "r": "Kan vir later gespaar word"
+        },
+        "hint": "Dink aan koop, spaar en pryse.",
+        "why": "Geld help mense om te koop, te spaar en die waarde van dinge te vergelyk."
+      },
+      "answer": {
+        "c": "p",
+        "a": "r",
+        "b": "q"
+      }
+    },
+    {
+      "id": "EMS-G7-T1-02-02-Q3",
+      "objective": "EMS-G7-T1-02-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Money makes trading easier than bartering.",
+        "hint": "Everyone accepts money.",
+        "why": "Money is accepted by everyone, so people do not need to find a matching swap."
+      },
+      "af": {
+        "prompt": "Geld maak handel makliker as ruilhandel.",
+        "hint": "Almal aanvaar geld.",
+        "why": "Almal aanvaar geld, so mense hoef nie 'n passende ruil te soek nie."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T1-03-01-Q1",
+      "objective": "EMS-G7-T1-03-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are needs?",
+        "options": {
+          "a": "Designer sneakers",
+          "b": "Shelter",
+          "c": "A games console",
+          "d": "Clean water",
+          "e": "Food"
+        },
+        "hint": "Needs are things people cannot live without.",
+        "why": "Food, water and shelter are needs. A games console and designer sneakers are wants."
+      },
+      "af": {
+        "prompt": "Watter is behoeftes?",
+        "options": {
+          "a": "Ontwerpertekkies",
+          "b": "Skuiling",
+          "c": "'n Speletjiekonsole",
+          "d": "Skoon water",
+          "e": "Kos"
+        },
+        "hint": "Behoeftes is dinge waarsonder mense nie kan lewe nie.",
+        "why": "Kos, water en skuiling is behoeftes. 'n Speletjiekonsole en ontwerpertekkies is begeertes."
+      },
+      "answer": ["b", "d", "e"]
+    },
+    {
+      "id": "EMS-G7-T1-03-01-Q2",
+      "objective": "EMS-G7-T1-03-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each basic need to who it belongs to.",
+        "options": {
+          "a": "A clinic",
+          "b": "A safe house",
+          "c": "Roads and electricity for all"
+        },
+        "targets": {
+          "p": "A community",
+          "q": "A country",
+          "r": "A family"
+        },
+        "hint": "Think from small (family) to big (country).",
+        "why": "Individuals, families, communities and countries all have basic needs."
+      },
+      "af": {
+        "prompt": "Pas elke basiese behoefte by wie dit behoort.",
+        "options": {
+          "a": "'n Kliniek",
+          "b": "'n Veilige huis",
+          "c": "Paaie en elektrisiteit vir almal"
+        },
+        "targets": {
+          "p": "'n Gemeenskap",
+          "q": "'n Land",
+          "r": "'n Gesin"
+        },
+        "hint": "Dink van klein (gesin) na groot (land).",
+        "why": "Individue, gesinne, gemeenskappe en lande het almal basiese behoeftes."
+      },
+      "answer": {
+        "b": "r",
+        "a": "p",
+        "c": "q"
+      }
+    },
+    {
+      "id": "EMS-G7-T1-03-01-Q3",
+      "objective": "EMS-G7-T1-03-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A cellphone with the newest games is a need.",
+        "hint": "Can a person live without the newest games?",
+        "why": "The newest games are a want: nice to have, but not needed to live."
+      },
+      "af": {
+        "prompt": "'n Selfoon met die nuutste speletjies is 'n behoefte.",
+        "hint": "Kan 'n mens sonder die nuutste speletjies lewe?",
+        "why": "Die nuutste speletjies is 'n begeerte: lekker om te hê, maar nie nodig om te lewe nie."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "EMS-G7-T1-03-02-Q1",
+      "objective": "EMS-G7-T1-03-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are primary needs?",
+        "options": {
+          "a": "Transport",
+          "b": "Water",
+          "c": "Education",
+          "d": "Food",
+          "e": "Clothing"
+        },
+        "hint": "Primary needs keep people alive.",
+        "why": "Primary needs are for survival (food, water, shelter, clothing). Secondary needs improve life (education, transport)."
+      },
+      "af": {
+        "prompt": "Watter is primêre behoeftes?",
+        "options": {
+          "a": "Vervoer",
+          "b": "Water",
+          "c": "Onderwys",
+          "d": "Kos",
+          "e": "Klere"
+        },
+        "hint": "Primêre behoeftes hou mense aan die lewe.",
+        "why": "Primêre behoeftes is om te oorleef (kos, water, skuiling, klere). Sekondêre behoeftes verbeter die lewe (onderwys, vervoer)."
+      },
+      "answer": ["b", "d", "e"]
+    },
+    {
+      "id": "EMS-G7-T1-03-02-Q2",
+      "objective": "EMS-G7-T1-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why must people make choices about what to buy?",
+        "options": {
+          "a": "Money never runs out",
+          "b": "Shops close early",
+          "c": "Wants are unlimited but resources are limited",
+          "d": "Everyone wants the same things"
+        },
+        "hint": "There is never enough money for everything.",
+        "why": "Because resources are limited and wants are unlimited, people must choose."
+      },
+      "af": {
+        "prompt": "Hoekom moet mense keuses maak oor wat om te koop?",
+        "options": {
+          "a": "Geld raak nooit op nie",
+          "b": "Winkels maak vroeg toe",
+          "c": "Begeertes is onbeperk maar hulpbronne is beperk",
+          "d": "Almal wil dieselfde dinge hê"
+        },
+        "hint": "Daar is nooit genoeg geld vir alles nie.",
+        "why": "Omdat hulpbronne beperk en begeertes onbeperk is, moet mense kies."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "EMS-G7-T1-03-02-Q3",
+      "objective": "EMS-G7-T1-03-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Once a person's wants are met, they usually have no new wants.",
+        "hint": "Wants are unlimited.",
+        "why": "Wants are unlimited: when one is met, new wants appear."
+      },
+      "af": {
+        "prompt": "Wanneer 'n mens se begeertes bevredig is, het hulle gewoonlik geen nuwe begeertes nie.",
+        "hint": "Begeertes is onbeperk.",
+        "why": "Begeertes is onbeperk: wanneer een bevredig is, kom nuwes by."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "EMS-G7-T1-04-01-Q1",
+      "objective": "EMS-G7-T1-04-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are services?",
+        "options": {
+          "a": "A haircut",
+          "b": "A taxi ride",
+          "c": "A pair of shoes",
+          "d": "A loaf of bread",
+          "e": "A doctor's visit"
+        },
+        "hint": "Goods can be touched. Services are work done for someone.",
+        "why": "Haircuts, taxi rides and doctor's visits are services. Bread and shoes are goods."
+      },
+      "af": {
+        "prompt": "Watter is dienste?",
+        "options": {
+          "a": "'n Haarsny",
+          "b": "'n Taxirit",
+          "c": "'n Paar skoene",
+          "d": "'n Brood",
+          "e": "'n Doktersbesoek"
+        },
+        "hint": "Goedere kan aangeraak word. Dienste is werk wat vir iemand gedoen word.",
+        "why": "'n Haarsny, taxirit en doktersbesoek is dienste. Brood en skoene is goedere."
+      },
+      "answer": ["a", "b", "e"]
+    },
+    {
+      "id": "EMS-G7-T1-04-01-Q2",
+      "objective": "EMS-G7-T1-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A baker makes bread and sells it. The baker is a ...",
+        "options": {
+          "a": "need",
+          "b": "producer",
+          "c": "service",
+          "d": "consumer"
+        },
+        "hint": "Produce means 'make'.",
+        "why": "Producers make goods or provide services. Consumers buy and use them."
+      },
+      "af": {
+        "prompt": "'n Bakker bak brood en verkoop dit. Die bakker is 'n ...",
+        "options": {
+          "a": "behoefte",
+          "b": "produsent",
+          "c": "diens",
+          "d": "verbruiker"
+        },
+        "hint": "Produseer beteken 'maak'.",
+        "why": "Produsente maak goedere of lewer dienste. Verbruikers koop en gebruik dit."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "EMS-G7-T1-04-01-Q3",
+      "objective": "EMS-G7-T1-04-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A person can be a producer and a consumer.",
+        "hint": "The baker also buys flour.",
+        "why": "Everyone consumes. Many people also produce goods or services at work."
+      },
+      "af": {
+        "prompt": "'n Mens kan 'n produsent en 'n verbruiker wees.",
+        "hint": "Die bakker koop ook meel.",
+        "why": "Almal verbruik. Baie mense produseer ook goedere of dienste by die werk."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T1-04-02-Q1",
+      "objective": "EMS-G7-T1-04-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which show using goods efficiently?",
+        "options": {
+          "a": "Recycling paper",
+          "b": "Fixing a torn school bag",
+          "c": "Reusing glass jars for storage",
+          "d": "Throwing away food that is still good"
+        },
+        "hint": "Which actions avoid waste?",
+        "why": "Reusing, recycling and repairing make goods last. Throwing away good food wastes it."
+      },
+      "af": {
+        "prompt": "Watter wys dat goedere doeltreffend gebruik word?",
+        "options": {
+          "a": "Papier herwin",
+          "b": "'n Geskeurde skooltas regmaak",
+          "c": "Glasflesse hergebruik om dinge te bêre",
+          "d": "Kos weggooi wat nog goed is"
+        },
+        "hint": "Watter optrede vermy vermorsing?",
+        "why": "Hergebruik, herwin en regmaak laat goedere langer hou. Goeie kos weggooi is vermorsing."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "EMS-G7-T1-04-02-Q2",
+      "objective": "EMS-G7-T1-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Turning old plastic bottles into new products is called ___.",
+        "options": {
+          "a": "bartering",
+          "b": "recycling",
+          "c": "advertising"
+        },
+        "hint": "Re- means 'again'; cycle means 'go round'.",
+        "why": "Recycling turns used materials into new goods, so fewer resources are used."
+      },
+      "af": {
+        "prompt": "Om ou plastiekbottels in nuwe produkte te verander, word ___ genoem.",
+        "options": {
+          "a": "ruilhandel",
+          "b": "herwinning",
+          "c": "reklame"
+        },
+        "hint": "Her- beteken 'weer'.",
+        "why": "Herwinning maak nuwe goedere van gebruikte materiale, sodat minder hulpbronne gebruik word."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "EMS-G7-T1-04-02-Q3",
+      "objective": "EMS-G7-T1-04-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Using resources carefully helps more needs and wants to be met.",
+        "hint": "Resources are limited.",
+        "why": "When less is wasted, the same resources go further."
+      },
+      "af": {
+        "prompt": "Om hulpbronne versigtig te gebruik, help dat meer behoeftes en begeertes bevredig word.",
+        "hint": "Hulpbronne is beperk.",
+        "why": "Wanneer minder vermors word, gaan dieselfde hulpbronne verder."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T1-05-01-Q1",
+      "objective": "EMS-G7-T1-05-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which can help fight inequality?",
+        "options": {
+          "a": "Skills training",
+          "b": "Fair pay for work",
+          "c": "Keeping some people out of school",
+          "d": "Good education for all children"
+        },
+        "hint": "What gives people more chances?",
+        "why": "Education, skills and fair pay give people more opportunities."
+      },
+      "af": {
+        "prompt": "Watter kan help om ongelykheid te beveg?",
+        "options": {
+          "a": "Vaardigheidsopleiding",
+          "b": "Regverdige betaling vir werk",
+          "c": "Sommige mense uit die skool hou",
+          "d": "Goeie onderwys vir alle kinders"
+        },
+        "hint": "Wat gee mense meer kanse?",
+        "why": "Onderwys, vaardighede en regverdige betaling gee mense meer geleenthede."
+      },
+      "answer": ["a", "b", "d"]
+    },
+    {
+      "id": "EMS-G7-T1-05-01-Q2",
+      "objective": "EMS-G7-T1-05-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does 'inequality' mean in the economy?",
+        "options": {
+          "a": "Shops sell different goods",
+          "b": "Prices go up every year",
+          "c": "Everyone earns exactly the same",
+          "d": "Some people have much more money and chances than others"
+        },
+        "hint": "Equal means 'the same'.",
+        "why": "Inequality is a big gap between those who have a lot and those who have little."
+      },
+      "af": {
+        "prompt": "Wat beteken 'ongelykheid' in die ekonomie?",
+        "options": {
+          "a": "Winkels verkoop verskillende goedere",
+          "b": "Pryse styg elke jaar",
+          "c": "Almal verdien presies dieselfde",
+          "d": "Sommige mense het baie meer geld en kanse as ander"
+        },
+        "hint": "Gelyk beteken 'dieselfde'.",
+        "why": "Ongelykheid is 'n groot gaping tussen dié wat baie het en dié wat min het."
+      },
+      "answer": "d"
+    },
+    {
+      "id": "EMS-G7-T1-05-01-Q3",
+      "objective": "EMS-G7-T1-05-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Unfair laws of the past are one cause of inequality in South Africa today.",
+        "hint": "Think about apartheid.",
+        "why": "Apartheid laws limited education, jobs and land for many people, and the effects are still felt."
+      },
+      "af": {
+        "prompt": "Onregverdige wette van die verlede is een oorsaak van ongelykheid in Suid-Afrika vandag.",
+        "hint": "Dink aan apartheid.",
+        "why": "Apartheidswette het onderwys, werk en grond vir baie mense beperk, en die gevolge word steeds gevoel."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T1-05-02-Q1",
+      "objective": "EMS-G7-T1-05-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each challenge to where it is most common.",
+        "options": {
+          "a": "Traffic and overcrowding",
+          "b": "Long distances to clinics and shops"
+        },
+        "targets": {
+          "p": "Rural areas",
+          "q": "Urban areas"
+        },
+        "hint": "Rural = countryside, urban = cities.",
+        "why": "Rural areas are far from services. Cities are crowded."
+      },
+      "af": {
+        "prompt": "Pas elke uitdaging by waar dit die meeste voorkom.",
+        "options": {
+          "a": "Verkeer en oorbevolking",
+          "b": "Lang afstande na klinieke en winkels"
+        },
+        "targets": {
+          "p": "Landelike gebiede",
+          "q": "Stedelike gebiede"
+        },
+        "hint": "Landelik = platteland, stedelik = stede.",
+        "why": "Landelike gebiede is ver van dienste. Stede is oorvol."
+      },
+      "answer": {
+        "b": "p",
+        "a": "q"
+      }
+    },
+    {
+      "id": "EMS-G7-T1-05-02-Q2",
+      "objective": "EMS-G7-T1-05-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is a sustainable job opportunity?",
+        "options": {
+          "a": "Selling umbrellas only on one rainy day",
+          "b": "Cutting down all the trees to sell once",
+          "c": "A community vegetable garden that sells produce every season",
+          "d": "A job that ends after one week"
+        },
+        "hint": "Sustainable means it can carry on for a long time.",
+        "why": "A sustainable job keeps going and does not use up its resources."
+      },
+      "af": {
+        "prompt": "Watter is 'n volhoubare werkgeleentheid?",
+        "options": {
+          "a": "Sambrele net op een reënerige dag verkoop",
+          "b": "Al die bome afkap om een keer te verkoop",
+          "c": "'n Gemeenskapsgroentetuin wat elke seisoen produkte verkoop",
+          "d": "'n Werk wat ná een week eindig"
+        },
+        "hint": "Volhoubaar beteken dit kan lank aanhou.",
+        "why": "'n Volhoubare werk hou aan en gebruik nie sy hulpbronne op nie."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "EMS-G7-T1-05-02-Q3",
+      "objective": "EMS-G7-T1-05-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Many people move from rural areas to cities to look for work.",
+        "hint": "Where are most jobs?",
+        "why": "Cities have more jobs, so many people move there. This is called urbanisation."
+      },
+      "af": {
+        "prompt": "Baie mense trek van landelike gebiede na stede om werk te soek.",
+        "hint": "Waar is die meeste werk?",
+        "why": "Stede het meer werk, so baie mense trek soontoe. Dit word verstedeliking genoem."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T2-02-01-Q1",
+      "objective": "EMS-G7-T2-02-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each word to its meaning.",
+        "options": {
+          "a": "Assets",
+          "b": "Liabilities",
+          "c": "Income",
+          "d": "Capital"
+        },
+        "targets": {
+          "p": "What a person or business owns",
+          "q": "Money that comes in",
+          "r": "Money the owner puts in to start a business",
+          "s": "What a person or business owes"
+        },
+        "hint": "Own, owe, start, in.",
+        "why": "These are the basic accounting words."
+      },
+      "af": {
+        "prompt": "Pas elke woord by sy betekenis.",
+        "options": {
+          "a": "Bates",
+          "b": "Laste",
+          "c": "Inkomste",
+          "d": "Kapitaal"
+        },
+        "targets": {
+          "p": "Wat 'n persoon of besigheid besit",
+          "q": "Geld wat inkom",
+          "r": "Geld wat die eienaar insit om 'n besigheid te begin",
+          "s": "Wat 'n persoon of besigheid skuld"
+        },
+        "hint": "Besit, skuld, begin, in.",
+        "why": "Dit is die basiese rekeningkundige woorde."
+      },
+      "answer": {
+        "a": "p",
+        "b": "s",
+        "d": "r",
+        "c": "q"
+      }
+    },
+    {
+      "id": "EMS-G7-T2-02-01-Q2",
+      "objective": "EMS-G7-T2-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A business's income is more than its expenses. This means it made a ...",
+        "options": {
+          "a": "loss",
+          "b": "profit",
+          "c": "liability",
+          "d": "budget"
+        },
+        "hint": "More money in than out.",
+        "why": "Profit = income − expenses, when income is bigger."
+      },
+      "af": {
+        "prompt": "'n Besigheid se inkomste is meer as sy uitgawes. Dit beteken dit het 'n ... gemaak.",
+        "options": {
+          "a": "verlies",
+          "b": "wins",
+          "c": "las",
+          "d": "begroting"
+        },
+        "hint": "Meer geld in as uit.",
+        "why": "Wins = inkomste − uitgawes, wanneer inkomste groter is."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "EMS-G7-T2-02-01-Q3",
+      "objective": "EMS-G7-T2-02-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are assets of a small business?",
+        "options": {
+          "a": "Stock to sell",
+          "b": "Money in the bank",
+          "c": "A loan it must pay back",
+          "d": "A delivery bicycle"
+        },
+        "hint": "Assets are owned. Liabilities are owed.",
+        "why": "A bicycle, money and stock are owned. A loan is owed, so it is a liability."
+      },
+      "af": {
+        "prompt": "Watter is bates van 'n klein besigheid?",
+        "options": {
+          "a": "Voorraad om te verkoop",
+          "b": "Geld in die bank",
+          "c": "'n Lening wat hy moet terugbetaal",
+          "d": "'n Afleweringsfiets"
+        },
+        "hint": "Bates word besit. Laste word geskuld.",
+        "why": "'n Fiets, geld en voorraad word besit. 'n Lening word geskuld, so dit is 'n las."
+      },
+      "answer": ["a", "b", "d"]
+    },
+    {
+      "id": "EMS-G7-T2-02-02-Q1",
+      "objective": "EMS-G7-T2-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why should a business keep financial records?",
+        "options": {
+          "a": "So it never has to pay tax",
+          "b": "Because records are pretty",
+          "c": "To know where its money comes from and goes",
+          "d": "To make the office look busy"
+        },
+        "hint": "Records show every transaction.",
+        "why": "Records of each transaction show income, expenses and whether there is a profit or loss."
+      },
+      "af": {
+        "prompt": "Hoekom moet 'n besigheid finansiële rekords hou?",
+        "options": {
+          "a": "Sodat dit nooit belasting hoef te betaal nie",
+          "b": "Omdat rekords mooi is",
+          "c": "Om te weet waar sy geld vandaan kom en heen gaan",
+          "d": "Om die kantoor besig te laat lyk"
+        },
+        "hint": "Rekords wys elke transaksie.",
+        "why": "Rekords van elke transaksie wys inkomste, uitgawes en of daar 'n wins of verlies is."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "EMS-G7-T2-02-02-Q2",
+      "objective": "EMS-G7-T2-02-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "A loss happens when expenses are more than income.",
+        "hint": "More money out than in.",
+        "why": "Loss = expenses − income, when expenses are bigger."
+      },
+      "af": {
+        "prompt": "'n Verlies gebeur wanneer uitgawes meer as inkomste is.",
+        "hint": "Meer geld uit as in.",
+        "why": "Verlies = uitgawes − inkomste, wanneer uitgawes groter is."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T2-02-02-Q3",
+      "objective": "EMS-G7-T2-02-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Buying, selling, paying or receiving money is called a ___.",
+        "options": {
+          "a": "liability",
+          "b": "barter",
+          "c": "transaction"
+        },
+        "hint": "It is one event where money changes hands.",
+        "why": "A transaction is any exchange of money, goods or services that is recorded."
+      },
+      "af": {
+        "prompt": "Koop, verkoop, betaal of geld ontvang word 'n ___ genoem.",
+        "options": {
+          "a": "las",
+          "b": "ruil",
+          "c": "transaksie"
+        },
+        "hint": "Dit is een gebeurtenis waar geld van hand verwissel.",
+        "why": "'n Transaksie is enige ruil van geld, goedere of dienste wat aangeteken word."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "EMS-G7-T2-03-01-Q1",
+      "objective": "EMS-G7-T2-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How is net worth worked out?",
+        "options": {
+          "a": "Liabilities − assets",
+          "b": "Income + expenses",
+          "c": "Assets − liabilities",
+          "d": "Assets + liabilities"
+        },
+        "hint": "What is owned, take away what is owed.",
+        "why": "Net worth = assets − liabilities."
+      },
+      "af": {
+        "prompt": "Hoe word netto verdienste bereken?",
+        "options": {
+          "a": "Laste − bates",
+          "b": "Inkomste + uitgawes",
+          "c": "Bates − laste",
+          "d": "Bates + laste"
+        },
+        "hint": "Wat besit word, min wat geskuld word.",
+        "why": "Netto verdienste = bates − laste."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "EMS-G7-T2-03-01-Q2",
+      "objective": "EMS-G7-T2-03-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which belong on a personal statement of net worth as assets?",
+        "options": {
+          "a": "A cellphone",
+          "b": "Savings",
+          "c": "A bicycle",
+          "d": "Money owed to a friend"
+        },
+        "hint": "Assets are things owned that have value.",
+        "why": "A bicycle, savings and a phone are assets. Money owed is a liability."
+      },
+      "af": {
+        "prompt": "Watter hoort as bates op 'n persoonlike staat van netto verdienste?",
+        "options": {
+          "a": "'n Selfoon",
+          "b": "Spaargeld",
+          "c": "'n Fiets",
+          "d": "Geld wat aan 'n vriend geskuld word"
+        },
+        "hint": "Bates is dinge wat besit word en waarde het.",
+        "why": "'n Fiets, spaargeld en 'n selfoon is bates. Geld wat geskuld word, is 'n las."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "EMS-G7-T2-03-01-Q3",
+      "objective": "EMS-G7-T2-03-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "If a person's liabilities grow and assets stay the same, their net worth goes down.",
+        "hint": "More is taken away.",
+        "why": "Net worth = assets − liabilities, so bigger liabilities mean smaller net worth."
+      },
+      "af": {
+        "prompt": "As 'n persoon se laste groei en bates dieselfde bly, gaan hulle netto verdienste af.",
+        "hint": "Meer word afgetrek.",
+        "why": "Netto verdienste = bates − laste, so groter laste beteken kleiner netto verdienste."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T2-03-02-Q1",
+      "objective": "EMS-G7-T2-03-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each spaza shop item to the word that describes it.",
+        "options": {
+          "a": "A loan from a supplier",
+          "b": "The shop's fridge",
+          "c": "Paying rent",
+          "d": "Money from selling bread"
+        },
+        "targets": {
+          "p": "Expense",
+          "q": "Asset",
+          "r": "Income",
+          "s": "Liability"
+        },
+        "hint": "In, out, owned, owed.",
+        "why": "Sales are income, rent is an expense, the fridge is owned (asset) and the loan is owed (liability)."
+      },
+      "af": {
+        "prompt": "Pas elke spazawinkel-item by die woord wat dit beskryf.",
+        "options": {
+          "a": "'n Lening van 'n verskaffer",
+          "b": "Die winkel se yskas",
+          "c": "Huur betaal",
+          "d": "Geld uit broodverkope"
+        },
+        "targets": {
+          "p": "Uitgawe",
+          "q": "Bate",
+          "r": "Inkomste",
+          "s": "Las"
+        },
+        "hint": "In, uit, besit, geskuld.",
+        "why": "Verkope is inkomste, huur is 'n uitgawe, die yskas word besit (bate) en die lening word geskuld (las)."
+      },
+      "answer": {
+        "d": "r",
+        "c": "p",
+        "b": "q",
+        "a": "s"
+      }
+    },
+    {
+      "id": "EMS-G7-T2-03-02-Q2",
+      "objective": "EMS-G7-T2-03-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are business expenses?",
+        "options": {
+          "a": "Wages for workers",
+          "b": "Buying stock",
+          "c": "Transport costs",
+          "d": "Money from sales"
+        },
+        "hint": "Which ones cost the business money?",
+        "why": "Wages, stock and transport cost money. Sales are income."
+      },
+      "af": {
+        "prompt": "Watter is besigheidsuitgawes?",
+        "options": {
+          "a": "Lone vir werkers",
+          "b": "Voorraad koop",
+          "c": "Vervoerkoste",
+          "d": "Geld uit verkope"
+        },
+        "hint": "Watter kos die besigheid geld?",
+        "why": "Lone, voorraad en vervoer kos geld. Verkope is inkomste."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "EMS-G7-T2-03-02-Q3",
+      "objective": "EMS-G7-T2-03-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Money a business earns from selling its goods is called income.",
+        "hint": "Money coming in.",
+        "why": "Sales are the main income of most businesses."
+      },
+      "af": {
+        "prompt": "Geld wat 'n besigheid verdien deur sy goedere te verkoop, word inkomste genoem.",
+        "hint": "Geld wat inkom.",
+        "why": "Verkope is die hoofinkomste van meeste besighede."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T2-03-03-Q1",
+      "objective": "EMS-G7-T2-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the difference between saving and investing?",
+        "options": {
+          "a": "There is no difference",
+          "b": "Investing means hiding money under a bed",
+          "c": "Investing puts money where it can grow, often with more risk",
+          "d": "Saving means spending money quickly"
+        },
+        "hint": "Which one aims to make money grow?",
+        "why": "Saving keeps money safe for later. Investing aims for growth, with some risk."
+      },
+      "af": {
+        "prompt": "Wat is die verskil tussen spaar en belê?",
+        "options": {
+          "a": "Daar is geen verskil nie",
+          "b": "Belê beteken om geld onder 'n bed weg te steek",
+          "c": "Belê sit geld waar dit kan groei, dikwels met meer risiko",
+          "d": "Spaar beteken om geld vinnig te spandeer"
+        },
+        "hint": "Watter een probeer geld laat groei?",
+        "why": "Spaar hou geld veilig vir later. Belê mik na groei, met 'n bietjie risiko."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "EMS-G7-T2-03-03-Q2",
+      "objective": "EMS-G7-T2-03-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Money in a savings account can earn interest.",
+        "hint": "The bank pays a little extra.",
+        "why": "Banks pay interest on savings, so the money grows slowly."
+      },
+      "af": {
+        "prompt": "Geld in 'n spaarrekening kan rente verdien.",
+        "hint": "Die bank betaal 'n bietjie ekstra.",
+        "why": "Banke betaal rente op spaargeld, so die geld groei stadig."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T2-03-03-Q3",
+      "objective": "EMS-G7-T2-03-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are good reasons to save?",
+        "options": {
+          "a": "To spend it all today",
+          "b": "To earn interest",
+          "c": "For emergencies",
+          "d": "For a future goal"
+        },
+        "hint": "Saving is for later.",
+        "why": "People save for emergencies, goals and interest. Spending it all is not saving."
+      },
+      "af": {
+        "prompt": "Watter is goeie redes om te spaar?",
+        "options": {
+          "a": "Om alles vandag te spandeer",
+          "b": "Om rente te verdien",
+          "c": "Vir noodgevalle",
+          "d": "Vir 'n toekomstige doel"
+        },
+        "hint": "Spaar is vir later.",
+        "why": "Mense spaar vir noodgevalle, doelwitte en rente. Alles spandeer is nie spaar nie."
+      },
+      "answer": ["b", "c", "d"]
+    },
+    {
+      "id": "EMS-G7-T2-04-01-Q1",
+      "objective": "EMS-G7-T2-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a budget?",
+        "options": {
+          "a": "A type of loan",
+          "b": "A bank card",
+          "c": "A receipt from a shop",
+          "d": "A plan for how money will be earned and spent"
+        },
+        "hint": "It is made before spending.",
+        "why": "A budget plans income and expenditure ahead of time."
+      },
+      "af": {
+        "prompt": "Wat is 'n begroting?",
+        "options": {
+          "a": "'n Soort lening",
+          "b": "'n Bankkaart",
+          "c": "'n Strokie van 'n winkel",
+          "d": "'n Plan vir hoe geld verdien en spandeer sal word"
+        },
+        "hint": "Dit word gemaak voor spandeer.",
+        "why": "'n Begroting beplan inkomste en uitgawes vooruit."
+      },
+      "answer": "d"
+    },
+    {
+      "id": "EMS-G7-T2-04-01-Q2",
+      "objective": "EMS-G7-T2-04-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps of making a personal budget in order.",
+        "options": {
+          "a": "Decide what to save or cut",
+          "b": "List planned expenses",
+          "c": "List all income",
+          "d": "Subtract expenses from income"
+        },
+        "hint": "Start with money coming in.",
+        "why": "Income first, then expenses, then the difference shows what can be saved."
+      },
+      "af": {
+        "prompt": "Rangskik die stappe om 'n persoonlike begroting te maak.",
+        "options": {
+          "a": "Besluit wat om te spaar of te sny",
+          "b": "Lys beplande uitgawes",
+          "c": "Lys alle inkomste",
+          "d": "Trek uitgawes van inkomste af"
+        },
+        "hint": "Begin met geld wat inkom.",
+        "why": "Inkomste eerste, dan uitgawes, dan wys die verskil wat gespaar kan word."
+      },
+      "answer": ["c", "b", "d", "a"]
+    },
+    {
+      "id": "EMS-G7-T2-04-01-Q3",
+      "objective": "EMS-G7-T2-04-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A good budget plans to spend more than the income.",
+        "hint": "What happens if spending is more than income?",
+        "why": "Spending more than income leads to debt. A good budget keeps expenses below income."
+      },
+      "af": {
+        "prompt": "'n Goeie begroting beplan om meer as die inkomste te spandeer.",
+        "hint": "Wat gebeur as spandering meer as inkomste is?",
+        "why": "Meer spandeer as inkomste lei tot skuld. 'n Goeie begroting hou uitgawes onder inkomste."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "EMS-G7-T2-04-02-Q1",
+      "objective": "EMS-G7-T2-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why does a business make a budget?",
+        "options": {
+          "a": "To plan income and expenses so it can make a profit",
+          "b": "To avoid keeping records",
+          "c": "Because customers ask for it",
+          "d": "To decide on the shop's colours"
+        },
+        "hint": "A plan helps avoid losses.",
+        "why": "A business budget plans expected income and expenditure to aim for a profit."
+      },
+      "af": {
+        "prompt": "Hoekom maak 'n besigheid 'n begroting?",
+        "options": {
+          "a": "Om inkomste en uitgawes te beplan sodat dit wins kan maak",
+          "b": "Om te vermy om rekords te hou",
+          "c": "Omdat kliënte daarvoor vra",
+          "d": "Om oor die winkel se kleure te besluit"
+        },
+        "hint": "'n Plan help om verliese te vermy.",
+        "why": "'n Besigheidsbegroting beplan verwagte inkomste en uitgawes om wins te maak."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "EMS-G7-T2-04-02-Q2",
+      "objective": "EMS-G7-T2-04-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which belong in a business budget's expenditure?",
+        "options": {
+          "a": "Expected sales",
+          "b": "Rent",
+          "c": "Wages",
+          "d": "Stock"
+        },
+        "hint": "Expenditure is money going out.",
+        "why": "Rent, wages and stock are expenses. Sales are income."
+      },
+      "af": {
+        "prompt": "Watter hoort by 'n besigheidsbegroting se uitgawes?",
+        "options": {
+          "a": "Verwagte verkope",
+          "b": "Huur",
+          "c": "Lone",
+          "d": "Voorraad"
+        },
+        "hint": "Uitgawes is geld wat uitgaan.",
+        "why": "Huur, lone en voorraad is uitgawes. Verkope is inkomste."
+      },
+      "answer": ["b", "c", "d"]
+    },
+    {
+      "id": "EMS-G7-T2-04-02-Q3",
+      "objective": "EMS-G7-T2-04-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "A business budget is made before the money is spent.",
+        "hint": "A budget is a plan.",
+        "why": "Budgets are plans for the future, then compared with what really happened."
+      },
+      "af": {
+        "prompt": "'n Besigheidsbegroting word gemaak voordat die geld spandeer word.",
+        "hint": "'n Begroting is 'n plan.",
+        "why": "Begrotings is planne vir die toekoms, wat dan vergelyk word met wat werklik gebeur het."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T3-01-01-Q1",
+      "objective": "EMS-G7-T3-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is an entrepreneur?",
+        "options": {
+          "a": "A type of bank",
+          "b": "Someone who buys only what they need",
+          "c": "Someone who starts a business and takes risks to make a profit",
+          "d": "Someone who only works for others"
+        },
+        "hint": "Think of someone with a business idea.",
+        "why": "An entrepreneur sees an opportunity, starts a business and takes the risk."
+      },
+      "af": {
+        "prompt": "Wat is 'n entrepreneur?",
+        "options": {
+          "a": "'n Soort bank",
+          "b": "Iemand wat net koop wat hulle nodig het",
+          "c": "Iemand wat 'n besigheid begin en risiko's neem om wins te maak",
+          "d": "Iemand wat net vir ander werk"
+        },
+        "hint": "Dink aan iemand met 'n besigheidsidee.",
+        "why": "'n Entrepreneur sien 'n geleentheid, begin 'n besigheid en neem die risiko."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "EMS-G7-T3-01-01-Q2",
+      "objective": "EMS-G7-T3-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Entrepreneurs often see a need and start a business to meet it.",
+        "hint": "Needs and wants are opportunities.",
+        "why": "Many businesses start when someone notices what people need or want."
+      },
+      "af": {
+        "prompt": "Entrepreneurs sien dikwels 'n behoefte en begin 'n besigheid om daarin te voorsien.",
+        "hint": "Behoeftes en begeertes is geleenthede.",
+        "why": "Baie besighede begin wanneer iemand raaksien wat mense nodig het of wil hê."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T3-01-01-Q3",
+      "objective": "EMS-G7-T3-01-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "An entrepreneur is willing to take a ___ to start a business.",
+        "options": {
+          "a": "liability",
+          "b": "risk",
+          "c": "holiday"
+        },
+        "hint": "The business might not work.",
+        "why": "Starting a business is risky: money can be lost. Entrepreneurs accept this risk."
+      },
+      "af": {
+        "prompt": "'n Entrepreneur is bereid om 'n ___ te neem om 'n besigheid te begin.",
+        "options": {
+          "a": "las",
+          "b": "risiko",
+          "c": "vakansie"
+        },
+        "hint": "Die besigheid werk dalk nie.",
+        "why": "Om 'n besigheid te begin is riskant: geld kan verloor word. Entrepreneurs aanvaar hierdie risiko."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "EMS-G7-T3-01-02-Q1",
+      "objective": "EMS-G7-T3-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are characteristics of a successful entrepreneur?",
+        "options": {
+          "a": "Lazy",
+          "b": "Creative",
+          "c": "Willing to take risks",
+          "d": "Gives up at the first problem",
+          "e": "Hard-working"
+        },
+        "hint": "What helps a business succeed?",
+        "why": "Creativity, hard work and courage help. Giving up and laziness do not."
+      },
+      "af": {
+        "prompt": "Watter is eienskappe van 'n suksesvolle entrepreneur?",
+        "options": {
+          "a": "Lui",
+          "b": "Kreatief",
+          "c": "Bereid om risiko's te neem",
+          "d": "Gee by die eerste probleem op",
+          "e": "Hardwerkend"
+        },
+        "hint": "Wat help 'n besigheid om te slaag?",
+        "why": "Kreatiwiteit, harde werk en moed help. Opgee en luiheid help nie."
+      },
+      "answer": ["b", "c", "e"]
+    },
+    {
+      "id": "EMS-G7-T3-01-02-Q2",
+      "objective": "EMS-G7-T3-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each entrepreneurial skill to an example.",
+        "options": {
+          "a": "Money skills",
+          "b": "Problem-solving",
+          "c": "Communication"
+        },
+        "targets": {
+          "p": "Finding a new supplier when stock runs out",
+          "q": "Keeping a record of sales",
+          "r": "Talking politely to customers"
+        },
+        "hint": "Which skill does each action use?",
+        "why": "Entrepreneurs need people, money and problem-solving skills."
+      },
+      "af": {
+        "prompt": "Pas elke entrepreneursvaardigheid by 'n voorbeeld.",
+        "options": {
+          "a": "Geldvaardighede",
+          "b": "Probleemoplossing",
+          "c": "Kommunikasie"
+        },
+        "targets": {
+          "p": "'n Nuwe verskaffer vind wanneer voorraad opraak",
+          "q": "Rekord hou van verkope",
+          "r": "Beleefd met kliënte praat"
+        },
+        "hint": "Watter vaardigheid gebruik elke aksie?",
+        "why": "Entrepreneurs het mense-, geld- en probleemoplossingsvaardighede nodig."
+      },
+      "answer": {
+        "c": "r",
+        "a": "q",
+        "b": "p"
+      }
+    },
+    {
+      "id": "EMS-G7-T3-01-02-Q3",
+      "objective": "EMS-G7-T3-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "An entrepreneur learns from mistakes and tries again.",
+        "hint": "Think of perseverance.",
+        "why": "Perseverance is a key characteristic: entrepreneurs keep trying."
+      },
+      "af": {
+        "prompt": "'n Entrepreneur leer uit foute en probeer weer.",
+        "hint": "Dink aan deursettingsvermoë.",
+        "why": "Deursettingsvermoë is 'n belangrike eienskap: entrepreneurs hou aan probeer."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T3-01-03-Q1",
+      "objective": "EMS-G7-T3-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A trader makes a profit when the selling price is ...",
+        "options": {
+          "a": "higher than the cost price",
+          "b": "lower than the cost price",
+          "c": "zero",
+          "d": "the same as the cost price"
+        },
+        "hint": "Sell for more than you paid.",
+        "why": "Profit on one item = selling price − cost price."
+      },
+      "af": {
+        "prompt": "'n Handelaar maak wins wanneer die verkoopsprys ...",
+        "options": {
+          "a": "hoër as die kosprys is",
+          "b": "laer as die kosprys is",
+          "c": "nul is",
+          "d": "dieselfde as die kosprys is"
+        },
+        "hint": "Verkoop vir meer as wat betaal is.",
+        "why": "Wins op een item = verkoopsprys − kosprys."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "EMS-G7-T3-01-03-Q2",
+      "objective": "EMS-G7-T3-01-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each word to its meaning.",
+        "options": {
+          "a": "Selling price",
+          "b": "Cost price",
+          "c": "Profit"
+        },
+        "targets": {
+          "p": "What the trader pays for an item",
+          "q": "The money left over after costs",
+          "r": "What the customer pays"
+        },
+        "hint": "Cost is in, selling is out.",
+        "why": "Traders buy at cost price, sell at selling price, and keep the difference as profit."
+      },
+      "af": {
+        "prompt": "Pas elke woord by sy betekenis.",
+        "options": {
+          "a": "Verkoopsprys",
+          "b": "Kosprys",
+          "c": "Wins"
+        },
+        "targets": {
+          "p": "Wat die handelaar vir 'n item betaal",
+          "q": "Die geld wat ná koste oorbly",
+          "r": "Wat die kliënt betaal"
+        },
+        "hint": "Koste is in, verkoop is uit.",
+        "why": "Handelaars koop teen kosprys, verkoop teen verkoopsprys en hou die verskil as wins."
+      },
+      "answer": {
+        "b": "p",
+        "a": "r",
+        "c": "q"
+      }
+    },
+    {
+      "id": "EMS-G7-T3-01-03-Q3",
+      "objective": "EMS-G7-T3-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Buying goods and selling them without changing them is called trading.",
+        "hint": "A spaza shop buys and resells.",
+        "why": "Traders buy and resell. Manufacturers make new products."
+      },
+      "af": {
+        "prompt": "Om goedere te koop en dit te verkoop sonder om dit te verander, word handel dryf genoem.",
+        "hint": "'n Spazawinkel koop en verkoop weer.",
+        "why": "Handelaars koop en verkoop weer. Vervaardigers maak nuwe produkte."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T3-01-04-Q1",
+      "objective": "EMS-G7-T3-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is an example of manufacturing?",
+        "options": {
+          "a": "Swapping stickers",
+          "b": "Turning flour, eggs and sugar into muffins to sell",
+          "c": "Buying chips and selling them unchanged",
+          "d": "Saving money in a bank"
+        },
+        "hint": "Manufacturing makes something new.",
+        "why": "Manufacturers change raw materials into new products."
+      },
+      "af": {
+        "prompt": "Watter is 'n voorbeeld van vervaardiging?",
+        "options": {
+          "a": "Plakkers ruil",
+          "b": "Meel, eiers en suiker in muffins verander om te verkoop",
+          "c": "Skyfies koop en onveranderd verkoop",
+          "d": "Geld in 'n bank spaar"
+        },
+        "hint": "Vervaardiging maak iets nuuts.",
+        "why": "Vervaardigers verander grondstowwe in nuwe produkte."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "EMS-G7-T3-01-04-Q2",
+      "objective": "EMS-G7-T3-01-04",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps of making and selling bracelets in order.",
+        "options": {
+          "a": "Set a selling price",
+          "b": "Sell the bracelets",
+          "c": "Make the bracelets",
+          "d": "Buy beads and string"
+        },
+        "hint": "Materials, make, price, sell.",
+        "why": "Producers buy inputs, make the product, price it and then sell it."
+      },
+      "af": {
+        "prompt": "Rangskik die stappe om armbande te maak en te verkoop.",
+        "options": {
+          "a": "Stel 'n verkoopsprys vas",
+          "b": "Verkoop die armbande",
+          "c": "Maak die armbande",
+          "d": "Koop krale en tou"
+        },
+        "hint": "Materiaal, maak, prys, verkoop.",
+        "why": "Produsente koop insette, maak die produk, prys dit en verkoop dit dan."
+      },
+      "answer": ["d", "c", "a", "b"]
+    },
+    {
+      "id": "EMS-G7-T3-01-04-Q3",
+      "objective": "EMS-G7-T3-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "A manufacturer's selling price must cover the cost of materials to make a profit.",
+        "hint": "Otherwise there is a loss.",
+        "why": "If the price is less than the costs, the business makes a loss."
+      },
+      "af": {
+        "prompt": "'n Vervaardiger se verkoopsprys moet die koste van materiaal dek om wins te maak.",
+        "hint": "Anders is daar 'n verlies.",
+        "why": "As die prys minder as die koste is, maak die besigheid 'n verlies."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T3-02-01-Q1",
+      "objective": "EMS-G7-T3-02-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are informal businesses?",
+        "options": {
+          "a": "A bank",
+          "b": "A street fruit seller",
+          "c": "A registered supermarket chain",
+          "d": "A car wash on a street corner",
+          "e": "A hawker selling sweets at a taxi rank"
+        },
+        "hint": "Formal businesses are registered and pay tax.",
+        "why": "Formal businesses are registered. Informal businesses are usually small and not registered."
+      },
+      "af": {
+        "prompt": "Watter is informele besighede?",
+        "options": {
+          "a": "'n Bank",
+          "b": "'n Straatvrugteverkoper",
+          "c": "'n Geregistreerde supermarkketting",
+          "d": "'n Karwas op 'n straathoek",
+          "e": "'n Smous wat lekkers by 'n taxistaanplek verkoop"
+        },
+        "hint": "Formele besighede is geregistreer en betaal belasting.",
+        "why": "Formele besighede is geregistreer. Informele besighede is gewoonlik klein en nie geregistreer nie."
+      },
+      "answer": ["b", "d", "e"]
+    },
+    {
+      "id": "EMS-G7-T3-02-01-Q2",
+      "objective": "EMS-G7-T3-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Informal businesses create jobs for many South Africans.",
+        "hint": "Think of spaza shops and hawkers.",
+        "why": "The informal sector gives many people an income."
+      },
+      "af": {
+        "prompt": "Informele besighede skep werk vir baie Suid-Afrikaners.",
+        "hint": "Dink aan spazawinkels en smouse.",
+        "why": "Die informele sektor gee baie mense 'n inkomste."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T3-02-01-Q3",
+      "objective": "EMS-G7-T3-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Before starting a business, why look at the needs and wants of customers?",
+        "options": {
+          "a": "It is not important",
+          "b": "To sell something people will buy",
+          "c": "To make the shop bigger",
+          "d": "To avoid paying rent"
+        },
+        "hint": "No customers, no sales.",
+        "why": "A business succeeds when it meets the needs and wants of its customers."
+      },
+      "af": {
+        "prompt": "Hoekom kyk 'n mens na die behoeftes en begeertes van kliënte voordat 'n besigheid begin word?",
+        "options": {
+          "a": "Dit is nie belangrik nie",
+          "b": "Om iets te verkoop wat mense sal koop",
+          "c": "Om die winkel groter te maak",
+          "d": "Om huur te vermy"
+        },
+        "hint": "Geen kliënte, geen verkope nie.",
+        "why": "'n Besigheid slaag wanneer dit in die behoeftes en begeertes van sy kliënte voorsien."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "EMS-G7-T3-02-02-Q1",
+      "objective": "EMS-G7-T3-02-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each SWOT letter to its meaning.",
+        "options": {
+          "a": "W",
+          "b": "O",
+          "c": "S",
+          "d": "T"
+        },
+        "targets": {
+          "p": "Threats",
+          "q": "Strengths",
+          "r": "Weaknesses",
+          "s": "Opportunities"
+        },
+        "hint": "The letters come from the English words.",
+        "why": "SWOT stands for strengths, weaknesses, opportunities and threats."
+      },
+      "af": {
+        "prompt": "Pas elke SWOT-letter by sy betekenis.",
+        "options": {
+          "a": "W",
+          "b": "O",
+          "c": "S",
+          "d": "T"
+        },
+        "targets": {
+          "p": "Bedreigings",
+          "q": "Sterkpunte",
+          "r": "Swakpunte",
+          "s": "Geleenthede"
+        },
+        "hint": "Die letters kom van die Engelse woorde.",
+        "why": "SWOT staan vir sterkpunte, swakpunte, geleenthede en bedreigings."
+      },
+      "answer": {
+        "c": "q",
+        "a": "r",
+        "b": "s",
+        "d": "p"
+      }
+    },
+    {
+      "id": "EMS-G7-T3-02-02-Q2",
+      "objective": "EMS-G7-T3-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A new shop opens next door selling the same goods. In a SWOT analysis this is a ...",
+        "options": {
+          "a": "threat",
+          "b": "strength",
+          "c": "opportunity",
+          "d": "weakness"
+        },
+        "hint": "It comes from outside and could harm the business.",
+        "why": "Competition from outside is a threat."
+      },
+      "af": {
+        "prompt": "'n Nuwe winkel wat dieselfde goedere verkoop, maak langsaan oop. In 'n SWOT-analise is dit 'n ...",
+        "options": {
+          "a": "bedreiging",
+          "b": "sterkpunt",
+          "c": "geleentheid",
+          "d": "swakpunt"
+        },
+        "hint": "Dit kom van buite en kan die besigheid skaad.",
+        "why": "Mededinging van buite is 'n bedreiging."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "EMS-G7-T3-02-02-Q3",
+      "objective": "EMS-G7-T3-02-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Strengths and weaknesses are inside the business; opportunities and threats come from outside.",
+        "hint": "Inside = S and W.",
+        "why": "S and W describe the business itself. O and T describe things around it."
+      },
+      "af": {
+        "prompt": "Sterkpunte en swakpunte is binne die besigheid; geleenthede en bedreigings kom van buite.",
+        "hint": "Binne = S en W.",
+        "why": "S en W beskryf die besigheid self. O en T beskryf dinge rondom dit."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T3-02-03-Q1",
+      "objective": "EMS-G7-T3-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is the clearest business goal?",
+        "options": {
+          "a": "Be the best",
+          "b": "Do well",
+          "c": "Sell some things sometime",
+          "d": "Sell 50 muffins at the market on Saturday"
+        },
+        "hint": "A clear goal says what, how many and when.",
+        "why": "Good goals are specific, measurable and have a time limit."
+      },
+      "af": {
+        "prompt": "Watter is die duidelikste besigheidsdoelwit?",
+        "options": {
+          "a": "Wees die beste",
+          "b": "Doen goed",
+          "c": "Verkoop iets iewers",
+          "d": "Verkoop 50 muffins Saterdag by die mark"
+        },
+        "hint": "'n Duidelike doelwit sê wat, hoeveel en wanneer.",
+        "why": "Goeie doelwitte is spesifiek, meetbaar en het 'n tydsbeperking."
+      },
+      "answer": "d"
+    },
+    {
+      "id": "EMS-G7-T3-02-03-Q2",
+      "objective": "EMS-G7-T3-02-03",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps to reach a goal in order.",
+        "options": {
+          "a": "Do the steps",
+          "b": "Check if the goal was reached",
+          "c": "Make a plan with steps",
+          "d": "Set the goal"
+        },
+        "hint": "Goal, plan, act, check.",
+        "why": "Setting a goal comes first, checking comes last."
+      },
+      "af": {
+        "prompt": "Rangskik die stappe om 'n doelwit te bereik.",
+        "options": {
+          "a": "Doen die stappe",
+          "b": "Kyk of die doelwit bereik is",
+          "c": "Maak 'n plan met stappe",
+          "d": "Stel die doelwit"
+        },
+        "hint": "Doelwit, plan, doen, kyk.",
+        "why": "Om 'n doelwit te stel kom eerste, kyk kom laaste."
+      },
+      "answer": ["d", "c", "a", "b"]
+    },
+    {
+      "id": "EMS-G7-T3-02-03-Q3",
+      "objective": "EMS-G7-T3-02-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "A goal with a date is easier to check than a goal without one.",
+        "hint": "When will we know?",
+        "why": "A time limit shows when to check whether the goal was achieved."
+      },
+      "af": {
+        "prompt": "'n Doelwit met 'n datum is makliker om na te gaan as een sonder 'n datum.",
+        "hint": "Wanneer sal ons weet?",
+        "why": "'n Tydsbeperking wys wanneer om te kyk of die doelwit bereik is."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T3-02-04-Q1",
+      "objective": "EMS-G7-T3-02-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the main aim of advertising?",
+        "options": {
+          "a": "To count the stock",
+          "b": "To tell people about a product so they buy it",
+          "c": "To make goods cost more",
+          "d": "To hide the product"
+        },
+        "hint": "Adverts try to persuade.",
+        "why": "Advertising informs and persuades customers to buy."
+      },
+      "af": {
+        "prompt": "Wat is die hoofdoel van reklame?",
+        "options": {
+          "a": "Om die voorraad te tel",
+          "b": "Om mense van 'n produk te vertel sodat hulle dit koop",
+          "c": "Om goedere duurder te maak",
+          "d": "Om die produk weg te steek"
+        },
+        "hint": "Advertensies probeer oortuig.",
+        "why": "Reklame lig kliënte in en oortuig hulle om te koop."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "EMS-G7-T3-02-04-Q2",
+      "objective": "EMS-G7-T3-02-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are media used in advertising?",
+        "options": {
+          "a": "Television",
+          "b": "Posters",
+          "c": "Social media",
+          "d": "Radio",
+          "e": "A cash register"
+        },
+        "hint": "Which ones carry messages to many people?",
+        "why": "Radio, posters, social media and TV reach customers. A cash register does not advertise."
+      },
+      "af": {
+        "prompt": "Watter media word in reklame gebruik?",
+        "options": {
+          "a": "Televisie",
+          "b": "Plakkate",
+          "c": "Sosiale media",
+          "d": "Radio",
+          "e": "'n Kasregister"
+        },
+        "hint": "Watter dra boodskappe na baie mense?",
+        "why": "Radio, plakkate, sosiale media en TV bereik kliënte. 'n Kasregister adverteer nie."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "EMS-G7-T3-02-04-Q3",
+      "objective": "EMS-G7-T3-02-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "A poster at the school gate is a form of advertising for Entrepreneur's Day.",
+        "hint": "Does it tell people about the market day?",
+        "why": "Posters are a cheap advertising medium."
+      },
+      "af": {
+        "prompt": "'n Plakkaat by die skoolhek is 'n vorm van reklame vir Entrepreneursdag.",
+        "hint": "Vertel dit mense van die markdag?",
+        "why": "Plakkate is 'n goedkoop reklamemedium."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T3-02-05-Q1",
+      "objective": "EMS-G7-T3-02-05",
+      "format": "order",
+      "en": {
+        "prompt": "AIDA describes how a good advert works. Put the steps in order.",
+        "options": {
+          "a": "Interest: make people curious",
+          "b": "Action: people buy it",
+          "c": "Attention: catch the eye",
+          "d": "Desire: make people want it"
+        },
+        "hint": "The letters spell the order.",
+        "why": "AIDA: Attention, Interest, Desire, Action."
+      },
+      "af": {
+        "prompt": "AIDA beskryf hoe 'n goeie advertensie werk. Rangskik die stappe.",
+        "options": {
+          "a": "Belangstelling: maak mense nuuskierig",
+          "b": "Aksie: mense koop dit",
+          "c": "Aandag: trek die oog",
+          "d": "Begeerte: laat mense dit wil hê"
+        },
+        "hint": "Die letters gee die volgorde.",
+        "why": "AIDA: Aandag, Belangstelling, Begeerte, Aksie."
+      },
+      "answer": ["c", "a", "d", "b"]
+    },
+    {
+      "id": "EMS-G7-T3-02-05-Q2",
+      "objective": "EMS-G7-T3-02-05",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which make a good advert?",
+        "options": {
+          "a": "Honest information",
+          "b": "A clear, short message",
+          "c": "False promises",
+          "d": "Eye-catching colours or pictures"
+        },
+        "hint": "Good adverts are clear and honest.",
+        "why": "Adverts must be clear, honest and attractive. False promises mislead customers."
+      },
+      "af": {
+        "prompt": "Watter maak 'n goeie advertensie?",
+        "options": {
+          "a": "Eerlike inligting",
+          "b": "'n Duidelike, kort boodskap",
+          "c": "Valse beloftes",
+          "d": "Opvallende kleure of prente"
+        },
+        "hint": "Goeie advertensies is duidelik en eerlik.",
+        "why": "Advertensies moet duidelik, eerlik en aantreklik wees. Valse beloftes mislei kliënte."
+      },
+      "answer": ["a", "b", "d"]
+    },
+    {
+      "id": "EMS-G7-T3-02-05-Q3",
+      "objective": "EMS-G7-T3-02-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "It is acceptable for an advert to lie about a product.",
+        "hint": "Think about honesty.",
+        "why": "Adverts must be truthful. Misleading adverts are against advertising rules."
+      },
+      "af": {
+        "prompt": "Dit is aanvaarbaar vir 'n advertensie om oor 'n produk te lieg.",
+        "hint": "Dink aan eerlikheid.",
+        "why": "Advertensies moet waar wees. Misleidende advertensies is teen reklamereëls."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "EMS-G7-T3-02-06-Q1",
+      "objective": "EMS-G7-T3-02-06",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are variable costs for an Entrepreneur's Day muffin stall?",
+        "options": {
+          "a": "Ingredients for each muffin",
+          "b": "A banner for the stall",
+          "c": "A paper case for each muffin",
+          "d": "A paper bag for each sale",
+          "e": "Rent for the table"
+        },
+        "hint": "Does the cost change with the number made?",
+        "why": "Variable costs grow with each item made. Rent and a banner are fixed costs."
+      },
+      "af": {
+        "prompt": "Watter is veranderlike koste vir 'n Entrepreneursdag-muffinstalletjie?",
+        "options": {
+          "a": "Bestanddele vir elke muffin",
+          "b": "'n Banier vir die stalletjie",
+          "c": "'n Papierkoppie vir elke muffin",
+          "d": "'n Papiersak vir elke verkoop",
+          "e": "Huur vir die tafel"
+        },
+        "hint": "Verander die koste met die getal wat gemaak word?",
+        "why": "Veranderlike koste groei met elke item wat gemaak word. Huur en 'n banier is vaste koste."
+      },
+      "answer": ["a", "c", "d"]
+    },
+    {
+      "id": "EMS-G7-T3-02-06-Q2",
+      "objective": "EMS-G7-T3-02-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Making more muffins makes the variable cost go up.",
+        "hint": "Each muffin needs ingredients.",
+        "why": "Variable cost = number of items × cost of each, so more items cost more."
+      },
+      "af": {
+        "prompt": "Om meer muffins te maak laat die veranderlike koste styg.",
+        "hint": "Elke muffin het bestanddele nodig.",
+        "why": "Veranderlike koste = getal items × koste van elk, so meer items kos meer."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T3-02-06-Q3",
+      "objective": "EMS-G7-T3-02-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Total cost is worked out as ...",
+        "options": {
+          "a": "fixed cost − variable cost",
+          "b": "fixed cost + variable cost",
+          "c": "income + profit",
+          "d": "selling price − cost price"
+        },
+        "hint": "Add all the costs together.",
+        "why": "Total cost = fixed cost + variable cost."
+      },
+      "af": {
+        "prompt": "Totale koste word bereken as ...",
+        "options": {
+          "a": "vaste koste − veranderlike koste",
+          "b": "vaste koste + veranderlike koste",
+          "c": "inkomste + wins",
+          "d": "verkoopsprys − kosprys"
+        },
+        "hint": "Tel al die koste bymekaar.",
+        "why": "Totale koste = vaste koste + veranderlike koste."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "EMS-G7-T4-01-01-Q1",
+      "objective": "EMS-G7-T4-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "For a bakery, which are inputs?",
+        "options": {
+          "a": "The baker's work",
+          "b": "Bread",
+          "c": "An oven",
+          "d": "Cakes",
+          "e": "Flour"
+        },
+        "hint": "Inputs go in; outputs come out.",
+        "why": "Inputs (materials, tools, labour) are used to make outputs (bread, cakes)."
+      },
+      "af": {
+        "prompt": "Vir 'n bakkery, watter is insette?",
+        "options": {
+          "a": "Die bakker se werk",
+          "b": "Brood",
+          "c": "'n Oond",
+          "d": "Koeke",
+          "e": "Meel"
+        },
+        "hint": "Insette gaan in; uitsette kom uit.",
+        "why": "Insette (materiaal, gereedskap, arbeid) word gebruik om uitsette (brood, koeke) te maak."
+      },
+      "answer": ["a", "c", "e"]
+    },
+    {
+      "id": "EMS-G7-T4-01-01-Q2",
+      "objective": "EMS-G7-T4-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is production?",
+        "options": {
+          "a": "Throwing goods away",
+          "b": "Buying goods in a shop",
+          "c": "Using resources to make goods and services",
+          "d": "Saving money"
+        },
+        "hint": "Produce means 'make'.",
+        "why": "Production combines inputs to make goods and services."
+      },
+      "af": {
+        "prompt": "Wat is produksie?",
+        "options": {
+          "a": "Goedere weggooi",
+          "b": "Goedere in 'n winkel koop",
+          "c": "Hulpbronne gebruik om goedere en dienste te maak",
+          "d": "Geld spaar"
+        },
+        "hint": "Produseer beteken 'maak'.",
+        "why": "Produksie kombineer insette om goedere en dienste te maak."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "EMS-G7-T4-01-01-Q3",
+      "objective": "EMS-G7-T4-01-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put the production process in order.",
+        "options": {
+          "a": "Processing",
+          "b": "Outputs",
+          "c": "Inputs"
+        },
+        "hint": "In, change, out.",
+        "why": "Inputs are processed into outputs."
+      },
+      "af": {
+        "prompt": "Rangskik die produksieproses.",
+        "options": {
+          "a": "Verwerking",
+          "b": "Uitsette",
+          "c": "Insette"
+        },
+        "hint": "In, verander, uit.",
+        "why": "Insette word in uitsette verwerk."
+      },
+      "answer": ["c", "a", "b"]
+    },
+    {
+      "id": "EMS-G7-T4-01-02-Q1",
+      "objective": "EMS-G7-T4-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does productivity mean?",
+        "options": {
+          "a": "How old a business is",
+          "b": "How much people spend",
+          "c": "How much is produced with the inputs used",
+          "d": "How many shops there are"
+        },
+        "hint": "More output from the same input.",
+        "why": "Higher productivity means more output from the same inputs."
+      },
+      "af": {
+        "prompt": "Wat beteken produktiwiteit?",
+        "options": {
+          "a": "Hoe oud 'n besigheid is",
+          "b": "Hoeveel mense spandeer",
+          "c": "Hoeveel geproduseer word met die insette wat gebruik word",
+          "d": "Hoeveel winkels daar is"
+        },
+        "hint": "Meer uitset uit dieselfde inset.",
+        "why": "Hoër produktiwiteit beteken meer uitset uit dieselfde insette."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "EMS-G7-T4-01-02-Q2",
+      "objective": "EMS-G7-T4-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Economic growth means a country produces more goods and services over time.",
+        "hint": "Growth = getting bigger.",
+        "why": "Economic growth is an increase in a country's production over time."
+      },
+      "af": {
+        "prompt": "Ekonomiese groei beteken 'n land produseer mettertyd meer goedere en dienste.",
+        "hint": "Groei = groter word.",
+        "why": "Ekonomiese groei is 'n toename in 'n land se produksie oor tyd."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T4-01-02-Q3",
+      "objective": "EMS-G7-T4-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which show sustainable use of resources?",
+        "options": {
+          "a": "Using solar power",
+          "b": "Pumping out all the underground water",
+          "c": "Catching only a limited number of fish",
+          "d": "Planting new trees after cutting some"
+        },
+        "hint": "Sustainable means resources last for the future.",
+        "why": "Replanting, solar power and fishing limits protect resources. Pumping all the water uses it up."
+      },
+      "af": {
+        "prompt": "Watter wys volhoubare gebruik van hulpbronne?",
+        "options": {
+          "a": "Sonkrag gebruik",
+          "b": "Al die grondwater uitpomp",
+          "c": "Net 'n beperkte getal visse vang",
+          "d": "Nuwe bome plant nadat sommige afgekap is"
+        },
+        "hint": "Volhoubaar beteken hulpbronne hou vir die toekoms.",
+        "why": "Herplant, sonkrag en visvangsbeperkings beskerm hulpbronne. Al die water uitpomp maak dit op."
+      },
+      "answer": ["a", "c", "d"]
+    },
+    {
+      "id": "EMS-G7-T4-01-03-Q1",
+      "objective": "EMS-G7-T4-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How can technology help a factory?",
+        "options": {
+          "a": "Machines can produce more, faster",
+          "b": "It makes products take longer",
+          "c": "It stops all production",
+          "d": "It makes inputs disappear"
+        },
+        "hint": "Think of machines on a production line.",
+        "why": "Technology can raise productivity: more output in less time."
+      },
+      "af": {
+        "prompt": "Hoe kan tegnologie 'n fabriek help?",
+        "options": {
+          "a": "Masjiene kan meer, vinniger produseer",
+          "b": "Dit laat produkte langer neem",
+          "c": "Dit stop alle produksie",
+          "d": "Dit laat insette verdwyn"
+        },
+        "hint": "Dink aan masjiene op 'n produksielyn.",
+        "why": "Tegnologie kan produktiwiteit verhoog: meer uitset in minder tyd."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "EMS-G7-T4-01-03-Q2",
+      "objective": "EMS-G7-T4-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Using more machines in production can mean fewer workers are needed.",
+        "hint": "Machines can do some jobs.",
+        "why": "Technology can replace some jobs, which is one challenge of using it."
+      },
+      "af": {
+        "prompt": "Meer masjiene in produksie kan beteken minder werkers is nodig.",
+        "hint": "Masjiene kan sommige werk doen.",
+        "why": "Tegnologie kan sommige werk vervang, wat een uitdaging van die gebruik daarvan is."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T4-01-03-Q3",
+      "objective": "EMS-G7-T4-01-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are examples of technology in production?",
+        "options": {
+          "a": "Doing everything by hand only",
+          "b": "A tractor on a farm",
+          "c": "Robots on a car assembly line",
+          "d": "Computers to track stock"
+        },
+        "hint": "Which use machines or computers?",
+        "why": "Robots, computers and tractors are technology. Hand work alone is not."
+      },
+      "af": {
+        "prompt": "Watter is voorbeelde van tegnologie in produksie?",
+        "options": {
+          "a": "Alles net met die hand doen",
+          "b": "'n Trekker op 'n plaas",
+          "c": "Robotte op 'n motormonteerlyn",
+          "d": "Rekenaars om voorraad na te spoor"
+        },
+        "hint": "Watter gebruik masjiene of rekenaars?",
+        "why": "Robotte, rekenaars en trekkers is tegnologie. Net handwerk is nie."
+      },
+      "answer": ["b", "c", "d"]
+    },
+    {
+      "id": "EMS-G7-T4-02-01-Q1",
+      "objective": "EMS-G7-T4-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Nomsa puts some of her pocket money away every week to buy a bicycle later. This is ...",
+        "options": {
+          "a": "a loss",
+          "b": "bartering",
+          "c": "saving for a goal",
+          "d": "a liability"
+        },
+        "hint": "She keeps money for later.",
+        "why": "Saving means keeping money aside now to use for a goal later."
+      },
+      "af": {
+        "prompt": "Nomsa sit elke week van haar sakgeld weg om later 'n fiets te koop. Dit is ...",
+        "options": {
+          "a": "'n verlies",
+          "b": "ruilhandel",
+          "c": "spaar vir 'n doel",
+          "d": "'n las"
+        },
+        "hint": "Sy hou geld vir later.",
+        "why": "Spaar beteken om nou geld eenkant te sit om later vir 'n doel te gebruik."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "EMS-G7-T4-02-01-Q2",
+      "objective": "EMS-G7-T4-02-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Money kept aside for unexpected costs is called an ___ fund.",
+        "options": {
+          "a": "expense",
+          "b": "advertising",
+          "c": "emergency"
+        },
+        "hint": "For when something unexpected happens.",
+        "why": "An emergency fund helps pay for surprises like repairs."
+      },
+      "af": {
+        "prompt": "Geld wat eenkant gesit word vir onverwagte koste word 'n ___fonds genoem.",
+        "options": {
+          "a": "uitgawe",
+          "b": "reklame",
+          "c": "nood"
+        },
+        "hint": "Vir wanneer iets onverwags gebeur.",
+        "why": "'n Noodfonds help om vir verrassings soos herstelwerk te betaal."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "EMS-G7-T4-02-01-Q3",
+      "objective": "EMS-G7-T4-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Saving a little regularly can add up to a large amount over time.",
+        "hint": "Small amounts add up.",
+        "why": "Regular saving grows over time, especially with interest."
+      },
+      "af": {
+        "prompt": "Om gereeld 'n bietjie te spaar, kan mettertyd tot 'n groot bedrag oploop.",
+        "hint": "Klein bedrae tel op.",
+        "why": "Gereelde spaar groei mettertyd, veral met rente."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T4-02-02-Q1",
+      "objective": "EMS-G7-T4-02-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which services do banks offer?",
+        "options": {
+          "a": "Selling groceries",
+          "b": "Giving loans",
+          "c": "Paying interest on savings",
+          "d": "Keeping money safe"
+        },
+        "hint": "What do banks do with money?",
+        "why": "Banks keep money safe, lend money and pay interest. They do not sell groceries."
+      },
+      "af": {
+        "prompt": "Watter dienste bied banke aan?",
+        "options": {
+          "a": "Kruideniersware verkoop",
+          "b": "Lenings gee",
+          "c": "Rente op spaargeld betaal",
+          "d": "Geld veilig hou"
+        },
+        "hint": "Wat doen banke met geld?",
+        "why": "Banke hou geld veilig, leen geld uit en betaal rente. Hulle verkoop nie kruideniersware nie."
+      },
+      "answer": ["b", "c", "d"]
+    },
+    {
+      "id": "EMS-G7-T4-02-02-Q2",
+      "objective": "EMS-G7-T4-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "When a bank lends money, the borrower must pay back the loan plus ...",
+        "options": {
+          "a": "a SWOT analysis",
+          "b": "interest",
+          "c": "nothing",
+          "d": "stock"
+        },
+        "hint": "It is the cost of borrowing.",
+        "why": "Interest is what borrowers pay for using the bank's money."
+      },
+      "af": {
+        "prompt": "Wanneer 'n bank geld leen, moet die lener die lening terugbetaal plus ...",
+        "options": {
+          "a": "'n SWOT-analise",
+          "b": "rente",
+          "c": "niks",
+          "d": "voorraad"
+        },
+        "hint": "Dit is die koste van leen.",
+        "why": "Rente is wat leners betaal om die bank se geld te gebruik."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "EMS-G7-T4-02-02-Q3",
+      "objective": "EMS-G7-T4-02-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "A bank uses savers' money to make loans to other people.",
+        "hint": "Banks link savers and borrowers.",
+        "why": "Banks pay savers interest and charge borrowers more interest."
+      },
+      "af": {
+        "prompt": "'n Bank gebruik spaarders se geld om lenings aan ander mense te gee.",
+        "hint": "Banke verbind spaarders en leners.",
+        "why": "Banke betaal spaarders rente en vra leners meer rente."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "EMS-G7-T4-02-03-Q1",
+      "objective": "EMS-G7-T4-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A group of people who each pay in money regularly and take turns to receive it is a ...",
+        "options": {
+          "a": "supermarket",
+          "b": "stokvel (community savings scheme)",
+          "c": "liability",
+          "d": "factory"
+        },
+        "hint": "It is a South African way of saving together.",
+        "why": "A stokvel is a community savings scheme where members save together."
+      },
+      "af": {
+        "prompt": "'n Groep mense wat elkeen gereeld geld inbetaal en om die beurt dit ontvang, is 'n ...",
+        "options": {
+          "a": "supermark",
+          "b": "stokvel (gemeenskapspaarskema)",
+          "c": "las",
+          "d": "fabriek"
+        },
+        "hint": "Dit is 'n Suid-Afrikaanse manier om saam te spaar.",
+        "why": "'n Stokvel is 'n gemeenskapspaarskema waar lede saam spaar."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "EMS-G7-T4-02-03-Q2",
+      "objective": "EMS-G7-T4-02-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "What is usually needed to open a savings account?",
+        "options": {
+          "a": "Proof of identity",
+          "b": "A first deposit",
+          "c": "A school report",
+          "d": "An application form"
+        },
+        "hint": "What does a bank ask for?",
+        "why": "Banks ask for identity, a form and a deposit. A school report is not needed."
+      },
+      "af": {
+        "prompt": "Wat is gewoonlik nodig om 'n spaarrekening oop te maak?",
+        "options": {
+          "a": "Bewys van identiteit",
+          "b": "'n Eerste deposito",
+          "c": "'n Skoolrapport",
+          "d": "'n Aansoekvorm"
+        },
+        "hint": "Waarvoor vra 'n bank?",
+        "why": "Banke vra vir identiteit, 'n vorm en 'n deposito. 'n Skoolrapport is nie nodig nie."
+      },
+      "answer": ["a", "b", "d"]
+    },
+    {
+      "id": "EMS-G7-T4-02-03-Q3",
+      "objective": "EMS-G7-T4-02-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Members of a stokvel trust each other to keep paying in.",
+        "hint": "Everyone takes a turn to receive the money.",
+        "why": "A stokvel works only if every member keeps paying, so trust is important."
+      },
+      "af": {
+        "prompt": "Lede van 'n stokvel vertrou mekaar om aan te hou inbetaal.",
+        "hint": "Almal kry 'n beurt om die geld te ontvang.",
+        "why": "'n Stokvel werk net as elke lid aanhou betaal, so vertroue is belangrik."
+      },
+      "answer": "true"
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "EMS-G7-T2-01-01",
+      "why": "An assessment, revision or task row, not a new skill."
+    },
+    {
+      "objective": "EMS-G7-T2-06-01",
+      "why": "An assessment, revision or task row, not a new skill."
+    },
+    {
+      "objective": "EMS-G7-T4-03-01",
+      "why": "An assessment, revision or task row, not a new skill."
+    }
+  ]
+}

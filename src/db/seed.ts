@@ -105,9 +105,11 @@ export const NAME_FILES = [
   ].map((key) => `data/curriculum/${key}_afrikaans_names.xlsx`),
 ];
 /** Maths question links for every grade (which question kinds practise which objective). */
-const QUESTION_TEMPLATE_FILES = [1, 2, 3, 4, 5, 6, 7].map(
-  (g) => `data/curriculum/grade${g}_maths_question_templates.json`,
-);
+const QUESTION_TEMPLATE_FILES = [
+  ...[1, 2, 3, 4, 5, 6, 7].map((g) => `data/curriculum/grade${g}_maths_question_templates.json`),
+  // Stage 38d: Grade 7 EMS money sums (profit, net worth, budget, trading, costs).
+  "data/curriculum/grade7_ems_question_templates.json",
+];
 /** Check-up content: skills, misconceptions, question kinds and lessons (all draft). */
 export const DIAGNOSTIC_FILES = ["data/diagnostics/grade6_fractions.json"];
 /** Hand-written tap questions, one file per subject and grade (Stage 25; all draft). */

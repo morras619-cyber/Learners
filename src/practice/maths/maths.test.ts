@@ -333,6 +333,17 @@ const SAMPLES: Record<Key, unknown[]> = {
     { max: 144, twoStep: false },
     { max: 1000, twoStep: true },
   ],
+  "ems.profit-loss": [{ max: 1000 }, { max: 1_000_000 }],
+  "ems.net-worth": [{ max: 1000 }, { max: 1_000_000 }],
+  "ems.budget": [{ max: 500 }, { max: 1_000_000 }],
+  "ems.trading-profit": [
+    { maxItems: 10, maxPrice: 20 },
+    { maxItems: 500, maxPrice: 1000 },
+  ],
+  "ems.total-cost": [
+    { maxItems: 10, maxFixed: 100 },
+    { maxItems: 500, maxFixed: 10_000 },
+  ],
 };
 
 const BROKEN = /undefined|NaN|Infinity|null|\[object/;
@@ -566,6 +577,69 @@ describe("Stage 34 puzzles: the code's answer is right", () => {
         const [boxes, extra, right] = n.length === 3 ? n : [n[0], 0, n[1]];
         expect(boxes * num(q) + extra).toBe(right);
         expect(right).toBeLessThanOrEqual((p as { max: number }).max);
+      }
+    }
+  });
+});
+
+describe("Stage 38 EMS money sums: the code's answer is right", () => {
+  const all = (key: Key, p: unknown, n = 300) =>
+    Array.from({ length: n }, (_, i) => generateQuestion(key, p, seededRng(i + 1), en));
+  const rands = (s: string) =>
+    [...s.replace(/(\d)\s(?=\d{3})/g, "$1").matchAll(/R(\d+)/g)].map((m) => Number(m[1]));
+
+  it("profit or loss: income minus expenses, with the right word", () => {
+    for (const p of SAMPLES["ems.profit-loss"]) {
+      for (const q of all("ems.profit-loss", p)) {
+        if (q.type !== "multiple_choice") throw new Error("multiple choice expected");
+        const [income, expenses] = rands(q.prompt);
+        const diff = Math.abs(income - expenses);
+        expect(diff).toBeGreaterThan(0);
+        expect(rands(q.answer)).toEqual([diff]);
+        expect(q.answer.startsWith(income > expenses ? "Profit" : "Loss")).toBe(true);
+        expect(new Set(q.choices).size).toBe(q.choices.length);
+      }
+    }
+  });
+
+  it("net worth: assets minus liabilities, never below zero", () => {
+    for (const p of SAMPLES["ems.net-worth"]) {
+      for (const q of all("ems.net-worth", p)) {
+        if (q.type !== "numeric") throw new Error("numeric expected");
+        const [x, y, owe] = rands(q.prompt);
+        expect(q.answer).toBe(x + y - owe);
+        expect(q.answer).toBeGreaterThanOrEqual(10);
+      }
+    }
+  });
+
+  it("budget: income minus the two expenses", () => {
+    for (const p of SAMPLES["ems.budget"]) {
+      for (const q of all("ems.budget", p)) {
+        if (q.type !== "numeric") throw new Error("numeric expected");
+        const [income, a, b] = rands(q.prompt);
+        expect(q.answer).toBe(income - a - b);
+        expect(q.answer).toBeGreaterThanOrEqual(10);
+      }
+    }
+  });
+
+  it("trading profit and total cost", () => {
+    for (const p of SAMPLES["ems.trading-profit"]) {
+      for (const q of all("ems.trading-profit", p)) {
+        if (q.type !== "numeric") throw new Error("numeric expected");
+        const [cost, sell] = rands(q.prompt);
+        const n = Number(q.prompt.replace(/(\d)\s(?=\d{3})/g, "$1").match(/(?<!R)\b(\d+)\b/)![1]);
+        expect(q.answer).toBe(n * (sell - cost));
+        expect(sell).toBeGreaterThan(cost);
+      }
+    }
+    for (const p of SAMPLES["ems.total-cost"]) {
+      for (const q of all("ems.total-cost", p)) {
+        if (q.type !== "numeric") throw new Error("numeric expected");
+        const [fixed, each] = rands(q.prompt);
+        const n = Number(q.prompt.replace(/(\d)\s(?=\d{3})/g, "$1").match(/(?<!R)\b(\d+)\b/)![1]);
+        expect(q.answer).toBe(fixed + n * each);
       }
     }
   });

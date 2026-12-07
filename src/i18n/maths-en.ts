@@ -702,6 +702,43 @@ ${list}`,
     cubes: "A box built from small cubes",
     cuboid: (l: S, w: S, h: S) => `A box ${l} cm long, ${w} cm wide and ${h} cm high`,
   },
+  /** Stage 38d: Grade 7 EMS money sums (src/practice/maths/ems.ts). */
+  ems: {
+    profitOf: (r: S) => `Profit of ${r}`,
+    lossOf: (r: S) => `Loss of ${r}`,
+    profitLoss: (income: S, expenses: S) =>
+      `A small business had an income of ${income} and expenses of ${expenses} this month. Did it make a profit or a loss?`,
+    compareIncome: (profit: boolean): S =>
+      profit
+        ? "The income is more than the expenses, so there is a profit."
+        : "The expenses are more than the income, so there is a loss.",
+    profitLossStep: (profit: boolean, sum: S): S =>
+      profit ? `Profit = income − expenses: ${sum}.` : `Loss = expenses − income: ${sum}.`,
+    assets: ["a bicycle", "savings in the bank", "a cellphone", "a school blazer", "a soccer ball"],
+    liabilities: [
+      "money owed to a friend",
+      "an unpaid store account",
+      "money borrowed from a brother",
+    ],
+    netWorth: (a1: S, x: S, a2: S, y: S, l1: S, owe: S) =>
+      `Sam's assets are ${a1} worth ${x} and ${a2} worth ${y}. Sam's liability is ${l1} of ${owe}. What is Sam's net worth, in rand?`,
+    addAssets: "Add up the assets (what Sam owns).",
+    netWorthStep: (sum: S) => `Net worth = assets − liabilities: ${sum}.`,
+    spending: ["transport", "lunch", "airtime", "stationery", "a gift"],
+    budget: (income: S, e1: S, a: S, e2: S, b: S) =>
+      `Lerato's monthly budget: income ${income}. She plans to spend ${a} on ${e1} and ${b} on ${e2}. How many rand are left to save?`,
+    addExpenses: "Add up the planned expenses.",
+    budgetStep: (sum: S) => `Income − expenses = savings: ${sum}.`,
+    stock: ["muffins", "bracelets", "bottles of juice", "packets of popcorn", "bookmarks"],
+    trading: (thing: S, n: S, cost: S, sell: S) =>
+      `On Entrepreneur's Day, Musa buys ${n} ${thing} at a cost price of ${cost} each and sells them all at ${sell} each. What is his profit, in rand?`,
+    profitEach: "Profit on one item = selling price − cost price.",
+    tradingStep: (each: S, n: S, total: S) => `${each} profit on each of ${n} items = ${total}.`,
+    totalCost: (fixed: S, thing: S, n: S, each: S) =>
+      `A stall costs ${fixed} to rent (a fixed cost). Making ${thing} costs ${each} each (a variable cost). What is the total cost of making ${n} ${thing}, in rand?`,
+    variableCost: "Variable cost = number of items × cost of each.",
+    totalCostStep: (sum: S) => `Total cost = fixed cost + variable cost: ${sum}.`,
+  },
 };
 
 export type MathsMessages = typeof mathsEn;
