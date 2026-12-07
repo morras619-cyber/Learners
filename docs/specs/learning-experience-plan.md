@@ -67,7 +67,7 @@ Additional Language Grades 4-7 now match English: practice for every reading and
 | 32    | Game    | **Daily missions:** "Today's adventure" - **done**                                                                                                                        |
 | 33    | Content | **Afrikaans Home Language Grades 6-7 and Afrikaans First Additional Language Grades 4-7** (the paused 30c onwards) - **done**                                             |
 | 34    | Game    | **Different activity types:** quick challenge, memory challenge, mastery challenge, puzzles - **done**                                                                    |
-| 35    | Content | **Grades 1-3 English Home Language** (founder decision, 7 December 2026: moved forward; plan in `stage-35-grade1-3-english-hl.md`)                                        |
+| 35    | Content | **Grades 1-3 English Home Language** (founder decision, 7 December 2026: moved forward; plan in `stage-35-grade1-3-english-hl.md`) - **done**                             |
 | 36    | Content | **Grades 1-2 English First Additional Language** (founder decision, 7 December 2026: moved forward; plan in `stage-36-grade1-2-english-fal.md`; no Grade 3 ATP published) |
 | 37    | Game    | **Character artwork and companion reactions** (the artwork refresh; 12 animals, expressions)                                                                              |
 | 38    | Content | **Life Skills Grades 4-6; Grade 7 Life Orientation, EMS and Creative Arts theory**; then Grades 1-3 Afrikaans and Life Skills                                             |
