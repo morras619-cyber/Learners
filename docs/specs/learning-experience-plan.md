@@ -71,14 +71,17 @@ Additional Language Grades 4-7 now match English: practice for every reading and
 | 36    | Content | **Grades 1-2 English First Additional Language** (founder decision, 7 December 2026: moved forward; plan in `stage-36-grade1-2-english-fal.md`; no Grade 3 ATP published) - **done**                                                                  |
 | 37    | Game    | **Character artwork and companion reactions** (the artwork refresh; 12 animals, expressions; our own code drawings for now, real artwork files swap in later; plan in `stage-37-character-artwork.md`) - **done**                                     |
 | 38    | Content | **Life Skills Grades 4-6; Grade 7 Life Orientation, EMS and Creative Arts theory** (founder decision, 7 December 2026: next, before 37; plan in `stage-38-life-skills-lo-ems-creative-arts.md`); then Grades 1-3 Afrikaans and Life Skills - **done** |
-| 39    | Game    | **Learning world map:** a region per subject; areas open as the child learns (never locking topics)                                                                                                                                                   |
-| 40    | Game    | **Collections and the animal's home:** achievements for things learned; decorating, cosmetic only                                                                                                                                                     |
-| 41    | Game    | **Age-adapted look:** Grades 1-3 (discovery), 4-5 (adventure), 6-7 (mastery), same parts underneath                                                                                                                                                   |
-| 42    | Game    | **In-house measurement:** return rates, finished sessions, built from our own data, after the lawyer review                                                                                                                                           |
+| 39    | Content | **Grades 1-3 Life Skills** (plan in `stage-39-40-grade1-3-life-skills-and-afrikaans.md`, waiting for approval)                                                                                                                                        |
+| 40    | Content | **Grades 1-3 Afrikaans Huistaal (1-2) and Eerste Addisionele Taal (1-3)** (same plan)                                                                                                                                                                 |
+| 41    | Game    | **Learning world map:** a region per subject; areas open as the child learns (never locking topics)                                                                                                                                                   |
+| 42    | Game    | **Collections and the animal's home:** achievements for things learned; decorating, cosmetic only                                                                                                                                                     |
+| 43    | Game    | **Age-adapted look:** Grades 1-3 (discovery), 4-5 (adventure), 6-7 (mastery), same parts underneath                                                                                                                                                   |
+| 44    | Game    | **In-house measurement:** return rates, finished sessions, built from our own data, after the lawyer review                                                                                                                                           |
 
 Content stages follow the content plan of Stage 25 (`docs/specs/stage-25-questions-for-every-subject.md`):
 drafts, the prototype banner, nothing invented about CAPS, and only what the app can mark for
-certain. Each still gets its plan approved before it starts. The order of 39-42 may be revisited
+certain. Each still gets its plan approved before it starts. The order of 41-44 (39-42 before
+7 December 2026, when the Grades 1-3 content stages 39-40 were added) may be revisited
 once 33-37 are done.
 
 ## Coverage target before launch (founder decision, 6 December 2026)
