@@ -1,27 +1,421 @@
-# Read to me: clips to record (Stage 35)
+# Read to me: clips to record (Stages 35 and 36)
 
-Draft list, made from the Grade 1-3 English Home Language question files on 7 December 2026.
+Draft list, made from the Grades 1-3 English question files on 7 December 2026.
 Nothing is recorded yet, and the "Read to me" button stays hidden until a clip exists.
 Who reads, in which voice and at what cost is the founder's decision (Stage 35 plan, flag 4).
+English First Additional Language comes first (founder decision, Stage 36): those children
+are only starting to learn English, so sound helps them most.
 
 Each clip is one short MP3 served by our own server at `/audio/en/<id>.mp3`. The id comes from
 `clipId()` in `src/questions/read-aloud.ts`.
 
-## 1. Picture-words (76)
+## 1. Picture-words used in English FAL (126)
 
-Record these first: the youngest children need to hear the name of each picture. Today the
-"Read to me" button only reads the instruction; playing a picture's name when it is tapped
-needs a small code change once these clips exist.
+Record these first. Today the "Read to me" button only reads the instruction; playing a
+picture's name when it is tapped needs a small code change once these clips exist.
 
-ant, apple, ball, banana, bat, bed, bee, bell, bird, book, box, bread, bus, cake, car, cat, chair, cheese, chicken, chips, clock, cow, crab, crown, dog, dolphin, drum, duck, egg, elephant, fish, flag, flower, fox, frog, girl, goat, hand, hat, horse, house, kangaroo, kite, leaf, lion, map, milk, moon, mouse, net, octopus, pear, pen, pig, rabbit, rain, sheep, shell, ship, snail, snake, socks, spoon, star, sun, swan, ten, tent, thumb, train, tree, umbrella, violin, watch, web, whale
+angry, ant, apple, axe, baby, bag, ball, banana, bat, bath, bed, bee, bell, bike, bin, book, boot, box, boy, bread, brick, bus, cake, cap, car, carrot, cat, chair, cheese, chicken, chips, chocolate, clock, cloud, cow, crab, crown, dog, door, dress, drum, duck, egg, elephant, fire, fish, flag, flower, foot, fox, frog, girl, goat, grandfather, grandmother, grapes, guitar, happy, hat, horse, house, jeans, juice, kangaroo, key, kite, leaf, leg, lemon, lion, mango, map, milk, moon, mouse, net, nose, octopus, pan, pear, pen, pencil, phone, pie, pig, pin, plane, potato, rabbit, rain, rainbow, rat, ring, rose, sad, scared, sheep, shell, ship, shirt, six, snail, snake, snow, socks, spider, spoon, star, sun, swan, ten, tent, thumb, tiger, tin, tomato, tooth, train, tree, violin, volcano, watch, web, whale, yo-yo, zebra
 
-## 2. Grade 1 instructions (128 new)
+## 2. Other picture-words, English HL (4)
 
-Most-used first. Instructions already listed for a lower grade are not repeated.
+bird, dolphin, hand, umbrella
+
+## 3. English FAL Grade 1 instructions (184 new)
+
+Most-used first. Instructions already listed above are not repeated.
 
 - Make the word. (26 questions)
-- Put the words in order. (9 questions)
-- Which letter does it start with? (6 questions)
+- Which letter does it start with? (14 questions)
+- Which one starts with f? (3 questions)
+- Who is happy? (3 questions)
+- Find the bag. (2 questions)
+- Find the bus. (2 questions)
+- Find the grandmother. (2 questions)
+- Find the rain. (2 questions)
+- Find the snake. (2 questions)
+- Find the sun. (2 questions)
+- Find the tree. (2 questions)
+- Which one rhymes with cat? (2 questions)
+- Which one starts with a? (2 questions)
+- Which one starts with b? (2 questions)
+- Which one starts with d? (2 questions)
+- Which one starts with g? (2 questions)
+- Which one starts with k? (2 questions)
+- Which one starts with p? (2 questions)
+- Which one starts with s? (2 questions)
+- Who is sad? (2 questions)
+- Cows give us ___.
+- Do the boys share?
+- Do you want to play ___ me?
+- Find the baby.
+- Find the ball.
+- Find the bike.
+- Find the book.
+- Find the boot.
+- Find the box.
+- Find the boy.
+- Find the bread.
+- Find the brick.
+- Find the car.
+- Find the carrot.
+- Find the chicken.
+- Find the cow.
+- Find the dog.
+- Find the door.
+- Find the dress.
+- Find the duck.
+- Find the flower.
+- Find the girl.
+- Find the grandfather.
+- Find the house.
+- Find the leaf.
+- Find the lion.
+- Find the mango.
+- Find the mouse.
+- Find the pencil.
+- Find the phone.
+- Find the rainbow.
+- Find the ring.
+- Find the sheep.
+- Find the shirt.
+- Find the tin.
+- Find the tomato.
+- Find the zebra.
+- Find this word: Friday
+- Find this word: Mom
+- Find this word: about
+- Find this word: am
+- Find this word: and
+- Find this word: around
+- Find this word: books
+- Find this word: can
+- Find this word: day
+- Find this word: didn't
+- Find this word: does
+- Find this word: down
+- Find this word: every
+- Find this word: family
+- Find this word: father
+- Find this word: find
+- Find this word: funny
+- Find this word: happy
+- Find this word: have
+- Find this word: here
+- Find this word: learn
+- Find this word: like
+- Find this word: play
+- Find this word: pretty
+- Find this word: pull
+- Find this word: ride
+- Find this word: run
+- Find this word: said
+- Find this word: school
+- Find this word: she
+- Find this word: shirts
+- Find this word: sick
+- Find this word: sister
+- Find this word: sun
+- Find this word: that
+- Find this word: the
+- Find this word: there
+- Find this word: this
+- Find this word: today
+- Find this word: very
+- Find this word: want
+- Find this word: you
+- Find this word: your
+- Her mother ___ on Friday.
+- How does Tom feel?
+- How many boys are there?
+- How old is Zola?
+- I ___ a worm.
+- I ___ find my bag.
+- I ___ my Mom.
+- I ___ my helmet on my bike.
+- I ___ some birds.
+- I buy ___ shirts.
+- I go ___ and down.
+- I see ___ pigs.
+- I tell my ___ how I feel.
+- It does not fit. It is too ___.
+- It grows every ___.
+- Mia ___ to read books.
+- My family is ___.
+- One book, two ___.
+- One box, two ___.
+- One bus, two ___.
+- One cat, two ___.
+- One dog, two ___.
+- One dress, two ___.
+- One fox, two ___.
+- One pen, two ___.
+- One watch, two ___.
+- She ___ to learn.
+- That tree is ___!
+- The ___ hen is little.
+- The pig is ___.
+- The taxi ___ around.
+- They ___ and pull.
+- They ___ my friends.
+- This is a fun ___.
+- Was Gogo fair?
+- We ___ all about mice.
+- We go to the shop ___.
+- What colour is the kite?
+- What comes out?
+- What do the friends eat?
+- What do they bake?
+- What do they play?
+- What does Thandi want to do?
+- What game ___ we play today?
+- What is the kitchen like?
+- What season is it?
+- What will Ben do next?
+- Where are Lebo and Sam?
+- Where is the brush?
+- Where is the rainbow?
+- Which one rhymes with bee?
+- Which one rhymes with cake?
+- Which one rhymes with moon?
+- Which one rhymes with star?
+- Which one starts with h?
+- Which one starts with j?
+- Which one starts with l?
+- Which one starts with m?
+- Which one starts with n?
+- Which one starts with o?
+- Which one starts with r?
+- Which one starts with t?
+- Which one starts with v?
+- Which one starts with w?
+- Which one starts with y?
+- Which word ends like fly?
+- Which word ends with ck?
+- Which word has i?
+- Which word has o?
+- Which word rhymes with bun?
+- Which word rhymes with hill?
+- Which word rhymes with my?
+- Which word rhymes with pack?
+- Which word rhymes with top?
+- Which word starts with t?
+- Which word starts with y?
+- Who gets some biscuits?
+- Who helps Thandi?
+- Who is scared?
+- Why does Mia put on boots?
+- Why does Mia run inside?
+- Why is the jersey small?
+- You are my ___.
+- ___ help me!
+
+## 4. English FAL Grade 2 instructions (198 new)
+
+Most-used first. Instructions already listed above are not repeated.
+
+- Put the words in order. (4 questions)
+- Which word starts with sl? (3 questions)
+- Which one starts with fl? (2 questions)
+- Which one starts with sp? (2 questions)
+- Which word starts with th? (2 questions)
+- A ___ friend shares with you.
+- A ___ is mean to other children.
+- A ___ is smaller than a town.
+- A ___ is twelve eggs.
+- A ___ looks after sheep and cows.
+- A ___ protects the people.
+- A baby is very ___.
+- A ball is ___.
+- A king and a ___ live in the castle.
+- A plane can ___ in the sky.
+- Add e to cut. What word?
+- Add e to hop. What word?
+- Add e to rob. What word?
+- Add e to tub. What word?
+- An elephant is very ___.
+- Can I have ___ of your apple?
+- Can I have ___ soup, please?
+- Dad ___ the onions.
+- Did more say yes or no?
+- Do not ___ others. It hurts them.
+- Do not ___. Try again!
+- Do not throw ___ in the sea.
+- Do you ___ my name?
+- Eggs and meat give us ___.
+- Find the angry.
+- Find the bin.
+- Find the cake.
+- Find the happy.
+- Find the scared.
+- Find the spider.
+- Find the spoon.
+- Fruit is a ___ snack.
+- Grass is ___.
+- He ___ me for a pencil.
+- He has no money. He is ___.
+- Hold the eggs ___.
+- How did Lindi feel?
+- How did they fix it?
+- How does Sipho feel?
+- How many children said yes?
+- How many like oranges?
+- How was Queen Amina?
+- I ___ a big dog in the park.
+- I ___ a loud noise.
+- I ___ a voice outside.
+- I ___ find my book.
+- I ___ find my shoe.
+- I ___ for my lunch.
+- I ___ my bike home.
+- I ___ my teacher for help.
+- I ___ up early today.
+- I am ___ on the wet floor.
+- I am ___ that I will lose my bag.
+- I am ___. I want to sleep.
+- I broke the cup. I am ___.
+- I close my eyes and make a ___.
+- I did not eat. I am ___.
+- I feel ___ today. I am not sick.
+- I give my friend a big ___.
+- I got a ___ bike.
+- I have a good ___!
+- I keep my money to ___ it.
+- I like to ___ ball.
+- I need a drink. I am ___.
+- I practise to ___ my writing.
+- I see my face in the ___.
+- I sing in the school ___.
+- I stayed home ___ I was sick.
+- It is ___ at night.
+- It is my ___ to read.
+- Mmm, this food is ___!
+- My ___ is my mom's sister.
+- My ___ is my mother's sister.
+- On the ___ I play with my friends.
+- One cap, two ___.
+- One pie, two ___.
+- One pin, two ___.
+- One tie, two ___.
+- Please ___ on the chair.
+- Please ___ to my party.
+- Put on your ___ in the car.
+- Put the ___ in the bin.
+- Run ___! The bus is here.
+- Sam is happy. Ben is happier. Zama is the ___.
+- She ___ a pencil to draw.
+- She is ___ to school.
+- Stir the ___ in the pot.
+- Sums are hard. They are ___.
+- Surprise! It is my birthday ___!
+- Switch off the lights to ___ power.
+- Thank you for the ___!
+- The ___ are red and yellow.
+- The ___ drives the bus.
+- The ___ made us wet.
+- The ___ says meow.
+- The cat is ___ the door.
+- The cows live on a ___.
+- The dog is ___ at the cat.
+- The dog will ___ the cat.
+- The food is ___.
+- The sun is ___.
+- The tea is very ___.
+- These shoes are too small. They do not ___.
+- This sum is ___. I can do it fast.
+- Was Queen Amina a good leader?
+- Wash your ___ hands.
+- Wash your hands ___ you eat.
+- We ___ at the funny joke.
+- We ___ for the bus.
+- We ___ fun at the park.
+- We ___ old bottles to make new things.
+- We ___ our lunch.
+- We ___ the eggs in water.
+- We are ___ Mom in the kitchen.
+- We are ___ a song.
+- We cook in the ___.
+- We do not have a car, so we go on ___.
+- We eat ___ at night.
+- We eat soup with a ___.
+- We grow beans in the ___.
+- We light the ___ on the cake.
+- We plant seeds in the ___.
+- We play on the ___ outside.
+- We play outside at ___ time.
+- We played ___ it was dark.
+- We take a ___ with a camera.
+- We walk ___ the road.
+- We work ___.
+- What did Mpho make?
+- What did Zweli draw?
+- What did traders sell?
+- What is in the box?
+- What tore the picture?
+- What was on the beach?
+- What will ___ next?
+- When did they clean the beach?
+- Which fruit is liked most?
+- Which has a long o?
+- Which one ends with sh?
+- Which one ends with th?
+- Which one has ee like tree?
+- Which one has oo like book?
+- Which one is a sheep?
+- Which one is a ship?
+- Which one starts with br?
+- Which one starts with ch?
+- Which one starts with cl?
+- Which one starts with gr?
+- Which one starts with pl?
+- Which one starts with sh?
+- Which one starts with th?
+- Which word ends like this: -ed?
+- Which word ends like this: -in?
+- Which word ends like this: -y?
+- Which word ends with ch?
+- Which word ends with ed?
+- Which word ends with ing?
+- Which word ends with sh?
+- Which word ends with th?
+- Which word ends with x?
+- Which word ends with y?
+- Which word has e like bed?
+- Which word rhymes with cash?
+- Which word rhymes with cook?
+- Which word rhymes with fan?
+- Which word rhymes with hen?
+- Which word rhymes with mat?
+- Which word rhymes with pen?
+- Which word rhymes with pool?
+- Which word rhymes with pot?
+- Which word rhymes with run?
+- Which word rhymes with sit?
+- Which word rhymes with sky?
+- Which word rhymes with tree?
+- Which word starts with ch?
+- Which word starts with fl?
+- Which word starts with j?
+- Which word starts with p?
+- Which word starts with pl?
+- Which word starts with r?
+- Which word starts with sh?
+- Which word starts with sp?
+- Who stood up for Lindi?
+- Why did Jabu go quiet?
+- Why does the box have holes?
+- Yesterday I ___ happy.
+- Yesterday Mom ___ a cake.
+- You think with your ___.
+- ___ are you doing?
+- ___ play a game!
+- ___ raining today.
+- ___ year I will be in Grade 3.
+- ___ your hand to ask a question.
+
+## 5. English HL Grade 1 instructions (97 new)
+
+Most-used first. Instructions already listed above are not repeated.
+
 - Which sentence is right? (6 questions)
 - Put the story in order. (3 questions)
 - What is the cat's name? (2 questions)
@@ -30,9 +424,7 @@ Most-used first. Instructions already listed for a lower grade are not repeated.
 - Which name is written right? (2 questions)
 - Which one is a full stop? (2 questions)
 - Which one starts with c? (2 questions)
-- Which one starts with ch? (2 questions)
 - Which one starts with e? (2 questions)
-- Which one starts with sh? (2 questions)
 - Which word needs a capital letter? (2 questions)
 - A ___ sails on the sea.
 - A pig can ___.
@@ -55,12 +447,7 @@ Most-used first. Instructions already listed for a lower grade are not repeated.
 - Look at me! ___ can jump.
 - Musa has a ball. ___ kicks it.
 - Musa, can ___ help me?
-- One box, two ___.
-- One bus, two ___.
-- One cat, two ___.
 - One dish, two ___.
-- One dog, two ___.
-- One fox, two ___.
 - Put your hat ___ your head.
 - Sipho is tall. ___ is my friend.
 - The ___ is hot.
@@ -88,52 +475,31 @@ Most-used first. Instructions already listed for a lower grade are not repeated.
 - Which name starts with S?
 - Which one ends with g?
 - Which one ends with n?
-- Which one ends with sh?
 - Which one ends with t?
 - Which one is a capital letter?
 - Which one is a picture?
 - Which one is a question mark?
 - Which one is a small letter?
 - Which one is a word?
-- Which one rhymes with bee?
 - Which one rhymes with car?
-- Which one rhymes with cat?
 - Which one rhymes with mouse?
-- Which one starts with a?
-- Which one starts with b?
-- Which one starts with d?
-- Which one starts with f?
-- Which one starts with fl?
-- Which one starts with h?
-- Which one starts with m?
-- Which one starts with r?
-- Which one starts with s?
-- Which one starts with sp?
-- Which one starts with t?
-- Which one starts with th?
 - Which ones are animals?
 - Which ones are food?
 - Which ones rhyme with cake?
 - Which ones rhyme with cat?
 - Which ones rhyme with moon?
 - Which way do we read?
-- Which word ends with th?
 - Which word means more than one?
 - Which word rhymes with cat?
-- Which word rhymes with hen?
 - Which word rhymes with hop?
-- Which word rhymes with pen?
 - Which word rhymes with stick?
 - Which word rhymes with tin?
 - Which word starts like hop?
 - Which word starts like pen?
 - Which word starts with bl?
-- Which word starts with ch?
 - Which word starts with d?
 - Which word starts with fr?
 - Which word starts with m?
-- Which word starts with sl?
-- Which word starts with th?
 - Who eats the lunch?
 - Who gets the ball?
 - Who has a cat?
@@ -148,9 +514,9 @@ Most-used first. Instructions already listed for a lower grade are not repeated.
 - Yesterday I ___ to the shop.
 - Yesterday it ___ a lot.
 
-## 3. Grade 2 instructions (106 new)
+## 6. English HL Grade 2 instructions (103 new)
 
-Most-used first. Instructions already listed for a lower grade are not repeated.
+Most-used first. Instructions already listed above are not repeated.
 
 - Which comes first in ABC order? (8 questions)
 - Put the words in ABC order. (3 questions)
@@ -219,10 +585,8 @@ Most-used first. Instructions already listed for a lower grade are not repeated.
 - Which means: the car of John?
 - Which one has ai like rain?
 - Which one has ar like car?
-- Which one has ee like tree?
 - Which one has oa like boat?
 - Which one has oo like moon?
-- Which one starts with v?
 - Which sentence uses commas right?
 - Which word ends with ll?
 - Which word ends with ng?
@@ -241,7 +605,6 @@ Most-used first. Instructions already listed for a lower grade are not repeated.
 - Which word rhymes with roof?
 - Which word rhymes with sack?
 - Which word rhymes with show?
-- Which word rhymes with sit?
 - Which word rhymes with sound?
 - Which word rhymes with there?
 - Which word starts with spr?
@@ -259,9 +622,9 @@ Most-used first. Instructions already listed for a lower grade are not repeated.
 - Yesterday we ___ soccer.
 - Yesterday we ___ to the beach.
 
-## 4. Grade 3 instructions (175 new)
+## 7. English HL Grade 3 instructions (172 new)
 
-Most-used first. Instructions already listed for a lower grade are not repeated.
+Most-used first. Instructions already listed above are not repeated.
 
 - Which word is spelt right? (10 questions)
 - Which comes first in a dictionary? (4 questions)
@@ -294,7 +657,6 @@ Most-used first. Instructions already listed for a lower grade are not repeated.
 - How much is one bar?
 - How would you describe the goat?
 - I ___ eating my lunch now.
-- I ___ find my shoe.
 - I ___ the ball!
 - I ___ to play outside.
 - I am small, ___ I am strong.
@@ -378,8 +740,6 @@ Most-used first. Instructions already listed for a lower grade are not repeated.
 - Which list uses commas right?
 - Which one has ow like cow?
 - Which one is an instruction?
-- Which one rhymes with cake?
-- Which one starts with k?
 - Which one starts with wh?
 - Which page is about zebras?
 - Which park is a place?
@@ -439,7 +799,7 @@ Most-used first. Instructions already listed for a lower grade are not repeated.
 - Yesterday I ___ to school.
 - ___, wash your hands. Then eat your lunch.
 
-## 5. Not in this list
+## 8. Not in this list
 
-Stories, hints and explanations are not listed yet. Grade 1 has 8 short stories (132 words
-in all); they could be recorded next if the founder wants.
+Stories, hints and explanations are not listed yet. They could be recorded next if the
+founder wants (start with the Grade 1 stories).

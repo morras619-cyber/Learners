@@ -691,5 +691,13 @@ that is already in the database.
     Grade 3: 213; drafts; 317 objectives classroom only, each with its reason) - **done**.
     35e, browser and accessibility test for a Grade 1 child, screenshots
     (`docs/screenshots/stage35-*.png`), the list of clips to record - **done**.
+36. Grades 1-2 English First Additional Language ([plan](docs/specs/stage-36-grade1-2-english-fal.md);
+    no Grade 3 FAL plan has been published, so Grade 3 waits).
+    36a, 35 new picture-words for the FAL themes - **done**.
+    36b-c, 488 questions on 216 objectives (Grade 1: 242, Grade 2: 246; drafts; 453 objectives
+    classroom only, each with its reason) - **done**.
+    36d, a note asking parents of Grade 1 FAL children to read along until recordings exist,
+    browser test, screenshots (`docs/screenshots/stage36-*.png`), FAL first in the clip list -
+    **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

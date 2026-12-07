@@ -17,6 +17,7 @@ import { requireParent } from "@/lib/session";
 import { checkupTopicIds } from "@/diagnosis/report";
 import { missionsOn } from "@/missions/mission";
 import { MissionsSwitch } from "./missions/MissionsSwitch";
+import { readWithChildNote } from "@/questions/read-aloud";
 
 export const metadata: Metadata = { title: "Progress - Learners" };
 
@@ -49,6 +50,11 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
   const hasCheckups =
     (await checkupTopicIds(getDb(), child, getConfig().allowDraftContent)).length > 0;
   const editHref = `/account/children/${child.id}/edit`;
+  const readNote = readWithChildNote(
+    child.gradeNumber,
+    toLanguage(child.homeLanguage),
+    child.nickname,
+  );
   const missionsOff = !(await missionsOn(getDb(), child.id));
   const inClass = await classTopicsForLearner(getDb(), child.id, {
     ...learnerOptions(child, getConfig().allowDraftContent),
@@ -89,6 +95,7 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
           )}
         </div>
       </div>
+      {readNote && <Alert kind="info">{readNote}</Alert>}
       {locked && (
         <Alert kind="error">
           {child.nickname}&apos;s profile is locked after too many wrong PINs.{" "}

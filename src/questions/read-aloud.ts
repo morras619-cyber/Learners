@@ -30,3 +30,20 @@ export function clipUrl(language: "en" | "af", text: string): string | null {
   const id = clipId(text);
   return id && RECORDED[language].has(id) ? `/audio/${language}/${id}.mp3` : null;
 }
+
+/**
+ * A note for the parent (Stage 36, founder decision 7 December 2026): a Grade 1 child with
+ * English as First Additional Language is only starting to learn English and cannot read the
+ * questions yet, and there is no sound until recordings exist. Null when no note is needed.
+ */
+export function readWithChildNote(
+  grade: number,
+  homeLanguage: "en" | "af",
+  nickname: string,
+): string | null {
+  const fal = homeLanguage === "en" ? "af" : "en";
+  if (grade === 1 && fal === "en" && RECORDED.en.size === 0) {
+    return `${nickname} is just starting to learn English. Please read the English First Additional Language questions with ${nickname} until the app can read them aloud.`;
+  }
+  return null;
+}

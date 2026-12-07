@@ -1,6 +1,7 @@
-# Stage 36: Grades 1-2 English First Additional Language questions (plan)
+# Stage 36: Grades 1-2 English First Additional Language questions
 
-Status: **plan, waiting for the founder's approval**. Nothing is built yet.
+Status: **built** (approved by the founder on 7 December 2026, with the proposals for flags 1
+and 2). See section 9.
 
 ## 1. Founder decision (7 December 2026)
 
@@ -103,6 +104,32 @@ reason in the data file.
 - Is "find the same word" a sensible use of Grade 1 Term 1 sight words?
 - Are the classroom-only choices right?
 
-## 8. Your approval
+## 8. Approval
 
-Reply "Yes" to build Stage 36 as above, with my proposals for flags 1 and 2, or change any part.
+Approved by the founder ("Yes", 7 December 2026), with the proposals for flags 1 and 2.
+
+## 9. As built
+
+| Part | What was built                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 36a  | 35 new picture-words in `src/questions/pictures.ts` (feelings, people, body, clothes, food, school and home, weather), 155 in all. Left out: "mom"/"dad", "mad"/"grumpy", "cup". A new check refuses one picture used for two words.                                                                                                                                                                                                                                                                  |
+| 36b  | Grade 1: 242 questions on 107 of 342 objectives (Terms 1-4), 9 short stories we wrote on the week's theme; 235 objectives classroom only, each with its reason.                                                                                                                                                                                                                                                                                                                                       |
+| 36c  | Grade 2: 246 questions on 109 of 327 objectives (Terms 1-4), 7 short texts (stories and a graph); 218 classroom only. Theme words in Grade 2 are mostly abstract, so they are practised in short gap sentences, not pictures.                                                                                                                                                                                                                                                                         |
+| 36d  | Parent note (flag 2): on a Grade 1 child's page, when English is the child's FAL and no recordings exist yet, the parent sees "... Please read the English First Additional Language questions with [child] until the app can read them aloud." (`readWithChildNote` in `src/questions/read-aloud.ts`). Review sheets `docs/review/questions/engfal-grade1.md` and `grade2.md`; the clip list now puts FAL first; browser test `e2e/young-fal.spec.ts`; screenshots `docs/screenshots/stage36-*.png`. |
+
+**Coverage, measured.** 488 questions on 216 of 669 objectives (32%). The plan estimated about
+230 objectives and 650-700 questions. Fewer questions per objective: many FAL weeks teach only
+four sight words or one sound, so two or three questions already cover that week without
+repeating themselves.
+
+**Different from the plan.**
+
+- Grade 3: no questions (flag 1, as approved).
+- The recording list is long: 754 different instructions across Grades 1-3 English (FAL Grade 1:
+  184, FAL Grade 2: 198), plus 130 picture-words. FAL picture-words are at the top.
+
+**For the teacher review (in addition to section 7).**
+
+- New pictures that may be read two ways: 😠 angry or cross, 🗑️ bin or dustbin, 🥫 tin or can,
+  🍬 sweets or candy, 🧢 cap or hat.
+- The stories are ours, on the week's theme (flag 5): check the level for a child learning English.

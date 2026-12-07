@@ -27,7 +27,7 @@ import {
   storedContent,
 } from "./import";
 import { PICTURES } from "./pictures";
-import { clipId, clipUrl } from "./read-aloud";
+import { clipId, clipUrl, readWithChildNote } from "./read-aloud";
 import { questionSheet, sheetPath } from "./review-sheet";
 
 const block = (options?: Record<string, string>, extra: object = {}) => ({
@@ -594,6 +594,12 @@ describe("Read to me (Stage 35): hidden until a recording exists", () => {
     expect(clipId("Which one starts with b?")).toBe("which-one-starts-with-b");
     expect(clipId("Wat begin met ê?")).toBe("wat-begin-met-e");
     expect(clipId("x".repeat(80))).toHaveLength(60);
+  });
+
+  it("asks the parent to read along with a Grade 1 English FAL child only (Stage 36)", () => {
+    expect(readWithChildNote(1, "af", "Lwazi")).toMatch(/Lwazi is just starting to learn English/);
+    expect(readWithChildNote(1, "en", "Lwazi")).toBeNull(); // English is the Home Language
+    expect(readWithChildNote(2, "af", "Lwazi")).toBeNull();
   });
 
   it("no clip is recorded yet, so no button is shown", () => {
