@@ -654,6 +654,27 @@ ${list}`,
   everyPair: "Each result of the first can go with each result of the second.",
   outcomesStep: (work: S) => `${work}.`,
   /** Spoken descriptions of the pictures (screen readers). */
+  /** Stage 34 puzzles: our wording, for a teacher to check. */
+  pz: {
+    chain: (shown: S) => `Find the missing number in the chain.\n${shown}`,
+    chainStep: (rule: S, ans: S) => `${rule} The missing number is ${ans}.`,
+    chainLook: "Look at the numbers on both sides of the gap.",
+    code: (clues: S, shape: S) =>
+      `Code breaker! Each shape stands for a number.\n${clues}\nWhat number is ${shape}?`,
+    codeStep1: (clue: S, shape: S, n: S) => `${clue}, so ${shape} = ${n}.`,
+    codeStep2: (clue: S, shape: S, n: S) => `Put that into ${clue}: ${shape} = ${n}.`,
+    square: (grid: S) =>
+      `Number square! Every row, column and diagonal adds up to the same total.\n${grid}\nWhat number goes in the □?`,
+    squareTotal: (row: S, total: S) => `A full line: ${row} = ${total}. Every line makes ${total}.`,
+    squareStep: (line: S, ans: S) => `${line}, so the missing number is ${ans}.`,
+    balance: (box: S, left: S, right: S) =>
+      `Balance puzzle! ${left} balance ${right} marbles. How many marbles does one ${box} weigh?`,
+    boxes: (n: S, extra: S | null) =>
+      `${n === "1" ? "1 box" : `${n} boxes`}${extra ? ` and ${extra} marbles` : ""}`,
+    box: "box",
+    takeOff: (n: S, left: S) => `Take ${n} marbles off both sides: ${left} marbles are left.`,
+    share: (total: S, n: S, ans: S) => `Share ${total} marbles between ${n} boxes: ${ans} each.`,
+  },
   pic: {
     objects: (n: S) => `${n} pictures to count`,
     bundles: (h: S, t: S, o: S) =>

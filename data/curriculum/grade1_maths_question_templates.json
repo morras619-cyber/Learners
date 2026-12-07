@@ -2504,6 +2504,28 @@
         "steps": [1, 2, 5, 10]
       },
       "basis": "Number patterns are integrated with counting [range 20 from the objective before; steps 1, 2, 5, 10 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G1-T1-14-02",
+      "templateKey": "puzzle.number-chain",
+      "type": "numeric",
+      "params": {
+        "kinds": ["difference"],
+        "max": 50,
+        "steps": [1]
+      },
+      "basis": "Copy, extend and describe number sequences in 1s to 50 forwards and backwards [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number pattern with a missing number, the same rules as the objective's number-pattern question; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
+    },
+    {
+      "objectiveCode": "G1-T4-12-04",
+      "templateKey": "puzzle.number-chain",
+      "type": "numeric",
+      "params": {
+        "kinds": ["difference"],
+        "max": 100,
+        "steps": [1, 2, 5, 10]
+      },
+      "basis": "Number patterns are integrated with counting [range 20 from the objective before; steps 1, 2, 5, 10 NOT FROM ATP] [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number pattern with a missing number, the same rules as the objective's number-pattern question; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
     }
   ],
   "activities": [

@@ -284,21 +284,61 @@ describe("mastery challenge", () => {
 });
 
 describe("puzzles and ordinary rounds", () => {
-  it("a topic without puzzles offers none; ordinary rounds never include puzzles", async () => {
+  const puzzleTopic = () =>
+    db.topic.findFirstOrThrow({
+      where: {
+        grade: { number: 5 },
+        objectives: { some: { questions: { some: { templateKey: { startsWith: "puzzle." } } } } },
+      },
+    });
+
+  it("a topic with puzzles offers a set of 3, all puzzles, with 10 XP", async () => {
     const { child } = await family("a@example.com");
-    const [a] = await mathsTopics(1);
-    const puzzles = await db.question.count({
-      where: { templateKey: { startsWith: "puzzle." }, objective: { topicId: a.id } },
+    const t = await puzzleTopic();
+    expect((await topicOffers(db, child, t.id, opts)).puzzle).toBe(true);
+    const id = (await startPuzzles(db, child, t.id, { ...opts, rng: seededRng(2) }))!;
+    const qs = await db.question.findMany({
+      where: { id: { in: (await items(id)).map((i) => i.questionId) } },
     });
-    if (puzzles === 0) {
-      expect((await topicOffers(db, child, a.id, opts)).puzzle).toBe(false);
-      expect(await startPuzzles(db, child, a.id, opts)).toBeNull();
+    expect(await items(id)).toHaveLength(RULES.puzzle.size);
+    for (const q of qs) expect(q.templateKey).toMatch(/^puzzle\./);
+    const last = await play(child, id, () => true);
+    expect(last).toMatchObject({ finished: true, xp: { earned: XP_SESSION_COMPLETED } });
+  });
+
+  it("ordinary rounds, quick, memory and mastery challenges never include puzzles", async () => {
+    const { child } = await family("a@example.com");
+    const t = await puzzleTopic();
+    const ids: string[] = [];
+    for (let seed = 1; seed <= 3; seed++) {
+      ids.push((await startPractice(db, child, t.id, { ...opts, rng: seededRng(seed) }))!);
     }
-    const id = await startPractice(db, child, a.id, opts);
-    const keys = await db.question.findMany({
-      where: { id: { in: (await items(id!)).map((i) => i.questionId) } },
+    await round(child, t.id);
+    await round(child, t.id);
+    ids.push((await startMastery(db, child, t.id, opts))!);
+    for (const id of ids) {
+      const qs = await db.question.findMany({
+        where: { id: { in: (await items(id)).map((i) => i.questionId) } },
+      });
+      for (const q of qs) expect(q.templateKey ?? "").not.toMatch(/^puzzle\./);
+    }
+  });
+
+  it("a topic without puzzles offers none", async () => {
+    const { child } = await family("a@example.com");
+    const t = await db.topic.findFirstOrThrow({
+      where: {
+        grade: { number: 5 },
+        subject: { code: "MATH" },
+        kind: "topic",
+        objectives: {
+          some: { questions: { some: { source: "template" } } },
+          none: { questions: { some: { templateKey: { startsWith: "puzzle." } } } },
+        },
+      },
     });
-    for (const q of keys) expect(q.templateKey ?? "").not.toMatch(/^puzzle\./);
+    expect((await topicOffers(db, child, t.id, opts)).puzzle).toBe(false);
+    expect(await startPuzzles(db, child, t.id, opts)).toBeNull();
   });
 });
 

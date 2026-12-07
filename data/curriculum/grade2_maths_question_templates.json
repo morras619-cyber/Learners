@@ -2279,6 +2279,50 @@
         "rows": 4
       },
       "basis": "Interpret data, analyse and answer questions"
+    },
+    {
+      "objectiveCode": "G2-T1-13-02",
+      "templateKey": "puzzle.number-chain",
+      "type": "numeric",
+      "params": {
+        "kinds": ["difference"],
+        "max": 150,
+        "steps": [1, 2, 5, 10]
+      },
+      "basis": "Number patterns: Copy, extend and describe number sequences to 150 [steps 1, 2, 5, 10 NOT FROM ATP] [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number pattern with a missing number, the same rules as the objective's number-pattern question; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
+    },
+    {
+      "objectiveCode": "G2-T2-12-02",
+      "templateKey": "puzzle.number-chain",
+      "type": "numeric",
+      "params": {
+        "kinds": ["difference"],
+        "max": 150,
+        "steps": [1, 2, 5, 10]
+      },
+      "basis": "Number patterns to 150 (link to purposeful group counting) [steps 1, 2, 5, 10 NOT FROM ATP] [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number pattern with a missing number, the same rules as the objective's number-pattern question; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
+    },
+    {
+      "objectiveCode": "G2-T3-11-02",
+      "templateKey": "puzzle.number-chain",
+      "type": "numeric",
+      "params": {
+        "kinds": ["difference"],
+        "max": 150,
+        "steps": [2, 3, 4, 5, 10]
+      },
+      "basis": "Number patterns: Copy, extend and describe to 150 (multiples of 10, 5, 2, 3, 4) – create own number patterns [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number pattern with a missing number, the same rules as the objective's number-pattern question; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
+    },
+    {
+      "objectiveCode": "G2-T4-12-02",
+      "templateKey": "puzzle.number-chain",
+      "type": "numeric",
+      "params": {
+        "kinds": ["difference"],
+        "max": 200,
+        "steps": [1, 2, 5, 10]
+      },
+      "basis": "Number patterns: – copy, extend and describe to 200 – create own number patterns [steps 1, 2, 5, 10 NOT FROM ATP] [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number pattern with a missing number, the same rules as the objective's number-pattern question; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
     }
   ],
   "activities": [

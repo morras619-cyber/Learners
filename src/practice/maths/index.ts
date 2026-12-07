@@ -8,6 +8,7 @@ import { FRACTION_TEMPLATES } from "./fractions";
 import { MEASUREMENT_TEMPLATES } from "./measurement";
 import { NUMBER_TEMPLATES } from "./number";
 import { PATTERN_TEMPLATES } from "./patterns";
+import { PUZZLE_TEMPLATES } from "./puzzles";
 import { SHAPE_TEMPLATES } from "./shapes";
 
 export const MORE_TEMPLATES = {
@@ -18,4 +19,5 @@ export const MORE_TEMPLATES = {
   ...MEASUREMENT_TEMPLATES,
   ...SHAPE_TEMPLATES,
   ...DATA_TEMPLATES,
+  ...PUZZLE_TEMPLATES,
 } as const;

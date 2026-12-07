@@ -664,6 +664,28 @@ export const mathsAf: MathsMessages = {
   listOutcomes: "Lys elke uitslag wat kan gebeur.",
   everyPair: "Elke uitslag van die eerste kan saamgaan met elke uitslag van die tweede.",
   outcomesStep: (work: S) => `${work}.`,
+  /** Raaisels (Stage 34): ons eie woorde, vir 'n onderwyser om na te gaan. */
+  pz: {
+    chain: (shown: S) => `Vind die ontbrekende getal in die ketting.\n${shown}`,
+    chainStep: (rule: S, ans: S) => `${rule} Die ontbrekende getal is ${ans}.`,
+    chainLook: "Kyk na die getalle aan albei kante van die gaping.",
+    code: (clues: S, shape: S) =>
+      `Kodebreker! Elke vorm staan vir 'n getal.\n${clues}\nWatter getal is ${shape}?`,
+    codeStep1: (clue: S, shape: S, n: S) => `${clue}, dus is ${shape} = ${n}.`,
+    codeStep2: (clue: S, shape: S, n: S) => `Sit dit in ${clue}: ${shape} = ${n}.`,
+    square: (grid: S) =>
+      `Getalvierkant! Elke ry, kolom en hoeklyn tel op tot dieselfde totaal.\n${grid}\nWatter getal hoort in die □?`,
+    squareTotal: (row: S, total: S) => `'n Vol lyn: ${row} = ${total}. Elke lyn maak ${total}.`,
+    squareStep: (line: S, ans: S) => `${line}, dus is die ontbrekende getal ${ans}.`,
+    balance: (box: S, left: S, right: S) =>
+      `Weegskaalraaisel! ${left} balanseer ${right} albasters. Hoeveel albasters weeg een ${box}?`,
+    boxes: (n: S, extra: S | null) =>
+      `${n === "1" ? "1 boks" : `${n} bokse`}${extra ? ` en ${extra} albasters` : ""}`,
+    box: "boks",
+    takeOff: (n: S, left: S) =>
+      `Haal ${n} albasters van albei kante af: ${left} albasters bly oor.`,
+    share: (total: S, n: S, ans: S) => `Deel ${total} albasters tussen ${n} bokse: ${ans} elk.`,
+  },
   pic: {
     objects: (n: S) => `${n} prentjies om te tel`,
     bundles: (h: S, t: S, o: S) =>

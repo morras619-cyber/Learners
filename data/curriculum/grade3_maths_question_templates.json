@@ -2478,6 +2478,48 @@
         "bars": 4
       },
       "basis": "Analyse data from representations provided [values up to 10 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G3-T2-01-02",
+      "templateKey": "puzzle.number-chain",
+      "type": "numeric",
+      "params": {
+        "kinds": ["difference"],
+        "max": 200,
+        "steps": [2, 3, 4, 5, 10]
+      },
+      "basis": "10s, 5s and 2s, 3s, 4s and from any multiple of 10, 5, 2, 3, 4 between 0-200 [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number pattern with a missing number, the same rules as the objective's number-pattern question; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
+    },
+    {
+      "objectiveCode": "G3-T4-01-03",
+      "templateKey": "puzzle.number-chain",
+      "type": "numeric",
+      "params": {
+        "kinds": ["difference"],
+        "max": 1000,
+        "steps": [20, 25, 50, 100]
+      },
+      "basis": "20s, 25s, 50s, 100s to at least 1000 – use relationship between + and – – emphasise more than, less than – ascending and descending order [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number pattern with a missing number, the same rules as the objective's number-pattern question; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
+    },
+    {
+      "objectiveCode": "G3-T1-08-01",
+      "templateKey": "puzzle.code-breaker",
+      "type": "numeric",
+      "params": {
+        "ops": ["+"],
+        "max": 80
+      },
+      "basis": "Addition and subtraction to 80 (+, -, =, □) [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number sentence with shapes for the unknown numbers (solve by inspection, check by substitution); numbers within the objective's range, NOT FROM ATP where the objective gives none]"
+    },
+    {
+      "objectiveCode": "G3-T2-08-01",
+      "templateKey": "puzzle.code-breaker",
+      "type": "numeric",
+      "params": {
+        "ops": ["+"],
+        "max": 200
+      },
+      "basis": "Addition and subtraction to 200 (+, -, =, □) [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number sentence with shapes for the unknown numbers (solve by inspection, check by substitution); numbers within the objective's range, NOT FROM ATP where the objective gives none]"
     }
   ],
   "activities": [

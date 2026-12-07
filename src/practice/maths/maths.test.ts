@@ -320,6 +320,19 @@ const SAMPLES: Record<Key, unknown[]> = {
   ],
   chance: [{ colours: 2 }, { colours: 4 }],
   outcomes: [{ combined: false }, { combined: true }],
+  "puzzle.number-chain": [
+    { kinds: ["difference"], max: 50, steps: [1] },
+    { kinds: ["difference", "ratio"], max: 10000 },
+  ],
+  "puzzle.code-breaker": [
+    { ops: ["+"], max: 80 },
+    { ops: ["+", "×"], max: 1000 },
+  ],
+  "puzzle.number-square": [{ max: 100 }, { max: 1000 }],
+  "puzzle.balance": [
+    { max: 144, twoStep: false },
+    { max: 1000, twoStep: true },
+  ],
 };
 
 const BROKEN = /undefined|NaN|Infinity|null|\[object/;
@@ -477,5 +490,83 @@ describe("number names", () => {
     expect(afrikaansNumberName(347)).toBe("driehonderd sewe-en-veertig");
     expect(afrikaansNumberName(2500)).toBe("tweeduisend vyfhonderd");
     expect(afrikaansNumberName(2005)).toBe("tweeduisend en vyf");
+  });
+});
+
+describe("Stage 34 puzzles: the code's answer is right", () => {
+  const all = (key: Key, p: unknown, n = 300) =>
+    Array.from({ length: n }, (_, i) => generateQuestion(key, p, seededRng(i + 1), en));
+  const num = (q: GeneratedQuestion) => {
+    if (q.type !== "numeric") throw new Error("numeric expected");
+    return q.answer;
+  };
+  const nums = (s: string) =>
+    s
+      .replace(/(\d)\s(?=\d{3})/g, "$1")
+      .match(/\d+/g)!
+      .map(Number);
+
+  it("number chain: the gap keeps the same step (or the same times)", () => {
+    for (const p of SAMPLES["puzzle.number-chain"]) {
+      for (const q of all("puzzle.number-chain", p)) {
+        const line = q.prompt.split("\n")[1];
+        const parts = line.split(", ");
+        const gap = parts.indexOf("□");
+        expect(gap).toBeGreaterThan(0);
+        expect(gap).toBeLessThan(4);
+        const seq = parts.map((x, i) => (i === gap ? num(q) : nums(x)[0]));
+        const d = seq[1] - seq[0];
+        const r = seq[1] / seq[0];
+        const same = seq.every((x, i) => i === 0 || x - seq[i - 1] === d);
+        const times = seq.every((x, i) => i === 0 || x === seq[i - 1] * r);
+        expect(same || times, line).toBe(true);
+      }
+    }
+  });
+
+  it("code breaker: both clues are true with the answer", () => {
+    for (const p of SAMPLES["puzzle.code-breaker"]) {
+      for (const q of all("puzzle.code-breaker", p)) {
+        const [c1, c2] = q.prompt.split("\n").slice(1, 3);
+        const first = nums(c1);
+        const a = c1.includes("×") ? first[1] / first[0] : first[0] / 2;
+        expect(Number.isInteger(a)).toBe(true);
+        expect(a + num(q)).toBe(nums(c2)[0]);
+        expect(num(q)).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("number square: with the answer, every row, column and diagonal has the same total", () => {
+    for (const p of SAMPLES["puzzle.number-square"]) {
+      for (const q of all("puzzle.number-square", p)) {
+        const rows = q.prompt
+          .split("\n")
+          .filter((l) => l.includes("|"))
+          .map((l) => l.split("|").map((c) => (c.trim() === "□" ? num(q) : nums(c)[0])));
+        expect(rows).toHaveLength(3);
+        const lines = [
+          ...rows,
+          ...[0, 1, 2].map((j) => rows.map((r) => r[j])),
+          [rows[0][0], rows[1][1], rows[2][2]],
+          [rows[0][2], rows[1][1], rows[2][0]],
+        ];
+        const totals = new Set(lines.map((l) => l.reduce((x, y) => x + y, 0)));
+        expect(totals.size, q.prompt).toBe(1);
+        expect(Math.max(...rows.flat())).toBeLessThanOrEqual((p as { max: number }).max);
+      }
+    }
+  });
+
+  it("balance: the boxes and marbles really balance", () => {
+    for (const p of SAMPLES["puzzle.balance"]) {
+      for (const q of all("puzzle.balance", p)) {
+        const n = nums(q.prompt);
+        // "3 boxes balance 24" or "2 boxes and 5 marbles balance 17"
+        const [boxes, extra, right] = n.length === 3 ? n : [n[0], 0, n[1]];
+        expect(boxes * num(q) + extra).toBe(right);
+        expect(right).toBeLessThanOrEqual((p as { max: number }).max);
+      }
+    }
   });
 });

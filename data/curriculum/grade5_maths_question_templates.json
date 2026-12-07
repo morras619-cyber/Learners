@@ -759,6 +759,45 @@
       "type": "multiple_choice",
       "params": {},
       "basis": "Make composite 2-D shapes including shapes with line symmetry by tracing and moving a 2-D shape in one or more of the following ways: – by rotation – by translation – by reflection"
+    },
+    {
+      "objectiveCode": "G5-T2-05-01",
+      "templateKey": "puzzle.number-chain",
+      "type": "numeric",
+      "params": {
+        "kinds": ["difference", "ratio"],
+        "max": 10000
+      },
+      "basis": "Investigate and extend numeric patterns looking for relationships or rules of patterns – sequences involving a constant difference or ratio – of learner’s own creation [numbers up to 10000 NOT FROM ATP] [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number pattern with a missing number, the same rules as the objective's number-pattern question; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
+    },
+    {
+      "objectiveCode": "G5-T1-02-02",
+      "templateKey": "puzzle.code-breaker",
+      "type": "numeric",
+      "params": {
+        "ops": ["+", "×"],
+        "max": 144
+      },
+      "basis": "Solve and complete number sentences by: – Inspection – Trial and improvement – Checking the solution by substitution [numbers up to 144 NOT FROM ATP] [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number sentence with shapes for the unknown numbers (solve by inspection, check by substitution); numbers within the objective's range, NOT FROM ATP where the objective gives none]"
+    },
+    {
+      "objectiveCode": "G5-T1-02-02",
+      "templateKey": "puzzle.number-square",
+      "type": "numeric",
+      "params": {
+        "max": 144
+      },
+      "basis": "Solve and complete number sentences by: – Inspection – Trial and improvement – Checking the solution by substitution [numbers up to 144 NOT FROM ATP] [Stage 34 puzzle (optional activity, our choice of puzzle shape): addition number sentences in a magic square; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
+    },
+    {
+      "objectiveCode": "G5-T1-02-02",
+      "templateKey": "puzzle.balance",
+      "type": "numeric",
+      "params": {
+        "max": 144,
+        "twoStep": false
+      },
+      "basis": "Solve and complete number sentences by: – Inspection – Trial and improvement – Checking the solution by substitution [numbers up to 144 NOT FROM ATP] [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number sentence shown as a balance (find the input value); numbers within the objective's range, NOT FROM ATP where the objective gives none]"
     }
   ],
   "activities": [

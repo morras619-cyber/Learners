@@ -712,6 +712,36 @@
         "count": 9
       },
       "basis": "Critically analyse data by answering questions related to: – Data categories, including data intervals – Data sources and contexts – Central tendencies (mean, mode, median) – Scales used on graphs"
+    },
+    {
+      "objectiveCode": "G7-T2-04-01",
+      "templateKey": "puzzle.number-chain",
+      "type": "numeric",
+      "params": {
+        "kinds": ["difference", "ratio"],
+        "max": 1000
+      },
+      "basis": "Investigate and extend numeric and geometric patterns looking for relationships between numbers, including patterns: – Represented in physical or diagram form – Not limited to sequences involving a constant – Difference or ratio – Of learner’s own creation – Represented in tables [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number pattern with a missing number, the same rules as the objective's number-pattern question; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
+    },
+    {
+      "objectiveCode": "G7-T2-05-01",
+      "templateKey": "puzzle.code-breaker",
+      "type": "numeric",
+      "params": {
+        "ops": ["+", "×"],
+        "max": 100
+      },
+      "basis": "Determine input values, output values or rules for patterns and relationships using: – Flow diagrams – Tables – Formulae [values up to 10 NOT FROM ATP] [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number sentence with shapes for the unknown numbers (solve by inspection, check by substitution); numbers within the objective's range, NOT FROM ATP where the objective gives none]"
+    },
+    {
+      "objectiveCode": "G7-T2-05-01",
+      "templateKey": "puzzle.balance",
+      "type": "numeric",
+      "params": {
+        "max": 100,
+        "twoStep": true
+      },
+      "basis": "Determine input values, output values or rules for patterns and relationships using: – Flow diagrams – Tables – Formulae [values up to 10 NOT FROM ATP] [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number sentence shown as a balance (find the input value); numbers within the objective's range, NOT FROM ATP where the objective gives none]"
     }
   ],
   "activities": [

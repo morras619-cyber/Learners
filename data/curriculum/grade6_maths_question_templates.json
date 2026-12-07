@@ -1024,6 +1024,45 @@
         "max": 500
       },
       "basis": "Solve problems in contexts involving whole numbers and fractions, including: – Financial contexts – Measurement contexts – Fractions, including grouping and equal sharing – Comparing two or more quantities of the same kind (ratio) – Comparing two quantities of different kinds (rate)"
+    },
+    {
+      "objectiveCode": "G6-T2-03-01",
+      "templateKey": "puzzle.number-chain",
+      "type": "numeric",
+      "params": {
+        "kinds": ["difference", "ratio"],
+        "max": 10000
+      },
+      "basis": "Investigate and extend numeric patterns looking for relationships or rules of patterns: – Sequences not limited to a constant difference or ratio – Of learner’s own creation – Represented in tables [numbers up to 10000 NOT FROM ATP] [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number pattern with a missing number, the same rules as the objective's number-pattern question; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
+    },
+    {
+      "objectiveCode": "G6-T2-02-02",
+      "templateKey": "puzzle.code-breaker",
+      "type": "numeric",
+      "params": {
+        "ops": ["+", "×"],
+        "max": 1000
+      },
+      "basis": "Solve and complete number sentences by: – Inspection – Trial and improvement [numbers up to 1 000 NOT FROM ATP] [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number sentence with shapes for the unknown numbers (solve by inspection, check by substitution); numbers within the objective's range, NOT FROM ATP where the objective gives none]"
+    },
+    {
+      "objectiveCode": "G6-T2-02-02",
+      "templateKey": "puzzle.number-square",
+      "type": "numeric",
+      "params": {
+        "max": 1000
+      },
+      "basis": "Solve and complete number sentences by: – Inspection – Trial and improvement [numbers up to 1 000 NOT FROM ATP] [Stage 34 puzzle (optional activity, our choice of puzzle shape): addition number sentences in a magic square; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
+    },
+    {
+      "objectiveCode": "G6-T2-02-02",
+      "templateKey": "puzzle.balance",
+      "type": "numeric",
+      "params": {
+        "max": 1000,
+        "twoStep": true
+      },
+      "basis": "Solve and complete number sentences by: – Inspection – Trial and improvement [numbers up to 1 000 NOT FROM ATP] [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number sentence shown as a balance (find the input value); numbers within the objective's range, NOT FROM ATP where the objective gives none]"
     }
   ],
   "activities": [
