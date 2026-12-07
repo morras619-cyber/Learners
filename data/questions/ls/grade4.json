@@ -1,0 +1,3225 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "LS",
+  "grade": 4,
+  "note": "Stage 38a draft, written for this app, not teacher-reviewed. Personal and Social Well-being and the theory parts of Creative Arts (art elements, colours, note values, instruments). Questions never ask about the child's own feelings, body, family or home: they use facts the ATP names or short situations about made-up children. Sensitive topics, Physical Education and making or performing art are classroom only, each with its reason.",
+  "questions": [
+    {
+      "id": "LS-G4-T1-01-01-Q1",
+      "objective": "LS-G4-T1-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which of these is a personal strength?",
+        "options": {
+          "a": "Having new shoes",
+          "b": "Being good at drawing",
+          "c": "Living near the school",
+          "d": "Being tall"
+        },
+        "hint": "A strength is something you can do well, or a good quality you have.",
+        "why": "A strength is a skill or a good quality, like drawing well. Height, shoes or where you live are not strengths."
+      },
+      "af": {
+        "prompt": "Watter een hiervan is 'n persoonlike sterk punt?",
+        "options": {
+          "a": "Om nuwe skoene te hê",
+          "b": "Om goed te kan teken",
+          "c": "Om naby die skool te woon",
+          "d": "Om lank te wees"
+        },
+        "hint": "'n Sterk punt is iets wat jy goed kan doen, of 'n goeie eienskap wat jy het.",
+        "why": "'n Sterk punt is 'n vaardigheid of 'n goeie eienskap, soos om goed te teken. Lengte, skoene of waar jy woon, is nie sterk punte nie."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "LS-G4-T1-01-01-Q2",
+      "objective": "LS-G4-T1-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Sipho is kind and good at maths. Which are his strengths?",
+        "options": {
+          "a": "Maths",
+          "b": "His birthday",
+          "c": "His red cap",
+          "d": "Kindness"
+        },
+        "hint": "Look for the qualities and skills.",
+        "why": "Kindness is a good quality and maths is a skill, so both are strengths. A cap and a birthday are not."
+      },
+      "af": {
+        "prompt": "Sipho is vriendelik en goed in wiskunde. Wat is sy sterk punte?",
+        "options": {
+          "a": "Wiskunde",
+          "b": "Sy verjaarsdag",
+          "c": "Sy rooi pet",
+          "d": "Vriendelikheid"
+        },
+        "hint": "Soek die eienskappe en vaardighede.",
+        "why": "Vriendelikheid is 'n goeie eienskap en wiskunde is 'n vaardigheid, so albei is sterk punte. 'n Pet en 'n verjaarsdag is nie."
+      },
+      "answer": [
+        "a",
+        "d"
+      ]
+    },
+    {
+      "id": "LS-G4-T1-01-01-Q3",
+      "objective": "LS-G4-T1-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Everyone has strengths, and other people's strengths can be different from ours.",
+        "hint": "Think of your class: is everyone good at the same things?",
+        "why": "Every person has strengths. They are often different, which is why we can learn from each other."
+      },
+      "af": {
+        "prompt": "Almal het sterk punte, en ander mense se sterk punte kan anders as ons s'n wees.",
+        "hint": "Dink aan jou klas: is almal goed in dieselfde dinge?",
+        "why": "Elke mens het sterk punte. Hulle verskil dikwels, en daarom kan ons by mekaar leer."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T1-01-02-Q1",
+      "objective": "LS-G4-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Lerato practised her song every day and sang well at the concert. What helped her succeed?",
+        "options": {
+          "a": "Her new dress",
+          "b": "Singing last",
+          "c": "Luck only",
+          "d": "Practising and using her strength"
+        },
+        "hint": "What did she do every day?",
+        "why": "Lerato used her strength, singing, and practised. Success often comes from using our strengths and working hard."
+      },
+      "af": {
+        "prompt": "Lerato het elke dag haar liedjie geoefen en goed by die konsert gesing. Wat het haar gehelp om sukses te behaal?",
+        "options": {
+          "a": "Haar nuwe rok",
+          "b": "Om laaste te sing",
+          "c": "Net geluk",
+          "d": "Oefen en haar sterk punt gebruik"
+        },
+        "hint": "Wat het sy elke dag gedoen?",
+        "why": "Lerato het haar sterk punt, sing, gebruik en geoefen. Sukses kom dikwels wanneer ons ons sterk punte gebruik en hard werk."
+      },
+      "answer": "d"
+    },
+    {
+      "id": "LS-G4-T1-01-02-Q2",
+      "objective": "LS-G4-T1-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are achievements?",
+        "options": {
+          "a": "Getting a certificate for reading",
+          "b": "Sleeping late",
+          "c": "Learning to swim",
+          "d": "Finishing a hard puzzle"
+        },
+        "hint": "An achievement is something you worked for and managed to do.",
+        "why": "Learning to swim, finishing a hard puzzle and earning a certificate all take effort. Sleeping late is not an achievement."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is prestasies?",
+        "options": {
+          "a": "'n Sertifikaat vir lees kry",
+          "b": "Laat slaap",
+          "c": "Leer swem",
+          "d": "'n Moeilike legkaart klaarmaak"
+        },
+        "hint": "'n Prestasie is iets waarvoor jy gewerk het en reggekry het.",
+        "why": "Om te leer swem, 'n moeilike legkaart klaar te maak en 'n sertifikaat te verdien, verg almal moeite. Laat slaap is nie 'n prestasie nie."
+      },
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "LS-G4-T1-01-02-Q3",
+      "objective": "LS-G4-T1-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Achievements can happen at school and at home.",
+        "hint": "Can you learn something new at home too?",
+        "why": "Achievements happen anywhere: winning a race at school, or learning to cook a meal at home."
+      },
+      "af": {
+        "prompt": "Prestasies kan by die skool en by die huis gebeur.",
+        "hint": "Kan jy ook by die huis iets nuuts leer?",
+        "why": "Prestasies gebeur oral: 'n wedloop by die skool wen, of by die huis leer om kos te maak."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T1-01-03-Q1",
+      "objective": "LS-G4-T1-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is an example of a less successful experience?",
+        "options": {
+          "a": "Helping a friend",
+          "b": "Forgetting your lines in a play",
+          "c": "Getting a gold star",
+          "d": "Scoring a goal"
+        },
+        "hint": "Which one did not go as planned?",
+        "why": "Forgetting your lines is something that did not go well. Everyone has experiences like this."
+      },
+      "af": {
+        "prompt": "Watter een is 'n voorbeeld van 'n minder suksesvolle ervaring?",
+        "options": {
+          "a": "'n Vriend help",
+          "b": "Jou woorde in 'n toneelstuk vergeet",
+          "c": "'n Goue ster kry",
+          "d": "'n Doel aanteken"
+        },
+        "hint": "Watter een het nie volgens plan verloop nie?",
+        "why": "Om jou woorde te vergeet, is iets wat nie goed gegaan het nie. Almal het sulke ervarings."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "LS-G4-T1-01-03-Q2",
+      "objective": "LS-G4-T1-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Only some people ever have less successful experiences.",
+        "hint": "Think of famous sports stars: do they win every game?",
+        "why": "Everyone has things that do not go well. Even top athletes lose games."
+      },
+      "af": {
+        "prompt": "Net sommige mense het ooit minder suksesvolle ervarings.",
+        "hint": "Dink aan bekende sportsterre: wen hulle elke wedstryd?",
+        "why": "Almal het dinge wat nie goed gaan nie. Selfs top-atlete verloor wedstryde."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "LS-G4-T1-01-03-Q3",
+      "objective": "LS-G4-T1-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Thabo lost the spelling quiz. Which thought is most helpful?",
+        "options": {
+          "a": "\"Spelling does not matter.\"",
+          "b": "\"It is the teacher's fault.\"",
+          "c": "\"I will never spell well.\"",
+          "d": "\"I can practise and try again.\""
+        },
+        "hint": "Which thought helps him do better next time?",
+        "why": "A helpful thought looks forward: practise and try again."
+      },
+      "af": {
+        "prompt": "Thabo het die speltoets verloor. Watter gedagte help die meeste?",
+        "options": {
+          "a": "\"Spelling maak nie saak nie.\"",
+          "b": "\"Dit is die onderwyser se skuld.\"",
+          "c": "\"Ek sal nooit goed kan spel nie.\"",
+          "d": "\"Ek kan oefen en weer probeer.\""
+        },
+        "hint": "Watter gedagte help hom om volgende keer beter te doen?",
+        "why": "'n Gedagte wat help, kyk vorentoe: oefen en probeer weer."
+      },
+      "answer": "d"
+    },
+    {
+      "id": "LS-G4-T1-01-04-Q1",
+      "objective": "LS-G4-T1-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Amy is good at drawing but finds reading hard. How can her strength help?",
+        "options": {
+          "a": "She stops reading",
+          "b": "She hides her book",
+          "c": "She draws pictures of the story to help her remember it",
+          "d": "She only draws in class"
+        },
+        "hint": "Use what she is good at to help with what is hard.",
+        "why": "Using a strength (drawing) to work on something hard (reading) turns a difficulty into learning."
+      },
+      "af": {
+        "prompt": "Amy kan goed teken, maar vind lees moeilik. Hoe kan haar sterk punt help?",
+        "options": {
+          "a": "Sy hou op lees",
+          "b": "Sy steek haar boek weg",
+          "c": "Sy teken prente van die storie sodat sy dit onthou",
+          "d": "Sy teken net in die klas"
+        },
+        "hint": "Gebruik waarin sy goed is om te help met wat moeilik is.",
+        "why": "Om 'n sterk punt (teken) te gebruik vir iets moeiliks (lees), maak van 'n probleem 'n leerervaring."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "LS-G4-T1-01-04-Q2",
+      "objective": "LS-G4-T1-01-04",
+      "format": "order",
+      "en": {
+        "prompt": "Put these steps in order after something goes badly.",
+        "options": {
+          "a": "Make a plan to do better",
+          "b": "Practise",
+          "c": "Try again",
+          "d": "Think about what happened"
+        },
+        "hint": "You need to understand what happened before you can plan.",
+        "why": "First think about what happened, then plan, practise and try again."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie stappe in volgorde nadat iets sleg gegaan het.",
+        "options": {
+          "a": "Maak 'n plan om beter te doen",
+          "b": "Oefen",
+          "c": "Probeer weer",
+          "d": "Dink na oor wat gebeur het"
+        },
+        "hint": "Jy moet weet wat gebeur het voordat jy kan beplan.",
+        "why": "Dink eers na oor wat gebeur het, beplan dan, oefen en probeer weer."
+      },
+      "answer": [
+        "d",
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "LS-G4-T1-01-04-Q3",
+      "objective": "LS-G4-T1-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "A role model is someone whose good example we can learn from.",
+        "hint": "What does \"model\" mean here: an example to follow?",
+        "why": "A role model shows us good ways to behave or keep going when things are hard."
+      },
+      "af": {
+        "prompt": "'n Rolmodel is iemand by wie se goeie voorbeeld ons kan leer.",
+        "hint": "Wat beteken \"model\" hier: 'n voorbeeld om te volg?",
+        "why": "'n Rolmodel wys ons goeie maniere om op te tree of aan te hou as dinge moeilik is."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T1-01-06-Q1",
+      "objective": "LS-G4-T1-01-06",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are ways to care for your body?",
+        "options": {
+          "a": "Eating healthy food",
+          "b": "Washing every day",
+          "c": "Sleeping enough",
+          "d": "Skipping breakfast every day"
+        },
+        "hint": "Which ones keep you strong and healthy?",
+        "why": "Healthy food, enough sleep and washing care for the body. Skipping breakfast every day does not."
+      },
+      "af": {
+        "prompt": "Watter is maniere om na jou liggaam om te sien?",
+        "options": {
+          "a": "Gesonde kos eet",
+          "b": "Elke dag was",
+          "c": "Genoeg slaap",
+          "d": "Elke dag ontbyt oorslaan"
+        },
+        "hint": "Watter een hou jou sterk en gesond?",
+        "why": "Gesonde kos, genoeg slaap en was sorg vir die liggaam. Om elke dag ontbyt oor te slaan, doen dit nie."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "LS-G4-T1-01-06-Q2",
+      "objective": "LS-G4-T1-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How can you show respect for other people's bodies?",
+        "options": {
+          "a": "Push in the queue",
+          "b": "Ask before you touch or hug someone",
+          "c": "Laugh at how someone looks",
+          "d": "Grab someone's arm in a game"
+        },
+        "hint": "Respect means thinking about how the other person feels.",
+        "why": "Asking first respects the other person's choice. Pushing, grabbing or laughing at someone does not."
+      },
+      "af": {
+        "prompt": "Hoe kan jy respek vir ander mense se liggame wys?",
+        "options": {
+          "a": "Druk in die tou in",
+          "b": "Vra voordat jy aan iemand raak of hom drukkie gee",
+          "c": "Lag oor hoe iemand lyk",
+          "d": "Gryp iemand se arm in 'n speletjie"
+        },
+        "hint": "Respek beteken om te dink hoe die ander persoon voel.",
+        "why": "Om eers te vra, respekteer die ander persoon se keuse. Druk, gryp of lag vir iemand doen dit nie."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "LS-G4-T1-01-06-Q3",
+      "objective": "LS-G4-T1-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Teasing someone about how they look is a way of respecting their body.",
+        "hint": "How would the person being teased feel?",
+        "why": "Teasing about looks hurts people. Respect means accepting how others look."
+      },
+      "af": {
+        "prompt": "Om iemand te terg oor hoe hulle lyk, is 'n manier om hul liggaam te respekteer.",
+        "hint": "Hoe sou die persoon wat geterg word, voel?",
+        "why": "Terg oor voorkoms maak mense seer. Respek beteken om te aanvaar hoe ander lyk."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "LS-G4-T1-01-07-Q1",
+      "objective": "LS-G4-T1-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why should we respect our own bodies?",
+        "options": {
+          "a": "To win prizes",
+          "b": "Because it is a school rule only",
+          "c": "To be better than others",
+          "d": "To stay healthy and safe"
+        },
+        "hint": "What happens when we look after ourselves?",
+        "why": "Respecting our bodies keeps us healthy and safe."
+      },
+      "af": {
+        "prompt": "Hoekom moet ons ons eie liggame respekteer?",
+        "options": {
+          "a": "Om pryse te wen",
+          "b": "Net omdat dit 'n skoolreël is",
+          "c": "Om beter as ander te wees",
+          "d": "Om gesond en veilig te bly"
+        },
+        "hint": "Wat gebeur as ons na onsself omsien?",
+        "why": "Om ons liggame te respekteer, hou ons gesond en veilig."
+      },
+      "answer": "d"
+    },
+    {
+      "id": "LS-G4-T1-01-07-Q2",
+      "objective": "LS-G4-T1-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "Respecting other people's bodies helps everyone feel safe.",
+        "hint": "Think of a classroom where no one pushes or grabs.",
+        "why": "When people respect each other's bodies, everyone can feel safe at school and at home."
+      },
+      "af": {
+        "prompt": "Om ander mense se liggame te respekteer, help almal om veilig te voel.",
+        "hint": "Dink aan 'n klaskamer waar niemand druk of gryp nie.",
+        "why": "As mense mekaar se liggame respekteer, kan almal veilig voel by die skool en by die huis."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T1-01-07-Q3",
+      "objective": "LS-G4-T1-01-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "We respect others' bodies because every person has the right to feel ___.",
+        "options": {
+          "a": "bored",
+          "b": "safe",
+          "c": "hungry"
+        },
+        "hint": "What does everyone deserve?",
+        "why": "Every person has the right to feel safe, so we respect their bodies."
+      },
+      "af": {
+        "prompt": "Ons respekteer ander se liggame omdat elke mens die reg het om ___ te voel.",
+        "options": {
+          "a": "verveeld",
+          "b": "veilig",
+          "c": "honger"
+        },
+        "hint": "Wat verdien elkeen?",
+        "why": "Elke mens het die reg om veilig te voel, daarom respekteer ons hul liggame."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "LS-G4-T1-01-08-Q1",
+      "objective": "LS-G4-T1-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is conflict?",
+        "options": {
+          "a": "A kind of game",
+          "b": "A school subject",
+          "c": "A disagreement or fight between people",
+          "d": "A happy party"
+        },
+        "hint": "Think of two people who both want the same thing.",
+        "why": "Conflict is when people disagree or argue, for example over a toy or a turn."
+      },
+      "af": {
+        "prompt": "Wat is konflik?",
+        "options": {
+          "a": "'n Soort speletjie",
+          "b": "'n Skoolvak",
+          "c": "'n Meningsverskil of rusie tussen mense",
+          "d": "'n Lekker partytjie"
+        },
+        "hint": "Dink aan twee mense wat albei dieselfde ding wil hê.",
+        "why": "Konflik is wanneer mense nie saamstem nie of stry, byvoorbeeld oor 'n speelding of 'n beurt."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "LS-G4-T1-01-08-Q2",
+      "objective": "LS-G4-T1-01-08",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are examples of conflict?",
+        "options": {
+          "a": "Friends fighting over a ball",
+          "b": "Two brothers arguing over the TV",
+          "c": "Classmates arguing about whose turn it is",
+          "d": "Friends sharing lunch"
+        },
+        "hint": "Look for disagreements.",
+        "why": "Arguing over the TV, a ball or a turn are conflicts. Sharing lunch is not."
+      },
+      "af": {
+        "prompt": "Watter is voorbeelde van konflik?",
+        "options": {
+          "a": "Vriende wat oor 'n bal baklei",
+          "b": "Twee broers wat oor die TV stry",
+          "c": "Klasmaats wat stry oor wie se beurt dit is",
+          "d": "Vriende wat kos deel"
+        },
+        "hint": "Soek na meningsverskille.",
+        "why": "Stry oor die TV, 'n bal of 'n beurt is konflik. Kos deel is nie."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "LS-G4-T1-01-08-Q3",
+      "objective": "LS-G4-T1-01-08",
+      "format": "true_false",
+      "en": {
+        "prompt": "Conflict can happen at home and at school.",
+        "hint": "Do people disagree only in one place?",
+        "why": "Conflict happens wherever people are together: at home, at school and in the community."
+      },
+      "af": {
+        "prompt": "Konflik kan by die huis en by die skool gebeur.",
+        "hint": "Verskil mense net op een plek?",
+        "why": "Konflik gebeur waar mense saam is: by die huis, by die skool en in die gemeenskap."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T1-01-09-Q1",
+      "objective": "LS-G4-T1-01-09",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which can help to avoid conflict?",
+        "options": {
+          "a": "Shouting first",
+          "b": "Taking turns",
+          "c": "Listening to others",
+          "d": "Sharing"
+        },
+        "hint": "Which ones stop a fight before it starts?",
+        "why": "Taking turns, sharing and listening help avoid conflict. Shouting makes it worse."
+      },
+      "af": {
+        "prompt": "Wat kan help om konflik te vermy?",
+        "options": {
+          "a": "Eerste skree",
+          "b": "Beurte maak",
+          "c": "Na ander luister",
+          "d": "Deel"
+        },
+        "hint": "Watter een keer 'n rusie voordat dit begin?",
+        "why": "Beurte maak, deel en luister help om konflik te vermy. Skree maak dit erger."
+      },
+      "answer": [
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "LS-G4-T1-01-09-Q2",
+      "objective": "LS-G4-T1-01-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Two friends both want the swing. What is a good way to avoid a fight?",
+        "options": {
+          "a": "Take turns, one swing each",
+          "b": "Break the swing",
+          "c": "Pull the other off",
+          "d": "Cry until you get it"
+        },
+        "hint": "Which way is fair to both?",
+        "why": "Taking turns is fair, so both friends get to swing and there is no fight."
+      },
+      "af": {
+        "prompt": "Twee vriende wil albei die swaai hê. Wat is 'n goeie manier om 'n rusie te vermy?",
+        "options": {
+          "a": "Maak beurte, elkeen 'n swaai",
+          "b": "Breek die swaai",
+          "c": "Trek die ander af",
+          "d": "Huil tot jy dit kry"
+        },
+        "hint": "Watter manier is regverdig vir albei?",
+        "why": "Beurte maak is regverdig, so albei vriende kry 'n kans en daar is geen rusie nie."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G4-T1-01-09-Q3",
+      "objective": "LS-G4-T1-01-09",
+      "format": "true_false",
+      "en": {
+        "prompt": "Walking away to calm down can help to avoid a fight.",
+        "hint": "What happens when people are very angry?",
+        "why": "Walking away for a moment gives time to calm down, so the problem can be talked about later."
+      },
+      "af": {
+        "prompt": "Om weg te stap om kalm te word, kan help om 'n rusie te vermy.",
+        "hint": "Wat gebeur as mense baie kwaad is?",
+        "why": "Om vir 'n oomblik weg te stap, gee tyd om kalm te word, sodat die probleem later bespreek kan word."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T1-01-10-Q1",
+      "objective": "LS-G4-T1-01-10",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Someone takes Zinhle's pencil without asking. What is a useful response?",
+        "options": {
+          "a": "Calmly ask for it back",
+          "b": "Hit them",
+          "c": "Take their pencil",
+          "d": "Call them names"
+        },
+        "hint": "Which response solves the problem without hurting anyone?",
+        "why": "Asking calmly solves the problem. Hitting, taking or name-calling starts a bigger conflict."
+      },
+      "af": {
+        "prompt": "Iemand vat Zinhle se potlood sonder om te vra. Wat is 'n nuttige reaksie?",
+        "options": {
+          "a": "Vra dit kalm terug",
+          "b": "Slaan hulle",
+          "c": "Vat hulle potlood",
+          "d": "Skel hulle uit"
+        },
+        "hint": "Watter reaksie los die probleem op sonder om iemand seer te maak?",
+        "why": "Om kalm te vra, los die probleem op. Slaan, vat of uitskel begin 'n groter konflik."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G4-T1-01-10-Q2",
+      "objective": "LS-G4-T1-01-10",
+      "format": "order",
+      "en": {
+        "prompt": "Put these steps for solving a conflict in order.",
+        "options": {
+          "a": "Think of ways to solve it",
+          "b": "Agree on one way",
+          "c": "Calm down",
+          "d": "Listen to each other"
+        },
+        "hint": "You cannot listen well when you are very angry.",
+        "why": "Calm down first, then listen, think of solutions and agree on one."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie stappe om konflik op te los in volgorde.",
+        "options": {
+          "a": "Dink aan maniere om dit op te los",
+          "b": "Kom ooreen oor een manier",
+          "c": "Word kalm",
+          "d": "Luister na mekaar"
+        },
+        "hint": "Jy kan nie goed luister as jy baie kwaad is nie.",
+        "why": "Word eers kalm, luister dan, dink aan oplossings en kom ooreen oor een."
+      },
+      "answer": [
+        "c",
+        "d",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "LS-G4-T1-01-10-Q3",
+      "objective": "LS-G4-T1-01-10",
+      "format": "true_false",
+      "en": {
+        "prompt": "If you cannot solve a conflict on your own, you can ask a teacher or a trusted adult for help.",
+        "hint": "Who can help when friends cannot agree?",
+        "why": "A trusted adult can help people listen to each other and find a fair answer."
+      },
+      "af": {
+        "prompt": "As jy nie self 'n konflik kan oplos nie, kan jy 'n onderwyser of 'n volwassene wat jy vertrou, vra om te help.",
+        "hint": "Wie kan help as vriende nie kan ooreenkom nie?",
+        "why": "'n Volwassene wat jy vertrou, kan help dat mense na mekaar luister en 'n regverdige oplossing vind."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T2-01-02-Q1",
+      "objective": "LS-G4-T2-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Musa is angry because he lost a game. What is a good way to show it?",
+        "options": {
+          "a": "Say \"I feel upset\" and take deep breaths",
+          "b": "Throw the ball at someone",
+          "c": "Break the game",
+          "d": "Shout at the winner"
+        },
+        "hint": "Which way does not hurt anyone or anything?",
+        "why": "Saying how you feel and breathing deeply are good ways to show anger without hurting anyone."
+      },
+      "af": {
+        "prompt": "Musa is kwaad omdat hy 'n speletjie verloor het. Wat is 'n goeie manier om dit te wys?",
+        "options": {
+          "a": "Sê \"Ek is ontsteld\" en haal diep asem",
+          "b": "Gooi die bal na iemand",
+          "c": "Breek die speletjie",
+          "d": "Skree op die wenner"
+        },
+        "hint": "Watter manier maak niemand of niks seer nie?",
+        "why": "Om te sê hoe jy voel en diep asem te haal, is goeie maniere om woede te wys sonder om iemand seer te maak."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G4-T2-01-02-Q2",
+      "objective": "LS-G4-T2-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Your friend looks sad. How can you consider her feelings?",
+        "options": {
+          "a": "Laugh at her",
+          "b": "Ask her if she is okay and listen",
+          "c": "Ignore her all day",
+          "d": "Tell everyone she is sad"
+        },
+        "hint": "What would help her feel better?",
+        "why": "Asking and listening shows you care about her feelings."
+      },
+      "af": {
+        "prompt": "Jou vriendin lyk hartseer. Hoe kan jy aan haar gevoelens dink?",
+        "options": {
+          "a": "Lag vir haar",
+          "b": "Vra of sy oukei is en luister",
+          "c": "Ignoreer haar die hele dag",
+          "d": "Vertel almal sy is hartseer"
+        },
+        "hint": "Wat sou haar beter laat voel?",
+        "why": "Om te vra en te luister, wys dat jy omgee vir haar gevoelens."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "LS-G4-T2-01-02-Q3",
+      "objective": "LS-G4-T2-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each feeling to a face clue.",
+        "options": {
+          "a": "Angry",
+          "b": "Sad",
+          "c": "Happy",
+          "d": "Scared"
+        },
+        "targets": {
+          "p": "A big smile",
+          "q": "A frown and clenched teeth",
+          "r": "Tears in the eyes",
+          "s": "Wide eyes and shaking"
+        },
+        "hint": "Think of how faces look when people feel each way.",
+        "why": "Faces show feelings: a smile for happy, tears for sad, wide eyes for scared, a frown for angry."
+      },
+      "af": {
+        "prompt": "Pas elke gevoel by 'n gesigleidraad.",
+        "options": {
+          "a": "Kwaad",
+          "b": "Hartseer",
+          "c": "Bly",
+          "d": "Bang"
+        },
+        "targets": {
+          "p": "'n Groot glimlag",
+          "q": "'n Frons en opmekaargeklemde tande",
+          "r": "Trane in die oë",
+          "s": "Groot oë en bewe"
+        },
+        "hint": "Dink hoe gesigte lyk as mense so voel.",
+        "why": "Gesigte wys gevoelens: 'n glimlag vir bly, trane vir hartseer, groot oë vir bang, 'n frons vir kwaad."
+      },
+      "answer": {
+        "c": "p",
+        "b": "r",
+        "d": "s",
+        "a": "q"
+      }
+    },
+    {
+      "id": "LS-G4-T2-01-03-Q1",
+      "objective": "LS-G4-T2-01-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are benefits of working in a group?",
+        "options": {
+          "a": "Learning from others",
+          "b": "Sharing the work",
+          "c": "One person does everything",
+          "d": "Sharing ideas"
+        },
+        "hint": "What do you gain when people work together?",
+        "why": "In a group you share ideas and work and learn from each other. One person doing everything is not teamwork."
+      },
+      "af": {
+        "prompt": "Watter is voordele van werk in 'n groep?",
+        "options": {
+          "a": "By ander leer",
+          "b": "Die werk deel",
+          "c": "Een persoon doen alles",
+          "d": "Idees deel"
+        },
+        "hint": "Wat kry jy as mense saamwerk?",
+        "why": "In 'n groep deel julle idees en werk en leer by mekaar. As een persoon alles doen, is dit nie spanwerk nie."
+      },
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "LS-G4-T2-01-03-Q2",
+      "objective": "LS-G4-T2-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "A group can often finish a big task faster than one person alone.",
+        "hint": "Think of cleaning a classroom alone or with friends.",
+        "why": "When the work is shared, a big task gets done faster."
+      },
+      "af": {
+        "prompt": "'n Groep kan dikwels 'n groot taak vinniger as een persoon alleen klaarmaak.",
+        "hint": "Dink aan om 'n klaskamer alleen of saam met vriende skoon te maak.",
+        "why": "As die werk gedeel word, word 'n groot taak vinniger gedoen."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T2-01-03-Q3",
+      "objective": "LS-G4-T2-01-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "When we work in a group, we can ___ our ideas.",
+        "options": {
+          "a": "lose",
+          "b": "hide",
+          "c": "share"
+        },
+        "hint": "What do group members do with ideas?",
+        "why": "Group members share ideas, so the group has more ideas than one person."
+      },
+      "af": {
+        "prompt": "Wanneer ons in 'n groep werk, kan ons ons idees ___.",
+        "options": {
+          "a": "verloor",
+          "b": "wegsteek",
+          "c": "deel"
+        },
+        "hint": "Wat doen groeplede met idees?",
+        "why": "Groeplede deel idees, so die groep het meer idees as een persoon."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "LS-G4-T2-01-04-Q1",
+      "objective": "LS-G4-T2-01-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which can be challenges of working in a group?",
+        "options": {
+          "a": "Everyone helps and listens",
+          "b": "Everyone talks at once",
+          "c": "People disagree",
+          "d": "Someone does not do their part"
+        },
+        "hint": "Which ones make group work harder?",
+        "why": "Not doing your part, disagreeing and talking at once make group work hard. Helping and listening make it easier."
+      },
+      "af": {
+        "prompt": "Watter kan uitdagings wees as jy in 'n groep werk?",
+        "options": {
+          "a": "Almal help en luister",
+          "b": "Almal praat gelyk",
+          "c": "Mense verskil",
+          "d": "Iemand doen nie sy deel nie"
+        },
+        "hint": "Watter een maak groepwerk moeiliker?",
+        "why": "Om nie jou deel te doen nie, te verskil en gelyk te praat, maak groepwerk moeilik. Help en luister maak dit makliker."
+      },
+      "answer": [
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "LS-G4-T2-01-04-Q2",
+      "objective": "LS-G4-T2-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In Neo's group, one boy does no work. What is this?",
+        "options": {
+          "a": "A rule of group work",
+          "b": "A challenge of group work",
+          "c": "A benefit of group work",
+          "d": "A reward for group work"
+        },
+        "hint": "Does it help or make it harder?",
+        "why": "When someone does not do their part, the others must do more: a challenge."
+      },
+      "af": {
+        "prompt": "In Neo se groep werk een seun glad nie. Wat is dit?",
+        "options": {
+          "a": "'n Reël van groepwerk",
+          "b": "'n Uitdaging van groepwerk",
+          "c": "'n Voordeel van groepwerk",
+          "d": "'n Beloning vir groepwerk"
+        },
+        "hint": "Help dit of maak dit moeiliker?",
+        "why": "As iemand nie sy deel doen nie, moet die ander meer doen: 'n uitdaging."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "LS-G4-T2-01-04-Q3",
+      "objective": "LS-G4-T2-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "In a group, people never disagree.",
+        "hint": "Do all people think the same?",
+        "why": "People often disagree in groups. That is normal; what matters is how the group deals with it."
+      },
+      "af": {
+        "prompt": "In 'n groep verskil mense nooit nie.",
+        "hint": "Dink alle mense dieselfde?",
+        "why": "Mense verskil dikwels in groepe. Dit is normaal; wat saak maak, is hoe die groep dit hanteer."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "LS-G4-T2-01-05-Q1",
+      "objective": "LS-G4-T2-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Everyone in the group talks at once. What is a useful response?",
+        "options": {
+          "a": "Stop listening",
+          "b": "Take turns to speak",
+          "c": "Leave the group",
+          "d": "Talk louder than the others"
+        },
+        "hint": "How can everyone be heard?",
+        "why": "Taking turns means everyone can speak and be heard."
+      },
+      "af": {
+        "prompt": "Almal in die groep praat gelyk. Wat is 'n nuttige reaksie?",
+        "options": {
+          "a": "Hou op luister",
+          "b": "Praat om die beurt",
+          "c": "Verlaat die groep",
+          "d": "Praat harder as die ander"
+        },
+        "hint": "Hoe kan almal gehoor word?",
+        "why": "Om die beurt te praat, beteken almal kan praat en gehoor word."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "LS-G4-T2-01-05-Q2",
+      "objective": "LS-G4-T2-01-05",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which help a group to succeed?",
+        "options": {
+          "a": "Giving everyone a job",
+          "b": "Helping each other",
+          "c": "Listening to every idea",
+          "d": "Laughing at ideas"
+        },
+        "hint": "What do good teams do?",
+        "why": "Giving jobs, listening and helping each other make a group work well. Laughing at ideas does not."
+      },
+      "af": {
+        "prompt": "Wat help 'n groep om sukses te behaal?",
+        "options": {
+          "a": "Elkeen 'n taak gee",
+          "b": "Mekaar help",
+          "c": "Na elke idee luister",
+          "d": "Vir idees lag"
+        },
+        "hint": "Wat doen goeie spanne?",
+        "why": "Om take te gee, te luister en mekaar te help, laat 'n groep goed werk. Om vir idees te lag, doen dit nie."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "LS-G4-T2-01-05-Q3",
+      "objective": "LS-G4-T2-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "A group can vote when people cannot agree.",
+        "hint": "How do people decide fairly?",
+        "why": "Voting is a fair way for a group to choose when people have different ideas."
+      },
+      "af": {
+        "prompt": "'n Groep kan stem as mense nie kan ooreenkom nie.",
+        "hint": "Hoe besluit mense regverdig?",
+        "why": "Stem is 'n regverdige manier vir 'n groep om te kies as mense verskillende idees het."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T2-02-01-Q1",
+      "objective": "LS-G4-T2-02-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are children's rights?",
+        "options": {
+          "a": "A cellphone",
+          "b": "Food and shelter",
+          "c": "Education",
+          "d": "A name"
+        },
+        "hint": "Rights are things every child needs to grow up safe and healthy.",
+        "why": "A name, education, food and shelter are children's rights. A cellphone is not a right."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is kinders se regte?",
+        "options": {
+          "a": "'n Selfoon",
+          "b": "Kos en skuiling",
+          "c": "Onderwys",
+          "d": "'n Naam"
+        },
+        "hint": "Regte is dinge wat elke kind nodig het om veilig en gesond groot te word.",
+        "why": "'n Naam, onderwys, kos en skuiling is kinders se regte. 'n Selfoon is nie 'n reg nie."
+      },
+      "answer": [
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "LS-G4-T2-02-01-Q2",
+      "objective": "LS-G4-T2-02-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each right to a responsibility.",
+        "options": {
+          "a": "Education",
+          "b": "Health",
+          "c": "Safety",
+          "d": "A clean environment"
+        },
+        "targets": {
+          "p": "Keep yourself clean",
+          "q": "Put litter in the bin",
+          "r": "Go to school and do your work",
+          "s": "Follow safety rules"
+        },
+        "hint": "Each right comes with something you must do.",
+        "why": "Rights come with responsibilities: school work for education, keeping clean for health, rules for safety, no litter for the environment."
+      },
+      "af": {
+        "prompt": "Pas elke reg by 'n verantwoordelikheid.",
+        "options": {
+          "a": "Onderwys",
+          "b": "Gesondheid",
+          "c": "Veiligheid",
+          "d": "'n Skoon omgewing"
+        },
+        "targets": {
+          "p": "Hou jouself skoon",
+          "q": "Gooi rommel in die drom",
+          "r": "Gaan skool toe en doen jou werk",
+          "s": "Volg veiligheidsreëls"
+        },
+        "hint": "By elke reg is daar iets wat jy moet doen.",
+        "why": "Regte kom met verantwoordelikhede: skoolwerk vir onderwys, skoon bly vir gesondheid, reëls vir veiligheid, geen rommel vir die omgewing."
+      },
+      "answer": {
+        "a": "r",
+        "b": "p",
+        "c": "s",
+        "d": "q"
+      }
+    },
+    {
+      "id": "LS-G4-T2-02-01-Q3",
+      "objective": "LS-G4-T2-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Every child has the right to a name.",
+        "hint": "The ATP lists a name as a right.",
+        "why": "A name is a right: it shows who you are and that you belong."
+      },
+      "af": {
+        "prompt": "Elke kind het die reg op 'n naam.",
+        "hint": "Die ATP noem 'n naam as 'n reg.",
+        "why": "'n Naam is 'n reg: dit wys wie jy is en dat jy behoort."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T2-02-02-Q1",
+      "objective": "LS-G4-T2-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where are children's rights written in South Africa?",
+        "options": {
+          "a": "In a storybook",
+          "b": "On a shopping list",
+          "c": "In the Constitution",
+          "d": "In the newspaper only"
+        },
+        "hint": "It is the highest law of the country.",
+        "why": "Children's rights are in the South African Constitution (section 28), the highest law of the country."
+      },
+      "af": {
+        "prompt": "Waar is kinders se regte in Suid-Afrika geskryf?",
+        "options": {
+          "a": "In 'n storieboek",
+          "b": "Op 'n inkopielys",
+          "c": "In die Grondwet",
+          "d": "Net in die koerant"
+        },
+        "hint": "Dit is die hoogste wet van die land.",
+        "why": "Kinders se regte is in die Suid-Afrikaanse Grondwet (artikel 28), die hoogste wet van die land."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "LS-G4-T2-02-02-Q2",
+      "objective": "LS-G4-T2-02-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Children have rights but no responsibilities.",
+        "hint": "Does a right to education mean you must do anything?",
+        "why": "Rights come with responsibilities. For example, the right to education means going to school and learning."
+      },
+      "af": {
+        "prompt": "Kinders het regte, maar geen verantwoordelikhede nie.",
+        "hint": "Beteken 'n reg op onderwys dat jy iets moet doen?",
+        "why": "Regte kom met verantwoordelikhede. Die reg op onderwys beteken byvoorbeeld om skool toe te gaan en te leer."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "LS-G4-T2-02-02-Q3",
+      "objective": "LS-G4-T2-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is a child's responsibility that goes with the right to be safe?",
+        "options": {
+          "a": "Staying up late",
+          "b": "Playing all day",
+          "c": "Not hurting other people",
+          "d": "Choosing your own school"
+        },
+        "hint": "If you want to be safe, what must you do for others?",
+        "why": "If every child has the right to be safe, each child must not hurt others."
+      },
+      "af": {
+        "prompt": "Watter verantwoordelikheid van 'n kind gaan saam met die reg om veilig te wees?",
+        "options": {
+          "a": "Om laat op te bly",
+          "b": "Om heeldag te speel",
+          "c": "Om nie ander mense seer te maak nie",
+          "d": "Om jou eie skool te kies"
+        },
+        "hint": "As jy veilig wil wees, wat moet jy vir ander doen?",
+        "why": "As elke kind die reg het om veilig te wees, moet elke kind ander nie seermaak nie."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "LS-G4-T3-01-01-Q1",
+      "objective": "LS-G4-T3-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How many official languages does South Africa have?",
+        "options": {
+          "a": "12",
+          "b": "2",
+          "c": "20",
+          "d": "5"
+        },
+        "hint": "South African Sign Language was added in 2023.",
+        "why": "South Africa has 12 official languages since South African Sign Language was added in 2023."
+      },
+      "af": {
+        "prompt": "Hoeveel amptelike tale het Suid-Afrika?",
+        "options": {
+          "a": "12",
+          "b": "2",
+          "c": "20",
+          "d": "5"
+        },
+        "hint": "Suid-Afrikaanse Gebaretaal is in 2023 bygevoeg.",
+        "why": "Suid-Afrika het 12 amptelike tale sedert Suid-Afrikaanse Gebaretaal in 2023 bygevoeg is."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G4-T3-01-01-Q2",
+      "objective": "LS-G4-T3-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are official languages of South Africa?",
+        "options": {
+          "a": "isiZulu",
+          "b": "French",
+          "c": "Sesotho",
+          "d": "Afrikaans"
+        },
+        "hint": "One of these is spoken mostly in other countries.",
+        "why": "isiZulu, Sesotho and Afrikaans are official languages of South Africa. French is not."
+      },
+      "af": {
+        "prompt": "Watter is amptelike tale van Suid-Afrika?",
+        "options": {
+          "a": "isiZulu",
+          "b": "Frans",
+          "c": "Sesotho",
+          "d": "Afrikaans"
+        },
+        "hint": "Een hiervan word meestal in ander lande gepraat.",
+        "why": "isiZulu, Sesotho en Afrikaans is amptelike tale van Suid-Afrika. Frans is nie."
+      },
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "LS-G4-T3-01-01-Q3",
+      "objective": "LS-G4-T3-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "South Africa is home to many different cultural groups.",
+        "hint": "Think of the many languages people speak.",
+        "why": "South Africa has many cultural groups, each with its own languages, food, stories and customs."
+      },
+      "af": {
+        "prompt": "Suid-Afrika is die tuiste van baie verskillende kultuurgroepe.",
+        "hint": "Dink aan die baie tale wat mense praat.",
+        "why": "Suid-Afrika het baie kultuurgroepe, elk met sy eie tale, kos, stories en gebruike."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T3-01-02-Q1",
+      "objective": "LS-G4-T3-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each South African dish to what it is made of.",
+        "options": {
+          "a": "Bunny chow",
+          "b": "Bobotie",
+          "c": "Umngqusho",
+          "d": "Koeksister"
+        },
+        "targets": {
+          "p": "Curry in a hollow loaf of bread",
+          "q": "Plaited dough fried in syrup",
+          "r": "Spiced mince with an egg topping",
+          "s": "Samp and beans"
+        },
+        "hint": "One is served inside bread.",
+        "why": "These dishes come from different South African communities and are enjoyed by many people."
+      },
+      "af": {
+        "prompt": "Pas elke Suid-Afrikaanse gereg by waarvan dit gemaak is.",
+        "options": {
+          "a": "Bunny chow",
+          "b": "Bobotie",
+          "c": "Umngqusho",
+          "d": "Koeksister"
+        },
+        "targets": {
+          "p": "Kerrie in 'n uitgeholde brood",
+          "q": "Gevlegte deeg gebak in stroop",
+          "r": "Gekruide maalvleis met 'n eierlaag",
+          "s": "Stampmielies en bone"
+        },
+        "hint": "Een word binne-in brood bedien.",
+        "why": "Hierdie geregte kom van verskillende Suid-Afrikaanse gemeenskappe en baie mense geniet dit."
+      },
+      "answer": {
+        "c": "s",
+        "b": "r",
+        "a": "p",
+        "d": "q"
+      }
+    },
+    {
+      "id": "LS-G4-T3-01-02-Q2",
+      "objective": "LS-G4-T3-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Pap is made from which grain?",
+        "options": {
+          "a": "Wheat",
+          "b": "Oats",
+          "c": "Maize",
+          "d": "Rice"
+        },
+        "hint": "It is the same grain as mealies.",
+        "why": "Pap is made from maize meal, and is eaten in homes across South Africa."
+      },
+      "af": {
+        "prompt": "Pap word van watter graan gemaak?",
+        "options": {
+          "a": "Koring",
+          "b": "Hawer",
+          "c": "Mielies",
+          "d": "Rys"
+        },
+        "hint": "Dit is dieselfde graan as mielies.",
+        "why": "Pap word van mieliemeel gemaak en word in huise regoor Suid-Afrika geëet."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "LS-G4-T3-01-02-Q3",
+      "objective": "LS-G4-T3-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Food from different cultures can be enjoyed by everyone.",
+        "hint": "Do people eat only their own culture's food?",
+        "why": "Sharing food is one way cultures meet. Many South Africans enjoy dishes from many cultures."
+      },
+      "af": {
+        "prompt": "Kos van verskillende kulture kan deur almal geniet word.",
+        "hint": "Eet mense net hul eie kultuur se kos?",
+        "why": "Om kos te deel, is een manier waarop kulture mekaar ontmoet. Baie Suid-Afrikaners geniet geregte van baie kulture."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T3-01-03-Q1",
+      "objective": "LS-G4-T3-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a story, the slow tortoise wins because it never stops. What is the moral lesson?",
+        "options": {
+          "a": "Keep going and do not give up",
+          "b": "Sleep is important",
+          "c": "Fast animals always win",
+          "d": "Races are unfair"
+        },
+        "hint": "What did the tortoise do that helped it win?",
+        "why": "The tortoise kept going, so the lesson is: do not give up."
+      },
+      "af": {
+        "prompt": "In 'n storie wen die stadige skilpad omdat hy nooit stop nie. Wat is die sedeles?",
+        "options": {
+          "a": "Hou aan en moenie opgee nie",
+          "b": "Slaap is belangrik",
+          "c": "Vinnige diere wen altyd",
+          "d": "Wedrenne is onregverdig"
+        },
+        "hint": "Wat het die skilpad gedoen wat hom gehelp het om te wen?",
+        "why": "Die skilpad het aangehou, so die les is: moenie opgee nie."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G4-T3-01-03-Q2",
+      "objective": "LS-G4-T3-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "A moral lesson in a story teaches us how to behave well.",
+        "hint": "What do stories with lessons try to teach?",
+        "why": "Many cultures tell stories with moral lessons, such as being honest, kind or patient."
+      },
+      "af": {
+        "prompt": "'n Sedeles in 'n storie leer ons hoe om goed op te tree.",
+        "hint": "Wat probeer stories met lesse leer?",
+        "why": "Baie kulture vertel stories met sedelesse, soos om eerlik, vriendelik of geduldig te wees."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T3-01-03-Q3",
+      "objective": "LS-G4-T3-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A greedy hyena takes all the food and ends up with none. What is the lesson?",
+        "options": {
+          "a": "Do not be greedy; share",
+          "b": "Always eat fast",
+          "c": "Hyenas are clever",
+          "d": "Hide your food"
+        },
+        "hint": "What did the hyena do badly?",
+        "why": "The hyena was greedy and lost everything, so the lesson is to share."
+      },
+      "af": {
+        "prompt": "'n Gulsige hiëna vat al die kos en kry op die ou end niks. Wat is die les?",
+        "options": {
+          "a": "Moenie gulsig wees nie; deel",
+          "b": "Eet altyd vinnig",
+          "c": "Hiënas is slim",
+          "d": "Steek jou kos weg"
+        },
+        "hint": "Wat het die hiëna sleg gedoen?",
+        "why": "Die hiëna was gulsig en het alles verloor, so die les is om te deel."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G4-T3-01-04-Q1",
+      "objective": "LS-G4-T3-01-04",
+      "format": "match",
+      "en": {
+        "prompt": "Match each religion to its place of worship.",
+        "options": {
+          "a": "Judaism",
+          "b": "Christianity"
+        },
+        "targets": {
+          "p": "Synagogue",
+          "q": "Church"
+        },
+        "hint": "Jewish people worship in one, Christians in the other.",
+        "why": "Jewish people worship in a synagogue; Christians worship in a church."
+      },
+      "af": {
+        "prompt": "Pas elke godsdiens by sy plek van aanbidding.",
+        "options": {
+          "a": "Judaïsme",
+          "b": "Christendom"
+        },
+        "targets": {
+          "p": "Sinagoge",
+          "q": "Kerk"
+        },
+        "hint": "Joodse mense aanbid in die een, Christene in die ander.",
+        "why": "Joodse mense aanbid in 'n sinagoge; Christene aanbid in 'n kerk."
+      },
+      "answer": {
+        "a": "p",
+        "b": "q"
+      }
+    },
+    {
+      "id": "LS-G4-T3-01-04-Q2",
+      "objective": "LS-G4-T3-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which symbol is linked to Christianity?",
+        "options": {
+          "a": "The cross",
+          "b": "The wheel",
+          "c": "The Star of David",
+          "d": "The menorah"
+        },
+        "hint": "It is found on many church buildings.",
+        "why": "The cross is the main symbol of Christianity."
+      },
+      "af": {
+        "prompt": "Watter simbool hoort by die Christendom?",
+        "options": {
+          "a": "Die kruis",
+          "b": "Die wiel",
+          "c": "Die Dawidster",
+          "d": "Die menora"
+        },
+        "hint": "Dit is op baie kerkgeboue.",
+        "why": "Die kruis is die vernaamste simbool van die Christendom."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G4-T3-01-04-Q3",
+      "objective": "LS-G4-T3-01-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which symbols are linked to Judaism?",
+        "options": {
+          "a": "The cross",
+          "b": "The menorah (a lamp with seven branches)",
+          "c": "The Star of David"
+        },
+        "hint": "Two of these are Jewish symbols.",
+        "why": "The Star of David and the menorah are Jewish symbols. The cross is a Christian symbol."
+      },
+      "af": {
+        "prompt": "Watter simbole hoort by Judaïsme?",
+        "options": {
+          "a": "Die kruis",
+          "b": "Die menora ('n lamp met sewe arms)",
+          "c": "Die Dawidster"
+        },
+        "hint": "Twee hiervan is Joodse simbole.",
+        "why": "Die Dawidster en die menora is Joodse simbole. Die kruis is 'n Christelike simbool."
+      },
+      "answer": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "LS-G4-T3-01-05-Q1",
+      "objective": "LS-G4-T3-01-05",
+      "format": "match",
+      "en": {
+        "prompt": "Match each religion to its place of worship.",
+        "options": {
+          "a": "Islam",
+          "b": "Hinduism"
+        },
+        "targets": {
+          "p": "Temple",
+          "q": "Mosque"
+        },
+        "hint": "Muslims pray in one of these.",
+        "why": "Muslims worship in a mosque; Hindus worship in a temple."
+      },
+      "af": {
+        "prompt": "Pas elke godsdiens by sy plek van aanbidding.",
+        "options": {
+          "a": "Islam",
+          "b": "Hindoeïsme"
+        },
+        "targets": {
+          "p": "Tempel",
+          "q": "Moskee"
+        },
+        "hint": "Moslems bid in een hiervan.",
+        "why": "Moslems aanbid in 'n moskee; Hindoes aanbid in 'n tempel."
+      },
+      "answer": {
+        "a": "q",
+        "b": "p"
+      }
+    },
+    {
+      "id": "LS-G4-T3-01-05-Q2",
+      "objective": "LS-G4-T3-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which symbol is often linked to Hinduism?",
+        "options": {
+          "a": "The nine-pointed star",
+          "b": "The cross",
+          "c": "Om",
+          "d": "The Star of David"
+        },
+        "hint": "It is a sacred sound and written sign.",
+        "why": "Om is a sacred sound and symbol in Hinduism."
+      },
+      "af": {
+        "prompt": "Watter simbool word dikwels met Hindoeïsme verbind?",
+        "options": {
+          "a": "Die negepuntster",
+          "b": "Die kruis",
+          "c": "Om",
+          "d": "Die Dawidster"
+        },
+        "hint": "Dit is 'n heilige klank en geskrewe teken.",
+        "why": "Om is 'n heilige klank en simbool in Hindoeïsme."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "LS-G4-T3-01-05-Q3",
+      "objective": "LS-G4-T3-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "A mosque often has a tall tower called a minaret.",
+        "hint": "The call to prayer can be made from it.",
+        "why": "Many mosques have a minaret, a tower from which the call to prayer is made."
+      },
+      "af": {
+        "prompt": "'n Moskee het dikwels 'n hoë toring wat 'n minaret genoem word.",
+        "hint": "Die oproep tot gebed kan daarvandaan gemaak word.",
+        "why": "Baie moskees het 'n minaret, 'n toring waarvandaan die oproep tot gebed gemaak word."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T3-01-06-Q1",
+      "objective": "LS-G4-T3-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which symbol is linked to the Baha'i faith?",
+        "options": {
+          "a": "The menorah",
+          "b": "The nine-pointed star",
+          "c": "The cross",
+          "d": "Om"
+        },
+        "hint": "The number nine is important in this faith.",
+        "why": "The nine-pointed star is a symbol of the Baha'i faith."
+      },
+      "af": {
+        "prompt": "Watter simbool hoort by die Bahá'í-geloof?",
+        "options": {
+          "a": "Die menora",
+          "b": "Die negepuntster",
+          "c": "Die kruis",
+          "d": "Om"
+        },
+        "hint": "Die getal nege is belangrik in hierdie geloof.",
+        "why": "Die negepuntster is 'n simbool van die Bahá'í-geloof."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "LS-G4-T3-01-06-Q2",
+      "objective": "LS-G4-T3-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which symbol is linked to Buddhism?",
+        "options": {
+          "a": "The cross",
+          "b": "The Star of David",
+          "c": "A wheel with eight spokes",
+          "d": "The nine-pointed star"
+        },
+        "hint": "It is a wheel.",
+        "why": "The wheel with eight spokes (the Dharma wheel) is a symbol of Buddhism."
+      },
+      "af": {
+        "prompt": "Watter simbool hoort by Boeddhisme?",
+        "options": {
+          "a": "Die kruis",
+          "b": "Die Dawidster",
+          "c": "'n Wiel met agt speke",
+          "d": "Die negepuntster"
+        },
+        "hint": "Dit is 'n wiel.",
+        "why": "Die wiel met agt speke (die Dharma-wiel) is 'n simbool van Boeddhisme."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "LS-G4-T3-01-06-Q3",
+      "objective": "LS-G4-T3-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Buddhists often worship in a temple.",
+        "hint": "Think of the building with a statue of the Buddha.",
+        "why": "Buddhists often meet and meditate in a temple."
+      },
+      "af": {
+        "prompt": "Boeddhiste aanbid dikwels in 'n tempel.",
+        "hint": "Dink aan die gebou met 'n beeld van die Boeddha.",
+        "why": "Boeddhiste kom dikwels in 'n tempel bymekaar en mediteer daar."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T3-01-07-Q1",
+      "objective": "LS-G4-T3-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "In African religions, ancestors are honoured and remembered.",
+        "hint": "Ancestors are family members who lived long ago.",
+        "why": "Honouring the ancestors is an important part of African religions."
+      },
+      "af": {
+        "prompt": "In Afrika-godsdienste word voorouers geëer en onthou.",
+        "hint": "Voorouers is familielede wat lank gelede geleef het.",
+        "why": "Om die voorouers te eer, is 'n belangrike deel van Afrika-godsdienste."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T3-01-07-Q2",
+      "objective": "LS-G4-T3-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In African religions, where can people worship?",
+        "options": {
+          "a": "At home, at family places or in nature",
+          "b": "Only in a mosque",
+          "c": "Only in a synagogue",
+          "d": "Only in a shop"
+        },
+        "hint": "Worship does not always need a special building.",
+        "why": "In African religions, worship often happens at home, at family places or at special places in nature."
+      },
+      "af": {
+        "prompt": "Waar kan mense in Afrika-godsdienste aanbid?",
+        "options": {
+          "a": "By die huis, by familieplekke of in die natuur",
+          "b": "Net in 'n moskee",
+          "c": "Net in 'n sinagoge",
+          "d": "Net in 'n winkel"
+        },
+        "hint": "Aanbidding het nie altyd 'n spesiale gebou nodig nie.",
+        "why": "In Afrika-godsdienste vind aanbidding dikwels by die huis, by familieplekke of by spesiale plekke in die natuur plaas."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G4-T3-01-07-Q3",
+      "objective": "LS-G4-T3-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "We should respect other people's religions, even if they are different from ours.",
+        "hint": "South Africa's Constitution protects freedom of religion.",
+        "why": "Everyone has the right to their own religion, so we respect others' beliefs."
+      },
+      "af": {
+        "prompt": "Ons moet ander mense se godsdienste respekteer, selfs al verskil dit van ons s'n.",
+        "hint": "Suid-Afrika se Grondwet beskerm vryheid van godsdiens.",
+        "why": "Almal het die reg op hul eie godsdiens, daarom respekteer ons ander se oortuigings."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T3-02-01-Q1",
+      "objective": "LS-G4-T3-02-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are dangers around a swimming pool?",
+        "options": {
+          "a": "Diving into the shallow end",
+          "b": "Running on the wet edge",
+          "c": "Wearing a sunhat",
+          "d": "Swimming with no adult watching"
+        },
+        "hint": "Which ones could cause a fall or drowning?",
+        "why": "Running, swimming alone and diving into shallow water are dangerous. A sunhat is safe."
+      },
+      "af": {
+        "prompt": "Watter is gevare rondom 'n swembad?",
+        "options": {
+          "a": "In die vlak kant induik",
+          "b": "Hardloop op die nat rand",
+          "c": "'n Sonhoed dra",
+          "d": "Swem sonder dat 'n volwassene kyk"
+        },
+        "hint": "Watter een kan 'n val of verdrinking veroorsaak?",
+        "why": "Hardloop, alleen swem en in vlak water duik is gevaarlik. 'n Sonhoed is veilig."
+      },
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "LS-G4-T3-02-01-Q2",
+      "objective": "LS-G4-T3-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why should a home pool have a fence or a cover?",
+        "options": {
+          "a": "To make it look nice",
+          "b": "So birds can sit on it",
+          "c": "So small children cannot fall in",
+          "d": "To keep the water warm only"
+        },
+        "hint": "Who is most at risk near a pool?",
+        "why": "A fence or cover stops small children from falling into the pool and drowning."
+      },
+      "af": {
+        "prompt": "Hoekom moet 'n swembad by die huis 'n heining of 'n bedekking hê?",
+        "options": {
+          "a": "Om dit mooi te laat lyk",
+          "b": "Sodat voëls daarop kan sit",
+          "c": "Sodat klein kinders nie kan inval nie",
+          "d": "Net om die water warm te hou"
+        },
+        "hint": "Wie is die meeste in gevaar naby 'n swembad?",
+        "why": "'n Heining of bedekking keer dat klein kinders in die swembad val en verdrink."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "LS-G4-T3-02-01-Q3",
+      "objective": "LS-G4-T3-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "It is safe to swim in a pool alone if you can swim well.",
+        "hint": "Even good swimmers can get a cramp.",
+        "why": "Always swim with an adult watching. Anyone can get into trouble in water."
+      },
+      "af": {
+        "prompt": "Dit is veilig om alleen in 'n swembad te swem as jy goed kan swem.",
+        "hint": "Selfs goeie swemmers kan 'n kramp kry.",
+        "why": "Swem altyd terwyl 'n volwassene kyk. Enigeen kan in water in die moeilikheid kom."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "LS-G4-T3-02-02-Q1",
+      "objective": "LS-G4-T3-02-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are dangers in rivers and dams?",
+        "options": {
+          "a": "Hidden rocks",
+          "b": "Strong currents",
+          "c": "Deep, muddy water",
+          "d": "A picnic on the grass far from the water"
+        },
+        "hint": "What can you not see under the water?",
+        "why": "Currents, hidden rocks and deep muddy water make rivers and dams dangerous."
+      },
+      "af": {
+        "prompt": "Watter is gevare in riviere en damme?",
+        "options": {
+          "a": "Versteekte rotse",
+          "b": "Sterk strome",
+          "c": "Diep, modderige water",
+          "d": "'n Piekniek op die gras ver van die water af"
+        },
+        "hint": "Wat kan jy nie onder die water sien nie?",
+        "why": "Strome, versteekte rotse en diep modderige water maak riviere en damme gevaarlik."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "LS-G4-T3-02-02-Q2",
+      "objective": "LS-G4-T3-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A river is flooding after heavy rain. What should you do?",
+        "options": {
+          "a": "Stay far away from it",
+          "b": "Swim in it",
+          "c": "Try to cross it",
+          "d": "Play on the bank"
+        },
+        "hint": "Floodwater moves very fast.",
+        "why": "Flooding rivers are fast and strong, so stay far away and never try to cross."
+      },
+      "af": {
+        "prompt": "'n Rivier is vol na swaar reën. Wat moet jy doen?",
+        "options": {
+          "a": "Bly ver daarvan weg",
+          "b": "Swem daarin",
+          "c": "Probeer om dit oor te steek",
+          "d": "Speel op die oewer"
+        },
+        "hint": "Vloedwater beweeg baie vinnig.",
+        "why": "Riviere in vloed is vinnig en sterk, so bly ver weg en moet nooit probeer oorsteek nie."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G4-T3-02-02-Q3",
+      "objective": "LS-G4-T3-02-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "You can always see how deep a dam is from the edge.",
+        "hint": "Is dam water clear?",
+        "why": "Dam water is often muddy, so you cannot see how deep it is or what is under the water."
+      },
+      "af": {
+        "prompt": "Jy kan altyd van die kant af sien hoe diep 'n dam is.",
+        "hint": "Is damwater helder?",
+        "why": "Damwater is dikwels modderig, so jy kan nie sien hoe diep dit is of wat onder die water is nie."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "LS-G4-T3-02-03-Q1",
+      "objective": "LS-G4-T3-02-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are responsible safety measures around water?",
+        "options": {
+          "a": "Swim only where an adult or lifeguard is watching",
+          "b": "Push friends into the water",
+          "c": "Wear a life jacket in a boat",
+          "d": "Learn to swim"
+        },
+        "hint": "Which ones keep people safe?",
+        "why": "Swimming where someone watches, learning to swim and wearing a life jacket keep you safe. Pushing people in is dangerous."
+      },
+      "af": {
+        "prompt": "Watter is verantwoordelike veiligheidsmaatreëls rondom water?",
+        "options": {
+          "a": "Swem net waar 'n volwassene of lewensredder kyk",
+          "b": "Stamp vriende in die water",
+          "c": "Dra 'n reddingsbaadjie in 'n boot",
+          "d": "Leer swem"
+        },
+        "hint": "Watter een hou mense veilig?",
+        "why": "Swem waar iemand kyk, leer swem en 'n reddingsbaadjie dra, hou jou veilig. Om mense in te stamp, is gevaarlik."
+      },
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "LS-G4-T3-02-03-Q2",
+      "objective": "LS-G4-T3-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "You see someone in trouble in deep water. What should you do first?",
+        "options": {
+          "a": "Take a photo",
+          "b": "Shout for an adult and throw something that floats",
+          "c": "Walk away",
+          "d": "Jump in yourself"
+        },
+        "hint": "Stay safe yourself while you help.",
+        "why": "Call an adult and throw something that floats. Jumping in can put two people in danger."
+      },
+      "af": {
+        "prompt": "Jy sien iemand in die moeilikheid in diep water. Wat moet jy eerste doen?",
+        "options": {
+          "a": "Neem 'n foto",
+          "b": "Skree vir 'n volwassene en gooi iets wat dryf",
+          "c": "Stap weg",
+          "d": "Spring self in"
+        },
+        "hint": "Bly self veilig terwyl jy help.",
+        "why": "Roep 'n volwassene en gooi iets wat dryf. As jy inspring, kan twee mense in gevaar wees."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "LS-G4-T3-02-03-Q3",
+      "objective": "LS-G4-T3-02-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "A red flag on a beach means it is not safe to swim there.",
+        "hint": "What does red usually mean?",
+        "why": "A red flag warns that swimming there is dangerous. Swim only between the lifeguards' flags."
+      },
+      "af": {
+        "prompt": "'n Rooi vlag op 'n strand beteken dit is nie veilig om daar te swem nie.",
+        "hint": "Wat beteken rooi gewoonlik?",
+        "why": "'n Rooi vlag waarsku dat swem daar gevaarlik is. Swem net tussen die lewensredders se vlae."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T4-01-01-Q1",
+      "objective": "LS-G4-T4-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where is the safest place to cross a road?",
+        "options": {
+          "a": "On a bend in the road",
+          "b": "At a pedestrian crossing",
+          "c": "Anywhere, if you run",
+          "d": "Between parked cars"
+        },
+        "hint": "Look for the stripes on the road.",
+        "why": "A pedestrian crossing is the safest place, because drivers expect people there."
+      },
+      "af": {
+        "prompt": "Waar is die veiligste plek om 'n pad oor te steek?",
+        "options": {
+          "a": "Op 'n draai in die pad",
+          "b": "By 'n voetoorgang",
+          "c": "Enige plek, as jy hardloop",
+          "d": "Tussen geparkeerde motors"
+        },
+        "hint": "Soek die strepe op die pad.",
+        "why": "'n Voetoorgang is die veiligste plek, want bestuurders verwag mense daar."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "LS-G4-T4-01-01-Q2",
+      "objective": "LS-G4-T4-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are safe rules for passengers in a car?",
+        "options": {
+          "a": "Keep arms inside the car",
+          "b": "Do not distract the driver",
+          "c": "Wear a seatbelt",
+          "d": "Stand up while it is moving"
+        },
+        "hint": "Which ones keep passengers and the driver safe?",
+        "why": "Seatbelts, arms inside and not distracting the driver keep everyone safe. Standing up is dangerous."
+      },
+      "af": {
+        "prompt": "Watter is veilige reëls vir passasiers in 'n motor?",
+        "options": {
+          "a": "Hou arms binne die motor",
+          "b": "Moenie die bestuurder se aandag aftrek nie",
+          "c": "Dra 'n veiligheidsgordel",
+          "d": "Staan op terwyl dit ry"
+        },
+        "hint": "Watter een hou passasiers en die bestuurder veilig?",
+        "why": "Gordels, arms binne en die bestuurder se aandag nie aftrek nie, hou almal veilig. Opstaan is gevaarlik."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "LS-G4-T4-01-01-Q3",
+      "objective": "LS-G4-T4-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "It is safe to play on railway lines when no train can be seen.",
+        "hint": "Trains are fast and cannot stop quickly.",
+        "why": "Never play on railway lines. Trains come fast and need a long distance to stop."
+      },
+      "af": {
+        "prompt": "Dit is veilig om op spoorlyne te speel as geen trein gesien kan word nie.",
+        "hint": "Treine is vinnig en kan nie vinnig stop nie.",
+        "why": "Moet nooit op spoorlyne speel nie. Treine kom vinnig en het 'n lang afstand nodig om te stop."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "LS-G4-T4-01-02-Q1",
+      "objective": "LS-G4-T4-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which personal hygiene items should not be shared?",
+        "options": {
+          "a": "A bar of soap at a school basin with running water",
+          "b": "Toothbrush",
+          "c": "Towel",
+          "d": "Comb"
+        },
+        "hint": "Which ones touch your mouth, hair or body directly?",
+        "why": "Toothbrushes, combs and towels can spread germs, so do not share them."
+      },
+      "af": {
+        "prompt": "Watter persoonlike higiëne-items moet nie gedeel word nie?",
+        "options": {
+          "a": "'n Seep by 'n skoolwasbak met lopende water",
+          "b": "Tandeborsel",
+          "c": "Handdoek",
+          "d": "Kam"
+        },
+        "hint": "Watter een raak direk aan jou mond, hare of liggaam?",
+        "why": "Tandeborsels, kamme en handdoeke kan kieme versprei, so moenie dit deel nie."
+      },
+      "answer": [
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "LS-G4-T4-01-02-Q2",
+      "objective": "LS-G4-T4-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which places in a house can breed germs?",
+        "options": {
+          "a": "Door handles",
+          "b": "A closed book on a shelf",
+          "c": "Kitchen counters",
+          "d": "Tables"
+        },
+        "hint": "Which ones are touched by many hands, or have food on them?",
+        "why": "Door handles, counters and tables are touched often and can breed germs. Clean them often."
+      },
+      "af": {
+        "prompt": "Watter plekke in 'n huis kan kieme kweek?",
+        "options": {
+          "a": "Deurhandvatsels",
+          "b": "'n Toe boek op 'n rak",
+          "c": "Kombuistoonbanke",
+          "d": "Tafels"
+        },
+        "hint": "Watter een word deur baie hande aangeraak, of het kos daarop?",
+        "why": "Deurhandvatsels, toonbanke en tafels word baie aangeraak en kan kieme kweek. Maak hulle gereeld skoon."
+      },
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "LS-G4-T4-01-02-Q3",
+      "objective": "LS-G4-T4-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Washing your hands with soap helps to stop germs spreading.",
+        "hint": "When should you wash your hands?",
+        "why": "Soap and water wash germs off your hands, especially after the toilet and before eating."
+      },
+      "af": {
+        "prompt": "Om jou hande met seep te was, help keer dat kieme versprei.",
+        "hint": "Wanneer moet jy jou hande was?",
+        "why": "Seep en water was kieme van jou hande af, veral ná die toilet en voor jy eet."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T4-01-03-Q1",
+      "objective": "LS-G4-T4-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which snack is best for your teeth?",
+        "options": {
+          "a": "An apple",
+          "b": "A lollipop",
+          "c": "A fizzy drink",
+          "d": "Sweets"
+        },
+        "hint": "Which one has the least added sugar?",
+        "why": "Sugary sweets and drinks cause tooth decay. An apple is a healthier choice."
+      },
+      "af": {
+        "prompt": "Watter peuselhappie is die beste vir jou tande?",
+        "options": {
+          "a": "'n Appel",
+          "b": "'n Suigstokkie",
+          "c": "'n Gaskoeldrank",
+          "d": "Lekkers"
+        },
+        "hint": "Watter een het die minste bygevoegde suiker?",
+        "why": "Soet lekkers en koeldranke veroorsaak tandbederf. 'n Appel is 'n gesonder keuse."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G4-T4-01-03-Q2",
+      "objective": "LS-G4-T4-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Eating lots of sugar can cause holes in your teeth.",
+        "hint": "What do germs in the mouth feed on?",
+        "why": "Germs in the mouth turn sugar into acid that makes holes (tooth decay)."
+      },
+      "af": {
+        "prompt": "Baie suiker eet kan gaatjies in jou tande veroorsaak.",
+        "hint": "Waarvan leef kieme in die mond?",
+        "why": "Kieme in die mond verander suiker in suur wat gaatjies maak (tandbederf)."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T4-01-03-Q3",
+      "objective": "LS-G4-T4-01-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which help keep teeth healthy?",
+        "options": {
+          "a": "Sucking sweets all day",
+          "b": "Brushing twice a day",
+          "c": "Visiting a dentist or clinic",
+          "d": "Drinking water instead of fizzy drinks"
+        },
+        "hint": "Which ones protect your teeth?",
+        "why": "Brushing, water and dental check-ups keep teeth healthy. Sweets all day harm them."
+      },
+      "af": {
+        "prompt": "Wat help om tande gesond te hou?",
+        "options": {
+          "a": "Heeldag lekkers suig",
+          "b": "Twee keer per dag borsel",
+          "c": "'n Tandarts of kliniek besoek",
+          "d": "Water drink eerder as gaskoeldrank"
+        },
+        "hint": "Watter een beskerm jou tande?",
+        "why": "Borsel, water en tandkontroles hou tande gesond. Heeldag lekkers maak hulle seer."
+      },
+      "answer": [
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "LS-G4-T4-01-04-Q1",
+      "objective": "LS-G4-T4-01-04",
+      "format": "match",
+      "en": {
+        "prompt": "Match each kind of pollution to an example.",
+        "options": {
+          "a": "Air pollution",
+          "b": "Land pollution",
+          "c": "Water pollution"
+        },
+        "targets": {
+          "p": "Oil poured into a river",
+          "q": "Smoke from burning rubbish",
+          "r": "An illegal dumping site"
+        },
+        "hint": "Where does each kind of dirt end up: air, water or land?",
+        "why": "Smoke pollutes air, oil pollutes water, and illegal dumping pollutes land."
+      },
+      "af": {
+        "prompt": "Pas elke soort besoedeling by 'n voorbeeld.",
+        "options": {
+          "a": "Lugbesoedeling",
+          "b": "Grondbesoedeling",
+          "c": "Waterbesoedeling"
+        },
+        "targets": {
+          "p": "Olie wat in 'n rivier gegooi word",
+          "q": "Rook van brandende rommel",
+          "r": "'n Onwettige stortingsterrein"
+        },
+        "hint": "Waar beland elke soort vuilheid: in die lug, water of grond?",
+        "why": "Rook besoedel lug, olie besoedel water en onwettige storting besoedel grond."
+      },
+      "answer": {
+        "a": "q",
+        "c": "p",
+        "b": "r"
+      }
+    },
+    {
+      "id": "LS-G4-T4-01-04-Q2",
+      "objective": "LS-G4-T4-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is a healthy environment?",
+        "options": {
+          "a": "Air full of smoke",
+          "b": "A clean school yard with bins",
+          "c": "A street with rubbish everywhere",
+          "d": "A river full of plastic"
+        },
+        "hint": "Which place would you want to live in?",
+        "why": "A clean place with bins is healthy. Rubbish, plastic and smoke make places unhealthy."
+      },
+      "af": {
+        "prompt": "Watter een is 'n gesonde omgewing?",
+        "options": {
+          "a": "Lug vol rook",
+          "b": "'n Skoon skoolterrein met dromme",
+          "c": "'n Straat met rommel oral",
+          "d": "'n Rivier vol plastiek"
+        },
+        "hint": "In watter plek sou jy wou woon?",
+        "why": "'n Skoon plek met dromme is gesond. Rommel, plastiek en rook maak plekke ongesond."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "LS-G4-T4-01-04-Q3",
+      "objective": "LS-G4-T4-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Illegal dumping is a kind of land pollution.",
+        "hint": "Where is the rubbish dropped?",
+        "why": "Dumping rubbish where it is not allowed pollutes the land."
+      },
+      "af": {
+        "prompt": "Onwettige storting is 'n soort grondbesoedeling.",
+        "hint": "Waar word die rommel gegooi?",
+        "why": "Om rommel te stort waar dit nie toegelaat word nie, besoedel die grond."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T4-01-05-Q1",
+      "objective": "LS-G4-T4-01-05",
+      "format": "match",
+      "en": {
+        "prompt": "Match each unhealthy environment to a danger to health.",
+        "options": {
+          "a": "Smoky air",
+          "b": "Dirty drinking water",
+          "c": "Rubbish heaps"
+        },
+        "targets": {
+          "p": "Rats and flies that spread germs",
+          "q": "Coughing and breathing problems",
+          "r": "Stomach illness, like diarrhoea"
+        },
+        "hint": "Think of how each one enters or reaches the body.",
+        "why": "Smoke harms breathing, dirty water causes stomach illness, and rubbish attracts rats and flies."
+      },
+      "af": {
+        "prompt": "Pas elke ongesonde omgewing by 'n gevaar vir gesondheid.",
+        "options": {
+          "a": "Rokerige lug",
+          "b": "Vuil drinkwater",
+          "c": "Rommelhope"
+        },
+        "targets": {
+          "p": "Rotte en vlieë wat kieme versprei",
+          "q": "Hoes en asemhalingsprobleme",
+          "r": "Maagsiektes, soos diarree"
+        },
+        "hint": "Dink hoe elkeen die liggaam binnekom of bereik.",
+        "why": "Rook skaad asemhaling, vuil water veroorsaak maagsiektes en rommel lok rotte en vlieë."
+      },
+      "answer": {
+        "a": "q",
+        "b": "r",
+        "c": "p"
+      }
+    },
+    {
+      "id": "LS-G4-T4-01-05-Q2",
+      "objective": "LS-G4-T4-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "Drinking dirty water can make people ill.",
+        "hint": "What can live in dirty water?",
+        "why": "Dirty water can carry germs that cause illness. Boil water if you are not sure it is clean."
+      },
+      "af": {
+        "prompt": "Om vuil water te drink, kan mense siek maak.",
+        "hint": "Wat kan in vuil water leef?",
+        "why": "Vuil water kan kieme dra wat siekte veroorsaak. Kook water as jy nie seker is dat dit skoon is nie."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T4-01-05-Q3",
+      "objective": "LS-G4-T4-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why are rubbish heaps dangerous to health?",
+        "options": {
+          "a": "They keep animals away",
+          "b": "They make the air cleaner",
+          "c": "They attract flies and rats that spread germs",
+          "d": "They help plants grow"
+        },
+        "hint": "Which animals like rubbish?",
+        "why": "Rubbish heaps attract flies and rats, which carry germs that cause illness."
+      },
+      "af": {
+        "prompt": "Hoekom is rommelhope gevaarlik vir gesondheid?",
+        "options": {
+          "a": "Hulle hou diere weg",
+          "b": "Hulle maak die lug skoner",
+          "c": "Hulle lok vlieë en rotte wat kieme versprei",
+          "d": "Hulle help plante groei"
+        },
+        "hint": "Watter diere hou van rommel?",
+        "why": "Rommelhope lok vlieë en rotte, wat kieme dra wat siekte veroorsaak."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "LS-G4-T4-01-06-Q1",
+      "objective": "LS-G4-T4-01-06",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which help keep the environment healthy?",
+        "options": {
+          "a": "Putting litter in bins",
+          "b": "Planting trees",
+          "c": "Burning plastic",
+          "d": "Recycling paper and cans"
+        },
+        "hint": "Which ones make less rubbish or cleaner air?",
+        "why": "Recycling, planting trees and using bins keep the environment healthy. Burning plastic pollutes the air."
+      },
+      "af": {
+        "prompt": "Wat help om die omgewing gesond te hou?",
+        "options": {
+          "a": "Rommel in dromme gooi",
+          "b": "Bome plant",
+          "c": "Plastiek verbrand",
+          "d": "Papier en blikke herwin"
+        },
+        "hint": "Watter een maak minder rommel of skoner lug?",
+        "why": "Herwinning, bome plant en dromme gebruik hou die omgewing gesond. Plastiek verbrand besoedel die lug."
+      },
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "LS-G4-T4-01-06-Q2",
+      "objective": "LS-G4-T4-01-06",
+      "format": "order",
+      "en": {
+        "prompt": "Put the three Rs in the order that saves the most first.",
+        "options": {
+          "a": "Reuse (use again)",
+          "b": "Recycle (make into something new)",
+          "c": "Reduce (use less)"
+        },
+        "hint": "Not making rubbish at all is best.",
+        "why": "Reducing saves the most, then reusing, then recycling."
+      },
+      "af": {
+        "prompt": "Rangskik die drie H's in volgorde, die een wat die meeste spaar eerste.",
+        "options": {
+          "a": "Hergebruik (gebruik weer)",
+          "b": "Herwin (maak iets nuuts daarvan)",
+          "c": "Verminder (gebruik minder)"
+        },
+        "hint": "Om glad nie rommel te maak nie, is die beste.",
+        "why": "Verminder spaar die meeste, dan hergebruik, dan herwin."
+      },
+      "answer": [
+        "c",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "LS-G4-T4-01-06-Q3",
+      "objective": "LS-G4-T4-01-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Conservation means protecting nature and using it carefully.",
+        "hint": "Think of game reserves and saving water.",
+        "why": "Conservation means caring for nature: plants, animals, water and land."
+      },
+      "af": {
+        "prompt": "Bewaring beteken om die natuur te beskerm en dit versigtig te gebruik.",
+        "hint": "Dink aan wildreservate en water spaar.",
+        "why": "Bewaring beteken om na die natuur om te sien: plante, diere, water en grond."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T1-07-01-Q1",
+      "objective": "LS-G4-T1-07-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are art elements?",
+        "options": {
+          "a": "Colour",
+          "b": "Shape",
+          "c": "Line",
+          "d": "Glue"
+        },
+        "hint": "Art elements are the building blocks of a picture.",
+        "why": "Line, shape and colour are art elements (with texture, form, space and value). Glue is a material."
+      },
+      "af": {
+        "prompt": "Watter is kunselemente?",
+        "options": {
+          "a": "Kleur",
+          "b": "Vorm",
+          "c": "Lyn",
+          "d": "Gom"
+        },
+        "hint": "Kunselemente is die boustene van 'n prent.",
+        "why": "Lyn, vorm en kleur is kunselemente (saam met tekstuur, vorm, ruimte en toonwaarde). Gom is 'n materiaal."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "LS-G4-T1-07-01-Q2",
+      "objective": "LS-G4-T1-07-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How something feels or looks like it would feel (rough or smooth) is called...",
+        "options": {
+          "a": "colour",
+          "b": "space",
+          "c": "texture",
+          "d": "line"
+        },
+        "hint": "Think of tree bark and a glass window.",
+        "why": "Texture is how a surface feels or looks like it feels: rough, smooth, bumpy."
+      },
+      "af": {
+        "prompt": "Hoe iets voel, of lyk of dit sou voel (grof of glad), word genoem...",
+        "options": {
+          "a": "kleur",
+          "b": "ruimte",
+          "c": "tekstuur",
+          "d": "lyn"
+        },
+        "hint": "Dink aan boombas en 'n glasvenster.",
+        "why": "Tekstuur is hoe 'n oppervlak voel of lyk of dit voel: grof, glad, hobbelrig."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "LS-G4-T1-07-01-Q3",
+      "objective": "LS-G4-T1-07-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A line is an art element.",
+        "hint": "What do you draw first in a pencil drawing?",
+        "why": "Line is one of the art elements, like shape, colour, texture, form, space and value."
+      },
+      "af": {
+        "prompt": "'n Lyn is 'n kunselement.",
+        "hint": "Wat teken jy eerste in 'n potloodtekening?",
+        "why": "Lyn is een van die kunselemente, soos vorm, kleur, tekstuur, ruimte en toonwaarde."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T1-07-02-Q1",
+      "objective": "LS-G4-T1-07-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match the two primary colours to the secondary colour they make.",
+        "options": {
+          "a": "Red + yellow",
+          "b": "Blue + yellow",
+          "c": "Red + blue"
+        },
+        "targets": {
+          "p": "Purple",
+          "q": "Green",
+          "r": "Orange"
+        },
+        "hint": "Think of mixing paint.",
+        "why": "Mixing two primary colours makes a secondary colour: orange, green and purple."
+      },
+      "af": {
+        "prompt": "Pas die twee primêre kleure by die sekondêre kleur wat hulle maak.",
+        "options": {
+          "a": "Rooi + geel",
+          "b": "Blou + geel",
+          "c": "Rooi + blou"
+        },
+        "targets": {
+          "p": "Pers",
+          "q": "Groen",
+          "r": "Oranje"
+        },
+        "hint": "Dink aan verf meng.",
+        "why": "Twee primêre kleure gemeng maak 'n sekondêre kleur: oranje, groen en pers."
+      },
+      "answer": {
+        "a": "r",
+        "b": "q",
+        "c": "p"
+      }
+    },
+    {
+      "id": "LS-G4-T1-07-02-Q2",
+      "objective": "LS-G4-T1-07-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are secondary colours?",
+        "options": {
+          "a": "Green",
+          "b": "Red",
+          "c": "Purple",
+          "d": "Orange"
+        },
+        "hint": "Secondary colours are made by mixing two primary colours.",
+        "why": "Orange, green and purple are secondary. Red is a primary colour."
+      },
+      "af": {
+        "prompt": "Watter is sekondêre kleure?",
+        "options": {
+          "a": "Groen",
+          "b": "Rooi",
+          "c": "Pers",
+          "d": "Oranje"
+        },
+        "hint": "Sekondêre kleure word gemaak deur twee primêre kleure te meng.",
+        "why": "Oranje, groen en pers is sekondêr. Rooi is 'n primêre kleur."
+      },
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "LS-G4-T1-07-02-Q3",
+      "objective": "LS-G4-T1-07-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A tiny person next to a huge tree shows...",
+        "options": {
+          "a": "contrast in size",
+          "b": "texture",
+          "c": "a pattern",
+          "d": "a secondary colour"
+        },
+        "hint": "Contrast means a big difference.",
+        "why": "Very different sizes next to each other show contrast."
+      },
+      "af": {
+        "prompt": "'n Klein mensie langs 'n reuse boom wys...",
+        "options": {
+          "a": "kontras in grootte",
+          "b": "tekstuur",
+          "c": "'n patroon",
+          "d": "'n sekondêre kleur"
+        },
+        "hint": "Kontras beteken 'n groot verskil.",
+        "why": "Baie verskillende groottes langs mekaar wys kontras."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G4-T1-05-01-Q1",
+      "objective": "LS-G4-T1-05-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each instrument to how its sound is made.",
+        "options": {
+          "a": "Drum",
+          "b": "Shaker",
+          "c": "Flute"
+        },
+        "targets": {
+          "p": "Blown",
+          "q": "Hit",
+          "r": "Shaken"
+        },
+        "hint": "Think of what your hands or mouth do to play each.",
+        "why": "A drum is hit, a shaker is shaken and a flute is blown."
+      },
+      "af": {
+        "prompt": "Pas elke instrument by hoe sy klank gemaak word.",
+        "options": {
+          "a": "Trom",
+          "b": "Skudder",
+          "c": "Fluit"
+        },
+        "targets": {
+          "p": "Geblaas",
+          "q": "Geslaan",
+          "r": "Geskud"
+        },
+        "hint": "Dink wat jou hande of mond doen om elkeen te speel.",
+        "why": "'n Trom word geslaan, 'n skudder geskud en 'n fluit geblaas."
+      },
+      "answer": {
+        "a": "q",
+        "b": "r",
+        "c": "p"
+      }
+    },
+    {
+      "id": "LS-G4-T1-05-01-Q2",
+      "objective": "LS-G4-T1-05-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are percussion instruments?",
+        "options": {
+          "a": "Flute",
+          "b": "Djembe drum",
+          "c": "Shaker",
+          "d": "Rattle"
+        },
+        "hint": "Percussion instruments are hit, shaken or scraped.",
+        "why": "Drums, shakers and rattles are percussion. A flute is blown, so it is a wind instrument."
+      },
+      "af": {
+        "prompt": "Watter is slaginstrumente?",
+        "options": {
+          "a": "Fluit",
+          "b": "Djembe-trom",
+          "c": "Skudder",
+          "d": "Ratel"
+        },
+        "hint": "Slaginstrumente word geslaan, geskud of geskraap.",
+        "why": "Tromme, skudders en ratels is slaginstrumente. 'n Fluit word geblaas, so dit is 'n blaasinstrument."
+      },
+      "answer": [
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "LS-G4-T1-05-01-Q3",
+      "objective": "LS-G4-T1-05-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A big drum usually makes a lower sound than a small drum.",
+        "hint": "Think of a deep, booming drum.",
+        "why": "Bigger drums usually sound lower; smaller drums sound higher."
+      },
+      "af": {
+        "prompt": "'n Groot trom maak gewoonlik 'n laer klank as 'n klein trom.",
+        "hint": "Dink aan 'n diep, dreunende trom.",
+        "why": "Groter tromme klink gewoonlik laer; kleiner tromme klink hoër."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T1-04-03-Q1",
+      "objective": "LS-G4-T1-04-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each note to how many beats it lasts.",
+        "options": {
+          "a": "Quaver",
+          "b": "Crotchet",
+          "c": "Minim"
+        },
+        "targets": {
+          "p": "1 beat",
+          "q": "2 beats",
+          "r": "Half a beat"
+        },
+        "hint": "The crotchet is the beat we usually count.",
+        "why": "A minim lasts 2 beats, a crotchet 1 beat and a quaver half a beat."
+      },
+      "af": {
+        "prompt": "Pas elke noot by hoeveel slae dit duur.",
+        "options": {
+          "a": "Agtstenoot",
+          "b": "Kwartnoot",
+          "c": "Halfnoot"
+        },
+        "targets": {
+          "p": "1 slag",
+          "q": "2 slae",
+          "r": "'n Halwe slag"
+        },
+        "hint": "Die kwartnoot is die slag wat ons gewoonlik tel.",
+        "why": "'n Halfnoot duur 2 slae, 'n kwartnoot 1 slag en 'n agtstenoot 'n halwe slag."
+      },
+      "answer": {
+        "c": "q",
+        "b": "p",
+        "a": "r"
+      }
+    },
+    {
+      "id": "LS-G4-T1-04-03-Q2",
+      "objective": "LS-G4-T1-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How many crotchets last as long as one minim?",
+        "options": {
+          "a": "3",
+          "b": "1",
+          "c": "2",
+          "d": "4"
+        },
+        "hint": "A minim lasts 2 beats; a crotchet lasts 1.",
+        "why": "Two crotchets (1 + 1 beat) last as long as one minim (2 beats)."
+      },
+      "af": {
+        "prompt": "Hoeveel kwartnote duur so lank soos een halfnoot?",
+        "options": {
+          "a": "3",
+          "b": "1",
+          "c": "2",
+          "d": "4"
+        },
+        "hint": "'n Halfnoot duur 2 slae; 'n kwartnoot 1.",
+        "why": "Twee kwartnote (1 + 1 slag) duur so lank soos een halfnoot (2 slae)."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "LS-G4-T1-04-03-Q3",
+      "objective": "LS-G4-T1-04-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "A rest in music means a silence.",
+        "hint": "What do you do during a rest?",
+        "why": "A rest is a beat (or part of one) where you make no sound."
+      },
+      "af": {
+        "prompt": "'n Rus in musiek beteken 'n stilte.",
+        "hint": "Wat doen jy tydens 'n rus?",
+        "why": "'n Rus is 'n slag (of deel daarvan) waar jy geen klank maak nie."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T2-08-01-Q1",
+      "objective": "LS-G4-T2-08-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put these tonic sol-fa notes in order from low to high.",
+        "options": {
+          "a": "ray",
+          "b": "doh",
+          "c": "soh",
+          "d": "me",
+          "e": "fah"
+        },
+        "hint": "Sing them: the song goes up step by step.",
+        "why": "From low to high: doh, ray, me, fah, soh."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie tonika-solfa-note van laag na hoog.",
+        "options": {
+          "a": "re",
+          "b": "do",
+          "c": "so",
+          "d": "mi",
+          "e": "fa"
+        },
+        "hint": "Sing hulle: die liedjie gaan trap vir trap op.",
+        "why": "Van laag na hoog: do, re, mi, fa, so."
+      },
+      "answer": [
+        "b",
+        "a",
+        "d",
+        "e",
+        "c"
+      ]
+    },
+    {
+      "id": "LS-G4-T2-08-01-Q2",
+      "objective": "LS-G4-T2-08-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is a melodic instrument (it can play a tune)?",
+        "options": {
+          "a": "Clapping sticks",
+          "b": "Marimba",
+          "c": "Shaker",
+          "d": "Rattle"
+        },
+        "hint": "Which one has notes from low to high?",
+        "why": "A marimba has bars of different lengths that play different notes, so it can play a tune."
+      },
+      "af": {
+        "prompt": "Watter een is 'n melodiese instrument (dit kan 'n wysie speel)?",
+        "options": {
+          "a": "Klapstokkies",
+          "b": "Marimba",
+          "c": "Skudder",
+          "d": "Ratel"
+        },
+        "hint": "Watter een het note van laag na hoog?",
+        "why": "'n Marimba het stawe van verskillende lengtes wat verskillende note speel, so dit kan 'n wysie speel."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "LS-G4-T2-08-01-Q3",
+      "objective": "LS-G4-T2-08-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Pitch tells us how high or low a sound is.",
+        "hint": "Think of a bird's song and a lion's roar.",
+        "why": "Pitch is how high or low a sound is: a bird sings high, a lion roars low."
+      },
+      "af": {
+        "prompt": "Toonhoogte vertel ons hoe hoog of laag 'n klank is.",
+        "hint": "Dink aan 'n voël se lied en 'n leeu se brul.",
+        "why": "Toonhoogte is hoe hoog of laag 'n klank is: 'n voël sing hoog, 'n leeu brul laag."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T2-10-01-Q1",
+      "objective": "LS-G4-T2-10-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In 3/4 time, how many beats are in each bar?",
+        "options": {
+          "a": "2",
+          "b": "3",
+          "c": "6",
+          "d": "4"
+        },
+        "hint": "Look at the top number.",
+        "why": "The top number shows the beats in a bar: 3/4 has 3 beats."
+      },
+      "af": {
+        "prompt": "In 3/4-maat, hoeveel slae is in elke maat?",
+        "options": {
+          "a": "2",
+          "b": "3",
+          "c": "6",
+          "d": "4"
+        },
+        "hint": "Kyk na die boonste getal.",
+        "why": "Die boonste getal wys die slae in 'n maat: 3/4 het 3 slae."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "LS-G4-T2-10-01-Q2",
+      "objective": "LS-G4-T2-10-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each time signature to its beats in a bar.",
+        "options": {
+          "a": "2/4",
+          "b": "4/4",
+          "c": "3/4"
+        },
+        "targets": {
+          "p": "2 beats",
+          "q": "4 beats",
+          "r": "3 beats"
+        },
+        "hint": "The top number counts the beats.",
+        "why": "2/4 has 2 beats, 3/4 has 3 and 4/4 has 4 beats in every bar."
+      },
+      "af": {
+        "prompt": "Pas elke maatsoort by sy slae in 'n maat.",
+        "options": {
+          "a": "2/4",
+          "b": "4/4",
+          "c": "3/4"
+        },
+        "targets": {
+          "p": "2 slae",
+          "q": "4 slae",
+          "r": "3 slae"
+        },
+        "hint": "Die boonste getal tel die slae.",
+        "why": "2/4 het 2 slae, 3/4 het 3 en 4/4 het 4 slae in elke maat."
+      },
+      "answer": {
+        "a": "p",
+        "c": "r",
+        "b": "q"
+      }
+    },
+    {
+      "id": "LS-G4-T2-10-01-Q3",
+      "objective": "LS-G4-T2-10-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "In 4/4 time there are four beats in a bar.",
+        "hint": "Count the top number.",
+        "why": "4/4 means four crotchet beats in every bar."
+      },
+      "af": {
+        "prompt": "In 4/4-maat is daar vier slae in 'n maat.",
+        "hint": "Tel die boonste getal.",
+        "why": "4/4 beteken vier kwartnootslae in elke maat."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T4-05-01-Q1",
+      "objective": "LS-G4-T4-05-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Adding white to a colour makes a...",
+        "options": {
+          "a": "shade",
+          "b": "tint",
+          "c": "texture",
+          "d": "primary colour"
+        },
+        "hint": "It makes the colour lighter.",
+        "why": "A tint is a colour with white added, so it is lighter (like pink from red)."
+      },
+      "af": {
+        "prompt": "As jy wit by 'n kleur voeg, maak dit 'n...",
+        "options": {
+          "a": "skakering",
+          "b": "tint",
+          "c": "tekstuur",
+          "d": "primêre kleur"
+        },
+        "hint": "Dit maak die kleur ligter.",
+        "why": "'n Tint is 'n kleur met wit bygevoeg, so dit is ligter (soos pienk uit rooi)."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "LS-G4-T4-05-01-Q2",
+      "objective": "LS-G4-T4-05-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Adding black to a colour makes a...",
+        "options": {
+          "a": "tint",
+          "b": "secondary colour",
+          "c": "line",
+          "d": "shade"
+        },
+        "hint": "It makes the colour darker.",
+        "why": "A shade is a colour with black added, so it is darker."
+      },
+      "af": {
+        "prompt": "As jy swart by 'n kleur voeg, maak dit 'n...",
+        "options": {
+          "a": "tint",
+          "b": "sekondêre kleur",
+          "c": "lyn",
+          "d": "skakering"
+        },
+        "hint": "Dit maak die kleur donkerder.",
+        "why": "'n Skakering is 'n kleur met swart bygevoeg, so dit is donkerder."
+      },
+      "answer": "d"
+    },
+    {
+      "id": "LS-G4-T4-05-01-Q3",
+      "objective": "LS-G4-T4-05-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Pink is a tint of red.",
+        "hint": "Is pink lighter or darker than red?",
+        "why": "Pink is red with white added: a tint."
+      },
+      "af": {
+        "prompt": "Pienk is 'n tint van rooi.",
+        "hint": "Is pienk ligter of donkerder as rooi?",
+        "why": "Pienk is rooi met wit bygevoeg: 'n tint."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G4-T4-11-01-Q1",
+      "objective": "LS-G4-T4-11-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The five lines that music is written on are called the...",
+        "options": {
+          "a": "rest",
+          "b": "beat",
+          "c": "bar",
+          "d": "stave"
+        },
+        "hint": "It is also called the staff.",
+        "why": "Music is written on a stave of five lines."
+      },
+      "af": {
+        "prompt": "Die vyf lyne waarop musiek geskryf word, word genoem die...",
+        "options": {
+          "a": "rus",
+          "b": "slag",
+          "c": "maat",
+          "d": "notebalk"
+        },
+        "hint": "Dit word ook die balk genoem.",
+        "why": "Musiek word op 'n notebalk van vyf lyne geskryf."
+      },
+      "answer": "d"
+    },
+    {
+      "id": "LS-G4-T4-11-01-Q2",
+      "objective": "LS-G4-T4-11-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put these notes in order from shortest to longest.",
+        "options": {
+          "a": "Quaver",
+          "b": "Crotchet",
+          "c": "Minim"
+        },
+        "hint": "Half a beat, 1 beat, 2 beats.",
+        "why": "A quaver (half a beat) is shortest, then a crotchet (1), then a minim (2)."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie note van kortste na langste.",
+        "options": {
+          "a": "Agtstenoot",
+          "b": "Kwartnoot",
+          "c": "Halfnoot"
+        },
+        "hint": "'n Halwe slag, 1 slag, 2 slae.",
+        "why": "'n Agtstenoot ('n halwe slag) is die kortste, dan 'n kwartnoot (1), dan 'n halfnoot (2)."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "LS-G4-T4-11-01-Q3",
+      "objective": "LS-G4-T4-11-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A minim rest is a silence that lasts two beats.",
+        "hint": "A rest lasts as long as the note with the same name.",
+        "why": "A minim rest is silent for two beats, as long as a minim."
+      },
+      "af": {
+        "prompt": "'n Halfnootrus is 'n stilte wat twee slae duur.",
+        "hint": "'n Rus duur so lank soos die noot met dieselfde naam.",
+        "why": "'n Halfnootrus is vir twee slae stil, so lank soos 'n halfnoot."
+      },
+      "answer": "true"
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "LS-G4-T1-01-05",
+      "why": "Classroom only for now (Stage 38 flag 2): a sensitive topic (body privacy, substances, bullying, abuse, HIV and AIDS, puberty, grief or crime). Waiting for the founder's decision on sensitive topics, which may need a teacher's and a lawyer's view."
+    },
+    {
+      "objective": "LS-G4-T1-03-01",
+      "why": "Physical Education: the child takes part in movement, games or athletics. Done, not tapped."
+    },
+    {
+      "objective": "LS-G4-T1-04-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T1-04-02",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T1-05-02",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T1-08-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T1-08-02",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T2-01-01",
+      "why": "Classroom only for now (Stage 38 flag 2): a sensitive topic (body privacy, substances, bullying, abuse, HIV and AIDS, puberty, grief or crime). Waiting for the founder's decision on sensitive topics, which may need a teacher's and a lawyer's view."
+    },
+    {
+      "objective": "LS-G4-T2-01-06",
+      "why": "Classroom only for now (Stage 38 flag 2): a sensitive topic (body privacy, substances, bullying, abuse, HIV and AIDS, puberty, grief or crime). Waiting for the founder's decision on sensitive topics, which may need a teacher's and a lawyer's view."
+    },
+    {
+      "objective": "LS-G4-T2-01-07",
+      "why": "Classroom only for now (Stage 38 flag 2): a sensitive topic (body privacy, substances, bullying, abuse, HIV and AIDS, puberty, grief or crime). Waiting for the founder's decision on sensitive topics, which may need a teacher's and a lawyer's view."
+    },
+    {
+      "objective": "LS-G4-T2-04-01",
+      "why": "Physical Education: the child takes part in movement, games or athletics. Done, not tapped."
+    },
+    {
+      "objective": "LS-G4-T2-05-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T2-05-02",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T2-06-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T2-06-02",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T2-09-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T2-11-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T3-04-01",
+      "why": "Physical Education: the child takes part in movement, games or athletics. Done, not tapped."
+    },
+    {
+      "objective": "LS-G4-T3-05-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T3-05-02",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T3-06-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T3-07-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T3-07-02",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T3-09-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T3-10-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T3-10-02",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T3-10-03",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T4-01-07",
+      "why": "Classroom only for now (Stage 38 flag 2): a sensitive topic (body privacy, substances, bullying, abuse, HIV and AIDS, puberty, grief or crime). Waiting for the founder's decision on sensitive topics, which may need a teacher's and a lawyer's view."
+    },
+    {
+      "objective": "LS-G4-T4-02-01",
+      "why": "Classroom only for now (Stage 38 flag 2): a sensitive topic (body privacy, substances, bullying, abuse, HIV and AIDS, puberty, grief or crime). Waiting for the founder's decision on sensitive topics, which may need a teacher's and a lawyer's view."
+    },
+    {
+      "objective": "LS-G4-T4-04-01",
+      "why": "Physical Education: the child takes part in movement, games or athletics. Done, not tapped."
+    },
+    {
+      "objective": "LS-G4-T4-06-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T4-07-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T4-07-02",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T4-09-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T4-10-01",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    },
+    {
+      "objective": "LS-G4-T4-11-02",
+      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped. The theory in it (art elements, note values, instruments, tonic sol-fa) is practised under the week that first names it."
+    }
+  ]
+}
