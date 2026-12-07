@@ -1,6 +1,6 @@
 # Stage 25 onwards: questions for every subject and grade
 
-**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24; 29b: section 25; 29c: section 26; 29d: section 27; Stage 29 is complete); the Afrikaans languages are Stage 30 (30a: section 28; 30b: section 29), continued as Stage 33 (33a: section 30; 33b: section 31; 33c: section 32; 33d: section 33).**
+**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24; 29b: section 25; 29c: section 26; 29d: section 27; Stage 29 is complete); the Afrikaans languages are Stage 30 (30a: section 28; 30b: section 29), continued as Stage 33 (33a: section 30; 33b: section 31; 33c: section 32; 33d: section 33; 33e: section 34).**
 
 ## 1. What the founder decided (5 December 2026)
 
@@ -1349,3 +1349,45 @@ aanbieding" lines (T4-02-04, T4-04-04). One question is typed (spell: "leeg").
 5. **Naamwoordfrase** (T4-04-02) is asked once, with "Die groot bruin hond" as the frase.
 6. **ATP typing slips** that do not change the questions: "onbekendde", "onbepaalse", "intige",
    "sentrate", "idiomr", "kommentaaroor", "byvoeglike naamwoorden".
+
+## 34. 33e as built: Afrikaans Eerste Addisionele Taal Grade 6, Terms 1-4
+
+`data/questions/afrfal/grade6.json`, built like 33c and 33d (sections 32-33).
+
+**What was written.** 160 questions on 33 objectives, and 16 short passages written in
+Afrikaans for the app: a Heritage Day newspaper report with a photo caption, a novella extract
+with suspense and a twist (an old mine), a water-saving poster and a shower-head advertisement to
+compare, a short play about honesty (test answers left on a desk), a poem (the city wakes up),
+a banana-bread recipe, a story (saving for new sneakers), a poem (the sea as a giant and a cat),
+a weather forecast with a map described in words, a fable (the hen who wanted to fly), research
+notes on drama, a review of a school play, a comic strip described panel by panel (a girl and her
+phone), a legend (the Weeping Rock), two sets of directions to compare, and a poem (a storm).
+
+| Strand                       | Objectives | Questions | Classroom only |
+| ---------------------------- | ---------- | --------- | -------------- |
+| Luister en praat             | 17         | 0         | 17             |
+| Lees en kyk                  | 17         | 78        | 1              |
+| Skryf en aanbied             | 17         | 0         | 17             |
+| Taalstrukture en -konvensies | 17         | 82        | 0              |
+
+Classroom only: listening and speaking, writing whole texts and the Term 3 creative writing
+project (T3-02-03). Term 4 has three objectives per strand in this ATP. Two questions are typed
+(spell: "skrywer", "biblioteek").
+
+**For a teacher of Afrikaans FAL or the founder to check:**
+
+1. **Written by Claude in Afrikaans** for second-language learners: a teacher should check that
+   the words and sentences suit Grade 6 FAL.
+2. **The fable and the legend are newly written** in a traditional style; the Weeping Rock is not
+   a real place or a real legend. A teacher may prefer real folktales.
+3. **Pictures, photos, maps and the comic strip are described in words**, because question files
+   have no images yet.
+4. **Curriculum import problems (not changed):** T2-04-03 has exactly the same text as T2-04-01
+   (the questions on it differ); T4-02-01 ends with the first words of T4-02-02 ("Lees 'n
+   instruksieteks bv. 'n resep,"), and T4-04-01 ends with "Woordvlakwerk", the first word of
+   T4-04-02.
+5. **Terms not asked:** "klankgrepe" (T1-04-01) is not explained in the ATP. "Simboliek"
+   (T4-04-03) is asked once (a white dove for peace), which a teacher should confirm is suitable.
+6. **"Robot"** for a traffic light is used in the directions, as South Africans say; the
+   question explains it.
+7. **ATP typing slips** that do not change the questions: "Llanke", "voksverhaal", "besonderse".
