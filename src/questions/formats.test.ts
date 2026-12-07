@@ -669,10 +669,13 @@ describe("Read to me (Stage 35): hidden until a recording exists", () => {
     expect(clipId("x".repeat(80))).toHaveLength(60);
   });
 
-  it("asks the parent to read along with a Grade 1 English FAL child only (Stage 36)", () => {
+  it("asks the parent to read along with a Grade 1 FAL child only (Stages 36 and 40)", () => {
     expect(readWithChildNote(1, "af", "Lwazi")).toMatch(/Lwazi is just starting to learn English/);
-    expect(readWithChildNote(1, "en", "Lwazi")).toBeNull(); // English is the Home Language
+    expect(readWithChildNote(1, "en", "Lwazi")).toMatch(
+      /Lwazi is just starting to learn Afrikaans\. Please read the Afrikaans First Additional Language/,
+    );
     expect(readWithChildNote(2, "af", "Lwazi")).toBeNull();
+    expect(readWithChildNote(2, "en", "Lwazi")).toBeNull();
   });
 
   it("no clip is recorded yet, so no button is shown", () => {

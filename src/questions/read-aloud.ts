@@ -32,9 +32,9 @@ export function clipUrl(language: "en" | "af", text: string): string | null {
 }
 
 /**
- * A note for the parent (Stage 36, founder decision 7 December 2026): a Grade 1 child with
- * English as First Additional Language is only starting to learn English and cannot read the
- * questions yet, and there is no sound until recordings exist. Null when no note is needed.
+ * A note for the parent (Stage 36 for English, Stage 40 for Afrikaans; founder decisions):
+ * a Grade 1 child is only starting to learn their First Additional Language and cannot read
+ * its questions yet, and there is no sound until recordings exist. Null when no note is needed.
  */
 export function readWithChildNote(
   grade: number,
@@ -42,8 +42,7 @@ export function readWithChildNote(
   nickname: string,
 ): string | null {
   const fal = homeLanguage === "en" ? "af" : "en";
-  if (grade === 1 && fal === "en" && RECORDED.en.size === 0) {
-    return `${nickname} is just starting to learn English. Please read the English First Additional Language questions with ${nickname} until the app can read them aloud.`;
-  }
-  return null;
+  if (grade !== 1 || RECORDED[fal].size > 0) return null;
+  const name = fal === "en" ? "English" : "Afrikaans";
+  return `${nickname} is just starting to learn ${name}. Please read the ${name} First Additional Language questions with ${nickname} until the app can read them aloud.`;
 }
