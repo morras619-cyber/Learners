@@ -1,6 +1,6 @@
 # Stage 38: Life Skills Grades 4-6, and Grade 7 Life Orientation, EMS and Creative Arts (plan)
 
-Status: **plan, waiting for the founder's approval**. Nothing is built yet.
+Status: **built** (plan approved by the founder on 7 December 2026 with proposals 1, 2 and 4). See section 9, "As built".
 
 ## 1. Founder decision (7 December 2026)
 
@@ -113,3 +113,61 @@ with its reason in the data file.
 
 Reply "Yes" to build Stage 38 as above, with my proposals for flags 1, 2 and 4, or change any
 part.
+
+## 9. As built
+
+All questions are drafts (`<PrototypeBanner />` shows on every practice screen), in English and
+Afrikaans, at least 3 per practised objective, each topic with at least 2 formats.
+
+| Sub-stage | File                                  | Questions | Objectives practised | Classroom only (of which sensitive) |
+| --------- | ------------------------------------- | --------- | -------------------- | ----------------------------------- |
+| 38a       | `data/questions/ls/grade4.json`       | 117       | 39                   | 36 (6)                              |
+| 38b       | `data/questions/ls/grade5.json`       | 102       | 34                   | 54 (9)                              |
+| 38c       | `data/questions/ls/grade6.json`       | 105       | 35                   | 50 (7)                              |
+| 38d       | `data/questions/lo/grade7.json`       | 29        | 8                    | 26 (5)                              |
+| 38d       | `data/questions/ems/grade7.json`      | 97        | 32                   | 3 (0)                               |
+| 38e       | `data/questions/cadance/grade7.json`  | 27        | 9                    | 16                                  |
+| 38e       | `data/questions/cadrama/grade7.json`  | 42        | 14                   | 20                                  |
+| 38e       | `data/questions/camusic/grade7.json`  | 24        | 7                    | 24                                  |
+| 38e       | `data/questions/cavisual/grade7.json` | 27        | 9                    | 35                                  |
+|           | **Total**                             | **570**   | **187**              | **264 (27)**                        |
+
+Every classroom-only objective has a written reason: sensitive topic (flag 2), Physical
+Education, making or performing art, listening to real music, the child's own reflection, or an
+assessment or revision row.
+
+**EMS money sums (38d).** Five templates in `src/practice/maths/ems.ts`, where the code makes
+the amounts and works out the answer: profit or loss, net worth (assets minus liabilities),
+budget (what is left to save), trading profit (selling price minus cost price, times items) and
+total cost (fixed plus variable cost). They are linked to 7 EMS objectives in
+`data/curriculum/grade7_ems_question_templates.json`. The ATP gives no amounts, so every range is
+marked "NOT FROM ATP" for a teacher to confirm.
+
+**Checks added.**
+
+- `src/questions/formats.test.ts`: Life Skills and LO prompts and options never ask about the
+  child's own feelings, body, family or home (English and Afrikaans). It caught one Grade 4
+  prompt ("ways to care for your body"), now "ways people can care for their bodies".
+- `src/practice/maths/maths.test.ts`: each money sum's answer is checked against the amounts
+  in its own prompt; `mapping.test.ts` checks the EMS links at every level in both languages.
+- `src/questions/coverage.ts`: all Stage 38 subjects and terms are listed as finished, so the
+  database test requires 3 questions for every practised objective.
+- `e2e/stage38.spec.ts`: a Grade 7 child practises EMS (a money sum and a hand-written
+  question) and Music theory; a Grade 5 child practises Life Skills. Accessibility and
+  48px touch targets checked. Screenshots: `docs/screenshots/stage38-*.png`.
+
+**Differences from the plan.**
+
+- The plan's "budget shortfall" sum is not built: answers are never below zero, so the budget
+  sum always leaves money to save. Two sums were added instead (trading profit, total cost),
+  both named in the ATP (T3-01-03, T3-02-06).
+- Sensitive topics came to 27 objectives, not about 24.
+- Music: note letter names on the clefs are asked in words ("the lines are E, G, B, D, F"),
+  with no staff drawing, as flag 4 proposed.
+- The KABV word list check (which covers Natural Sciences and Technology) was not extended to
+  EMS or the arts: each word would need its KABV page. The Afrikaans terms were taken from the
+  KABV texts by hand and still need an Afrikaans speaker's check (open question 76).
+
+**Facts a teacher should check** (not from the ATP wording): gumboot dance's origin among mine
+workers, the Bill of Rights as Chapter 2 of the Constitution, the scriptures matched to each
+religion, the stokvel description, and the treble and bass clef letter names.

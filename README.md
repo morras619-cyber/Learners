@@ -699,5 +699,14 @@ that is already in the database.
     36d, a note asking parents of Grade 1 FAL children to read along until recordings exist,
     browser test, screenshots (`docs/screenshots/stage36-*.png`), FAL first in the clip list -
     **done**.
+37. Life Skills Grades 4-6; Grade 7 Life Orientation, EMS and Creative Arts theory
+    ([plan](docs/specs/stage-38-life-skills-lo-ems-creative-arts.md)).
+    38a-c, Life Skills Grades 4-6, 324 questions on 108 objectives - **done**.
+    38d, Grade 7 Life Orientation (29 questions) and EMS (97 questions, plus five money sums
+    the code works out) - **done**.
+    38e, Grade 7 Dance, Drama, Music and Visual Arts theory, 120 questions - **done**.
+    38f, the "never ask about the child" check, browser test, screenshots
+    (`docs/screenshots/stage38-*.png`) - **done**. 27 sensitive objectives wait for the
+    founder's decision (classroom only).
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
