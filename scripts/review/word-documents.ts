@@ -205,7 +205,7 @@ async function main() {
   mkdirSync(OUT, { recursive: true });
   const work = mkdtempSync(join(tmpdir(), "review-word-"));
   const reference = join(work, "reference.docx");
-  writeFileSync(reference, execFileSync("pandoc", ["-o", "-", "--print-default-data-file", "reference.docx"]));
+  execFileSync("pandoc", ["-o", reference, "--print-default-data-file", "reference.docx"]);
 
   for (const s of SUBJECTS) {
     let md: string[];
