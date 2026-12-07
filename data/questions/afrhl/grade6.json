@@ -1540,7 +1540,7 @@
       "objective": "AFRHL-G6-T2-04-02",
       "format": "choose_one",
       "af": {
-        "prompt": "''n Seun eet die appel.' Watter woord is die bepaalde lidwoord?",
+        "prompt": "Watter woord is die bepaalde lidwoord in hierdie sin? 'n Seun eet die appel.",
         "options": {
           "a": "die",
           "b": "'n",

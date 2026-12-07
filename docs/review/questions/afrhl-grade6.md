@@ -1326,7 +1326,7 @@ The gap is shown as `___`.
 
 |                                   | Afrikaans                                                                                |
 | --------------------------------- | ---------------------------------------------------------------------------------------- |
-| Question                          | ''n Seun eet die appel.' Watter woord is die bepaalde lidwoord?                          |
+| Question                          | Watter woord is die bepaalde lidwoord in hierdie sin? 'n Seun eet die appel.             |
 | Option a ✔                        | die                                                                                      |
 | Option b                          | 'n                                                                                       |
 | Option c                          | Seun                                                                                     |
