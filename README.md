@@ -666,5 +666,7 @@ that is already in the database.
     33b, Afrikaans Huistaal Grade 7, Terms 1-4 (143 questions, 20 passages; drafts) - **done**.
     33c, Afrikaans Eerste Addisionele Taal Grade 4, Terms 1-4 (122 questions, 16 passages;
     drafts) - **done**.
+    33d, Afrikaans Eerste Addisionele Taal Grade 5, Terms 1-4 (160 questions, 17 passages;
+    drafts) - **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

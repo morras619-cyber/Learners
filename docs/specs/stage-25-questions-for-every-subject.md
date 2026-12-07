@@ -1,6 +1,6 @@
 # Stage 25 onwards: questions for every subject and grade
 
-**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24; 29b: section 25; 29c: section 26; 29d: section 27; Stage 29 is complete); the Afrikaans languages are Stage 30 (30a: section 28; 30b: section 29), continued as Stage 33 (33a: section 30; 33b: section 31; 33c: section 32).**
+**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24; 29b: section 25; 29c: section 26; 29d: section 27; Stage 29 is complete); the Afrikaans languages are Stage 30 (30a: section 28; 30b: section 29), continued as Stage 33 (33a: section 30; 33b: section 31; 33c: section 32; 33d: section 33).**
 
 ## 1. What the founder decided (5 December 2026)
 
@@ -1303,3 +1303,49 @@ general revision questions. One question is typed (spell: "onderwyser").
    instead of the terms tyd / plek / wyse, to suit FAL learners.
 6. **ATP wording:** several Grade 4 FAL lines end with a stray "-KONVENSIES" and T2-04-02 has
    "byvoeglike werkwoorde"; these look like copying slips and do not change the questions.
+
+## 33. 33d as built: Afrikaans Eerste Addisionele Taal Grade 5, Terms 1-4
+
+`data/questions/afrfal/grade5.json`, built like 33c (section 32): Afrikaans only, simple
+Afrikaans for learners of Afrikaans as an additional language, following the Grade 5 FAL ATP's
+own lists.
+
+**What was written.** 160 questions on 33 objectives, and 17 short passages written in
+Afrikaans for the app: an information text with a picture (the African penguin), SMS messages
+(a late bus), a novella extract in diary form (two boys teach each other a word), a story with
+cause and effect (a kite in a tree), a newspaper report (a beach clean-up), two poems (a bicycle;
+the wind), a weather report with a map described in words, a short play (a lost dog), a report
+with a table (how learners get to school), a "why" story (why the owl is awake at night),
+research notes on folktales, an advertisement (a bicycle sale), a poem (Saturday morning), a
+legend (Thembi and the Rain Bird), an information text with a diagram (a frog's life cycle) and a
+bar graph (favourite fruit).
+
+| Strand                       | Objectives | Questions | Classroom only |
+| ---------------------------- | ---------- | --------- | -------------- |
+| Luister en praat             | 18         | 0         | 18             |
+| Lees en kyk                  | 18         | 75        | 2              |
+| Skryf en aanbied             | 18         | 0         | 18             |
+| Taalstrukture en -konvensies | 18         | 85        | 1              |
+
+Classroom only: listening and speaking, writing whole texts, the Term 3 creative writing
+project (T3-02-03), and the two Term 4 "Hersiening / Formele assessering van die mondelinge
+aanbieding" lines (T4-02-04, T4-04-04). One question is typed (spell: "leeg").
+
+**For a teacher of Afrikaans FAL or the founder to check:**
+
+1. **Written by Claude in Afrikaans** for second-language learners: a teacher of Afrikaans
+   Eerste Addisionele Taal should check that the words and sentences suit Grade 5 FAL.
+2. **The owl story and the Thembi legend are newly written** in the style of a folktale, not
+   retellings of traditional stories. A teacher may prefer a real South African folktale from
+   the class reader (the ATP says "uit die klasleesboek" for Term 4).
+3. **Pictures, maps and graphs are described in words** (the penguin picture, the weather map,
+   the frog diagram) or drawn with blocks (the fruit graph), because question files have no
+   images yet. The advertisement describes its colours and letter sizes in brackets.
+4. **Unclear ATP terms, not asked:** "naamwoordsin, werkwoordsin" (T4-04-03) and "verkleinwoorde
+   (Afrikatale)" (T2-04-04) are not explained in the ATP; polisemie (T4-04-02) is not asked on
+   its own because it is hard to separate from homonieme at this level. Afkortings, akronieme
+   and verkortings are used differently in different books: the questions use only clear
+   examples (mnr., bv., SA, dr., nr., mev.; foto as a verkorting of fotografie).
+5. **Naamwoordfrase** (T4-04-02) is asked once, with "Die groot bruin hond" as the frase.
+6. **ATP typing slips** that do not change the questions: "onbekendde", "onbepaalse", "intige",
+   "sentrate", "idiomr", "kommentaaroor", "byvoeglike naamwoorden".
