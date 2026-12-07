@@ -1,6 +1,7 @@
 # Stage 35: Grades 1-3 English Home Language questions (plan)
 
-Status: **plan, waiting for the founder's approval**. Nothing is built yet.
+Status: **built** (approved by the founder on 7 December 2026, with the proposals for flags 1
+and 2). What was built is in section 9.
 
 ## 1. Founder decisions (7 December 2026)
 
@@ -107,3 +108,36 @@ as letter keys.
 
 Reply "Yes" to build Stage 35 as above, with my proposals for flags 1 and 2. You can also
 change any part of the plan.
+
+## 9. As built
+
+| Part | What was built                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 35a  | `src/questions/pictures.ts`: 120 picture-words, each an emoji from the phone's own font. Words left out because the name is not clear to a South African child (e.g. van/taxi, shoe/takkie, corn/mealie). Question options can carry pictures, with the words hidden (`showWords: false`) or shown. New format `build_word` ("Make the word."): letter tiles of 1-3 letters (`sh`, `ee`), marked exactly on the server. Checks refuse a picture not on the list, a Grade 1-3 instruction over six words (word-gap sentences: twelve), more than 3 choices in Grade 1 or 4 in Grades 2-3, and stories over 30 / 60 / 120 words. "Read to me" (`src/questions/read-aloud.ts`, `ReadToMe.tsx`) is in place but shows nothing until a recording exists. |
+| 35b  | Grade 1: 183 questions on 61 objectives (Terms 1-4), 8 short stories; 126 objectives classroom only.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| 35c  | Grade 2: 150 questions on 50 objectives (Terms 1, 2 and 4), 11 texts (stories, a poem, an advert, a recipe, a survey); 85 classroom only.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| 35d  | Grade 3: 213 questions on 72 objectives (Terms 1-4), 16 texts (stories, poems, adverts, charts, a contents page, a map, a letter, a diary, a news report, an experiment, a dialogue); 106 classroom only.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| 35e  | Review sheets for teachers (`docs/review/questions/enghl-grade1.md` to `grade3.md`); the clip list (`docs/review/read-aloud-clips.md`); browser test `e2e/young-readers.spec.ts` (a Grade 1 child answers picture and letter-tile questions, with accessibility and 48px checks); screenshots `docs/screenshots/stage35-*.png`.                                                                                                                                                                                                                                                                                                                                                                                                                     |
+
+**Coverage, measured.** 546 questions on 183 of 500 objectives (37%). The plan estimated about
+half (230-270 objectives, 700-800 questions). The gap is honest: most Listening and Speaking,
+Handwriting, shared and guided reading and whole-text writing objectives cannot be marked on a
+screen without sound, so they are classroom only, each with its reason in the data file.
+
+**Different from the plan.**
+
+- The plan said "about 20 fixed instructions". Phonics questions do use a few fixed ones
+  ("Make the word.", "Which one starts with b?"), but reading and grammar questions need their
+  own short question, so there are 409 different instructions over three grades (128 in
+  Grade 1). The clip list is longer than planned.
+- Letter tiles are used only with a picture-word, so the child knows which word to make.
+
+**For the teacher review (in addition to section 7).**
+
+- Pictures that may be read two ways: 🐀 rat or mouse, 🧦 socks, 🐇 rabbit or bunny.
+- Grade 1 Term 1 letters: any letter with a clear picture-word (flag 1).
+- Sight words come only from the ATP text and our stories (flag 2); the ATP gives no list.
+- The Grade 3 Term 2 ATP example for words that sound the same ("I saw a bird on a read")
+  seems to mean "reed". The questions use read and reed. **A teacher should confirm.**
+- The questions say "Mom" (Grades 1 and 3). Many South African children say "Mum" or
+  "Mommy". Which one to use is for the teacher.

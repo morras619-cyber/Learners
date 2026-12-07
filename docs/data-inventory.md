@@ -102,6 +102,9 @@ Notes:
   format and the options as shown. A wrong tap on an option that names a common mix-up stores
   that fixed code in `attempts.misconceptionCode` (as for check-ups; one answer is never enough
   to tell a parent anything). Open for a lawyer: decision 25.3 (a stored spelled word).
+- **Make the word (Stage 35).** For letter-tile questions (Grades 1-3), `attempts.answerGiven`
+  holds the keys of the tiles tapped, in order (for example `c,a,b`), never letters typed by
+  the child. Nothing new about the child is stored.
 - Time taken is measured on the device from when the question appears; it is not linked to
   any device or browser details.
 - The parent dashboard and the weekly summary only **read** this data; they add no new

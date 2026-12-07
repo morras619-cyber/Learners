@@ -683,5 +683,13 @@ that is already in the database.
     links to existing objectives; drafts) - **done**.
     34d, browser and accessibility tests, the demo child's star, screenshots
     (`docs/screenshots/stage34-*.png`) - **done**.
+35. Grades 1-3 English Home Language ([plan](docs/specs/stage-35-grade1-3-english-hl.md)).
+    35a, picture options (the phone's own emoji, words can be hidden), "make the word" with
+    letter tiles, a hidden "Read to me" button for later recordings, Grade 1-3 limits (six-word
+    instructions, 3 or 4 choices, short stories) - **done**.
+    35b-d, 546 questions on 183 objectives (Grade 1: 183, Grade 2: 150 on Terms 1, 2 and 4,
+    Grade 3: 213; drafts; 317 objectives classroom only, each with its reason) - **done**.
+    35e, browser and accessibility test for a Grade 1 child, screenshots
+    (`docs/screenshots/stage35-*.png`), the list of clips to record - **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

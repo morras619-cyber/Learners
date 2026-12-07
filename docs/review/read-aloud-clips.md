@@ -1,0 +1,445 @@
+# Read to me: clips to record (Stage 35)
+
+Draft list, made from the Grade 1-3 English Home Language question files on 7 December 2026.
+Nothing is recorded yet, and the "Read to me" button stays hidden until a clip exists.
+Who reads, in which voice and at what cost is the founder's decision (Stage 35 plan, flag 4).
+
+Each clip is one short MP3 served by our own server at `/audio/en/<id>.mp3`. The id comes from
+`clipId()` in `src/questions/read-aloud.ts`.
+
+## 1. Picture-words (76)
+
+Record these first: the youngest children need to hear the name of each picture. Today the
+"Read to me" button only reads the instruction; playing a picture's name when it is tapped
+needs a small code change once these clips exist.
+
+ant, apple, ball, banana, bat, bed, bee, bell, bird, book, box, bread, bus, cake, car, cat, chair, cheese, chicken, chips, clock, cow, crab, crown, dog, dolphin, drum, duck, egg, elephant, fish, flag, flower, fox, frog, girl, goat, hand, hat, horse, house, kangaroo, kite, leaf, lion, map, milk, moon, mouse, net, octopus, pear, pen, pig, rabbit, rain, sheep, shell, ship, snail, snake, socks, spoon, star, sun, swan, ten, tent, thumb, train, tree, umbrella, violin, watch, web, whale
+
+## 2. Grade 1 instructions (128 new)
+
+Most-used first. Instructions already listed for a lower grade are not repeated.
+
+- Make the word. (26 questions)
+- Put the words in order. (9 questions)
+- Which letter does it start with? (6 questions)
+- Which sentence is right? (6 questions)
+- Put the story in order. (3 questions)
+- What is the cat's name? (2 questions)
+- What is the story about? (2 questions)
+- Which letter does it end with? (2 questions)
+- Which name is written right? (2 questions)
+- Which one is a full stop? (2 questions)
+- Which one starts with c? (2 questions)
+- Which one starts with ch? (2 questions)
+- Which one starts with e? (2 questions)
+- Which one starts with sh? (2 questions)
+- Which word needs a capital letter? (2 questions)
+- A ___ sails on the sea.
+- A pig can ___.
+- Birds fly ___ the sky.
+- Can ___ help me, Mom?
+- Change c in cat to h.
+- Change h in hop to m.
+- Every day I ___ my teeth.
+- Fish live ___ water.
+- Gogo is sick. ___ is in bed.
+- How does a sentence end?
+- How old is Ayesha?
+- I ___ a cat.
+- I can ___ the ball.
+- I eat ___ for lunch.
+- I have a kite. ___ is red.
+- I sleep in my ___.
+- Last night we ___ TV.
+- Lerato has a hat. ___ likes it.
+- Look at me! ___ can jump.
+- Musa has a ball. ___ kicks it.
+- Musa, can ___ help me?
+- One box, two ___.
+- One bus, two ___.
+- One cat, two ___.
+- One dish, two ___.
+- One dog, two ___.
+- One fox, two ___.
+- Put your hat ___ your head.
+- Sipho is tall. ___ is my friend.
+- The ___ is hot.
+- The ball is red. ___ is big.
+- The dog can ___.
+- The sun is ___ the sky.
+- We jump ___ the pool.
+- What colour is the ball?
+- What colour is the cat?
+- What day is Sports Day?
+- What do they eat?
+- What does Musa give her?
+- What does Sipho kick?
+- What ends a sentence?
+- What is lost?
+- What is on Monday?
+- What is the problem?
+- What must you bring?
+- What time does it start?
+- When is reading?
+- When is soccer?
+- Where does Naledi put her lunch?
+- Where does Thabo ride?
+- Where is the ball?
+- Which name starts with S?
+- Which one ends with g?
+- Which one ends with n?
+- Which one ends with sh?
+- Which one ends with t?
+- Which one is a capital letter?
+- Which one is a picture?
+- Which one is a question mark?
+- Which one is a small letter?
+- Which one is a word?
+- Which one rhymes with bee?
+- Which one rhymes with car?
+- Which one rhymes with cat?
+- Which one rhymes with mouse?
+- Which one starts with a?
+- Which one starts with b?
+- Which one starts with d?
+- Which one starts with f?
+- Which one starts with fl?
+- Which one starts with h?
+- Which one starts with m?
+- Which one starts with r?
+- Which one starts with s?
+- Which one starts with sp?
+- Which one starts with t?
+- Which one starts with th?
+- Which ones are animals?
+- Which ones are food?
+- Which ones rhyme with cake?
+- Which ones rhyme with cat?
+- Which ones rhyme with moon?
+- Which way do we read?
+- Which word ends with th?
+- Which word means more than one?
+- Which word rhymes with cat?
+- Which word rhymes with hen?
+- Which word rhymes with hop?
+- Which word rhymes with pen?
+- Which word rhymes with stick?
+- Which word rhymes with tin?
+- Which word starts like hop?
+- Which word starts like pen?
+- Which word starts with bl?
+- Which word starts with ch?
+- Which word starts with d?
+- Which word starts with fr?
+- Which word starts with m?
+- Which word starts with sl?
+- Which word starts with th?
+- Who eats the lunch?
+- Who gets the ball?
+- Who has a cat?
+- Who helps Naledi?
+- Who is six today?
+- Who must you phone?
+- Who rides a bike?
+- Why did Thabo fall off?
+- Why do her friends come?
+- Why does Musa share his apple?
+- Why is Naledi sad?
+- Yesterday I ___ to the shop.
+- Yesterday it ___ a lot.
+
+## 3. Grade 2 instructions (106 new)
+
+Most-used first. Instructions already listed for a lower grade are not repeated.
+
+- Which comes first in ABC order? (8 questions)
+- Put the words in ABC order. (3 questions)
+- Put the steps in order. (2 questions)
+- Which word starts with wh? (2 questions)
+- Add e to hop.
+- Can you ___ the ball?
+- Come and sit ___ me.
+- How did the lion answer?
+- How did the mouse help?
+- How do most children come?
+- How does a story often start?
+- How does a thank-you card start?
+- How is the mouse different?
+- How many come by bus?
+- How much are the socks?
+- How much milk do you need?
+- I ___ like rain.
+- I ___ my bike to school.
+- I sit on a ___.
+- Is Rain a poem or story?
+- Last week Gogo ___ us.
+- Look! The baby ___.
+- Now I ___ my homework.
+- One baby, two ___.
+- One lady, two ___.
+- One puppy, two ___.
+- Put the milk ___ the fridge.
+- Put the trip in order.
+- She sings ___.
+- Thank you for the ___ present.
+- The ___ flies in the sky.
+- The bee goes ___.
+- The cat walks ___.
+- The picture hangs ___ the wall.
+- This is ___ bag.
+- Tie the box with ___.
+- Tomorrow I ___ visit Gogo.
+- We played all day. ___, we went home.
+- What a big dog ___
+- What day is the fun run?
+- What do they do first?
+- What do you do first?
+- What do you rub them with?
+- What does can't mean?
+- What does don't mean?
+- What does it's mean?
+- What does the advert want?
+- What does the cat chase?
+- What is the dog's name?
+- What is the poster about?
+- What is the story mostly about?
+- What kind of text is it?
+- What kind of text is this?
+- What makes the puddles?
+- What must you wear?
+- When does the plant come up?
+- Where can you buy them?
+- Where did Grade 2 go?
+- Where did they eat lunch?
+- Where do you live ___
+- Where does the cat sleep?
+- Where does the run start?
+- Which list is right?
+- Which list uses commas?
+- Which means: the car of John?
+- Which one has ai like rain?
+- Which one has ar like car?
+- Which one has ee like tree?
+- Which one has oa like boat?
+- Which one has oo like moon?
+- Which one starts with v?
+- Which sentence uses commas right?
+- Which word ends with ll?
+- Which word ends with ng?
+- Which word ends with st?
+- Which word ends with tch?
+- Which word has a silent e?
+- Which word has ir like shirt?
+- Which word has or like short?
+- Which word rhymes with bag?
+- Which word rhymes with boy?
+- Which word rhymes with cow?
+- Which word rhymes with grey?
+- Which word rhymes with jam?
+- Which word rhymes with patch?
+- Which word rhymes with rack?
+- Which word rhymes with roof?
+- Which word rhymes with sack?
+- Which word rhymes with show?
+- Which word rhymes with sit?
+- Which word rhymes with sound?
+- Which word rhymes with there?
+- Which word starts with spr?
+- Which word starts with st?
+- Which word starts with str?
+- Which word tells how she moves?
+- Who are the socks for?
+- Who are the two animals?
+- Who gives the seed water?
+- Who was caught in a net?
+- Why did Bongi get wet?
+- Why did Spot need a bath?
+- Why did she chew the rope?
+- Why is Zinhle happy?
+- Yesterday we ___ soccer.
+- Yesterday we ___ to the beach.
+
+## 4. Grade 3 instructions (175 new)
+
+Most-used first. Instructions already listed for a lower grade are not repeated.
+
+- Which word is spelt right? (10 questions)
+- Which comes first in a dictionary? (4 questions)
+- Which is written right? (2 questions)
+- A ___ is like a big rabbit.
+- A bird sat on a ___ by the river.
+- Add e to not. What word?
+- Add ful to help. What word?
+- Add ness to kind. What word?
+- Add un to happy. What word?
+- At five o'clock yesterday, I ___ sleeping.
+- At the end, how is Zola?
+- Can you ___ the waves?
+- Do takkies really make you faster?
+- Do you want tea ___ juice?
+- Every day she ___ her teeth.
+- Find the adverb: Birds sing loudly.
+- Find the noun: The cat sleeps.
+- Find the verb: Birds sing loudly.
+- He ___ reading a book now.
+- Help, the house is on fire___
+- How did Kagiso feel when thanked?
+- How does a frog catch flies?
+- How many children have cats?
+- How many children like apples?
+- How many days have sport?
+- How many syllables in elephant?
+- How many syllables in remember?
+- How many verses does it have?
+- How much is one bar?
+- How would you describe the goat?
+- I ___ eating my lunch now.
+- I ___ find my shoe.
+- I ___ the ball!
+- I ___ to play outside.
+- I am small, ___ I am strong.
+- I ate my lunch ___ I drank my juice.
+- I brush my ___ every day.
+- I can ___ a bird in the tree.
+- I can ___ my own shoelaces.
+- I like tea ___ I do not like coffee.
+- I like to ___ pictures.
+- I need a new ___ of shoes.
+- I spilt my juice, so I must ___ my glass.
+- I was hungry, ___ I ate an apple.
+- It rained, ___ we stayed inside.
+- Look! The baby ___ crawling.
+- Mom bakes bread with ___.
+- On which day is art?
+- Put the words in dictionary order.
+- Put what happened in order.
+- She ___ an apple.
+- She ___ singing when I came in.
+- Should they have told her?
+- The boys ___ very fast.
+- The horse gave a loud ___.
+- They ___ watching TV last night.
+- This is ___ book.
+- This is ___ hat.
+- Tomorrow we ___ swim.
+- We ___ playing when it started to rain.
+- We need eggs___ milk and bread.
+- We packed and drove all day. ___, we got to the sea.
+- We swim in the ___.
+- What colours are the takkies?
+- What does Kagiso teach us?
+- What does Zola make?
+- What does carried mean here?
+- What does redo mean?
+- What does the wind pull?
+- What does unhappy mean?
+- What does wasn't mean?
+- What goes into the soil?
+- What happened on Thursday?
+- What happens on Thursday?
+- What happens to the wall?
+- What if nobody saw the door?
+- What is behind the hall?
+- What is the chart's heading?
+- What is the main idea?
+- What is the opposite of early?
+- What is the opposite of good?
+- What is the opposite of hot?
+- What lesson does Zola teach?
+- What might happen the next day?
+- What sank?
+- What was the story's problem?
+- When did the school win?
+- Where do frogs live?
+- Where do you find word meanings?
+- Where do you live___
+- Where does c sound like s?
+- Where does ea sound like bed?
+- Where does g sound like j?
+- Where is Lerato going?
+- Where is a book's index?
+- Where is my bag___
+- Where is the library?
+- Which bat is an animal?
+- Which day was rainy?
+- Which ends with gh like laugh?
+- Which fly is an insect?
+- Which fruit do most children like?
+- Which has ou like found?
+- Which has the long a sound?
+- Which heading tells about food?
+- Which heading tells the result?
+- Which is written correctly?
+- Which letter is silent in comb?
+- Which letter is silent in half?
+- Which letter is silent in hour?
+- Which letter is silent in know?
+- Which letter is silent in write?
+- Which list uses commas right?
+- Which one has ow like cow?
+- Which one is an instruction?
+- Which one rhymes with cake?
+- Which one starts with k?
+- Which one starts with wh?
+- Which page is about zebras?
+- Which park is a place?
+- Which pet do fewest children have?
+- Which pet do most children have?
+- Which question does Zola ask twice?
+- Which ring is on a finger?
+- Which sentence has no mistakes?
+- Which sentence is a command?
+- Which sentence is a question?
+- Which watch tells the time?
+- Which word ends like high?
+- Which word has a silent k?
+- Which word has a silent w?
+- Which word has ee like tree?
+- Which word has gh like laugh?
+- Which word has ph like elephant?
+- Which word is a noun?
+- Which word is a preposition?
+- Which word is a pronoun?
+- Which word is a verb?
+- Which word is an adjective?
+- Which word is an adverb?
+- Which word is better than big?
+- Which word means big?
+- Which word means happy?
+- Which word needs fixing?
+- Which word rhymes with blue?
+- Which word rhymes with flow?
+- Which word rhymes with glow?
+- Which word rhymes with key?
+- Which word rhymes with out?
+- Which word rhymes with square?
+- Which word rhymes with strong?
+- Which word starts like apple?
+- Which word tells what gulls do?
+- Which words come again and again?
+- Which words did Thabo say?
+- Who asks to come along?
+- Who is speaking in the poem?
+- Who is the advert for?
+- Who is the main character?
+- Who is the story mostly about?
+- Who is this advert for?
+- Who said, "I am tired"?
+- Who said, "We are very proud"?
+- Who wrote the letter?
+- Why did Ayanda write?
+- Why did Kagiso get a job?
+- Why did Lerato look down?
+- Why did nobody say anything?
+- Why did the goat become kind?
+- Why does it need sun?
+- Why is this a poem?
+- Why say "Kids love them"?
+- Why was this advert made?
+- Yesterday I ___ to school.
+- ___, wash your hands. Then eat your lunch.
+
+## 5. Not in this list
+
+Stories, hints and explanations are not listed yet. Grade 1 has 8 short stories (132 words
+in all); they could be recorded next if the founder wants.
