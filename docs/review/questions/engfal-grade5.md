@@ -74,15 +74,24 @@ Written for this app, not copied from a book.
 
 > You need: a small pot, soil, a seed and water.
 >
-> 1. Fill the pot with soil. 2. Make a small hole with your finger. 3. Put the seed in the hole. 4. Cover the seed with soil. 5. Water it a little. 6. Put the pot in a sunny place.
+> 1. Fill the pot with soil.\
+> 2. Make a small hole with your finger.\
+> 3. Put the seed in the hole.\
+> 4. Cover the seed with soil.\
+> 5. Water it a little.\
+> 6. Put the pot in a sunny place.
 
 ### Passage t2-poem
 
 **Soccer Saturday**
 
-> Kick, kick, the ball flies high, a little bird across the sky. We run, we shout, we jump, we play, we love our soccer Saturday!
+> Kick, kick, the ball flies high,\
+> a little bird across the sky.\
+> We run, we shout, we jump, we play,\
+> we love our soccer Saturday!
 >
-> The goalie dives, the ball goes in, our whole team cheers, we win, we win!
+> The goalie dives, the ball goes in,\
+> our whole team cheers, we win, we win!
 
 ### Passage t2-weather
 
@@ -90,7 +99,10 @@ Written for this app, not copied from a book.
 
 > Good evening. Here is the weather for Monday.
 >
-> Gauteng: Hot and sunny in the morning. Thunderstorms in the afternoon. 30 °C. KwaZulu-Natal: Warm and humid. 27 °C. Western Cape: Cold and wet, with strong winds. 14 °C. Free State: Cloudy and cool. 19 °C.
+> Gauteng: Hot and sunny in the morning. Thunderstorms in the afternoon. 30 °C.\
+> KwaZulu-Natal: Warm and humid. 27 °C.\
+> Western Cape: Cold and wet, with strong winds. 14 °C.\
+> Free State: Cloudy and cool. 19 °C.
 >
 > Remember your umbrella if you live in Gauteng or the Western Cape!
 
@@ -100,7 +112,13 @@ Written for this app, not copied from a book.
 
 > CHARACTERS: Sizwe, Amy, Teacher
 >
-> (A classroom at break time.) SIZWE: (looking in his bag) My lunchbox is gone! AMY: Did you leave it on the bus? SIZWE: (shaking his head) No. I had it in class. TEACHER: (holding up a blue lunchbox) Is this yours, Sizwe? I found it in the library. SIZWE: (smiling) Yes! Thank you, Miss! AMY: (laughing) You always forget things in the library!
+> (A classroom at break time.)\
+> SIZWE: (looking in his bag) My lunchbox is gone!\
+> AMY: Did you leave it on the bus?\
+> SIZWE: (shaking his head) No. I had it in class.\
+> TEACHER: (holding up a blue lunchbox) Is this yours, Sizwe? I found it in the library.\
+> SIZWE: (smiling) Yes! Thank you, Miss!\
+> AMY: (laughing) You always forget things in the library!
 
 ### Passage t2-report
 
@@ -108,7 +126,11 @@ Written for this app, not copied from a book.
 
 > Grade 5A asked 30 learners about their favourite fruit.
 >
-> Fruit \| Learners Apples \| 9 Bananas \| 12 Oranges \| 6 Grapes \| 3
+> Fruit \| Learners\
+> Apples \| 9\
+> Bananas \| 12\
+> Oranges \| 6\
+> Grapes \| 3
 >
 > Bananas are the most popular fruit. Grapes are the least popular. We will ask the tuck shop to sell more bananas.
 
@@ -130,25 +152,37 @@ Written for this app, not copied from a book.
 
 **Research notes: What is folklore?**
 
-> - Folklore is old stories that people told out loud long before they were written down. - Myths often explain things in nature, like why the sun rises. - Legends are about heroes. They may be partly true. - Fables are short stories with animal characters and a lesson (moral) at the end. - These stories were passed from grandparents to children.
+> - Folklore is old stories that people told out loud long before they were written down.\
+> - Myths often explain things in nature, like why the sun rises.\
+> - Legends are about heroes. They may be partly true.\
+> - Fables are short stories with animal characters and a lesson (moral) at the end.\
+> - These stories were passed from grandparents to children.
 
 ### Passage t3-advert
 
 **Advert: SUPER STAR Bicycles**
 
-> SUPER STAR BICYCLES Ride like a champion!
+> SUPER STAR BICYCLES\
+> Ride like a champion!
 >
-> - Strong and light * Bright colours: red, blue and green * Free helmet with every bike!
+> - Strong and light\
+> - Bright colours: red, blue and green\
+> - Free helmet with every bike!
 >
-> SALE: Only R1 200 this month! Visit us at 15 Long Street, Bloemfontein.
+> SALE: Only R1 200 this month!\
+> Visit us at 15 Long Street, Bloemfontein.
 
 ### Passage t3-poem
 
 **The Baobab**
 
-> The baobab stands old and wide, with a hundred stories locked inside. Its arms reach up to touch the blue, it gives us shade and fruit to chew.
+> The baobab stands old and wide,\
+> with a hundred stories locked inside.\
+> Its arms reach up to touch the blue,\
+> it gives us shade and fruit to chew.
 >
-> The children sit beneath its crown, and wait for the sun to settle down.
+> The children sit beneath its crown,\
+> and wait for the sun to settle down.
 
 ### Passage t4-fable
 
@@ -172,7 +206,10 @@ Written for this app, not copied from a book.
 
 > Diagram: Arrows show water going up from the sea to the clouds, and rain falling back down to the land and rivers.
 >
-> 1. The sun heats the water in the sea. The water turns into vapour and goes up. This is evaporation. 2. High in the sky, the vapour cools and forms clouds. This is condensation. 3. Water falls from the clouds as rain. This is precipitation. 4. Rivers carry the water back to the sea, and the cycle starts again.
+> 1. The sun heats the water in the sea. The water turns into vapour and goes up. This is evaporation.\
+> 2. High in the sky, the vapour cools and forms clouds. This is condensation.\
+> 3. Water falls from the clouds as rain. This is precipitation.\
+> 4. Rivers carry the water back to the sea, and the cycle starts again.
 
 ### Passage t4-graph
 
@@ -180,7 +217,10 @@ Written for this app, not copied from a book.
 
 > The bar graph shows how many books each Grade 5 class read in March.
 >
-> 5A: 40 books 5B: 55 books 5C: 35 books 5D: 50 books
+> 5A: 40 books\
+> 5B: 55 books\
+> 5C: 35 books\
+> 5D: 50 books
 >
 > The school librarian will give a prize to the class that read the most books.
 

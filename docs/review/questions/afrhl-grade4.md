@@ -18,7 +18,11 @@ Written for this app, not copied from a book.
 
 > Graad 4A het gestem oor hul gunstelingvrug. Die tabel wys hoeveel leerders vir elke vrug gestem het.
 >
-> Vrug \| Stemme Appel \| 8 Piesang \| 11 Lemoen \| 6 Druiwe \| 9
+> Vrug \| Stemme\
+> Appel \| 8\
+> Piesang \| 11\
+> Lemoen \| 6\
+> Druiwe \| 9
 >
 > Die piesang het gewen! Volgende week bring juffrou piesangs vir die hele klas.
 
@@ -50,9 +54,21 @@ Written for this app, not copied from a book.
 
 **Maklike vrugteslaai (vir 4 mense)**
 
-> Bestanddele: 2 piesangs 1 appel 1 lemoen 'n handvol druiwe 2 eetlepels lemoensap
+> Bestanddele:\
+> 2 piesangs\
+> 1 appel\
+> 1 lemoen\
+> 'n handvol druiwe\
+> 2 eetlepels lemoensap
 >
-> Metode: 1. Was jou hande en die vrugte. 2. Skil die piesangs en die lemoen. 3. Sny al die vrugte in klein stukkies. Vra 'n grootmens om met die skerp mes te help. 4. Gooi die vrugte in 'n bak. 5. Gooi die lemoensap oor en roer saggies. 6. Sit dit in die yskas en bedien koud.
+> Metode:\
+>
+> 1. Was jou hande en die vrugte.\
+> 2. Skil die piesangs en die lemoen.\
+> 3. Sny al die vrugte in klein stukkies. Vra 'n grootmens om met die skerp mes te help.\
+> 4. Gooi die vrugte in 'n bak.\
+> 5. Gooi die lemoensap oor en roer saggies.\
+> 6. Sit dit in die yskas en bedien koud.
 
 ### Passage t1-kennisgewing
 
@@ -60,9 +76,12 @@ Written for this app, not copied from a book.
 
 > GROOT SKOOLKONSERT!
 >
-> Waar: Skoolsaal, Laerskool Bergsig Wanneer: 14 Maart om 18:00 Kaartjies: R20 vir grootmense, R10 vir kinders
+> Waar: Skoolsaal, Laerskool Bergsig\
+> Wanneer: 14 Maart om 18:00\
+> Kaartjies: R20 vir grootmense, R10 vir kinders
 >
-> Kom kyk hoe ons sing, dans en toneelspeel! Al die geld gaan na nuwe boeke vir die biblioteek.
+> Kom kyk hoe ons sing, dans en toneelspeel!\
+> Al die geld gaan na nuwe boeke vir die biblioteek.
 >
 > Bring 'n kombers saam - dit word koud in die saal!
 
@@ -70,17 +89,30 @@ Written for this app, not copied from a book.
 
 **Reën op die sinkdak**
 
-> Tik-tik-tik op die sinkdak, die reën het vannag gekom. Die kat kruip agter die stoof weg, die hond lê stil en stom.
+> Tik-tik-tik op die sinkdak,\
+> die reën het vannag gekom.\
+> Die kat kruip agter die stoof weg,\
+> die hond lê stil en stom.
 >
-> Tik-tik-tik op die sinkdak, die damme loop weer vol. Die mielies drink en lag en groei, die paddas spring en rol.
+> Tik-tik-tik op die sinkdak,\
+> die damme loop weer vol.\
+> Die mielies drink en lag en groei,\
+> die paddas spring en rol.
 >
-> Tik-tik-tik op die sinkdak, ek lê lekker warm en stil. Die reën sing sag 'n slaapliedjie so lank as wat hy wil.
+> Tik-tik-tik op die sinkdak,\
+> ek lê lekker warm en stil.\
+> Die reën sing sag 'n slaapliedjie\
+> so lank as wat hy wil.
 
 ### Passage t2-weer
 
 **Weervoorspelling vir môre**
 
-> Stad \| Weer \| Laagste \| Hoogste Kaapstad \| reën \| 9 °C \| 16 °C Durban \| sonnig \| 17 °C \| 26 °C Bloemfontein \| bewolk \| 2 °C \| 15 °C Polokwane \| sonnig \| 10 °C \| 24 °C
+> Stad \| Weer \| Laagste \| Hoogste\
+> Kaapstad \| reën \| 9 °C \| 16 °C\
+> Durban \| sonnig \| 17 °C \| 26 °C\
+> Bloemfontein \| bewolk \| 2 °C \| 15 °C\
+> Polokwane \| sonnig \| 10 °C \| 24 °C
 >
 > Waarskuwing: Sterk wind in die Wes-Kaap. Neem 'n sambreel en 'n warm baadjie saam!
 
@@ -88,13 +120,22 @@ Written for this app, not copied from a book.
 
 **In die biblioteek**
 
-> THABO: Juffrou, mag ek hierdie boek oor dinosourusse uitneem? JUFFROU NEL: Natuurlik, Thabo. Maar jy moet dit oor twee weke terugbring. THABO: Ek het verlede keer my boek laat teruggebring. Ek is jammer, Juffrou. JUFFROU NEL: Dankie dat jy eerlik is. Skryf die datum in jou dagboek, dan onthou jy. THABO: Dis 'n goeie plan! Ek sal dit dadelik doen. JUFFROU NEL: Geniet die boek. Ek dink jy gaan van die T. rex hou.
+> THABO: Juffrou, mag ek hierdie boek oor dinosourusse uitneem?\
+> JUFFROU NEL: Natuurlik, Thabo. Maar jy moet dit oor twee weke terugbring.\
+> THABO: Ek het verlede keer my boek laat teruggebring. Ek is jammer, Juffrou.\
+> JUFFROU NEL: Dankie dat jy eerlik is. Skryf die datum in jou dagboek, dan onthou jy.\
+> THABO: Dis 'n goeie plan! Ek sal dit dadelik doen.\
+> JUFFROU NEL: Geniet die boek. Ek dink jy gaan van die T. rex hou.
 
 ### Passage t2-instruksies
 
 **Hoe om veilig die pad oor te steek**
 
-> 1. Stop by die rand van die sypaadjie. 2. Kyk regs, kyk links en kyk weer regs. 3. Luister of daar karre aankom. 4. As die pad skoon is, stap reguit oor. Moenie hardloop nie. 5. Hou aan kyk en luister terwyl jy oorstap.
+> 1. Stop by die rand van die sypaadjie.\
+> 2. Kyk regs, kyk links en kyk weer regs.\
+> 3. Luister of daar karre aankom.\
+> 4. As die pad skoon is, stap reguit oor. Moenie hardloop nie.\
+> 5. Hou aan kyk en luister terwyl jy oorstap.
 >
 > Onthou: Gebruik 'n voetgangeroorgang as daar een naby is.
 
@@ -114,15 +155,26 @@ Written for this app, not copied from a book.
 
 **Navorsingsnotas: Volksverhale**
 
-> - Volksverhale is ou stories wat mense oor baie jare vir mekaar vertel het. - Hulle is eers mondeling oorvertel en eers later neergeskryf. - Daar is verskillende soorte: mites (verduidelik waarom iets is soos dit is), legendes (oor 'n held of 'n bekende plek) en fabels (diere wat praat, met 'n les). - Baie volksverhale begin met "Lank, lank gelede ...". - Die karakters is dikwels diere met menslike eienskappe, soos 'n slim haas of 'n gulsige jakkals. - Die meeste volksverhale het 'n moraal of les aan die einde.
+> - Volksverhale is ou stories wat mense oor baie jare vir mekaar vertel het.\
+> - Hulle is eers mondeling oorvertel en eers later neergeskryf.\
+> - Daar is verskillende soorte: mites (verduidelik waarom iets is soos dit is), legendes (oor 'n held of 'n bekende plek) en fabels (diere wat praat, met 'n les).\
+> - Baie volksverhale begin met "Lank, lank gelede ...".\
+> - Die karakters is dikwels diere met menslike eienskappe, soos 'n slim haas of 'n gulsige jakkals.\
+> - Die meeste volksverhale het 'n moraal of les aan die einde.
 
 ### Passage t3-gedig
 
 **My ouma se hande**
 
-> My ouma se hande is sag soos brood, hulle knie die deeg in die oggendrood. My ouma se hande is bruin soos die grond, hulle plant die mielies die hele jaar rond.
+> My ouma se hande is sag soos brood,\
+> hulle knie die deeg in die oggendrood.\
+> My ouma se hande is bruin soos die grond,\
+> hulle plant die mielies die hele jaar rond.
 >
-> My ouma se hande is oud en vol plooi, maar hulle vleg nog my hare so mooi. En as ek seerkry, of as ek huil, is ouma se hande die plek waar ek skuil.
+> My ouma se hande is oud en vol plooi,\
+> maar hulle vleg nog my hare so mooi.\
+> En as ek seerkry, of as ek huil,\
+> is ouma se hande die plek waar ek skuil.
 
 ### Passage t3-advertensie
 
@@ -130,13 +182,17 @@ Written for this app, not copied from a book.
 
 > STERK-STAP SKOOLSKOENE
 >
-> Is jou skoene al weer stukkend? Sterk-Stap-skoene hou 'n HELE jaar - of jy kry jou geld terug!
+> Is jou skoene al weer stukkend?\
+> Sterk-Stap-skoene hou 'n HELE jaar - of jy kry jou geld terug!
 >
-> - Waterdig * Sagte binnesool vir gemaklike voete * Swart, bruin of wit
+> - Waterdig\
+> - Sagte binnesool vir gemaklike voete\
+> - Swart, bruin of wit
 >
 > Slegs R299!
 >
-> Elke slim kind dra Sterk-Stap. Koop vandag by jou naaste skoenwinkel.
+> Elke slim kind dra Sterk-Stap.\
+> Koop vandag by jou naaste skoenwinkel.
 
 ### Passage t4-verhaal
 
@@ -158,7 +214,11 @@ Written for this app, not copied from a book.
 >
 > (Dit is vroeg in die oggend. Naledi staan alleen by die bushalte. Sy kyk rond.)
 >
-> NALEDI: (bekommerd) O nee, waar is my buskaartjie? MNR. BOTHA: (maak die deur oop) Goeiemôre! Klim maar in. NALEDI: (sag) Meneer, ek kan nie my kaartjie kry nie. MNR. BOTHA: (glimlag) Is dit dalk die een wat by jou skoen uitsteek? NALEDI: (kyk af en lag) Ag, ek het dit daar gebêre sodat ek dit nie verloor nie!
+> NALEDI: (bekommerd) O nee, waar is my buskaartjie?\
+> MNR. BOTHA: (maak die deur oop) Goeiemôre! Klim maar in.\
+> NALEDI: (sag) Meneer, ek kan nie my kaartjie kry nie.\
+> MNR. BOTHA: (glimlag) Is dit dalk die een wat by jou skoen uitsteek?\
+> NALEDI: (kyk af en lag) Ag, ek het dit daar gebêre sodat ek dit nie verloor nie!
 >
 > (Sy klim in en die bus ry weg.)
 

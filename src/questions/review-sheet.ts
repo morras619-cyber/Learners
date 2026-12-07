@@ -40,9 +40,16 @@ export function questionSheet(file: QuestionFile, source: string): string {
   if (file.note) out.push(`Note: ${file.note}`, "");
 
   const passages = Object.entries(file.passages);
-  /** A passage as a quote, paragraphs kept apart. */
+  /**
+   * A passage as a quote, paragraphs kept apart and lines kept as lines (a hard break, "\" at
+   * the end), so a reviewer sees a poem's lines and a table's rows as the child does.
+   */
+  const lines = (paragraph: string) =>
+    paragraph
+      .split("\n")
+      .map((l, i, all) => `> ${cell(l.trim())}${i < all.length - 1 ? "\\" : ""}`);
   const quote = (text: string) =>
-    text.split(/\n\s*\n/).flatMap((x, n) => (n ? [">", `> ${cell(x)}`] : [`> ${cell(x)}`]));
+    text.split(/\n\s*\n/).flatMap((x, n) => (n ? [">", ...lines(x)] : lines(x)));
   if (passages.length) {
     out.push("## Reading passages", "", "Written for this app, not copied from a book.", "");
     for (const [id, p] of passages) {

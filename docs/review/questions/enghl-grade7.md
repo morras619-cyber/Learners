@@ -32,9 +32,15 @@ Written for this app, not copied from a book.
 
 **Highveld Storm**
 
-> The sky is a bruise of purple and grey, the wind whips the washing away, away. Thunder grumbles like an old man's chest, the birds fly home to find their nest.
+> The sky is a bruise of purple and grey,\
+> the wind whips the washing away, away.\
+> Thunder grumbles like an old man's chest,\
+> the birds fly home to find their nest.
 >
-> Then down it comes, a silver sheet, it drums on roofs and floods the street. And when it's gone, the earth breathes deep, and every puddle holds the sky to keep.
+> Then down it comes, a silver sheet,\
+> it drums on roofs and floods the street.\
+> And when it's gone, the earth breathes deep,\
+> and every puddle holds the sky to keep.
 
 ### Passage t1-novel
 
@@ -86,7 +92,11 @@ Written for this app, not copied from a book.
 >
 > Are you tired of a dull smile? Don't be left behind!
 >
-> NEW Sparkle toothpaste with Mint Blast gives you: * whiter teeth in just 7 days* * fresh breath all day long * a smile that everyone will notice
+> NEW Sparkle toothpaste with Mint Blast gives you:\
+>
+> - whiter teeth in just 7 days*\
+> - fresh breath all day long\
+> - a smile that everyone will notice
 >
 > 9 out of 10 learners who tried it loved the taste!
 >
@@ -100,9 +110,22 @@ Written for this app, not copied from a book.
 
 > Serves 6. Time: 1 hour 15 minutes
 >
-> Ingredients - 2 cups of fresh mealie kernels - 1 cup of flour - 2 teaspoons of baking powder - 2 eggs - a pinch of salt
+> Ingredients\
 >
-> Method 1. Heat the oven to 180 °C and grease a loaf tin. 2. Blend the mealie kernels until they are mushy. 3. Beat the eggs and add them to the mealies. 4. Sift in the flour, baking powder and salt, and mix well. 5. Pour the mixture into the tin. 6. Bake for one hour, until a knife comes out clean.
+> - 2 cups of fresh mealie kernels\
+> - 1 cup of flour\
+> - 2 teaspoons of baking powder\
+> - 2 eggs\
+> - a pinch of salt
+>
+> Method\
+>
+> 1. Heat the oven to 180 °C and grease a loaf tin.\
+> 2. Blend the mealie kernels until they are mushy.\
+> 3. Beat the eggs and add them to the mealies.\
+> 4. Sift in the flour, baking powder and salt, and mix well.\
+> 5. Pour the mixture into the tin.\
+> 6. Bake for one hour, until a knife comes out clean.
 >
 > Safety tip: Ask an adult to help you use the oven.
 
@@ -110,9 +133,13 @@ Written for this app, not copied from a book.
 
 **Grandmother's Hands**
 
-> Her hands are maps of all her years, with rivers of veins and valleys of tears. They kneaded bread, they planted maize, they held me close on winter days.
+> Her hands are maps of all her years,\
+> with rivers of veins and valleys of tears.\
+> They kneaded bread, they planted maize,\
+> they held me close on winter days.
 >
-> Now slow and soft, they rest a while, but still they wave, and still they smile.
+> Now slow and soft, they rest a while,\
+> but still they wave, and still they smile.
 
 ### Passage t2-novel
 
@@ -134,13 +161,20 @@ Written for this app, not copied from a book.
 
 **Library membership form**
 
-> MUNICIPAL LIBRARY - JUNIOR MEMBERSHIP APPLICATION Please complete in BLOCK LETTERS. Fields marked * must be filled in.
+> MUNICIPAL LIBRARY - JUNIOR MEMBERSHIP APPLICATION\
+> Please complete in BLOCK LETTERS. Fields marked * must be filled in.
 >
-> Name*: ____________ Grade*: ____________ Date of birth* (DD/MM/YYYY): ____________ Parent or guardian's name*: ____________ Parent or guardian's phone number*: ____________ Favourite kinds of books (optional): ____________
+> Name*: ____________\
+> Grade*: ____________\
+> Date of birth* (DD/MM/YYYY): ____________\
+> Parent or guardian's name*: ____________\
+> Parent or guardian's phone number*: ____________\
+> Favourite kinds of books (optional): ____________
 >
 > I agree to return books on time and look after them.
 >
-> Signature of parent or guardian*: ____________ Date: ____________
+> Signature of parent or guardian*: ____________\
+> Date: ____________
 
 ### Passage t3-drama
 
@@ -150,15 +184,27 @@ Written for this app, not copied from a book.
 >
 > SCENE: A small kitchen in the evening. NALEDI sits at the table with her schoolbooks. TSHEPO enters, looking at his phone.
 >
-> TSHEPO: (without looking up) Have you seen my charger? NALEDI: (sighing) You took it to your room. Again. MOTHER: (entering with shopping bags) Tshepo! Put that phone down and help me. TSHEPO: In a minute, Ma. I'm busy. MOTHER: (firmly) Busy? Your sister has done her homework, washed the dishes and fed the dog. What have you done? (TSHEPO slowly lowers the phone. He looks at NALEDI, then at the bags.) TSHEPO: (quietly) Sorry, Ma. (He takes the bags.) Naledi... thanks for feeding the dog. It was my turn. NALEDI: (smiling) You can do the dishes tomorrow, then. (MOTHER shakes her head, but she is smiling too.)
+> TSHEPO: (without looking up) Have you seen my charger?\
+> NALEDI: (sighing) You took it to your room. Again.\
+> MOTHER: (entering with shopping bags) Tshepo! Put that phone down and help me.\
+> TSHEPO: In a minute, Ma. I'm busy.\
+> MOTHER: (firmly) Busy? Your sister has done her homework, washed the dishes and fed the dog. What have you done?\
+> (TSHEPO slowly lowers the phone. He looks at NALEDI, then at the bags.)\
+> TSHEPO: (quietly) Sorry, Ma. (He takes the bags.) Naledi... thanks for feeding the dog. It was my turn.\
+> NALEDI: (smiling) You can do the dishes tomorrow, then.\
+> (MOTHER shakes her head, but she is smiling too.)
 
 ### Passage t3-poem
 
 **City Night**
 
-> Taxis hoot their hurried song, the city hums the whole night long. Neon lights blink red and blue, a siren wails, then fades from view.
+> Taxis hoot their hurried song,\
+> the city hums the whole night long.\
+> Neon lights blink red and blue,\
+> a siren wails, then fades from view.
 >
-> High above, a lonely moon watches, hums a silent tune.
+> High above, a lonely moon\
+> watches, hums a silent tune.
 
 ### Passage t3-research
 
@@ -166,9 +212,16 @@ Written for this app, not copied from a book.
 
 > Topic: South Africa's "Big Five" animals
 >
-> Source 1: a national parks website, 2025 - The Big Five are the lion, leopard, elephant, buffalo and rhino. - The name comes from hunters long ago: these were the hardest animals to hunt on foot. - Today, people "shoot" them only with cameras.
+> Source 1: a national parks website, 2025\
 >
-> Source 2: a wildlife magazine, March 2024 - Rhino numbers have fallen because of poaching (illegal hunting) for their horns. - Many parks now use dogs and drones to protect rhinos.
+> - The Big Five are the lion, leopard, elephant, buffalo and rhino.\
+> - The name comes from hunters long ago: these were the hardest animals to hunt on foot.\
+> - Today, people "shoot" them only with cameras.
+>
+> Source 2: a wildlife magazine, March 2024\
+>
+> - Rhino numbers have fallen because of poaching (illegal hunting) for their horns.\
+> - Many parks now use dogs and drones to protect rhinos.
 >
 > My opinion: The Big Five should be on every learner's bucket list!
 
@@ -222,17 +275,29 @@ Written for this app, not copied from a book.
 >
 > Church Street goes north from the four-way stop to the clinic and the sports field. The sports field is behind the clinic.
 >
-> Directions from the taxi rank to the sports field: 1. Walk east along Main Road, past the post office. 2. At the four-way stop, turn left into Church Street. 3. Walk north past the clinic. 4. The sports field is straight ahead, behind the clinic.
+> Directions from the taxi rank to the sports field:\
+>
+> 1. Walk east along Main Road, past the post office.\
+> 2. At the four-way stop, turn left into Church Street.\
+> 3. Walk north past the clinic.\
+> 4. The sports field is straight ahead, behind the clinic.
 
 ### Passage t4-minutes
 
 **Minutes of the Eco Club meeting**
 
-> ECO CLUB - MINUTES OF MEETING Date: 14 October 2026 Time: 13:30 Venue: Room 7
+> ECO CLUB - MINUTES OF MEETING\
+> Date: 14 October 2026 Time: 13:30 Venue: Room 7
 >
-> Present: L. Mokoena (chairperson), S. Khan (secretary), 9 members Apologies: T. Nkosi
+> Present: L. Mokoena (chairperson), S. Khan (secretary), 9 members\
+> Apologies: T. Nkosi
 >
-> 1. Welcome: The chairperson opened the meeting at 13:30. 2. Minutes of the last meeting: Read and accepted. 3. Recycling bins: S. Khan reported that 3 new bins have arrived. Agreed: bins to go next to the tuck shop. 4. Clean-up day: To be held on 31 October. Members to bring gloves. 5. General: None. 6. Closure: The meeting closed at 14:05. Next meeting: 28 October.
+> 1. Welcome: The chairperson opened the meeting at 13:30.\
+> 2. Minutes of the last meeting: Read and accepted.\
+> 3. Recycling bins: S. Khan reported that 3 new bins have arrived. Agreed: bins to go next to the tuck shop.\
+> 4. Clean-up day: To be held on 31 October. Members to bring gloves.\
+> 5. General: None.\
+> 6. Closure: The meeting closed at 14:05. Next meeting: 28 October.
 >
 > Signed: L. Mokoena (chairperson)
 
@@ -240,13 +305,17 @@ Written for this app, not copied from a book.
 
 **Flyer: Spring Fun Run**
 
-> SPRING FUN RUN 5 km Saturday 7 November 2026 - Start: 07:00 at Greenside Park
+> SPRING FUN RUN 5 km\
+> Saturday 7 November 2026 - Start: 07:00 at Greenside Park
 >
-> Run, walk or skip - everyone is welcome! Entry: R30 (children under 10 run free) Every runner gets a medal and a free juice.
+> Run, walk or skip - everyone is welcome!\
+> Entry: R30 (children under 10 run free)\
+> Every runner gets a medal and a free juice.
 >
 > All money raised goes to the Greenside Animal Shelter.
 >
-> Register at the school office by Friday 30 October. Questions? Call Ms Daniels on 021 555 0182.
+> Register at the school office by Friday 30 October.\
+> Questions? Call Ms Daniels on 021 555 0182.
 
 ### Passage t4-diary
 
@@ -254,9 +323,11 @@ Written for this app, not copied from a book.
 
 > Saturday, 7 November
 >
-> Dear Diary I did it! I ran the whole 5 km without stopping once. My legs felt like jelly at the end, but I didn't care. Gogo was waiting at the finish line, waving my school scarf like a flag. I've never felt so proud.
+> Dear Diary\
+> I did it! I ran the whole 5 km without stopping once. My legs felt like jelly at the end, but I didn't care. Gogo was waiting at the finish line, waving my school scarf like a flag. I've never felt so proud.
 >
-> Tomorrow I'm going to sleep until lunchtime! Nomsa
+> Tomorrow I'm going to sleep until lunchtime!\
+> Nomsa
 
 ### Passage t4-cartoon
 
@@ -272,7 +343,11 @@ Written for this app, not copied from a book.
 
 **Bar graph (described in words): Learners' favourite sports**
 
-> A class of 40 learners chose their favourite sport. The bar graph shows: Soccer: 16 learners Netball: 10 learners Cricket: 8 learners Athletics: 6 learners
+> A class of 40 learners chose their favourite sport. The bar graph shows:\
+> Soccer: 16 learners\
+> Netball: 10 learners\
+> Cricket: 8 learners\
+> Athletics: 6 learners
 
 ## ENGHL-G7-T1-02-01
 

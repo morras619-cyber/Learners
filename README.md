@@ -660,5 +660,8 @@ that is already in the database.
     last 14 days) and switch; English and Afrikaans - **done**.
     32d, browser and accessibility tests, screenshots (`docs/screenshots/stage32-*.png`) -
     **done**.
+33. Afrikaans Huistaal Grades 6-7 and Eerste Addisionele Taal Grades 4-7, in Afrikaans only
+    (the rest of Stage 30; drafts, passages written for the app).
+    33a, Afrikaans Huistaal Grade 6, Terms 1-4 (136 questions, 16 passages; drafts) - **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

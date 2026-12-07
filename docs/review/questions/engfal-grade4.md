@@ -18,7 +18,11 @@ Written for this app, not copied from a book.
 
 > Grade 4B voted for a class pet. Here are the results:
 >
-> Pet \| Votes Fish \| 12 Rabbit \| 8 Tortoise \| 5 Hamster \| 3
+> Pet \| Votes\
+> Fish \| 12\
+> Rabbit \| 8\
+> Tortoise \| 5\
+> Hamster \| 3
 >
 > The fish won! We will keep it in a tank next to the window.
 
@@ -52,9 +56,19 @@ Written for this app, not copied from a book.
 
 **Recipe: Banana smoothie**
 
-> You need: - 1 banana - 1 cup of milk - 1 spoon of honey
+> You need:\
 >
-> Steps: 1. Peel the banana. 2. Cut it into small pieces. 3. Put the banana, milk and honey in a blender. 4. Blend until smooth. 5. Pour into a glass and enjoy!
+> - 1 banana\
+> - 1 cup of milk\
+> - 1 spoon of honey
+>
+> Steps:\
+>
+> 1. Peel the banana.\
+> 2. Cut it into small pieces.\
+> 3. Put the banana, milk and honey in a blender.\
+> 4. Blend until smooth.\
+> 5. Pour into a glass and enjoy!
 
 ### Passage t1-poster
 
@@ -62,37 +76,58 @@ Written for this app, not copied from a book.
 
 > SCHOOL FUN DAY!
 >
-> When: Saturday 15 March, 9:00 to 13:00 Where: Sunrise Primary School field
+> When: Saturday 15 March, 9:00 to 13:00\
+> Where: Sunrise Primary School field
 >
 > Games - Face painting - Food stalls
 >
-> Entry: R10 Bring your family and friends!
+> Entry: R10\
+> Bring your family and friends!
 
 ### Passage t2-poem
 
 **The Rain**
 
-> Pitter, patter, on the roof, the rain comes down, here is the proof. Puddles grow upon the ground, frogs are jumping all around.
+> Pitter, patter, on the roof,\
+> the rain comes down, here is the proof.\
+> Puddles grow upon the ground,\
+> frogs are jumping all around.
 >
-> The sun comes out, the rain is done, now let's go out and have some fun!
+> The sun comes out, the rain is done,\
+> now let's go out and have some fun!
 
 ### Passage t2-weather
 
 **Weather for Saturday**
 
-> City \| Weather \| Temperature Cape Town \| rainy \| 16 °C Durban \| sunny \| 28 °C Johannesburg \| cloudy \| 22 °C Bloemfontein \| windy \| 20 °C
+> City \| Weather \| Temperature\
+> Cape Town \| rainy \| 16 °C\
+> Durban \| sunny \| 28 °C\
+> Johannesburg \| cloudy \| 22 °C\
+> Bloemfontein \| windy \| 20 °C
 
 ### Passage t2-dialogue
 
 **At the shop**
 
-> Shopkeeper: Good morning! Can I help you? Musa: Good morning. I want a loaf of bread, please. Shopkeeper: White or brown? Musa: Brown, please. How much is it? Shopkeeper: It is R18. Musa: Here is R20. Shopkeeper: Thank you. Here is your change: R2. Musa: Thank you. Goodbye!
+> Shopkeeper: Good morning! Can I help you?\
+> Musa: Good morning. I want a loaf of bread, please.\
+> Shopkeeper: White or brown?\
+> Musa: Brown, please. How much is it?\
+> Shopkeeper: It is R18.\
+> Musa: Here is R20.\
+> Shopkeeper: Thank you. Here is your change: R2.\
+> Musa: Thank you. Goodbye!
 
 ### Passage t2-road
 
 **How to cross the road safely**
 
-> 1. Stop at the side of the road. 2. Look right, look left, and look right again. 3. Listen for cars. 4. When the road is clear, walk across. Do not run. 5. Keep looking and listening while you cross.
+> 1. Stop at the side of the road.\
+> 2. Look right, look left, and look right again.\
+> 3. Listen for cars.\
+> 4. When the road is clear, walk across. Do not run.\
+> 5. Keep looking and listening while you cross.
 
 ### Passage t3-myth
 
@@ -110,13 +145,20 @@ Written for this app, not copied from a book.
 
 **Research notes: What is a poem?**
 
-> - A poem is written in lines, not paragraphs. - A group of lines is called a stanza. - Many poems have rhyme: words that end with the same sound, like cat and hat. - Poems have rhythm: a beat, like music. - Poets use describing words to help us see pictures in our minds.
+> - A poem is written in lines, not paragraphs.\
+> - A group of lines is called a stanza.\
+> - Many poems have rhyme: words that end with the same sound, like cat and hat.\
+> - Poems have rhythm: a beat, like music.\
+> - Poets use describing words to help us see pictures in our minds.
 
 ### Passage t3-poem
 
 **My Cat**
 
-> My cat is soft, my cat is grey, she sleeps in the sun for most of the day. At night she wakes and starts to play, then in the morning she runs away!
+> My cat is soft, my cat is grey,\
+> she sleeps in the sun for most of the day.\
+> At night she wakes and starts to play,\
+> then in the morning she runs away!
 
 ### Passage t3-advert
 
@@ -124,7 +166,8 @@ Written for this app, not copied from a book.
 
 > NEW! YUMMY ORANGE JUICE
 >
-> Made from 100 percent real oranges. No added sugar!
+> Made from 100 percent real oranges.\
+> No added sugar!
 >
 > Kids love it! Parents trust it!
 >
@@ -152,13 +195,20 @@ Written for this app, not copied from a book.
 
 > CHARACTERS: Farmer, Wife, Dog
 >
-> (The farmer pulls a big carrot. It does not move.) FARMER: This carrot is too big! Wife, come and help! WIFE: (pulling) Oh! It is very big! FARMER: Dog, come and help! DOG: (pulling) Woof! Woof! (The carrot comes out. Everyone falls down.) ALL: (laughing) We did it together!
+> (The farmer pulls a big carrot. It does not move.)\
+> FARMER: This carrot is too big! Wife, come and help!\
+> WIFE: (pulling) Oh! It is very big!\
+> FARMER: Dog, come and help!\
+> DOG: (pulling) Woof! Woof!\
+> (The carrot comes out. Everyone falls down.)\
+> ALL: (laughing) We did it together!
 
 ### Passage t4-news
 
 **Learners plant 100 trees**
 
-> LEARNERS PLANT 100 TREES By Thandi Mokoena
+> LEARNERS PLANT 100 TREES\
+> By Thandi Mokoena
 >
 > POLOKWANE - On Friday, Grade 4 learners at Hope Primary planted 100 trees around their school.
 >

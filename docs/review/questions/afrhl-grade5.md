@@ -16,7 +16,9 @@ Written for this app, not copied from a book.
 
 **E-pos**
 
-> Van: Zinhle Aan: Ouma Grace Onderwerp: My eerste sokkerwedstryd
+> Van: Zinhle\
+> Aan: Ouma Grace\
+> Onderwerp: My eerste sokkerwedstryd
 >
 > Hallo Ouma
 >
@@ -26,7 +28,8 @@ Written for this app, not copied from a book.
 >
 > Sal Ouma kom kyk? Dit sal vir my baie beteken.
 >
-> Baie liefde Zinhle
+> Baie liefde\
+> Zinhle
 
 ### Passage t1-novelle
 
@@ -74,17 +77,27 @@ Written for this app, not copied from a book.
 
 **Die ou boom op die werf**
 
-> Die ou boom op die werf staan krom en wyd en groen; hy hou sy arms vir die voëls, soos hy al jare doen.
+> Die ou boom op die werf\
+> staan krom en wyd en groen;\
+> hy hou sy arms vir die voëls,\
+> soos hy al jare doen.
 >
-> Die kinders swaai aan sy takke, die honde slaap in sy skaduwee. En as die somerwind kom waai, dan fluister hy sy liedjie mee.
+> Die kinders swaai aan sy takke,\
+> die honde slaap in sy skaduwee.\
+> En as die somerwind kom waai,\
+> dan fluister hy sy liedjie mee.
 
 ### Passage t2-gedig
 
 **Die see**
 
-> Die see is 'n reus wat nooit wil slaap, hy brul en hy rol en hy rek en hy gaap. Hy gooi met sy golwe die skulpe op strand, en vat weer sy speelgoed terug met sy hand.
+> Die see is 'n reus wat nooit wil slaap,\
+> hy brul en hy rol en hy rek en hy gaap.\
+> Hy gooi met sy golwe die skulpe op strand,\
+> en vat weer sy speelgoed terug met sy hand.
 >
-> Maar saans as die son in die water verdwyn, word hy rustig en sag, en sy stem word fyn.
+> Maar saans as die son in die water verdwyn,\
+> word hy rustig en sag, en sy stem word fyn.
 
 ### Passage t2-weer
 
@@ -92,7 +105,10 @@ Written for this app, not copied from a book.
 
 > Op die weerkaart is daar wolke en reëndruppels oor die Wes-Kaap en die Oos-Kaap. Oor Gauteng, Limpopo en Mpumalanga staan 'n son. Langs die kus van die Oos-Kaap is daar 'n pyltjie met die woord "wind".
 >
-> Kaapstad: reën, 8 °C tot 15 °C Gqeberha: buie en sterk wind, 11 °C tot 18 °C Johannesburg: sonnig, 6 °C tot 21 °C Polokwane: sonnig, 10 °C tot 25 °C
+> Kaapstad: reën, 8 °C tot 15 °C\
+> Gqeberha: buie en sterk wind, 11 °C tot 18 °C\
+> Johannesburg: sonnig, 6 °C tot 21 °C\
+> Polokwane: sonnig, 10 °C tot 25 °C
 >
 > Vooruitsig: Die reën in die suide sal teen Vrydag ophou.
 
@@ -104,7 +120,14 @@ Written for this app, not copied from a book.
 >
 > (Op die strand. Oupa Joe sit op 'n bank met 'n groot strooihoed op.)
 >
-> OUPA JOE: Ah, niks is beter as 'n rustige dag by die see nie. DIE WIND: (draai in 'n kring en blaas) Whoe-oe-oe! (Oupa Joe se hoed vlieg van sy kop af.) OUPA JOE: (spring op) My hoed! My gelukshoed! NANDI: (hardloop agter die hoed aan) Ek sal dit kry, Oupa! DIE WIND: (lag) Vang my as jy kan! NANDI: (gryp die hoed net voor die water) Hier is hy, Oupa! Hou hom nou styf vas. OUPA JOE: (glimlag) Wat sal ek tog sonder jou doen, my kind?
+> OUPA JOE: Ah, niks is beter as 'n rustige dag by die see nie.\
+> DIE WIND: (draai in 'n kring en blaas) Whoe-oe-oe!\
+> (Oupa Joe se hoed vlieg van sy kop af.)\
+> OUPA JOE: (spring op) My hoed! My gelukshoed!\
+> NANDI: (hardloop agter die hoed aan) Ek sal dit kry, Oupa!\
+> DIE WIND: (lag) Vang my as jy kan!\
+> NANDI: (gryp die hoed net voor die water) Hier is hy, Oupa! Hou hom nou styf vas.\
+> OUPA JOE: (glimlag) Wat sal ek tog sonder jou doen, my kind?
 
 ### Passage t2-verslag
 
@@ -112,7 +135,11 @@ Written for this app, not copied from a book.
 
 > Graad 5 het in Mei 120 leerders gevra hoe hulle skool toe kom.
 >
-> Hoe \| Leerders Stap \| 54 Taxi \| 30 Bus \| 21 Motor \| 15
+> Hoe \| Leerders\
+> Stap \| 54\
+> Taxi \| 30\
+> Bus \| 21\
+> Motor \| 15
 >
 > Die meeste leerders stap skool toe. Dit is omdat die skool naby twee groot woonbuurte is. Ons het ook gevind dat leerders wat stap, dikwels vroeër by die skool is as leerders wat met die taxi kom, want die verkeer is soggens druk.
 >
@@ -134,29 +161,43 @@ Written for this app, not copied from a book.
 
 **Navorsingsnotas: Drama**
 
-> - 'n Drama is 'n storie wat geskryf is om op 'n verhoog opgevoer te word. - 'n Drama word in tonele verdeel. - Die karakters se name staan voor wat hulle sê. Wat hulle vir mekaar sê, is die dialoog. - Toneelaanwysings tussen hakies sê vir die akteurs wat om te doen en hoe om te praat. - Die dekor (stel), kostuums en beligting help die gehoor om die tyd en plek te verstaan.
+> - 'n Drama is 'n storie wat geskryf is om op 'n verhoog opgevoer te word.\
+> - 'n Drama word in tonele verdeel.\
+> - Die karakters se name staan voor wat hulle sê. Wat hulle vir mekaar sê, is die dialoog.\
+> - Toneelaanwysings tussen hakies sê vir die akteurs wat om te doen en hoe om te praat.\
+> - Die dekor (stel), kostuums en beligting help die gehoor om die tyd en plek te verstaan.
 
 ### Passage t3-advertensie
 
 **Advertensie**
 
-> SPAN-SAP! Nuut! Nuut! Nuut!
+> SPAN-SAP!\
+> Nuut! Nuut! Nuut!
 >
 > Die SAPPIGSTE vrugtesap in Suid-Afrika!
 >
-> - Gemaak van mango, granaat en lemoen * Geen suiker bygevoeg nie * In 'n bottel wat herwin kan word
+> - Gemaak van mango, granaat en lemoen\
+> - Geen suiker bygevoeg nie\
+> - In 'n bottel wat herwin kan word
 >
 > Proe die son in elke sluk!
 >
-> Kies SPAN-SAP - want kampioene drink die beste. Nou by jou naaste winkel. Slegs R18,99.
+> Kies SPAN-SAP - want kampioene drink die beste.\
+> Nou by jou naaste winkel. Slegs R18,99.
 
 ### Passage t3-gedig
 
 **Wintermôre**
 
-> Die ryp lê wit oor die veld, die gras kraak onder my voet. My asem maak 'n wolkie wat die opkomende son groet.
+> Die ryp lê wit oor die veld,\
+> die gras kraak onder my voet.\
+> My asem maak 'n wolkie\
+> wat die opkomende son groet.
 >
-> My vingers is soos yskasblokkies, my neus is rooi en nat, maar in my maag is Ma se pap 'n warm, tevrede kat.
+> My vingers is soos yskasblokkies,\
+> my neus is rooi en nat,\
+> maar in my maag is Ma se pap\
+> 'n warm, tevrede kat.
 
 ### Passage t4-fabel
 
@@ -182,7 +223,10 @@ Written for this app, not copied from a book.
 
 > (Diagram: vier prente in 'n sirkel, met pyltjies van die een na die volgende: eier, ruspe, papie, skoenlapper, en terug na eier.)
 >
-> 1. Eier: Die wyfie lê klein eiers onder 'n blaar. 2. Ruspe: 'n Ruspe kruip uit die eier. Hy eet en eet en word baie vinnig groot. 3. Papie: Die ruspe draai 'n harde dop om homself. Binne die papie verander sy hele liggaam. 4. Skoenlapper: Ná 'n paar weke kom 'n skoenlapper uit. Sy vlerke droog in die son, en dan vlieg hy weg.
+> 1. Eier: Die wyfie lê klein eiers onder 'n blaar.\
+> 2. Ruspe: 'n Ruspe kruip uit die eier. Hy eet en eet en word baie vinnig groot.\
+> 3. Papie: Die ruspe draai 'n harde dop om homself. Binne die papie verander sy hele liggaam.\
+> 4. Skoenlapper: Ná 'n paar weke kom 'n skoenlapper uit. Sy vlerke droog in die son, en dan vlieg hy weg.
 >
 > Die skoenlapper lê weer eiers, en die siklus begin van voor af.
 
@@ -192,7 +236,12 @@ Written for this app, not copied from a book.
 
 > Die Mokoena-gesin het een dag lank gemeet hoeveel water hulle gebruik.
 >
-> Gebruik \| Liter per dag Stort \| 60 Toilet \| 45 Wasgoed \| 40 Kook en drink \| 20 Skottelgoed was \| 15
+> Gebruik \| Liter per dag\
+> Stort \| 60\
+> Toilet \| 45\
+> Wasgoed \| 40\
+> Kook en drink \| 20\
+> Skottelgoed was \| 15
 >
 > Die gesin het altesaam 180 liter gebruik. Hulle wil volgende maand minder water gebruik.
 

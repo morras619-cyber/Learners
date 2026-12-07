@@ -32,9 +32,13 @@ Written for this app, not copied from a book.
 
 **Morning in the Township**
 
-> The rooster shouts to wake the day, the taxis start to hoot and play. The sun is a golden coin on the hill, the air is fresh, the street is still.
+> The rooster shouts to wake the day,\
+> the taxis start to hoot and play.\
+> The sun is a golden coin on the hill,\
+> the air is fresh, the street is still.
 >
-> Then doors swing open, children run, with school bags bouncing in the sun.
+> Then doors swing open, children run,\
+> with school bags bouncing in the sun.
 
 ### Passage t1-novel
 
@@ -84,11 +88,18 @@ Written for this app, not copied from a book.
 >
 > Bullying hurts. It is never okay.
 >
-> If you are bullied: * Tell a teacher or a parent. * Stay with friends. * Don't fight back.
+> If you are bullied:\
 >
-> If you see bullying: * Don't just watch - get help!
+> - Tell a teacher or a parent.\
+> - Stay with friends.\
+> - Don't fight back.
 >
-> Be kind. Be brave. Speak up! Call Childline free on 116.
+> If you see bullying:\
+>
+> - Don't just watch - get help!
+>
+> Be kind. Be brave. Speak up!\
+> Call Childline free on 116.
 
 ### Passage t2-recipe
 
@@ -96,9 +107,20 @@ Written for this app, not copied from a book.
 
 > Serves 4
 >
-> Ingredients: - 2 cups of maize meal - 4 cups of water - 1 tin of chakalaka - a pinch of salt
+> Ingredients:\
 >
-> Method: 1. Boil the water with the salt in a large pot. 2. Slowly add the maize meal and stir well. 3. Put the lid on and cook on low heat for 20 minutes. Stir every 5 minutes. 4. Heat the chakalaka in a small pot. 5. Serve the pap with the chakalaka on top.
+> - 2 cups of maize meal\
+> - 4 cups of water\
+> - 1 tin of chakalaka\
+> - a pinch of salt
+>
+> Method:\
+>
+> 1. Boil the water with the salt in a large pot.\
+> 2. Slowly add the maize meal and stir well.\
+> 3. Put the lid on and cook on low heat for 20 minutes. Stir every 5 minutes.\
+> 4. Heat the chakalaka in a small pot.\
+> 5. Serve the pap with the chakalaka on top.
 
 ### Passage t2-novel
 
@@ -118,11 +140,17 @@ Written for this app, not copied from a book.
 
 **School sports registration form**
 
-> SPORTS REGISTRATION FORM - GRADE 7 Complete in BLOCK LETTERS. All fields marked * are compulsory.
+> SPORTS REGISTRATION FORM - GRADE 7\
+> Complete in BLOCK LETTERS. All fields marked * are compulsory.
 >
-> Surname*: ________ First name*: ________ Class*: ________ Sport (tick one)_: [ ] Soccer [ ] Netball [ ] Athletics [ ] Chess Medical problems (e.g. asthma): ________ Parent's phone number_: ________
+> Surname*: ________ First name*: ________\
+> Class*: ________\
+> Sport (tick one)_: [ ] Soccer [ ] Netball [ ] Athletics [ ] Chess\
+> Medical problems (e.g. asthma): ________\
+> Parent's phone number_: ________
 >
-> I give permission for my child to take part in school sport. Parent's signature*: ________ Date: ________
+> I give permission for my child to take part in school sport.\
+> Parent's signature*: ________ Date: ________
 
 ### Passage t3-radio
 
@@ -130,7 +158,14 @@ Written for this app, not copied from a book.
 
 > CHARACTERS: THABO (13), his friend NANDI (13), RADIO ANNOUNCER
 >
-> SOUND: Wind howling. Footsteps on gravel. THABO: (out of breath) Nandi, my phone has no signal. We're lost. NANDI: (calmly) Don't panic. Remember what Mr Botha said on the hike: follow the river downhill. SOUND: Running water, getting louder. THABO: (relieved) There it is! The river! SOUND: A car engine in the distance. NANDI: Listen! That's the road. We're nearly back. RADIO ANNOUNCER: (fading in) ...and two learners who got lost on the mountain trail have been found safe...
+> SOUND: Wind howling. Footsteps on gravel.\
+> THABO: (out of breath) Nandi, my phone has no signal. We're lost.\
+> NANDI: (calmly) Don't panic. Remember what Mr Botha said on the hike: follow the river downhill.\
+> SOUND: Running water, getting louder.\
+> THABO: (relieved) There it is! The river!\
+> SOUND: A car engine in the distance.\
+> NANDI: Listen! That's the road. We're nearly back.\
+> RADIO ANNOUNCER: (fading in) ...and two learners who got lost on the mountain trail have been found safe...
 
 ### Passage t3-research
 
@@ -138,9 +173,16 @@ Written for this app, not copied from a book.
 
 > Topic: African penguins
 >
-> Source 1: a nature book, 2023 - African penguins live on the coast of South Africa and Namibia. - At Boulders Beach near Cape Town, about 3 000 penguins live close to houses. - They eat small fish like sardines and anchovies.
+> Source 1: a nature book, 2023\
 >
-> Source 2: a newspaper article, 2025 - The number of African penguins has dropped by more than half in 30 years. - Overfishing means there are fewer fish for them to eat.
+> - African penguins live on the coast of South Africa and Namibia.\
+> - At Boulders Beach near Cape Town, about 3 000 penguins live close to houses.\
+> - They eat small fish like sardines and anchovies.
+>
+> Source 2: a newspaper article, 2025\
+>
+> - The number of African penguins has dropped by more than half in 30 years.\
+> - Overfishing means there are fewer fish for them to eat.
 >
 > My question: What can people do to help the penguins?
 
@@ -180,7 +222,10 @@ Written for this app, not copied from a book.
 
 > SAVE ELECTRICITY - SAVE MONEY!
 >
-> Switch off lights when you leave a room. Unplug chargers when they are not in use. Boil only the water you need in the kettle. Dry clothes in the sun, not in a dryer.
+> Switch off lights when you leave a room.\
+> Unplug chargers when they are not in use.\
+> Boil only the water you need in the kettle.\
+> Dry clothes in the sun, not in a dryer.
 >
 > Did you know? A geyser uses more electricity than almost anything else in a home.
 >
@@ -194,15 +239,26 @@ Written for this app, not copied from a book.
 >
 > Long Street runs from west to east. In the middle of Long Street is a roundabout.
 >
-> North of the roundabout, on Park Road: the police station, then the park. South of the roundabout, on Market Road: the hospital, then the market. East of the roundabout, on Long Street: the bank and the bus station. West of the roundabout, on Long Street: the library and the school.
+> North of the roundabout, on Park Road: the police station, then the park.\
+> South of the roundabout, on Market Road: the hospital, then the market.\
+> East of the roundabout, on Long Street: the bank and the bus station.\
+> West of the roundabout, on Long Street: the library and the school.
 
 ### Passage t4-agenda
 
 **Notice and agenda: Learner Council meeting**
 
-> NOTICE The Learner Council will meet on Thursday 5 November at 13:30 in the library.
+> NOTICE\
+> The Learner Council will meet on Thursday 5 November at 13:30 in the library.
 >
-> AGENDA 1. Welcome and apologies 2. Minutes of the last meeting 3. End-of-year concert 4. Litter at break time 5. General 6. Date of the next meeting
+> AGENDA\
+>
+> 1. Welcome and apologies\
+> 2. Minutes of the last meeting\
+> 3. End-of-year concert\
+> 4. Litter at break time\
+> 5. General\
+> 6. Date of the next meeting
 >
 > Chairperson: Z. Mthembu Secretary: R. Adams
 
@@ -210,7 +266,8 @@ Written for this app, not copied from a book.
 
 **Email to a pen pal**
 
-> To: anna.schmidt@example.com Subject: Greetings from South Africa!
+> To: anna.schmidt@example.com\
+> Subject: Greetings from South Africa!
 >
 > Hi Anna
 >
@@ -220,7 +277,8 @@ Written for this app, not copied from a book.
 >
 > Please write back soon and tell me about your Christmas holidays.
 >
-> Your friend Ayesha
+> Your friend\
+> Ayesha
 
 ### Passage t4-cartoon
 
@@ -236,7 +294,11 @@ Written for this app, not copied from a book.
 
 **Graph (described in words): Rainfall in Durban**
 
-> A bar graph shows the rainfall in Durban for four months: January: 130 mm April: 80 mm July: 30 mm October: 100 mm
+> A bar graph shows the rainfall in Durban for four months:\
+> January: 130 mm\
+> April: 80 mm\
+> July: 30 mm\
+> October: 100 mm
 
 ## ENGFAL-G7-T1-02-01
 

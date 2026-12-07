@@ -16,7 +16,8 @@ Written for this app, not copied from a book.
 
 **Girls' team goes to the national finals**
 
-> LOCAL GIRLS REACH NATIONAL NETBALL FINALS By Sam Pillay
+> LOCAL GIRLS REACH NATIONAL NETBALL FINALS\
+> By Sam Pillay
 >
 > PIETERMARITZBURG - The under-13 netball team from Edendale Primary will play in the national finals in Johannesburg next month.
 >
@@ -56,7 +57,8 @@ Written for this app, not copied from a book.
 >
 > Please think about it. A happy learner is a hard-working learner!
 >
-> Yours faithfully The Grade 6 Learner Council
+> Yours faithfully\
+> The Grade 6 Learner Council
 
 ### Passage t1-story
 
@@ -82,7 +84,13 @@ Written for this app, not copied from a book.
 
 > CHARACTERS: Lebo, Kim, Mr Moyo (teacher)
 >
-> (A classroom. LEBO and KIM sit at a table covered in paper.) LEBO: (worried) The project is due tomorrow and our volcano is not working! KIM: Let's read the instructions again. (She picks up a page.) Oh! We forgot the vinegar! LEBO: (jumping up) I have some in my lunchbox. Gogo packs it for my chips! (KIM pours the vinegar. Red foam bubbles out of the volcano.) MR MOYO: (walking in) Excellent work, you two! LEBO and KIM: (together, laughing) Thank you, Sir!
+> (A classroom. LEBO and KIM sit at a table covered in paper.)\
+> LEBO: (worried) The project is due tomorrow and our volcano is not working!\
+> KIM: Let's read the instructions again. (She picks up a page.) Oh! We forgot the vinegar!\
+> LEBO: (jumping up) I have some in my lunchbox. Gogo packs it for my chips!\
+> (KIM pours the vinegar. Red foam bubbles out of the volcano.)\
+> MR MOYO: (walking in) Excellent work, you two!\
+> LEBO and KIM: (together, laughing) Thank you, Sir!
 
 ### Passage t2-instructions
 
@@ -90,7 +98,11 @@ Written for this app, not copied from a book.
 
 > You need: an empty plastic bottle, a wooden spoon, string, birdseed and scissors.
 >
-> 1. Ask an adult to cut two small holes, opposite each other, near the bottom of the bottle. 2. Push the wooden spoon through both holes. Birds will stand on it. 3. Fill the bottle with birdseed and put the lid on. 4. Tie the string around the neck of the bottle. 5. Hang the feeder from a tree branch.
+> 1. Ask an adult to cut two small holes, opposite each other, near the bottom of the bottle.\
+> 2. Push the wooden spoon through both holes. Birds will stand on it.\
+> 3. Fill the bottle with birdseed and put the lid on.\
+> 4. Tie the string around the neck of the bottle.\
+> 5. Hang the feeder from a tree branch.
 >
 > Tip: Hang it where cats cannot reach it!
 
@@ -112,9 +124,13 @@ Written for this app, not copied from a book.
 
 **The Train**
 
-> Clickety-clack, clickety-clack, the train runs fast along the track. A silver snake through fields of gold, past sleeping towns and mountains old.
+> Clickety-clack, clickety-clack,\
+> the train runs fast along the track.\
+> A silver snake through fields of gold,\
+> past sleeping towns and mountains old.
 >
-> It whistles - whoo! - across the plain, then disappears into the rain.
+> It whistles - whoo! - across the plain,\
+> then disappears into the rain.
 
 ### Passage t2-map
 
@@ -122,7 +138,10 @@ Written for this app, not copied from a book.
 
 > The weather map of South Africa shows tomorrow's weather.
 >
-> In the west, there is a rain cloud over Cape Town. 15 °C. In the north-east, there is a sun over Polokwane. 31 °C. In the centre, there is a cloud over Kimberley. 25 °C. In the east, there is a sun with a small cloud over Durban. 26 °C.
+> In the west, there is a rain cloud over Cape Town. 15 °C.\
+> In the north-east, there is a sun over Polokwane. 31 °C.\
+> In the centre, there is a cloud over Kimberley. 25 °C.\
+> In the east, there is a sun with a small cloud over Durban. 26 °C.
 >
 > Key: sun = sunny; cloud = cloudy; rain cloud = rain
 
@@ -146,7 +165,12 @@ Written for this app, not copied from a book.
 
 **Research notes: Parts of a play**
 
-> - Script: the written words of a play. - Cast: the list of characters (the actors who play them). - Dialogue: the words the characters say to each other. - Stage directions: words in brackets or in italics that tell actors how to move or speak. They are not said aloud. - Scene: one part of a play that happens in one place and time. - Props: things the actors use on stage, like a cup or a bag.
+> - Script: the written words of a play.\
+> - Cast: the list of characters (the actors who play them).\
+> - Dialogue: the words the characters say to each other.\
+> - Stage directions: words in brackets or in italics that tell actors how to move or speak. They are not said aloud.\
+> - Scene: one part of a play that happens in one place and time.\
+> - Props: things the actors use on stage, like a cup or a bag.
 
 ### Passage t3-review
 
@@ -190,17 +214,25 @@ Written for this app, not copied from a book.
 
 > Hi everyone! Here is how to get to my party from the school gate:
 >
-> 1. Turn right out of the school gate into Oak Street. 2. Walk past the shop and the church. 3. At the traffic lights, turn left into Rose Avenue. 4. My house is the third house on the right. It has a blue door.
+> 1. Turn right out of the school gate into Oak Street.\
+> 2. Walk past the shop and the church.\
+> 3. At the traffic lights, turn left into Rose Avenue.\
+> 4. My house is the third house on the right. It has a blue door.
 >
-> Look out for the balloons on the gate! See you on Saturday at 14:00. Lerato
+> Look out for the balloons on the gate! See you on Saturday at 14:00.\
+> Lerato
 
 ### Passage t4-poem
 
 **My Grandfather's Hat**
 
-> My grandfather's hat hangs on the door, he doesn't wear it anymore. It smells of pipe smoke, dust and rain, of walking home down the old lane.
+> My grandfather's hat hangs on the door,\
+> he doesn't wear it anymore.\
+> It smells of pipe smoke, dust and rain,\
+> of walking home down the old lane.
 >
-> I put it on, it's far too wide, but I feel him standing at my side.
+> I put it on, it's far too wide,\
+> but I feel him standing at my side.
 
 ## ENGFAL-G6-T1-02-01
 

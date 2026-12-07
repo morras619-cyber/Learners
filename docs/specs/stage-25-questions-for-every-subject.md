@@ -1,6 +1,6 @@
 # Stage 25 onwards: questions for every subject and grade
 
-**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24; 29b: section 25; 29c: section 26; 29d: section 27; Stage 29 is complete); the Afrikaans languages are Stage 30 (30a: section 28; 30b: section 29).**
+**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24; 29b: section 25; 29c: section 26; 29d: section 27; Stage 29 is complete); the Afrikaans languages are Stage 30 (30a: section 28; 30b: section 29), continued as Stage 33 (33a: section 30).**
 
 ## 1. What the founder decided (5 December 2026)
 
@@ -1136,3 +1136,66 @@ aanbieding" lines). One question is typed (spell: "beste").
    The questions use the correct words.
 7. **The juice advertisement** is for a made-up product ("Span-Sap"); its claims are there to
    be questioned (fact or opinion), not because they are true.
+
+## 30. 33a as built: Afrikaans Huistaal Grade 6, Terms 1-4
+
+The rest of Stage 30 became Stage 33 (founder decision, 6 December 2026: content and game
+stages alternate). Same approach as 30a and 30b: drafts only, in Afrikaans only, passages
+written for the app, and only questions the app can mark for certain. Order: 33a-33b
+Afrikaans Huistaal Grades 6-7, then 33c-33f Afrikaans Eerste Addisionele Taal Grades 4-7.
+
+**What was written.** 136 questions on 32 objectives, and 16 passages written in Afrikaans for
+the app: a newspaper report (learners build a "bee hotel"), a novella extract (two children
+find old rock paintings instead of gold), an advertisement for a school bag, a short drama (a
+dog that got out because the gate was left open), a poem (the wind as a thief), a recipe
+(banana bread), a story (coming second in a maths olympiad), a poem (Grandma's kitchen), a
+weather report with a table of six cities, a fable (a meerkat who left his lookout post),
+research notes on folktales, a review of a school play, a comic strip described in words
+(four pictures), a legend (a girl whose whistling brings the rain), directions from school to
+the library, and a storm poem with onomatopoeia.
+
+| Strand                       | Objectives | Questions | Classroom only |
+| ---------------------------- | ---------- | --------- | -------------- |
+| Luister en praat             | 18         | 0         | 18             |
+| Lees en kyk                  | 18         | 67        | 2              |
+| Skryf en aanbied             | 18         | 0         | 18             |
+| Taalstrukture en -konvensies | 17         | 69        | 1              |
+
+Classroom only: as in 30a and 30b (listening and speaking, writing whole texts, the Term 3
+creative writing project T3-02-03, and the two Term 4 "Hersiening / Formele assessering van
+die mondelinge aanbieding" lines, T4-02-04 and T4-04-03). Two questions are typed (spell:
+"skepe" and "woordeboek"); the rest are tapped. Two mix-ups were added: the kinds of pronoun
+(persoonlik, besitlik, refleksief) and the inflected adjective ('n nuwe huis, die huis is
+nuut).
+
+The review sheets now keep a passage's lines (a poem's lines, a table's rows) as separate lines;
+before, a sheet ran them together. This changed the English and Afrikaans language sheets,
+not the questions.
+
+**For a teacher (Afrikaans first language) or the founder to check:**
+
+1. **Written by Claude in Afrikaans**, as in 30a and 30b: a teacher of Afrikaans Huistaal
+   should read it all before approval.
+2. **Objective text that runs into the next objective (curriculum import).** In the database,
+   some Grade 6 objectives end with the first line of the next one: T2-02-02 ends with "Lees 'n
+   eenvoudige gedig" (the title of T2-02-03), T3-02-03 with "Lees resensies van 'n toneelstuk /
+   drama" (T3-02-04's title), T3-02-04 with "Lees 'n spotprent / strokiesprentverhale"
+   (T3-02-05's title), and T4-02-02 with "Lees 'n gedig". T4-04-02 holds two lists that look like
+   two objectives. The questions follow the objective the title belongs to (T3-02-04 is about a
+   play review; T3-02-05 is the comic strip). **The Grade 6 Afrikaans Huistaal ATP pages
+   should be checked against the database before these objectives are approved**; the import
+   was not changed.
+3. **Byvoeglike naamwoorde "vraend en betreklik" (T2-04-03).** One question calls "watter" in
+   "Watter fiets is joune?" a vraende byvoeglike naamwoord. "Betreklik" is not practised:
+   textbooks differ on what it covers. A teacher should say how the school teaches both.
+4. **Refleksiewe voornaamwoord.** "Sipho het hom seergemaak" uses "hom" (not "homself");
+   both are correct Afrikaans. Please confirm this is how it is taught.
+5. **Homofone ys / eis and pyl / peil** rely on "y" and "ei" sounding the same, as in standard
+   Afrikaans.
+6. **Kommapunt question.** The only options are ; ? and !, so a learner is not asked to rule
+   out a comma, which some teachers would accept.
+7. **The novella extract** mentions old rock paintings of eland and hunters in general; it does
+   not name a site or a people. The play, fable, legend and comic strip are new stories written
+   for the app.
+8. **The comic strip** is described in words, picture by picture, until the app has artwork
+   (Stage 36).

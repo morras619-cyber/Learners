@@ -18,7 +18,11 @@ Written for this app, not copied from a book.
 
 > Grade 4B voted for the pet they would most like to keep in the classroom. This table shows the votes.
 >
-> Pet \| Votes Hamster \| 9 Fish \| 12 Tortoise \| 5 Rabbit \| 7
+> Pet \| Votes\
+> Hamster \| 9\
+> Fish \| 12\
+> Tortoise \| 5\
+> Rabbit \| 7
 >
 > The fish won! Next week we will set up a tank by the window.
 
@@ -54,7 +58,13 @@ Written for this app, not copied from a book.
 
 > You need: 1 banana, 1 apple, 10 grapes, 1 orange, wooden sticks
 >
-> Steps: 1. Wash your hands and the fruit. 2. Ask an adult to help you cut the fruit into small pieces. 3. Push the pieces onto the sticks. 4. Put the kebabs in the fridge for 10 minutes. 5. Enjoy your healthy snack!
+> Steps:\
+>
+> 1. Wash your hands and the fruit.\
+> 2. Ask an adult to help you cut the fruit into small pieces.\
+> 3. Push the pieces onto the sticks.\
+> 4. Put the kebabs in the fridge for 10 minutes.\
+> 5. Enjoy your healthy snack!
 
 ### Passage t1-notice
 
@@ -62,9 +72,11 @@ Written for this app, not copied from a book.
 
 > SCHOOL BOOK FAIR!
 >
-> Where: School hall When: Friday 14 March, 08:00 to 13:00
+> Where: School hall\
+> When: Friday 14 March, 08:00 to 13:00
 >
-> Come and buy new and second-hand books. Story books, comics and atlases from R10!
+> Come and buy new and second-hand books.\
+> Story books, comics and atlases from R10!
 >
 > All money goes to our new library.
 >
@@ -74,13 +86,21 @@ Written for this app, not copied from a book.
 
 **A Limerick**
 
-> There once was a goat from Paarl Who loved to eat bags from the mall. He chewed up a hat, And a big yellow mat, Then said, "I'm not hungry at all!"
+> There once was a goat from Paarl\
+> Who loved to eat bags from the mall.\
+> He chewed up a hat,\
+> And a big yellow mat,\
+> Then said, "I'm not hungry at all!"
 
 ### Passage t2-weather
 
 **Weather for Saturday**
 
-> Town \| Weather \| Temperature Polokwane \| sunny \| 28 °C Cape Town \| rainy \| 17 °C Durban \| cloudy \| 24 °C Kimberley \| windy \| 30 °C
+> Town \| Weather \| Temperature\
+> Polokwane \| sunny \| 28 °C\
+> Cape Town \| rainy \| 17 °C\
+> Durban \| cloudy \| 24 °C\
+> Kimberley \| windy \| 30 °C
 
 ### Passage t2-dialogue
 
@@ -102,7 +122,11 @@ Written for this app, not copied from a book.
 
 **How to wash your hands**
 
-> 1. Wet your hands with clean water. 2. Rub soap on your hands until it makes bubbles. 3. Scrub the backs of your hands, between your fingers and under your nails for 20 seconds. 4. Rinse off all the soap with water. 5. Dry your hands on a clean towel.
+> 1. Wet your hands with clean water.\
+> 2. Rub soap on your hands until it makes bubbles.\
+> 3. Scrub the backs of your hands, between your fingers and under your nails for 20 seconds.\
+> 4. Rinse off all the soap with water.\
+> 5. Dry your hands on a clean towel.
 
 ### Passage t3-myth
 
@@ -132,9 +156,15 @@ Written for this app, not copied from a book.
 
 **My Gogo's Garden**
 
-> In Gogo's garden, green and wide, The pumpkins sleep on every side. The mealies stand up straight and tall, The beans climb high along the wall.
+> In Gogo's garden, green and wide,\
+> The pumpkins sleep on every side.\
+> The mealies stand up straight and tall,\
+> The beans climb high along the wall.
 >
-> I help her water, rake and weed, I help her plant each little seed. And when the sun goes down at night, We eat our supper by candlelight.
+> I help her water, rake and weed,\
+> I help her plant each little seed.\
+> And when the sun goes down at night,\
+> We eat our supper by candlelight.
 
 ### Passage t3-advert
 
@@ -142,7 +172,9 @@ Written for this app, not copied from a book.
 
 > COOL DOWN THIS SUMMER!
 >
-> - The biggest water slide in Gauteng! * Safe pools for little ones * Lifeguards on duty all day
+> - The biggest water slide in Gauteng!\
+> - Safe pools for little ones\
+> - Lifeguards on duty all day
 >
 > Every child LOVES Super-Splash!
 >

@@ -46,7 +46,9 @@ Written for this app, not copied from a book.
 >
 > Are you tired of feeling sleepy in class? Crunchy Oats gives you the energy you need for the whole morning!
 >
-> - Made with real whole grains * Now with extra iron * The tastiest breakfast in South Africa!
+> - Made with real whole grains\
+> - Now with extra iron\
+> - The tastiest breakfast in South Africa!
 >
 > Mothers everywhere agree: happy kids eat Crunchy Oats.
 >
@@ -92,9 +94,18 @@ Written for this app, not copied from a book.
 
 **Recipe: Easy Banana Muffins (makes 12)**
 
-> You will need: 2 ripe bananas, 1 egg, 125 ml milk, 80 ml oil, 125 ml sugar, 500 ml self-raising flour
+> You will need:\
+> 2 ripe bananas, 1 egg, 125 ml milk, 80 ml oil, 125 ml sugar, 500 ml self-raising flour
 >
-> Method: 1. Ask an adult to heat the oven to 180 °C. 2. Mash the bananas in a large bowl with a fork. 3. Beat in the egg, milk, oil and sugar. 4. Gently stir in the flour. Do not overmix. 5. Spoon the mixture into a greased muffin pan. 6. Bake for 20 minutes, until golden brown. 7. Leave to cool for 10 minutes before eating.
+> Method:\
+>
+> 1. Ask an adult to heat the oven to 180 °C.\
+> 2. Mash the bananas in a large bowl with a fork.\
+> 3. Beat in the egg, milk, oil and sugar.\
+> 4. Gently stir in the flour. Do not overmix.\
+> 5. Spoon the mixture into a greased muffin pan.\
+> 6. Bake for 20 minutes, until golden brown.\
+> 7. Leave to cool for 10 minutes before eating.
 
 ### Passage t2-story
 
@@ -116,9 +127,15 @@ Written for this app, not copied from a book.
 
 **Highveld Storm**
 
-> The sky grumbles low like a hungry lion, Clouds crowd close in a crackling crowd. The wind whips washing off the line, And thunder drums its war song loud.
+> The sky grumbles low like a hungry lion,\
+> Clouds crowd close in a crackling crowd.\
+> The wind whips washing off the line,\
+> And thunder drums its war song loud.
 >
-> Then - silence. One fat drop falls. The dusty yard drinks deep and slow. The red earth sighs, the cricket calls, And frogs begin their evening show.
+> Then - silence. One fat drop falls.\
+> The dusty yard drinks deep and slow.\
+> The red earth sighs, the cricket calls,\
+> And frogs begin their evening show.
 
 ### Passage t2-weather
 
@@ -204,15 +221,23 @@ Written for this app, not copied from a book.
 
 **How to get from the school gate to the library**
 
-> 1. Walk through the main gate and turn left. 2. Go straight past the tuck shop until you reach the netball court. 3. Turn right at the netball court. 4. Walk up the stairs to the first floor. 5. The library is the second door on your left, opposite the computer room.
+> 1. Walk through the main gate and turn left.\
+> 2. Go straight past the tuck shop until you reach the netball court.\
+> 3. Turn right at the netball court.\
+> 4. Walk up the stairs to the first floor.\
+> 5. The library is the second door on your left, opposite the computer room.
 
 ### Passage t4-poem
 
 **Grandfather's Hands**
 
-> Grandfather's hands are maps of old roads, Each line a journey, each scar a story. They have carried water, lifted heavy loads, And planted maize in the morning glory.
+> Grandfather's hands are maps of old roads,\
+> Each line a journey, each scar a story.\
+> They have carried water, lifted heavy loads,\
+> And planted maize in the morning glory.
 >
-> Now they shake a little when he pours the tea, But still they are steady when they hold me.
+> Now they shake a little when he pours the tea,\
+> But still they are steady when they hold me.
 
 ## ENGHL-G6-T1-02-01
 

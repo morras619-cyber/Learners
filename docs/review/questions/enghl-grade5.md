@@ -16,17 +16,24 @@ Written for this app, not copied from a book.
 
 **Email: Class outing**
 
-> From: Mr Pillay To: Grade 5 parents Subject: Outing to the science centre - Friday
+> From: Mr Pillay\
+> To: Grade 5 parents\
+> Subject: Outing to the science centre - Friday
 >
 > Dear parents
 >
 > Grade 5 will visit the science centre on Friday, 21 February. The bus leaves school at 08:00 and returns at 14:00.
 >
-> Please send: - a packed lunch and a water bottle - R50 for the entrance fee - the signed permission slip (by Wednesday)
+> Please send:\
+>
+> - a packed lunch and a water bottle\
+> - R50 for the entrance fee\
+> - the signed permission slip (by Wednesday)
 >
 > Learners must wear full school uniform.
 >
-> Kind regards Mr Pillay
+> Kind regards\
+> Mr Pillay
 
 ### Passage t1-novella
 
@@ -76,23 +83,40 @@ Written for this app, not copied from a book.
 
 > You need: one rectangle of paper
 >
-> 1. Fold the paper in half from top to bottom. 2. Fold the top corners down to the middle to make a triangle. 3. Fold up the bottom strips on both sides. 4. Open the middle and press it flat into a square. 5. Fold the bottom corners up to make a small triangle. 6. Gently pull the two top points outwards. Your boat is ready to sail!
+> 1. Fold the paper in half from top to bottom.\
+> 2. Fold the top corners down to the middle to make a triangle.\
+> 3. Fold up the bottom strips on both sides.\
+> 4. Open the middle and press it flat into a square.\
+> 5. Fold the bottom corners up to make a small triangle.\
+> 6. Gently pull the two top points outwards. Your boat is ready to sail!
 
 ### Passage t2-poem
 
 **The Taxi Rank**
 
-> Hooters honking, engines humming, Hawkers shouting, "Fruit! Fresh fruit!" Feet are hurrying, people coming, Someone's whistling a cheerful toot.
+> Hooters honking, engines humming,\
+> Hawkers shouting, "Fruit! Fresh fruit!"\
+> Feet are hurrying, people coming,\
+> Someone's whistling a cheerful toot.
 >
-> The taxi fills, the door slides shut, We squeeze in close, all side by side, Then off we bounce through bump and rut - The city sways along our ride.
+> The taxi fills, the door slides shut,\
+> We squeeze in close, all side by side,\
+> Then off we bounce through bump and rut -\
+> The city sways along our ride.
 
 ### Passage t2-weather
 
 **Weather this weekend**
 
-> SATURDAY North (Limpopo, Mpumalanga): hot, with afternoon thunderstorms. 32 °C. Centre (Free State): sunny and dry. 26 °C. South (Western Cape): cold front arriving. Strong winds and rain. 14 °C.
+> SATURDAY\
+> North (Limpopo, Mpumalanga): hot, with afternoon thunderstorms. 32 °C.\
+> Centre (Free State): sunny and dry. 26 °C.\
+> South (Western Cape): cold front arriving. Strong winds and rain. 14 °C.
 >
-> SUNDAY North: still hot, fewer storms. 31 °C. Centre: cloudy, cooler. 21 °C. South: rain clearing in the afternoon. 16 °C.
+> SUNDAY\
+> North: still hot, fewer storms. 31 °C.\
+> Centre: cloudy, cooler. 21 °C.\
+> South: rain clearing in the afternoon. 16 °C.
 
 ### Passage t2-play
 
@@ -118,7 +142,11 @@ Written for this app, not copied from a book.
 
 > We asked all 60 Grade 5 learners how they travel to school. These are our results.
 >
-> Way of travelling \| Learners Walk \| 24 Taxi \| 18 Car \| 12 Bus \| 6
+> Way of travelling \| Learners\
+> Walk \| 24\
+> Taxi \| 18\
+> Car \| 12\
+> Bus \| 6
 >
 > Most learners walk to school. Many of them live in the streets near the school. Fewer learners take the bus, because only one bus route passes the school.
 
@@ -156,15 +184,22 @@ Written for this app, not copied from a book.
 >
 > Light as a feather. Tough as a rhino.
 >
-> Now in 5 colours! Only R399 at all Sports Zone stores.
+> Now in 5 colours!\
+> Only R399 at all Sports Zone stores.
 
 ### Passage t3-poem
 
 **Night in the Bushveld**
 
-> The moon climbs up the thorn tree, The jackal sings his song, The crickets click their castanets The whole night long.
+> The moon climbs up the thorn tree,\
+> The jackal sings his song,\
+> The crickets click their castanets\
+> The whole night long.
 >
-> The fire crackles softly, The stars begin to peep, And wrapped up in my blanket I drift away to sleep.
+> The fire crackles softly,\
+> The stars begin to peep,\
+> And wrapped up in my blanket\
+> I drift away to sleep.
 
 ### Passage t4-folk
 
@@ -184,7 +219,10 @@ Written for this app, not copied from a book.
 
 > [Diagram: four pictures in a circle, joined by arrows.]
 >
-> 1. Eggs: A frog lays hundreds of eggs in water. They are covered in jelly. 2. Tadpole: A tadpole hatches. It has a tail and breathes with gills. 3. Froglet: The tadpole grows legs, and its tail gets shorter. 4. Adult frog: The frog has no tail. It breathes with lungs and can live on land.
+> 1. Eggs: A frog lays hundreds of eggs in water. They are covered in jelly.\
+> 2. Tadpole: A tadpole hatches. It has a tail and breathes with gills.\
+> 3. Froglet: The tadpole grows legs, and its tail gets shorter.\
+> 4. Adult frog: The frog has no tail. It breathes with lungs and can live on land.
 >
 > The arrow from the adult frog points back to the eggs, because the cycle starts again.
 
@@ -192,7 +230,11 @@ Written for this app, not copied from a book.
 
 **Rainfall in Mthatha (mm)**
 
-> Month \| Rain (mm) January \| 120 April \| 60 July \| 10 October \| 80
+> Month \| Rain (mm)\
+> January \| 120\
+> April \| 60\
+> July \| 10\
+> October \| 80
 >
 > This table shows how much rain fell in four months of one year.
 
