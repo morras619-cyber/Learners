@@ -220,6 +220,36 @@ export const af: Messages = {
       home: "Terug huis toe",
     },
   },
+  /** Aktiwiteite (Stage 34). */
+  activity: {
+    quick: "Vinnige uitdaging",
+    memory: "Onthou-uitdaging",
+    mastery: "Meesteruitdaging",
+    puzzle: "Raaisels",
+    quickAbout: "5 vrae oor onderwerpe wat jy al geoefen het",
+    memoryAbout: "Onthou wat jy 'n ruk gelede geleer het",
+    masteryAbout: "Wys wat jy van hierdie hele onderwerp weet. Geen wenke nie!",
+    puzzleAbout: "3 wiskunderaaisels om uit te werk",
+    quickPick: "Kies 'n vak vir jou vinnige uitdaging",
+    quickNone:
+      "'n Vinnige uitdaging meng onderwerpe wat jy al geoefen het. Oefen eers twee onderwerpe in 'n vak.",
+    memoryDone: (n: number) =>
+      n === 0
+        ? "Jy het aangehou! Oefen weer, dan kom dit terug."
+        : n === 1
+          ? "Jy het 1 ding van vroeër onthou!"
+          : `Jy het ${n} dinge van vroeër onthou!`,
+    masteryPassed: "Meesteruitdaging klaar!",
+    masteryNotYet: "Nog nie. Oefen nog 'n bietjie en probeer môre weer.",
+    masteryTomorrow: "Jy het vandag die meesteruitdaging gedoen. Probeer môre weer!",
+    starLabel: "Meesteruitdaging klaar",
+    puzzlesDone: "Raaisels klaar!",
+    anotherQuick: "Nog 'n vinnige uitdaging",
+    morePuzzles: "Nog raaisels",
+    backToSubject: "Terug na die vak",
+    noHints: "Geen wenke in hierdie uitdaging nie. Doen jou bes!",
+    moreWays: "Nog maniere om te oefen",
+  },
   names: {
     lion: "Leeu",
     giraffe: "Kameelperd",

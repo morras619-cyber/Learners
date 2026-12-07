@@ -14,6 +14,9 @@ import { messagesFor } from "@/i18n";
 import { BackButton, cardClass, IconTile, TopBar } from "@/components/kids/ui";
 import { Chevron, PinIcon, SubjectIcon } from "@/components/kids/icons";
 import { displayTitle } from "@/components/kids/title";
+import { ActivityCard } from "@/components/kids/ActivityCard";
+import { masteryStars, subjectOffers } from "@/practice/activities";
+import { startMemoryAction, startQuickAction } from "../../practice/actions";
 
 const TERM_DOTS = ["bg-brand-mint", "bg-brand-lavender", "bg-brand-yellow", "bg-brand-coral"];
 
@@ -22,7 +25,8 @@ export const metadata: Metadata = { title: "Topics - Learners" };
 async function Topics({ params }: { params: Promise<{ code: string }> }) {
   const { learner } = await requireChild();
   const { code } = await params;
-  const t = messagesFor(learner.language).kids;
+  const m = messagesFor(learner.language);
+  const t = m.kids;
   const data = await topicsForSubject(
     getDb(),
     code,
@@ -30,7 +34,16 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
   );
   if (!data) notFound();
   const marked = (await classTopicIds(getDb(), learner.id)).get(data.subject.code);
-  const inClass = data.terms.flatMap((term) => term.topics).find((x) => x.id === marked);
+  const allTopics = data.terms.flatMap((term) => term.topics);
+  const inClass = allTopics.find((x) => x.id === marked);
+  const offers = await subjectOffers(getDb(), learner, data.subject.code, {
+    allowDraftContent: getConfig().allowDraftContent,
+  });
+  const stars = await masteryStars(
+    getDb(),
+    learner.id,
+    allTopics.map((x) => x.id),
+  );
   return (
     <div lang={htmlLang(learner.language)} className="contents">
       {data.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
@@ -58,6 +71,27 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
           </Link>
         </section>
       )}
+      {(offers.quick || offers.memory) && (
+        <section className="flex w-full flex-col gap-3">
+          <h2 className="text-left text-xl font-extrabold text-[#1b2540]">{m.activity.moreWays}</h2>
+          {offers.quick && (
+            <ActivityCard
+              kind="quick"
+              title={m.activity.quick}
+              about={m.activity.quickAbout}
+              action={startQuickAction.bind(null, data.subject.code)}
+            />
+          )}
+          {offers.memory && (
+            <ActivityCard
+              kind="memory"
+              title={m.activity.memory}
+              about={m.activity.memoryAbout}
+              action={startMemoryAction.bind(null, data.subject.code)}
+            />
+          )}
+        </section>
+      )}
       {data.terms.map((term) => (
         <section key={term.number} className="flex w-full flex-col gap-3">
           <h2 className="flex items-center gap-2 text-left text-xl font-extrabold text-[#1b2540]">
@@ -80,6 +114,15 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
                     </span>
                   )}
                   <span className="flex-1">{displayTitle(topic.title)}</span>
+                  {stars.has(topic.id) && (
+                    <span
+                      role="img"
+                      aria-label={m.activity.starLabel}
+                      className="text-3xl text-[#ffc83d]"
+                    >
+                      ★
+                    </span>
+                  )}
                   <Chevron className="h-6 w-6 shrink-0 text-zinc-400" />
                 </Link>
               </li>

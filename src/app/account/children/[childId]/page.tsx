@@ -140,7 +140,14 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
                       key={topic.id}
                       className="flex items-center justify-between gap-2 rounded-lg border border-zinc-300 p-3"
                     >
-                      <span className="text-base">{topic.title}</span>
+                      <span className="text-base">
+                        {topic.title}
+                        {topic.masteryStar && (
+                          <span className="block text-sm font-semibold text-amber-800">
+                            ★ Mastery challenge done
+                          </span>
+                        )}
+                      </span>
                       <span
                         className={`shrink-0 rounded-full px-3 py-1 text-sm font-semibold ${LEVEL_STYLES[topic.level] ?? ""}`}
                       >
@@ -204,7 +211,11 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
                 {formatDay(r.at, now)}, {formatTime(r.at)}
               </span>
               <br />
-              {r.topicTitle}
+              {r.activity === "quick" || r.activity === "memory"
+                ? `${ACTIVITY_NAMES[r.activity]}: ${r.subject}`
+                : r.activity !== "round"
+                  ? `${ACTIVITY_NAMES[r.activity]}: ${r.topicTitle}`
+                  : r.topicTitle}
               <br />
               <span className="text-sm text-zinc-700">
                 {r.kind !== "practice"
@@ -308,6 +319,15 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
     </>
   );
 }
+
+/** Stage 34 activities, as the parent sees them. */
+const ACTIVITY_NAMES = {
+  round: "Practice",
+  quick: "Quick challenge",
+  memory: "Memory challenge",
+  mastery: "Mastery challenge",
+  puzzle: "Puzzles",
+} as const;
 
 export default function ChildProgressPage({ params }: PageProps<"/account/children/[childId]">) {
   return (

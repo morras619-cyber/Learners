@@ -6,6 +6,7 @@ import { getDb } from "@/db/client";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { startPractice, submitAnswer, tutorExample, type AnswerResult } from "@/practice/session";
+import { startMastery, startMemory, startPuzzles, startQuick } from "@/practice/activities";
 
 export async function startPracticeAction(topicId: string) {
   const { learner } = await requireChild();
@@ -15,6 +16,41 @@ export async function startPracticeAction(topicId: string) {
   if (!id) notFound();
   redirect(`/kids/practice/${id}`);
 }
+
+// Stage 34 activities. Each start function checks what this child may see and whether the
+// activity is offered; when it is not, the child goes back to where they came from.
+const Code = z.string().max(16);
+const Id = z.string().max(64);
+
+export async function startQuickAction(subjectCode: string) {
+  const { learner } = await requireChild();
+  const code = Code.parse(subjectCode);
+  const id = await startQuick(getDb(), learner, code, opts());
+  redirect(id ? `/kids/practice/${id}` : "/kids/quick");
+}
+
+export async function startMemoryAction(subjectCode: string) {
+  const { learner } = await requireChild();
+  const code = Code.parse(subjectCode);
+  const id = await startMemory(getDb(), learner, { subjectCode: code }, opts());
+  redirect(id ? `/kids/practice/${id}` : `/kids/subjects/${encodeURIComponent(code)}`);
+}
+
+export async function startMasteryAction(topicId: string) {
+  const { learner } = await requireChild();
+  const topic = Id.parse(topicId);
+  const id = await startMastery(getDb(), learner, topic, opts());
+  redirect(id ? `/kids/practice/${id}` : `/kids/topics/${encodeURIComponent(topic)}`);
+}
+
+export async function startPuzzlesAction(topicId: string) {
+  const { learner } = await requireChild();
+  const topic = Id.parse(topicId);
+  const id = await startPuzzles(getDb(), learner, topic, opts());
+  redirect(id ? `/kids/practice/${id}` : `/kids/topics/${encodeURIComponent(topic)}`);
+}
+
+const opts = () => ({ allowDraftContent: getConfig().allowDraftContent });
 
 const AnswerInput = z.object({
   sessionId: z.string().max(64),

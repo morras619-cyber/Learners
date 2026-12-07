@@ -26,6 +26,7 @@ import {
   Check,
   Chevron,
   ClipboardIcon,
+  FlagIcon,
   Logo,
   PinIcon,
   ShirtIcon,
@@ -252,6 +253,19 @@ async function ChildHome() {
           </ul>
         )}
       </section>
+
+      <Link href="/kids/quick" className={cardClass()}>
+        <IconTile tone="coral">
+          <FlagIcon className="h-9 w-9" />
+        </IconTile>
+        <span className="flex-1">
+          {m.activity.quick}
+          <span className="block text-base font-semibold text-zinc-600">
+            {m.activity.quickAbout}
+          </span>
+        </span>
+        <Chevron className="h-6 w-6 text-zinc-400" />
+      </Link>
 
       <Link href="/kids/calendar" className={cardClass("yellow")}>
         <IconTile tone="yellow">

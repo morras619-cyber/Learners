@@ -227,6 +227,36 @@ export const en = {
       home: "Back home",
     },
   },
+  /** Activity types (Stage 34): never a clock, never a lock. */
+  activity: {
+    quick: "Quick challenge",
+    memory: "Memory challenge",
+    mastery: "Mastery challenge",
+    puzzle: "Puzzles",
+    quickAbout: "5 questions from topics you have practised",
+    memoryAbout: "Bring back what you learned a while ago",
+    masteryAbout: "Show what you know about this whole topic. No hints!",
+    puzzleAbout: "3 maths puzzles to work out",
+    quickPick: "Pick a subject for your quick challenge",
+    quickNone:
+      "A quick challenge mixes topics you have practised. Practise two topics in a subject first.",
+    memoryDone: (n: number) =>
+      n === 0
+        ? "You kept going! Practise again and it will come back."
+        : n === 1
+          ? "You remembered 1 thing from earlier!"
+          : `You remembered ${n} things from earlier!`,
+    masteryPassed: "Mastery challenge done!",
+    masteryNotYet: "Not yet. Practise a bit more and try again tomorrow.",
+    masteryTomorrow: "You did the mastery challenge today. Try again tomorrow!",
+    starLabel: "Mastery challenge done",
+    puzzlesDone: "Puzzles done!",
+    anotherQuick: "Another quick challenge",
+    morePuzzles: "More puzzles",
+    backToSubject: "Back to the subject",
+    noHints: "No hints in this challenge. Try your best!",
+    moreWays: "More ways to practise",
+  },
   names: {
     lion: "Lion",
     giraffe: "Giraffe",

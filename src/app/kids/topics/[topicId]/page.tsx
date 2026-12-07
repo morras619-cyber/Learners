@@ -26,13 +26,18 @@ import {
 } from "@/components/kids/ui";
 import { PinIcon, SubjectIcon } from "@/components/kids/icons";
 import { displayTitle } from "@/components/kids/title";
+import { ActivityCard } from "@/components/kids/ActivityCard";
+import { topicOffers } from "@/practice/activities";
+import { startMasteryAction, startPuzzlesAction } from "../../practice/actions";
 
 export const metadata: Metadata = { title: "Topic - Learners" };
 
 async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
   const { learner } = await requireChild();
   const { topicId } = await params;
-  const t = messagesFor(learner.language).kids;
+  const m = messagesFor(learner.language);
+  const t = m.kids;
+  const a = m.activity;
   const { allowDraftContent } = getConfig();
   // Only topics for the child's own grade, in the active curriculum, with a visible status.
   const topic = await topicForLearner(getDb(), topicId, learnerOptions(learner, allowDraftContent));
@@ -40,6 +45,7 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
   const canPractise = await hasPracticeQuestions(getDb(), learner, topic.id, allowDraftContent);
   const hasCheckup = !!(await topicContent(getDb(), learner, topic.id, allowDraftContent));
   const inClass = (await classTopicIds(getDb(), learner.id)).get(topic.subject.code) === topic.id;
+  const offers = await topicOffers(getDb(), learner, topic.id, { allowDraftContent });
   return (
     <div lang={htmlLang(learner.language)} className="contents">
       {topic.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
@@ -52,6 +58,17 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
       <h1 className="text-brand-teal w-full text-left text-4xl leading-tight font-black">
         {displayTitle(topic.title)}
       </h1>
+      {offers.star && (
+        <p
+          data-testid="mastery-star"
+          className="flex w-full items-center gap-2 text-left text-xl font-extrabold text-[#8a4b00]"
+        >
+          <span aria-hidden className="text-3xl text-[#ffc83d]">
+            ★
+          </span>
+          {a.starLabel}
+        </p>
+      )}
       {canPractise ? (
         <form action={startPracticeAction.bind(null, topic.id)} className="w-full">
           <button type="submit" className={`${BTN_PRIMARY} min-h-20`}>
@@ -60,6 +77,30 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
         </form>
       ) : (
         !hasCheckup && <HelperBubble>{t.noQuestions}</HelperBubble>
+      )}
+      {(offers.mastery || offers.puzzle || offers.masteryTriedToday) && (
+        <section className="flex w-full flex-col gap-3">
+          <h2 className="text-left text-xl font-extrabold text-[#1b2540]">{a.moreWays}</h2>
+          {offers.mastery && (
+            <ActivityCard
+              kind="mastery"
+              title={a.mastery}
+              about={a.masteryAbout}
+              action={startMasteryAction.bind(null, topic.id)}
+            />
+          )}
+          {offers.masteryTriedToday && !offers.star && (
+            <HelperBubble>{a.masteryTomorrow}</HelperBubble>
+          )}
+          {offers.puzzle && (
+            <ActivityCard
+              kind="puzzle"
+              title={a.puzzle}
+              about={a.puzzleAbout}
+              action={startPuzzlesAction.bind(null, topic.id)}
+            />
+          )}
+        </section>
       )}
       {hasCheckup && <CheckupPanel learner={learner} topicId={topic.id} />}
       {inClass ? (

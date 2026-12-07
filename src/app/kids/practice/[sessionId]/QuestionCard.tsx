@@ -41,6 +41,8 @@ type Props = {
   language: string;
   /** Open the tutor's example straight away (first question on a new topic). */
   startWithTutor?: boolean;
+  /** Memory and mastery challenges (Stage 34): no Hint or "Show me how" before answering. */
+  noHints?: boolean;
   grade: number;
 };
 
@@ -200,7 +202,11 @@ export function QuestionCard(props: Props) {
 
       {visual && <Visual visual={visual} language={props.language} />}
 
-      {!feedback && props.tap && (
+      {!feedback && props.noHints && (
+        <p className="text-lg font-semibold text-zinc-600">{m.activity.noHints}</p>
+      )}
+
+      {!feedback && props.tap && !props.noHints && (
         <div className="flex w-full flex-col items-center gap-2">
           <button
             type="button"
@@ -225,7 +231,7 @@ export function QuestionCard(props: Props) {
         <TapAnswer tap={props.tap} pending={pending} onSend={send} t={t} />
       )}
 
-      {!feedback && !props.tap && (
+      {!feedback && !props.tap && !props.noHints && (
         <button
           type="button"
           onClick={showExample}

@@ -172,7 +172,10 @@ async function Mission({ searchParams }: { searchParams: Promise<{ after?: strin
               {view.steps.map((s) => (
                 <li key={s.index} className="flex items-center gap-2 text-lg font-semibold">
                   <Check className="text-brand-teal h-6 w-6 shrink-0" />
-                  {t.stepName(t.kinds[s.kind], displayTitle(s.topic.title))}
+                  {t.stepName(
+                    s.activity === "memory" ? m.activity.memory : t.kinds[s.kind],
+                    displayTitle(s.topic.title),
+                  )}
                 </li>
               ))}
             </ul>

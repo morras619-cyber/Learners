@@ -12,7 +12,11 @@ import { practiceView, totalXp } from "@/practice/session";
 import { roundInMission } from "@/missions/mission";
 import { XP_DAILY_CAP } from "@/practice/xp";
 import { KidsPage } from "../../KidsPage";
-import { startPracticeAction } from "../actions";
+import {
+  startPracticeAction,
+  startPuzzlesAction,
+  startQuickAction,
+} from "../actions";
 import { QuestionCard } from "./QuestionCard";
 import {
   ActivityHeader,
@@ -46,16 +50,49 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   const topic = await topicForLearner(getDb(), view.topic.id, opts);
   // A finished round that did a step of today's adventure leads back to it.
   const inMission = !view.current && (await roundInMission(getDb(), learner.id, view.sessionId));
+  const a = m.activity;
+  const activity = view.activity;
+  // Quick and memory challenges can mix topics: they belong to the subject.
+  const mixed = activity === "quick" || activity === "memory";
+  const subjectHref = `/kids/subjects/${view.topic.subject.code}`;
+  const passed =
+    activity === "mastery" && view.passMark !== null && view.correctCount >= view.passMark;
+  const finishTitle =
+    activity === "mastery"
+      ? passed
+        ? a.masteryPassed
+        : a.masteryNotYet
+      : activity === "memory"
+        ? a.memoryDone(view.correctCount)
+        : activity === "puzzle"
+          ? a.puzzlesDone
+          : t.greatWork;
+  const again =
+    activity === "quick"
+      ? { action: startQuickAction.bind(null, view.topic.subject.code), label: a.anotherQuick }
+      : activity === "puzzle"
+        ? { action: startPuzzlesAction.bind(null, view.topic.id), label: a.morePuzzles }
+        : activity === "memory"
+          ? null
+          : { action: startPracticeAction.bind(null, view.topic.id), label: t.practiseAgain };
 
   return (
     <div lang={htmlLang(learner.language)} className="contents">
       <ActivityHeader
         subject={topic?.subject.name}
         subjectCode={view.topic.subject.code}
-        closeHref={`/kids/topics/${view.topic.id}`}
+        closeHref={mixed ? subjectHref : `/kids/topics/${view.topic.id}`}
         closeLabel={t.close}
       />
       {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
+      {activity !== "round" && (
+        <p
+          data-testid="activity"
+          className="rounded-full bg-[#efedfd] px-4 py-1 text-lg font-extrabold text-[#2d2670] ring-1 ring-[#8b80e8]/40"
+        >
+          {a[activity]}
+        </p>
+      )}
       {view.current ? (
         <QuestionCard
           key={view.index}
@@ -71,11 +108,12 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           buddy={buddy}
           language={learner.language}
           startWithTutor={view.startWithTutor}
+          noHints={view.noHints}
           grade={learner.gradeNumber}
         />
       ) : (
         <FinishCard
-          title={t.greatWork}
+          title={finishTitle}
           heading={t.youGot(view.correctCount, view.total)}
           lines={view.xpEarned > 0 ? [] : [t.dailyCapReached(XP_DAILY_CAP)]}
           earnedLabel={t.youEarned}
@@ -88,13 +126,26 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
               {m.mission.backToAdventure}
             </Link>
           )}
-          <form action={startPracticeAction.bind(null, view.topic.id)} className="w-full">
-            <button type="submit" className={inMission ? BTN_QUIET : BTN_PRIMARY}>
-              {t.practiseAgain}
-            </button>
-          </form>
-          <Link href={`/kids/subjects/${view.topic.subject.code}`} className={BTN_QUIET}>
-            {t.chooseAnotherTopic}
+          {passed && (
+            <p
+              data-testid="mastery-star"
+              className="flex items-center gap-2 text-2xl font-extrabold text-[#8a4b00]"
+            >
+              <span aria-hidden className="text-4xl text-[#ffc83d]">
+                ★
+              </span>
+              {a.starLabel}
+            </p>
+          )}
+          {again && (
+            <form action={again.action} className="w-full">
+              <button type="submit" className={inMission ? BTN_QUIET : BTN_PRIMARY}>
+                {again.label}
+              </button>
+            </form>
+          )}
+          <Link href={subjectHref} className={again ? BTN_QUIET : BTN_PRIMARY}>
+            {mixed ? a.backToSubject : t.chooseAnotherTopic}
           </Link>
           <SoundToggle language={learner.language} />
         </FinishCard>

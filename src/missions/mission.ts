@@ -527,6 +527,16 @@ async function missionView(db: Db, learnerId: string, row: Row) {
       _count: { select: { attempts: true } },
     },
   });
+  // Which activity ticked each step (Stage 34: a Remember step may be a memory challenge).
+  const doneBy = steps.map((s) => s.doneBy).filter((x): x is string => !!x && x !== "book");
+  const ticked = new Map(
+    (
+      await db.practiceSession.findMany({
+        where: { id: { in: doneBy }, learnerProfileId: learnerId },
+        select: { id: true, activity: true },
+      })
+    ).map((x) => [x.id, x.activity]),
+  );
   // Any step on a topic no teacher has approved yet: the screen shows the prototype banner.
   const draftTopics = await db.topic.count({
     where: { id: { in: steps.map((s) => s.topic.id) }, status: { not: "approved" } },
@@ -554,6 +564,8 @@ async function missionView(db: Db, learnerId: string, row: Row) {
         minutes: s.minutes,
         reason: s.reason,
         done: s.doneBy !== null,
+        /** The activity that did the step ("round" unless a challenge did it). */
+        activity: (s.doneBy && ticked.get(s.doneBy)) || "round",
         canSwap: !s.doneBy && s.kind !== "get_ready" && s.swaps < MAX_SWAPS,
         /** "Carry on (3 of 5)": answers given in the unfinished round of this step. */
         progress: !s.doneBy && started ? { answered: started._count.attempts } : null,

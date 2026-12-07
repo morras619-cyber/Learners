@@ -8,6 +8,7 @@
  * "Strong", never a percentage. A topic is only suggested for practice when the cautious
  * mastery rule (src/practice/mastery.ts) has flagged it: several answers over 2+ sessions.
  */
+import { masteryStars } from "@/practice/activities";
 import type { Db } from "@/db/client";
 import { getChild } from "@/lib/learners";
 import { LEVEL_LABELS, type MasteryResult } from "@/practice/mastery";
@@ -148,6 +149,7 @@ export async function childProgress(db: Db, parentId: string, childId: string) {
       select: {
         id: true,
         kind: true,
+        activity: true,
         startedAt: true,
         completedAt: true,
         questionCount: true,
@@ -191,9 +193,11 @@ export async function childProgress(db: Db, parentId: string, childId: string) {
     entry.levels.push(m.level);
     entry.row.objectivesPractised++;
   }
+  // Topics where the child passed a mastery challenge (Stage 34; worked out, not stored).
+  const stars = await masteryStars(db, child.id, [...byTopic.keys()]);
   const topics = [...byTopic.values()].map(({ row, levels }) => {
     const level = topicLevel(levels);
-    return { ...row, level, label: LEVEL_LABELS[level] };
+    return { ...row, level, label: LEVEL_LABELS[level], masteryStar: stars.has(row.id) };
   });
   topics.sort(
     (a, b) => a.subject.localeCompare(b.subject) || a.term - b.term || a.sortOrder - b.sortOrder,
@@ -226,6 +230,7 @@ export async function childProgress(db: Db, parentId: string, childId: string) {
     id: s.id,
     at: s.startedAt,
     kind: s.kind,
+    activity: s.activity,
     topicTitle: s.topic.title,
     subject: s.topic.subject.name,
     finished: s.completedAt !== null,
