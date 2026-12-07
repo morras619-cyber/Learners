@@ -1,6 +1,6 @@
 # Stage 38: Life Skills Grades 4-6, and Grade 7 Life Orientation, EMS and Creative Arts (plan)
 
-Status: **built** (plan approved by the founder on 7 December 2026 with proposals 1, 2 and 4). See section 9, "As built".
+Status: **built and approved** (plan approved 7 December 2026 with proposals 1, 2 and 4; finished stage approved the same day). See section 9, "As built".
 
 ## 1. Founder decision (7 December 2026)
 
