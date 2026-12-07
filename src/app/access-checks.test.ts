@@ -31,11 +31,19 @@ const ACTION_EXCEPTIONS: Record<string, string> = {
   logoutAction: "only ends the caller's own session",
   pinLoginAction: "children log in here; childLogin checks the family-device cookie and PIN",
   switchChildAction: "only ends the caller's own child session",
+  linkPhoneAction:
+    "Stage 41: a child's phone links itself before anyone is signed in; redeemLinkCode checks the one-time code (rate-limited) and the parent's children",
 };
 
 const PAGE_EXCEPTIONS: Record<string, string> = {
   "kids/page.tsx": "'Who is learning?' screen: shows children only for a set-up family device",
   "kids/[childId]/page.tsx": "PIN screen: childForDevice checks the family-device cookie",
+};
+
+/** Public pages with no data at all: they must not even open the database. */
+const PUBLIC_PAGES: Record<string, string> = {
+  "kids/link/page.tsx": "Stage 41: the 'I have a code' form; only fills in the box",
+  "kids/app.webmanifest/route.ts": "Stage 41: the public 'Learners Kids' app description",
 };
 
 const all = files(APP);
@@ -65,6 +73,10 @@ describe("every private page and data route checks who is signed in", () => {
   for (const f of privatePages) {
     it(rel(f), () => {
       const src = readFileSync(f, "utf8");
+      if (PUBLIC_PAGES[rel(f)]) {
+        expect(src).not.toMatch(/getDb\(|@\/db\//);
+        return;
+      }
       if (PAGE_EXCEPTIONS[rel(f)]) {
         expect(src).toMatch(/getDeviceToken\(/);
         return;
