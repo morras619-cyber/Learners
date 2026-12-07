@@ -1,6 +1,6 @@
 # Stage 25 onwards: questions for every subject and grade
 
-**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24; 29b: section 25; 29c: section 26; 29d: section 27; Stage 29 is complete); the Afrikaans languages are Stage 30 (30a: section 28; 30b: section 29), continued as Stage 33 (33a: section 30; 33b: section 31).**
+**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24; 29b: section 25; 29c: section 26; 29d: section 27; Stage 29 is complete); the Afrikaans languages are Stage 30 (30a: section 28; 30b: section 29), continued as Stage 33 (33a: section 30; 33b: section 31; 33c: section 32).**
 
 ## 1. What the founder decided (5 December 2026)
 
@@ -1257,3 +1257,49 @@ questions. All questions are tapped.
    (@StadMunisipaliteit) and the school are invented.
 8. **Visual texts** (cartoon, map, graph) are described in words until the app has artwork
    (Stage 36).
+
+## 32. 33c as built: Afrikaans Eerste Addisionele Taal Grade 4, Terms 1-4
+
+The first Afrikaans First Additional Language file (`data/questions/afrfal/grade4.json`, a new
+folder; question files are found by folder, so no code changed). Built like the Home Language
+files, in Afrikaans only, but for learners who are learning Afrikaans as an additional
+language: shorter passages, short sentences, everyday words, and hints and explanations in
+simple Afrikaans. As for English FAL (Stage 28e-28h), the questions follow the FAL ATP's own
+lists, which are simpler than Home Language's.
+
+**What was written.** 122 questions on 33 objectives, and 16 short passages written in
+Afrikaans for the app: a table of the class's pets, a novella extract (a mouse in a school
+bag), a short story (a ball over a neighbour's wall), a peanut-butter sandwich recipe, a sports
+day notice, a rain song, a weather table, a dialogue at the tuck shop, how to wash your hands,
+a "why" story (why the hare has a split lip), research notes on poems, a poem about a
+grandmother, an advertisement for biscuits, a short story (a lost tooth), a short play (a
+"magic" hat) and a newspaper report (a school plants 50 trees).
+
+| Strand                       | Objectives | Questions | Classroom only |
+| ---------------------------- | ---------- | --------- | -------------- |
+| Luister en praat             | 18         | 0         | 18             |
+| Lees en kyk                  | 18         | 59        | 2              |
+| Skryf en aanbied             | 18         | 0         | 18             |
+| Taalstrukture en -konvensies | 18         | 63        | 1              |
+
+Classroom only: listening and speaking, writing whole texts, the Term 3 creative writing
+project (T3-02-03), and the two Term 4 "Hersiening / Formele assessering van die mondelinge
+aanbieding" lines (T4-02-04, T4-04-04). T4-04-03 ("Geïntegreerde taalleer (hersiening)") has
+general revision questions. One question is typed (spell: "onderwyser").
+
+**For a teacher of Afrikaans FAL or the founder to check:**
+
+1. **Written by Claude in Afrikaans** for second-language learners: a teacher of Afrikaans
+   Eerste Addisionele Taal should check that the words and sentences suit Grade 4 FAL, not only
+   that they are correct.
+2. **Vokaalgroep 1, 2 en 3** are named in the ATP but not explained, as in 30a. The questions
+   ask about a diphthong (ei, ui, ou) and lettergrepe only.
+3. **The hare story** retells a traditional Khoekhoe story (the Moon sends the Hare with a
+   message about death and life; the Hare gets it wrong). It is retold in our own words and
+   simplified; a teacher should say whether it is suitable and told respectfully, or whether a
+   newly written story is better.
+4. **Homofone.** ys / eis and fee / vee rely on standard pronunciation (y = ei; v = f).
+5. **"Bywoorde" match** (môre: Wanneer?, buite: Waar?, vinnig: Hoe?) uses question words
+   instead of the terms tyd / plek / wyse, to suit FAL learners.
+6. **ATP wording:** several Grade 4 FAL lines end with a stray "-KONVENSIES" and T2-04-02 has
+   "byvoeglike werkwoorde"; these look like copying slips and do not change the questions.
