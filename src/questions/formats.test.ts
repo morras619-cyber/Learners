@@ -464,7 +464,7 @@ describe("Life Skills and Life Orientation never ask about the child's own life 
   const files = questionFiles().filter((p) => /\/(ls|lo)\/grade[1-7]\.json$/.test(p));
 
   it("finds the Grade 1-6 Life Skills and Grade 7 LO files (Stage 39: Grades 1-3)", () =>
-    expect(files).toHaveLength(6));
+    expect(files).toHaveLength(7));
 
   it.each(files)("%s", (path) => {
     const f = readQuestionFile(path);
