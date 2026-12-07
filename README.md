@@ -717,6 +717,6 @@ that is already in the database.
     Afrikaans names for 174 picture-words, then 447 questions in English and Afrikaans on 149 of
     596 CAPS objectives (Grade 1: 168, Grade 2: 144, Grade 3: 135); 12 sensitive objectives wait
     for the founder (open questions 77 and 79); browser test with a Grade 2 child in Afrikaans,
-    screenshots (`docs/screenshots/stage39-*.png`) - **done, waiting for approval**.
+    screenshots (`docs/screenshots/stage39-*.png`) - **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
