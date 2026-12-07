@@ -10,7 +10,7 @@
  *   cannot read is "unmarkable" and never counts, right or wrong.
  */
 import { z } from "zod";
-import { isPictureWord } from "./pictures";
+import { isPictureWord, pictureName } from "./pictures";
 
 export const FORMATS = [
   "choose_one",
@@ -221,7 +221,14 @@ export function tilesFor(tiles: Record<string, string>, word: string): string[] 
 const wordCount = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
 
 /** Everything wrong with one question (empty when it is fine). */
-export function questionProblems(q: QuestionDef): string[] {
+/**
+ * `languages`: the language blocks children see (a language subject: its own; every other
+ * subject: both). Picture options are checked against the picture's name in each of them.
+ */
+export function questionProblems(
+  q: QuestionDef,
+  languages: readonly ("en" | "af")[] = ["en"],
+): string[] {
   const p: string[] = [];
   const { en, af, format } = q;
   const range = OPTION_COUNT[format];
@@ -327,7 +334,23 @@ export function questionProblems(q: QuestionDef): string[] {
   for (const [k, w] of Object.entries(q.pictures ?? {})) {
     if (!keys.includes(k)) p.push(`picture on "${k}", which is not an option`);
     else if (!isPictureWord(w)) p.push(`picture "${w}" is not on the picture list`);
-    else if (en.options?.[k] !== w) p.push(`option "${k}" must be the picture's word "${w}"`);
+    else {
+      for (const lang of languages) {
+        const name = pictureName(w, lang);
+        if (name === null)
+          p.push(`picture "${w}" has no Afrikaans name (src/questions/pictures.ts)`);
+        else if (q[lang].options?.[k] !== name) {
+          p.push(
+            `option "${k}" must be the picture's word "${name}"${lang === "af" ? " (af)" : ""}`,
+          );
+        }
+      }
+    }
+  }
+  if (q.picture !== undefined && isPictureWord(q.picture) && languages.includes("af")) {
+    if (pictureName(q.picture, "af") === null) {
+      p.push(`picture "${q.picture}" has no Afrikaans name (src/questions/pictures.ts)`);
+    }
   }
   if (q.pictures && format === "build_word") p.push("make the word has letter tiles, not pictures");
   if (q.showWords !== undefined && !q.pictures && q.picture === undefined) {
@@ -348,8 +371,8 @@ export function questionProblems(q: QuestionDef): string[] {
 }
 
 /**
- * Grades 1-3 language subjects (Stage 35): the most choices in a one-tap question and the
- * longest story, in words.
+ * Grades 1-3 (Stage 35; every subject from Stage 39): the most choices in a one-tap question and
+ * the longest story, in words.
  */
 const YOUNG: Record<number, { choices: number; storyWords: number }> = {
   1: { choices: 3, storyWords: 30 },
@@ -377,7 +400,8 @@ export function fileProblems(file: QuestionFile): string[] {
   }
   const used = new Set(file.questions.flatMap((q) => (q.passage ? [q.passage] : [])));
   // Grades 1-3 language subjects (Stage 35): for children who are only starting to read.
-  const young = own ? YOUNG[file.grade] : undefined;
+  const young = YOUNG[file.grade];
+  const shownLanguages = own ? [own] : (["en", "af"] as const);
   for (const [id, passage] of Object.entries(file.passages)) {
     if (!ownOnly(passage)) p.push(`passage ${id}: a language subject has its own language only`);
     if (!used.has(id)) p.push(`passage ${id} is not used by any question`);
@@ -401,15 +425,18 @@ export function fileProblems(file: QuestionFile): string[] {
       if (prompts.has(key)) p.push(`${q.id}: the same question twice (${lang})`);
       prompts.add(key);
     }
-    for (const problem of questionProblems(q)) p.push(`${q.id}: ${problem}`);
+    for (const problem of questionProblems(q, shownLanguages)) p.push(`${q.id}: ${problem}`);
     if (young) {
-      const b = q[own!];
       // A word-bank sentence is the content itself; every other prompt is a short instruction.
       const max = q.format === "word_bank" ? 12 : 6;
-      if (wordCount(b.prompt) > max) {
-        p.push(`${q.id}: Grade ${file.grade} prompts have at most ${max} words`);
+      for (const lang of shownLanguages) {
+        if (wordCount(q[lang].prompt) > max) {
+          p.push(
+            `${q.id}: Grade ${file.grade} prompts have at most ${max} words${own ? "" : ` (${lang})`}`,
+          );
+        }
       }
-      const options = Object.keys(b.options ?? {}).length;
+      const options = Object.keys(q.en.options ?? {}).length;
       if (ONE_TAP.includes(q.format) && options > young.choices) {
         p.push(`${q.id}: Grade ${file.grade} questions have at most ${young.choices} choices`);
       }

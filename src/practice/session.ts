@@ -11,7 +11,7 @@
  * - Every answer is stored, mastery is updated, and XP is given when the session is finished.
  * - Every function checks that the session belongs to the signed-in child.
  */
-import { isPictureWord, PICTURES } from "@/questions/pictures";
+import { isPictureWord, pictureName, PICTURES } from "@/questions/pictures";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { topicFilter } from "@/curriculum/browse";
@@ -353,7 +353,17 @@ export function tapVariant(key: string, content: unknown, language: Language, rn
       ...(q.format === "match" && { targets: shuffle(rng, entries(block.targets)) }),
       hint: block.hint,
       ...(q.wordLanguage && { wordLanguage: q.wordLanguage }),
-      ...(picture && { picture: { emoji: PICTURES[picture], word: picture } }),
+      ...(picture && {
+        picture: {
+          emoji: PICTURES[picture],
+          // Its name in the question's language (the checks make sure it has one).
+          word:
+            pictureName(
+              picture,
+              (content as StoredContent).ownLanguage ?? (language === "af" ? "af" : "en"),
+            ) ?? picture,
+        },
+      }),
       ...(q.showWords === false && { showWords: false }),
       language: (content as StoredContent).ownLanguage ?? (language === "af" ? "af" : "en"),
     },

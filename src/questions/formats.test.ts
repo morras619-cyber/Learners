@@ -26,7 +26,7 @@ import {
   QuestionImportError,
   storedContent,
 } from "./import";
-import { PICTURES } from "./pictures";
+import { PICTURES, PICTURES_AF, pictureName } from "./pictures";
 import { clipId, clipUrl, readWithChildNote } from "./read-aloud";
 import { questionSheet, sheetPath } from "./review-sheet";
 
@@ -616,7 +616,8 @@ describe("Grades 1-3: pictures and make the word (Stage 35)", () => {
 
   it("every picture is one short emoji with a lower-case word", () => {
     for (const [word, emoji] of Object.entries(PICTURES)) {
-      expect(word).toMatch(/^[a-z][a-z-]*$/);
+      // One word, or two ("ice cream", Stage 39).
+      expect(word).toMatch(/^[a-z][a-z-]*( [a-z]+)?$/);
       expect([...new Intl.Segmenter().segment(emoji)]).toHaveLength(1);
     }
   });
@@ -624,6 +625,39 @@ describe("Grades 1-3: pictures and make the word (Stage 35)", () => {
   it("no picture is used for two words (Stage 36)", () => {
     const emoji = Object.values(PICTURES);
     expect(new Set(emoji).size).toBe(emoji.length);
+  });
+
+  it("Afrikaans names (Stage 39): lower case, each used once, only for pictures on the list", () => {
+    const names = Object.values(PICTURES_AF);
+    expect(new Set(names).size).toBe(names.length);
+    for (const [word, name] of Object.entries(PICTURES_AF)) {
+      expect(Object.hasOwn(PICTURES, word)).toBe(true);
+      expect(name).toMatch(/^\p{Ll}+( \p{Ll}+)?$/u);
+    }
+    // Most pictures have one; those that do not are left out on purpose (pictures.ts).
+    expect(names.length).toBeGreaterThan(Object.keys(PICTURES).length * 0.9);
+    expect(pictureName("cow", "af")).toBe("koei");
+    expect(pictureName("box", "af")).toBeNull();
+  });
+
+  it("an Afrikaans picture option must use the picture's Afrikaans name (Stage 39)", () => {
+    const af = {
+      ...pictureQ,
+      af: { ...pictureQ.af, options: { a: "bal", b: "son", c: "kat" } },
+    };
+    expect(questionProblems(af, ["en", "af"])).toEqual([]);
+    const wrong = { ...af, af: { ...af.af, options: { a: "ball", b: "son", c: "kat" } } };
+    expect(questionProblems(wrong, ["en", "af"])).toContain(
+      'option "a" must be the picture\'s word "bal" (af)',
+    );
+    const noName = {
+      ...af,
+      pictures: { ...af.pictures, a: "box" },
+      en: { ...af.en, options: { ...af.en.options, a: "box" } },
+    };
+    expect(questionProblems(noName, ["en", "af"]).join("; ")).toMatch(
+      /"box" has no Afrikaans name/,
+    );
   });
 });
 

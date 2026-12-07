@@ -5,10 +5,11 @@
  * without opening the app. Written by `npm run review:questions`; a test checks it is current.
  */
 import { answerInWords, GAP, type QuestionDef, type QuestionFile } from "./formats";
-import { isPictureWord, PICTURES } from "./pictures";
+import { isPictureWord, pictureName, PICTURES } from "./pictures";
 
-/** A picture-word as the reviewer sees it: the emoji and the word. */
-const pic = (w: string) => (isPictureWord(w) ? `${PICTURES[w]} ${w}` : w);
+/** A picture-word as the reviewer sees it: the emoji and its name in that language. */
+const pic = (w: string, lang: "en" | "af" = "en") =>
+  isPictureWord(w) ? `${PICTURES[w]} ${pictureName(w, lang) ?? w}` : w;
 
 const FORMAT_NAMES: Record<QuestionDef["format"], string> = {
   choose_one: "Choose one",
@@ -86,7 +87,7 @@ export function questionSheet(file: QuestionFile, source: string): string {
         );
       if (q.passage) row("Passage", q.passage, q.passage);
       row("Question", q.en.prompt, q.af.prompt);
-      if (q.picture) row("Picture", pic(q.picture), pic(q.picture));
+      if (q.picture) row("Picture", pic(q.picture), pic(q.picture, one ?? "af"));
       for (const key of Object.keys(q.en.options ?? {})) {
         const mark =
           q.format === "order"
@@ -96,7 +97,8 @@ export function questionSheet(file: QuestionFile, source: string): string {
               : [q.answer].flat().includes(key)
                 ? " ✔"
                 : "";
-        const shown = (text: string) => (q.pictures?.[key] ? pic(text) : text);
+        const w = q.pictures?.[key];
+        const shown = (text: string) => (w && isPictureWord(w) ? `${PICTURES[w]} ${text}` : text);
         const label = q.format === "build_word" ? `Tile ${key}` : `Option ${key}${mark}`;
         row(label, shown(q.en.options![key]), shown(q.af.options![key]));
       }
