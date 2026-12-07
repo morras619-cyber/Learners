@@ -92,6 +92,11 @@ saying which subjects are teacher-checked so far (a small addition, with the bui
 
 ## 5. How a review works
 
+- **Word documents to send to reviewers:** `docs/review/word/`, one per subject (all grades),
+  with every question, its objective's wording and page, and a tick box (OK / Change / Discuss)
+  per question. Made by `npm run review:word` (needs pandoc); run it again after questions
+  change.
+
 - Each reviewer gets the review sheet for their subject and grade (`docs/review/questions/`, one
   page per grade, every question with its answer, hint, explanation and mix-ups in both
   languages) and marks each item **OK**, **change (what)** or **discuss**.
