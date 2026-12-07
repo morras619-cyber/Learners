@@ -1,0 +1,4416 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "LS",
+  "grade": 2,
+  "note": "Stage 39c draft: Life Skills Grade 2 from the CAPS (2011), Beginning Knowledge and Personal and Social Wellbeing, written for this app, not teacher-reviewed. Pictures from the phone's own emoji, instructions of at most six words, at most four choices. Questions never ask about the child's own details, school, family or body; they use general facts or made-up children. Bullying and smoking, alcohol and drugs are classroom only, waiting for the founder's decision on sensitive topics (open question 77). The map of the child's own province, the anthem, Creative Arts and Physical Education are classroom only.",
+  "questions": [
+    {
+      "id": "LS-G2-T1-01-01-Q1",
+      "objective": "LS-G2-T1-01-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each food to its job.",
+        "options": {
+          "a": "Milk",
+          "b": "Bread",
+          "c": "Fruit"
+        },
+        "targets": {
+          "p": "Helps us grow",
+          "q": "Gives energy",
+          "r": "Keeps us healthy"
+        },
+        "hint": "Growth, energy and health.",
+        "why": "Milk helps us grow, bread gives energy and fruit keeps us healthy."
+      },
+      "af": {
+        "prompt": "Pas elke kos by sy werk.",
+        "options": {
+          "a": "Melk",
+          "b": "Brood",
+          "c": "Vrugte"
+        },
+        "targets": {
+          "p": "Help ons groei",
+          "q": "Gee energie",
+          "r": "Hou ons gesond"
+        },
+        "hint": "Groei, energie en gesondheid.",
+        "why": "Melk help ons groei, brood gee energie en vrugte hou ons gesond."
+      },
+      "answer": {
+        "a": "p",
+        "b": "q",
+        "c": "r"
+      }
+    },
+    {
+      "id": "LS-G2-T1-01-01-Q2",
+      "objective": "LS-G2-T1-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which food gives us energy?",
+        "options": {
+          "a": "bread",
+          "b": "sweets",
+          "c": "chocolate",
+          "d": "ice cream"
+        },
+        "hint": "It is healthy and filling.",
+        "why": "Bread gives us energy. Sweets are a treat."
+      },
+      "af": {
+        "prompt": "Watter kos gee ons energie?",
+        "options": {
+          "a": "brood",
+          "b": "lekkers",
+          "c": "sjokolade",
+          "d": "roomys"
+        },
+        "hint": "Dit is gesond en maak versadig.",
+        "why": "Brood gee ons energie. Lekkers is iets vir soms."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bread",
+        "b": "sweets",
+        "c": "chocolate",
+        "d": "ice cream"
+      }
+    },
+    {
+      "id": "LS-G2-T1-01-01-Q3",
+      "objective": "LS-G2-T1-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Fruit helps keep us healthy.",
+        "hint": "Think of an orange.",
+        "why": "Fruit and vegetables help keep our bodies healthy."
+      },
+      "af": {
+        "prompt": "Vrugte help ons gesond bly.",
+        "hint": "Dink aan 'n lemoen.",
+        "why": "Vrugte en groente help om ons liggame gesond te hou."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T1-01-02-Q1",
+      "objective": "LS-G2-T1-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Where does water come from?",
+        "options": {
+          "a": "Rivers",
+          "b": "Rain",
+          "c": "Dams",
+          "d": "Shoes"
+        },
+        "hint": "Three are right.",
+        "why": "Water comes from rivers, rain and dams."
+      },
+      "af": {
+        "prompt": "Waar kom water vandaan?",
+        "options": {
+          "a": "Riviere",
+          "b": "Reën",
+          "c": "Damme",
+          "d": "Skoene"
+        },
+        "hint": "Drie is reg.",
+        "why": "Water kom van riviere, reën en damme."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "LS-G2-T1-01-02-Q2",
+      "objective": "LS-G2-T1-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "All living things need water.",
+        "hint": "Plants, animals and people.",
+        "why": "People, animals and plants all need water to live."
+      },
+      "af": {
+        "prompt": "Alle lewende dinge het water nodig.",
+        "hint": "Plante, diere en mense.",
+        "why": "Mense, diere en plante het almal water nodig om te lewe."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T1-01-02-Q3",
+      "objective": "LS-G2-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why do we drink water?",
+        "options": {
+          "a": "To stay alive and healthy",
+          "b": "To get dirty",
+          "c": "To make us sleepy"
+        },
+        "hint": "Our bodies need it.",
+        "why": "We need water to stay alive and healthy."
+      },
+      "af": {
+        "prompt": "Hoekom drink ons water?",
+        "options": {
+          "a": "Om lewendig en gesond te bly",
+          "b": "Om vuil te word",
+          "c": "Om ons vaak te maak"
+        },
+        "hint": "Ons liggame het dit nodig.",
+        "why": "Ons het water nodig om lewendig en gesond te bly."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T1-01-03-Q1",
+      "objective": "LS-G2-T1-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "We need clean air.",
+        "hint": "What goes into our lungs?",
+        "why": "Clean air keeps our lungs healthy."
+      },
+      "af": {
+        "prompt": "Ons het skoon lug nodig.",
+        "hint": "Wat gaan in ons longe in?",
+        "why": "Skoon lug hou ons longe gesond."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T1-01-03-Q2",
+      "objective": "LS-G2-T1-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What makes air dirty?",
+        "options": {
+          "a": "Smoke from fires",
+          "b": "Trees",
+          "c": "Rain",
+          "d": "Flowers"
+        },
+        "hint": "It is grey and smells.",
+        "why": "Smoke from fires makes the air dirty."
+      },
+      "af": {
+        "prompt": "Wat maak lug vuil?",
+        "options": {
+          "a": "Rook van vure",
+          "b": "Bome",
+          "c": "Reën",
+          "d": "Blomme"
+        },
+        "hint": "Dit is grys en ruik sleg.",
+        "why": "Rook van vure maak die lug vuil."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T1-01-03-Q3",
+      "objective": "LS-G2-T1-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What helps keep air clean?",
+        "options": {
+          "a": "tree",
+          "b": "fire",
+          "c": "car",
+          "d": "truck"
+        },
+        "hint": "It is green and grows.",
+        "why": "Trees and plants help keep the air clean."
+      },
+      "af": {
+        "prompt": "Wat hou die lug skoon?",
+        "options": {
+          "a": "boom",
+          "b": "vuur",
+          "c": "motor",
+          "d": "vragmotor"
+        },
+        "hint": "Dit is groen en groei.",
+        "why": "Bome en plante help om die lug skoon te hou."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "tree",
+        "b": "fire",
+        "c": "car",
+        "d": "truck"
+      }
+    },
+    {
+      "id": "LS-G2-T1-01-04-Q1",
+      "objective": "LS-G2-T1-01-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "How do we stay sun-safe?",
+        "options": {
+          "a": "Wear a hat",
+          "b": "Sit in the shade",
+          "c": "Use sunscreen",
+          "d": "Stay in the hot sun"
+        },
+        "hint": "Three keep us safe.",
+        "why": "A hat, shade and sunscreen protect us from the sun."
+      },
+      "af": {
+        "prompt": "Hoe skuil ons teen die son?",
+        "options": {
+          "a": "Dra 'n hoed",
+          "b": "Sit in die skaduwee",
+          "c": "Gebruik sonroom",
+          "d": "Bly in die warm son"
+        },
+        "hint": "Drie hou ons veilig.",
+        "why": "'n Hoed, skaduwee en sonroom beskerm ons teen die son."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "LS-G2-T1-01-04-Q2",
+      "objective": "LS-G2-T1-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Plants need sunlight.",
+        "hint": "Think of a plant in a dark cupboard.",
+        "why": "Plants need sunlight. People need it too, but not too much."
+      },
+      "af": {
+        "prompt": "Plante het sonlig nodig.",
+        "hint": "Dink aan 'n plant in 'n donker kas.",
+        "why": "Plante het sonlig nodig. Mense ook, maar nie te veel nie."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T1-01-04-Q3",
+      "objective": "LS-G2-T1-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one protects us from sun?",
+        "options": {
+          "a": "hat",
+          "b": "scarf",
+          "c": "gloves",
+          "d": "socks"
+        },
+        "hint": "We wear it on the head.",
+        "why": "A hat shades the head and face from the sun."
+      },
+      "af": {
+        "prompt": "Watter een beskerm ons teen son?",
+        "options": {
+          "a": "hoed",
+          "b": "serp",
+          "c": "handskoene",
+          "d": "sokkies"
+        },
+        "hint": "Ons dra dit op die kop.",
+        "why": "'n Hoed hou die son van die kop en gesig af."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "hat",
+        "b": "scarf",
+        "c": "gloves",
+        "d": "socks"
+      }
+    },
+    {
+      "id": "LS-G2-T1-02-01-Q1",
+      "objective": "LS-G2-T1-02-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "What makes a good friend?",
+        "options": {
+          "a": "Kind",
+          "b": "Honest",
+          "c": "Shares",
+          "d": "Unkind"
+        },
+        "hint": "Three are good things.",
+        "why": "A good friend is kind and honest, and shares."
+      },
+      "af": {
+        "prompt": "Wat maak 'n goeie maat?",
+        "options": {
+          "a": "Vriendelik",
+          "b": "Eerlik",
+          "c": "Deel",
+          "d": "Onvriendelik"
+        },
+        "hint": "Drie is goeie dinge.",
+        "why": "'n Goeie maat is vriendelik en eerlik, en deel."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "LS-G2-T1-02-01-Q2",
+      "objective": "LS-G2-T1-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Lerato is sad. A good friend...",
+        "options": {
+          "a": "asks if she is okay",
+          "b": "laughs at her",
+          "c": "walks away",
+          "d": "takes her lunch"
+        },
+        "hint": "A friend cares.",
+        "why": "A good friend cares and asks if she is okay."
+      },
+      "af": {
+        "prompt": "Lerato is hartseer. 'n Goeie maat...",
+        "options": {
+          "a": "vra of alles reg is",
+          "b": "lag vir haar",
+          "c": "loop weg",
+          "d": "vat haar kos"
+        },
+        "hint": "'n Maat gee om.",
+        "why": "'n Goeie maat gee om en vra of alles reg is."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T1-02-01-Q3",
+      "objective": "LS-G2-T1-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Good friends keep their promises.",
+        "hint": "Can we trust them?",
+        "why": "Good friends can be trusted. They keep their promises."
+      },
+      "af": {
+        "prompt": "Goeie maats hou hul beloftes.",
+        "hint": "Kan ons hulle vertrou?",
+        "why": "Goeie maats kan vertrou word. Hulle hou hul beloftes."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T1-03-01-Q1",
+      "objective": "LS-G2-T1-03-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "People are all the same.",
+        "hint": "Think of height, hair and languages.",
+        "why": "People are different in many ways, and the same in others."
+      },
+      "af": {
+        "prompt": "Mense is almal dieselfde.",
+        "hint": "Dink aan lengte, hare en tale.",
+        "why": "Mense verskil op baie maniere, en is op ander maniere dieselfde."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "LS-G2-T1-03-01-Q2",
+      "objective": "LS-G2-T1-03-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "How are all people the same?",
+        "options": {
+          "a": "We need food",
+          "b": "We have feelings",
+          "c": "We have the same hair",
+          "d": "We speak one language"
+        },
+        "hint": "Two are true for everyone.",
+        "why": "Everyone needs food and has feelings. Hair and languages differ."
+      },
+      "af": {
+        "prompt": "Hoe is alle mense dieselfde?",
+        "options": {
+          "a": "Ons het kos nodig",
+          "b": "Ons het gevoelens",
+          "c": "Ons het dieselfde hare",
+          "d": "Ons praat een taal"
+        },
+        "hint": "Twee is waar vir almal.",
+        "why": "Almal het kos nodig en het gevoelens. Hare en tale verskil."
+      },
+      "answer": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "LS-G2-T1-03-01-Q3",
+      "objective": "LS-G2-T1-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is a way people differ?",
+        "options": {
+          "a": "The language they speak",
+          "b": "Needing water",
+          "c": "Needing sleep",
+          "d": "Having a heart"
+        },
+        "hint": "Everyone needs water and sleep.",
+        "why": "People speak different languages. We all need water and sleep."
+      },
+      "af": {
+        "prompt": "Hoe verskil mense van mekaar?",
+        "options": {
+          "a": "Die taal wat hulle praat",
+          "b": "Water nodig hê",
+          "c": "Slaap nodig hê",
+          "d": "'n Hart hê"
+        },
+        "hint": "Almal het water en slaap nodig.",
+        "why": "Mense praat verskillende tale. Ons almal het water en slaap nodig."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T1-03-02-Q1",
+      "objective": "LS-G2-T1-03-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each helper to its use.",
+        "options": {
+          "a": "Glasses",
+          "b": "Hearing aid",
+          "c": "Guide dog"
+        },
+        "targets": {
+          "p": "Helps us see",
+          "q": "Helps us hear",
+          "r": "Leads a blind person"
+        },
+        "hint": "Seeing, hearing and walking safely.",
+        "why": "Glasses help us see, a hearing aid helps us hear, a guide dog helps a blind person walk."
+      },
+      "af": {
+        "prompt": "Pas elke hulpmiddel by sy gebruik.",
+        "options": {
+          "a": "Bril",
+          "b": "Gehoorapparaat",
+          "c": "Gidshond"
+        },
+        "targets": {
+          "p": "Help ons sien",
+          "q": "Help ons hoor",
+          "r": "Lei 'n blinde persoon"
+        },
+        "hint": "Sien, hoor en veilig loop.",
+        "why": "'n Bril help ons sien, 'n gehoorapparaat help ons hoor, 'n gidshond help 'n blinde persoon loop."
+      },
+      "answer": {
+        "a": "p",
+        "b": "q",
+        "c": "r"
+      }
+    },
+    {
+      "id": "LS-G2-T1-03-02-Q2",
+      "objective": "LS-G2-T1-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one helps people see?",
+        "options": {
+          "a": "glasses",
+          "b": "umbrella",
+          "c": "hat",
+          "d": "ring"
+        },
+        "hint": "We wear them on the nose.",
+        "why": "Glasses help people see better."
+      },
+      "af": {
+        "prompt": "Watter een help mense sien?",
+        "options": {
+          "a": "bril",
+          "b": "sambreel",
+          "c": "hoed",
+          "d": "ring"
+        },
+        "hint": "Ons dra dit op die neus.",
+        "why": "'n Bril help mense beter sien."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "glasses",
+        "b": "umbrella",
+        "c": "hat",
+        "d": "ring"
+      }
+    },
+    {
+      "id": "LS-G2-T1-03-02-Q3",
+      "objective": "LS-G2-T1-03-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "A walking frame helps people walk.",
+        "hint": "They lean on it.",
+        "why": "A walking frame helps people who find walking hard."
+      },
+      "af": {
+        "prompt": "'n Loopraam help mense loop.",
+        "hint": "Hulle leun daarop.",
+        "why": "'n Loopraam help mense vir wie loop moeilik is."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T1-03-03-Q1",
+      "objective": "LS-G2-T1-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How do we help blind friends?",
+        "options": {
+          "a": "Guide them kindly",
+          "b": "Move their things",
+          "c": "Tease them",
+          "d": "Leave them out"
+        },
+        "hint": "Be kind and helpful.",
+        "why": "We guide a blind friend kindly and include them."
+      },
+      "af": {
+        "prompt": "Hoe help ons 'n blinde maat?",
+        "options": {
+          "a": "Lei hulle vriendelik",
+          "b": "Skuif hulle goed",
+          "c": "Terg hulle",
+          "d": "Sluit hulle uit"
+        },
+        "hint": "Wees vriendelik en hulpvaardig.",
+        "why": "Ons lei 'n blinde maat vriendelik en sluit hulle in."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T1-03-03-Q2",
+      "objective": "LS-G2-T1-03-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "We tease people with disabilities.",
+        "hint": "How would they feel?",
+        "why": "We never tease. We treat everyone with respect."
+      },
+      "af": {
+        "prompt": "Ons terg mense met gestremdhede.",
+        "hint": "Hoe sou hulle voel?",
+        "why": "Ons terg nooit nie. Ons behandel almal met respek."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "LS-G2-T1-03-03-Q3",
+      "objective": "LS-G2-T1-03-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "How do we care for others?",
+        "options": {
+          "a": "Include them in games",
+          "b": "Offer help",
+          "c": "Laugh at them",
+          "d": "Push them"
+        },
+        "hint": "Two are caring.",
+        "why": "We care by including others and offering help."
+      },
+      "af": {
+        "prompt": "Hoe sorg ons vir ander?",
+        "options": {
+          "a": "Sluit hulle in by speletjies",
+          "b": "Bied hulp aan",
+          "c": "Lag vir hulle",
+          "d": "Stoot hulle"
+        },
+        "hint": "Twee is omgee.",
+        "why": "Ons gee om deur ander in te sluit en hulp aan te bied."
+      },
+      "answer": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "LS-G2-T1-04-01-Q1",
+      "objective": "LS-G2-T1-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How do we stop flies?",
+        "options": {
+          "a": "Cover the food",
+          "b": "Leave it open",
+          "c": "Put it outside",
+          "d": "Shake it"
+        },
+        "hint": "Flies carry germs.",
+        "why": "We cover food so flies cannot land on it."
+      },
+      "af": {
+        "prompt": "Hoe keer ons vlieë?",
+        "options": {
+          "a": "Bedek die kos",
+          "b": "Los dit oop",
+          "c": "Sit dit buite",
+          "d": "Skud dit"
+        },
+        "hint": "Vlieë dra kieme.",
+        "why": "Ons bedek kos sodat vlieë nie daarop kan sit nie."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T1-04-01-Q2",
+      "objective": "LS-G2-T1-04-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Cool food stays fresh longer.",
+        "hint": "Think of the fridge.",
+        "why": "Food stays fresh longer when it is kept cool."
+      },
+      "af": {
+        "prompt": "Koel kos bly langer vars.",
+        "hint": "Dink aan die yskas.",
+        "why": "Kos bly langer vars as dit koel gehou word."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T1-04-01-Q3",
+      "objective": "LS-G2-T1-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where do we keep meat fresh?",
+        "options": {
+          "a": "In the fridge",
+          "b": "On a sunny window",
+          "c": "In a school bag",
+          "d": "On the floor"
+        },
+        "hint": "It must stay cold.",
+        "why": "We keep meat fresh in the fridge."
+      },
+      "af": {
+        "prompt": "Waar hou ons vleis vars?",
+        "options": {
+          "a": "In die yskas",
+          "b": "Op 'n sonnige venster",
+          "c": "In 'n skooltas",
+          "d": "Op die vloer"
+        },
+        "hint": "Dit moet koud bly.",
+        "why": "Ons hou vleis vars in die yskas."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T1-04-02-Q1",
+      "objective": "LS-G2-T1-04-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "How can we make water clean?",
+        "options": {
+          "a": "Boil it",
+          "b": "Pour it through a clean cloth",
+          "c": "Add mud",
+          "d": "Stir in sand"
+        },
+        "hint": "Two make water cleaner.",
+        "why": "Boiling kills germs and a clean cloth catches dirt."
+      },
+      "af": {
+        "prompt": "Hoe maak ons water skoon?",
+        "options": {
+          "a": "Kook dit",
+          "b": "Gooi dit deur 'n skoon lap",
+          "c": "Gooi modder in",
+          "d": "Roer sand in"
+        },
+        "hint": "Twee maak water skoner.",
+        "why": "Kook maak kieme dood en 'n skoon lap vang vuilgoed."
+      },
+      "answer": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "LS-G2-T1-04-02-Q2",
+      "objective": "LS-G2-T1-04-02",
+      "format": "order",
+      "en": {
+        "prompt": "How do we boil water?",
+        "options": {
+          "a": "Pour water into a pot",
+          "b": "Boil it",
+          "c": "Let it cool",
+          "d": "Store it closed"
+        },
+        "hint": "What do we do last?",
+        "why": "Pour, boil, cool, then store it in a closed container."
+      },
+      "af": {
+        "prompt": "Hoe kook ons water?",
+        "options": {
+          "a": "Gooi water in 'n pot",
+          "b": "Kook dit",
+          "c": "Laat dit afkoel",
+          "d": "Bewaar dit toe"
+        },
+        "hint": "Wat doen ons laaste?",
+        "why": "Gooi in, kook, laat afkoel en bewaar dit in 'n toe houer."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "LS-G2-T1-04-02-Q3",
+      "objective": "LS-G2-T1-04-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Boiling water kills germs.",
+        "hint": "Heat is strong.",
+        "why": "Boiling water kills germs, so it is safe to drink once cool."
+      },
+      "af": {
+        "prompt": "Kookwater maak kieme dood.",
+        "hint": "Hitte is sterk.",
+        "why": "Kook maak kieme dood, so die water is veilig as dit afgekoel het."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T1-04-04-Q1",
+      "objective": "LS-G2-T1-04-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are good habits?",
+        "options": {
+          "a": "Playing outside",
+          "b": "Going to bed early",
+          "c": "TV all day",
+          "d": "Skipping breakfast"
+        },
+        "hint": "Two are healthy.",
+        "why": "Playing outside and going to bed early are good habits."
+      },
+      "af": {
+        "prompt": "Wat is goeie gewoontes?",
+        "options": {
+          "a": "Buite speel",
+          "b": "Vroeg bed toe gaan",
+          "c": "Heeldag TV",
+          "d": "Ontbyt oorslaan"
+        },
+        "hint": "Twee is gesond.",
+        "why": "Buite speel en vroeg bed toe gaan is goeie gewoontes."
+      },
+      "answer": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "LS-G2-T1-04-04-Q2",
+      "objective": "LS-G2-T1-04-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Exercise is good for our hearts.",
+        "hint": "The heart is a muscle.",
+        "why": "Regular exercise keeps the heart strong."
+      },
+      "af": {
+        "prompt": "Oefening is goed vir ons harte.",
+        "hint": "Die hart is 'n spier.",
+        "why": "Gereelde oefening hou die hart sterk."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T1-04-04-Q3",
+      "objective": "LS-G2-T1-04-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is the healthiest choice?",
+        "options": {
+          "a": "Ride a bike",
+          "b": "Watch TV for hours",
+          "c": "Play phone games all day",
+          "d": "Stay in bed"
+        },
+        "hint": "Which one makes us move?",
+        "why": "Riding a bike is exercise. Too much TV or phone is not healthy."
+      },
+      "af": {
+        "prompt": "Wat is die gesondste keuse?",
+        "options": {
+          "a": "Ry fiets",
+          "b": "Kyk ure TV",
+          "c": "Speel heeldag foonspeletjies",
+          "d": "Bly in die bed"
+        },
+        "hint": "Watter een laat ons beweeg?",
+        "why": "Fietsry is oefening. Te veel TV of foon is nie gesond nie."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T2-01-01-Q1",
+      "objective": "LS-G2-T2-01-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put the seasons in order.",
+        "options": {
+          "a": "Summer",
+          "b": "Autumn",
+          "c": "Winter",
+          "d": "Spring"
+        },
+        "hint": "After summer the leaves fall.",
+        "why": "Summer, autumn, winter, spring, then summer again."
+      },
+      "af": {
+        "prompt": "Sit die seisoene in volgorde.",
+        "options": {
+          "a": "Somer",
+          "b": "Herfs",
+          "c": "Winter",
+          "d": "Lente"
+        },
+        "hint": "Ná somer val die blare.",
+        "why": "Somer, herfs, winter, lente, en dan weer somer."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "LS-G2-T2-01-01-Q2",
+      "objective": "LS-G2-T2-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How many seasons are there?",
+        "options": {
+          "a": "Four",
+          "b": "Two",
+          "c": "Six",
+          "d": "Ten"
+        },
+        "hint": "Summer, autumn, winter, spring.",
+        "why": "There are four seasons."
+      },
+      "af": {
+        "prompt": "Hoeveel seisoene is daar?",
+        "options": {
+          "a": "Vier",
+          "b": "Twee",
+          "c": "Ses",
+          "d": "Tien"
+        },
+        "hint": "Somer, herfs, winter, lente.",
+        "why": "Daar is vier seisoene."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T2-01-01-Q3",
+      "objective": "LS-G2-T2-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which season is the coldest?",
+        "options": {
+          "a": "Winter",
+          "b": "Summer",
+          "c": "Spring",
+          "d": "Autumn"
+        },
+        "hint": "Think of scarves and gloves.",
+        "why": "Winter is the coldest season."
+      },
+      "af": {
+        "prompt": "Watter seisoen is die koudste?",
+        "options": {
+          "a": "Winter",
+          "b": "Somer",
+          "c": "Lente",
+          "d": "Herfs"
+        },
+        "hint": "Dink aan serpe en handskoene.",
+        "why": "Winter is die koudste seisoen."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T2-01-02-Q1",
+      "objective": "LS-G2-T2-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What do we wear in summer?",
+        "options": {
+          "a": "shorts",
+          "b": "scarf",
+          "c": "gloves",
+          "d": "boot"
+        },
+        "hint": "Summer is hot.",
+        "why": "We wear light clothes like shorts in summer."
+      },
+      "af": {
+        "prompt": "Wat dra ons in die somer?",
+        "options": {
+          "a": "kortbroek",
+          "b": "serp",
+          "c": "handskoene",
+          "d": "stewel"
+        },
+        "hint": "Somer is warm.",
+        "why": "Ons dra ligte klere soos 'n kortbroek in die somer."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "shorts",
+        "b": "scarf",
+        "c": "gloves",
+        "d": "boot"
+      }
+    },
+    {
+      "id": "LS-G2-T2-01-02-Q2",
+      "objective": "LS-G2-T2-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match the season to the activity.",
+        "options": {
+          "a": "Summer",
+          "b": "Winter"
+        },
+        "targets": {
+          "p": "Swimming",
+          "q": "Sitting by the fire"
+        },
+        "hint": "Hot or cold?",
+        "why": "We swim in summer and sit by the fire in winter."
+      },
+      "af": {
+        "prompt": "Pas die seisoen by die aktiwiteit.",
+        "options": {
+          "a": "Somer",
+          "b": "Winter"
+        },
+        "targets": {
+          "p": "Swem",
+          "q": "By die vuur sit"
+        },
+        "hint": "Warm of koud?",
+        "why": "Ons swem in die somer en sit by die vuur in die winter."
+      },
+      "answer": {
+        "a": "p",
+        "b": "q"
+      }
+    },
+    {
+      "id": "LS-G2-T2-01-02-Q3",
+      "objective": "LS-G2-T2-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What do we eat in winter?",
+        "options": {
+          "a": "Hot soup",
+          "b": "Ice cream",
+          "c": "Ice cubes",
+          "d": "Cold juice"
+        },
+        "hint": "It warms us up.",
+        "why": "Hot soup warms us up in winter."
+      },
+      "af": {
+        "prompt": "Wat eet ons in die winter?",
+        "options": {
+          "a": "Warm sop",
+          "b": "Roomys",
+          "c": "Ysblokkies",
+          "d": "Koue sap"
+        },
+        "hint": "Dit maak ons warm.",
+        "why": "Warm sop maak ons warm in die winter."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T2-01-03-Q1",
+      "objective": "LS-G2-T2-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "When do farmers often sow seeds?",
+        "options": {
+          "a": "Spring",
+          "b": "Winter nights",
+          "c": "Never",
+          "d": "During storms"
+        },
+        "hint": "When it starts to get warm.",
+        "why": "Many farmers sow in spring, when it gets warmer."
+      },
+      "af": {
+        "prompt": "Wanneer saai boere dikwels?",
+        "options": {
+          "a": "Lente",
+          "b": "Wintersnagte",
+          "c": "Nooit",
+          "d": "Tydens storms"
+        },
+        "hint": "Wanneer dit begin warm word.",
+        "why": "Baie boere saai in die lente, wanneer dit warmer word."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T2-01-03-Q2",
+      "objective": "LS-G2-T2-01-03",
+      "format": "order",
+      "en": {
+        "prompt": "Put the farming steps in order.",
+        "options": {
+          "a": "Sow",
+          "b": "Grow",
+          "c": "Harvest"
+        },
+        "hint": "What do we do first?",
+        "why": "First we sow, then plants grow, then we harvest."
+      },
+      "af": {
+        "prompt": "Sit die boerdery-stappe in volgorde.",
+        "options": {
+          "a": "Saai",
+          "b": "Groei",
+          "c": "Oes"
+        },
+        "hint": "Wat doen ons eerste?",
+        "why": "Eers saai ons, dan groei plante, dan oes ons."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "LS-G2-T2-01-03-Q3",
+      "objective": "LS-G2-T2-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "To harvest means to pick crops.",
+        "hint": "It comes after growing.",
+        "why": "Harvesting is picking or gathering crops when they are ready."
+      },
+      "af": {
+        "prompt": "Oes beteken om gewasse te pluk.",
+        "hint": "Dit kom ná groei.",
+        "why": "Oes is om gewasse te pluk of in te samel as hulle reg is."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T2-01-04-Q1",
+      "objective": "LS-G2-T2-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Some birds fly away in winter.",
+        "hint": "Swallows go somewhere warmer.",
+        "why": "Some birds migrate to warmer places in winter."
+      },
+      "af": {
+        "prompt": "Party voëls trek in die winter.",
+        "hint": "Swaels gaan na 'n warmer plek.",
+        "why": "Party voëls trek in die winter na warmer plekke."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T2-01-04-Q2",
+      "objective": "LS-G2-T2-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why do farmers shear sheep?",
+        "options": {
+          "a": "For wool",
+          "b": "For milk",
+          "c": "For eggs",
+          "d": "For fun"
+        },
+        "hint": "It keeps us warm.",
+        "why": "Farmers shear sheep for wool, often before summer."
+      },
+      "af": {
+        "prompt": "Hoekom skeer boere skape?",
+        "options": {
+          "a": "Vir wol",
+          "b": "Vir melk",
+          "c": "Vir eiers",
+          "d": "Vir die pret"
+        },
+        "hint": "Dit hou ons warm.",
+        "why": "Boere skeer skape vir wol, dikwels voor die somer."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T2-01-04-Q3",
+      "objective": "LS-G2-T2-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "When do many birds build nests?",
+        "options": {
+          "a": "In spring",
+          "b": "At midnight",
+          "c": "Never",
+          "d": "In a storm"
+        },
+        "hint": "When it gets warmer.",
+        "why": "Many birds build nests in spring."
+      },
+      "af": {
+        "prompt": "Wanneer bou baie voëls neste?",
+        "options": {
+          "a": "In die lente",
+          "b": "Om middernag",
+          "c": "Nooit",
+          "d": "In 'n storm"
+        },
+        "hint": "Wanneer dit warmer word.",
+        "why": "Baie voëls bou neste in die lente."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T2-02-01-Q1",
+      "objective": "LS-G2-T2-02-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Tap the farm animals.",
+        "options": {
+          "a": "cow",
+          "b": "sheep",
+          "c": "pig",
+          "d": "lion"
+        },
+        "hint": "One is wild.",
+        "why": "Cows, sheep and pigs are farm animals. A lion is wild."
+      },
+      "af": {
+        "prompt": "Tik die plaasdiere.",
+        "options": {
+          "a": "koei",
+          "b": "skaap",
+          "c": "vark",
+          "d": "leeu"
+        },
+        "hint": "Een is wild.",
+        "why": "Koeie, skape en varke is plaasdiere. 'n Leeu is wild."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ],
+      "pictures": {
+        "a": "cow",
+        "b": "sheep",
+        "c": "pig",
+        "d": "lion"
+      }
+    },
+    {
+      "id": "LS-G2-T2-02-01-Q2",
+      "objective": "LS-G2-T2-02-01",
+      "format": "match",
+      "en": {
+        "prompt": "What does each animal give?",
+        "options": {
+          "a": "Cow",
+          "b": "Sheep",
+          "c": "Chicken"
+        },
+        "targets": {
+          "p": "Milk",
+          "q": "Wool",
+          "r": "Eggs"
+        },
+        "hint": "Milk, wool and eggs.",
+        "why": "Cows give milk, sheep give wool and chickens give eggs."
+      },
+      "af": {
+        "prompt": "Wat gee elke dier?",
+        "options": {
+          "a": "Koei",
+          "b": "Skaap",
+          "c": "Hoender"
+        },
+        "targets": {
+          "p": "Melk",
+          "q": "Wol",
+          "r": "Eiers"
+        },
+        "hint": "Melk, wol en eiers.",
+        "why": "Koeie gee melk, skape gee wol en hoenders gee eiers."
+      },
+      "answer": {
+        "a": "p",
+        "b": "q",
+        "c": "r"
+      }
+    },
+    {
+      "id": "LS-G2-T2-02-01-Q3",
+      "objective": "LS-G2-T2-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Wool for jerseys comes from sheep.",
+        "hint": "Sheep have thick coats.",
+        "why": "Sheep give us wool for warm clothes."
+      },
+      "af": {
+        "prompt": "Wol vir truie kom van skape.",
+        "hint": "Skape het dik jasse.",
+        "why": "Skape gee ons wol vir warm klere."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T2-02-02-Q1",
+      "objective": "LS-G2-T2-02-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Tap the wild animals.",
+        "options": {
+          "a": "giraffe",
+          "b": "rhino",
+          "c": "zebra",
+          "d": "cow"
+        },
+        "hint": "One lives on a farm.",
+        "why": "Giraffes, rhinos and zebras are wild. A cow is a farm animal."
+      },
+      "af": {
+        "prompt": "Tik die wilde diere.",
+        "options": {
+          "a": "kameelperd",
+          "b": "renoster",
+          "c": "sebra",
+          "d": "koei"
+        },
+        "hint": "Een woon op 'n plaas.",
+        "why": "Kameelperde, renosters en sebras is wild. 'n Koei is 'n plaasdier."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ],
+      "pictures": {
+        "a": "giraffe",
+        "b": "rhino",
+        "c": "zebra",
+        "d": "cow"
+      }
+    },
+    {
+      "id": "LS-G2-T2-02-02-Q2",
+      "objective": "LS-G2-T2-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is camouflage?",
+        "options": {
+          "a": "Hiding by looking like the surroundings",
+          "b": "Running very fast",
+          "c": "Sleeping all day",
+          "d": "Making loud noises"
+        },
+        "hint": "It helps animals hide.",
+        "why": "Camouflage means an animal's colours match its surroundings, so it is hard to see."
+      },
+      "af": {
+        "prompt": "Wat is kamoeflering?",
+        "options": {
+          "a": "Wegkruip deur soos die omgewing te lyk",
+          "b": "Baie vinnig hardloop",
+          "c": "Heeldag slaap",
+          "d": "Harde geluide maak"
+        },
+        "hint": "Dit help diere wegkruip.",
+        "why": "Kamoeflering beteken 'n dier se kleure pas by sy omgewing, so dit is moeilik om te sien."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T2-02-02-Q3",
+      "objective": "LS-G2-T2-02-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "A leopard's spots help it hide.",
+        "hint": "Think of light and shadow in grass.",
+        "why": "A leopard's spots are camouflage in grass and trees."
+      },
+      "af": {
+        "prompt": "Luiperdkolle help hom wegkruip.",
+        "hint": "Dink aan lig en skaduwee in gras.",
+        "why": "'n Luiperd se kolle is kamoeflering in gras en bome."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T2-03-01-Q1",
+      "objective": "LS-G2-T2-03-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which live in fresh water?",
+        "options": {
+          "a": "crocodile",
+          "b": "frog",
+          "c": "fish",
+          "d": "shark"
+        },
+        "hint": "Rivers and dams are fresh water.",
+        "why": "Crocodiles, frogs and many fish live in fresh water. Sharks live in the sea."
+      },
+      "af": {
+        "prompt": "Watter leef in varswater?",
+        "options": {
+          "a": "krokodil",
+          "b": "padda",
+          "c": "vis",
+          "d": "haai"
+        },
+        "hint": "Riviere en damme is varswater.",
+        "why": "Krokodille, paddas en baie visse leef in varswater. Haaie leef in die see."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ],
+      "pictures": {
+        "a": "crocodile",
+        "b": "frog",
+        "c": "fish",
+        "d": "shark"
+      }
+    },
+    {
+      "id": "LS-G2-T2-03-01-Q2",
+      "objective": "LS-G2-T2-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where does a crocodile live?",
+        "options": {
+          "a": "In a river",
+          "b": "In a tree",
+          "c": "In the desert",
+          "d": "In a nest"
+        },
+        "hint": "It swims well.",
+        "why": "Crocodiles live in rivers."
+      },
+      "af": {
+        "prompt": "Waar woon 'n krokodil?",
+        "options": {
+          "a": "In 'n rivier",
+          "b": "In 'n boom",
+          "c": "In die woestyn",
+          "d": "In 'n nes"
+        },
+        "hint": "Dit kan goed swem.",
+        "why": "Krokodille woon in riviere."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T2-03-01-Q3",
+      "objective": "LS-G2-T2-03-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Frogs live in ponds and dams.",
+        "hint": "Where do we hear frogs?",
+        "why": "Frogs live in and near ponds and dams."
+      },
+      "af": {
+        "prompt": "Paddas woon in damme en poele.",
+        "hint": "Waar hoor ons paddas?",
+        "why": "Paddas woon in en naby damme en poele."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T2-03-02-Q1",
+      "objective": "LS-G2-T2-03-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which live in the sea?",
+        "options": {
+          "a": "shark",
+          "b": "crab",
+          "c": "whale",
+          "d": "frog"
+        },
+        "hint": "The sea is salt water.",
+        "why": "Sharks, crabs and whales live in the sea."
+      },
+      "af": {
+        "prompt": "Watter leef in die see?",
+        "options": {
+          "a": "haai",
+          "b": "krap",
+          "c": "walvis",
+          "d": "padda"
+        },
+        "hint": "Die see is soutwater.",
+        "why": "Haaie, krappe en walvisse leef in die see."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ],
+      "pictures": {
+        "a": "shark",
+        "b": "crab",
+        "c": "whale",
+        "d": "frog"
+      }
+    },
+    {
+      "id": "LS-G2-T2-03-02-Q2",
+      "objective": "LS-G2-T2-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a rock pool?",
+        "options": {
+          "a": "Sea water left between rocks",
+          "b": "A swimming pool",
+          "c": "A river",
+          "d": "A puddle of rain"
+        },
+        "hint": "It is at the seaside.",
+        "why": "A rock pool is sea water left between rocks when the tide goes out."
+      },
+      "af": {
+        "prompt": "Wat is 'n rotspoel?",
+        "options": {
+          "a": "Seewater tussen rotse",
+          "b": "'n Swembad",
+          "c": "'n Rivier",
+          "d": "'n Plas reënwater"
+        },
+        "hint": "Dit is by die see.",
+        "why": "'n Rotspoel is seewater wat tussen rotse agterbly as die gety uitgaan."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T2-03-02-Q3",
+      "objective": "LS-G2-T2-03-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Sea water is salty.",
+        "hint": "The sea tastes of salt.",
+        "why": "The sea is salt water. Rivers and dams are fresh water."
+      },
+      "af": {
+        "prompt": "Seewater is sout.",
+        "hint": "Die see proe na sout.",
+        "why": "Die see is soutwater. Riviere en damme is varswater."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T2-04-01-Q1",
+      "objective": "LS-G2-T2-04-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which animals make their homes?",
+        "options": {
+          "a": "bird",
+          "b": "bee",
+          "c": "ant",
+          "d": "crocodile"
+        },
+        "hint": "Nests and hives.",
+        "why": "Birds build nests, bees make hives and ants dig nests."
+      },
+      "af": {
+        "prompt": "Watter diere maak hul huise?",
+        "options": {
+          "a": "voël",
+          "b": "by",
+          "c": "mier",
+          "d": "krokodil"
+        },
+        "hint": "Neste en korwe.",
+        "why": "Voëls bou neste, bye maak korwe en miere grawe neste."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ],
+      "pictures": {
+        "a": "bird",
+        "b": "bee",
+        "c": "ant",
+        "d": "crocodile"
+      }
+    },
+    {
+      "id": "LS-G2-T2-04-01-Q2",
+      "objective": "LS-G2-T2-04-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match the animal to its home.",
+        "options": {
+          "a": "Bird",
+          "b": "Bee",
+          "c": "Spider"
+        },
+        "targets": {
+          "p": "Nest",
+          "q": "Hive",
+          "r": "Web"
+        },
+        "hint": "Nest, hive or web?",
+        "why": "A bird makes a nest, bees make a hive, a spider spins a web."
+      },
+      "af": {
+        "prompt": "Pas die dier by sy huis.",
+        "options": {
+          "a": "Voël",
+          "b": "By",
+          "c": "Spinnekop"
+        },
+        "targets": {
+          "p": "Nes",
+          "q": "Korf",
+          "r": "Web"
+        },
+        "hint": "Nes, korf of web?",
+        "why": "'n Voël maak 'n nes, bye maak 'n korf, 'n spinnekop spin 'n web."
+      },
+      "answer": {
+        "a": "p",
+        "b": "q",
+        "c": "r"
+      }
+    },
+    {
+      "id": "LS-G2-T2-04-01-Q3",
+      "objective": "LS-G2-T2-04-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Birds build nests with twigs.",
+        "hint": "Look up in a tree.",
+        "why": "Many birds build nests with twigs and grass."
+      },
+      "af": {
+        "prompt": "Voëls bou neste met takkies.",
+        "hint": "Kyk op in 'n boom.",
+        "why": "Baie voëls bou neste met takkies en gras."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T2-04-02-Q1",
+      "objective": "LS-G2-T2-04-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which animals find a home?",
+        "options": {
+          "a": "snake",
+          "b": "squirrel",
+          "c": "monkey",
+          "d": "bee"
+        },
+        "hint": "They use holes, trees and rocks.",
+        "why": "Snakes, squirrels and baboons find homes in holes, trees and rocks."
+      },
+      "af": {
+        "prompt": "Watter diere vind 'n huis?",
+        "options": {
+          "a": "slang",
+          "b": "eekhoring",
+          "c": "aap",
+          "d": "by"
+        },
+        "hint": "Hulle gebruik gate, bome en rotse.",
+        "why": "Slange, eekhorings en bobbejane vind huise in gate, bome en rotse."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ],
+      "pictures": {
+        "a": "snake",
+        "b": "squirrel",
+        "c": "monkey",
+        "d": "bee"
+      }
+    },
+    {
+      "id": "LS-G2-T2-04-02-Q2",
+      "objective": "LS-G2-T2-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where might a snake live?",
+        "options": {
+          "a": "In a hole in the ground",
+          "b": "In a nest it builds",
+          "c": "In a beehive",
+          "d": "In a shell it carries"
+        },
+        "hint": "It finds a home.",
+        "why": "A snake finds a home in a hole or under rocks."
+      },
+      "af": {
+        "prompt": "Waar kan 'n slang woon?",
+        "options": {
+          "a": "In 'n gat in die grond",
+          "b": "In 'n nes wat hy bou",
+          "c": "In 'n byekorf",
+          "d": "In 'n dop wat hy dra"
+        },
+        "hint": "Dit vind 'n huis.",
+        "why": "'n Slang vind 'n huis in 'n gat of onder klippe."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T2-04-02-Q3",
+      "objective": "LS-G2-T2-04-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Squirrels can live in tree holes.",
+        "hint": "It climbs trees.",
+        "why": "Squirrels often find homes in holes in trees."
+      },
+      "af": {
+        "prompt": "Eekhorings woon soms in boomgate.",
+        "hint": "Dit klim in bome.",
+        "why": "Eekhorings vind dikwels huise in gate in bome."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T2-04-03-Q1",
+      "objective": "LS-G2-T2-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one carries its home?",
+        "options": {
+          "a": "snail",
+          "b": "bird",
+          "c": "ant",
+          "d": "fish"
+        },
+        "hint": "Its home is a shell.",
+        "why": "A snail carries its shell, its home, on its back."
+      },
+      "af": {
+        "prompt": "Watter een dra sy huis?",
+        "options": {
+          "a": "slak",
+          "b": "voël",
+          "c": "mier",
+          "d": "vis"
+        },
+        "hint": "Sy huis is 'n dop.",
+        "why": "'n Slak dra sy dop, sy huis, op sy rug."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "snail",
+        "b": "bird",
+        "c": "ant",
+        "d": "fish"
+      }
+    },
+    {
+      "id": "LS-G2-T2-04-03-Q2",
+      "objective": "LS-G2-T2-04-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "A tortoise carries its home.",
+        "hint": "Think of its shell.",
+        "why": "A tortoise's shell is its home. It carries it everywhere."
+      },
+      "af": {
+        "prompt": "'n Skilpad dra sy huis.",
+        "hint": "Dink aan sy dop.",
+        "why": "'n Skilpad se dop is sy huis. Hy dra dit oral saam."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T2-04-03-Q3",
+      "objective": "LS-G2-T2-04-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match the animal to its home.",
+        "options": {
+          "a": "Snail",
+          "b": "Bird",
+          "c": "Snake"
+        },
+        "targets": {
+          "p": "A shell it carries",
+          "q": "A nest it builds",
+          "r": "A hole it finds"
+        },
+        "hint": "Carries, makes or finds?",
+        "why": "A snail carries its shell, a bird makes a nest, a snake finds a hole."
+      },
+      "af": {
+        "prompt": "Pas die dier by sy tuiste.",
+        "options": {
+          "a": "Slak",
+          "b": "Voël",
+          "c": "Slang"
+        },
+        "targets": {
+          "p": "'n Dop wat dit dra",
+          "q": "'n Nes wat dit bou",
+          "r": "'n Gat wat dit vind"
+        },
+        "hint": "Dra, maak of vind?",
+        "why": "'n Slak dra sy dop, 'n voël maak 'n nes, 'n slang vind 'n gat."
+      },
+      "answer": {
+        "a": "p",
+        "b": "q",
+        "c": "r"
+      }
+    },
+    {
+      "id": "LS-G2-T3-01-01-Q1",
+      "objective": "LS-G2-T3-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "What colours can soil be?",
+        "options": {
+          "a": "Red",
+          "b": "Brown",
+          "c": "Black",
+          "d": "Purple"
+        },
+        "hint": "Three are real soil colours.",
+        "why": "Soil can be red, brown or black."
+      },
+      "af": {
+        "prompt": "Watter kleure kan grond wees?",
+        "options": {
+          "a": "Rooi",
+          "b": "Bruin",
+          "c": "Swart",
+          "d": "Pers"
+        },
+        "hint": "Drie is regte grondkleure.",
+        "why": "Grond kan rooi, bruin of swart wees."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "LS-G2-T3-01-01-Q2",
+      "objective": "LS-G2-T3-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which soil feels rough and loose?",
+        "options": {
+          "a": "Sandy soil",
+          "b": "Clay soil",
+          "c": "Mud",
+          "d": "Rock"
+        },
+        "hint": "Think of the beach.",
+        "why": "Sandy soil feels rough and loose. Clay feels smooth and sticky."
+      },
+      "af": {
+        "prompt": "Watter grond voel grof en los?",
+        "options": {
+          "a": "Sanderige grond",
+          "b": "Kleigrond",
+          "c": "Modder",
+          "d": "Rots"
+        },
+        "hint": "Dink aan die strand.",
+        "why": "Sanderige grond voel grof en los. Klei voel glad en taai."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T3-01-01-Q3",
+      "objective": "LS-G2-T3-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Clay soil feels sticky when wet.",
+        "hint": "We make pots from clay.",
+        "why": "Wet clay is smooth and sticky."
+      },
+      "af": {
+        "prompt": "Nat kleigrond voel taai.",
+        "hint": "Ons maak potte van klei.",
+        "why": "Nat klei is glad en taai."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T3-01-02-Q1",
+      "objective": "LS-G2-T3-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which creature lives in the soil?",
+        "options": {
+          "a": "Earthworm",
+          "b": "Whale",
+          "c": "Eagle",
+          "d": "Crab"
+        },
+        "hint": "It is long and wiggly.",
+        "why": "Earthworms live in the soil."
+      },
+      "af": {
+        "prompt": "Watter diertjie woon in die grond?",
+        "options": {
+          "a": "Erdwurm",
+          "b": "Walvis",
+          "c": "Arend",
+          "d": "Krap"
+        },
+        "hint": "Dit is lank en kronkel.",
+        "why": "Erdwurms woon in die grond."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T3-01-02-Q2",
+      "objective": "LS-G2-T3-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Moles dig tunnels in the soil.",
+        "hint": "Look for little hills of soil.",
+        "why": "Moles dig tunnels and live under the ground."
+      },
+      "af": {
+        "prompt": "Molle grawe tonnels in die grond.",
+        "hint": "Soek klein hopies grond.",
+        "why": "Molle grawe tonnels en woon onder die grond."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T3-01-02-Q3",
+      "objective": "LS-G2-T3-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How do earthworms help soil?",
+        "options": {
+          "a": "They mix and loosen it",
+          "b": "They eat all plants",
+          "c": "They make it dry",
+          "d": "They turn it to stone"
+        },
+        "hint": "They tunnel through it.",
+        "why": "Earthworms loosen and mix soil, which helps plants grow."
+      },
+      "af": {
+        "prompt": "Hoe help erdwurms die grond?",
+        "options": {
+          "a": "Hulle meng en maak dit los",
+          "b": "Hulle eet alle plante",
+          "c": "Hulle maak dit droog",
+          "d": "Hulle maak dit klip"
+        },
+        "hint": "Hulle maak tonnels daardeur.",
+        "why": "Erdwurms maak grond los en meng dit, wat plante help groei."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T3-01-03-Q1",
+      "objective": "LS-G2-T3-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Plants grow in soil.",
+        "hint": "Where are the roots?",
+        "why": "Most plants grow in soil. Their roots take in water there."
+      },
+      "af": {
+        "prompt": "Plante groei in grond.",
+        "hint": "Waar is die wortels?",
+        "why": "Die meeste plante groei in grond. Hulle wortels neem daar water op."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T3-01-03-Q2",
+      "objective": "LS-G2-T3-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why grow vegetables?",
+        "options": {
+          "a": "For fresh, healthy food",
+          "b": "To make a mess",
+          "c": "To feed flies",
+          "d": "To waste water"
+        },
+        "hint": "Think of carrots from a garden.",
+        "why": "A vegetable garden gives fresh, healthy food."
+      },
+      "af": {
+        "prompt": "Hoekom kweek ons groente?",
+        "options": {
+          "a": "Vir vars, gesonde kos",
+          "b": "Om 'n gemors te maak",
+          "c": "Om vlieë te voer",
+          "d": "Om water te mors"
+        },
+        "hint": "Dink aan wortels uit 'n tuin.",
+        "why": "'n Groentetuin gee vars, gesonde kos."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T3-01-03-Q3",
+      "objective": "LS-G2-T3-01-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "What grows in a vegetable garden?",
+        "options": {
+          "a": "carrot",
+          "b": "tomato",
+          "c": "potato",
+          "d": "cheese"
+        },
+        "hint": "One is made from milk.",
+        "why": "Carrots, tomatoes and potatoes grow in soil. Cheese is made from milk."
+      },
+      "af": {
+        "prompt": "Wat groei in 'n groentetuin?",
+        "options": {
+          "a": "wortel",
+          "b": "tamatie",
+          "c": "aartappel",
+          "d": "kaas"
+        },
+        "hint": "Een word van melk gemaak.",
+        "why": "Wortels, tamaties en aartappels groei in grond. Kaas word van melk gemaak."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ],
+      "pictures": {
+        "a": "carrot",
+        "b": "tomato",
+        "c": "potato",
+        "d": "cheese"
+      }
+    },
+    {
+      "id": "LS-G2-T3-02-01-Q1",
+      "objective": "LS-G2-T3-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is transport?",
+        "options": {
+          "a": "Moving people and things",
+          "b": "Cooking food",
+          "c": "Building houses",
+          "d": "Planting seeds"
+        },
+        "hint": "Think of buses and trucks.",
+        "why": "Transport moves people and things from place to place."
+      },
+      "af": {
+        "prompt": "Wat is vervoer?",
+        "options": {
+          "a": "Om mense en goed te verskuif",
+          "b": "Kos kook",
+          "c": "Huise bou",
+          "d": "Sade plant"
+        },
+        "hint": "Dink aan busse en vragmotors.",
+        "why": "Vervoer neem mense en goed van plek tot plek."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T3-02-01-Q2",
+      "objective": "LS-G2-T3-02-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Tap the kinds of transport.",
+        "options": {
+          "a": "bus",
+          "b": "train",
+          "c": "boat",
+          "d": "house"
+        },
+        "hint": "One does not move.",
+        "why": "A bus, a train and a boat are transport. A house is not."
+      },
+      "af": {
+        "prompt": "Tik die soorte vervoer.",
+        "options": {
+          "a": "bus",
+          "b": "trein",
+          "c": "boot",
+          "d": "huis"
+        },
+        "hint": "Een beweeg nie.",
+        "why": "'n Bus, 'n trein en 'n boot is vervoer. 'n Huis nie."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ],
+      "pictures": {
+        "a": "bus",
+        "b": "train",
+        "c": "boat",
+        "d": "house"
+      }
+    },
+    {
+      "id": "LS-G2-T3-02-01-Q3",
+      "objective": "LS-G2-T3-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Walking is a way to travel.",
+        "hint": "How do many children get to school?",
+        "why": "Walking is a way of getting from place to place."
+      },
+      "af": {
+        "prompt": "Ons kan te voet reis.",
+        "hint": "Hoe kom baie kinders skool toe?",
+        "why": "Loop is 'n manier om van plek tot plek te kom."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T3-02-02-Q1",
+      "objective": "LS-G2-T3-02-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Tap the road transport.",
+        "options": {
+          "a": "car",
+          "b": "bus",
+          "c": "truck",
+          "d": "plane"
+        },
+        "hint": "Which use roads?",
+        "why": "Cars, buses and trucks use roads. A plane flies."
+      },
+      "af": {
+        "prompt": "Tik die padvervoer.",
+        "options": {
+          "a": "motor",
+          "b": "bus",
+          "c": "vragmotor",
+          "d": "vliegtuig"
+        },
+        "hint": "Watter gebruik paaie?",
+        "why": "Motors, busse en vragmotors gebruik paaie. 'n Vliegtuig vlieg."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ],
+      "pictures": {
+        "a": "car",
+        "b": "bus",
+        "c": "truck",
+        "d": "plane"
+      }
+    },
+    {
+      "id": "LS-G2-T3-02-02-Q2",
+      "objective": "LS-G2-T3-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one carries goods on roads?",
+        "options": {
+          "a": "truck",
+          "b": "ship",
+          "c": "helicopter",
+          "d": "train"
+        },
+        "hint": "It is big and has wheels.",
+        "why": "Trucks carry goods on roads."
+      },
+      "af": {
+        "prompt": "Watter een vervoer goedere op paaie?",
+        "options": {
+          "a": "vragmotor",
+          "b": "skip",
+          "c": "helikopter",
+          "d": "trein"
+        },
+        "hint": "Dit is groot en het wiele.",
+        "why": "Vragmotors vervoer goedere op paaie."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "truck",
+        "b": "ship",
+        "c": "helicopter",
+        "d": "train"
+      }
+    },
+    {
+      "id": "LS-G2-T3-02-02-Q3",
+      "objective": "LS-G2-T3-02-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "A bicycle is road transport.",
+        "hint": "Where do we ride bikes?",
+        "why": "Bicycles travel on roads."
+      },
+      "af": {
+        "prompt": "'n Fiets is padvervoer.",
+        "hint": "Waar ry ons fiets?",
+        "why": "Fietse ry op paaie."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T3-02-03-Q1",
+      "objective": "LS-G2-T3-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one runs on rails?",
+        "options": {
+          "a": "train",
+          "b": "car",
+          "c": "boat",
+          "d": "plane"
+        },
+        "hint": "Rail transport.",
+        "why": "A train runs on rails."
+      },
+      "af": {
+        "prompt": "Watter een ry op spore?",
+        "options": {
+          "a": "trein",
+          "b": "motor",
+          "c": "boot",
+          "d": "vliegtuig"
+        },
+        "hint": "Spoorvervoer.",
+        "why": "'n Trein ry op spore."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "train",
+        "b": "car",
+        "c": "boat",
+        "d": "plane"
+      }
+    },
+    {
+      "id": "LS-G2-T3-02-03-Q2",
+      "objective": "LS-G2-T3-02-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Trains carry people and goods.",
+        "hint": "Think of passengers and coal.",
+        "why": "Trains carry people and heavy goods."
+      },
+      "af": {
+        "prompt": "Treine vervoer mense en goedere.",
+        "hint": "Dink aan passasiers en steenkool.",
+        "why": "Treine vervoer mense en swaar goedere."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T3-02-03-Q3",
+      "objective": "LS-G2-T3-02-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "A train stops at a ___.",
+        "options": {
+          "a": "station",
+          "b": "harbour",
+          "c": "airport"
+        },
+        "hint": "People wait on a platform.",
+        "why": "Trains stop at stations."
+      },
+      "af": {
+        "prompt": "'n Trein stop by 'n ___.",
+        "options": {
+          "a": "stasie",
+          "b": "hawe",
+          "c": "lughawe"
+        },
+        "hint": "Mense wag op 'n platform.",
+        "why": "Treine stop by stasies."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T3-02-04-Q1",
+      "objective": "LS-G2-T3-02-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Tap the air transport.",
+        "options": {
+          "a": "plane",
+          "b": "helicopter",
+          "c": "bus",
+          "d": "train"
+        },
+        "hint": "Which ones fly?",
+        "why": "Planes and helicopters fly."
+      },
+      "af": {
+        "prompt": "Tik die lugvervoer.",
+        "options": {
+          "a": "vliegtuig",
+          "b": "helikopter",
+          "c": "bus",
+          "d": "trein"
+        },
+        "hint": "Watter een vlieg?",
+        "why": "Vliegtuie en helikopters vlieg."
+      },
+      "answer": [
+        "a",
+        "b"
+      ],
+      "pictures": {
+        "a": "plane",
+        "b": "helicopter",
+        "c": "bus",
+        "d": "train"
+      }
+    },
+    {
+      "id": "LS-G2-T3-02-04-Q2",
+      "objective": "LS-G2-T3-02-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Planes take off at an ___.",
+        "options": {
+          "a": "airport",
+          "b": "station",
+          "c": "harbour"
+        },
+        "hint": "Air transport.",
+        "why": "Planes take off and land at airports."
+      },
+      "af": {
+        "prompt": "Vliegtuie styg op by 'n ___.",
+        "options": {
+          "a": "lughawe",
+          "b": "stasie",
+          "c": "hawe"
+        },
+        "hint": "Lugvervoer.",
+        "why": "Vliegtuie styg op en land by lughawens."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T3-02-04-Q3",
+      "objective": "LS-G2-T3-02-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Planes travel far very fast.",
+        "hint": "Think of a long trip.",
+        "why": "Planes are the fastest way to travel long distances."
+      },
+      "af": {
+        "prompt": "Vliegtuie reis vinnig ver.",
+        "hint": "Dink aan 'n lang reis.",
+        "why": "Vliegtuie is die vinnigste manier om ver te reis."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T3-02-05-Q1",
+      "objective": "LS-G2-T3-02-05",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Tap the water transport.",
+        "options": {
+          "a": "ship",
+          "b": "boat",
+          "c": "car",
+          "d": "plane"
+        },
+        "hint": "Which float?",
+        "why": "Ships and boats travel on water."
+      },
+      "af": {
+        "prompt": "Tik die watervervoer.",
+        "options": {
+          "a": "skip",
+          "b": "boot",
+          "c": "motor",
+          "d": "vliegtuig"
+        },
+        "hint": "Watter een dryf?",
+        "why": "Skepe en bote reis op water."
+      },
+      "answer": [
+        "a",
+        "b"
+      ],
+      "pictures": {
+        "a": "ship",
+        "b": "boat",
+        "c": "car",
+        "d": "plane"
+      }
+    },
+    {
+      "id": "LS-G2-T3-02-05-Q2",
+      "objective": "LS-G2-T3-02-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Big ships stop at a ___.",
+        "options": {
+          "a": "harbour",
+          "b": "station",
+          "c": "airport"
+        },
+        "hint": "It is at the sea.",
+        "why": "Ships stop at harbours."
+      },
+      "af": {
+        "prompt": "Groot skepe stop by 'n ___.",
+        "options": {
+          "a": "hawe",
+          "b": "stasie",
+          "c": "lughawe"
+        },
+        "hint": "Dit is by die see.",
+        "why": "Skepe stop by hawens."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T3-02-05-Q3",
+      "objective": "LS-G2-T3-02-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "Ships carry goods across the sea.",
+        "hint": "Think of big containers.",
+        "why": "Ships carry goods from country to country across the sea."
+      },
+      "af": {
+        "prompt": "Skepe vervoer goedere oor die see.",
+        "hint": "Dink aan groot houers.",
+        "why": "Skepe vervoer goedere oor die see van land tot land."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T3-02-06-Q1",
+      "objective": "LS-G2-T3-02-06",
+      "format": "match",
+      "en": {
+        "prompt": "Match the transport to its use.",
+        "options": {
+          "a": "Ambulance",
+          "b": "Tractor",
+          "c": "School bus"
+        },
+        "targets": {
+          "p": "Carries sick people",
+          "q": "Works on a farm",
+          "r": "Takes learners to school"
+        },
+        "hint": "Sick people, farms and learners.",
+        "why": "An ambulance carries sick people, a tractor works on farms, a school bus carries learners."
+      },
+      "af": {
+        "prompt": "Pas die vervoer by sy gebruik.",
+        "options": {
+          "a": "Ambulans",
+          "b": "Trekker",
+          "c": "Skoolbus"
+        },
+        "targets": {
+          "p": "Vervoer siek mense",
+          "q": "Werk op 'n plaas",
+          "r": "Neem leerders skool toe"
+        },
+        "hint": "Siek mense, plase en leerders.",
+        "why": "'n Ambulans vervoer siek mense, 'n trekker werk op plase, 'n skoolbus vervoer leerders."
+      },
+      "answer": {
+        "a": "p",
+        "b": "q",
+        "c": "r"
+      }
+    },
+    {
+      "id": "LS-G2-T3-02-06-Q2",
+      "objective": "LS-G2-T3-02-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one helps on a farm?",
+        "options": {
+          "a": "tractor",
+          "b": "plane",
+          "c": "ship",
+          "d": "police car"
+        },
+        "hint": "It pulls a plough.",
+        "why": "A tractor helps farmers plough and carry."
+      },
+      "af": {
+        "prompt": "Watter een help op 'n plaas?",
+        "options": {
+          "a": "trekker",
+          "b": "vliegtuig",
+          "c": "skip",
+          "d": "polisiemotor"
+        },
+        "hint": "Dit trek 'n ploeg.",
+        "why": "'n Trekker help boere ploeg en dra."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "tractor",
+        "b": "plane",
+        "c": "ship",
+        "d": "police car"
+      }
+    },
+    {
+      "id": "LS-G2-T3-02-06-Q3",
+      "objective": "LS-G2-T3-02-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one comes to a fire?",
+        "options": {
+          "a": "Fire engine",
+          "b": "Ice cream van",
+          "c": "Taxi",
+          "d": "Tractor"
+        },
+        "hint": "It carries water and ladders.",
+        "why": "A fire engine brings firefighters and water."
+      },
+      "af": {
+        "prompt": "Watter een kom na 'n brand?",
+        "options": {
+          "a": "Brandweerwa",
+          "b": "Roomyswa",
+          "c": "Taxi",
+          "d": "Trekker"
+        },
+        "hint": "Dit dra water en lere.",
+        "why": "'n Brandweerwa bring brandweermanne en water."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T3-03-01-Q1",
+      "objective": "LS-G2-T3-03-01",
+      "format": "order",
+      "en": {
+        "prompt": "How do we cross a road?",
+        "options": {
+          "a": "Stop at the edge",
+          "b": "Look right, left, right",
+          "c": "Cross when it is clear"
+        },
+        "hint": "First stop.",
+        "why": "Stop, look right, left and right again, then cross when it is clear."
+      },
+      "af": {
+        "prompt": "Hoe steek ons die pad oor?",
+        "options": {
+          "a": "Stop by die rand",
+          "b": "Kyk regs, links, regs",
+          "c": "Steek oor as dit veilig is"
+        },
+        "hint": "Stop eers.",
+        "why": "Stop, kyk regs, links en weer regs, en steek oor as dit veilig is."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "LS-G2-T3-03-01-Q2",
+      "objective": "LS-G2-T3-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What must a cyclist wear?",
+        "options": {
+          "a": "A helmet",
+          "b": "A scarf",
+          "c": "A crown",
+          "d": "Slippers"
+        },
+        "hint": "It protects the head.",
+        "why": "Cyclists wear a helmet to protect their heads."
+      },
+      "af": {
+        "prompt": "Wat moet 'n fietsryer dra?",
+        "options": {
+          "a": "'n Valhelm",
+          "b": "'n Serp",
+          "c": "'n Kroon",
+          "d": "Pantoffels"
+        },
+        "hint": "Dit beskerm die kop.",
+        "why": "Fietsryers dra 'n valhelm om hul koppe te beskerm."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T3-03-01-Q3",
+      "objective": "LS-G2-T3-03-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Passengers wear seatbelts.",
+        "hint": "Click it on in the car.",
+        "why": "Seatbelts keep passengers safe in a car."
+      },
+      "af": {
+        "prompt": "Passasiers dra sitplekgordels.",
+        "hint": "Klik dit vas in die motor.",
+        "why": "Sitplekgordels hou passasiers veilig in 'n motor."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T3-03-02-Q1",
+      "objective": "LS-G2-T3-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What colour is a stop sign?",
+        "options": {
+          "a": "Red",
+          "b": "Green",
+          "c": "Blue",
+          "d": "Pink"
+        },
+        "hint": "Like a robot's top light.",
+        "why": "A stop sign is red with white letters."
+      },
+      "af": {
+        "prompt": "Watter kleur is 'n stopteken?",
+        "options": {
+          "a": "Rooi",
+          "b": "Groen",
+          "c": "Blou",
+          "d": "Pienk"
+        },
+        "hint": "Soos die boonste lig van 'n verkeerslig.",
+        "why": "'n Stopteken is rooi met wit letters."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T3-03-02-Q2",
+      "objective": "LS-G2-T3-03-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "A zebra crossing is for pedestrians.",
+        "hint": "It has white stripes.",
+        "why": "Pedestrians cross at a zebra crossing."
+      },
+      "af": {
+        "prompt": "'n Sebraoorgang is vir voetgangers.",
+        "hint": "Dit het wit strepe.",
+        "why": "Voetgangers steek oor by 'n sebraoorgang."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T3-03-02-Q3",
+      "objective": "LS-G2-T3-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does a stop sign mean?",
+        "options": {
+          "a": "Stop and look",
+          "b": "Go faster",
+          "c": "Turn around",
+          "d": "Park here"
+        },
+        "hint": "Read the word on it.",
+        "why": "A stop sign tells us to stop and look before going on."
+      },
+      "af": {
+        "prompt": "Wat beteken 'n stopteken?",
+        "options": {
+          "a": "Stop en kyk",
+          "b": "Ry vinniger",
+          "c": "Draai om",
+          "d": "Parkeer hier"
+        },
+        "hint": "Lees die woord daarop.",
+        "why": "'n Stopteken sê ons moet stop en kyk voor ons verder gaan."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T3-03-03-Q1",
+      "objective": "LS-G2-T3-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does the scholar patrol do?",
+        "options": {
+          "a": "Helps children cross safely",
+          "b": "Sells sweets",
+          "c": "Drives the bus",
+          "d": "Teaches maths"
+        },
+        "hint": "They stand at the crossing.",
+        "why": "The scholar patrol helps children cross the road safely."
+      },
+      "af": {
+        "prompt": "Wat doen die skolierpatrollie?",
+        "options": {
+          "a": "Help kinders veilig oorsteek",
+          "b": "Verkoop lekkers",
+          "c": "Bestuur die bus",
+          "d": "Gee wiskunde"
+        },
+        "hint": "Hulle staan by die oorgang.",
+        "why": "Die skolierpatrollie help kinders om veilig oor die pad te steek."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T3-03-03-Q2",
+      "objective": "LS-G2-T3-03-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "We wait for the patrol's sign.",
+        "hint": "They tell us when it is safe.",
+        "why": "We wait until the scholar patrol shows it is safe."
+      },
+      "af": {
+        "prompt": "Ons wag vir die patrollie.",
+        "hint": "Hulle sê wanneer dit veilig is.",
+        "why": "Ons wag totdat die skolierpatrollie wys dit is veilig."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T3-03-03-Q3",
+      "objective": "LS-G2-T3-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does the patrol hold?",
+        "options": {
+          "a": "A stop sign",
+          "b": "A ball",
+          "c": "A kite",
+          "d": "A book"
+        },
+        "hint": "Cars must stop.",
+        "why": "The scholar patrol holds up stop signs so cars stop."
+      },
+      "af": {
+        "prompt": "Wat hou die patrollie vas?",
+        "options": {
+          "a": "'n Stopbord",
+          "b": "'n Bal",
+          "c": "'n Vlieër",
+          "d": "'n Boek"
+        },
+        "hint": "Motors moet stop.",
+        "why": "Die skolierpatrollie hou stopborde op sodat motors stop."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T3-03-04-Q1",
+      "objective": "LS-G2-T3-03-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "How do traffic officers help?",
+        "options": {
+          "a": "Direct traffic",
+          "b": "Keep roads safe",
+          "c": "Stop speeding cars",
+          "d": "Bake bread"
+        },
+        "hint": "One is a baker's job.",
+        "why": "Traffic officers direct traffic and keep roads safe."
+      },
+      "af": {
+        "prompt": "Hoe help verkeersbeamptes?",
+        "options": {
+          "a": "Rig verkeer",
+          "b": "Hou paaie veilig",
+          "c": "Stop motors wat te vinnig ry",
+          "d": "Bak brood"
+        },
+        "hint": "Een is 'n bakker se werk.",
+        "why": "Verkeersbeamptes rig verkeer en hou paaie veilig."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "LS-G2-T3-03-04-Q2",
+      "objective": "LS-G2-T3-03-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Traffic officers help keep us safe.",
+        "hint": "Think of busy roads.",
+        "why": "Traffic officers make sure people follow road rules."
+      },
+      "af": {
+        "prompt": "Verkeersbeamptes help ons veilig hou.",
+        "hint": "Dink aan besige paaie.",
+        "why": "Verkeersbeamptes sorg dat mense padreëls volg."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T3-03-04-Q3",
+      "objective": "LS-G2-T3-03-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "An officer raises a hand. Cars...",
+        "options": {
+          "a": "stop",
+          "b": "speed up",
+          "c": "hoot",
+          "d": "turn around"
+        },
+        "hint": "A raised hand means stop.",
+        "why": "When a traffic officer raises a hand, cars must stop."
+      },
+      "af": {
+        "prompt": "'n Beampte lig 'n hand. Motors...",
+        "options": {
+          "a": "stop",
+          "b": "ry vinniger",
+          "c": "toet",
+          "d": "draai om"
+        },
+        "hint": "'n Opgehefte hand beteken stop.",
+        "why": "As 'n verkeersbeampte 'n hand oplig, moet motors stop."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T3-04-01-Q1",
+      "objective": "LS-G2-T3-04-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each helper to the job.",
+        "options": {
+          "a": "Clinic nurse",
+          "b": "Librarian",
+          "c": "After-care teacher"
+        },
+        "targets": {
+          "p": "Helps sick people",
+          "q": "Helps us find books",
+          "r": "Cares for us after school"
+        },
+        "hint": "Health, books and care after school.",
+        "why": "A nurse helps us stay healthy, a librarian helps with books, an after-care teacher looks after us after school."
+      },
+      "af": {
+        "prompt": "Pas elke helper by die werk.",
+        "options": {
+          "a": "Kliniekverpleegster",
+          "b": "Bibliotekaris",
+          "c": "Nasorgonderwyser"
+        },
+        "targets": {
+          "p": "Help siek mense",
+          "q": "Help ons boeke kry",
+          "r": "Pas ons ná skool op"
+        },
+        "hint": "Gesondheid, boeke en sorg ná skool.",
+        "why": "'n Verpleegster help ons gesond bly, 'n bibliotekaris help met boeke, 'n nasorgonderwyser pas ons ná skool op."
+      },
+      "answer": {
+        "a": "p",
+        "b": "q",
+        "c": "r"
+      }
+    },
+    {
+      "id": "LS-G2-T3-04-01-Q2",
+      "objective": "LS-G2-T3-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who helps us find books?",
+        "options": {
+          "a": "A librarian",
+          "b": "A pilot",
+          "c": "A farmer",
+          "d": "A plumber"
+        },
+        "hint": "They work at the library.",
+        "why": "A librarian helps us find books."
+      },
+      "af": {
+        "prompt": "Wie help ons boeke kry?",
+        "options": {
+          "a": "'n Bibliotekaris",
+          "b": "'n Vlieënier",
+          "c": "'n Boer",
+          "d": "'n Loodgieter"
+        },
+        "hint": "Hulle werk by die biblioteek.",
+        "why": "'n Bibliotekaris help ons boeke kry."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T3-04-01-Q3",
+      "objective": "LS-G2-T3-04-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A clinic nurse helps sick children.",
+        "hint": "Where do we go when sick?",
+        "why": "Clinic nurses help people who are sick or hurt."
+      },
+      "af": {
+        "prompt": "'n Kliniekverpleegster help siek kinders.",
+        "hint": "Waarheen gaan ons as ons siek is?",
+        "why": "Kliniekverpleegsters help mense wat siek of seer is."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T3-04-02-Q1",
+      "objective": "LS-G2-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who fixes a leaking tap?",
+        "options": {
+          "a": "A plumber",
+          "b": "A pilot",
+          "c": "A librarian",
+          "d": "A baker"
+        },
+        "hint": "They work with pipes.",
+        "why": "A plumber fixes taps and pipes."
+      },
+      "af": {
+        "prompt": "Wie maak 'n lekkende kraan reg?",
+        "options": {
+          "a": "'n Loodgieter",
+          "b": "'n Vlieënier",
+          "c": "'n Bibliotekaris",
+          "d": "'n Bakker"
+        },
+        "hint": "Hulle werk met pype.",
+        "why": "'n Loodgieter maak krane en pype reg."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T3-04-02-Q2",
+      "objective": "LS-G2-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who helps us learn to read?",
+        "options": {
+          "a": "A teacher",
+          "b": "A mechanic",
+          "c": "A farmer",
+          "d": "A driver"
+        },
+        "hint": "They work at school.",
+        "why": "Teachers help us learn to read."
+      },
+      "af": {
+        "prompt": "Wie help ons lees leer?",
+        "options": {
+          "a": "'n Onderwyser",
+          "b": "'n Werktuigkundige",
+          "c": "'n Boer",
+          "d": "'n Bestuurder"
+        },
+        "hint": "Hulle werk by die skool.",
+        "why": "Onderwysers help ons lees leer."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T3-04-02-Q3",
+      "objective": "LS-G2-T3-04-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "A dentist looks after our teeth.",
+        "hint": "Think of a check-up.",
+        "why": "A dentist checks and looks after teeth."
+      },
+      "af": {
+        "prompt": "'n Tandarts sorg vir ons tande.",
+        "hint": "Dink aan 'n ondersoek.",
+        "why": "'n Tandarts ondersoek en sorg vir tande."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T3-04-03-Q1",
+      "objective": "LS-G2-T3-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How do we ask for help?",
+        "options": {
+          "a": "\"Please, can you help me?\"",
+          "b": "\"Help me now!\"",
+          "c": "Pull their arm",
+          "d": "Shout loudly"
+        },
+        "hint": "Use polite words.",
+        "why": "We ask politely: \"Please, can you help me?\""
+      },
+      "af": {
+        "prompt": "Hoe vra ons vir hulp?",
+        "options": {
+          "a": "\"Kan u my help, asseblief?\"",
+          "b": "\"Help my nou!\"",
+          "c": "Trek aan hulle arm",
+          "d": "Skree hard"
+        },
+        "hint": "Gebruik beleefde woorde.",
+        "why": "Ons vra beleefd: \"Kan u my help, asseblief?\""
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T3-04-03-Q2",
+      "objective": "LS-G2-T3-04-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "We say thank you after help.",
+        "hint": "Good manners.",
+        "why": "We thank people who help us."
+      },
+      "af": {
+        "prompt": "Ons sê dankie ná hulp.",
+        "hint": "Goeie maniere.",
+        "why": "Ons bedank mense wat ons help."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T3-04-03-Q3",
+      "objective": "LS-G2-T3-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where can we ask for information?",
+        "options": {
+          "a": "At the information desk",
+          "b": "From a stranger's car",
+          "c": "In the street at night",
+          "d": "Nowhere"
+        },
+        "hint": "It has an \"i\" sign.",
+        "why": "We ask at an information desk, or a teacher, librarian or shop worker."
+      },
+      "af": {
+        "prompt": "Waar kan ons inligting vra?",
+        "options": {
+          "a": "By die inligtingstoonbank",
+          "b": "By 'n vreemde motor",
+          "c": "In die straat in die nag",
+          "d": "Nêrens"
+        },
+        "hint": "Dit het 'n \"i\"-teken.",
+        "why": "Ons vra by 'n inligtingstoonbank, of 'n onderwyser, bibliotekaris of winkelwerker."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T3-04-04-Q1",
+      "objective": "LS-G2-T3-04-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who comes to a fire?",
+        "options": {
+          "a": "The fire brigade",
+          "b": "A friend's mom",
+          "c": "A pizza shop",
+          "d": "The library"
+        },
+        "hint": "They put out fires.",
+        "why": "In a fire we call the fire brigade, or 112 from a cell phone."
+      },
+      "af": {
+        "prompt": "Wie kom na 'n brand?",
+        "options": {
+          "a": "Die brandweer",
+          "b": "'n Maat se ma",
+          "c": "'n Pizzawinkel",
+          "d": "Die biblioteek"
+        },
+        "hint": "Hulle blus brande.",
+        "why": "By 'n brand bel ons die brandweer, of 112 van 'n selfoon af."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T3-04-04-Q2",
+      "objective": "LS-G2-T3-04-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "What do we tell emergency services?",
+        "options": {
+          "a": "What happened",
+          "b": "Where we are",
+          "c": "Our favourite colour",
+          "d": "A joke"
+        },
+        "hint": "They need to find us.",
+        "why": "We tell them what happened and where we are."
+      },
+      "af": {
+        "prompt": "Wat sê ons vir nooddienste?",
+        "options": {
+          "a": "Wat gebeur het",
+          "b": "Waar ons is",
+          "c": "Ons gunstelingkleur",
+          "d": "'n Grap"
+        },
+        "hint": "Hulle moet ons kan vind.",
+        "why": "Ons sê vir hulle wat gebeur het en waar ons is."
+      },
+      "answer": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "LS-G2-T3-04-04-Q3",
+      "objective": "LS-G2-T3-04-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which number works from cell phones?",
+        "options": {
+          "a": "112",
+          "b": "999",
+          "c": "123",
+          "d": "100"
+        },
+        "hint": "It is three numbers: 1, 1, 2.",
+        "why": "In South Africa, 112 works from any cell phone in an emergency."
+      },
+      "af": {
+        "prompt": "Watter nommer werk van selfone?",
+        "options": {
+          "a": "112",
+          "b": "999",
+          "c": "123",
+          "d": "100"
+        },
+        "hint": "Dit is drie syfers: 1, 1, 2.",
+        "why": "In Suid-Afrika werk 112 van enige selfoon in 'n noodgeval."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T4-01-02-Q1",
+      "objective": "LS-G2-T4-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Our flag has six colours.",
+        "hint": "Count red, green, blue, black, gold and white.",
+        "why": "The flag has six colours: red, green, blue, black, gold and white."
+      },
+      "af": {
+        "prompt": "Ons vlag het ses kleure.",
+        "hint": "Tel rooi, groen, blou, swart, goud en wit.",
+        "why": "Die vlag het ses kleure: rooi, groen, blou, swart, goud en wit."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T4-01-02-Q2",
+      "objective": "LS-G2-T4-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Where can we see the flag?",
+        "options": {
+          "a": "At schools",
+          "b": "At government buildings",
+          "c": "At sports matches",
+          "d": "Inside a fridge"
+        },
+        "hint": "One does not fit.",
+        "why": "The flag flies at schools, government buildings and sports matches."
+      },
+      "af": {
+        "prompt": "Waar kan ons die vlag sien?",
+        "options": {
+          "a": "By skole",
+          "b": "By regeringsgeboue",
+          "c": "By sportwedstryde",
+          "d": "In 'n yskas"
+        },
+        "hint": "Een pas nie.",
+        "why": "Die vlag wapper by skole, regeringsgeboue en sportwedstryde."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "LS-G2-T4-01-02-Q3",
+      "objective": "LS-G2-T4-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which colour is in our flag?",
+        "options": {
+          "a": "Green",
+          "b": "Purple",
+          "c": "Pink",
+          "d": "Orange"
+        },
+        "hint": "Think of the Y shape.",
+        "why": "Green is one of the six colours of the South African flag."
+      },
+      "af": {
+        "prompt": "Watter kleur is in ons vlag?",
+        "options": {
+          "a": "Groen",
+          "b": "Pers",
+          "c": "Pienk",
+          "d": "Oranje"
+        },
+        "hint": "Dink aan die Y-vorm.",
+        "why": "Groen is een van die ses kleure van die Suid-Afrikaanse vlag."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T4-02-01-Q1",
+      "objective": "LS-G2-T4-02-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are ways of speaking?",
+        "options": {
+          "a": "Telling a story",
+          "b": "Singing a song",
+          "c": "Saying a poem",
+          "d": "Reading quietly"
+        },
+        "hint": "One uses only our eyes.",
+        "why": "We speak when we tell stories, sing and say poems."
+      },
+      "af": {
+        "prompt": "Wat is maniere van praat?",
+        "options": {
+          "a": "'n Storie vertel",
+          "b": "'n Liedjie sing",
+          "c": "'n Gedig opsê",
+          "d": "Stil lees"
+        },
+        "hint": "Een gebruik net ons oë.",
+        "why": "Ons praat as ons stories vertel, sing en gedigte opsê."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "LS-G2-T4-02-01-Q2",
+      "objective": "LS-G2-T4-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "We take turns in a conversation.",
+        "hint": "One talks, one listens.",
+        "why": "In a conversation people take turns to talk and listen."
+      },
+      "af": {
+        "prompt": "Ons beurt af in 'n gesprek.",
+        "hint": "Een praat, een luister.",
+        "why": "In 'n gesprek praat en luister mense om die beurt."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T4-02-01-Q3",
+      "objective": "LS-G2-T4-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which helps us talk far away?",
+        "options": {
+          "a": "phone",
+          "b": "book",
+          "c": "pencil",
+          "d": "ruler"
+        },
+        "hint": "We call with it.",
+        "why": "A phone lets us speak to people far away."
+      },
+      "af": {
+        "prompt": "Wat help ons ver praat?",
+        "options": {
+          "a": "foon",
+          "b": "boek",
+          "c": "potlood",
+          "d": "liniaal"
+        },
+        "hint": "Ons bel daarmee.",
+        "why": "'n Foon laat ons met mense ver weg praat."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "phone",
+        "b": "book",
+        "c": "pencil",
+        "d": "ruler"
+      }
+    },
+    {
+      "id": "LS-G2-T4-02-02-Q1",
+      "objective": "LS-G2-T4-02-02",
+      "format": "order",
+      "en": {
+        "prompt": "How do we send a letter?",
+        "options": {
+          "a": "Write the letter",
+          "b": "Put it in an envelope",
+          "c": "Write the address",
+          "d": "Post it"
+        },
+        "hint": "Posting is last.",
+        "why": "Write, put it in an envelope, write the address, then post it."
+      },
+      "af": {
+        "prompt": "Hoe stuur ons 'n brief?",
+        "options": {
+          "a": "Skryf die brief",
+          "b": "Sit dit in 'n koevert",
+          "c": "Skryf die adres",
+          "d": "Pos dit"
+        },
+        "hint": "Pos is laaste.",
+        "why": "Skryf, sit dit in 'n koevert, skryf die adres en pos dit dan."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "LS-G2-T4-02-02-Q2",
+      "objective": "LS-G2-T4-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What do we post?",
+        "options": {
+          "a": "letter",
+          "b": "ball",
+          "c": "cake",
+          "d": "chair"
+        },
+        "hint": "It goes in an envelope.",
+        "why": "We post letters and cards."
+      },
+      "af": {
+        "prompt": "Wat pos ons?",
+        "options": {
+          "a": "brief",
+          "b": "bal",
+          "c": "koek",
+          "d": "stoel"
+        },
+        "hint": "Dit gaan in 'n koevert.",
+        "why": "Ons pos briewe en kaartjies."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "letter",
+        "b": "ball",
+        "c": "cake",
+        "d": "chair"
+      }
+    },
+    {
+      "id": "LS-G2-T4-02-02-Q3",
+      "objective": "LS-G2-T4-02-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "We write birthday cards.",
+        "hint": "We write a message in it.",
+        "why": "Writing a card or letter is a way to communicate."
+      },
+      "af": {
+        "prompt": "Ons skryf verjaarsdagkaartjies.",
+        "hint": "Ons skryf 'n boodskap daarin.",
+        "why": "Om 'n kaartjie of brief te skryf, is 'n manier om te kommunikeer."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T4-02-03-Q1",
+      "objective": "LS-G2-T4-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why do we read instructions?",
+        "options": {
+          "a": "To know what to do",
+          "b": "To fall asleep",
+          "c": "To waste time",
+          "d": "To make noise"
+        },
+        "hint": "They tell us how.",
+        "why": "Instructions tell us what to do and how."
+      },
+      "af": {
+        "prompt": "Hoekom lees ons instruksies?",
+        "options": {
+          "a": "Om te weet wat om te doen",
+          "b": "Om aan die slaap te raak",
+          "c": "Om tyd te mors",
+          "d": "Om geraas te maak"
+        },
+        "hint": "Hulle sê vir ons hoe.",
+        "why": "Instruksies sê vir ons wat om te doen en hoe."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T4-02-03-Q2",
+      "objective": "LS-G2-T4-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does an advertisement do?",
+        "options": {
+          "a": "Tries to sell something",
+          "b": "Tells a bedtime story",
+          "c": "Cooks food",
+          "d": "Fixes cars"
+        },
+        "hint": "Think of a poster in a shop.",
+        "why": "An advertisement tries to make us buy something."
+      },
+      "af": {
+        "prompt": "Wat doen 'n advertensie?",
+        "options": {
+          "a": "Probeer iets verkoop",
+          "b": "Vertel 'n slaaptydstorie",
+          "c": "Kook kos",
+          "d": "Maak motors reg"
+        },
+        "hint": "Dink aan 'n plakkaat in 'n winkel.",
+        "why": "'n Advertensie probeer ons iets laat koop."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T4-02-03-Q3",
+      "objective": "LS-G2-T4-02-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "We read signs to stay safe.",
+        "hint": "Think of a STOP sign.",
+        "why": "Reading signs tells us what to do and keeps us safe."
+      },
+      "af": {
+        "prompt": "Tekens help ons veilig bly.",
+        "hint": "Dink aan 'n STOP-teken.",
+        "why": "Om tekens te lees, sê vir ons wat om te doen en hou ons veilig."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T4-02-04-Q1",
+      "objective": "LS-G2-T4-02-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one do we listen to?",
+        "options": {
+          "a": "radio",
+          "b": "book",
+          "c": "pencil",
+          "d": "map"
+        },
+        "hint": "It plays music and news.",
+        "why": "We listen to the radio."
+      },
+      "af": {
+        "prompt": "Na watter een luister ons?",
+        "options": {
+          "a": "radio",
+          "b": "boek",
+          "c": "potlood",
+          "d": "kaart"
+        },
+        "hint": "Dit speel musiek en nuus.",
+        "why": "Ons luister na die radio."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "radio",
+        "b": "book",
+        "c": "pencil",
+        "d": "map"
+      }
+    },
+    {
+      "id": "LS-G2-T4-02-04-Q2",
+      "objective": "LS-G2-T4-02-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "We listen with our ears.",
+        "hint": "Which sense do we use?",
+        "why": "We use our ears to listen to stories and the radio."
+      },
+      "af": {
+        "prompt": "Ons luister met ons ore.",
+        "hint": "Watter sintuig gebruik ons?",
+        "why": "Ons gebruik ons ore om na stories en die radio te luister."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T4-02-04-Q3",
+      "objective": "LS-G2-T4-02-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which can we listen to?",
+        "options": {
+          "a": "A story",
+          "b": "The radio",
+          "c": "A song",
+          "d": "A picture"
+        },
+        "hint": "We look at one of these.",
+        "why": "We listen to stories, the radio and songs. We look at pictures."
+      },
+      "af": {
+        "prompt": "Waarna kan ons luister?",
+        "options": {
+          "a": "'n Storie",
+          "b": "Die radio",
+          "c": "'n Liedjie",
+          "d": "'n Prent"
+        },
+        "hint": "Ons kyk na een hiervan.",
+        "why": "Ons luister na stories, die radio en liedjies. Ons kyk na prente."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "LS-G2-T4-02-05-Q1",
+      "objective": "LS-G2-T4-02-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How do many deaf people talk?",
+        "options": {
+          "a": "With sign language",
+          "b": "By shouting",
+          "c": "By whistling",
+          "d": "They cannot"
+        },
+        "hint": "They use their hands.",
+        "why": "Many deaf people use sign language with their hands."
+      },
+      "af": {
+        "prompt": "Hoe praat baie dowe mense?",
+        "options": {
+          "a": "Met gebaretaal",
+          "b": "Deur te skree",
+          "c": "Deur te fluit",
+          "d": "Hulle kan nie"
+        },
+        "hint": "Hulle gebruik hulle hande.",
+        "why": "Baie dowe mense gebruik gebaretaal met hulle hande."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T4-02-05-Q2",
+      "objective": "LS-G2-T4-02-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A wave goodbye is a...",
+        "options": {
+          "a": "gesture",
+          "b": "song",
+          "c": "letter",
+          "d": "poem"
+        },
+        "hint": "We say it with our hands.",
+        "why": "Waving goodbye is a gesture: talking with our body."
+      },
+      "af": {
+        "prompt": "'n Totsiens-waai is 'n...",
+        "options": {
+          "a": "gebaar",
+          "b": "liedjie",
+          "c": "brief",
+          "d": "gedig"
+        },
+        "hint": "Ons sê dit met ons hande.",
+        "why": "Om totsiens te waai is 'n gebaar: praat met ons liggaam."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T4-02-05-Q3",
+      "objective": "LS-G2-T4-02-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "Some people read lips.",
+        "hint": "They watch the mouth.",
+        "why": "Some people understand by watching how lips move."
+      },
+      "af": {
+        "prompt": "Party mense lees lippe.",
+        "hint": "Hulle kyk na die mond.",
+        "why": "Party mense verstaan deur te kyk hoe lippe beweeg."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T4-03-01-Q1",
+      "objective": "LS-G2-T4-03-01",
+      "format": "order",
+      "en": {
+        "prompt": "Order getting ready for bed.",
+        "options": {
+          "a": "Bath",
+          "b": "Brush teeth",
+          "c": "Read a story",
+          "d": "Sleep"
+        },
+        "hint": "Sleep is last.",
+        "why": "Bath, brush teeth, read a story, then sleep."
+      },
+      "af": {
+        "prompt": "Rangskik hoe ons bed toe gaan.",
+        "options": {
+          "a": "Bad",
+          "b": "Borsel tande",
+          "c": "Lees 'n storie",
+          "d": "Slaap"
+        },
+        "hint": "Slaap is laaste.",
+        "why": "Bad, borsel tande, lees 'n storie en slaap dan."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "LS-G2-T4-03-01-Q2",
+      "objective": "LS-G2-T4-03-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "We dream while we sleep.",
+        "hint": "Pictures in our sleep.",
+        "why": "Dreams happen while we sleep."
+      },
+      "af": {
+        "prompt": "Ons droom terwyl ons slaap.",
+        "hint": "Prente in ons slaap.",
+        "why": "Drome gebeur terwyl ons slaap."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T4-03-01-Q3",
+      "objective": "LS-G2-T4-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What do children do at night?",
+        "options": {
+          "a": "Sleep",
+          "b": "Go to school",
+          "c": "Sunbathe",
+          "d": "Play in the sun"
+        },
+        "hint": "It is dark.",
+        "why": "At night children sleep."
+      },
+      "af": {
+        "prompt": "Wat doen kinders snags?",
+        "options": {
+          "a": "Slaap",
+          "b": "Gaan skool toe",
+          "c": "Sonbad",
+          "d": "In die son speel"
+        },
+        "hint": "Dit is donker.",
+        "why": "Snags slaap kinders."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T4-03-02-Q1",
+      "objective": "LS-G2-T4-03-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Who often works at night?",
+        "options": {
+          "a": "Security guards",
+          "b": "Doctors",
+          "c": "Truck drivers",
+          "d": "School teachers"
+        },
+        "hint": "One works in the day at school.",
+        "why": "Security guards, doctors and truck drivers often work at night."
+      },
+      "af": {
+        "prompt": "Wie werk dikwels snags?",
+        "options": {
+          "a": "Sekuriteitswagte",
+          "b": "Dokters",
+          "c": "Vragmotorbestuurders",
+          "d": "Skoolonderwysers"
+        },
+        "hint": "Een werk bedags by die skool.",
+        "why": "Sekuriteitswagte, dokters en vragmotorbestuurders werk dikwels snags."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "LS-G2-T4-03-02-Q2",
+      "objective": "LS-G2-T4-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why do doctors work at night?",
+        "options": {
+          "a": "People get sick at night too",
+          "b": "To sell food",
+          "c": "To watch TV",
+          "d": "To sleep at work"
+        },
+        "hint": "Hospitals never close.",
+        "why": "Doctors work at night because people need help at any time."
+      },
+      "af": {
+        "prompt": "Hoekom werk dokters snags?",
+        "options": {
+          "a": "Mense word ook snags siek",
+          "b": "Om kos te verkoop",
+          "c": "Om TV te kyk",
+          "d": "Om by die werk te slaap"
+        },
+        "hint": "Hospitale maak nooit toe nie.",
+        "why": "Dokters werk snags omdat mense enige tyd siek kan word."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G2-T4-03-02-Q3",
+      "objective": "LS-G2-T4-03-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Some pilots fly planes at night.",
+        "hint": "Planes fly day and night.",
+        "why": "Pilots fly planes day and night."
+      },
+      "af": {
+        "prompt": "Party vlieëniers vlieg snags.",
+        "hint": "Vliegtuie vlieg dag en nag.",
+        "why": "Vlieëniers vlieg vliegtuie dag en nag."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G2-T4-03-03-Q1",
+      "objective": "LS-G2-T4-03-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Tap the night animals.",
+        "options": {
+          "a": "owl",
+          "b": "leopard",
+          "c": "bat",
+          "d": "cow"
+        },
+        "hint": "One sleeps at night.",
+        "why": "Owls, leopards and bats are active at night."
+      },
+      "af": {
+        "prompt": "Tik die nagdiere.",
+        "options": {
+          "a": "uil",
+          "b": "luiperd",
+          "c": "vlermuis",
+          "d": "koei"
+        },
+        "hint": "Een slaap snags.",
+        "why": "Uile, luiperds en vlermuise is snags aktief."
+      },
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ],
+      "pictures": {
+        "a": "owl",
+        "b": "leopard",
+        "c": "bat",
+        "d": "cow"
+      }
+    },
+    {
+      "id": "LS-G2-T4-03-03-Q2",
+      "objective": "LS-G2-T4-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which bird hunts at night?",
+        "options": {
+          "a": "owl",
+          "b": "chicken",
+          "c": "duck",
+          "d": "parrot"
+        },
+        "hint": "It has big eyes.",
+        "why": "Owls hunt at night."
+      },
+      "af": {
+        "prompt": "Watter voël jag snags?",
+        "options": {
+          "a": "uil",
+          "b": "hoender",
+          "c": "eend",
+          "d": "papegaai"
+        },
+        "hint": "Dit het groot oë.",
+        "why": "Uile jag snags."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "owl",
+        "b": "chicken",
+        "c": "duck",
+        "d": "parrot"
+      }
+    },
+    {
+      "id": "LS-G2-T4-03-03-Q3",
+      "objective": "LS-G2-T4-03-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "A jackal comes out at night.",
+        "hint": "We hear it howl in the dark.",
+        "why": "Jackals are often active at night."
+      },
+      "af": {
+        "prompt": "'n Jakkals kom snags uit.",
+        "hint": "Ons hoor hom in die donker huil.",
+        "why": "Jakkalse is dikwels snags aktief."
+      },
+      "answer": "true"
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "LS-G2-T1-02-02",
+      "why": "Classroom only for now (Stage 39 flag 2, like open question 77): this objective includes bullying, a sensitive topic. Waiting for the founder's decision on sensitive topics."
+    },
+    {
+      "objective": "LS-G2-T1-03-04",
+      "why": "About the child's own life (their details, school, family or what they can do): talked about at home and in class. The app never asks a child about themselves."
+    },
+    {
+      "objective": "LS-G2-T1-04-03",
+      "why": "Classroom only for now (Stage 39 flag 2, like open question 77): smoking, alcohol and drugs are sensitive topics. Waiting for the founder's decision on sensitive topics."
+    },
+    {
+      "objective": "LS-G2-T1-05-01",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-05-02",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-05-03",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-05-04",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-05-05",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-05-06",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-05-07",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-05-08",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-05-09",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-05-10",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-05-11",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-05-12",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-05-13",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-06-01",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-06-02",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-06-03",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-07-01",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-07-02",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-07-03",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-07-04",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-07-05",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-07-06",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-07-07",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-07-08",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-07-09",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-07-10",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-07-11",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-07-12",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-07-13",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-07-14",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T1-07-15",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-05-01",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-05-02",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-05-03",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-05-04",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-05-05",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-05-06",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-05-07",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-05-08",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-05-09",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-05-10",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-05-11",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-06-01",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-06-02",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-06-03",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-07-01",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-07-02",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-07-03",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-07-04",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-07-05",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-07-06",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-07-07",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-07-08",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-07-09",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-07-10",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-07-11",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-07-12",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-07-13",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-07-14",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-07-15",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-07-16",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-07-17",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-07-18",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-07-19",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-07-20",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T2-07-21",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-05-01",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-05-02",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-05-03",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-05-04",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-05-05",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-05-06",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-05-07",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-05-08",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-05-09",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-05-10",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-05-11",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-05-12",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-05-13",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-06-01",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-06-02",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-06-03",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-07-01",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-07-02",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-07-03",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-07-04",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-07-05",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-07-06",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-07-07",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-07-08",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-07-09",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-07-10",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-07-11",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-07-12",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-07-13",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-07-14",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-07-15",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-07-16",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-07-17",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-07-18",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-07-19",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T3-07-20",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-01-01",
+      "why": "Needs a map of South Africa and the child's own province and home: done with a map in class, never asked in the app."
+    },
+    {
+      "objective": "LS-G2-T4-01-03",
+      "why": "Listening to and singing the national anthem: done aloud in class."
+    },
+    {
+      "objective": "LS-G2-T4-05-01",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-05-02",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-05-03",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-05-04",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-05-05",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-05-06",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-05-07",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-05-08",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-05-09",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-05-10",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-05-11",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-06-01",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-06-02",
+      "why": "Creative Arts (singing, moving, drama, drawing, making): done with the body and hands in class, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-07-01",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-07-02",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-07-03",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-07-04",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-07-05",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-07-06",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-07-07",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-07-08",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-07-09",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-07-10",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-07-11",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-07-12",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-07-13",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-07-14",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-07-15",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-07-16",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    },
+    {
+      "objective": "LS-G2-T4-07-17",
+      "why": "Physical Education: the child takes part in movement, games and play. Done, not tapped."
+    }
+  ]
+}
