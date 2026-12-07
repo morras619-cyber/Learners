@@ -62,18 +62,18 @@ Additional Language Grades 4-7 now match English: practice for every reading and
 (32 topics each), with listening, speaking and longer writing classroom only. Still none: Grades
 1-3 English and Afrikaans, Life Skills, Life Orientation, EMS and Creative Arts.
 
-| Stage | Kind    | Work                                                                                                                          |
-| ----- | ------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| 32    | Game    | **Daily missions:** "Today's adventure" - **done**                                                                            |
-| 33    | Content | **Afrikaans Home Language Grades 6-7 and Afrikaans First Additional Language Grades 4-7** (the paused 30c onwards) - **done** |
-| 34    | Game    | **Different activity types:** quick challenge, memory challenge, mastery challenge, puzzles - **done**                        |
-| 35    | Content | **Life Skills Grades 4-6; Grade 7 Life Orientation, EMS and Creative Arts theory**                                            |
-| 36    | Game    | **Character artwork and companion reactions** (the artwork refresh; 12 animals, expressions)                                  |
-| 37    | Content | **Grades 1-3 English, Afrikaans and Life Skills** (after the read-aloud decision, below)                                      |
-| 38    | Game    | **Learning world map:** a region per subject; areas open as the child learns (never locking topics)                           |
-| 39    | Game    | **Collections and the animal's home:** achievements for things learned; decorating, cosmetic only                             |
-| 40    | Game    | **Age-adapted look:** Grades 1-3 (discovery), 4-5 (adventure), 6-7 (mastery), same parts underneath                           |
-| 41    | Game    | **In-house measurement:** return rates, finished sessions, built from our own data, after the lawyer review                   |
+| Stage | Kind    | Work                                                                                                                                       |
+| ----- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| 32    | Game    | **Daily missions:** "Today's adventure" - **done**                                                                                         |
+| 33    | Content | **Afrikaans Home Language Grades 6-7 and Afrikaans First Additional Language Grades 4-7** (the paused 30c onwards) - **done**              |
+| 34    | Game    | **Different activity types:** quick challenge, memory challenge, mastery challenge, puzzles - **done**                                     |
+| 35    | Content | **Grades 1-3 English Home Language** (founder decision, 7 December 2026: moved forward; plan in `stage-35-grade1-3-english-hl.md`)         |
+| 36    | Game    | **Character artwork and companion reactions** (the artwork refresh; 12 animals, expressions)                                               |
+| 37    | Content | **Life Skills Grades 4-6; Grade 7 Life Orientation, EMS and Creative Arts theory**; then Grades 1-3 English FAL, Afrikaans and Life Skills |
+| 38    | Game    | **Learning world map:** a region per subject; areas open as the child learns (never locking topics)                                        |
+| 39    | Game    | **Collections and the animal's home:** achievements for things learned; decorating, cosmetic only                                          |
+| 40    | Game    | **Age-adapted look:** Grades 1-3 (discovery), 4-5 (adventure), 6-7 (mastery), same parts underneath                                        |
+| 41    | Game    | **In-house measurement:** return rates, finished sessions, built from our own data, after the lawyer review                                |
 
 Content stages follow the content plan of Stage 25 (`docs/specs/stage-25-questions-for-every-subject.md`):
 drafts, the prototype banner, nothing invented about CAPS, and only what the app can mark for
@@ -98,8 +98,8 @@ re-measured at the end of every content stage and reported.
 
 - Check the cited studies against the original papers before quoting them (offered to the
   founder).
-- Grades 1-3: read-aloud audio for children who cannot read yet? This decides how Stage 37 is
-  built (to ask the founder before Stage 37's plan).
+- ~~Grades 1-3 read-aloud~~ decided 7 December 2026: recordings later; start without sound,
+  with a hidden "Read to me" button (Stage 35).
 - A costed plan for teacher review: how many questions, roughly how many hours, in what order
   (offered to the founder; needed for the coverage target).
 - The artwork: source, right to use it, separate files (open question 72).
