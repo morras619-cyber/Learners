@@ -10,6 +10,7 @@
  *   cannot read is "unmarkable" and never counts, right or wrong.
  */
 import { z } from "zod";
+import { isPictureWord } from "./pictures";
 
 export const FORMATS = [
   "choose_one",
@@ -20,6 +21,7 @@ export const FORMATS = [
   "word_bank",
   "true_false",
   "spell",
+  "build_word",
 ] as const;
 export type Format = (typeof FORMATS)[number];
 
@@ -33,6 +35,7 @@ export const DB_TYPE = {
   word_bank: "word_bank",
   true_false: "true_false",
   spell: "spell",
+  build_word: "build_word",
 } as const satisfies Record<Format, string>;
 
 /** Option keys: short, lower-case letters and digits, so an answer like "a:1,b:2" is unambiguous. */
@@ -92,6 +95,18 @@ export const QuestionSchema = z
     wordLanguage: z.enum(["en", "af"]).optional(),
     /** Wrong option key -> the mix-up it may show (one tap formats only). */
     mixUps: z.record(Key, MixUpCode).optional(),
+    /**
+     * Grades 1-3 (Stage 35): a big picture above the question, from the picture list
+     * (src/questions/pictures.ts), e.g. the cat in "Which one rhymes with cat?".
+     */
+    picture: z.string().optional(),
+    /** Grades 1-3: option key -> its picture-word; the option's text must be that word. */
+    pictures: z.record(Key, z.string()).optional(),
+    /**
+     * Grades 1-3: false hides the words under the pictures ("Which one starts with b?" must
+     * not show "ball"). Screen readers still say the word.
+     */
+    showWords: z.boolean().optional(),
   })
   .strict();
 export type QuestionDef = z.infer<typeof QuestionSchema>;
@@ -168,6 +183,7 @@ const OPTION_COUNT: Record<Format, [number, number] | null> = {
   word_bank: [2, 4],
   true_false: null,
   spell: null,
+  build_word: [2, 8],
 };
 /** Formats where the child taps exactly one option; only these can name a mix-up per option. */
 const ONE_TAP: Format[] = ["choose_one", "best_explanation", "word_bank", "true_false"];
@@ -179,6 +195,30 @@ const sameList = (a: string[], b: string[]) =>
 const count = (text: string, part: string) => text.split(part).length - 1;
 /** The spelled word as stored and compared: trimmed, one Unicode form, lower case. */
 export const normaliseWord = (w: string) => w.normalize("NFC").trim().toLocaleLowerCase("en");
+/** A "make the word" tile: 1-3 lower-case letters ("c", "sh", "igh"). */
+const TILE = /^\p{Ll}{1,3}$/u;
+
+/**
+ * Make the word: tile keys that build `word`, each tile used at most once, or null when the
+ * tiles cannot make it.
+ */
+export function tilesFor(tiles: Record<string, string>, word: string): string[] | null {
+  const entries = Object.entries(tiles);
+  const go = (rest: string, used: string[]): string[] | null => {
+    if (rest === "") return used;
+    for (const [k, t] of entries) {
+      if (!used.includes(k) && rest.startsWith(t)) {
+        const found = go(rest.slice(t.length), [...used, k]);
+        if (found) return found;
+      }
+    }
+    return null;
+  };
+  return go(word, []);
+}
+
+/** How many words a prompt has (for the Grades 1-3 limits). */
+const wordCount = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
 
 /** Everything wrong with one question (empty when it is fine). */
 export function questionProblems(q: QuestionDef): string[] {
@@ -205,7 +245,7 @@ export function questionProblems(q: QuestionDef): string[] {
     ["en", en],
     ["af", af],
   ] as const) {
-    for (const part of [block.options, block.targets]) {
+    for (const part of format === "build_word" ? [] : [block.options, block.targets]) {
       const texts = Object.values(part ?? {}).map((t) => t.toLocaleLowerCase("en"));
       if (new Set(texts).size !== texts.length) p.push(`${lang}: two options are the same`);
     }
@@ -261,9 +301,36 @@ export function questionProblems(q: QuestionDef): string[] {
       }
       if (!q.wordLanguage) p.push("spell needs wordLanguage");
       break;
+    case "build_word": {
+      const tiles = en.options ?? {};
+      for (const [k, t] of Object.entries(tiles)) {
+        if (!TILE.test(t)) p.push(`tile "${k}" must be 1-3 lower-case letters`);
+      }
+      if (typeof a !== "string" || !WORD.test(a) || a !== normaliseWord(a)) {
+        p.push("the answer must be one lower-case word, letters only, at most 20");
+      } else if (!tilesFor(tiles, a)) {
+        p.push(`the tiles cannot make "${a}"`);
+      } else if (tilesFor(tiles, a)!.length < 2) {
+        p.push("the word must take at least 2 tiles");
+      }
+      break;
+    }
   }
   if (format !== "spell" && (q.accept || q.wordLanguage)) {
     p.push("accept and wordLanguage are for spell only");
+  }
+  // Pictures (Grades 1-3): only words on the picture list, each on its own option.
+  if (q.picture !== undefined && !isPictureWord(q.picture)) {
+    p.push(`picture "${q.picture}" is not on the picture list`);
+  }
+  for (const [k, w] of Object.entries(q.pictures ?? {})) {
+    if (!keys.includes(k)) p.push(`picture on "${k}", which is not an option`);
+    else if (!isPictureWord(w)) p.push(`picture "${w}" is not on the picture list`);
+    else if (en.options?.[k] !== w) p.push(`option "${k}" must be the picture's word "${w}"`);
+  }
+  if (q.pictures && format === "build_word") p.push("make the word has letter tiles, not pictures");
+  if (q.showWords !== undefined && !q.pictures && q.picture === undefined) {
+    p.push("showWords is only for questions with pictures");
   }
   // Mix-ups name wrong options of one-tap formats; "best explanation" names one for every wrong.
   const wrongKeys = format === "true_false" ? TRUE_FALSE.filter((k) => k !== a) : keys;
@@ -278,6 +345,16 @@ export function questionProblems(q: QuestionDef): string[] {
   }
   return p;
 }
+
+/**
+ * Grades 1-3 language subjects (Stage 35): the most choices in a one-tap question and the
+ * longest story, in words.
+ */
+const YOUNG: Record<number, { choices: number; storyWords: number }> = {
+  1: { choices: 3, storyWords: 30 },
+  2: { choices: 4, storyWords: 60 },
+  3: { choices: 4, storyWords: 120 },
+};
 
 /** Everything wrong with a whole file (empty when it can be imported). */
 export function fileProblems(file: QuestionFile): string[] {
@@ -298,9 +375,17 @@ export function fileProblems(file: QuestionFile): string[] {
     if (!ownOnly(text)) p.push(`mix-up ${code}: a language subject has its own language only`);
   }
   const used = new Set(file.questions.flatMap((q) => (q.passage ? [q.passage] : [])));
+  // Grades 1-3 language subjects (Stage 35): for children who are only starting to read.
+  const young = own ? YOUNG[file.grade] : undefined;
   for (const [id, passage] of Object.entries(file.passages)) {
     if (!ownOnly(passage)) p.push(`passage ${id}: a language subject has its own language only`);
     if (!used.has(id)) p.push(`passage ${id} is not used by any question`);
+    const words = wordCount(passage.en.text);
+    if (young && words > young.storyWords) {
+      p.push(
+        `passage ${id}: ${words} words, Grade ${file.grade} stories have at most ${young.storyWords}`,
+      );
+    }
   }
   for (const q of file.questions) {
     if (!ownOnly(q)) {
@@ -314,6 +399,18 @@ export function fileProblems(file: QuestionFile): string[] {
       prompts.add(key);
     }
     for (const problem of questionProblems(q)) p.push(`${q.id}: ${problem}`);
+    if (young) {
+      const b = q[own!];
+      // A word-bank sentence is the content itself; every other prompt is a short instruction.
+      const max = q.format === "word_bank" ? 12 : 6;
+      if (wordCount(b.prompt) > max) {
+        p.push(`${q.id}: Grade ${file.grade} prompts have at most ${max} words`);
+      }
+      const options = Object.keys(b.options ?? {}).length;
+      if (ONE_TAP.includes(q.format) && options > young.choices) {
+        p.push(`${q.id}: Grade ${file.grade} questions have at most ${young.choices} choices`);
+      }
+    }
     if (q.passage && !file.passages[q.passage]) {
       p.push(`${q.id}: passage ${q.passage} is not in "passages"`);
     }
@@ -342,6 +439,8 @@ export type MarkKey = {
   answer: QuestionDef["answer"];
   accept?: string[];
   mixUps?: Record<string, string>;
+  /** Make the word only: each tile key's letters. */
+  tiles?: Record<string, string>;
 };
 
 export function markKey(q: QuestionDef): MarkKey {
@@ -352,6 +451,7 @@ export function markKey(q: QuestionDef): MarkKey {
     answer: q.answer,
     ...(q.accept && { accept: q.accept }),
     ...(q.mixUps && { mixUps: q.mixUps }),
+    ...(q.format === "build_word" && { tiles: { ...q.en.options } }),
   };
 }
 
@@ -376,7 +476,8 @@ function keyList(raw: string): string[] | null {
  *  - one key ("b") for choose one, best explanation, word bank, true/false ("true");
  *  - keys joined by commas for choose all ("a,c", any order) and order ("c,a,b", in order);
  *  - pairs for match ("a:2,b:1", every left key once, every right key once);
- *  - the word for spell (letters only, at most 20).
+ *  - the word for spell (letters only, at most 20);
+ *  - tile keys in the order tapped for make the word ("c,a,b"; each tile at most once).
  * Anything else is unmarkable and must not be stored as an answer.
  */
 export function markAnswer(k: MarkKey, raw: string): Marked {
@@ -427,12 +528,21 @@ export function markAnswer(k: MarkKey, raw: string): Marked {
       const ok = word === k.answer || (k.accept ?? []).includes(word);
       return { status: ok ? "right" : "wrong", given: word };
     }
+    case "build_word": {
+      const list = keyList(raw);
+      if (!list || list.length === 0 || new Set(list).size !== list.length) return UNMARKABLE;
+      if (!list.every((x) => k.keys.includes(x))) return UNMARKABLE;
+      // Right when the tiles make the word, whichever of two same tiles was tapped.
+      const word = list.map((x) => k.tiles?.[x] ?? "").join("");
+      return { status: word === k.answer ? "right" : "wrong", given: list.join(",") };
+    }
   }
 }
 
 /** A right answer, in the same form the child sends (for tests and the made-up demo only). */
 export function rightAnswer(k: MarkKey): string {
   const a = k.answer;
+  if (k.format === "build_word") return tilesFor(k.tiles ?? {}, a as string)!.join(",");
   if (k.format === "match") {
     return Object.entries(a as Record<string, string>)
       .map(([l, r]) => `${l}:${r}`)
@@ -463,6 +573,11 @@ export function wrongAnswer(k: MarkKey): string {
     case "spell":
       // One letter more (or fewer, at the 20-letter limit): still a word, never the key.
       return (a as string).length >= 20 ? (a as string).slice(0, -1) : `${a as string}x`;
+    case "build_word": {
+      // The right tiles but the last one left off: never the whole word.
+      const right = tilesFor(k.tiles ?? {}, a as string)!;
+      return right.length > 1 ? right.slice(0, -1).join(",") : k.keys.find((x) => x !== right[0])!;
+    }
   }
 }
 
@@ -474,8 +589,14 @@ export type TapView = {
   /** Reading questions: the passage to read first, in the child's language. */
   passage?: Passage;
   prompt: string;
-  /** In the order shown (shuffled, except true/false). */
-  options: { key: string; text: string }[];
+  /** In the order shown (shuffled, except true/false). Grades 1-3: a picture (emoji) too. */
+  options: { key: string; text: string; emoji?: string }[];
+  /** Grades 1-3: the big picture above the question. */
+  picture?: { emoji: string; word: string };
+  /** Grades 1-3: false hides the words under the pictures (screen readers still say them). */
+  showWords?: boolean;
+  /** The language the question is written in (a language subject's own; for "Read to me"). */
+  language?: "en" | "af";
   /** Match only, shuffled. */
   targets?: { key: string; text: string }[];
   hint: string;
@@ -495,6 +616,7 @@ export function answerInWords(
     case "true_false":
       return q.answer === "true" ? labels.true : labels.false;
     case "spell":
+    case "build_word":
       return q.answer as string;
     case "choose_all":
       return (q.answer as string[]).map(opt).join(", ");

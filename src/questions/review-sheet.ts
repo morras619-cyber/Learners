@@ -5,6 +5,10 @@
  * without opening the app. Written by `npm run review:questions`; a test checks it is current.
  */
 import { answerInWords, GAP, type QuestionDef, type QuestionFile } from "./formats";
+import { isPictureWord, PICTURES } from "./pictures";
+
+/** A picture-word as the reviewer sees it: the emoji and the word. */
+const pic = (w: string) => (isPictureWord(w) ? `${PICTURES[w]} ${w}` : w);
 
 const FORMAT_NAMES: Record<QuestionDef["format"], string> = {
   choose_one: "Choose one",
@@ -15,6 +19,7 @@ const FORMAT_NAMES: Record<QuestionDef["format"], string> = {
   word_bank: "Word bank",
   true_false: "True or false",
   spell: "Spell it",
+  build_word: "Make the word (letter tiles)",
 };
 
 /** Keep table cells on one line and their pipes literal. */
@@ -81,6 +86,7 @@ export function questionSheet(file: QuestionFile, source: string): string {
         );
       if (q.passage) row("Passage", q.passage, q.passage);
       row("Question", q.en.prompt, q.af.prompt);
+      if (q.picture) row("Picture", pic(q.picture), pic(q.picture));
       for (const key of Object.keys(q.en.options ?? {})) {
         const mark =
           q.format === "order"
@@ -90,7 +96,9 @@ export function questionSheet(file: QuestionFile, source: string): string {
               : [q.answer].flat().includes(key)
                 ? " ✔"
                 : "";
-        row(`Option ${key}${mark}`, q.en.options![key], q.af.options![key]);
+        const shown = (text: string) => (q.pictures?.[key] ? pic(text) : text);
+        const label = q.format === "build_word" ? `Tile ${key}` : `Option ${key}${mark}`;
+        row(label, shown(q.en.options![key]), shown(q.af.options![key]));
       }
       for (const key of Object.keys(q.en.targets ?? {})) {
         row(`Partner ${key}`, q.en.targets![key], q.af.targets![key]);
@@ -104,6 +112,7 @@ export function questionSheet(file: QuestionFile, source: string): string {
         row(`Mix-up if ${key}: ${code}`, text.en, text.af);
       }
       if (q.format === "word_bank") out.push("", `The gap is shown as \`${GAP}\`.`);
+      if (q.showWords === false) out.push("", "The child sees the pictures without their words.");
       if (q.format === "spell")
         out.push("", `Letter keyboard: ${q.wordLanguage === "af" ? "Afrikaans" : "English"}.`);
       out.push("");

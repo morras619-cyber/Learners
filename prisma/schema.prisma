@@ -338,6 +338,7 @@ enum QuestionType {
   word_bank
   true_false
   spell
+  build_word // "make the word" (Stage 35): tap letter tiles in order
 
   @@schema("curriculum")
 }

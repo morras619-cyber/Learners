@@ -26,6 +26,8 @@ import {
   QuestionImportError,
   storedContent,
 } from "./import";
+import { PICTURES } from "./pictures";
+import { clipId, clipUrl } from "./read-aloud";
 import { questionSheet, sheetPath } from "./review-sheet";
 
 const block = (options?: Record<string, string>, extra: object = {}) => ({
@@ -108,6 +110,13 @@ const QUESTIONS: Record<string, QuestionDef> = {
     accept: ["color"],
     wordLanguage: "en",
   },
+  build_word: {
+    id: "T-9",
+    objective: "X",
+    format: "build_word",
+    ...both(undefined, { options: { a: "c", b: "a", c: "t", d: "s" } }),
+    answer: "cat",
+  },
 };
 
 /** Every answer a child could build by tapping, for small questions. */
@@ -129,6 +138,11 @@ function everyTapAnswer(k: MarkKey): string[] {
       return perms(k.targets!).map((p) => k.keys.map((l, i) => `${l}:${p[i]}`).join(","));
     case "spell":
       return [];
+    case "build_word":
+      return subsets(k.keys)
+        .filter((s) => s.length > 0)
+        .flatMap(perms)
+        .map((p) => p.join(","));
     default:
       return k.keys;
   }
@@ -449,4 +463,132 @@ describe("the review sheets", () => {
       expect(readFileSync(path, "utf8")).toBe(made);
     });
   }
+});
+
+describe("Grades 1-3: pictures and make the word (Stage 35)", () => {
+  const pictureQ: QuestionDef = {
+    id: "P-1",
+    objective: "X",
+    format: "choose_one",
+    ...both(),
+    en: { ...block({ a: "ball", b: "sun", c: "cat" }), prompt: "Which one starts with b?" },
+    af: { ...block({ a: "ball", b: "sun", c: "cat" }), prompt: "Which one starts with b?" },
+    pictures: { a: "ball", b: "sun", c: "cat" },
+    showWords: false,
+    answer: "a",
+  };
+
+  it("a picture question passes; pictures must be on the list and match their option", () => {
+    expect(questionProblems(pictureQ)).toEqual([]);
+    expect(
+      questionProblems({ ...pictureQ, pictures: { ...pictureQ.pictures, a: "unicorn" } }),
+    ).toContain('picture "unicorn" is not on the picture list');
+    expect(
+      questionProblems({ ...pictureQ, pictures: { ...pictureQ.pictures, a: "bat" } }),
+    ).toContain('option "a" must be the picture\'s word "bat"');
+    expect(questionProblems({ ...pictureQ, picture: "dragon" })).toContain(
+      'picture "dragon" is not on the picture list',
+    );
+    expect(questionProblems({ ...pictureQ, pictures: undefined })).toContain("showWords is only for questions with pictures");
+  });
+
+  it("make the word: two tiles with the same letter are both right", () => {
+    const q: QuestionDef = {
+      ...QUESTIONS.build_word,
+      ...both(undefined, { options: { a: "m", b: "u", c: "m", d: "t" } }),
+      answer: "mum",
+    };
+    expect(questionProblems(q)).toEqual([]);
+    const k = markKey(q);
+    expect(markAnswer(k, "a,b,c")).toEqual({ status: "right", given: "a,b,c" });
+    expect(markAnswer(k, "c,b,a")).toEqual({ status: "right", given: "c,b,a" });
+    expect(markAnswer(k, "a,b,d").status).toBe("wrong");
+    expect(markAnswer(k, "a,a,b").status).toBe("unmarkable");
+    expect(markAnswer(k, "a,x").status).toBe("unmarkable");
+    expect(markAnswer(k, wrongAnswer(k)).status).toBe("wrong");
+    expect(answerInWords(q, "en", { true: "", false: "" })).toBe("mum");
+  });
+
+  it("make the word: tiles can be letter groups; the checks refuse tiles that cannot make it", () => {
+    const sh: QuestionDef = {
+      ...QUESTIONS.build_word,
+      ...both(undefined, { options: { a: "sh", b: "i", c: "p" } }),
+      answer: "ship",
+    };
+    expect(questionProblems(sh)).toEqual([]);
+    expect(markAnswer(markKey(sh), "a,b,c").status).toBe("right");
+    expect(questionProblems({ ...sh, answer: "shop" })).toContain('the tiles cannot make "shop"');
+    expect(
+      questionProblems({ ...sh, ...both(undefined, { options: { a: "Sh", b: "ip" } }) }),
+    ).toContain('tile "a" must be 1-3 lower-case letters');
+    expect(
+      questionProblems({ ...sh, ...both(undefined, { options: { a: "ship", b: "x" } }) }),
+    ).toContain("the word must take at least 2 tiles");
+  });
+
+  describe("Grade 1-3 language files: short prompts, few choices, short stories", () => {
+    const one = (q: QuestionDef) => ({ ...q, af: undefined });
+    const file = (grade: number, questions: object[], passages = {}) => ({
+      curriculumVersion: "2021 ATP",
+      subject: "ENGHL",
+      grade,
+      language: "en",
+      passages,
+      questions,
+    });
+
+    it("a Grade 1 picture question passes", () => {
+      expect(() => parseQuestionFile(file(1, [one(pictureQ)]))).not.toThrow();
+    });
+
+    it("a long prompt, four choices in Grade 1, or a long story is refused", () => {
+      const long = {
+        ...pictureQ,
+        en: { ...pictureQ.en, prompt: "Look at the pictures and find the ball." },
+      };
+      expect(() => parseQuestionFile(file(1, [one(long)]))).toThrow(/at most 6 words/);
+      const four = {
+        ...QUESTIONS.choose_one,
+        en: { ...block(ABCD), prompt: "Which one?" },
+        mixUps: undefined,
+      };
+      expect(() => parseQuestionFile(file(1, [one(four)]))).toThrow(/at most 3 choices/);
+      expect(() => parseQuestionFile(file(2, [one(four)]))).not.toThrow();
+      const story = { title: "A story", text: Array(31).fill("word").join(" ") };
+      const reading = { ...one(pictureQ), passage: "story-1" };
+      expect(() => parseQuestionFile(file(1, [reading], { "story-1": { en: story } }))).toThrow(
+        /31 words, Grade 1 stories have at most 30/,
+      );
+      expect(() =>
+        parseQuestionFile(file(2, [reading], { "story-1": { en: story } })),
+      ).not.toThrow();
+    });
+
+    it("Grades 4-7 and other subjects keep their own limits", () => {
+      const long = {
+        ...pictureQ,
+        en: { ...pictureQ.en, prompt: "Look at the pictures and find the ball." },
+      };
+      expect(() => parseQuestionFile(file(4, [one(long)]))).not.toThrow();
+    });
+  });
+
+  it("every picture is one short emoji with a lower-case word", () => {
+    for (const [word, emoji] of Object.entries(PICTURES)) {
+      expect(word).toMatch(/^[a-z][a-z-]*$/);
+      expect([...new Intl.Segmenter().segment(emoji)]).toHaveLength(1);
+    }
+  });
+});
+
+describe("Read to me (Stage 35): hidden until a recording exists", () => {
+  it("clip ids are short and plain", () => {
+    expect(clipId("Which one starts with b?")).toBe("which-one-starts-with-b");
+    expect(clipId("Wat begin met ê?")).toBe("wat-begin-met-e");
+    expect(clipId("x".repeat(80))).toHaveLength(60);
+  });
+
+  it("no clip is recorded yet, so no button is shown", () => {
+    expect(clipUrl("en", "Which one starts with b?")).toBeNull();
+  });
 });

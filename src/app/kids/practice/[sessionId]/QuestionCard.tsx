@@ -1,5 +1,6 @@
 "use client";
 
+import { ReadToMe } from "@/components/kids/ReadToMe";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Buddy, StarBurst, type BuddyMood } from "@/components/kids/Buddy";
@@ -199,6 +200,28 @@ export function QuestionCard(props: Props) {
       >
         {type === "tap" ? <span>{prompt}</span> : <FractionText text={prompt} />}
       </HelperBubble>
+
+      {props.tap && (
+        <ReadToMe
+          text={prompt}
+          language={props.tap.language ?? (props.language === "af" ? "af" : "en")}
+          label={t.readToMe}
+        />
+      )}
+
+      {props.tap?.picture && (
+        <p
+          data-testid="picture"
+          className="flex flex-col items-center rounded-[24px] bg-white px-6 py-3 ring-1 ring-[#d9d4ec]"
+        >
+          <span aria-hidden className="text-8xl leading-none">
+            {props.tap.picture.emoji}
+          </span>
+          <span className={props.tap.showWords === false ? "sr-only" : "text-2xl font-extrabold"}>
+            {props.tap.picture.word}
+          </span>
+        </p>
+      )}
 
       {visual && <Visual visual={visual} language={props.language} />}
 

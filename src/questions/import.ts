@@ -52,6 +52,8 @@ export type StoredContent = Omit<QuestionDef, "id" | "objective"> & {
   mixUpText?: Record<string, { en: string; af: string }>;
   /** Reading questions: the passage itself, so a stored question is complete on its own. */
   passageText?: { en: Passage; af: Passage };
+  /** Language subjects: the one language the question is in (for "Read to me", Stage 35). */
+  ownLanguage?: "en" | "af";
 };
 
 export function storedContent(q: QuestionDef, file: QuestionFile): StoredContent {
@@ -65,6 +67,7 @@ export function storedContent(q: QuestionDef, file: QuestionFile): StoredContent
       mixUpText: Object.fromEntries(codes.map((c) => [c, file.mixUps[c]])),
     }),
     ...(q.passage && { passageText: file.passages[q.passage] }),
+    ...(file.language && { ownLanguage: file.language }),
   };
 }
 
@@ -73,6 +76,7 @@ export function fromStored(id: string, objective: string, content: unknown): Que
   const rest = { ...(content as StoredContent) };
   delete rest.mixUpText;
   delete rest.passageText;
+  delete rest.ownLanguage;
   return { id, objective, ...rest };
 }
 

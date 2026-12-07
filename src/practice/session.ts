@@ -11,6 +11,7 @@
  * - Every answer is stored, mastery is updated, and XP is given when the session is finished.
  * - Every function checks that the session belongs to the signed-in child.
  */
+import { isPictureWord, PICTURES } from "@/questions/pictures";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { topicFilter } from "@/curriculum/browse";
@@ -319,14 +320,26 @@ export function tapVariant(key: string, content: unknown, language: Language, rn
   const t = messagesFor(language).kids;
   const entries = (r: Record<string, string> | undefined) =>
     Object.entries(r ?? {}).map(([k, text]) => ({ key: k, text }));
-  let options: { key: string; text: string }[] =
+  // Grades 1-3: a picture on an option (the checks keep these words on the picture list).
+  const emoji = (k: string) => {
+    const w = q.pictures?.[k];
+    return w && isPictureWord(w) ? { emoji: PICTURES[w] } : {};
+  };
+  let options: { key: string; text: string; emoji?: string }[] =
     q.format === "true_false"
       ? TRUE_FALSE.map((k) => ({ key: k, text: k === "true" ? t.trueWord : t.falseWord }))
-      : shuffle(rng, entries(block.options));
+      : shuffle(rng, entries(block.options)).map((o) => ({ ...o, ...emoji(o.key) }));
   // "Put in order" never starts in the right order.
   const inOrder = () => options.map((o) => o.key).join(",") === (q.answer as string[]).join(",");
   for (let i = 0; q.format === "order" && inOrder() && i < 20; i++) options = shuffle(rng, options);
   if (q.format === "order" && inOrder()) options = [...options].reverse();
+  // "Make the word" never shows the tiles already spelling the word.
+  const spelt = () => options.map((o) => o.text).join("") === q.answer;
+  for (let i = 0; q.format === "build_word" && spelt() && i < 20; i++) {
+    options = shuffle(rng, options);
+  }
+  if (q.format === "build_word" && spelt()) options = [...options].reverse();
+  const picture = q.picture && isPictureWord(q.picture) ? q.picture : null;
   return {
     type: "tap",
     prompt: block.prompt,
@@ -340,6 +353,9 @@ export function tapVariant(key: string, content: unknown, language: Language, rn
       ...(q.format === "match" && { targets: shuffle(rng, entries(block.targets)) }),
       hint: block.hint,
       ...(q.wordLanguage && { wordLanguage: q.wordLanguage }),
+      ...(picture && { picture: { emoji: PICTURES[picture], word: picture } }),
+      ...(q.showWords === false && { showWords: false }),
+      language: (content as StoredContent).ownLanguage ?? (language === "af" ? "af" : "en"),
     },
     mark: markKey(q),
   };

@@ -1,0 +1,167 @@
+/**
+ * Picture-words for Grades 1-3 language questions (Stage 35): a child who cannot read yet taps
+ * a picture ("Which one starts with b?"). Each picture is an emoji from the phone's own font,
+ * so nothing is downloaded.
+ *
+ * Rules for this list (a teacher checks it, see the Stage 35 review sheet):
+ * - each picture has one clear name a South African six-year-old would use;
+ * - the word is spelled the South African (British) way;
+ * - only emoji that phones have had for years (Unicode 12, 2019, or older).
+ * A question may only use pictures from this list: the file checks refuse any other word.
+ */
+export const PICTURES = {
+  // a
+  ant: "🐜",
+  apple: "🍎",
+  axe: "🪓",
+  // b
+  ball: "⚽",
+  banana: "🍌",
+  bat: "🦇",
+  bear: "🐻",
+  bed: "🛏️",
+  bee: "🐝",
+  bell: "🔔",
+  bike: "🚲",
+  bird: "🐦",
+  book: "📖",
+  box: "📦",
+  bread: "🍞",
+  bus: "🚌",
+  // c
+  cake: "🎂",
+  car: "🚗",
+  carrot: "🥕",
+  cat: "🐈",
+  clock: "🕰️",
+  coat: "🧥",
+  corn: "🌽",
+  cow: "🐄",
+  crab: "🦀",
+  // d
+  dog: "🐕",
+  dolphin: "🐬",
+  door: "🚪",
+  drum: "🥁",
+  duck: "🦆",
+  // e
+  egg: "🥚",
+  elephant: "🐘",
+  // f
+  fire: "🔥",
+  fish: "🐟",
+  flag: "🚩",
+  flower: "🌸",
+  foot: "🦶",
+  fox: "🦊",
+  frog: "🐸",
+  // g
+  gift: "🎁",
+  girl: "👧",
+  glasses: "👓",
+  goat: "🐐",
+  grapes: "🍇",
+  guitar: "🎸",
+  // h
+  hand: "✋",
+  hat: "🎩",
+  heart: "❤️",
+  hippo: "🦛",
+  horse: "🐎",
+  house: "🏠",
+  // j
+  jeans: "👖",
+  juice: "🧃",
+  // k
+  kangaroo: "🦘",
+  key: "🔑",
+  king: "🤴",
+  kite: "🪁",
+  // l
+  leaf: "🍃",
+  lemon: "🍋",
+  lion: "🦁",
+  lips: "👄",
+  // m
+  mango: "🥭",
+  map: "🗺️",
+  milk: "🥛",
+  monkey: "🐒",
+  moon: "🌙",
+  mouse: "🐁",
+  // n
+  net: "🥅",
+  nose: "👃",
+  // o
+  octopus: "🐙",
+  orange: "🍊",
+  ox: "🐂",
+  // p
+  pear: "🍐",
+  pen: "🖊️",
+  pencil: "✏️",
+  penguin: "🐧",
+  pig: "🐖",
+  pineapple: "🍍",
+  pizza: "🍕",
+  plane: "✈️",
+  // r
+  rabbit: "🐇",
+  rain: "🌧️",
+  rat: "🐀",
+  ring: "💍",
+  rocket: "🚀",
+  rose: "🌹",
+  // s
+  snail: "🐌",
+  snake: "🐍",
+  sock: "🧦",
+  spider: "🕷️",
+  spoon: "🥄",
+  star: "⭐",
+  sun: "☀️",
+  swan: "🦢",
+  // t
+  tent: "⛺",
+  tiger: "🐅",
+  tomato: "🍅",
+  tooth: "🦷",
+  train: "🚆",
+  tree: "🌳",
+  turtle: "🐢",
+  // u
+  umbrella: "☂️",
+  // v
+  van: "🚐",
+  violin: "🎻",
+  volcano: "🌋",
+  // w
+  watch: "⌚",
+  web: "🕸️",
+  whale: "🐋",
+  wolf: "🐺",
+  // y
+  yarn: "🧶",
+  "yo-yo": "🪀",
+  // z
+  zebra: "🦓",
+  // sh, ch, th
+  cheese: "🧀",
+  cherries: "🍒",
+  chicken: "🐔",
+  chips: "🍟",
+  sheep: "🐑",
+  shell: "🐚",
+  ship: "🚢",
+  shoe: "👟",
+  thumb: "👍",
+  // more for rhymes and blends
+  bug: "🐛",
+  chair: "🪑",
+  crown: "👑",
+  ten: "🔟",
+  snowman: "⛄",
+} as const satisfies Record<string, string>;
+
+export type PictureWord = keyof typeof PICTURES;
+export const isPictureWord = (w: string): w is PictureWord => Object.hasOwn(PICTURES, w);

@@ -422,6 +422,13 @@ export function givenInWords(shown: Prisma.JsonValue, given: string) {
     targets?: { key: string; text: string }[] | null;
   };
   if (!s.format || s.format === "spell") return given;
+  // Make the word: the letters the tapped tiles make ("c,a,b" -> "cat").
+  if (s.format === "build_word") {
+    return given
+      .split(",")
+      .map((k) => s.options?.find((o) => o.key === k)?.text ?? "")
+      .join("");
+  }
   const option = (k: string) => s.options?.find((o) => o.key === k)?.text ?? k;
   const target = (k: string) => s.targets?.find((o) => o.key === k)?.text ?? k;
   return given

@@ -77,26 +77,43 @@ export function TapAnswer({ tap, pending, onSend, t }: Props) {
       return <Match tap={tap} pending={pending} onSend={onSend} t={t} />;
     case "spell":
       return <Spell tap={tap} pending={pending} onSend={onSend} t={t} />;
+    case "build_word":
+      return <BuildWord tap={tap} pending={pending} onSend={onSend} t={t} />;
   }
+}
+
+/**
+ * An option's face: its words, or (Grades 1-3) a big picture with or without its word. A
+ * hidden word is still the button's name, so a screen reader says it.
+ */
+function Face({ o, showWords }: { o: TapView["options"][number]; showWords?: boolean }) {
+  if (!o.emoji) return <>{o.text}</>;
+  return (
+    <span className="flex flex-col items-center gap-1">
+      <span aria-hidden className="text-6xl leading-none">
+        {o.emoji}
+      </span>
+      {showWords === false ? <span className="sr-only">{o.text}</span> : <span>{o.text}</span>}
+    </span>
+  );
 }
 
 /** One tap answers: choose one, best explanation, word bank, true or false. */
 function ChooseOne({ tap, pending, onSend }: Omit<Props, "t">) {
   const twoShort = tap.format === "true_false";
+  const pictures = tap.options.some((o) => o.emoji);
+  const cols = twoShort ? "grid-cols-2" : pictures ? "grid-cols-3" : "grid-cols-1";
   return (
-    <div
-      className={`grid w-full gap-3 ${twoShort ? "grid-cols-2" : "grid-cols-1"}`}
-      data-testid="choices"
-    >
+    <div className={`grid w-full gap-3 ${cols}`} data-testid="choices">
       {tap.options.map((o) => (
         <button
           key={o.key}
           type="button"
           disabled={pending}
           onClick={() => onSend(o.key)}
-          className={`${CHOICE} px-4 ${twoShort ? "text-3xl" : "text-xl"}`}
+          className={`${CHOICE} px-4 ${twoShort ? "text-3xl" : pictures ? "py-3 text-2xl" : "text-xl"}`}
         >
-          {o.text}
+          <Face o={o} showWords={tap.showWords} />
         </button>
       ))}
     </div>
@@ -137,7 +154,7 @@ function ChooseAll({ tap, pending, onSend, t }: Props) {
               >
                 {on && <Check className="h-5 w-5" />}
               </span>
-              {o.text}
+              <Face o={o} showWords={tap.showWords} />
             </button>
           );
         })}
@@ -377,6 +394,65 @@ function Spell({ tap, pending, onSend, t }: Props) {
         </button>
       </div>
       <CheckButton disabled={pending || word === ""} label={t.checkAnswer} />
+    </form>
+  );
+}
+
+/**
+ * Make the word (Grades 1-3): tap the letter tiles in order. A tapped tile goes into the word
+ * and greys out; the back key takes the last one off. Two tiles with the same letter are both
+ * fine: the server marks the word they make.
+ */
+function BuildWord({ tap, pending, onSend, t }: Props) {
+  const [used, setUsed] = useState<string[]>([]);
+  const text = (k: string) => tap.options.find((o) => o.key === k)?.text ?? "";
+  return (
+    <form
+      className="flex w-full flex-col gap-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSend(used.join(","));
+      }}
+    >
+      <p className={NOTE}>{t.makeWord}</p>
+      <output
+        data-testid="built"
+        aria-label={t.yourAnswer}
+        className="ring-brand-teal flex min-h-20 w-full items-center justify-center rounded-[20px] bg-white text-5xl font-extrabold tracking-widest ring-4"
+      >
+        {used.length ? used.map(text).join("") : <span className="text-zinc-300">?</span>}
+      </output>
+      <div
+        role="group"
+        aria-label={t.letters}
+        className="flex w-full flex-wrap justify-center gap-3"
+        data-testid="tiles"
+      >
+        {tap.options.map((o) => {
+          const gone = used.includes(o.key);
+          return (
+            <button
+              key={o.key}
+              type="button"
+              disabled={gone}
+              onClick={() => setUsed((u) => [...u, o.key])}
+              className="flex min-h-16 min-w-16 items-center justify-center rounded-[18px] bg-white px-3 text-4xl font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-1 ring-[#d9d4ec] active:translate-y-0.5 disabled:opacity-30"
+            >
+              {o.text}
+            </button>
+          );
+        })}
+        <button
+          type="button"
+          aria-label={t.deleteKey}
+          disabled={used.length === 0}
+          onClick={() => setUsed((u) => u.slice(0, -1))}
+          className="flex min-h-16 min-w-16 items-center justify-center rounded-[18px] bg-[#f3f1fb] shadow-[0_4px_0_#d9d4ec] ring-1 ring-[#d9d4ec] disabled:opacity-40"
+        >
+          <Backspace className="h-8 w-8" />
+        </button>
+      </div>
+      <CheckButton disabled={pending || used.length === 0} label={t.checkAnswer} />
     </form>
   );
 }
