@@ -1,6 +1,7 @@
 # Stages 39 and 40: Grades 1-3 Life Skills and Grades 1-3 Afrikaans questions
 
-Status: **approved** (founder, 7 December 2026, with the proposals for all flags); Stage 39 being built.
+Status: **approved** (founder, 7 December 2026, with the proposals for all flags); Stage 39 built
+(section 8), waiting for the founder's approval; Stage 40 not started.
 
 ## 1. Why, and why two stages
 
@@ -142,3 +143,32 @@ so about **1,100-1,300 questions**. I will measure and report the real numbers.
 
 Reply "Yes" to build Stage 39 now (and Stage 40 after you approve Stage 39), with my proposals
 for the flags, or tell me what to change.
+
+## 8. Stage 39 as built
+
+| Grade     | Objectives | With questions | Questions | With pictures | Classroom only (PE / Creative Arts / own life, map, singing, drawing / sensitive) |
+| --------- | ---------: | -------------: | --------: | ------------: | --------------------------------------------------------------------------------- |
+| 1         |        201 |             56 |       168 |            45 | 73 / 57 / 11 / 4                                                                  |
+| 2         |        185 |             48 |       144 |            25 | 73 / 59 / 3 / 2                                                                   |
+| 3         |        210 |             45 |       135 |            15 | 76 / 77 / 6 / 6                                                                   |
+| **Total** |    **596** |        **149** |   **447** |        **85** |                                                                                   |
+
+- **Fewer than estimated** (149 objectives, not 170-180; 447 questions, at the bottom of
+  450-550): many Beginning Knowledge and Personal and Social Wellbeing bullets are about the
+  child's own life (Me, My family, my timeline, family photos), need a map or singing, or are
+  sensitive. Each classroom-only objective is listed in its question file with the reason.
+- **Afrikaans picture names (39a):** 174 of 184 picture-words have an Afrikaans name
+  (`PICTURES_AF`); 10 with two common names or no clear one are left out on purpose and never
+  shown to an Afrikaans child. New Life Skills pictures (animals, plants, transport, weather,
+  food, soap, radio, letter). The checks now make sure a picture's word is the right name in
+  each language shown, and that prompts are at most six words in both languages.
+- **The "never ask about the child" check** now covers Grades 1-3 Life Skills too (7 files).
+- **12 sensitive objectives** are classroom only, waiting for open question 77 (listed in open
+  question 79).
+- **Browser test** (`e2e/stage39.spec.ts`): a Grade 2 child who learns in Afrikaans practises
+  "Vervoer" and sees Afrikaans questions with Afrikaans picture names; accessibility checks and
+  48px targets pass. Screenshots: `docs/screenshots/stage39-*.png`.
+- **Review sheets** `docs/review/questions/ls-grade1.md` to `ls-grade3.md`; the Life Skills Word
+  document now includes Grades 1-3.
+- **Not done here:** the Afrikaans picture names in the recording list (planned for Stage 40,
+  with the Afrikaans instructions).
