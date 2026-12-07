@@ -81,7 +81,7 @@ reviewer asks for many changes (budget about 10-15% extra if that happens).
    mostly about wording, ranges and placement: the cheapest subject per hour of children's
    practice.
 3. **Launch batch B: one language pair.** For English-medium families, English HL and Afrikaans
-   FAL (about 37 + 42 hours); for Afrikaans-medium families, Afrikaans HT and English FAL. Which
+   FAL (about 37 + 44 hours); for Afrikaans-medium families, Afrikaans HT and English FAL. Which
    families come first is the founder's call.
 4. **Then the content subjects**, one at a time: Natural Sciences and Technology, Social
    Sciences, Life Skills / LO, EMS, Creative Arts, each with its Afrikaans wording check.
