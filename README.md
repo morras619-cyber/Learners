@@ -718,5 +718,11 @@ that is already in the database.
     596 CAPS objectives (Grade 1: 168, Grade 2: 144, Grade 3: 135); 12 sensitive objectives wait
     for the founder (open questions 77 and 79); browser test with a Grade 2 child in Afrikaans,
     screenshots (`docs/screenshots/stage39-*.png`) - **done**.
+40. Grades 1-3 Afrikaans (same plan): 1,620 draft questions in Afrikaans on 540 of 1,616 ATP
+    objectives (Huistaal Grade 1: 360, Grade 2: 363; Eerste Addisionele Taal Grade 1: 246,
+    Grade 2: 261, Grade 3: 390); the Afrikaans read-along note for parents of Grade 1 EAT
+    children; Afrikaans picture-words and instructions in the recording list; browser test,
+    screenshots (`docs/screenshots/stage40-*.png`). Huistaal Grade 3 and EAT Grade 1 Term 4 wait
+    for published plans (open question 80) - **built, waiting for approval**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

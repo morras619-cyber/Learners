@@ -1,7 +1,8 @@
 # Stages 39 and 40: Grades 1-3 Life Skills and Grades 1-3 Afrikaans questions
 
 Status: **approved** (founder, 7 December 2026, with the proposals for all flags); Stage 39 built
-(section 8) and approved (founder, 7 December 2026); Stage 40 being built.
+(section 8) and approved (founder, 7 December 2026); Stage 40 built (section 9), waiting for
+approval.
 
 ## 1. Why, and why two stages
 
@@ -172,3 +173,49 @@ for the flags, or tell me what to change.
   document now includes Grades 1-3.
 - **Not done here:** the Afrikaans picture names in the recording list (planned for Stage 40,
   with the Afrikaans instructions).
+
+## 9. Stage 40 as built
+
+| Subject and grade      | Objectives | With questions | Questions | With pictures | Make the word | Classroom only | Stories |
+| ---------------------- | ---------: | -------------: | --------: | ------------: | ------------: | -------------: | ------: |
+| Afrikaans Huistaal 1   |        321 |            120 |       360 |           146 |            48 |            201 |      14 |
+| Afrikaans Huistaal 2   |        316 |            121 |       363 |            89 |            24 |            195 |      28 |
+| Afrikaans EAT 1 (T1-3) |        303 |             82 |       246 |           118 |             3 |            221 |       0 |
+| Afrikaans EAT 2        |        317 |             87 |       261 |            63 |            19 |            230 |       0 |
+| Afrikaans EAT 3        |        359 |            130 |       390 |            34 |            11 |            229 |       0 |
+| **Total**              |  **1,616** |        **540** | **1,620** |       **450** |       **105** |      **1,076** |  **42** |
+
+- **About as estimated:** 540 objectives (estimate about 500) and 1,620 questions (estimate
+  1,100-1,300; more, because every practised objective has three questions). All in Afrikaans
+  only, written by Claude, draft. Every classroom-only objective is listed in its question file
+  with the reason.
+- **Practised:** Klanke weeks that name letters and sounds (pictures, "Maak die woord" with
+  letter tiles, rhymes, word parts); Huistaal shared-reading weeks with short stories we wrote
+  (at most 30 / 60 words for Grades 1 / 2); EAT theme words ("Voorgestelde woordeskat") and
+  sight words ("Soek dié woord"); EAT Grade 2 sentence order; EAT Grade 3 Taalgebruik (pronouns,
+  plurals, tenses, "se", adjectives, countable nouns and units, articles, prepositions, degrees
+  of comparison).
+- **Classroom only:** listening and speaking routines, songs, news, group guided and paired
+  reading, handwriting, own writing with writing frames, revision and assessment weeks, and the
+  teacher's resources. Three EAT Grade 3 theme-word weeks on sensitive subjects (identity,
+  gender and race; crime and religion; death and funerals) are classroom only and flagged for
+  the teacher (open question 80).
+- **Not built (flag 3, your decision):** Afrikaans Huistaal Grade 3 (no plan published) and
+  Afrikaans EAT Grade 1 Term 4 (no file published). Nothing is borrowed from another grade.
+- **Parent note:** a Grade 1 child with English Home Language now gets the Afrikaans read-along
+  note on the parent's page ("... is just starting to learn Afrikaans. Please read the Afrikaans
+  First Additional Language questions with ... until the app can read them aloud."), the same as
+  the English one from Stage 36. Unit test in `src/questions/formats.test.ts`.
+- **Regional words (flag 6):** the ATP's word where it uses one, otherwise the standard word:
+  "motor" (not "kar"), "vragmotor" (not "lorrie"), "foon" (not "selfoon"), "kitaar", "piesang",
+  "tamatie", "roosterbrood". Listed for the teacher in open question 80.
+- **Recording list:** `docs/review/read-aloud-clips.md` sections 8-14: 104 Afrikaans
+  picture-words used in EAT (record first), 39 more in Huistaal, and the Afrikaans instructions
+  for each grade (most-used first). These need an Afrikaans first-language speaker.
+- **Browser test** (`e2e/stage40.spec.ts`): a Grade 1 child with English Home Language; the
+  parent sees the Afrikaans read-along note; the child practises Afrikaans "Klanke" and gets a
+  picture question with at most 3 choices and a prompt of at most 6 words; accessibility checks
+  and 48px targets pass. Screenshots: `docs/screenshots/stage40-*.png`.
+- **Review sheets** `docs/review/questions/afrhl-grade1.md`, `afrhl-grade2.md` and
+  `afrfal-grade1.md` to `afrfal-grade3.md`; the two Afrikaans Word documents now include
+  Grades 1-3.

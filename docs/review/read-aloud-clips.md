@@ -1,6 +1,8 @@
-# Read to me: clips to record (Stages 35 and 36)
+# Read to me: clips to record (Stages 35, 36 and 40)
 
-Draft list, made from the Grades 1-3 English question files on 7 December 2026.
+Draft list, made from the Grades 1-3 English question files on 7 December 2026, and from the
+Grades 1-3 Afrikaans question files (sections 8-14, Stage 40). The Afrikaans clips need an
+Afrikaans first-language speaker.
 Nothing is recorded yet, and the "Read to me" button stays hidden until a clip exists.
 Who reads, in which voice and at what cost is the founder's decision (Stage 35 plan, flag 4).
 English First Additional Language comes first (founder decision, Stage 36): those children
@@ -799,7 +801,1220 @@ Most-used first. Instructions already listed above are not repeated.
 - Yesterday I ___ to school.
 - ___, wash your hands. Then eat your lunch.
 
-## 8. Not in this list
+## 8. Afrikaans picture-words used in Afrikaans EAT (FAL) (104)
+
+Stage 40. Record these first for Afrikaans, for the same reason as English FAL above.
+
+appel, asblik, baba, bad, bal, bang, bed, been, blaar, blom, bly, boek, bok, boom, boot, brood, bus, by, byl, das, deur, dolfyn, druiwe, duim, eend, eier, fiets, foon, hand, hartseer, hemp, hoed, hoender, hond, huis, kaas, kameelperd, kat, kitaar, koei, koek, krokodil, kroon, kryt, kwaad, leeu, lekkers, lemoen, lepel, maan, meisie, melk, motor, muis, neus, olifant, oog, oor, ouma, oupa, pan, peer, pen, perd, pet, piesang, plantjie, potlood, radio, reën, reënboog, ring, rok, roomys, ruspe, sap, seep, seun, sjokolade, skaap, skoenlapper, slak, slang, sokkies, son, spinnekop, ster, stoel, tamatie, tand, tent, tier, trein, trom, vark, vis, vliegtuig, voet, voël, vragmotor, vuur, waatlemoen, wolk, wortel
+
+## 9. Other Afrikaans picture-words, Huistaal (39)
+
+aap, ambulans, baksteen, beer, blikkie, brief, haai, handskoene, helikopter, kortbroek, krap, lieweheersbesie, luiperd, mier, palmboom, papegaai, pastei, pikkewyn, polisiemotor, renoster, sambreel, sebra, seekat, seekoei, serp, skip, skulp, sneeu, sneeuman, spinnerak, stewel, swaan, toebroodjie, trekker, uil, vlag, vlermuis, vuurpyl, walvis
+
+## 10. Afrikaans EAT (FAL) Grade 1 instructions (206 new)
+
+Most-used first. Clips go to `/audio/af/<id>.mp3`.
+
+- Met watter letter begin dit? (15 questions)
+- Maak die woord. (3 questions)
+- Wie is hartseer? (2 questions)
+- Waar is die boek? (2 questions)
+- Waar is die bus? (2 questions)
+- Waar is die huis? (2 questions)
+- Wie is kwaad? (2 questions)
+- Soek dié woord: het (2 questions)
+- Watter een begin met a? (2 questions)
+- Watter een begin met s? (2 questions)
+- Watter een begin met v? (2 questions)
+- Watter een begin met o? (2 questions)
+- Watter woord begin met g? (2 questions)
+- Watter een begin met r? (2 questions)
+- Watter een begin met h? (2 questions)
+- In watter een hoor jy e? (2 questions)
+- Watter een begin met b? (2 questions)
+- Watter een begin met w? (2 questions)
+- Watter een begin met k? (2 questions)
+- Waar is die fiets? (2 questions)
+- Watter woord begin met j? (2 questions)
+- In watter een hoor jy i? (2 questions)
+- Watter een begin met m? (2 questions)
+- Watter een begin met d? (2 questions)
+- In watter een hoor jy y? (2 questions)
+- Watter een begin met t? (2 questions)
+- Wie is bly?
+- Watter een is dieselfde?
+- Watter een is ses?
+- Watter een is sewe?
+- Wat is meer: 6 of 8?
+- Waar is die hond?
+- Ek lees 'n boek.
+- Waar is die potlood?
+- Wie is bang?
+- Waar is die baba?
+- Waar is die ouma?
+- Wat is groot?
+- Wat is klein?
+- Die olifant is klein.
+- Waar is die bal?
+- Waar is die son?
+- Wat is koud?
+- Waar is die blom?
+- Waar is die blaar?
+- Wat maak ons nat?
+- Wat is stadig?
+- Wat is vinnig?
+- Wat is lank?
+- Soek dié woord: ek
+- Soek dié woord: hou
+- Soek dié woord: speel
+- Soek dié woord: dag
+- Soek dié woord: die
+- Soek dié woord: skool
+- Soek dié woord: en
+- Soek dié woord: my
+- Soek dié woord: Pappa
+- Soek dié woord: groot
+- Soek dié woord: familie
+- Soek dié woord: ons
+- Soek dié woord: in
+- Soek dié woord: son
+- Soek dié woord: jy
+- Soek dié woord: warm
+- Soek dié woord: hy
+- Soek dié woord: by
+- Soek dié woord: hartseer
+- Soek dié woord: is
+- Soek dié woord: bly
+- Soek dié woord: sy
+- Watter woord rym met lag?
+- Watter een begin met l?
+- Watter een rym met muis?
+- Watter woord rym met kat?
+- Huis en muis rym.
+- Waar is die meisie?
+- Waar is die seun?
+- Goeie maats deel.
+- Wie is gelukkig?
+- Ek het jou gestamp. Ek is ___.
+- Waar is die plantjie?
+- Waar is die boom?
+- Wat het plante nodig?
+- Waar is die piesang?
+- Waar is die tamatie?
+- Watter een is groente?
+- Watter dier blaf?
+- Watter dier swem?
+- Waar is die voël?
+- Watter dier gee melk?
+- Watter dier lê eiers?
+- Watter dier gee wol?
+- Wat skop ons?
+- Ons ___ die bal.
+- Die span ___ die wedstryd.
+- Ons ___ na die skeidsregter.
+- Wie blaas die fluitjie?
+- Ons speel volgens die reëls.
+- Waar is die deur?
+- Waar slaap ons?
+- Waar is die muis?
+- Waar is die slang?
+- Die slang sis.
+- Soek dié woord: saam
+- Soek dié woord: beste
+- Soek dié woord: op
+- Soek dié woord: hulle
+- Soek dié woord: vrede
+- Soek dié woord: liefde
+- Soek dié woord: grond
+- Soek dié woord: water
+- Soek dié woord: blom
+- Soek dié woord: eet
+- Soek dié woord: mooi
+- Soek dié woord: vrugte
+- Soek dié woord: hond
+- Soek dié woord: kat
+- Soek dié woord: swem
+- Soek dié woord: koei
+- Soek dié woord: vark
+- Soek dié woord: aap
+- Soek dié woord: skop
+- Soek dié woord: wen
+- Soek dié woord: doel
+- Soek dié woord: span
+- Soek dié woord: luister
+- Soek dié woord: fluitjie
+- Soek dié woord: huis
+- Soek dié woord: buite
+- Soek dié woord: kamer
+- Watter een begin met p?
+- Dit begin met p.
+- Gras begin met g.
+- Waar is die motor?
+- Wat sê die rooi lig?
+- Vreemdeling roep jou. Wat doen jy?
+- Alleen in die donker is veilig.
+- Wie help as jy bang is?
+- Help my ___.
+- Hoe werk ons saam?
+- Ons wag vir ons ___.
+- Waarmee was ons?
+- Ons ___ die vloer.
+- Fluks kinders help by die huis.
+- Waar is die rok?
+- Waar is die hemp?
+- Watter kleur is gras?
+- Waarmee betaal ons?
+- Ek ___ brood by die winkel.
+- Wat koop ons by die winkel?
+- Wie lees vir die kind?
+- Ek ___ 'n boek.
+- Waar is die foon?
+- Waar is die stoel?
+- Maak die deur ___.
+- Waar is die voet?
+- Waar is die hand?
+- Wat drink ons?
+- Wat is gesond?
+- 'n Vreemdeling sê: Kom!
+- Soek dié woord: ry
+- Soek dié woord: bus
+- Soek dié woord: stad
+- Soek dié woord: veilig
+- Soek dié woord: alleen
+- Soek dié woord: onveilig
+- Soek dié woord: help
+- Soek dié woord: hier
+- Soek dié woord: beurt
+- Soek dié woord: werk
+- Soek dié woord: trek
+- Soek dié woord: stoot
+- Soek dié woord: aan
+- Soek dié woord: uit
+- Soek dié woord: broek
+- Soek dié woord: koop
+- Soek dié woord: klere
+- Soek dié woord: betaal
+- Soek dié woord: lees
+- Soek dié woord: wil
+- Soek dié woord: blaai
+- Soek dié woord: kyk
+- Soek dié woord: oop
+- Soek dié woord: toe
+- Soek dié woord: fiets
+- Soek dié woord: sit
+- Soek dié woord: trap
+- Soek dié woord: voel
+- Soek dié woord: nee
+- Soek dié woord: rus
+- Juffrou begin met j.
+- Watter woord begin met i?
+- In watter een hoor jy u?
+- Watter woord het u?
+- Bus het die klank u.
+- Watter woord het y?
+- Watter woord begin met x?
+- X-straal begin met x.
+- Met watter letter begin xilofoon?
+- Een tafel, twee ...
+- Een arm, twee ...
+- Een maat, twee ...
+- Watter een begin met f?
+- Watter woord begin met f?
+- Een lepel, twee ...
+
+## 11. Afrikaans EAT (FAL) Grade 2 instructions (201 new)
+
+Most-used first.
+
+- Sit die woorde in volgorde. (7 questions)
+- Watter een is anders? (2 questions)
+- In watter een hoor jy o? (2 questions)
+- Soek dié woord: hoe (2 questions)
+- Soek dié woord: idee (2 questions)
+- Watter woord rym met muur? (2 questions)
+- 2 en 2 is dieselfde getal.
+- Kat en hond is dieselfde.
+- Kat en kat: dieselfde of anders?
+- Bus en boot: dieselfde of anders?
+- Appel en appel is dieselfde.
+- Wat is meer: 3 of 5?
+- Wat is meer: 9 of 4?
+- Wat is meer: 1 of 10?
+- Wat is minder: 4 of 2?
+- Wat is minder: 7 of 9?
+- Wat is minder: 6 of 3?
+- Wat eet ons by die partytjie?
+- Ek blaas die ___ op die koek dood.
+- Ek maak my ___ oop.
+- Waar is die lepel?
+- Ek sny die koek met 'n ___.
+- Ek eet my sop met 'n ___.
+- Waar is die vragmotor?
+- Waar is die boot?
+- Ek stap te ___ skool toe.
+- Watter naam begin met s?
+- Watter een eindig met t?
+- Watter een eindig met s?
+- Wat is speelgoed?
+- Ons speel ___ in die son.
+- Maats help mekaar.
+- Wat doen 'n goeie maat?
+- Ek gee my ma 'n ___.
+- 'n Boelie is gaaf.
+- Ek ___ geld om 'n bal te koop.
+- Waarmee koop ons?
+- My doel is om my lees te ___.
+- Ek ___ elke dag om beter te lees.
+- Maklik se teenoorgestelde is ...
+- Ek gee nie maklik op nie.
+- Ek is dors. Ek wil ...
+- Ek is honger. Ek wil ...
+- Waar is die boetie?
+- Ek ___ as ek moeg is.
+- Ek staan ___ in die oggend op.
+- Ek het jou gestamp. ___!
+- Loop ___ oor die pad.
+- Almal maak foute.
+- Ek het my boek by die huis ___.
+- Ek kan seerkry as ek val.
+- In die motor dra ek my ___.
+- Waar is die dogter?
+- Ek is verdwaal. Wat doen ek?
+- Ek gee my hond ___.
+- Die kat ___ in die boom.
+- Vuil se teenoorgestelde is ...
+- Soek dié woord: wiel
+- Soek dié woord: wag
+- Soek dié woord: met
+- Soek dié woord: kom
+- Soek dié woord: boom
+- Soek dié woord: asseblief
+- Soek dié woord: tuin
+- Soek dié woord: genoeg
+- Soek dié woord: geraas
+- Soek dié woord: mier
+- Soek dié woord: gelukkig
+- Soek dié woord: niggie
+- Soek dié woord: blomme
+- Soek dié woord: vriende
+- Soek dié woord: dosyn
+- Soek dié woord: nie
+- Soek dié woord: probeer
+- Soek dié woord: grap
+- Soek dié woord: gelag
+- Soek dié woord: pakkie
+- Soek dié woord: plaas
+- Soek dié woord: kort
+- Soek dié woord: ekskuus
+- Soek dié woord: baie
+- Soek dié woord: moeg
+- In watter een hoor jy a?
+- In watter een hoor jy aa?
+- Watter woord het aa?
+- In watter een hoor jy ee?
+- Watter woord het ee?
+- In watter een hoor jy oo?
+- Watter woord het oo?
+- Watter woord het uu?
+- In watter een hoor jy ie?
+- Watter woord het ie?
+- Ons ___ op die musiek.
+- Ouma maak 'n pot van ___.
+- Wat sing ons?
+- In die ___ gaan ons see toe.
+- Wat dra ons?
+- Mense bid in kerke en moskees.
+- Wie werk op 'n plaas?
+- Wie werk by die skool?
+- Ons koop kos by die ___.
+- Ma ___ die sop.
+- Ryk se teenoorgestelde is ...
+- Dun se teenoorgestelde is ...
+- Oud se teenoorgestelde is ...
+- Pa lees die ___.
+- Ek ___ my skoen onder die bed.
+- Waar is die asblik?
+- Watter een is 'n instrument?
+- Waarmee maak ons musiek?
+- Watter kos maak jou sterk?
+- Gesonde kos maak ons sterk.
+- Ons kook in die ___.
+- Ek het klaar geëet. Ek is ___.
+- Heerlik se teenoorgestelde is ...
+- Waar is die spinnekop?
+- Die baba ___ want hy is honger.
+- Ek ___ my maat as sy hartseer is.
+- Ons skree in die biblioteek.
+- Soek dié woord: nag
+- Soek dié woord: ronde
+- Soek dié woord: reën
+- Soek dié woord: wakker
+- Soek dié woord: eerste
+- Soek dié woord: spaar
+- Soek dié woord: vinnig
+- Soek dié woord: dorpie
+- Soek dié woord: deel
+- Soek dié woord: lekker
+- Soek dié woord: meer
+- Soek dié woord: daar
+- Soek dié woord: dink
+- Soek dié woord: vriend
+- Soek dié woord: want
+- Soek dié woord: gevra
+- Soek dié woord: was
+- Soek dié woord: tannie
+- Soek dié woord: beter
+- Soek dié woord: ander
+- Soek dié woord: kombuis
+- Soek dié woord: gekook
+- Soek dié woord: sterk
+- Soek dié woord: gehoor
+- Soek dié woord: stem
+- Soek dié woord: ooit
+- Soek dié woord: nuut
+- Soek dié woord: volgende
+- Die prent hang aan die ___.
+- Wat los ons op?
+- In ___ tel ons.
+- Gelukkig, gelukkiger, ...
+- Groot, groter, ...
+- Ek ___ as ek bly is.
+- Waar is die kroon?
+- Wie dra 'n kroon?
+- Geskiedenis vertel van die ...
+- Ons koop vrugte by die ___.
+- Wie lei die span?
+- Ons voorouers het lank gelede gelewe.
+- Ek kyk na myself in die ___.
+- Gooi die vullis in die ___.
+- Skoon se teenoorgestelde is ...
+- Iemand terg jou. Wat sê jy?
+- Groot se teenoorgestelde is ...
+- Ons terg nie ander nie.
+- Waarmee neem ons 'n foto?
+- Plastiek in die see is sleg.
+- Wat lees ons in die koerant?
+- Wie hou 'n toespraak?
+- Die ___ vertel ons van die fees.
+- Soek dié woord: dan
+- Soek dié woord: gedink
+- Soek dié woord: naweek
+- Soek dié woord: storie
+- Soek dié woord: totdat
+- Soek dié woord: gebeur
+- Soek dié woord: verlede
+- Soek dié woord: jonk
+- Soek dié woord: gesien
+- Soek dié woord: pouse
+- Soek dié woord: onthou
+- Soek dié woord: klink
+- Soek dié woord: vertel
+- Soek dié woord: maklik
+- Soek dié woord: brein
+- Soek dié woord: mense
+- Soek dié woord: energie
+- Soek dié woord: geskenk
+- Soek dié woord: oor
+- Watter woord rym met mat?
+- Watter woord rym met mes?
+- Watter woord rym met tik?
+- Watter woord rym met rok?
+- Watter woord rym met bus?
+- Watter woord rym met aap?
+- Watter woord rym met tee?
+- Watter woord rym met boog?
+- Watter woord rym met koek?
+- Watter woord het i?
+- Bus het 'n i.
+- Watter sin is in volgorde?
+
+## 12. Afrikaans EAT (FAL) Grade 3 instructions (321 new)
+
+Most-used first.
+
+- Watter woord eindig met -lf? (4 questions)
+- Watter sin is reg? (4 questions)
+- Watter woord eindig met -rk? (3 questions)
+- Watter woord het eu? (3 questions)
+- Watter woord eindig met -rs? (3 questions)
+- Watter een is ontelbaar? (3 questions)
+- Watter kan ons tel? (3 questions)
+- In watter een hoor jy eu? (2 questions)
+- Watter woord begin met gl? (2 questions)
+- Watter een begin met kr? (2 questions)
+- Watter woord eindig met -nt? (2 questions)
+- Watter een begin met sk? (2 questions)
+- Soek dié woord: geval (2 questions)
+- Soek dié woord: trots (2 questions)
+- Soek dié woord: kalm (2 questions)
+- Watter woord het oe? (2 questions)
+- Watter woord het ou? (2 questions)
+- Watter woord het ei? (2 questions)
+- Watter woord het ui? (2 questions)
+- Watter sin is toekomende tyd? (2 questions)
+- Soek dié woord: pragtig (2 questions)
+- Watter woord begin met str? (2 questions)
+- Watter woord begin met skr? (2 questions)
+- Watter sin is verlede tyd? (2 questions)
+- Bly beteken dieselfde as ...
+- Groot beteken dieselfde as ...
+- Vinnig en gou beteken dieselfde.
+- Watter woord is anders?
+- Watter getal is anders?
+- Hoed en hoed: dieselfde of anders?
+- Son en maan: dieselfde of anders?
+- Twee potlode is dieselfde ding.
+- Wat is meer: 12 of 21?
+- Wat is meer: 45 of 54?
+- Wat is meer: 99 of 90?
+- Wat is minder: 30 of 13?
+- Wat is minder: 67 of 76?
+- Wat is minder: 50 of 55?
+- 'n Goeie vriend hou sy ___.
+- 'n Eerlike kind ...
+- Ons ___ sodat niemand anders ons hoor nie.
+- Ek het jammer gesê en sy het my ___.
+- 'n Vrygewige kind ...
+- 'n Geduldige kind ...
+- Die wenner kry 'n ___.
+- Sy hardloop die ___ en wen.
+- Vasberade beteken ...
+- Vooruit se teenoorgestelde is ...
+- Ek is ___ vir my kos.
+- Ek het ___ om elke dag te lees.
+- Soek dié woord: gaan
+- Soek dié woord: walvis
+- Soek dié woord: boelie
+- Soek dié woord: elke
+- Soek dié woord: gemaak
+- Soek dié woord: van
+- Soek dié woord: sal
+- Soek dié woord: kinders
+- In watter een hoor jy ei?
+- Watter een begin met st?
+- Watter een begin met dr?
+- Watter een begin met pl?
+- Watter een begin met br?
+- Watter woord begin met fr?
+- Watter woord begin met kr?
+- Ek eet ___ van die appel.
+- Watter een eindig met nt?
+- Ek het 'n ___ in my beursie.
+- Pa ___ in die tuin.
+- Dit is ___ boek. Ek het dit gekoop.
+- Sipho het ___ hond gewas.
+- Lerato soek ___ skoen.
+- Thabo is moeg. ___ slaap.
+- Mia en ek speel. ___ speel saam.
+- Die kinders lag. ___ is bly.
+- Een boot, twee ...
+- Een muur, twee ...
+- Een bok, twee ...
+- Môre ___ ek sing.
+- Kyk! Ek ___ nou.
+- 'Ek sal praat' is toekomende tyd.
+- My broer is 10 en ek is 8. Hy is ___.
+- Die baba is die ___ in ons gesin.
+- Ma se ma is jou ...
+- Hy is ___ want sy sussie het 'n nuwe fiets.
+- Eenders se teenoorgestelde is ...
+- Skree help in 'n argument.
+- Ek trap die ___ van my fiets.
+- Ek hou my ___ op die fiets.
+- As ek val, ...
+- Die motor se ___ maak lawaai.
+- Die kat ___ stadig na die muis.
+- Eenvoudig se teenoorgestelde is ...
+- Ek eet ___ met botter vir ontbyt.
+- Ouma sien na die baba ___.
+- Hoe wys ons ons gee om?
+- Ek was die ___ na ete.
+- Woedend beteken baie ...
+- Ek is ___ op my huiswerk.
+- Wat doen 'n boelie?
+- Alleen se teenoorgestelde is ...
+- Wreed beteken gaaf.
+- Die ___ kyk na die wedstryd.
+- Hy skop die bal in die ___.
+- 'n ___ rol oor haar wang.
+- Watter een is 'n leesteken?
+- Ek stuur 'n ___ op die foon.
+- 'n Paragraaf het ...
+- Ek skryf elke dag in my ___.
+- Die ___ soek leidrade.
+- Soek dié woord: twee
+- Soek dié woord: week
+- Soek dié woord: suster
+- Soek dié woord: broer
+- Soek dié woord: wou
+- Soek dié woord: gevoel
+- Soek dié woord: gehelp
+- Soek dié woord: weer
+- Soek dié woord: siek
+- Soek dié woord: lag
+- Soek dié woord: vergeet
+- Soek dié woord: sokker
+- Soek dié woord: stewels
+- Soek dié woord: telling
+- Soek dié woord: hoekom
+- Soek dié woord: ontsteld
+- Soek dié woord: vuil
+- Soek dié woord: geheime
+- Soek dié woord: hare
+- Soek dié woord: vraag
+- Soek dié woord: wegkruip
+- In watter een hoor jy oe?
+- In watter een hoor jy ou?
+- Watter woord rym met mou?
+- Watter woord rym met lei?
+- Wolf eindig met -lf.
+- Tent eindig met -nt.
+- Ons sit 'n ___ op die koek.
+- Pers eindig met -rs.
+- Gister ___ ek gedans.
+- Verlede tyd van loop?
+- Elke dag ___ ek my boek.
+- Verlede tyd van eet?
+- Verlede tyd van sing?
+- Gister het ons sokker ___.
+- Die boek ___ voorblad is rooi.
+- Ma ___ motor is wit.
+- Pa ___ hoed hang aan die muur.
+- Die ___ olifant drink water.
+- Watter woord is 'n byvoeglike naamwoord?
+- Ek dra my ___ trui in die winter.
+- Watter een kan ons tel?
+- Ek koop ses ___.
+- Watter een is telbaar?
+- Ek drink 'n koppie ___.
+- Ons ___ die saad saai.
+- Volgende week ___ ons see toe gaan.
+- Môre ___ dit reën.
+- 'Ek het gespeel' is toekomende tyd.
+- Die kat slaap ___ die bed.
+- Die voël sit ___ die dak.
+- Ons stap ___ die park.
+- Een kind, twee ...
+- Een skoen, twee ...
+- Een vlag, twee ...
+- Insluit se teenoorgestelde is ...
+- Iemand speel alleen. Wat doen jy?
+- Eensaam beteken jy voel ...
+- Ek ___ my maats na my partytjie.
+- My ___ sit langs my in die klas.
+- Dankbaar beteken jy sê ...
+- Verloor se teenoorgestelde is ...
+- Jy vind 'n armband. Jy ...
+- Eerlike mense praat die ___.
+- Eerlik se teenoorgestelde is ...
+- Hy het ___ dat hy die koek geëet het.
+- Steel is oneerlik.
+- Die ___ pomp water uit die grond.
+- In 'n droogte is min ...
+- Die lig werk met ___.
+- Waar is die radio?
+- 'n ___ skryf artikels vir die koerant.
+- Die ___ gee lig.
+- Ons soek inligting op die ___.
+- Ons kyk 'n ___ op die tablet.
+- Duur se teenoorgestelde is ...
+- Ons leen boeke by die ___.
+- Wie werk in die biblioteek?
+- Soek dié woord: altyd
+- Soek dié woord: sê
+- Soek dié woord: vreemd
+- Soek dié woord: ken
+- Soek dié woord: verloor
+- Soek dié woord: vermis
+- Soek dié woord: gekniel
+- Soek dié woord: gekyk
+- Soek dié woord: moeilik
+- Soek dié woord: bring
+- Soek dié woord: finaal
+- Soek dié woord: begin
+- Soek dié woord: pomp
+- Soek dié woord: geliefd
+- Soek dié woord: sade
+- Soek dié woord: behoorlik
+- Soek dié woord: afval
+- Soek dié woord: gesoek
+- Soek dié woord: geleer
+- Soek dié woord: toegelaat
+- Soek dié woord: onregverdig
+- Soek dié woord: net
+- Soek dié woord: wanneer
+- Soek dié woord: plekke
+- Soek dié woord: bang
+- Watter woord rym met deur?
+- Watter woord rym met boek?
+- Watter woord rym met koud?
+- Bou het die klank ou.
+- Watter woord rym met huis?
+- In watter een hoor jy ui?
+- str + ooi = ?
+- Skreeu begin met skr.
+- Een blom, twee ...
+- Een pot, twee ...
+- Een kat, twee ...
+- Een bal, twee ...
+- Een bus, twee ...
+- Een pen, twee ...
+- Kyk, die hond ___ nou.
+- Ek ___ elke oggend my tande.
+- Watter sin is teenwoordige tyd?
+- Die son ___ helder vandag.
+- Watter sin gebeur nou?
+- My ma ___ in die tuin.
+- Verlede tyd van skryf?
+- Gister ___ ek my ouma gebel.
+- Verlede tyd van spring?
+- Verlede jaar ___ ek in Graad 2.
+- ___ son skyn helder.
+- ___ maan is vol vanaand.
+- Die en 'n is lidwoorde.
+- Ek sit 'n bietjie ___ in my tee.
+- Ek drink 'n ___ melk.
+- Ma koop 'n ___ suiker.
+- Hoe meet ons melk?
+- Ek eet 'n ___ koek.
+- Sit 'n ___ suiker in die tee.
+- Pa koop 'n ___ water.
+- Na laerskool kom ...
+- Na hoërskool kan jy op ___ studeer.
+- Ons studeer om te ...
+- Die ___ sit in die hof.
+- Wie help mense met die wet?
+- Pa se ___ werk saam met hom.
+- Haal stadig ___ in en uit.
+- Ons ___ woon langs ons.
+- Die ___ is om die tuin.
+- Kalm, kalmer, ...
+- Ons ___ in die natuur.
+- Oefening is goed vir jou.
+- My ouma gee my goeie ___.
+- Die sny op my knie het ___.
+- 'n Behulpsame kind ...
+- Ons sien ou dinge in die ___.
+- Die ___ wys ons die pad.
+- Ruïnes is ...
+- 'n Eeu is ...
+- Waar is die piramiedes?
+- Ouma maak 'n halssnoer van ___.
+- Soek dié woord: hele
+- Soek dié woord: lewe
+- Soek dié woord: sonder
+- Soek dié woord: gestop
+- Soek dié woord: slim
+- Soek dié woord: belangrik
+- Soek dié woord: geluid
+- Soek dié woord: doen
+- Soek dié woord: ouers
+- Soek dié woord: eienaardig
+- Soek dié woord: kon
+- Soek dié woord: miskien
+- Soek dié woord: glimlag
+- Soek dié woord: enigiets
+- Soek dié woord: erger
+- Soek dié woord: wonderlik
+- Soek dié woord: lei
+- Soek dié woord: voorvaders
+- Soek dié woord: gestaan
+- Hoeveel lettergrepe het olifant?
+- Hoeveel lettergrepe het piesang?
+- Hoeveel lettergrepe het tamatie?
+- Hoeveel lettergrepe het skoenlapper?
+- Boek het een lettergreep.
+- Hoeveel lettergrepe het waatlemoen?
+- Watter woord rym met hand?
+- Watter woord rym met boom?
+- Watter woord rym met maan?
+- Vis en sis rym.
+- Watter woord rym met pen?
+- Een boek, twee ...
+- Een stoel, twee ...
+- Een hond, twee ...
+- Een seun, twee ...
+- Een appel, twee ...
+- Verlede tyd van kyk?
+- Watter lidwoord is algemeen?
+- Watter lidwoord is spesifiek?
+- ___ hond van ons buurman blaf.
+- Dié boek is nie joune nie, dit is ___.
+- Is hierdie pen ___?
+- Dit is Sara se tas. Die tas is ___.
+- Klein, kleiner, ...
+- Belangrik, belangriker, ...
+- Lank, langer, ...
+- Volgende jaar ___ ek in Graad 4 wees.
+- Die boek lê ___ die tafel.
+- Die kat slaap ___ die tafel.
+- Die voël sit ___ die huis.
+- Lerato is siek. ___ bly by die huis.
+- Sipho lees. ___ lees 'n storie.
+- Ek het ___ boek gekry.
+- Daar is baie ___ by die see.
+
+## 13. Afrikaans Huistaal Grade 1 instructions (222 new)
+
+Most-used first.
+
+- Watter woord pas by die prent? (12 questions)
+- Sit die storie in volgorde. (9 questions)
+- Watter naam is reg geskryf? (5 questions)
+- Wat het eerste gebeur? (3 questions)
+- Watter klank hoor jy? (3 questions)
+- Watter een eindig met g? (2 questions)
+- Watter een is 'n vraag? (2 questions)
+- Watter een het 'n komma? (2 questions)
+- Watter klank is in die middel? (2 questions)
+- Wat is die probleem? (2 questions)
+- sneeu + man = ?
+- Dit begin met s.
+- reën + boog = ?
+- Sê sneeuman sonder man.
+- Sê seekoei sonder see.
+- Waar is die titel?
+- Wat sê die titel?
+- Die omslag is die buitekant.
+- Waar begin ons lees?
+- Ons begin agter in 'n boek.
+- Sit dit in volgorde.
+- Van watter kant lees ons?
+- Waar begin 'n bladsy?
+- Hoe eindig 'n sin?
+- Vervang kat in seekat met koei.
+- Vervang polisie in polisiemotor met vrag.
+- Watter woord is o-li-fant?
+- Watter woord is kro-ko-dil?
+- Sê mos sonder m.
+- Sê slang sonder s.
+- Sê brood sonder b.
+- Sê vlag sonder v.
+- Watter een rym met huis?
+- Vervang wa in water met la.
+- Die ___ sit op die mat.
+- Watter een rym met boek?
+- Die ___ lê eiers.
+- Waar hoor jy die k?
+- Waar hoor jy die p?
+- Watter een rym met rok?
+- Wat het Sipho?
+- Wie haal die bal?
+- Wat is die kat se naam?
+- Waar lê Max?
+- Max is 'n hond.
+- Hoe voel Naledi?
+- Hoekom is Naledi hartseer?
+- Wat doen Musa?
+- Hoe voel Ayesha?
+- Hoe oud is Ayesha?
+- Hoekom sê Ayesha dankie?
+- Waar is die agterblad?
+- Hoe begin 'n sin?
+- Watter woord kom eerste?
+- 'n Sin begin met 'n hoofletter.
+- Watter een het 'n hoofletter?
+- 'n Sin eindig met 'n punt.
+- Waar eindig ons op 'n bladsy?
+- Die kat ___ in die son.
+- Sipho ___ 'n rooi bal.
+- Die bal is ___ die boom.
+- Hoe eindig 'n vraag?
+- Watter teken is 'n komma?
+- 'n Vraag eindig met 'n punt.
+- 'n Lys het kommas tussen woorde.
+- Wat het laaste gebeur?
+- Tik die diere.
+- Tik die kos.
+- Tik die klere.
+- Tik die vervoer.
+- Tik die vrugte.
+- Ek sit my boeke in my ___.
+- Watter woorde eindig op -as?
+- Die ___ eet gras.
+- Die ___ is warm.
+- In watter een hoor jy uu?
+- Watter woorde eindig op -at?
+- Die ___ skyn in die nag.
+- Ek kyk met my ___.
+- Wat is die teenoorgestelde van groot?
+- Wat is die teenoorgestelde van warm?
+- Watter woord beteken dieselfde as bly?
+- Hoe voel Lien?
+- Hoekom huil Lien?
+- Hoe voel Lien aan die einde?
+- Wie help siek mense?
+- Waar koop ons brood?
+- Waar leen ons boeke?
+- Hoe voel die hond eerste?
+- Wat wys die hond is bly?
+- Kobus sorg goed vir sy hond.
+- Wat het 'n troeteldier nodig?
+- Wat gee Kobus vir die hond?
+- Wat het 'n vis nodig?
+- Wat moes Klasie eers doen?
+- Wat sê Klasie?
+- Wat is goeie maniere?
+- Wat is die plakkaat se titel?
+- Plante het son nodig.
+- Hoekom groei die plantjie?
+- Waar staan die plantjie?
+- Tik die gesonde kos.
+- Watter een is gesond?
+- Ons eet elke dag lekkers.
+- Hoe voel Ben oor sy vis?
+- Waar swem die vis?
+- Hoekom is die vis gesond?
+- Wat het die storie laat eindig?
+- Hoekom trek Thabo droë sokkies aan?
+- Wat neem Thabo saam?
+- Hoekom is Thabo se voete nat?
+- 'Ek is moeg.' is 'n vraag.
+- Watter woordjie is in sonneblom?
+- palm + boom = ?
+- Watter woordjie is in voetbal?
+- vuur + pyl = ?
+- Watter woordjie is in skoolbus?
+- room + ys = ?
+- Watter woordjie is in handsak?
+- kort + broek = ?
+- Hoeveel lettergrepe het kat?
+- Watter woordjie is in boektas?
+- hand + skoene = ?
+- Hoeveel lettergrepe het wortel?
+- Watter woordjie is in seekoei?
+- as + blik = ?
+- Hoeveel lettergrepe het papegaai?
+- Watter woordjie is in appelboom?
+- vlieg + tuig = ?
+- Hoeveel lettergrepe het lemoen?
+- Watter woordjie is in tandeborsel?
+- kameel + perd = ?
+- Hoeveel lettergrepe het krokodil?
+- Tik die veilige reëls.
+- Wat hou ons liggaam gesond?
+- Watter woord pas by 'n drukkie?
+- Watter woorde is werkers?
+- Wie help ons in gevaar?
+- Watter een sê dankie?
+- Sipho is lank. ___ is my maat.
+- Lerato is lief vir haar kat. ___ voer hom.
+- Watter een is 'n plantdeel?
+- Watter deel is onder die grond?
+- Die blom is mooi. ___ is rooi.
+- Watter een rym met maan?
+- Watter een rym met tier?
+- Gister ___ ek 'n saadjie geplant.
+- Sit die stappe in volgorde.
+- Gister ___ ons brood gebak.
+- Waar kom melk vandaan?
+- Waar kom eiers vandaan?
+- Watter kos is gesond vir skool?
+- Ons ry met die ___.
+- Ek dra 'n ___ op my kop.
+- Watter woorde eindig op -en?
+- Watter woorde eindig op -ek?
+- Ek sny brood met 'n ___.
+- Die ___ ry op die spoor.
+- Die lug is ___.
+- Ys is baie ___.
+- Rooi is 'n mooi ___.
+- Wat is 'n tent?
+- Waarmee bou ons 'n huis?
+- Wat sien jy?
+- Wie se huis is dit?
+- Hoekom hardloop Gouelokkies weg?
+- Waarmee kan ons huise bou?
+- Watter kleur is die dak?
+- Wat dra Sipho?
+- Hoekom klim die muis op?
+- Hoekom wag die kinders?
+- Hoekom klim almal vinnig in?
+- Die huis se dak is blou.
+- Waaroor gaan 'Die verlore hond'?
+- Waaroor gaan 'Ons gaan see toe'?
+- Watter storie gaan oor 'n reënboog?
+- Waaroor gaan 'Die koue winter'?
+- Waaroor gaan 'Die vinnige trein'?
+- Watter storie gaan oor 'n verjaarsdag?
+- Waaroor gaan 'Die slim muis'?
+- Wat sal hy dalk doen?
+- Watter woordjie is in reënboog?
+- Watter woord is pik-ke-wyn?
+- Hoeveel lettergrepe het sambreel?
+- Watter woordjie is in sneeuman?
+- Watter woord is pa-pe-gaai?
+- Hoeveel lettergrepe het tafel?
+- Watter woordjie is in vuurpyl?
+- Watter woord is ka-meel-perd?
+- Hoeveel lettergrepe het aartappel?
+- Watter woordjie is in kombuis?
+- Watter woord is re-nos-ter?
+- Hoeveel lettergrepe het bal?
+- Watter woordjie is in voëlnes?
+- Watter woord is sjo-ko-la-de?
+- Hoeveel lettergrepe het sjokolade?
+- Watter woordjie is in padda?
+- Watter woord is pie-sang?
+- Watter woordjie is in seekat?
+- Watter woord is lie-we-heers-be-sie?
+- Watter woordjie is in spinnerak?
+- Watter woord is sneeu-man?
+- Watter woordjie is in suurlemoen?
+- Watter woord is sam-breel?
+- Die voël sit ___ die boom.
+- Gister ___ ek geswem.
+- Môre ___ ek swem.
+- Een boom, twee ...
+- Gister ___ ek skool toe gestap.
+- Een huis, twee ...
+- Een sokkie, twee ...
+- Waarvoor gebruik ons water?
+- Een voël, twee ...
+- Hoe spaar ons water?
+- Die son skyn in die ___.
+- Die sterre skyn in die ___.
+- Ek slaap ___ my bed.
+- Wat sien ons in die lug?
+- Die vuurpyl vlieg ___ die maan.
+- Gister ___ ek die maan gesien.
+- Volgende jaar ___ ek in Graad 2 wees.
+- Watter woord is reg gespel?
+
+## 14. Afrikaans Huistaal Grade 2 instructions (228 new)
+
+Most-used first.
+
+- Watter lys is reg geskryf? (5 questions)
+- Sit die woorde in ABC-volgorde. (3 questions)
+- Waaroor gaan die storie? (2 questions)
+- Watter woord rym met rooi? (2 questions)
+- Watter woord begin met bl? (2 questions)
+- Watter woord begin met fl? (2 questions)
+- Waaroor gaan die teks? (2 questions)
+- Watter woord begin met gr? (2 questions)
+- Sit die resep in volgorde. (2 questions)
+- Watter woord is in die -at-familie?
+- Een hand, twee ...
+- Watter woord is in die -ot-familie?
+- Bome is meer as een boom.
+- Een deur, twee ...
+- Ek het twee ___ in my sak.
+- Een perd, twee ...
+- Een koei, twee ...
+- Watter woord is in die -ag-familie?
+- Watter woord is in die -am-familie?
+- Wat doen jy as ander praat?
+- Wat doen jy om te praat?
+- Ons hou die klas skoon.
+- Hoe voel Pieter eers?
+- Wie vertel hulle?
+- Wat doen goeie maats?
+- Wat doen Amy as Zola val?
+- Hulle speel elke pouse saam.
+- Waaroor gaan 'Ons gaan kamp'?
+- Voorblad: 'n bal. Waaroor gaan dit?
+- Hoeveel reëls is daar?
+- Watter reël gaan oor gaaf wees?
+- Ons skree as ons wil praat.
+- Wat doen Jan elke dag?
+- Lindi bly stil en doen niks.
+- Iemand boelie jou. Wat doen jy?
+- Wat doen jy eerste?
+- Waar skryf jy die boodskap?
+- Wie is Pieter se maat?
+- Hoe eindig die storie?
+- Amy luister nie. Wat gebeur dan?
+- Waarom is hulle goeie maats?
+- Wat skyn in die nag?
+- Watter voël is snags wakker?
+- Wie werk in die nag?
+- Een emmer, twee ...
+- Ons ___ ons hande met water.
+- Een kraan, twee ...
+- Ek draai die kraan ___.
+- Gister ___ ek gespeel.
+- Nou ___ ek op die maan.
+- Een skool, twee ...
+- Ek ___ my boek.
+- Die boek is ___ die tafel.
+- Verlede jaar ___ ek in Graad 1.
+- Wat kom eerste in die woordeboek?
+- Wat kom laaste in die woordeboek?
+- Watter woord kry altyd 'n hoofletter?
+- Watter woord is 'n gevoel?
+- Watter een begin met bl?
+- Watter woord rym met maar?
+- In watter een hoor jy aai?
+- Watter woord het eeu?
+- In watter een hoor jy eeu?
+- Ek ___ in die nag van 'n perd.
+- Watter woord rym met leeu?
+- Meeu het die klank eeu.
+- Watter woord begin met br?
+- Hoe voel Sara aan die einde?
+- Wat vind Thabo moeilik?
+- Wat kan Thabo mooi doen?
+- Die kraan bly oop. Wat gebeur?
+- Waarom vang ons reënwater?
+- Plante kan badwater kry.
+- Wanneer draai ons die kraan toe?
+- Waarin vang ons reënwater?
+- Watter kos is gesond?
+- Watter kos is nie gesond nie?
+- Wat maak ons sterk?
+- Waarom is Ben siek?
+- Wat sê die dokter?
+- Aan die einde voel Ben sterk.
+- Waarom eet die hennetjie alleen?
+- Wat bak die hennetjie?
+- Wanneer val die blare?
+- Waarom swem ons in die somer?
+- Hoeveel seisoene is daar?
+- Wat dra ons in die winter?
+- Watter kos pas by warm dae?
+- Watter prent wys die winter?
+- Waarom vlieg party voëls weg?
+- Wat hou die skaap warm?
+- Die skilpad slaap die hele winter.
+- Wie woon in 'n korf?
+- Wat maak die spinnekop?
+- Watter woord het ooi?
+- Watter een pas op 'n plakkaat?
+- Ek sal by die huis water ___.
+- Wat is gesond vir jou kosblik?
+- Watter woord begin met dr?
+- Watter woord is in die -ap-familie?
+- Hoe begin 'n brief aan Ouma?
+- Hoe eindig 'n brief aan Ouma?
+- Watter diere woon op 'n plaas?
+- dr + oom = ?
+- Watter woord rym met droom?
+- Watter woord het aai?
+- Watter woord is in die -ooi-familie?
+- skr + eeu = ?
+- Watter woord eindig met -er?
+- Watter een eindig met el?
+- Watter een eindig met er?
+- Tafel eindig met -el.
+- Watter woord begin met pr?
+- Watter een begin met sl?
+- Watter een begin met sn?
+- Watter woord begin met sm?
+- Watter een begin met sp?
+- Watter een begin met sw?
+- Watter een begin met tr?
+- Watter woord begin met tw?
+- Watter woord rym met slak?
+- Watter dier is die grootste?
+- Watter dier klim in bome?
+- Wie is in die Groot Vyf?
+- Watter dier het agt arms?
+- Hoe loop die krap?
+- Watter dier woon in die see?
+- Watter diere woon in die see?
+- Ons moet die see skoon hou.
+- Wat is die teenoorgestelde van donker?
+- Waarom is grond belangrik?
+- Wat maak die grond los?
+- Die mol leef onder die grond.
+- Waar woon Mol?
+- Waarom sê Mol "Eina!"?
+- Hoe is dit onder die grond?
+- Wat ry op spore?
+- Wat neem siek mense hospitaal toe?
+- Wat ry op die pad?
+- Wat bring kos na die winkels?
+- Hoe gaan die kinders skool toe?
+- Wat vlieg in die lug?
+- Wat is die teenoorgestelde van vinnig?
+- Wat is die teenoorgestelde van regs?
+- Wat beteken rooi?
+- Wat beteken groen?
+- Waar stap ons oor die pad?
+- Hoe kyk Lebo?
+- Lebo kyk nie. Wat kan gebeur?
+- Lebo stap voor die motor oor.
+- Die olifant het 'n lang ___.
+- Die renoster het 'n skerp ___.
+- Die leeu ___ hard.
+- Die dolfyn ___ in die see.
+- Ons gee die vissies elke dag ___.
+- Wat skryf ons vir siek maats?
+- Plante ___ in grond.
+- Ek is 'n mol en ek ___ onder die grond.
+- Die miere werk ___ saam.
+- Gister ___ die bus my skool toe gebring.
+- Elke dag ___ die bus my skool toe.
+- Hoe begin jy die kaartjie?
+- Môre ___ ons by ons nefies kuier.
+- Watter sin pas by die prent?
+- Môre ___ ek by die verkeerslig stop.
+- Gister ___ ek by die rooi lig gewag.
+- Ons ___ altyd by die sebraoorgang oor.
+- Gister ___ ek veilig oor die pad gestap.
+- spr + uit = ?
+- Spring begin met spr.
+- Watter woord begin met spr?
+- Watter een eindig met rd?
+- Watter woord eindig met -rt?
+- Die koei het twee klein ___.
+- Watter woord eindig met -rg?
+- Die hond blaf ___.
+- Watter woord eindig met -rp?
+- Watter woord eindig met -rm?
+- Die ___ kruip in die grond.
+- Watter een eindig met ng?
+- Watter woord eindig met -nk?
+- Watter woord eindig met -ng?
+- Watter woord eindig met -lk?
+- Ek drink 'n glas ___.
+- Watter woord eindig met -lp?
+- Watter woord eindig met -ns?
+- Kan jy my asseblief ___?
+- Watter een eindig met mp?
+- Watter een eindig met nd?
+- Waarom kan Kiki nie afklim nie?
+- Wat haal Pa?
+- Hoe voel Kiki aan die einde?
+- Hoeveel kleure het ons vlag?
+- Watter kleure is in ons vlag?
+- Wat wys die vlag?
+- Watter woord rym met my?
+- Wat laat die vlag swaai?
+- Hoeveel reëls het die gedig?
+- Hoe praat mense met mekaar?
+- Waarmee stuur ons boodskappe?
+- Waarmee hoor ons?
+- Waarmee praat dowe mense?
+- Hoe lees blinde mense?
+- Gebaretaal is praat met jou hande.
+- Wat bou die kind?
+- Wat soek Ma?
+- Wanneer slaap die nagapie?
+- Wat eet die nagapie?
+- Die nagapie het klein oë.
+- Watter diere is snags wakker?
+- Wat jag die uil?
+- Wat help hulle in die donker?
+- Hoe voel die kind eers?
+- Wie help die kind?
+- Wat klop vinnig?
+- ___ was daar 'n klein muis.
+- ___ was die muis veilig by die huis.
+- Watter woord rym met vlag?
+- Eers ___ ek my hande.
+- Ons vlag het ses ___.
+- Wat skryf jy op 'n poskaart?
+- Sit die poskaart in volgorde.
+- ___ het ons die huis versier.
+- Die uil ___ in die nag.
+- Watter woord rym met uil?
+- Watter antwoord is 'n volsin?
+- Watter woorde is gevoelens?
+- ___ sien ek 'n verskietende ster.
+
+## 15. Not in this list
 
 Stories, hints and explanations are not listed yet. They could be recorded next if the
 founder wants (start with the Grade 1 stories).
