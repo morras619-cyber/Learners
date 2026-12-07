@@ -12,11 +12,7 @@ import { practiceView, totalXp } from "@/practice/session";
 import { roundInMission } from "@/missions/mission";
 import { XP_DAILY_CAP } from "@/practice/xp";
 import { KidsPage } from "../../KidsPage";
-import {
-  startPracticeAction,
-  startPuzzlesAction,
-  startQuickAction,
-} from "../actions";
+import { startPracticeAction, startPuzzlesAction, startQuickAction } from "../actions";
 import { QuestionCard } from "./QuestionCard";
 import {
   ActivityHeader,

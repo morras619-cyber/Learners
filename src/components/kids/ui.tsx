@@ -283,7 +283,7 @@ export function FinishCard({
 }) {
   return (
     <div
-      className={`relative mt-6 flex w-full flex-col items-center gap-3 rounded-[32px] bg-white px-5 pt-16 pb-5 ring-1 ring-black/5 ${SOFT_SHADOW}`}
+      className={`relative mt-14 flex w-full flex-col items-center gap-3 rounded-[32px] bg-white px-5 pt-16 pb-5 ring-1 ring-black/5 ${SOFT_SHADOW}`}
     >
       <div className="absolute -top-12 rounded-full bg-white p-1.5 shadow-md">{buddy}</div>
       <Confetti />
