@@ -1,6 +1,6 @@
 # Stage 25 onwards: questions for every subject and grade
 
-**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24; 29b: section 25; 29c: section 26; 29d: section 27; Stage 29 is complete); the Afrikaans languages are Stage 30 (30a: section 28; 30b: section 29), continued as Stage 33 (33a: section 30; 33b: section 31; 33c: section 32; 33d: section 33; 33e: section 34).**
+**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24; 29b: section 25; 29c: section 26; 29d: section 27; Stage 29 is complete); the Afrikaans languages are Stage 30 (30a: section 28; 30b: section 29), continued as Stage 33 (33a: section 30; 33b: section 31; 33c: section 32; 33d: section 33; 33e: section 34; 33f: section 35).**
 
 ## 1. What the founder decided (5 December 2026)
 
@@ -1391,3 +1391,50 @@ project (T3-02-03). Term 4 has three objectives per strand in this ATP. Two ques
 6. **"Robot"** for a traffic light is used in the directions, as South Africans say; the
    question explains it.
 7. **ATP typing slips** that do not change the questions: "Llanke", "voksverhaal", "besonderse".
+
+## 35. 33f as built: Afrikaans Eerste Addisionele Taal Grade 7, Terms 1-4
+
+`data/questions/afrfal/grade7.json`, built like 33c-33e (sections 32-34). This completes
+Afrikaans FAL Grades 4-7 and Stage 33's question files.
+
+**What was written.** 173 questions on 35 objectives, and 18 passages written in Afrikaans for
+the app: two short stories (a lost bicycle and a new friend; Ouma's koeksister recipe), a poem
+(Ma's kitchen) and a comic strip (a selfie at a waterfall), two novel extracts (a school team
+before a big match; a fishing village waiting for a boat), a magazine article on screen time, a
+juice advertisement, instructions for a container vegetable garden, a poem (the taxi), a choir
+application form, a radio drama (a "ghost" in a boarding house), a folktale (Jackal, Wolf and the
+fish cart), a short play (a great-great-grandmother's calabash), an infographic with a tweet
+(water in South Africa), a camp map described in words, student council minutes and an e-mail
+asking for more time.
+
+| Strand                       | Objectives | Questions | Classroom only |
+| ---------------------------- | ---------- | --------- | -------------- |
+| Luister en praat             | 18         | 0         | 18             |
+| Lees en kyk                  | 18         | 88        | 0              |
+| Skryf en aanbied             | 18         | 0         | 18             |
+| Taalstrukture en -konvensies | 18         | 85        | 1              |
+
+Classroom only: listening and speaking, writing whole texts, and T3-04-03, whose language work
+is "Soos vereis deur die onderwerp van die projek". As in Home Language Grade 7 (33b), T3-02-03
+(reading the research and a literary text for the project) and the Term 3 and Term 4 revision
+lines (T3-02-04, T4-02-04) have questions; the revision questions go back to this file's earlier
+passages and say "Hersiening" or "Eksamenhersiening".
+
+**For a teacher of Afrikaans FAL or the founder to check:**
+
+1. **Written by Claude in Afrikaans** for second-language learners: a teacher should check that
+   the words and sentences suit Grade 7 FAL.
+2. **The folktale** follows the well-known Jackal-and-Wolf type (Jackal plays dead to get fish
+   off a cart), retold in our own words; a teacher should say whether it is suitable or whether a
+   newly written tale is better.
+3. **Pictures, the map, the infographic and the comic strip are described in words**, because
+   question files have no images yet. The infographic's figures (6, 3 and 1 out of every 10
+   litres for farming, homes and industry) are rounded for children; a teacher should check them
+   against a current source.
+4. **Slang and loan words:** "Howzit, my bra!" is used as an example of omgangstaal and "selfie"
+   as a geleende woord. A teacher may prefer other examples.
+5. **Terms not asked:** "klankgrepe", "kern en bepaler" and "denotasie / konnotasie" (named in the
+   ATP) are not explained there; the questions ask about letterlike and figuurlike betekenis
+   instead. Polisemie is asked once (kop), which is close to homonymie at this level.
+6. **ATP typing slips** that do not change the questions: "karaktarisering", "ritm", "persoonllike",
+   "Tdens", "and" for "en".

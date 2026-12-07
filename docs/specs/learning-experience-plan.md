@@ -56,18 +56,24 @@ longer writing, classroom only); Afrikaans Home Language half in Grades 4-5 and 
 6-7; Afrikaans First Additional Language, Life Skills, Life Orientation, EMS and Creative Arts
 none. So game work does not run ahead of the content children need.
 
-| Stage | Kind    | Work                                                                                                               |
-| ----- | ------- | ------------------------------------------------------------------------------------------------------------------ |
-| 32    | Game    | **Daily missions:** "Today's adventure" - **done**                                                                 |
-| 33    | Content | **Afrikaans Home Language Grades 6-7 and Afrikaans First Additional Language Grades 4-7** (the paused 30c onwards) |
-| 34    | Game    | **Different activity types:** quick challenge, memory challenge, mastery challenge, puzzles                        |
-| 35    | Content | **Life Skills Grades 4-6; Grade 7 Life Orientation, EMS and Creative Arts theory**                                 |
-| 36    | Game    | **Character artwork and companion reactions** (the artwork refresh; 12 animals, expressions)                       |
-| 37    | Content | **Grades 1-3 English, Afrikaans and Life Skills** (after the read-aloud decision, below)                           |
-| 38    | Game    | **Learning world map:** a region per subject; areas open as the child learns (never locking topics)                |
-| 39    | Game    | **Collections and the animal's home:** achievements for things learned; decorating, cosmetic only                  |
-| 40    | Game    | **Age-adapted look:** Grades 1-3 (discovery), 4-5 (adventure), 6-7 (mastery), same parts underneath                |
-| 41    | Game    | **In-house measurement:** return rates, finished sessions, built from our own data, after the lawyer review        |
+**After Stage 33** (re-measured 7 December 2026, the same way: topics with at least one
+practice question): **461 of 1,060 topics (43%)**. Afrikaans Home Language and Afrikaans First
+Additional Language Grades 4-7 now match English: practice for every reading and language topic
+(32 topics each), with listening, speaking and longer writing classroom only. Still none: Grades
+1-3 English and Afrikaans, Life Skills, Life Orientation, EMS and Creative Arts.
+
+| Stage | Kind    | Work                                                                                                                          |
+| ----- | ------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| 32    | Game    | **Daily missions:** "Today's adventure" - **done**                                                                            |
+| 33    | Content | **Afrikaans Home Language Grades 6-7 and Afrikaans First Additional Language Grades 4-7** (the paused 30c onwards) - **done** |
+| 34    | Game    | **Different activity types:** quick challenge, memory challenge, mastery challenge, puzzles                                   |
+| 35    | Content | **Life Skills Grades 4-6; Grade 7 Life Orientation, EMS and Creative Arts theory**                                            |
+| 36    | Game    | **Character artwork and companion reactions** (the artwork refresh; 12 animals, expressions)                                  |
+| 37    | Content | **Grades 1-3 English, Afrikaans and Life Skills** (after the read-aloud decision, below)                                      |
+| 38    | Game    | **Learning world map:** a region per subject; areas open as the child learns (never locking topics)                           |
+| 39    | Game    | **Collections and the animal's home:** achievements for things learned; decorating, cosmetic only                             |
+| 40    | Game    | **Age-adapted look:** Grades 1-3 (discovery), 4-5 (adventure), 6-7 (mastery), same parts underneath                           |
+| 41    | Game    | **In-house measurement:** return rates, finished sessions, built from our own data, after the lawyer review                   |
 
 Content stages follow the content plan of Stage 25 (`docs/specs/stage-25-questions-for-every-subject.md`):
 drafts, the prototype banner, nothing invented about CAPS, and only what the app can mark for

@@ -117,6 +117,10 @@ export const FINISHED = [
   { stage: "33e", subject: "AFRFAL", grade: 6, term: 2, prefix: "AFRFAL-G6-T2-" },
   { stage: "33e", subject: "AFRFAL", grade: 6, term: 3, prefix: "AFRFAL-G6-T3-" },
   { stage: "33e", subject: "AFRFAL", grade: 6, term: 4, prefix: "AFRFAL-G6-T4-" },
+  { stage: "33f", subject: "AFRFAL", grade: 7, term: 1, prefix: "AFRFAL-G7-T1-" },
+  { stage: "33f", subject: "AFRFAL", grade: 7, term: 2, prefix: "AFRFAL-G7-T2-" },
+  { stage: "33f", subject: "AFRFAL", grade: 7, term: 3, prefix: "AFRFAL-G7-T3-" },
+  { stage: "33f", subject: "AFRFAL", grade: 7, term: 4, prefix: "AFRFAL-G7-T4-" },
 ] as const;
 
 export const QUESTIONS_PER_OBJECTIVE = 3;

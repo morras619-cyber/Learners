@@ -11,6 +11,9 @@ import { freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
 test.beforeEach(({ page }) => freshVisitor(page));
 
 async function accessible(page: Page, name: string) {
+  // Next.js swaps the page title while moving between screens; check the settled page
+  // (as e2e/a11y.ts does).
+  await page.waitForFunction(() => !!document.querySelector("head title")?.textContent);
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .exclude("[hidden]")
