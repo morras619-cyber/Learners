@@ -582,6 +582,11 @@ describe("Grades 1-3: pictures and make the word (Stage 35)", () => {
       expect([...new Intl.Segmenter().segment(emoji)]).toHaveLength(1);
     }
   });
+
+  it("no picture is used for two words (Stage 36)", () => {
+    const emoji = Object.values(PICTURES);
+    expect(new Set(emoji).size).toBe(emoji.length);
+  });
 });
 
 describe("Read to me (Stage 35): hidden until a recording exists", () => {

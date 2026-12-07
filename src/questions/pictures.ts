@@ -152,6 +152,56 @@ export const PICTURES = {
   crown: "👑",
   ten: "🔟",
   snowman: "⛄",
+  // Stage 36 (English FAL themes and sounds). Left out: "mom"/"dad" (any grown-up could be
+  // anyone's parent), "mad"/"grumpy" (one face, many names), "cup" (looks like coffee).
+  // feelings
+  happy: "😀",
+  sad: "😢",
+  angry: "😠",
+  scared: "😨",
+  // people and family
+  baby: "👶",
+  boy: "👦",
+  grandmother: "👵",
+  grandfather: "👴",
+  // body
+  ear: "👂",
+  eye: "👁️",
+  leg: "🦵",
+  // clothes
+  shirt: "👕",
+  dress: "👗",
+  cap: "🧢",
+  scarf: "🧣",
+  gloves: "🧤",
+  shorts: "🩳",
+  tie: "👔",
+  boot: "👢",
+  // food
+  pie: "🥧",
+  potato: "🥔",
+  watermelon: "🍉",
+  sandwich: "🥪",
+  chocolate: "🍫",
+  sweets: "🍬",
+  // school and home
+  bag: "🎒",
+  scissors: "✂️",
+  ruler: "📏",
+  crayon: "🖍️",
+  bin: "🗑️",
+  tin: "🥫",
+  pin: "📌",
+  pan: "🍳",
+  bath: "🛁",
+  brick: "🧱",
+  phone: "📱",
+  six: "6️⃣",
+  clap: "👏",
+  // weather
+  cloud: "☁️",
+  snow: "❄️",
+  rainbow: "🌈",
 } as const satisfies Record<string, string>;
 
 export type PictureWord = keyof typeof PICTURES;
