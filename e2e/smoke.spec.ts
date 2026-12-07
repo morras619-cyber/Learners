@@ -23,6 +23,10 @@ test("PWA manifest is served", async ({ request }) => {
   const res = await request.get("/manifest.webmanifest");
   expect(res.ok()).toBe(true);
   expect((await res.json()).short_name).toBe("Learners");
+  // Stage 41: the children's own home-screen app.
+  const kids = await request.get("/kids/app.webmanifest");
+  expect(kids.ok()).toBe(true);
+  expect(await kids.json()).toMatchObject({ short_name: "Learners Kids", start_url: "/kids" });
 });
 
 test("page loads nothing from third-party hosts", async ({ page }) => {

@@ -32,10 +32,21 @@ const hashToken = (token: string) => createHash("sha256").update(token).digest("
 
 // ─── Devices (parent side) ───
 
-export async function createFamilyDevice(db: Db, parentId: string) {
+/**
+ * A new family device. With `onlyChildren` (a phone linked with a code, Stage 41) it shows only
+ * those children; without, all the parent's children ("Set up this device").
+ */
+export async function createFamilyDevice(db: Db, parentId: string, onlyChildren?: string[]) {
   const token = newToken();
   const device = await db.familyDevice.create({
-    data: { userId: parentId, tokenHash: hashToken(token) },
+    data: {
+      userId: parentId,
+      tokenHash: hashToken(token),
+      ...(onlyChildren && {
+        onlyChosen: true,
+        children: { create: onlyChildren.map((id) => ({ learnerProfileId: id })) },
+      }),
+    },
   });
   await audit(db, {
     action: "device.created",
@@ -50,7 +61,16 @@ export async function createFamilyDevice(db: Db, parentId: string) {
 export async function listDevices(db: Db, parentId: string) {
   return db.familyDevice.findMany({
     where: { userId: parentId, revokedAt: null },
-    select: { id: true, createdAt: true, lastUsedAt: true },
+    select: {
+      id: true,
+      createdAt: true,
+      lastUsedAt: true,
+      onlyChosen: true,
+      children: {
+        select: { learnerProfile: { select: { nickname: true } } },
+        orderBy: { learnerProfile: { createdAt: "asc" } },
+      },
+    },
     orderBy: { createdAt: "asc" },
   });
 }
@@ -105,12 +125,19 @@ export async function findDevice(db: Db, token: string | undefined) {
   return device;
 }
 
-/** Children who may log in on this device: linked to its parent, with consent not withdrawn. */
-const loginableChild = (parentId: string) => ({
+/** A parent's children whose consent is not withdrawn. */
+export const loginableChild = (parentId: string) => ({
   guardianLinks: { some: { userId: parentId } },
   consentRecords: {
     some: { type: "child_data_processing" as const, withdrawnAt: null, userId: parentId },
   },
+});
+
+/** Children who may log in on this device: the parent's, and if it was linked with a code,
+ * only the children chosen for it. */
+const childOnDevice = (device: { id: string; userId: string; onlyChosen: boolean }) => ({
+  ...loginableChild(device.userId),
+  ...(device.onlyChosen && { deviceChildren: { some: { familyDeviceId: device.id } } }),
 });
 
 /** What the "Who is learning?" screen shows: nickname and picture only. */
@@ -118,7 +145,7 @@ export async function childrenForDevice(db: Db, deviceToken: string | undefined)
   const device = await findDevice(db, deviceToken);
   if (!device) return null;
   return db.learnerProfile.findMany({
-    where: loginableChild(device.userId),
+    where: childOnDevice(device),
     select: { id: true, nickname: true, avatarKey: true, language: true },
     orderBy: { createdAt: "asc" },
   });
@@ -128,7 +155,7 @@ export async function childForDevice(db: Db, deviceToken: string | undefined, ch
   const device = await findDevice(db, deviceToken);
   if (!device || !z.uuid().safeParse(childId).success) return null;
   return db.learnerProfile.findFirst({
-    where: { id: childId, ...loginableChild(device.userId) },
+    where: { id: childId, ...childOnDevice(device) },
     select: { id: true, nickname: true, avatarKey: true, language: true },
   });
 }
@@ -150,7 +177,7 @@ export async function childLogin(
   const device = await findDevice(db, deviceToken);
   if (!device || !z.uuid().safeParse(childId).success) return { ok: false, reason: "not_found" };
   const child = await db.learnerProfile.findFirst({
-    where: { id: childId, ...loginableChild(device.userId) },
+    where: { id: childId, ...childOnDevice(device) },
   });
   if (!child) return { ok: false, reason: "not_found" };
   // A cap on PIN tries for the whole device, across all its children (on top of the

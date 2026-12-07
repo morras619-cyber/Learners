@@ -1,6 +1,7 @@
-# Stage 41: Learning world map
+# Stage 42: Learning world map
 
-Status: **plan, waiting for the founder's approval.** Nothing is built yet.
+Status: **plan, waiting for the founder's approval.** Nothing is built yet. (Was Stage 41; moved
+to 42 when the founder put children's own phones first, 7 December 2026.)
 
 ## 1. Why
 
@@ -8,7 +9,7 @@ The learning plan (`learning-experience-plan.md`, decision 1 and 2) asks for an 
 and for the child's own world to grow as they learn. Today the child's home screen shows the
 subjects as a grid of tiles. It works, but nothing on it shows how far the child has come.
 
-Stage 41 adds a **map of the child's own world**: one region per subject the child takes, which
+Stage 42 adds a **map of the child's own world**: one region per subject the child takes, which
 fills in (paths, trees, buildings, little scenes) as the child really learns. It is a picture of
 their learning, not a gate in front of it.
 
@@ -96,16 +97,16 @@ dress-up all work exactly as now. The parent's screens do not change. No databas
    but XP also comes from mission bonuses and practice tests, so it stands less for one subject).
 2. **Map next to the subject tiles, or instead of them.** My proposal: next to them for now
    (nothing the child knows moves, and the tiles are the fastest way in on a slow phone). We can
-   make the map the main screen in Stage 43 (age-adapted look) once you have seen it.
+   make the map the main screen in Stage 44 (age-adapted look) once you have seen it.
 3. **The region themes** in section 3. Change any you like; they are drawings only.
 4. **"New places to see" on the home card.** Without storing anything new, I can only show
    "places opened in the last 7 days". Storing "last time the map was opened" would need one new
    field (listed in the data inventory). My proposal: the 7-day version, no new field.
 5. **Grades 6-7.** The learning plan says "never childish for Grades 6-7". My proposal: the same
    map with a calmer look (fewer colours, no bouncing), and the full age-adapted look waits for
-   Stage 43.
+   Stage 44.
 
 ## 7. Your approval
 
-Reply "Yes" to build Stage 41 as planned (with my proposals for flags 1-5), or tell me what to
+Reply "Yes" to build Stage 42 as planned (with my proposals for flags 1-5), or tell me what to
 change.

@@ -47,13 +47,22 @@ addresses cannot be typed in.
 
 ## Family devices and children's log-ins
 
-| Table            | Field(s)                                                                    | Why                                                                                                                           |
-| ---------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| family_devices   | parent, hash of the device token, set-up / last-used / removed time         | Lets children log in with a PIN only on devices their parent set up. No device name, model, IP or browser stored              |
-| learner_sessions | child, device, hash of the session token, start / expiry (2 h) / ended time | Keeps a child logged in for a short time; gives access to that one child only. Database refuses sessions longer than 12 hours |
+| Table                     | Field(s)                                                                    | Why                                                                                                                                                                       |
+| ------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| family_devices            | parent, hash of the device token, set-up / last-used / removed time         | Lets children log in with a PIN only on devices their parent set up. No device name, model, IP or browser stored                                                          |
+| learner_sessions          | child, device, hash of the session token, start / expiry (2 h) / ended time | Keeps a child logged in for a short time; gives access to that one child only. Database refuses sessions longer than 12 hours                                             |
+| family_devices.onlyChosen | yes / no                                                                    | Stage 41: yes for a child's phone linked with a code, which shows only the children chosen for it                                                                         |
+| family_device_children    | device, child                                                               | Stage 41: which children a phone linked with a code may show. Deleted with the child or the device                                                                        |
+| device_link_codes         | parent, hash of the one-time code, made / end (10 min) / used time          | Stage 41: links a child's own phone without the parent logging in on it. Works once; deleted a day after it ends. Database refuses codes that last longer than 30 minutes |
+| device_link_code_children | code, child                                                                 | Stage 41: the children a link code is for. Deleted with the code, the child or the parent                                                                                 |
 
 Cookies: `learners.family_device` (random token, 180 days, HttpOnly) and
 `learners.child_session` (random token, 2 hours, HttpOnly). Neither contains personal data.
+A phone linked with a code (Stage 41) gets the same `learners.family_device` cookie. The code
+is shown as text and as a QR code drawn by our own server; tries to use a code are counted
+together for everyone (rate-limit key `app:linkcode:tries`, no IP), and codes made per parent
+(`app:linkcode:<parent ID>`). The child's data download lists the linked phones that show the
+child (dates only).
 
 **Not collected:** surname, photo, date of birth, ID number, address, school, phone, email,
 free-text answers.

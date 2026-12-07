@@ -7,7 +7,7 @@ import { getDb } from "@/db/client";
 import { getChildToken, getDeviceToken } from "@/lib/child-session";
 import { childrenForDevice, findLearnerSession } from "@/lib/family-device";
 import { KidsPage } from "./KidsPage";
-import { BTN_PRIMARY, Mascot, SOFT_SHADOW } from "@/components/kids/ui";
+import { BTN_PRIMARY, BTN_QUIET, Mascot, SOFT_SHADOW } from "@/components/kids/ui";
 import { Logo } from "@/components/kids/icons";
 
 const CIRCLES = ["bg-[#e3f6f3]", "bg-[#eeecfc]", "bg-[#fff1d6]", "bg-[#fde8e4]", "bg-[#e4f1fb]"];
@@ -47,11 +47,15 @@ async function Picker() {
             Vra &apos;n grootmens om hierdie foon vir jou op te stel.
           </p>
           <p className="mt-2 text-base text-zinc-700">
-            Parents: log in, then tap &quot;Set up this device for my children&quot; on your account
-            page.
+            Parents: on your own phone, tap &quot;Link a child&apos;s phone&quot; on your account
+            page and type the code here. Or log in here and tap &quot;Set up this device for my
+            children&quot;.
           </p>
         </div>
-        <Link href="/login" className={BTN_PRIMARY}>
+        <Link href="/kids/link" className={BTN_PRIMARY}>
+          I have a code <span lang="af">/ Ek het &apos;n kode</span>
+        </Link>
+        <Link href="/login" className={BTN_QUIET}>
           Parent log in
         </Link>
       </>
@@ -94,12 +98,20 @@ async function Picker() {
           </p>
         </>
       )}
-      <Link
-        href="/login"
-        className="mt-6 inline-flex min-h-12 items-center text-base text-zinc-600 underline"
-      >
-        Grown-ups: parent log in
-      </Link>
+      <div className="mt-6 flex flex-wrap justify-center gap-x-6">
+        <Link
+          href="/login"
+          className="inline-flex min-h-12 items-center text-base text-zinc-600 underline"
+        >
+          Grown-ups: parent log in
+        </Link>
+        <Link
+          href="/kids/link"
+          className="inline-flex min-h-12 items-center text-base text-zinc-600 underline"
+        >
+          Link with a new code
+        </Link>
+      </div>
     </>
   );
 }

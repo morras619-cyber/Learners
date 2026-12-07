@@ -13,6 +13,10 @@ export const LIMITS = {
   pinPerDevice: { max: 20, windowSeconds: 15 * 60 },
   /** Data downloads per parent. */
   exportPerParent: { max: 10, windowSeconds: 60 * 60 },
+  /** Phone-link codes a parent can make (Stage 41). */
+  linkCodesPerParent: { max: 10, windowSeconds: 60 * 60 },
+  /** Tries to use a phone-link code, for everyone together (no IP addresses stored). */
+  linkCodeTries: { max: 120, windowSeconds: 10 * 60 },
 } satisfies Record<string, Limit>;
 
 /** Counts this request; true if it is allowed. */

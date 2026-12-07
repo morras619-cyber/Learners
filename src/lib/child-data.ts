@@ -36,6 +36,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
     studyDays,
     tests,
     missions,
+    phones,
   ] = await Promise.all([
     db.learnerProfile.findUniqueOrThrow({
       where: { id },
@@ -185,6 +186,10 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
       orderBy: { day: "asc" },
       select: { day: true, steps: true, createdAt: true, completedAt: true },
     }),
+    db.familyDeviceChild.findMany({
+      where: { learnerProfileId: id },
+      select: { familyDevice: { select: { createdAt: true, lastUsedAt: true, revokedAt: true } } },
+    }),
   ]);
   await audit(db, {
     action: "learner.data_exported",
@@ -212,6 +217,8 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
     progress: mastery,
     xp,
     logIns: logins,
+    // Stage 41: phones linked with a code that show this child.
+    linkedPhones: phones.map((p) => p.familyDevice),
     events,
     inClassNow: inClass,
     calendarEvents: calendar.map(({ date, repeatsWeeklyUntil, subject, topics, ...e }) => ({

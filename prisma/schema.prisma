@@ -579,6 +579,7 @@ model User {
   reviewedQuestions  Question[]              @relation("QuestionReviewer")
   prerequisitesAdded ObjectivePrerequisite[]
   familyDevices      FamilyDevice[]
+  deviceLinkCodes    DeviceLinkCode[]
   twoFactors         TwoFactor[]
 
   @@map("users")
@@ -725,6 +726,8 @@ model LearnerProfile {
   studyDays         StudyDay[]
   practiceTests     PracticeTest[]
   dailyMissions     DailyMission[]
+  deviceChildren    FamilyDeviceChild[]
+  linkCodeChildren  DeviceLinkCodeChild[]
 
   @@map("learner_profiles")
   @@schema("app")
@@ -741,11 +744,61 @@ model FamilyDevice {
   createdAt  DateTime  @default(now())
   lastUsedAt DateTime?
   revokedAt  DateTime?
+  /// Stage 41: true for a phone linked with a code; it shows only the children in
+  /// family_device_children. False: "Set up this device", all the parent's children.
+  onlyChosen Boolean   @default(false)
 
   learnerSessions LearnerSession[]
+  children        FamilyDeviceChild[]
 
   @@index([userId])
   @@map("family_devices")
+  @@schema("app")
+}
+
+/// Stage 41: which children a phone linked with a code may show.
+model FamilyDeviceChild {
+  familyDeviceId   String         @db.Uuid
+  familyDevice     FamilyDevice   @relation(fields: [familyDeviceId], references: [id], onDelete: Cascade)
+  learnerProfileId String         @db.Uuid
+  learnerProfile   LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+
+  @@id([familyDeviceId, learnerProfileId])
+  @@index([learnerProfileId])
+  @@map("family_device_children")
+  @@schema("app")
+}
+
+/// Stage 41: a one-time code a parent shows on their phone (as text and a QR code) to link a
+/// child's own phone. Only a SHA-256 hash of the code is stored. Works once, for 10 minutes;
+/// deleted a day after it ends.
+model DeviceLinkCode {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid // the parent who made it
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  codeHash  String    @unique
+  createdAt DateTime  @default(now())
+  expiresAt DateTime
+  usedAt    DateTime?
+
+  children DeviceLinkCodeChild[]
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("device_link_codes")
+  @@schema("app")
+}
+
+/// Stage 41: the children a link code is for.
+model DeviceLinkCodeChild {
+  deviceLinkCodeId String         @db.Uuid
+  deviceLinkCode   DeviceLinkCode @relation(fields: [deviceLinkCodeId], references: [id], onDelete: Cascade)
+  learnerProfileId String         @db.Uuid
+  learnerProfile   LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+
+  @@id([deviceLinkCodeId, learnerProfileId])
+  @@index([learnerProfileId])
+  @@map("device_link_code_children")
   @@schema("app")
 }
 

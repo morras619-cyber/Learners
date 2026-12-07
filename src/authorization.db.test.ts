@@ -62,6 +62,7 @@ import {
   updateChild,
 } from "@/lib/learners";
 import { verifyPin } from "@/lib/pin";
+import { createLinkCode } from "@/lib/phone-link";
 import { seededRng } from "@/practice/numbers";
 import { practiceView, startPractice, submitAnswer, totalXp } from "@/practice/session";
 
@@ -186,6 +187,13 @@ describe("another family's DEVICE cannot be used for the owner's child", () => {
     const kids = await childrenForDevice(db, nosy.deviceToken);
     expect(kids!.map((k) => k.nickname)).toEqual(["Sipho"]);
     expect(await childForDevice(db, nosy.deviceToken, owner.childId)).toBeNull();
+  });
+  it("cannot make a phone-link code for the child (Stage 41)", async () => {
+    expect(await createLinkCode(db, nosy.parentId, [owner.childId])).toEqual({
+      ok: false,
+      reason: "no_children",
+    });
+    expect(await db.deviceLinkCode.count()).toBe(0);
   });
   it("cannot log in as the child, even with the right PIN", async () => {
     expect(await childLogin(db, nosy.deviceToken, owner.childId, "1234")).toEqual({

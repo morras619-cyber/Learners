@@ -724,5 +724,11 @@ that is already in the database.
     children; Afrikaans picture-words and instructions in the recording list; browser test,
     screenshots (`docs/screenshots/stage40-*.png`). Huistaal Grade 3 and EAT Grade 1 Term 4 wait
     for published plans (open question 80) - **done**.
+41. Children's own phones ([plan](docs/specs/stage-41-child-phone-linking.md)): the parent
+    shows a one-time code and QR code on their phone; the child types it (or scans it) on their
+    own phone, which then shows only the children chosen for it; the parent can remove a phone
+    at once. One shared device still works as before. Two home-screen apps, Learners and
+    Learners Kids. Browser test with separate parent and child phones, screenshots
+    (`docs/screenshots/stage41-*.png`) - **built, waiting for approval**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

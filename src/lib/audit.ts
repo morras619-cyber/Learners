@@ -25,6 +25,8 @@ export type AuditAction =
   | "learner.deleted"
   | "device.created"
   | "device.revoked"
+  | "device.link_code_created"
+  | "device.linked_with_code"
   | "admin.granted"
   | "admin.revoked"
   | "admin.content_status_changed";

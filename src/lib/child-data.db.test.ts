@@ -75,6 +75,7 @@ describe("downloading a child's data", () => {
     expect(data.progress.length).toBeGreaterThan(0);
     expect(data.xp.length).toBeGreaterThan(0);
     expect(data.logIns).toHaveLength(1);
+    expect(data.linkedPhones).toEqual([]);
     expect(data.events.map((e) => e.action)).toContain("learner.login");
     const text = JSON.stringify(data);
     expect(text).not.toMatch(/pinHash|argon2|tokenHash/);

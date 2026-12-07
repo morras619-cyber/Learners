@@ -28,7 +28,7 @@ const NOTICES: Record<string, string> = {
   child_added: "Child added.",
   child_updated: "Changes saved.",
   child_deleted: "The child's profile and all their data have been deleted.",
-  device_removed: "Device removed. Children can no longer log in on it.",
+  device_removed: "Phone removed. Children can no longer log in on it.",
 };
 
 const formatDate = (d: Date) =>
@@ -137,15 +137,31 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
       )}
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold">Family devices</h2>
+        <h2 className="text-xl font-bold">Children&apos;s phones and tablets</h2>
         <p className="text-base">
-          Children log in on a phone or tablet you have set up. They tap their picture and type
-          their PIN. Setting up logs you out on this device, so your child cannot open your account.
+          Children log in on a phone or tablet you have linked. They tap their picture and type
+          their PIN.
         </p>
         {children.length > 0 && (
-          <form action={setUpDeviceAction}>
-            <SecondaryButton type="submit">Set up this device for my children</SecondaryButton>
-          </form>
+          <>
+            <Link
+              href="/account/phones/new"
+              className="flex min-h-12 items-center justify-center rounded-lg bg-blue-700 px-4 text-lg font-semibold text-white"
+            >
+              Link a child&apos;s phone
+            </Link>
+            <p className="text-sm text-zinc-600">
+              Shows a one-time code (and a QR code) to type on your child&apos;s own phone. You do
+              not log in on their phone.
+            </p>
+            <form action={setUpDeviceAction}>
+              <SecondaryButton type="submit">Set up this device for my children</SecondaryButton>
+            </form>
+            <p className="text-sm text-zinc-600">
+              For one device shared by the family: it then shows all your children, and you are
+              logged out here, so your child cannot open your account.
+            </p>
+          </>
         )}
         {devices.length > 0 && (
           <ul className="flex flex-col gap-2">
@@ -155,9 +171,13 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
                 className="flex items-center gap-3 rounded-lg border border-zinc-300 p-3 text-base"
               >
                 <span>
-                  Set up {formatDate(d.createdAt)}
+                  {d.onlyChosen ? "Linked" : "Set up"} {formatDate(d.createdAt)}
                   <br />
                   <span className="text-sm text-zinc-600">
+                    {d.onlyChosen
+                      ? `For ${d.children.map((c) => c.learnerProfile.nickname).join(", ") || "nobody (child deleted)"}`
+                      : "For all your children"}
+                    {" · "}
                     {d.lastUsedAt ? `Last used ${formatDate(d.lastUsedAt)}` : "Not used yet"}
                   </span>
                 </span>
