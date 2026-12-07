@@ -1,0 +1,3328 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "AFRHL",
+  "grade": 7,
+  "language": "af",
+  "note": "Stage 33b: Afrikaans Huistaal Grade 7, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.",
+  "mixUps": {
+    "ACTIVE_PASSIVE_MIXED": {
+      "af": "Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur')."
+    },
+    "ADJ_FORM_MIXED": {
+      "af": "Verwar die verboë vorm voor 'n naamwoord (die nuwe fiets, 'n goeie maat) en die onverboë vorm ná die werkwoord (die fiets is nuut)."
+    },
+    "COMPOUND_DERIVATIVE_MIXED": {
+      "af": "Verwar 'n samestelling (twee woorde saam, bv. voetbal) en 'n afleiding ('n woord met 'n voor- of agtervoegsel, bv. vriendskap)."
+    },
+    "DEGREE_INTENSIVE_MIXED": {
+      "af": "Verwar die trappe van vergelyking (groot, groter, grootste) met mekaar of met intensiewe vorme (yskoud, pikdonker)."
+    },
+    "DETAIL_FOR_MAIN_IDEA": {
+      "af": "Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan."
+    },
+    "FACT_OPINION": {
+      "af": "Verwar 'n mening (wat iemand dink of voel) en 'n feit (iets wat nagegaan kan word)."
+    },
+    "FIGURE_OF_SPEECH_MIXED": {
+      "af": "Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen)."
+    },
+    "HOMONYM_HOMOPHONE_MIXED": {
+      "af": "Verwar homonieme (dieselfde woord, ander betekenis) en homofone (klink dieselfde, word anders gespel)."
+    },
+    "LITERAL_READING": {
+      "af": "Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis."
+    },
+    "NEGATION_ONE_NIE": {
+      "af": "Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie."
+    },
+    "NOT_IN_TEXT": {
+      "af": "Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie."
+    },
+    "NOUN_KIND_MIXED": {
+      "af": "Verwar die soorte selfstandige naamwoorde (soortnaam, eienaam, abstrakte naamwoord, stofnaam, versamelnaam)."
+    },
+    "PART_OF_SPEECH_MIXED": {
+      "af": "Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord)."
+    },
+    "PLURAL_DIMINUTIVE_MIXED": {
+      "af": "Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie)."
+    },
+    "PRONOUN_MIXED": {
+      "af": "Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom)."
+    },
+    "REPORTED_SPEECH_UNCHANGED": {
+      "af": "Hou die spreker se presiese woorde (ek, jy, aanhalingstekens) of woordorde wanneer direkte rede na indirekte rede verander word."
+    },
+    "SENTENCE_PART_MIXED": {
+      "af": "Verwar die onderwerp (wie die handeling doen), die gesegde (die werkwoord) en die voorwerp (waarop die handeling gerig is)."
+    },
+    "SENTENCE_TYPE_MIXED": {
+      "af": "Verwar die soorte sinne: enkelvoudige sin (een gesegde), saamgestelde sin (twee hoofsinne met 'n voegwoord) en komplekse sin (met 'n bysin, bv. ná 'omdat')."
+    },
+    "SYNONYM_ANTONYM_MIXED": {
+      "af": "Verwar sinonieme (woorde met dieselfde betekenis) en antonieme (woorde met teenoorgestelde betekenisse)."
+    },
+    "TENSE_MIXED": {
+      "af": "Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet)."
+    },
+    "WORD_ORDER": {
+      "af": "Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat')."
+    }
+  },
+  "passages": {
+    "t1-kortverhaal": {
+      "af": {
+        "title": "Die tweede kans",
+        "text": "Die bus was laat, en Karabo het geweet sy gaan die wiskundetoets mis. Sy het by die halte gestaan, die reën op haar gesig, en na die leë pad gestaar.\n\nToe sien sy die ou man. Hy het langs die pad op sy knieë gesit en tussen sy uitgestorte appels rondgevroetel. Mense het verbygestap. Niemand het gestop nie.\n\nKarabo het op haar horlosie gekyk. As sy nou begin stap, kon sy die skool betyds haal. Sy het geaarsel. Toe het sy haar tas neergesit en langs hom gekniel.\n\n\"Dankie, my kind,\" het hy gesê toe die laaste appel in die sak was. \"Wat is jou naam?\"\n\nDie volgende oggend het die skoolhoof haar na sy kantoor geroep. Karabo se hart het in haar skoene gesink. Maar langs die skoolhoof het die ou man gesit, glimlaggend.\n\n\"Mnr. Bester is die voorsitter van ons beheerliggaam,\" het die skoolhoof gesê. \"Hy het my vertel waarom jy laat was. Jy kan die toets Vrydag skryf.\" "
+      }
+    },
+    "t1-gedig": {
+      "af": {
+        "title": "Ma se stem",
+        "text": "Soggens is Ma se stem 'n wekker\nwat rinkel deur die gang:\nOpstaan, opstaan, die son is op!\nEn ek is nie meer bang.\n\nSmiddae is Ma se stem 'n kombers\nwat my toemaak as ek val:\nOpstaan, opstaan, die son is op!\nSy sê dit oor en oor, oral.\n\nSaans is Ma se stem 'n kers\nwat brand teen die donker nag.\nOpstaan, opstaan, die son kom op,\nfluister sy, en ek kan wag."
+      }
+    },
+    "t1-strokie": {
+      "af": {
+        "title": "Spotprent: Die nuwe speelgrond",
+        "text": "Een prent. 'n Groot bord by 'n hek sê: \"NUWE SPEELGROND - SLEGS VIR KINDERS\".\n\nAgter die hek sit twee volwassenes op die swaaie en kyk op hul selfone. Hulle glimlag breed.\n\nBuite die hek staan drie kinders met hul hande om die tralies. Hulle gesigte is lank en hulle oë groot.\n\nEen kind sê in 'n spraakborrel: \"Miskien moet ons vir hulle 'n bord maak wat sê: SLEGS VIR GROOTMENSE ...\" "
+      }
+    },
+    "t1-roman": {
+      "af": {
+        "title": "Uit die roman 'Seisoen van Stof' - Hoofstuk 3",
+        "text": "Die droogte het ons plaas soos 'n hongerige dier opgevreet. Eers die gras, toe die mielies, toe Pa se lag.\n\nEk is Ruan, en ek was twaalf daardie somer. Ek het elke aand gesien hoe Pa op die stoep sit en na die leë lug kyk. Hy het nie meer gepraat nie, net gekyk.\n\n\"Hoekom bid jy nie meer nie, Pa?\" het ek een aand gevra.\n\nHy het lank stilgebly. \"Ek bid, Ruan,\" het hy eindelik gesê. \"Ek doen dit net met my oë.\"\n\nDie volgende oggend het ek vir die eerste keer gesien hoe Ma die laaste koei se tou losmaak en die dier wegbring na buurman Dlamini se plaas. Daar was nog water in sy boorgat. Ma het haar rug styf gehou, maar toe sy terugkom, was haar oë rooi.\n\nEk het besluit: ek sal iets doen. Ek weet net nog nie wat nie."
+      }
+    },
+    "t1-pikkewyne": {
+      "af": {
+        "title": "Die pikkewyne van Boulders",
+        "text": "Die strand by Boulders naby Simonstad is die tuiste van 'n kolonie Afrikaanse pikkewyne. In 1982 het net twee broeipare hier gebly. Vandag woon daar etlike duisende voëls.\n\nDie Afrikaanse pikkewyn is egter in gevaar. Oor die hele land het hul getalle in die afgelope honderd jaar met meer as 90 persent gedaal. Die hoofrede is dat daar minder sardyne en ansjovis in die see is, want mense vang te veel vis. Olie wat in die see beland, en warmer water maak dit nog moeiliker.\n\nBy Boulders word die pikkewyne beskerm. Besoekers moet op houtloopplanke bly, sodat die neste nie vertrap word nie. Hulle betaal 'n klein bedrag om in te gaan, en die geld help om die gebied te bewaar.\n\nDie pikkewyne is ook gewild by toeriste. Hulle stap soos klein kelners in swart-en-wit pakke oor die sand, en kinders lag vir hul lawaaierige gebalk, wat soos 'n donkie klink."
+      }
+    },
+    "t1-toespraak": {
+      "af": {
+        "title": "Toespraak deur die hoofleier",
+        "text": "Goeiemôre, meneer die skoolhoof, onderwysers en mede-leerders.\n\nVerlede jaar het ons skool meer as 4 000 plastiekbottels weggegooi. Dit is genoeg om die hele saal te vul.\n\nEk glo ons kan beter doen. Ons is nie te klein om 'n verskil te maak nie, en ons is beslis nie te jonk nie.\n\nVanaf Maandag sal daar by elke klas 'n blou herwinningsdrom staan. Die munisipaliteit sal dit elke Vrydag kom haal. Die klas wat aan die einde van die kwartaal die meeste herwin, wen 'n piekniek.\n\nSommige mense sê herwinning is te veel moeite. Ek sê: wat is moeiliker, om 'n bottel in die regte drom te gooi, of om in 'n wêreld vol plastiek te woon?\n\nEk vra elkeen van julle: begin vandag. Dankie."
+      }
+    },
+    "t2-plakkaat": {
+      "af": {
+        "title": "Plakkaat",
+        "text": "MOENIE LANGER WAG NIE!\n\nIs jy moeg daarvoor om altyd laaste gekies te word?\n\nSluit vandag aan by die SNELVOET-ATLETIEKKLUB!\n\nOns afrigters het al KAMPIOENE opgelei.\nElke lid kry 'n GRATIS T-hemp.\nOefeninge: Dinsdae en Donderdae, 15:00 by die sportgronde.\n\n\"Snelvoet het my lewe verander!\" - Liam, 13\n\nNet R50 per maand. Spaar R100 as jy voor 1 Maart aansluit!\n\nSlegs 20 plekke beskikbaar. Wees nie die een wat dit mis nie!"
+      }
+    },
+    "t2-resep": {
+      "af": {
+        "title": "Hoe om 'n eenvoudige waterfilter te maak",
+        "text": "Wat jy nodig het:\n- 'n leë plastiekbottel van 2 liter\n- 'n skêr\n- 'n stukkie skoon lap\n- fyn sand, growwe sand en klein klippies\n- houtskool (fyngedruk)\n\nWat jy moet doen:\n1. Vra 'n grootmens om die onderkant van die bottel af te sny.\n2. Draai die bottel om en sit die lap stewig oor die bottelnek.\n3. Gooi eers die houtskool in, dan die fyn sand, dan die growwe sand en laastens die klippies.\n4. Gooi modderige water stadig bo-in en vang die water onder in 'n glas op.\n\nWaarskuwing: Hierdie filter maak water net helderder. Dit maak nie kieme dood nie. Moet NOOIT hierdie water drink nie."
+      }
+    },
+    "t2-gedig": {
+      "af": {
+        "title": "Skooltoe",
+        "text": "Ek loop die pad, die pad loop my,\ndie stof is rooi, die son is wyd.\nSkooltoe, skooltoe, elke dag,\nmet boeke en met brood en tyd.\n\nDie hoenders skrop, die hond blaf hard,\ndie taxi toet en stoot verby.\nSkooltoe, skooltoe, elke dag,\ndie wêreld word 'n bietjie my.\n\nEn eendag, as ek groot is, gaan\nek verder as die pad kan gaan.\nSkooltoe, skooltoe, elke dag,\ntot ek my drome kan verstaan."
+      }
+    },
+    "t2-roman": {
+      "af": {
+        "title": "Uit die roman 'Die Kode in die Kelder' - Hoofstuk 9",
+        "text": "Lindi het die kelderdeur net 'n skrefie oopgedruk. Die skarniere het gekerm soos 'n ou hond.\n\n\"Jy is mal,\" het Thabo agter haar gefluister. \"Mnr. Venter sal ons uitskop as hy ons hier kry.\"\n\n\"Mnr. Venter is in Kaapstad,\" het Lindi gesê, al was haar stem nie so seker soos haar woorde nie. \"En die kaart sê die sleutel is hier onder.\"\n\nDie kelder het na klam papier geruik. Rakke vol ou lêers het tot teen die plafon gestaan. Lindi se flits het oor die stof gedans - en toe gaan staan.\n\nOp die middelste rak, tussen die lêers, het 'n klein metaalkissie gelê. Daar was nie 'n stoffie op nie.\n\n\"Thabo,\" het sy stadig gesê, \"iemand was nou net hier.\" "
+      }
+    },
+    "t2-vorm": {
+      "af": {
+        "title": "Hoe om 'n aansoekvorm in te vul",
+        "text": "Om by die skool se biblioteekklub aan te sluit, moet jy 'n aansoekvorm invul. Lees die wenke hieronder voordat jy begin.\n\n1. Lees eers die hele vorm deur voordat jy iets skryf.\n2. Gebruik 'n swart pen en skryf in DRUKLETTERS, sodat almal jou skrif kan lees.\n3. Vul elke afdeling in. As 'n vraag nie op jou van toepassing is nie, skryf \"n.v.t.\" (nie van toepassing nie).\n4. Skryf jou geboortedatum so: dag/maand/jaar, bv. 07/03/2013.\n5. By \"Waarom wil jy aansluit?\" skryf 'n kort, volledige sin. Moenie net \"Omdat\" skryf nie.\n6. Teken jou naam onderaan. Sonder 'n handtekening is die vorm nie geldig nie, want jy bevestig daarmee dat alles waar is.\n7. Gee die vorm voor 15 Februarie by mev. Naidoo in die biblioteek in.\n\nOnthou: 'n Netjiese, volledige vorm maak 'n goeie eerste indruk."
+      }
+    },
+    "t3-radiodrama": {
+      "af": {
+        "title": "Radiodrama: 'Stemme in die Storm'",
+        "text": "KLANKEFFEK: Wind wat huil. 'n Deur wat klap.\n\nVERTELLER: Dit is middernag op die vuurtoring by Kaap Agulhas. Ouma Ria sit by die radio. Haar kleinseun, Kian, kan nie slaap nie.\n\nKIAN: (bang) Ouma, hoor Ouma die see? Dit klink of dit ons wil insluk.\nOUMA RIA: (kalm) Die see raas al vir duisende jare, Kian. Die toring staan al honderd jaar.\n\nKLANKEFFEK: 'n Radio wat kraak.\n\nSTEM OOR DIE RADIO: (dringend) Mayday, mayday! Hier is die vissersboot Seemeeu. Ons enjin is dood. Ons dryf na die rotse!\n\nOUMA RIA: (staan vinnig op) Kian, gee vir my die verkyker. Vinnig!\nKIAN: Maar Ouma, Oupa het altyd die lig gedoen ...\nOUMA RIA: (sag maar ferm) Oupa is nie meer hier nie. Maar ons is.\n\nKLANKEFFEK: Voetstappe op 'n ystertrap. Musiek wat stadig sterker word."
+      }
+    },
+    "t3-volksverhaal": {
+      "af": {
+        "title": "Waarom die skilpad 'n dop dra (volksverhaal)",
+        "text": "Lank, lank gelede het Skilpad nie 'n dop gehad nie. Sy rug was sag en glad, en hy was die vinnigste van al die diere.\n\nMaar Skilpad was ook die mees grootpraterige. \"Niemand kan my vang nie!\" het hy elke dag by die watergat gespog. \"Ek is vinniger as die wind!\"\n\nEen jaar het Leeu 'n groot fees gereël en al die diere uitgenooi. Skilpad het eerste aangekom en al die kos geëet voordat die ander daar was.\n\nDie diere was woedend. \"Vang hom!\" het Leeu gebrul. Skilpad het gehardloop, maar vir die eerste keer was die wind nie aan sy kant nie. Hy het in 'n gat gestruikel en onder 'n groot, plat klip vasgeraak.\n\nToe Skilpad uiteindelik uitkruip, het die klip aan sy rug bly vassit. Hy kon nooit weer vinnig hardloop nie.\n\nVan daardie dag af dra Skilpad sy klip oral saam, en hy praat nie meer so hard nie."
+      }
+    },
+    "t3-navorsing": {
+      "af": {
+        "title": "Navorsingsnotas: Die radiodrama (breinkaart)",
+        "text": "IN DIE MIDDEL: Die radiodrama\n\nTak 1 - Klank in plaas van prente\n- Die luisteraar kan niks sien nie.\n- Klankeffekte (KE) wys waar en wanneer dit afspeel, bv. golwe = by die see.\n- Musiek skep die atmosfeer, bv. stadige musiek = hartseer.\n\nTak 2 - Die verteller\n- Vertel kort wat die luisteraar nie kan sien nie.\n\nTak 3 - Karakters\n- Min karakters, sodat die luisteraar nie deurmekaar raak nie.\n- Elke karakter het 'n duidelike stem.\n\nTak 4 - Konvensies van die teks\n- Die spreker se naam in hoofletters, dan 'n dubbelpunt.\n- Aanwysings vir die akteur tussen hakies, bv. (fluister).\n\nBronne: skoolbiblioteek; onderwyser se notas"
+      }
+    },
+    "t3-kortverhaal": {
+      "af": {
+        "title": "Die rooi fiets",
+        "text": "Elke oggend het Jabu by die fietswinkel in Hoofstraat verbygeloop en na die rooi fiets in die venster gekyk. R1 800. Hy het R212 in sy blikkie gehad.\n\nDaardie winter het hy karre gewas, gras gesny en vir tant Marie se hond gestap. Teen Augustus was daar R1 650 in die blikkie.\n\nOp 'n Saterdagoggend het sy maat Pule hom gebel. \"Jabu, my ma is siek. Ons het nie geld vir die dokter nie.\" Sy stem het gebreek.\n\nJabu het lank na sy blikkie gekyk. Toe het hy sy baadjie aangetrek.\n\nTwee maande later het Pule se ma by Jabu se huis aangeklop. Sy het gesond gelyk, en sy het iets agter haar rug gehou. \"Ons kon nie die geld teruggee nie,\" het sy gesê. \"Maar ons kon dít doen.\"\n\nDit was 'n ou, verweerde fiets. Pule het dit by die skrootwerf gekry en elke aand daaraan gewerk. Dit was blou geverf, met 'n bietjie rooi aan die kante waar die verf nie wou vat nie.\n\nJabu het gedink dis die mooiste fiets wat hy nog ooit gesien het."
+      }
+    },
+    "t3-twiets": {
+      "af": {
+        "title": "Twiets van die munisipaliteit",
+        "text": "@StadMunisipaliteit - 08:15\nWATERONDERBREKING: Weens 'n gebarste pyp sal daar vandag van 10:00 tot 16:00 geen water wees in Noordwyk en Parkrif nie. Ons vra om verskoning vir die ongerief.\n\n@StadMunisipaliteit - 08:20\nWenk: Maak vóór 10:00 bottels en emmers vol drinkwater. Moenie krane oop los nie, want lug in die pype kan later skade doen.\n\n@Lerato_K - 08:34\nWéér?! Dis die derde keer hierdie maand! Wanneer gaan julle die pype regtig regmaak?! #GatvolInNoordwyk\n\n@StadMunisipaliteit - 08:41\n@Lerato_K Ons verstaan jou frustrasie. Die ou pype in Noordwyk word vanaf Oktober vervang. Sien die plan op ons webwerf.\n\n@StadMunisipaliteit - 15:52\nOPDATERING: Die pyp is herstel. Water sal teen 17:00 weer beskikbaar wees. Dankie vir julle geduld."
+      }
+    },
+    "t4-kaart": {
+      "af": {
+        "title": "Kaart van die natuurreservaat, in woorde",
+        "text": "Die ingang is aan die suidekant van die kaart, by die parkeerterrein.\n\nVan die ingang loop die Rooi Roete reguit noord, 2 km tot by die Visarend-uitkykpunt bo-op die heuwel.\n\nDie Blou Roete draai by die ingang oos en volg die rivier vir 3 km tot by die waterval. Daar is 'n piekniekplek met toilette by die waterval.\n\nDie Groen Roete is 'n kort sirkel van 800 m om die dam naby die ingang. Dit is die enigste roete wat geskik is vir rolstoele.\n\nSimbole op die kaart: 'n tent wys die kampterrein (wes van die dam), 'n mes en vurk wys die restaurant (by die ingang) en 'n rooi kruis wys noodhulp (by die kantoor).\n\nLet wel: Die Blou Roete is van Junie tot Augustus gesluit weens oorstromings. Bly altyd op die roetes."
+      }
+    },
+    "t4-notule": {
+      "af": {
+        "title": "Notule van die Ekoklub se vergadering",
+        "text": "NOTULE van die Ekoklub-vergadering, gehou op 12 Mei in Klaskamer 7 om 14:00.\n\nTeenwoordig: Mev. Smit (onderwyser), Zola (voorsitter), Pieter (sekretaris) en 9 lede.\nVerskonings: Ayesha (siek).\n\n1. Opening: Die voorsitter het die vergadering om 14:03 geopen en almal verwelkom.\n2. Notule van die vorige vergadering: Dit is gelees en goedgekeur.\n3. Sake:\n3.1 Groentetuin: Besluit: Die klub sal op 20 Mei spinasie en uie plant. Pieter sal die saad koop.\n3.2 Skoonmaakdag: Besluit: Die skoonmaakdag by die rivier word na Junie geskuif.\n4. Algemeen: Geen.\n5. Volgende vergadering: 26 Mei om 14:00.\n6. Afsluiting: Die vergadering is om 14:40 verdaag.\n\n____________ (Voorsitter) ____________ (Sekretaris)"
+      }
+    },
+    "t4-strooibiljet": {
+      "af": {
+        "title": "Strooibiljet",
+        "text": "GROOT TWEEDEHANDSE BOEKEMARK!\n\nWaar: Laerskool Oranjekloof se saal\nWanneer: Saterdag 18 Oktober, 08:00 tot 13:00\n\n- Duisende boeke vir kinders en grootmense\n- Strokiesprente vanaf R5\n- Pannekoek en koffie te koop\n\nBring jou ou boeke en ruil dit vir nuwes!\n\nAlle geld gaan na die nuwe skoolbiblioteek.\n\nNavrae: Mev. Botha, 021 555 0134"
+      }
+    },
+    "t4-grafiek": {
+      "af": {
+        "title": "Opname: Hoe ons Graad 7's tuis lees (staafgrafiek in woorde)",
+        "text": "Die Graad 7-klas van 32 leerders is gevra wat hulle die meeste tuis lees. Elke leerder het een antwoord gegee.\n\nDie staafgrafiek wys:\n- Boodskappe en sosiale media: 14 leerders (die hoogste staaf)\n- Storieboeke: 8 leerders\n- Tydskrifte: 5 leerders\n- Nuus: 3 leerders\n- Niks nie: 2 leerders (die laagste staaf)\n\nOpskrif bo die grafiek: \"Ons lees elke dag, net nie altyd boeke nie!\" "
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "AFRHL-G7-T1-02-01-Q1",
+      "objective": "AFRHL-G7-T1-02-01",
+      "format": "choose_one",
+      "passage": "t1-kortverhaal",
+      "af": {
+        "prompt": "Wat is die konflik in die kortverhaal?",
+        "options": {
+          "a": "Karabo moet kies tussen die toets en die ou man help",
+          "b": "Karabo baklei met die skoolhoof",
+          "c": "Die bus breek op pad skool toe",
+          "d": "Die ou man wil nie hê sy moet help nie"
+        },
+        "hint": "Watter moeilike keuse moet Karabo maak?",
+        "why": "Karabo moet kies tussen betyds wees vir die toets en die ou man help. Dit is 'n innerlike konflik."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-02-01-Q2",
+      "objective": "AFRHL-G7-T1-02-01",
+      "format": "choose_one",
+      "passage": "t1-kortverhaal",
+      "af": {
+        "prompt": "Wie vertel die verhaal?",
+        "options": {
+          "a": "'n derdepersoonsverteller buite die verhaal",
+          "b": "Karabo self, as 'ek'",
+          "c": "die ou man, as 'ek'",
+          "d": "die skoolhoof"
+        },
+        "hint": "Gebruik die verteller 'ek' of 'sy'?",
+        "why": "'n Verteller buite die verhaal vertel dit (derdepersoonsverteller): die verhaal sê 'Karabo', 'sy' en 'hy'."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T1-02-01-Q3",
+      "objective": "AFRHL-G7-T1-02-01",
+      "format": "best_explanation",
+      "passage": "t1-kortverhaal",
+      "af": {
+        "prompt": "'Karabo se hart het in haar skoene gesink.' Wat beteken dit?",
+        "options": {
+          "a": "Sy het skielik bekommerd geword",
+          "b": "Haar skoene was te groot",
+          "c": "Sy het siek gevoel van die reën"
+        },
+        "hint": "Dit is 'n idioom. Hoe voel jy as die skoolhoof jou roep?",
+        "why": "As jou hart in jou skoene sink, word jy skielik bekommerd of bang. Sy het gedink sy is in die moeilikheid."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LITERAL_READING",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-02-01-Q4",
+      "objective": "AFRHL-G7-T1-02-01",
+      "format": "choose_one",
+      "passage": "t1-kortverhaal",
+      "af": {
+        "prompt": "Watter tema pas die beste by die verhaal?",
+        "options": {
+          "a": "Om goed te doen is die moeite werd, al kos dit jou iets",
+          "b": "Busse is altyd laat",
+          "c": "Wiskunde is belangriker as mense",
+          "d": "Appels is gesond"
+        },
+        "hint": "Wat leer die verhaal oor goedheid?",
+        "why": "Karabo help sonder om iets terug te verwag, en sy kry 'n tweede kans. Die tema is dat goedheid die moeite werd is."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DETAIL_FOR_MAIN_IDEA",
+        "c": "NOT_IN_TEXT",
+        "d": "DETAIL_FOR_MAIN_IDEA"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-02-02-Q1",
+      "objective": "AFRHL-G7-T1-02-02",
+      "format": "choose_one",
+      "passage": "t1-gedig",
+      "af": {
+        "prompt": "Watter reël word in elke strofe herhaal, soos 'n refrein?",
+        "options": {
+          "a": "Opstaan, opstaan, die son is op!",
+          "b": "Soggens is Ma se stem 'n wekker",
+          "c": "wat brand teen die donker nag",
+          "d": "En ek is nie meer bang"
+        },
+        "hint": "Soek die reël wat drie keer voorkom.",
+        "why": "'Opstaan, opstaan, die son is op!' word in elke strofe herhaal (in die laaste strofe effens anders). Dit is die refrein."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T1-02-02-Q2",
+      "objective": "AFRHL-G7-T1-02-02",
+      "format": "match",
+      "passage": "t1-gedig",
+      "af": {
+        "prompt": "Pas elke beeld by die tyd van die dag in die gedig.",
+        "options": {
+          "a": "'n wekker",
+          "b": "'n kombers",
+          "c": "'n kers"
+        },
+        "targets": {
+          "1": "saans",
+          "2": "soggens",
+          "3": "smiddae"
+        },
+        "hint": "Lees die eerste reël van elke strofe.",
+        "why": "Soggens is Ma se stem 'n wekker, smiddae 'n kombers en saans 'n kers."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-02-02-Q3",
+      "objective": "AFRHL-G7-T1-02-02",
+      "format": "choose_one",
+      "passage": "t1-gedig",
+      "af": {
+        "prompt": "'Ma se stem is 'n kombers.' Watter stylfiguur is dit?",
+        "options": {
+          "a": "metafoor",
+          "b": "vergelyking",
+          "c": "personifikasie",
+          "d": "alliterasie"
+        },
+        "hint": "Is daar 'n 'soos'?",
+        "why": "Ma se stem word 'n kombers genoem, sonder 'soos': dit is 'n metafoor."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FIGURE_OF_SPEECH_MIXED",
+        "c": "FIGURE_OF_SPEECH_MIXED",
+        "d": "FIGURE_OF_SPEECH_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-02-02-Q4",
+      "objective": "AFRHL-G7-T1-02-02",
+      "format": "best_explanation",
+      "passage": "t1-gedig",
+      "af": {
+        "prompt": "Wat is die implisiete (nie direk gesê nie) boodskap van die gedig?",
+        "options": {
+          "a": "Ma se stem gee die kind die hele dag lank moed en troos",
+          "b": "Ma praat te hard in die oggend",
+          "c": "Die kind is bang vir die donker"
+        },
+        "hint": "Wat doen Ma se stem vir die spreker heeldag lank?",
+        "why": "Die gedig sê nie dit reguit nie, maar Ma se stem gee die kind die hele dag moed en troos."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LITERAL_READING",
+        "c": "DETAIL_FOR_MAIN_IDEA"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-02-02-Q5",
+      "objective": "AFRHL-G7-T1-02-02",
+      "format": "best_explanation",
+      "passage": "t1-strokie",
+      "af": {
+        "prompt": "Wat wil die spotprenttekenaar sê?",
+        "options": {
+          "a": "Grootmense neem dinge oor wat vir kinders bedoel is",
+          "b": "Kinders moet nie op swaaie speel nie",
+          "c": "Selfone is beter as speelgronde"
+        },
+        "hint": "Wie gebruik die speelgrond, en vir wie is dit bedoel?",
+        "why": "Die grootmense gebruik iets wat vir kinders bedoel is. Die kind se grap wys hoe onregverdig dit is."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-02-02-Q6",
+      "objective": "AFRHL-G7-T1-02-02",
+      "format": "choose_one",
+      "passage": "t1-strokie",
+      "af": {
+        "prompt": "Wat wys die kinders se lang gesigte en groot oë in die spotprent?",
+        "options": {
+          "a": "Hulle is teleurgesteld",
+          "b": "Hulle is vrolik",
+          "c": "Hulle is kwaad vir mekaar",
+          "d": "Hulle is moeg"
+        },
+        "hint": "Gesigsuitdrukkings wys gevoelens.",
+        "why": "Lang gesigte en groot oë wys die kinders is teleurgesteld en verlang om te speel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-02-03-Q1",
+      "objective": "AFRHL-G7-T1-02-03",
+      "format": "choose_one",
+      "passage": "t1-roman",
+      "af": {
+        "prompt": "'Die droogte het ons plaas soos 'n hongerige dier opgevreet.' Watter stylfiguur is dit?",
+        "options": {
+          "a": "vergelyking",
+          "b": "metafoor",
+          "c": "onomatopee",
+          "d": "alliterasie"
+        },
+        "hint": "Soek die woord 'soos'.",
+        "why": "Die droogte word met 'soos' met 'n hongerige dier vergelyk: dit is 'n vergelyking."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FIGURE_OF_SPEECH_MIXED",
+        "c": "FIGURE_OF_SPEECH_MIXED",
+        "d": "FIGURE_OF_SPEECH_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-02-03-Q2",
+      "objective": "AFRHL-G7-T1-02-03",
+      "format": "best_explanation",
+      "passage": "t1-roman",
+      "af": {
+        "prompt": "Pa sê: 'Ek bid net met my oë.' Wat leer ons hieruit oor Pa?",
+        "options": {
+          "a": "Hy hoop nog stil op reën, al praat hy nie daaroor nie",
+          "b": "Hy het opgehou om te glo",
+          "c": "Hy kan nie meer praat nie"
+        },
+        "hint": "Waarna kyk Pa elke aand?",
+        "why": "Pa kyk elke aand na die lug en hoop op reën. Hy het nog hoop, al praat hy nie daaroor nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "LITERAL_READING"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-02-03-Q3",
+      "objective": "AFRHL-G7-T1-02-03",
+      "format": "choose_one",
+      "passage": "t1-roman",
+      "af": {
+        "prompt": "Watter sin uit die uittreksel is 'n feit, nie 'n mening nie?",
+        "options": {
+          "a": "Ek was twaalf daardie somer.",
+          "b": "Die droogte het Pa se lag opgevreet.",
+          "c": "Ek sal iets doen.",
+          "d": "Ma het haar rug styf gehou."
+        },
+        "hint": "'n Feit kan nagegaan word.",
+        "why": "Dat Ruan twaalf was, kan nagegaan word. Die ander sinne gaan oor gevoelens en gedagtes."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FACT_OPINION",
+        "c": "FACT_OPINION"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-02-03-Q4",
+      "objective": "AFRHL-G7-T1-02-03",
+      "format": "choose_one",
+      "passage": "t1-roman",
+      "af": {
+        "prompt": "Wat voorspel jy gaan in die volgende hoofstuk gebeur?",
+        "options": {
+          "a": "Ruan maak 'n plan om die plaas te help",
+          "b": "Die gesin verhuis na Kaapstad",
+          "c": "Pa koop nog koeie",
+          "d": "Ruan gaan saam met buurman Dlamini skool toe"
+        },
+        "hint": "Lees die laaste reël.",
+        "why": "Ruan het besluit hy sal iets doen. Die mees waarskynlike voorspelling is dat hy 'n plan maak om die plaas te help."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-02-04-Q1",
+      "objective": "AFRHL-G7-T1-02-04",
+      "format": "choose_one",
+      "passage": "t1-pikkewyne",
+      "af": {
+        "prompt": "Wat is die hoofgedagte van die teks?",
+        "options": {
+          "a": "Die pikkewyne by Boulders word bedreig, maar word daar beskerm",
+          "b": "Pikkewyne klink soos donkies",
+          "c": "Besoekers betaal 'n klein bedrag",
+          "d": "Simonstad is naby Boulders"
+        },
+        "hint": "Waaroor gaan die meeste van die paragrawe?",
+        "why": "Die teks gaan oor die pikkewyne by Boulders: hul getalle, die gevare en hoe hulle beskerm word."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DETAIL_FOR_MAIN_IDEA",
+        "c": "DETAIL_FOR_MAIN_IDEA",
+        "d": "DETAIL_FOR_MAIN_IDEA"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-02-04-Q2",
+      "objective": "AFRHL-G7-T1-02-04",
+      "format": "choose_all",
+      "passage": "t1-pikkewyne",
+      "af": {
+        "prompt": "Jy maak 'n opsomming. Kies AL die gedagtes wat in die opsomming hoort.",
+        "options": {
+          "a": "Die getalle van die pikkewyne het baie gedaal",
+          "b": "Daar is minder vis omdat mense te veel vang",
+          "c": "By Boulders word die pikkewyne beskerm",
+          "d": "Hulle lyk soos klein kelners",
+          "e": "Hul geluid klink soos 'n donkie"
+        },
+        "hint": "'n Opsomming hou die hoofgedagtes en laat besonderhede soos vergelykings uit.",
+        "why": "Die getalle wat daal, die rede daarvoor en die beskerming is hoofgedagtes. Die 'kelners' en die donkie-geluid is besonderhede."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "AFRHL-G7-T1-02-04-Q3",
+      "objective": "AFRHL-G7-T1-02-04",
+      "format": "choose_one",
+      "passage": "t1-pikkewyne",
+      "af": {
+        "prompt": "Wat is die hoofrede waarom die pikkewyne in gevaar is?",
+        "options": {
+          "a": "Daar is te min vis vir hulle om te eet",
+          "b": "Toeriste vertrap hul neste",
+          "c": "Hulle is te lawaaierig",
+          "d": "Die strand is te klein"
+        },
+        "hint": "Soek die woord 'hoofrede'.",
+        "why": "Die teks sê die hoofrede is dat daar minder sardyne en ansjovis is omdat mense te veel vis vang."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-02-04-Q4",
+      "objective": "AFRHL-G7-T1-02-04",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Pikkewyne is in gevaar ___ daar minder vis in die see is.",
+        "options": {
+          "a": "omdat",
+          "b": "maar",
+          "c": "dus"
+        },
+        "hint": "Die woord moet 'n rede inlei, en die werkwoord 'is' staan aan die einde.",
+        "why": "Omdat lei 'n rede in, en ná 'omdat' staan die werkwoord aan die einde: omdat daar minder vis in die see is."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_ORDER",
+        "c": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-02-05-Q1",
+      "objective": "AFRHL-G7-T1-02-05",
+      "format": "choose_one",
+      "passage": "t1-toespraak",
+      "af": {
+        "prompt": "Wat is die skrywer se standpunt in die toespraak?",
+        "options": {
+          "a": "Elke leerder kan en moet help herwin",
+          "b": "Herwinning is te veel moeite",
+          "c": "Die munisipaliteit moet die skool skoonmaak",
+          "d": "Plastiek is nie 'n probleem nie"
+        },
+        "hint": "Waarvan wil die hoofleier die leerders oortuig?",
+        "why": "Die hoofleier glo die leerders kan en moet herwin, en vra almal om vandag te begin."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-02-05-Q2",
+      "objective": "AFRHL-G7-T1-02-05",
+      "format": "choose_one",
+      "passage": "t1-toespraak",
+      "af": {
+        "prompt": "Watter sin uit die toespraak is 'n mening?",
+        "options": {
+          "a": "Ek glo ons kan beter doen.",
+          "b": "Verlede jaar het ons skool meer as 4 000 plastiekbottels weggegooi.",
+          "c": "Die munisipaliteit sal dit elke Vrydag kom haal.",
+          "d": "Daar sal by elke klas 'n blou herwinningsdrom staan."
+        },
+        "hint": "'n Mening sê wat iemand glo of dink.",
+        "why": "'Ek glo ons kan beter doen' is wat die spreker glo. Die ander sinne kan nagegaan word."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FACT_OPINION",
+        "c": "FACT_OPINION",
+        "d": "FACT_OPINION"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-02-05-Q3",
+      "objective": "AFRHL-G7-T1-02-05",
+      "format": "best_explanation",
+      "passage": "t1-toespraak",
+      "af": {
+        "prompt": "Waarom vra die spreker: 'wat is moeiliker, om 'n bottel in die regte drom te gooi, of om in 'n wêreld vol plastiek te woon?'",
+        "options": {
+          "a": "Om die gehoor self te laat besef herwinning is die maklike keuse",
+          "b": "Omdat die spreker nie die antwoord weet nie",
+          "c": "Om 'n opname onder die leerders te doen"
+        },
+        "hint": "Verwag die spreker 'n antwoord van die gehoor?",
+        "why": "Dit is 'n retoriese vraag: die antwoord is duidelik, en dit laat die gehoor self besef herwinning is die maklike keuse."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LITERAL_READING",
+        "c": "LITERAL_READING"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-02-05-Q4",
+      "objective": "AFRHL-G7-T1-02-05",
+      "format": "choose_one",
+      "passage": "t1-toespraak",
+      "af": {
+        "prompt": "Watter soort taal gebruik die spreker in die eerste reël, 'Goeiemôre, meneer die skoolhoof, onderwysers en mede-leerders'?",
+        "options": {
+          "a": "formele taal",
+          "b": "informele taal, soos met 'n maat",
+          "c": "omgangstaal",
+          "d": "jargon"
+        },
+        "hint": "Met wie praat die spreker, en by watter geleentheid?",
+        "why": "Die aanhef is beleefd en formeel, soos by 'n toespraak in die saal."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T1-04-01-Q1",
+      "objective": "AFRHL-G7-T1-04-01",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die olifant is die ___ landdier op aarde.",
+        "options": {
+          "a": "grootste",
+          "b": "groter",
+          "c": "groot"
+        },
+        "hint": "Die olifant word met al die ander landdiere vergelyk.",
+        "why": "Groot, groter, grootste: as een uit almal uitstaan, gebruik ons die oortreffende trap."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DEGREE_INTENSIVE_MIXED",
+        "c": "DEGREE_INTENSIVE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-04-01-Q2",
+      "objective": "AFRHL-G7-T1-04-01",
+      "format": "match",
+      "af": {
+        "prompt": "Pas elke woord by sy meervoud.",
+        "options": {
+          "a": "skip",
+          "b": "oog",
+          "c": "kalf",
+          "d": "bed"
+        },
+        "targets": {
+          "1": "oë",
+          "2": "beddens",
+          "3": "kalwers",
+          "4": "skepe"
+        },
+        "hint": "Party meervoude verander die klinker, party kry -ens of -ers.",
+        "why": "skip - skepe, oog - oë, kalf - kalwers, bed - beddens."
+      },
+      "answer": {
+        "a": "4",
+        "b": "1",
+        "c": "3",
+        "d": "2"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-04-01-Q3",
+      "objective": "AFRHL-G7-T1-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord in die sin is 'n tussenwerpsel? 'Eina! Ek het my vinger gesny.'",
+        "options": {
+          "a": "Eina",
+          "b": "vinger",
+          "c": "gesny",
+          "d": "Ek"
+        },
+        "hint": "'n Tussenwerpsel is 'n uitroep wat 'n gevoel wys.",
+        "why": "Eina is 'n tussenwerpsel: dit druk pyn uit en staan los van die res van die sin."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PART_OF_SPEECH_MIXED",
+        "c": "PART_OF_SPEECH_MIXED",
+        "d": "PART_OF_SPEECH_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-04-01-Q4",
+      "objective": "AFRHL-G7-T1-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter paar woorde is homofone?",
+        "options": {
+          "a": "lei en ly",
+          "b": "bank en bank",
+          "c": "groot en klein",
+          "d": "loop en stap"
+        },
+        "hint": "Homofone klink dieselfde, maar word anders gespel en het 'n ander betekenis.",
+        "why": "Lei (iemand die pad wys) en ly (pyn verduur) klink dieselfde, maar word anders gespel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HOMONYM_HOMOPHONE_MIXED",
+        "c": "SYNONYM_ANTONYM_MIXED",
+        "d": "SYNONYM_ANTONYM_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-04-01-Q5",
+      "objective": "AFRHL-G7-T1-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die hond blaf vir die posbode.' Watter sin is in die verlede tyd?",
+        "options": {
+          "a": "Die hond het vir die posbode geblaf.",
+          "b": "Die hond sal vir die posbode blaf.",
+          "c": "Die hond blaf gister vir die posbode.",
+          "d": "Die hond het vir die posbode blaf."
+        },
+        "hint": "Die verlede tyd gebruik 'het' en 'ge-'.",
+        "why": "Die hond het vir die posbode geblaf: 'het' en die deelwoord 'geblaf'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "c": "TENSE_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-04-02-Q1",
+      "objective": "AFRHL-G7-T1-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord is 'n samestelling?",
+        "options": {
+          "a": "voetbal",
+          "b": "vriendskap",
+          "c": "onwaar",
+          "d": "lopie"
+        },
+        "hint": "'n Samestelling bestaan uit twee of meer woorde wat elkeen alleen kan staan.",
+        "why": "Voetbal is 'voet' plus 'bal'. Vriendskap en onwaar is afleidings: -skap en on- kan nie alleen staan nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "COMPOUND_DERIVATIVE_MIXED",
+        "c": "COMPOUND_DERIVATIVE_MIXED",
+        "d": "COMPOUND_DERIVATIVE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-04-02-Q2",
+      "objective": "AFRHL-G7-T1-04-02",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek het my pen vergeet. Mag ek ___ pen leen?",
+        "options": {
+          "a": "jou",
+          "b": "jy",
+          "c": "joune"
+        },
+        "hint": "Jy vra om iets te leen wat aan die ander persoon behoort.",
+        "why": "Jou is die besitlike voornaamwoord: die pen behoort aan die persoon met wie jy praat."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PRONOUN_MIXED",
+        "c": "PRONOUN_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-04-02-Q3",
+      "objective": "AFRHL-G7-T1-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat beteken die spreekwoord 'Haastige hond verbrand sy mond'?",
+        "options": {
+          "a": "As jy te gou maak, kry jy seer of maak jy foute",
+          "b": "Honde moet nie warm kos eet nie",
+          "c": "Jy moet altyd eerste wees",
+          "d": "Honde is altyd honger"
+        },
+        "hint": "Dit gaan nie regtig oor 'n hond nie.",
+        "why": "As jy te gou maak, maak jy foute of kry jy seer."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LITERAL_READING",
+        "c": "NOT_IN_TEXT",
+        "d": "LITERAL_READING"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-04-02-Q4",
+      "objective": "AFRHL-G7-T1-04-02",
+      "format": "true_false",
+      "af": {
+        "prompt": "In 'Sewe slim slange sluip stil' is daar alliterasie.",
+        "hint": "Luister na die beginklank van elke woord.",
+        "why": "Waar: al die woorde begin met 's'. Dit is alliterasie."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "AFRHL-G7-T1-04-02-Q5",
+      "objective": "AFRHL-G7-T1-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord het Afrikaans by 'n ander taal geleen?",
+        "options": {
+          "a": "rugby",
+          "b": "boom",
+          "c": "huis",
+          "d": "water"
+        },
+        "hint": "Dink aan 'n sport wat in Engeland ontstaan het.",
+        "why": "Rugby is 'n leenwoord uit Engels. Die ander woorde is Afrikaanse woorde."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T1-04-03-Q1",
+      "objective": "AFRHL-G7-T1-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Ek bly vandag binne omdat dit reën.' Wat is die bysin?",
+        "options": {
+          "a": "omdat dit reën",
+          "b": "Ek bly vandag binne",
+          "c": "Ek bly",
+          "d": "vandag binne"
+        },
+        "hint": "'n Bysin kan nie alleen staan nie. Dit begin dikwels met 'n voegwoord.",
+        "why": "'omdat dit reën' is die bysin: dit kan nie alleen staan nie, en die werkwoord staan aan die einde."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SENTENCE_TYPE_MIXED",
+        "c": "SENTENCE_PART_MIXED",
+        "d": "SENTENCE_PART_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-04-03-Q2",
+      "objective": "AFRHL-G7-T1-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Ek hou daarvan om boeke te lees.' Watter woorde vorm die infinitief?",
+        "options": {
+          "a": "om te lees",
+          "b": "Ek hou",
+          "c": "boeke",
+          "d": "daarvan"
+        },
+        "hint": "Soek 'om ... te' en die werkwoord.",
+        "why": "Die infinitief is 'om te lees': 'om' en 'te' met die werkwoord."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PART_OF_SPEECH_MIXED",
+        "c": "PART_OF_SPEECH_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-04-03-Q3",
+      "objective": "AFRHL-G7-T1-04-03",
+      "format": "match",
+      "af": {
+        "prompt": "Pas elke sin by die manier waarop 'slang' gebruik word.",
+        "options": {
+          "a": "In die gras lê 'n giftige slang.",
+          "b": "Moenie hom vertrou nie, hy is 'n slang."
+        },
+        "targets": {
+          "1": "figuurlik",
+          "2": "letterlik"
+        },
+        "hint": "Is dit 'n regte slang?",
+        "why": "In die gras lê 'n regte slang (letterlik). As iemand 'n slang genoem word, beteken dit hy of sy is onbetroubaar (figuurlik)."
+      },
+      "answer": {
+        "a": "2",
+        "b": "1"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-04-03-Q4",
+      "objective": "AFRHL-G7-T1-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die kat vang die muis.' Wat is die onderwerp?",
+        "options": {
+          "a": "Die kat",
+          "b": "vang",
+          "c": "die muis",
+          "d": "Die"
+        },
+        "hint": "Wie doen die handeling?",
+        "why": "Die kat (onderwerp) vang (gesegde) die muis (voorwerp)."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SENTENCE_PART_MIXED",
+        "c": "SENTENCE_PART_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-04-04-Q1",
+      "objective": "AFRHL-G7-T1-04-04",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Dit was 'n ___ wedstryd; al die toeskouers was opgewonde.",
+        "options": {
+          "a": "goeie",
+          "b": "goed",
+          "c": "beter"
+        },
+        "hint": "Die woord staan voor 'n naamwoord.",
+        "why": "Voor 'n naamwoord word 'goed' 'goeie': 'n goeie wedstryd."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ADJ_FORM_MIXED",
+        "c": "DEGREE_INTENSIVE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-04-04-Q2",
+      "objective": "AFRHL-G7-T1-04-04",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek was moeg, ___ het ek vroeg gaan slaap.",
+        "options": {
+          "a": "dus",
+          "b": "want",
+          "c": "omdat"
+        },
+        "hint": "Kyk na die woordorde: 'het' kom direk ná die voegwoord.",
+        "why": "Dus wys 'n gevolg, en ná 'dus' kom die werkwoord eerste: dus het ek vroeg gaan slaap."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_ORDER",
+        "c": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-04-04-Q3",
+      "objective": "AFRHL-G7-T1-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Hy bly by die voet van die berg' en 'Ek het my voet seergemaak.' Wat is 'voet' hier?",
+        "options": {
+          "a": "polisemie",
+          "b": "'n homofoon",
+          "c": "'n antoniem",
+          "d": "'n tussenwerpsel"
+        },
+        "hint": "Dieselfde woord, met betekenisse wat aan mekaar verwant is.",
+        "why": "Dit is polisemie: een woord met verwante betekenisse. Die voet van die berg is die onderste deel, soos jou voet die onderste deel van jou lyf is."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HOMONYM_HOMOPHONE_MIXED",
+        "c": "SYNONYM_ANTONYM_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-04-04-Q4",
+      "objective": "AFRHL-G7-T1-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat beteken die idioom 'die kat uit die boom kyk'?",
+        "options": {
+          "a": "eers afwag en kyk wat gebeur",
+          "b": "'n kat uit 'n boom red",
+          "c": "bang wees vir katte",
+          "d": "boomklim"
+        },
+        "hint": "Dit het niks met 'n regte kat te doen nie.",
+        "why": "As jy die kat uit die boom kyk, wag jy eers om te sien wat gebeur voordat jy iets doen."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LITERAL_READING",
+        "c": "LITERAL_READING",
+        "d": "LITERAL_READING"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-04-05-Q1",
+      "objective": "AFRHL-G7-T1-04-05",
+      "format": "choose_all",
+      "af": {
+        "prompt": "Kies AL die abstrakte selfstandige naamwoorde.",
+        "options": {
+          "a": "vriendskap",
+          "b": "moed",
+          "c": "geluk",
+          "d": "tafel",
+          "e": "hond"
+        },
+        "hint": "'n Abstrakte naamwoord is iets wat jy nie kan sien of aanraak nie.",
+        "why": "Vriendskap, moed en geluk kan jy nie aanraak nie. 'n Tafel en 'n hond kan jy aanraak."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "AFRHL-G7-T1-04-05-Q2",
+      "objective": "AFRHL-G7-T1-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter sin is 'n stereotipe?",
+        "options": {
+          "a": "Alle seuns hou van sokker.",
+          "b": "Sipho hou van sokker.",
+          "c": "Ons span het Saterdag gewen.",
+          "d": "Sokker word met 'n bal gespeel."
+        },
+        "hint": "'n Stereotipe sê iets oor 'n hele groep mense asof almal dieselfde is.",
+        "why": "'Alle seuns hou van sokker' sê al die seuns is dieselfde. Dit is 'n stereotipe."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T1-04-05-Q3",
+      "objective": "AFRHL-G7-T1-04-05",
+      "format": "true_false",
+      "af": {
+        "prompt": "In die sin 'Ek het die deur oopgemaak en toe ...' wys die ellips (...) dat die spreker nie die sin klaarmaak nie.",
+        "hint": "Wat beteken die drie puntjies aan die einde?",
+        "why": "Waar: 'n ellips wys dat woorde weggelaat is, of dat iemand ophou praat. Dit bou ook spanning."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "AFRHL-G7-T1-04-05-Q4",
+      "objective": "AFRHL-G7-T1-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter sin gebruik emotiewe taal om jou te laat voel?",
+        "options": {
+          "a": "Kyk na hierdie hartverskeurende foto van 'n hulpelose hondjie!",
+          "b": "Die hondjie is drie maande oud.",
+          "c": "Die hok is van Maandag tot Vrydag oop.",
+          "d": "Daar is twaalf honde by die hok."
+        },
+        "hint": "Soek woorde wat 'n sterk gevoel wil oproep.",
+        "why": "'Hierdie hartverskeurende foto van 'n hulpelose hondjie ...' wil jou jammer laat voel. Die ander sinne gee net inligting."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FACT_OPINION",
+        "c": "FACT_OPINION",
+        "d": "FACT_OPINION"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-02-01-Q1",
+      "objective": "AFRHL-G7-T2-02-01",
+      "format": "choose_one",
+      "passage": "t2-plakkaat",
+      "af": {
+        "prompt": "'Is jy moeg daarvoor om altyd laaste gekies te word?' Hoe probeer hierdie vraag jou oortuig?",
+        "options": {
+          "a": "Dit speel op jou gevoelens, sodat jy wil aansluit",
+          "b": "Dit gee feite oor die klub",
+          "c": "Dit sê hoeveel dit kos",
+          "d": "Dit verduidelik die reëls van atletiek"
+        },
+        "hint": "Aan watter gevoel raak die vraag?",
+        "why": "Die vraag speel op 'n seer gevoel: niemand wil laaste gekies word nie. Dit is manipulerende taal."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FACT_OPINION",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-02-01-Q2",
+      "objective": "AFRHL-G7-T2-02-01",
+      "format": "choose_all",
+      "passage": "t2-plakkaat",
+      "af": {
+        "prompt": "Kies AL die maniere waarop die plakkaat jou haastig wil laat besluit.",
+        "options": {
+          "a": "MOENIE LANGER WAG NIE!",
+          "b": "Slegs 20 plekke beskikbaar.",
+          "c": "Spaar R100 as jy voor 1 Maart aansluit!",
+          "d": "Oefeninge: Dinsdae en Donderdae",
+          "e": "by die sportgronde"
+        },
+        "hint": "Soek woorde wat sê die kans is amper verby.",
+        "why": "'Moenie langer wag nie', 'Slegs 20 plekke' en 'Spaar R100 as jy voor 1 Maart aansluit' wil jou haastig laat besluit."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "AFRHL-G7-T2-02-01-Q3",
+      "objective": "AFRHL-G7-T2-02-01",
+      "format": "choose_one",
+      "passage": "t2-plakkaat",
+      "af": {
+        "prompt": "Watter sin op die plakkaat is 'n feit?",
+        "options": {
+          "a": "Oefeninge is Dinsdae en Donderdae om 15:00.",
+          "b": "Snelvoet het my lewe verander!",
+          "c": "Wees nie die een wat dit mis nie!",
+          "d": "Is jy moeg daarvoor om laaste gekies te word?"
+        },
+        "hint": "'n Feit kan nagegaan word.",
+        "why": "Die oefentye kan nagegaan word. 'Snelvoet het my lewe verander' is iemand se mening."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FACT_OPINION",
+        "c": "FACT_OPINION",
+        "d": "FACT_OPINION"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-02-02-Q1",
+      "objective": "AFRHL-G7-T2-02-02",
+      "format": "order",
+      "passage": "t2-resep",
+      "af": {
+        "prompt": "Rangskik die stappe om die waterfilter te maak.",
+        "options": {
+          "a": "Sny die onderkant van die bottel af",
+          "b": "Sit die lap oor die bottelnek",
+          "c": "Gooi die houtskool, sand en klippies in",
+          "d": "Gooi die modderige water stadig bo-in"
+        },
+        "hint": "Wat moet eerste gebeur voordat jy iets in die bottel kan gooi?",
+        "why": "Sny die bottel, sit die lap oor die nek, gooi die lae in en gooi dan die water bo-in."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "AFRHL-G7-T2-02-02-Q2",
+      "objective": "AFRHL-G7-T2-02-02",
+      "format": "choose_one",
+      "passage": "t2-resep",
+      "af": {
+        "prompt": "Wat is die laag heel onder in die filter, net bo die lap?",
+        "options": {
+          "a": "houtskool",
+          "b": "klippies",
+          "c": "growwe sand",
+          "d": "fyn sand"
+        },
+        "hint": "Lees stap 3: wat gaan eerste in?",
+        "why": "Die houtskool gaan eerste in, so dit lê heel onder op die lap."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T2-02-02-Q3",
+      "objective": "AFRHL-G7-T2-02-02",
+      "format": "best_explanation",
+      "passage": "t2-resep",
+      "af": {
+        "prompt": "Waarom staan daar 'n waarskuwing aan die einde?",
+        "options": {
+          "a": "Die water kan nog kieme hê wat jou siek maak",
+          "b": "Die bottel kan breek",
+          "c": "Sand is duur"
+        },
+        "hint": "Wat doen die filter nie?",
+        "why": "Die filter maak water net helderder, maar maak nie kieme dood nie. Die water kan jou siek maak."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-02-02-Q4",
+      "objective": "AFRHL-G7-T2-02-02",
+      "format": "choose_one",
+      "passage": "t2-gedig",
+      "af": {
+        "prompt": "Watter reël word in elke strofe van die gedig 'Skooltoe' herhaal?",
+        "options": {
+          "a": "Skooltoe, skooltoe, elke dag,",
+          "b": "die stof is rooi, die son is wyd.",
+          "c": "die taxi toet en stoot verby.",
+          "d": "Ek loop die pad, die pad loop my,"
+        },
+        "hint": "Soek die reël wat drie keer voorkom.",
+        "why": "'Skooltoe, skooltoe, elke dag' is die refrein: dit word in elke strofe herhaal."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T2-02-02-Q5",
+      "objective": "AFRHL-G7-T2-02-02",
+      "format": "best_explanation",
+      "passage": "t2-gedig",
+      "af": {
+        "prompt": "Wat beteken 'die pad loop my' in die eerste reël?",
+        "options": {
+          "a": "Die pad is so deel van die kind se lewe, dit is asof dit die kind dra",
+          "b": "Die pad beweeg regtig",
+          "c": "Die kind verdwaal op die pad"
+        },
+        "hint": "Kan 'n pad regtig loop?",
+        "why": "Die pad word iets wat lewe en die kind elke dag saamneem: die kind en die pad word deel van mekaar. Dit is figuurlik."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LITERAL_READING",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-02-03-Q1",
+      "objective": "AFRHL-G7-T2-02-03",
+      "format": "choose_one",
+      "passage": "t2-roman",
+      "af": {
+        "prompt": "'Die skarniere het gekerm soos 'n ou hond.' Watter atmosfeer skep hierdie sin?",
+        "options": {
+          "a": "spannend en griezelig",
+          "b": "vrolik en lighartig",
+          "c": "rustig en vervelig",
+          "d": "hartseer en eensaam"
+        },
+        "hint": "Hoe sou jy voel as jy so 'n deur hoor?",
+        "why": "Die krakende deur in 'n donker kelder skep 'n spannende, griezelige atmosfeer."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-02-03-Q2",
+      "objective": "AFRHL-G7-T2-02-03",
+      "format": "best_explanation",
+      "passage": "t2-roman",
+      "af": {
+        "prompt": "'Lindi het gesê, al was haar stem nie so seker soos haar woorde nie.' Wat leer ons oor Lindi?",
+        "options": {
+          "a": "Sy probeer dapper klink, maar sy is ook bang",
+          "b": "Sy is glad nie bang nie",
+          "c": "Sy jok oor mnr. Venter"
+        },
+        "hint": "Vergelyk wat sy sê en hoe sy klink.",
+        "why": "Lindi probeer dapper klink, maar sy is eintlik ook bang."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-02-03-Q3",
+      "objective": "AFRHL-G7-T2-02-03",
+      "format": "best_explanation",
+      "passage": "t2-roman",
+      "af": {
+        "prompt": "Waarom sê Lindi 'iemand was nou net hier'?",
+        "options": {
+          "a": "Daar is geen stof op die kissie nie, al is alles anders stowwerig",
+          "b": "Sy hoor voetstappe",
+          "c": "Die deur was oop"
+        },
+        "hint": "Wat is anders aan die kissie as aan die lêers?",
+        "why": "Alles in die kelder is stowwerig, maar die kissie het geen stof op nie. Iemand moes dit pas daar neergesit of aangeraak het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-02-03-Q4",
+      "objective": "AFRHL-G7-T2-02-03",
+      "format": "choose_one",
+      "passage": "t2-roman",
+      "af": {
+        "prompt": "Waar speel hierdie uittreksel af (die ruimte)?",
+        "options": {
+          "a": "in 'n stowwerige kelder",
+          "b": "in mnr. Venter se kantoor in Kaapstad",
+          "c": "in 'n klaskamer",
+          "d": "in 'n biblioteek"
+        },
+        "hint": "Waar is Lindi en Thabo?",
+        "why": "Die uittreksel speel af in 'n donker, stowwerige kelder vol ou lêers."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-02-04-Q1",
+      "objective": "AFRHL-G7-T2-02-04",
+      "format": "choose_one",
+      "passage": "t2-vorm",
+      "af": {
+        "prompt": "Waarom moet jy die vorm in drukletters invul?",
+        "options": {
+          "a": "Sodat almal jou skrif kan lees",
+          "b": "Omdat dit vinniger is",
+          "c": "Omdat dit mooier lyk",
+          "d": "Sodat jy minder ink gebruik"
+        },
+        "hint": "Lees wenk 2.",
+        "why": "Drukletters is maklik om te lees, sodat almal jou skrif kan lees."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-02-04-Q2",
+      "objective": "AFRHL-G7-T2-02-04",
+      "format": "choose_one",
+      "passage": "t2-vorm",
+      "af": {
+        "prompt": "Wat skryf jy as 'n vraag nie op jou van toepassing is nie?",
+        "options": {
+          "a": "n.v.t.",
+          "b": "Niks nie: los dit oop",
+          "c": "Omdat",
+          "d": "'n Vraagteken"
+        },
+        "hint": "Lees wenk 3.",
+        "why": "Jy skryf 'n.v.t.', wat 'nie van toepassing nie' beteken. So weet die leser jy het die vraag gelees."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-02-04-Q3",
+      "objective": "AFRHL-G7-T2-02-04",
+      "format": "best_explanation",
+      "passage": "t2-vorm",
+      "af": {
+        "prompt": "Waarom is 'n vorm sonder 'n handtekening nie geldig nie?",
+        "options": {
+          "a": "Met jou handtekening bevestig jy dat alles waar is",
+          "b": "Die handtekening maak die vorm mooier",
+          "c": "Mev. Naidoo versamel handtekeninge"
+        },
+        "hint": "Lees wenk 6.",
+        "why": "Met jou handtekening bevestig jy dat alles op die vorm waar is."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-02-04-Q4",
+      "objective": "AFRHL-G7-T2-02-04",
+      "format": "choose_one",
+      "passage": "t2-vorm",
+      "af": {
+        "prompt": "Hoe skryf jy die geboortedatum 5 Mei 2013 op hierdie vorm?",
+        "options": {
+          "a": "05/05/2013",
+          "b": "2013/05/05",
+          "c": "05/13/2005",
+          "d": "5 Mei"
+        },
+        "hint": "Wenk 4: dag/maand/jaar.",
+        "why": "Dag eerste, dan maand, dan jaar: 05/05/2013. Mei is die vyfde maand."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T2-04-01-Q1",
+      "objective": "AFRHL-G7-T2-04-01",
+      "format": "match",
+      "af": {
+        "prompt": "Pas elke manlike woord by sy vroulike vorm.",
+        "options": {
+          "a": "leeu",
+          "b": "koning",
+          "c": "haan",
+          "d": "bul"
+        },
+        "targets": {
+          "1": "koningin",
+          "2": "koei",
+          "3": "leeuin",
+          "4": "hen"
+        },
+        "hint": "Dink aan die vroulike dier of persoon.",
+        "why": "leeu - leeuin, koning - koningin, haan - hen, bul - koei."
+      },
+      "answer": {
+        "a": "3",
+        "b": "1",
+        "c": "4",
+        "d": "2"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-04-01-Q2",
+      "objective": "AFRHL-G7-T2-04-01",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die seun ___ daar by die hek staan, is my broer.",
+        "options": {
+          "a": "wat",
+          "b": "wie",
+          "c": "hierdie"
+        },
+        "hint": "Die woord verbind die bysin met 'die seun'.",
+        "why": "Wat is die betreklike voornaamwoord: dit verbind die bysin met 'die seun'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PRONOUN_MIXED",
+        "c": "PRONOUN_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-04-01-Q3",
+      "objective": "AFRHL-G7-T2-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Kyk na daardie wolke!' Watter soort voornaamwoord is 'daardie'?",
+        "options": {
+          "a": "aanwysend",
+          "b": "betreklik",
+          "c": "besitlik",
+          "d": "persoonlik"
+        },
+        "hint": "Die woord wys na iets wat ver is.",
+        "why": "Daardie wys na iets: dit is 'n aanwysende voornaamwoord, soos hierdie en dié."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PRONOUN_MIXED",
+        "c": "PRONOUN_MIXED",
+        "d": "PRONOUN_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-04-01-Q4",
+      "objective": "AFRHL-G7-T2-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Hoe skryf ons die meervoud van 'kamera'?",
+        "options": {
+          "a": "kamera's",
+          "b": "kameras",
+          "c": "kamera-s",
+          "d": "kameraë"
+        },
+        "hint": "Woorde wat op 'n a eindig, kry 's met 'n afkappingsteken.",
+        "why": "Kamera's: die afkappingsteken keer dat ons die a kort uitspreek."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PLURAL_DIMINUTIVE_MIXED",
+        "c": "PLURAL_DIMINUTIVE_MIXED",
+        "d": "PLURAL_DIMINUTIVE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-04-01-Q5",
+      "objective": "AFRHL-G7-T2-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Ek is honger,' sê Nomsa. Watter sin is die indirekte rede?",
+        "options": {
+          "a": "Nomsa sê dat sy honger is.",
+          "b": "Nomsa sê dat ek honger is.",
+          "c": "Nomsa sê dat sy is honger.",
+          "d": "Nomsa sê: sy is honger."
+        },
+        "hint": "Ek word sy, en ná 'dat' staan die werkwoord aan die einde.",
+        "why": "Nomsa sê dat sy honger is: ek word sy, en die werkwoord 'is' staan aan die einde."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "REPORTED_SPEECH_UNCHANGED",
+        "c": "WORD_ORDER",
+        "d": "REPORTED_SPEECH_UNCHANGED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-04-02-Q1",
+      "objective": "AFRHL-G7-T2-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die span het die beker gewen.' Watter sin is in die lydende vorm?",
+        "options": {
+          "a": "Die beker is deur die span gewen.",
+          "b": "Die beker het die span gewen.",
+          "c": "Die span is deur die beker gewen.",
+          "d": "Die beker word deur die span gewen."
+        },
+        "hint": "Die beker kom eerste, en die verlede tyd gebruik 'is ... deur'.",
+        "why": "Die beker is deur die span gewen: die lydende vorm in die verlede tyd."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ACTIVE_PASSIVE_MIXED",
+        "c": "ACTIVE_PASSIVE_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-04-02-Q2",
+      "objective": "AFRHL-G7-T2-04-02",
+      "format": "match",
+      "af": {
+        "prompt": "Pas elke bysin by sy soort.",
+        "options": {
+          "a": "Ek wil die fiets hê wat rooi is.",
+          "b": "Ons het ingehardloop toe dit begin reën."
+        },
+        "targets": {
+          "1": "bywoordelike bysin",
+          "2": "byvoeglike bysin"
+        },
+        "hint": "Beskryf die bysin 'n naamwoord, of sê dit wanneer of waarom?",
+        "why": "'wat rooi is' beskryf die fiets (byvoeglike bysin). 'toe dit begin reën' sê wanneer (bywoordelike bysin)."
+      },
+      "answer": {
+        "a": "2",
+        "b": "1"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-04-02-Q3",
+      "objective": "AFRHL-G7-T2-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord word met 'n koppelteken geskryf?",
+        "options": {
+          "a": "see-eend",
+          "b": "voet-bal",
+          "c": "skool-tas",
+          "d": "hand-sak"
+        },
+        "hint": "Die koppelteken skei klinkers wat anders saam gelees sou word.",
+        "why": "See-eend kry 'n koppelteken sodat ons nie 'seeeend' lees nie."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T2-04-02-Q4",
+      "objective": "AFRHL-G7-T2-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat beteken die idioom 'iemand 'n gat in die kop praat'?",
+        "options": {
+          "a": "iemand met baie praat oortuig",
+          "b": "iemand se kop seermaak",
+          "c": "te hard praat",
+          "d": "'n gat grawe"
+        },
+        "hint": "Dit gaan nie oor 'n regte gat nie.",
+        "why": "As jy iemand 'n gat in die kop praat, oortuig jy hom of haar met baie praat."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LITERAL_READING",
+        "c": "NOT_IN_TEXT",
+        "d": "LITERAL_READING"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-04-03-Q1",
+      "objective": "AFRHL-G7-T2-04-03",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die ___ man het stadig met sy kierie gestap.",
+        "options": {
+          "a": "ou",
+          "b": "oud",
+          "c": "ouer"
+        },
+        "hint": "Die woord staan voor 'n naamwoord.",
+        "why": "Voor 'n naamwoord word 'oud' 'ou': die ou man. Ná die werkwoord sê ons: die man is oud."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ADJ_FORM_MIXED",
+        "c": "DEGREE_INTENSIVE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-04-03-Q2",
+      "objective": "AFRHL-G7-T2-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "In watter sin word 'koud' figuurlik gebruik?",
+        "options": {
+          "a": "Sy het 'n koue hart.",
+          "b": "Die water is koud.",
+          "c": "Dis koud in die winter.",
+          "d": "My tee het koud geword."
+        },
+        "hint": "Kan 'n mens se hart regtig koud wees?",
+        "why": "'n Koue hart beteken iemand is onvriendelik of gevoelloos. Die ander sinne gaan oor regte temperatuur."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LITERAL_READING",
+        "c": "LITERAL_READING",
+        "d": "LITERAL_READING"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-04-03-Q3",
+      "objective": "AFRHL-G7-T2-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter sin gebruik gevoelstaal?",
+        "options": {
+          "a": "Die arme, verlate katjie het die hele nag gehuil.",
+          "b": "Die katjie is ses weke oud.",
+          "c": "Die katjie se pels is grys.",
+          "d": "Die katjie eet twee keer per dag."
+        },
+        "hint": "Gevoelstaal wil jou iets laat voel.",
+        "why": "'Die arme, verlate katjie het gehuil' laat jou jammer voel. Die ander sinne gee net feite."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FACT_OPINION",
+        "c": "FACT_OPINION",
+        "d": "FACT_OPINION"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-04-03-Q4",
+      "objective": "AFRHL-G7-T2-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord is 'n samestelling van 'n byvoeglike naamwoord en 'n selfstandige naamwoord?",
+        "options": {
+          "a": "grootmens",
+          "b": "skoolbus",
+          "c": "voetbal",
+          "d": "handsak"
+        },
+        "hint": "Watter woord se eerste deel beskryf die tweede deel?",
+        "why": "Grootmens is 'groot' (byvoeglike naamwoord) plus 'mens' (selfstandige naamwoord)."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "COMPOUND_DERIVATIVE_MIXED",
+        "c": "COMPOUND_DERIVATIVE_MIXED",
+        "d": "COMPOUND_DERIVATIVE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-04-04-Q1",
+      "objective": "AFRHL-G7-T2-04-04",
+      "format": "match",
+      "af": {
+        "prompt": "Pas elke groep by sy versamelnaam.",
+        "options": {
+          "a": "beeste",
+          "b": "bye",
+          "c": "skape",
+          "d": "visse"
+        },
+        "targets": {
+          "1": "swerm",
+          "2": "kudde",
+          "3": "skool",
+          "4": "trop"
+        },
+        "hint": "Watter woord gebruik ons vir 'n groep van hierdie diere?",
+        "why": "'n trop beeste, 'n swerm bye, 'n kudde skape, 'n skool visse."
+      },
+      "answer": {
+        "a": "4",
+        "b": "1",
+        "c": "2",
+        "d": "3"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-04-04-Q2",
+      "objective": "AFRHL-G7-T2-04-04",
+      "format": "match",
+      "af": {
+        "prompt": "Pas elke woord by die soort verkorte vorm.",
+        "options": {
+          "a": "bv.",
+          "b": "vigs",
+          "c": "foto"
+        },
+        "targets": {
+          "1": "verkorting",
+          "2": "afkorting",
+          "3": "akroniem"
+        },
+        "hint": "Staan dit vir verskeie woorde? Word dit met 'n punt geskryf?",
+        "why": "bv. is 'n afkorting, vigs is 'n akroniem (as een woord gesê) en foto is 'n verkorting van fotografie."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-04-04-Q3",
+      "objective": "AFRHL-G7-T2-04-04",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Na ete moet ek die kombuisvloer ___.",
+        "options": {
+          "a": "vee",
+          "b": "fee"
+        },
+        "hint": "Twee woorde klink dieselfde: een is 'n werkwoord (met 'n besem), die ander 'n towerwese.",
+        "why": "Vee (met 'n besem skoonmaak) en fee ('n towerwese in 'n sprokie) klink dieselfde: hulle is homofone."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HOMONYM_HOMOPHONE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T2-04-04-Q4",
+      "objective": "AFRHL-G7-T2-04-04",
+      "format": "choose_all",
+      "af": {
+        "prompt": "Kies AL die woorde wat altyd met 'n hoofletter geskryf word.",
+        "options": {
+          "a": "Sipho",
+          "b": "Durban",
+          "c": "maandag",
+          "d": "desember",
+          "e": "rivier"
+        },
+        "hint": "Name van mense en plekke kry hoofletters. Hoe skryf ons dae en maande in Afrikaans?",
+        "why": "Sipho en Durban is eiename en kry hoofletters. In Afrikaans skryf ons dae en maande (maandag, desember) met 'n klein letter."
+      },
+      "answer": ["a", "b"]
+    },
+    {
+      "id": "AFRHL-G7-T3-02-01-Q1",
+      "objective": "AFRHL-G7-T3-02-01",
+      "format": "choose_one",
+      "passage": "t3-radiodrama",
+      "af": {
+        "prompt": "Waarom het 'n radiodrama klankeffekte nodig?",
+        "options": {
+          "a": "Die luisteraar kan nie sien wat gebeur nie",
+          "b": "Om die akteurs se stemme te versteek",
+          "c": "Omdat die verteller nie praat nie",
+          "d": "Om die drama langer te maak"
+        },
+        "hint": "Wat kan die luisteraar nie doen nie?",
+        "why": "Die luisteraar kan niks sien nie, so die klankeffekte (wind, die deur, voetstappe) wys waar en wat gebeur."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-02-01-Q2",
+      "objective": "AFRHL-G7-T3-02-01",
+      "format": "choose_one",
+      "passage": "t3-radiodrama",
+      "af": {
+        "prompt": "Wat is die konflik in die drama?",
+        "options": {
+          "a": "'n Boot in nood moet gered word, en Oupa is nie meer daar om die lig te doen nie",
+          "b": "Kian wil nie gaan slaap nie",
+          "c": "Die radio is stukkend",
+          "d": "Ouma Ria baklei met Kian"
+        },
+        "hint": "Wat hoor hulle oor die radio?",
+        "why": "'n Vissersboot dryf na die rotse, en Ouma Ria en Kian moet help, al is Oupa nie meer daar nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DETAIL_FOR_MAIN_IDEA",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-02-01-Q3",
+      "objective": "AFRHL-G7-T3-02-01",
+      "format": "best_explanation",
+      "passage": "t3-radiodrama",
+      "af": {
+        "prompt": "'Oupa is nie meer hier nie. Maar ons is.' Wat wys hierdie woorde oor Ouma Ria?",
+        "options": {
+          "a": "Sy is dapper en neem self verantwoordelikheid",
+          "b": "Sy is kwaad vir Oupa",
+          "c": "Sy wil nie die boot help nie"
+        },
+        "hint": "Wat besluit sy om te doen?",
+        "why": "Ouma Ria mis Oupa, maar sy is dapper en neem self verantwoordelikheid om die boot te help."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-02-01-Q4",
+      "objective": "AFRHL-G7-T3-02-01",
+      "format": "choose_one",
+      "passage": "t3-radiodrama",
+      "af": {
+        "prompt": "Wat is die werk van die VERTELLER in die radiodrama?",
+        "options": {
+          "a": "Om te sê waar en wanneer dit afspeel en wie daar is",
+          "b": "Om die boot te red",
+          "c": "Om die klankeffekte te maak",
+          "d": "Om die gehoor te laat lag"
+        },
+        "hint": "Wat vertel die verteller vir ons?",
+        "why": "Die verteller sê kort waar en wanneer dit afspeel en wie daar is, want die luisteraar kan dit nie sien nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-02-02-Q1",
+      "objective": "AFRHL-G7-T3-02-02",
+      "format": "choose_one",
+      "passage": "t3-volksverhaal",
+      "af": {
+        "prompt": "Wat verduidelik hierdie volksverhaal?",
+        "options": {
+          "a": "waarom die skilpad 'n dop dra",
+          "b": "waarom leeus brul",
+          "c": "hoe om 'n fees te reël",
+          "d": "waarom diere water drink"
+        },
+        "hint": "Lees die titel.",
+        "why": "Die verhaal verduidelik waarom die skilpad 'n dop dra. Volksverhale verduidelik dikwels iets in die natuur."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "DETAIL_FOR_MAIN_IDEA",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-02-02-Q2",
+      "objective": "AFRHL-G7-T3-02-02",
+      "format": "choose_one",
+      "passage": "t3-volksverhaal",
+      "af": {
+        "prompt": "Watter eienskap van Skilpad bring hom in die moeilikheid?",
+        "options": {
+          "a": "Hy was grootpraterig en selfsugtig",
+          "b": "Hy was te stadig",
+          "c": "Hy was te skaam",
+          "d": "Hy was te klein"
+        },
+        "hint": "Hoe het hy by die watergat gepraat? Wat het hy by die fees gedoen?",
+        "why": "Skilpad was grootpraterig en selfsugtig: hy het gespog en al die kos alleen geëet."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-02-02-Q3",
+      "objective": "AFRHL-G7-T3-02-02",
+      "format": "best_explanation",
+      "passage": "t3-volksverhaal",
+      "af": {
+        "prompt": "'Vir die eerste keer was die wind nie aan sy kant nie.' Wat beteken hierdie sin?",
+        "options": {
+          "a": "Dinge het vir die eerste keer teen hom gewerk",
+          "b": "Daar was 'n regte storm",
+          "c": "Die wind het hom gehelp"
+        },
+        "hint": "Onthou hoe Skilpad altyd oor die wind gespog het.",
+        "why": "Skilpad het altyd gespog hy is vinniger as die wind. Nou het dinge vir die eerste keer teen hom gewerk."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LITERAL_READING",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-02-02-Q4",
+      "objective": "AFRHL-G7-T3-02-02",
+      "format": "true_false",
+      "passage": "t3-volksverhaal",
+      "af": {
+        "prompt": "Die verhaal begin met 'Lank, lank gelede', soos baie volksverhale.",
+        "hint": "Lees die eerste woorde.",
+        "why": "Waar: 'Lank, lank gelede' is 'n tipiese begin vir 'n volksverhaal."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "AFRHL-G7-T3-02-03-Q1",
+      "objective": "AFRHL-G7-T3-02-03",
+      "format": "choose_one",
+      "passage": "t3-navorsing",
+      "af": {
+        "prompt": "Hoe is die navorsingsnotas georganiseer?",
+        "options": {
+          "a": "as 'n breinkaart met takke om die onderwerp",
+          "b": "as 'n vloeidiagram",
+          "c": "as 'n tabel met kolomme",
+          "d": "as 'n tydlyn"
+        },
+        "hint": "Kyk na 'IN DIE MIDDEL' en die takke.",
+        "why": "Dit is 'n breinkaart: die onderwerp is in die middel en die idees is op takke daarom."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T3-02-03-Q2",
+      "objective": "AFRHL-G7-T3-02-03",
+      "format": "choose_one",
+      "passage": "t3-navorsing",
+      "af": {
+        "prompt": "Volgens die notas, hoe skryf jy 'n spreker se naam in 'n radiodrama?",
+        "options": {
+          "a": "in hoofletters, met 'n dubbelpunt agterna",
+          "b": "tussen hakies",
+          "c": "tussen aanhalingstekens",
+          "d": "in klein letters, met 'n punt agterna"
+        },
+        "hint": "Lees Tak 4.",
+        "why": "Die spreker se naam staan in hoofletters, met 'n dubbelpunt agterna, bv. KIAN:"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-02-03-Q3",
+      "objective": "AFRHL-G7-T3-02-03",
+      "format": "match",
+      "passage": "t3-navorsing",
+      "af": {
+        "prompt": "Pas elke voorbeeld by wat dit volgens die notas doen.",
+        "options": {
+          "a": "die geluid van golwe",
+          "b": "stadige musiek",
+          "c": "(fluister)"
+        },
+        "targets": {
+          "1": "skep 'n hartseer atmosfeer",
+          "2": "sê hoe die akteur moet praat",
+          "3": "wys dat dit by die see afspeel"
+        },
+        "hint": "Lees Tak 1 en Tak 4.",
+        "why": "Golwe is 'n klankeffek wat die plek wys; stadige musiek skep atmosfeer; (fluister) is 'n aanwysing vir die akteur."
+      },
+      "answer": {
+        "a": "3",
+        "b": "1",
+        "c": "2"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-02-04-Q1",
+      "objective": "AFRHL-G7-T3-02-04",
+      "format": "choose_one",
+      "passage": "t3-kortverhaal",
+      "af": {
+        "prompt": "Wat is die wending (die onverwagte verandering) in die verhaal?",
+        "options": {
+          "a": "Pule gee vir Jabu 'n fiets wat hy self reggemaak het",
+          "b": "Jabu koop die rooi fiets",
+          "c": "Pule se ma word siek",
+          "d": "Jabu was karre"
+        },
+        "hint": "Wat kry Jabu aan die einde?",
+        "why": "Jabu het sy fietsgeld weggegee, maar aan die einde kry hy 'n fiets wat Pule self vir hom reggemaak het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "DETAIL_FOR_MAIN_IDEA",
+        "d": "DETAIL_FOR_MAIN_IDEA"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-02-04-Q2",
+      "objective": "AFRHL-G7-T3-02-04",
+      "format": "best_explanation",
+      "passage": "t3-kortverhaal",
+      "af": {
+        "prompt": "'Toe het hy sy baadjie aangetrek.' Wat het Jabu besluit om te doen?",
+        "options": {
+          "a": "Om sy gespaarde geld vir die dokter te gee",
+          "b": "Om die rooi fiets te gaan koop",
+          "c": "Om karre te gaan was"
+        },
+        "hint": "Waarom het hy so lank na sy blikkie gekyk?",
+        "why": "Hy het besluit om sy gespaarde geld vir Pule se ma se dokter te gee. Die skrywer sê dit nie direk nie: jy lei dit af."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-02-04-Q3",
+      "objective": "AFRHL-G7-T3-02-04",
+      "format": "choose_one",
+      "passage": "t3-kortverhaal",
+      "af": {
+        "prompt": "Waarom dink Jabu die ou blou fiets is die mooiste fiets?",
+        "options": {
+          "a": "Dit wys sy maat se dankbaarheid en vriendskap",
+          "b": "Dit is nuwer as die rooi fiets",
+          "c": "Dit het R1 800 gekos",
+          "d": "Dit is sy gunstelingkleur"
+        },
+        "hint": "Wie het daaraan gewerk, en hoe lank?",
+        "why": "Die fiets is mooi vir hom omdat Pule dit uit dankbaarheid en vriendskap elke aand vir hom reggemaak het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-02-04-Q4",
+      "objective": "AFRHL-G7-T3-02-04",
+      "format": "order",
+      "passage": "t3-kortverhaal",
+      "af": {
+        "prompt": "Rangskik die gebeure in die volgorde van die intrige.",
+        "options": {
+          "a": "Jabu spaar die hele winter",
+          "b": "Pule bel oor sy siek ma",
+          "c": "Jabu gee sy geld weg",
+          "d": "Pule se ma bring die fiets"
+        },
+        "hint": "Volg die tyd: winter, Augustus, twee maande later.",
+        "why": "Jabu spaar, Pule bel, Jabu gee sy geld, en later bring Pule se ma die fiets."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "AFRHL-G7-T3-02-05-Q1",
+      "objective": "AFRHL-G7-T3-02-05",
+      "format": "choose_one",
+      "passage": "t3-twiets",
+      "af": {
+        "prompt": "Hoe lank sal daar volgens die eerste twiet geen water wees nie?",
+        "options": {
+          "a": "ses uur",
+          "b": "vier uur",
+          "c": "tien uur",
+          "d": "die hele dag"
+        },
+        "hint": "Van 10:00 tot 16:00.",
+        "why": "Van 10:00 tot 16:00 is ses uur."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T3-02-05-Q2",
+      "objective": "AFRHL-G7-T3-02-05",
+      "format": "choose_one",
+      "passage": "t3-twiets",
+      "af": {
+        "prompt": "Watter woord beskryf die toon van @Lerato_K se twiet die beste?",
+        "options": {
+          "a": "gefrustreerd en kwaad",
+          "b": "dankbaar",
+          "c": "bang",
+          "d": "vrolik"
+        },
+        "hint": "Kyk na 'Wéér?!' en die uitroeptekens.",
+        "why": "Die herhaalde uitroeptekens, die klemteken op 'Wéér' en '#GatvolInNoordwyk' wys sy is gefrustreerd en kwaad."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-02-05-Q3",
+      "objective": "AFRHL-G7-T3-02-05",
+      "format": "choose_one",
+      "passage": "t3-twiets",
+      "af": {
+        "prompt": "Watter soort taal gebruik die munisipaliteit in sy twiets?",
+        "options": {
+          "a": "formele en beleefde taal",
+          "b": "omgangstaal met kru woorde",
+          "c": "gevoelstaal vol uitroeptekens",
+          "d": "rymende taal"
+        },
+        "hint": "Vergelyk die munisipaliteit se twiets met Lerato s'n.",
+        "why": "Die munisipaliteit skryf formeel en beleefd ('Ons vra om verskoning vir die ongerief'). Lerato se twiet is informeel."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T3-02-05-Q4",
+      "objective": "AFRHL-G7-T3-02-05",
+      "format": "best_explanation",
+      "passage": "t3-twiets",
+      "af": {
+        "prompt": "Waarom moet mense nie krane oop los nie?",
+        "options": {
+          "a": "Lug in die pype kan later skade doen",
+          "b": "Die water sal te warm wees",
+          "c": "Die munisipaliteit sal boetes gee"
+        },
+        "hint": "Lees die tweede twiet.",
+        "why": "Die twiet sê lug in die pype kan later skade doen."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-04-01-Q1",
+      "objective": "AFRHL-G7-T3-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Sjoe, dis warm vandag!' Watter woord is 'n tussenwerpsel?",
+        "options": {
+          "a": "Sjoe",
+          "b": "warm",
+          "c": "vandag",
+          "d": "dis"
+        },
+        "hint": "'n Tussenwerpsel druk 'n gevoel uit.",
+        "why": "Sjoe is 'n tussenwerpsel: dit druk verbasing of hitte uit en staan los van die res van die sin."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PART_OF_SPEECH_MIXED",
+        "c": "PART_OF_SPEECH_MIXED",
+        "d": "PART_OF_SPEECH_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-04-01-Q2",
+      "objective": "AFRHL-G7-T3-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Kom ons gaan swem,' sê Liam. Watter sin is die indirekte rede?",
+        "options": {
+          "a": "Liam stel voor dat hulle gaan swem.",
+          "b": "Liam stel voor dat ons gaan swem.",
+          "c": "Liam sê: kom ons gaan swem."
+        },
+        "hint": "'Kom ons' word 'n voorstel: Liam stel voor ...",
+        "why": "Liam stel voor dat hulle gaan swem: ons word hulle, en die werkwoord staan aan die einde."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "REPORTED_SPEECH_UNCHANGED",
+        "c": "REPORTED_SPEECH_UNCHANGED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-04-01-Q3",
+      "objective": "AFRHL-G7-T3-04-01",
+      "format": "match",
+      "af": {
+        "prompt": "Pas elke woord by sy voorvoegsel of agtervoegsel.",
+        "options": {
+          "a": "onbeleef",
+          "b": "herskryf",
+          "c": "gelukkig",
+          "d": "vryheid"
+        },
+        "targets": {
+          "1": "her-",
+          "2": "-heid",
+          "3": "on-",
+          "4": "-ig"
+        },
+        "hint": "Soek die deel wat by die stamwoord gevoeg is.",
+        "why": "onbeleef het die voorvoegsel on-, herskryf het her-, gelukkig het -ig en vryheid het -heid."
+      },
+      "answer": {
+        "a": "3",
+        "b": "1",
+        "c": "4",
+        "d": "2"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-04-01-Q4",
+      "objective": "AFRHL-G7-T3-04-01",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ma het gesê___ \"Was jou hande voor ete.\"",
+        "options": {
+          "a": ":",
+          "b": ";",
+          "c": "?"
+        },
+        "hint": "Watter leesteken kom voor die presiese woorde?",
+        "why": "'n Dubbelpunt staan voor die direkte rede: Ma het gesê: \"Was jou hande voor ete.\""
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T3-04-02-Q1",
+      "objective": "AFRHL-G7-T3-04-02",
+      "format": "order",
+      "af": {
+        "prompt": "Rangskik die woorde om 'n korrekte sin te maak.",
+        "options": {
+          "a": "Ons",
+          "b": "het",
+          "c": "gister",
+          "d": "met die bus",
+          "e": "skool toe",
+          "f": "gery"
+        },
+        "hint": "Onderwerp, werkwoord, tyd, wyse, plek, en die tweede werkwoord aan die einde.",
+        "why": "Ons het gister met die bus skool toe gery: tyd (gister), wyse (met die bus), plek (skool toe)."
+      },
+      "answer": ["a", "b", "c", "d", "e", "f"]
+    },
+    {
+      "id": "AFRHL-G7-T3-04-02-Q2",
+      "objective": "AFRHL-G7-T3-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'n Haarsalon se bord sê: 'Ons sny nooit hoeke af nie!' Wat is die grappie?",
+        "options": {
+          "a": "Dit speel met die letterlike en figuurlike betekenis van 'afsny'",
+          "b": "Die salon het geen skêre nie",
+          "c": "Die salon sny net reguit hare",
+          "d": "Dit is 'n spelfout"
+        },
+        "hint": "'Hoeke afsny' is 'n idioom, maar 'n haarsalon sny ook regtig.",
+        "why": "Dit is woordspeling: 'hoeke afsny' beteken jou werk haastig en slordig doen, maar 'n haarsalon sny ook letterlik hare."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LITERAL_READING",
+        "c": "LITERAL_READING",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-04-02-Q3",
+      "objective": "AFRHL-G7-T3-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter sin is in omgangstaal (informele taal)?",
+        "options": {
+          "a": "Dis lekker, ou!",
+          "b": "Dit was 'n genoeglike geleentheid.",
+          "c": "Baie dankie vir u uitnodiging.",
+          "d": "Die vergadering word nou geopen."
+        },
+        "hint": "Hoe praat jy met jou maats?",
+        "why": "'Dis lekker, ou!' is omgangstaal. Die ander sinne is formeel."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T3-04-02-Q4",
+      "objective": "AFRHL-G7-T3-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Woorde soos 'skrum', 'lynstaan' en 'drie druk' is jargon. Uit watter veld kom hulle?",
+        "options": {
+          "a": "rugby",
+          "b": "medies",
+          "c": "rekenaars",
+          "d": "kook"
+        },
+        "hint": "Jargon is woorde wat mense in een sport of beroep gebruik.",
+        "why": "Skrum, lynstaan en drie druk is rugbywoorde."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T3-04-04-Q1",
+      "objective": "AFRHL-G7-T3-04-04",
+      "format": "choose_all",
+      "af": {
+        "prompt": "Kies AL die konkrete selfstandige naamwoorde.",
+        "options": {
+          "a": "stoel",
+          "b": "appel",
+          "c": "rivier",
+          "d": "liefde",
+          "e": "vrees"
+        },
+        "hint": "'n Konkrete naamwoord is iets wat jy kan sien, hoor of aanraak.",
+        "why": "Stoel, appel en rivier kan jy sien en aanraak. Liefde en vrees is abstrak."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "AFRHL-G7-T3-04-04-Q2",
+      "objective": "AFRHL-G7-T3-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Jy wil tog nie die enigste kind sonder 'n SuperSkoen wees nie, of hoe?' Watter tegniek gebruik die advertensie?",
+        "options": {
+          "a": "'n retoriese vraag wat op die vrees om uit te val speel",
+          "b": "'n feit wat nagegaan kan word",
+          "c": "'n stereotipe oor grootmense",
+          "d": "'n resep"
+        },
+        "hint": "Waarop speel die vraag?",
+        "why": "Dit is oorredende taal: die retoriese vraag speel op die vrees om uitgesluit te word."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FACT_OPINION",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-04-04-Q3",
+      "objective": "AFRHL-G7-T3-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'n Berig oor 'n sokkerwedstryd noem net die goeie dinge van een span en net die foute van die ander span. Wat is dit?",
+        "options": {
+          "a": "partydigheid",
+          "b": "'n opsomming",
+          "c": "'n stereotipe",
+          "d": "humor"
+        },
+        "hint": "Is die berig regverdig teenoor albei spanne?",
+        "why": "Dit is partydigheid (vooroordeel): die skrywer kies kant en wys net een kant van die saak."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T3-04-04-Q4",
+      "objective": "AFRHL-G7-T3-04-04",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die volgorde van belangrikheid: Eerstens moet jy jou huiswerk doen, ___ moet jy jou tas pak.",
+        "options": {
+          "a": "tweedens",
+          "b": "laastens",
+          "c": "gister"
+        },
+        "hint": "Watter woord kom ná 'eerstens'?",
+        "why": "Eerstens, tweedens, derdens: die woorde wys die volgorde van belangrikheid."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T3-04-05-Q1",
+      "objective": "AFRHL-G7-T3-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die meisie wie se hond weggeloop het, huil.' Watter woorde is die betreklike voornaamwoord?",
+        "options": {
+          "a": "wie se",
+          "b": "Die meisie",
+          "c": "hond",
+          "d": "huil"
+        },
+        "hint": "Watter woorde verbind die bysin met 'die meisie'?",
+        "why": "'Wie se' is die betreklike voornaamwoord: dit verbind die bysin met die meisie en wys die hond is hare."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SENTENCE_PART_MIXED",
+        "c": "PART_OF_SPEECH_MIXED",
+        "d": "PART_OF_SPEECH_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-04-05-Q2",
+      "objective": "AFRHL-G7-T3-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Pa koop 'n nuwe motor.' Wat is die voorwerp?",
+        "options": {
+          "a": "'n nuwe motor",
+          "b": "Pa",
+          "c": "koop",
+          "d": "nuwe"
+        },
+        "hint": "Wat word gekoop?",
+        "why": "Pa (onderwerp) koop (gesegde) 'n nuwe motor (voorwerp)."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SENTENCE_PART_MIXED",
+        "c": "SENTENCE_PART_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-04-05-Q3",
+      "objective": "AFRHL-G7-T3-04-05",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek hou van ___ appel wat Ma gisteraand gekoop het.",
+        "options": {
+          "a": "die",
+          "b": "'n"
+        },
+        "hint": "Gaan dit oor 'n bepaalde appel, of enige appel?",
+        "why": "Die appel wat Ma gekoop het, is 'n bepaalde appel: ons gebruik die bepaalde lidwoord 'die'."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T3-04-05-Q4",
+      "objective": "AFRHL-G7-T3-04-05",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek het my huiswerk klaargemaak___ nou kan ek gaan speel.",
+        "options": {
+          "a": ";",
+          "b": "?",
+          "c": "!"
+        },
+        "hint": "Die leesteken verbind twee volsinne wat nou aan mekaar verwant is.",
+        "why": "'n Kommapunt (;) verbind twee volsinne wat nou aan mekaar verwant is."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T4-02-01-Q1",
+      "objective": "AFRHL-G7-T4-02-01",
+      "format": "choose_one",
+      "passage": "t4-kaart",
+      "af": {
+        "prompt": "Watter roete moet 'n besoeker in 'n rolstoel neem?",
+        "options": {
+          "a": "die Groen Roete",
+          "b": "die Rooi Roete",
+          "c": "die Blou Roete",
+          "d": "enige roete"
+        },
+        "hint": "Lees oor die Groen Roete.",
+        "why": "Die Groen Roete is die enigste roete wat geskik is vir rolstoele."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-02-01-Q2",
+      "objective": "AFRHL-G7-T4-02-01",
+      "format": "choose_one",
+      "passage": "t4-kaart",
+      "af": {
+        "prompt": "Jy wil in Julie by die waterval gaan piekniek hou. Wat is die probleem?",
+        "options": {
+          "a": "Die Blou Roete is dan gesluit",
+          "b": "Daar is geen toilette nie",
+          "c": "Die waterval is te ver",
+          "d": "Die restaurant is toe"
+        },
+        "hint": "Lees die 'Let wel' aan die einde.",
+        "why": "Die Blou Roete na die waterval is van Junie tot Augustus gesluit weens oorstromings."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-02-01-Q3",
+      "objective": "AFRHL-G7-T4-02-01",
+      "format": "match",
+      "passage": "t4-kaart",
+      "af": {
+        "prompt": "Pas elke simbool op die kaart by wat dit wys.",
+        "options": {
+          "a": "'n tent",
+          "b": "'n mes en vurk",
+          "c": "'n rooi kruis"
+        },
+        "targets": {
+          "1": "noodhulp",
+          "2": "die kampterrein",
+          "3": "die restaurant"
+        },
+        "hint": "Lees die afdeling 'Simbole op die kaart'.",
+        "why": "'n Tent wys die kampterrein, 'n mes en vurk die restaurant en 'n rooi kruis noodhulp."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-02-01-Q4",
+      "objective": "AFRHL-G7-T4-02-01",
+      "format": "choose_one",
+      "passage": "t4-kaart",
+      "af": {
+        "prompt": "In watter rigting loop die Rooi Roete vanaf die ingang?",
+        "options": {
+          "a": "noord",
+          "b": "suid",
+          "c": "oos",
+          "d": "wes"
+        },
+        "hint": "Lees oor die Rooi Roete.",
+        "why": "Die Rooi Roete loop reguit noord tot by die uitkykpunt."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T4-02-02-Q1",
+      "objective": "AFRHL-G7-T4-02-02",
+      "format": "choose_one",
+      "passage": "t4-notule",
+      "af": {
+        "prompt": "Wie het die notule geskryf?",
+        "options": {
+          "a": "Pieter, die sekretaris",
+          "b": "Zola, die voorsitter",
+          "c": "Mev. Smit",
+          "d": "Ayesha"
+        },
+        "hint": "Wie se werk is dit om die notule te hou?",
+        "why": "Die sekretaris, Pieter, skryf die notule."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-02-02-Q2",
+      "objective": "AFRHL-G7-T4-02-02",
+      "format": "choose_one",
+      "passage": "t4-notule",
+      "af": {
+        "prompt": "Wat beteken 'Verskonings: Ayesha (siek)'?",
+        "options": {
+          "a": "Ayesha kon nie kom nie en het laat weet waarom",
+          "b": "Ayesha het om verskoning gevra vir iets wat sy gedoen het",
+          "c": "Ayesha was laat",
+          "d": "Ayesha het die vergadering geopen"
+        },
+        "hint": "Was Ayesha by die vergadering?",
+        "why": "Ayesha was nie by die vergadering nie, en sy het laat weet sy is siek."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LITERAL_READING",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-02-02-Q3",
+      "objective": "AFRHL-G7-T4-02-02",
+      "format": "choose_one",
+      "passage": "t4-notule",
+      "af": {
+        "prompt": "Watter besluit is by die vergadering geneem?",
+        "options": {
+          "a": "Die klub sal op 20 Mei spinasie en uie plant",
+          "b": "Die klub sal op 26 Mei by die rivier skoonmaak",
+          "c": "Mev. Smit sal die saad koop",
+          "d": "Die vergadering sal elke dag gehou word"
+        },
+        "hint": "Soek die woord 'Besluit' onder Sake.",
+        "why": "Die klub het besluit om op 20 Mei spinasie en uie te plant."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-02-02-Q4",
+      "objective": "AFRHL-G7-T4-02-02",
+      "format": "choose_one",
+      "passage": "t4-notule",
+      "af": {
+        "prompt": "Waarom word 'n notule in die verlede tyd geskryf?",
+        "options": {
+          "a": "Dit is 'n verslag van wat reeds gebeur het",
+          "b": "Dit gaan oor die toekoms",
+          "c": "Die sekretaris hou van die verlede tyd",
+          "d": "Dit is 'n storie"
+        },
+        "hint": "Wanneer word die notule gelees?",
+        "why": "'n Notule is 'n verslag van wat by 'n vergadering gebeur het, so dit word in die verlede tyd geskryf."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-02-03-Q1",
+      "objective": "AFRHL-G7-T4-02-03",
+      "format": "choose_one",
+      "passage": "t4-strooibiljet",
+      "af": {
+        "prompt": "Wat is die doel van die strooibiljet?",
+        "options": {
+          "a": "om mense na die boekemark te nooi",
+          "b": "om 'n storie te vertel",
+          "c": "om boeke te resenseer",
+          "d": "om die skool se reëls te verduidelik"
+        },
+        "hint": "Waarom deel iemand dit uit?",
+        "why": "Die strooibiljet nooi mense na die boekemark en gee al die besonderhede."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T4-02-03-Q2",
+      "objective": "AFRHL-G7-T4-02-03",
+      "format": "choose_one",
+      "passage": "t4-strooibiljet",
+      "af": {
+        "prompt": "Wie is die teikengroep van die strooibiljet?",
+        "options": {
+          "a": "gesinne en lesers in die gemeenskap",
+          "b": "net onderwysers",
+          "c": "net kleuters",
+          "d": "boekwinkeleienaars"
+        },
+        "hint": "Vir wie is die boeke en die pannekoek?",
+        "why": "Die mark het boeke vir kinders en grootmense: dit is vir gesinne en almal in die gemeenskap wat lees."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-02-03-Q3",
+      "objective": "AFRHL-G7-T4-02-03",
+      "format": "choose_one",
+      "passage": "t4-strooibiljet",
+      "af": {
+        "prompt": "Waarheen gaan die geld wat by die mark ingesamel word?",
+        "options": {
+          "a": "na die nuwe skoolbiblioteek",
+          "b": "na mev. Botha",
+          "c": "na 'n boekwinkel",
+          "d": "na die sportgronde"
+        },
+        "hint": "Lees die sin oor die geld.",
+        "why": "Die strooibiljet sê alle geld gaan na die nuwe skoolbiblioteek."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-02-03-Q4",
+      "objective": "AFRHL-G7-T4-02-03",
+      "format": "true_false",
+      "passage": "t4-strooibiljet",
+      "af": {
+        "prompt": "Op die strooibiljet staan die belangrikste inligting (wat, waar en wanneer) kort en duidelik bo-aan.",
+        "hint": "Kyk na die eerste paar reëls.",
+        "why": "Waar: die opskrif, 'Waar' en 'Wanneer' staan bo-aan, sodat jy dit vinnig kan lees."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "AFRHL-G7-T4-02-04-Q1",
+      "objective": "AFRHL-G7-T4-02-04",
+      "format": "choose_one",
+      "passage": "t4-grafiek",
+      "af": {
+        "prompt": "Hoeveel leerders lees die meeste storieboeke?",
+        "options": {
+          "a": "8",
+          "b": "14",
+          "c": "5",
+          "d": "32"
+        },
+        "hint": "Lees die tweede staaf.",
+        "why": "Die grafiek wys 8 leerders lees die meeste storieboeke."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T4-02-04-Q2",
+      "objective": "AFRHL-G7-T4-02-04",
+      "format": "choose_one",
+      "passage": "t4-grafiek",
+      "af": {
+        "prompt": "Hoeveel meer leerders lees boodskappe en sosiale media as storieboeke?",
+        "options": {
+          "a": "6",
+          "b": "8",
+          "c": "14",
+          "d": "22"
+        },
+        "hint": "Trek 8 af van 14.",
+        "why": "14 - 8 = 6 leerders meer."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T4-02-04-Q3",
+      "objective": "AFRHL-G7-T4-02-04",
+      "format": "best_explanation",
+      "passage": "t4-grafiek",
+      "af": {
+        "prompt": "Wat bedoel die opskrif 'Ons lees elke dag, net nie altyd boeke nie!'?",
+        "options": {
+          "a": "Die meeste lees elke dag iets, maar baie lees nie boeke nie",
+          "b": "Niemand lees ooit nie",
+          "c": "Almal lees net storieboeke"
+        },
+        "hint": "Kyk watter staaf die hoogste is.",
+        "why": "Die meeste leerders lees elke dag iets, maar baie lees boodskappe en sosiale media in plaas van boeke."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-01-Q1",
+      "objective": "AFRHL-G7-T4-04-01",
+      "format": "match",
+      "af": {
+        "prompt": "Pas elke intensiewe vorm by sy betekenis.",
+        "options": {
+          "a": "pikdonker",
+          "b": "yskoud",
+          "c": "spierwit"
+        },
+        "targets": {
+          "1": "baie wit",
+          "2": "baie donker",
+          "3": "baie koud"
+        },
+        "hint": "'n Intensiewe vorm maak 'n byvoeglike naamwoord sterker.",
+        "why": "pikdonker = baie donker, yskoud = baie koud, spierwit = baie wit."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-01-Q2",
+      "objective": "AFRHL-G7-T4-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Koop vir my 'n liter melk.' Watter woord is 'n maatnaam?",
+        "options": {
+          "a": "liter",
+          "b": "melk",
+          "c": "koop",
+          "d": "my"
+        },
+        "hint": "'n Maatnaam sê hoeveel van iets.",
+        "why": "Liter is 'n maatnaam: dit meet hoeveel melk. Melk is 'n stofnaam."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOUN_KIND_MIXED",
+        "c": "PART_OF_SPEECH_MIXED",
+        "d": "PART_OF_SPEECH_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-01-Q3",
+      "objective": "AFRHL-G7-T4-04-01",
+      "format": "match",
+      "af": {
+        "prompt": "Pas elke sin by sy sinsoort.",
+        "options": {
+          "a": "Die son skyn.",
+          "b": "Skyn die son?",
+          "c": "Gaan speel buite.",
+          "d": "Wat 'n pragtige dag!"
+        },
+        "targets": {
+          "1": "bevelsin",
+          "2": "uitroepsin",
+          "3": "stelsin",
+          "4": "vraagsin"
+        },
+        "hint": "Kyk na die leesteken en wat die sin doen.",
+        "why": "'n Stelsin sê iets, 'n vraagsin vra iets, 'n bevelsin gee 'n opdrag en 'n uitroepsin wys sterk gevoel."
+      },
+      "answer": {
+        "a": "3",
+        "b": "4",
+        "c": "1",
+        "d": "2"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-01-Q4",
+      "objective": "AFRHL-G7-T4-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'die groot, rooi brandweerwa' Wat is die kern van hierdie naamwoordgroep?",
+        "options": {
+          "a": "brandweerwa",
+          "b": "groot",
+          "c": "rooi",
+          "d": "die"
+        },
+        "hint": "Die kern is die belangrikste woord; die ander woorde sê iets daaroor.",
+        "why": "Brandweerwa is die kern. 'die', 'groot' en 'rooi' is bepalers wat iets oor die brandweerwa sê."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PART_OF_SPEECH_MIXED",
+        "c": "PART_OF_SPEECH_MIXED",
+        "d": "PART_OF_SPEECH_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-02-Q1",
+      "objective": "AFRHL-G7-T4-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die nuus word deur die omroeper gelees.' Watter sin is in die bedrywende vorm?",
+        "options": {
+          "a": "Die omroeper lees die nuus.",
+          "b": "Die omroeper het die nuus gelees.",
+          "c": "Die nuus lees die omroeper.",
+          "d": "Die omroeper word die nuus gelees."
+        },
+        "hint": "Die doener kom eerste. Hou dieselfde tyd.",
+        "why": "Die omroeper lees die nuus: die doener kom eerste, in die teenwoordige tyd."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "c": "ACTIVE_PASSIVE_MIXED",
+        "d": "ACTIVE_PASSIVE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-02-Q2",
+      "objective": "AFRHL-G7-T4-04-02",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ek het die deur oopgemaak ___ en daar staan my ouma!",
+        "options": {
+          "a": "–",
+          "b": ";",
+          "c": "?"
+        },
+        "hint": "Watter leesteken skep 'n kort, dramatiese pouse voor 'n verrassing?",
+        "why": "Die aandagstreep (–) laat jou kort wag voor die verrassing."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G7-T4-04-02-Q3",
+      "objective": "AFRHL-G7-T4-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord is 'n afleiding van 'skryf'?",
+        "options": {
+          "a": "skrywer",
+          "b": "skryfboek",
+          "c": "skryftafel",
+          "d": "skryf"
+        },
+        "hint": "'n Afleiding het 'n voor- of agtervoegsel.",
+        "why": "Skrywer is 'skryf' plus die agtervoegsel -er. Skryfboek en skryftafel is samestellings."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "COMPOUND_DERIVATIVE_MIXED",
+        "c": "COMPOUND_DERIVATIVE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-02-Q4",
+      "objective": "AFRHL-G7-T4-04-02",
+      "format": "word_bank",
+      "af": {
+        "prompt": "___ boek hier in my hand is myne.",
+        "options": {
+          "a": "Hierdie",
+          "b": "Daardie",
+          "c": "Wie"
+        },
+        "hint": "Die boek is naby, in jou hand.",
+        "why": "Hierdie wys na iets naby. Daardie wys na iets ver."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PRONOUN_MIXED",
+        "c": "PRONOUN_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-03-Q1",
+      "objective": "AFRHL-G7-T4-04-03",
+      "format": "match",
+      "af": {
+        "prompt": "Pas elke sin by die betekenis van 'leeu' in die sin.",
+        "options": {
+          "a": "Ons het 'n leeu in die wildtuin gesien.",
+          "b": "My oupa het soos 'n leeu vir sy gesin geveg."
+        },
+        "targets": {
+          "1": "konnotasie (figuurlike betekenis)",
+          "2": "denotasie (letterlike betekenis)"
+        },
+        "hint": "Is dit die dier, of iets wat ons aan die dier koppel?",
+        "why": "Die leeu in die wildtuin is die dier (denotasie). 'n Leeu in die geveg is iemand dapper (konnotasie)."
+      },
+      "answer": {
+        "a": "2",
+        "b": "1"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-03-Q2",
+      "objective": "AFRHL-G7-T4-04-03",
+      "format": "best_explanation",
+      "af": {
+        "prompt": "'Die polisie het die dief met die rooi hoed gevang.' Waarom is die sin dubbelsinnig?",
+        "options": {
+          "a": "Dit is nie duidelik wie die rooi hoed gehad het nie",
+          "b": "Die sin het geen onderwerp nie",
+          "c": "Die sin is in die lydende vorm"
+        },
+        "hint": "Wie het die rooi hoed gedra?",
+        "why": "Die sin kan beteken die dief het 'n rooi hoed gedra, of die polisie het hom met 'n rooi hoed gevang."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SENTENCE_PART_MIXED",
+        "c": "ACTIVE_PASSIVE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-03-Q3",
+      "objective": "AFRHL-G7-T4-04-03",
+      "format": "true_false",
+      "af": {
+        "prompt": "In 'Ék het die venster gebreek, nie my broer nie.' wys die klemteken op 'Ék' dat die woord beklemtoon word.",
+        "hint": "Waarom staan daar 'n teken op die E?",
+        "why": "Waar: die klemteken (´) wys watter woord met nadruk gelees moet word."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "AFRHL-G7-T4-04-03-Q4",
+      "objective": "AFRHL-G7-T4-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Ons speel binne as dit reën.' Watter soort bysin is 'as dit reën'?",
+        "options": {
+          "a": "'n bywoordelike bysin",
+          "b": "'n byvoeglike bysin",
+          "c": "'n hoofsin",
+          "d": "'n vraagsin"
+        },
+        "hint": "Die bysin sê wanneer of onder watter omstandighede.",
+        "why": "'as dit reën' sê wanneer ons binne speel: dit is 'n bywoordelike bysin."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SENTENCE_TYPE_MIXED",
+        "c": "SENTENCE_TYPE_MIXED",
+        "d": "SENTENCE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-04-Q1",
+      "objective": "AFRHL-G7-T4-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Iemand het gebel.' Watter sin is die ontkennende vorm?",
+        "options": {
+          "a": "Niemand het gebel nie.",
+          "b": "Niemand het gebel.",
+          "c": "Iemand het nie gebel.",
+          "d": "Nie iemand het gebel nie."
+        },
+        "hint": "Die teenoorgestelde van 'iemand' is ...",
+        "why": "Niemand het gebel nie: 'iemand' word 'niemand', en die sin eindig met 'nie'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NEGATION_ONE_NIE",
+        "c": "NEGATION_ONE_NIE",
+        "d": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-04-Q2",
+      "objective": "AFRHL-G7-T4-04-04",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die ___ water het oor die rotse gestroom.",
+        "options": {
+          "a": "vloeiende",
+          "b": "gevloei",
+          "c": "vloei"
+        },
+        "hint": "Die water is besig om te vloei: watter deelwoord beskryf dit?",
+        "why": "Vloeiende is 'n teenwoordige deelwoord: dit beskryf water wat besig is om te vloei."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "c": "ADJ_FORM_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-04-Q3",
+      "objective": "AFRHL-G7-T4-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Jy het jou huiswerk gedoen.' Watter sin is die vraagvorm?",
+        "options": {
+          "a": "Het jy jou huiswerk gedoen?",
+          "b": "Jy het jou huiswerk gedoen?",
+          "c": "Jy jou huiswerk het gedoen?",
+          "d": "Gedoen jy jou huiswerk het?"
+        },
+        "hint": "In 'n vraag sonder vraagwoord kom die werkwoord eerste.",
+        "why": "Het jy jou huiswerk gedoen? Die werkwoord 'het' kom eerste, en die sin eindig met 'n vraagteken."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_ORDER",
+        "c": "WORD_ORDER",
+        "d": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-04-Q4",
+      "objective": "AFRHL-G7-T4-04-04",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die man met ___ ek gepraat het, is my oom.",
+        "options": {
+          "a": "wie",
+          "b": "wat",
+          "c": "watter"
+        },
+        "hint": "Ná 'n voorsetsel gebruik ons vir 'n persoon ...",
+        "why": "Ná 'n voorsetsel (met) gebruik ons 'wie' vir 'n persoon: die man met wie ek gepraat het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PRONOUN_MIXED",
+        "c": "PRONOUN_MIXED"
+      }
+    }
+  ],
+  "classroomOnly": [
+    {
+      "objective": "AFRHL-G7-T1-01-01",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "AFRHL-G7-T1-01-02",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "AFRHL-G7-T1-01-03",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "AFRHL-G7-T1-01-04",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "AFRHL-G7-T1-01-05",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "AFRHL-G7-T1-03-01",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Taalstrukture en -konvensies."
+    },
+    {
+      "objective": "AFRHL-G7-T1-03-02",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Taalstrukture en -konvensies."
+    },
+    {
+      "objective": "AFRHL-G7-T1-03-03",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Taalstrukture en -konvensies."
+    },
+    {
+      "objective": "AFRHL-G7-T1-03-04",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Taalstrukture en -konvensies."
+    },
+    {
+      "objective": "AFRHL-G7-T1-03-05",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Taalstrukture en -konvensies."
+    },
+    {
+      "objective": "AFRHL-G7-T2-01-01",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "AFRHL-G7-T2-01-02",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "AFRHL-G7-T2-01-03",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "AFRHL-G7-T2-01-04",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "AFRHL-G7-T2-03-01",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Taalstrukture en -konvensies."
+    },
+    {
+      "objective": "AFRHL-G7-T2-03-02",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Taalstrukture en -konvensies."
+    },
+    {
+      "objective": "AFRHL-G7-T2-03-03",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Taalstrukture en -konvensies."
+    },
+    {
+      "objective": "AFRHL-G7-T2-03-04",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Taalstrukture en -konvensies."
+    },
+    {
+      "objective": "AFRHL-G7-T3-01-01",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "AFRHL-G7-T3-01-02",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "AFRHL-G7-T3-01-03",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "AFRHL-G7-T3-01-04",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "AFRHL-G7-T3-01-05",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "AFRHL-G7-T3-03-01",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Taalstrukture en -konvensies."
+    },
+    {
+      "objective": "AFRHL-G7-T3-03-02",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Taalstrukture en -konvensies."
+    },
+    {
+      "objective": "AFRHL-G7-T3-03-03",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Taalstrukture en -konvensies."
+    },
+    {
+      "objective": "AFRHL-G7-T3-03-04",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Taalstrukture en -konvensies."
+    },
+    {
+      "objective": "AFRHL-G7-T3-03-05",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Taalstrukture en -konvensies."
+    },
+    {
+      "objective": "AFRHL-G7-T3-04-03",
+      "why": "Language work for the research project: the ATP says only 'as required by the project's topic', so it is chosen and practised in class."
+    },
+    {
+      "objective": "AFRHL-G7-T4-01-01",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "AFRHL-G7-T4-01-02",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "AFRHL-G7-T4-01-03",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "AFRHL-G7-T4-01-04",
+      "why": "Listening and speaking are practised aloud in class: the app has no listening (audio) yet (decision 25.1)."
+    },
+    {
+      "objective": "AFRHL-G7-T4-03-01",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Taalstrukture en -konvensies."
+    },
+    {
+      "objective": "AFRHL-G7-T4-03-02",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Taalstrukture en -konvensies."
+    },
+    {
+      "objective": "AFRHL-G7-T4-03-03",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Taalstrukture en -konvensies."
+    },
+    {
+      "objective": "AFRHL-G7-T4-03-04",
+      "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Taalstrukture en -konvensies."
+    }
+  ]
+}

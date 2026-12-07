@@ -1,6 +1,6 @@
 # Stage 25 onwards: questions for every subject and grade
 
-**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24; 29b: section 25; 29c: section 26; 29d: section 27; Stage 29 is complete); the Afrikaans languages are Stage 30 (30a: section 28; 30b: section 29), continued as Stage 33 (33a: section 30).**
+**Status: approved plan (5 December 2026). 25a and 25b are built (sections 9 and 10); Stage 26 is being built in parts, one grade at a time (26a: section 11; 26b: section 12; 26c: section 13; 26d: section 14; 26e: section 15). Stage 27 was used for the official Afrikaans names (KABV); Stage 28 is English (28a: section 16; 28b: section 17). Social Sciences questions, first planned as Stage 27, are Stage 29 (29a: section 24; 29b: section 25; 29c: section 26; 29d: section 27; Stage 29 is complete); the Afrikaans languages are Stage 30 (30a: section 28; 30b: section 29), continued as Stage 33 (33a: section 30; 33b: section 31).**
 
 ## 1. What the founder decided (5 December 2026)
 
@@ -1198,4 +1198,62 @@ not the questions.
    not name a site or a people. The play, fable, legend and comic strip are new stories written
    for the app.
 8. **The comic strip** is described in words, picture by picture, until the app has artwork
+   (Stage 36).
+
+## 31. 33b as built: Afrikaans Huistaal Grade 7, Terms 1-4
+
+Built the same way as 33a (section 30). The Grade 7 ATP lists each term's language work as
+"Vaslegging van taalstrukture en -konvensies wat in vorige weke behandel is", so the language
+questions revise earlier grades' terms and add the Grade 7 ones: bysin (byvoeglike en
+bywoordelike bysin), infinitief, polisemie, leenwoord, geslag, aanwysende en betreklike
+voornaamwoorde, maatnaam, intensiewe vorm, kern en bepaler, denotasie en konnotasie,
+dubbelsinnigheid, woordspeling, omgangstaal, jargon, partydigheid, stereotipe, aandagstreep
+and klemteken.
+
+**What was written.** 143 questions on 35 objectives, and 20 passages written in Afrikaans for
+the app: two short stories (a girl who misses a bus to help a stranger; a boy who gives away
+his bicycle savings), a poem with a refrain (a mother's voice), a cartoon described in words (a
+playground taken over by adults), a novel extract (a farm in a drought), an information text
+for summarising (the penguins at Boulders), a learner leader's speech on recycling, a poster
+for an athletics club, instructions for a simple water filter, a poem with a refrain (walking
+to school), a second novel extract (a cellar and a code), how to fill in an application form,
+a radio drama (a lighthouse in a storm), research notes on radio drama as a mind map, a "why"
+folktale (why the tortoise carries a shell), tweets from a municipality about a water outage,
+a nature reserve map described in words, the minutes of an eco-club meeting, a flyer for a book
+sale and a bar graph described in words.
+
+| Strand                       | Objectives | Questions | Classroom only |
+| ---------------------------- | ---------- | --------- | -------------- |
+| Luister en praat             | 18         | 0         | 18             |
+| Lees en kyk                  | 19         | 72        | 0              |
+| Skryf en aanbied             | 18         | 0         | 18             |
+| Taalstrukture en -konvensies | 17         | 71        | 1              |
+
+Classroom only: listening and speaking, writing whole texts, and T3-04-03, whose language work
+the ATP gives only as "Soos vereis deur die onderwerp van die projek". Unlike Grade 6, the
+project line T3-02-03 and the revision line T4-02-04 also name text types the app can practise
+(a folktale or drama and the project's research notes; cartoons and graphs), so they have
+questions. All questions are tapped.
+
+**For a teacher (Afrikaans first language) or the founder to check:**
+
+1. **Written by Claude in Afrikaans**, as before: a teacher of Afrikaans Huistaal should read it
+   all before approval.
+2. **Grammar choices to confirm:** "wie" after a preposition for a person ("die man met wie ek
+   gepraat het"); "wie se" as a betreklike voornaamwoord; "dus" followed by the verb ("dus het
+   ek ..."); "kamera's" with an afkappingsteken; "see-eend" with a koppelteken; "vigs" as an
+   akroniem; and days and months with a small letter (maandag, desember).
+3. **Homofone.** lei / ly and vee / fee rely on standard pronunciation (y = ei; v = f).
+4. **Polisemie or homoniem.** "Voet" (a person's foot, the foot of a mountain) is used as
+   polisemie, because the meanings are related. Teachers sometimes draw this line differently
+   (see 30b).
+5. **Konnotasie and denotasie** are explained to the child as "figuurlike" and "letterlike"
+   betekenis, the way the ATP itself puts it.
+6. **Real places:** Boulders (Simon's Town) and Kaap Agulhas appear. The penguin facts (two
+   breeding pairs in 1982, a fall of more than 90 percent over about a hundred years, overfishing
+   of sardines and anchovies as the main reason) are commonly published figures. They should be
+   checked against a current source (for example SANParks) before approval.
+7. **Made-up names:** the athletics club, the shoe brand in one question, the municipality
+   (@StadMunisipaliteit) and the school are invented.
+8. **Visual texts** (cartoon, map, graph) are described in words until the app has artwork
    (Stage 36).
