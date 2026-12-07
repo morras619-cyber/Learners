@@ -120,11 +120,7 @@
         "hint": "Drie is reg.",
         "why": "Water kom van riviere, reën en damme."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G2-T1-01-02-Q2",
@@ -272,11 +268,7 @@
         "hint": "Drie hou ons veilig.",
         "why": "'n Hoed, skaduwee en sonroom beskerm ons teen die son."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G2-T1-01-04-Q2",
@@ -354,11 +346,7 @@
         "hint": "Drie is goeie dinge.",
         "why": "'n Goeie maat is vriendelik en eerlik, en deel."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G2-T1-02-01-Q2",
@@ -446,10 +434,7 @@
         "hint": "Twee is waar vir almal.",
         "why": "Almal het kos nodig en het gevoelens. Hare en tale verskil."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G2-T1-03-01-Q3",
@@ -639,10 +624,7 @@
         "hint": "Twee is omgee.",
         "why": "Ons gee om deur ander in te sluit en hulp aan te bied."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G2-T1-04-01-Q1",
@@ -742,10 +724,7 @@
         "hint": "Twee maak water skoner.",
         "why": "Kook maak kieme dood en 'n skoon lap vang vuilgoed."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G2-T1-04-02-Q2",
@@ -773,12 +752,7 @@
         "hint": "Wat doen ons laaste?",
         "why": "Gooi in, kook, laat afkoel en bewaar dit in 'n toe houer."
       },
-      "answer": [
-        "a",
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "b", "c", "d"]
     },
     {
       "id": "LS-G2-T1-04-02-Q3",
@@ -822,10 +796,7 @@
         "hint": "Twee is gesond.",
         "why": "Buite speel en vroeg bed toe gaan is goeie gewoontes."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G2-T1-04-04-Q2",
@@ -897,12 +868,7 @@
         "hint": "Ná somer val die blare.",
         "why": "Somer, herfs, winter, lente, en dan weer somer."
       },
-      "answer": [
-        "a",
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "b", "c", "d"]
     },
     {
       "id": "LS-G2-T2-01-01-Q2",
@@ -1109,11 +1075,7 @@
         "hint": "Wat doen ons eerste?",
         "why": "Eers saai ons, dan groei plante, dan oes ons."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G2-T2-01-03-Q3",
@@ -1229,11 +1191,7 @@
         "hint": "Een is wild.",
         "why": "Koeie, skape en varke is plaasdiere. 'n Leeu is wild."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ],
+      "answer": ["a", "b", "c"],
       "pictures": {
         "a": "cow",
         "b": "sheep",
@@ -1323,11 +1281,7 @@
         "hint": "Een woon op 'n plaas.",
         "why": "Kameelperde, renosters en sebras is wild. 'n Koei is 'n plaasdier."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ],
+      "answer": ["a", "b", "c"],
       "pictures": {
         "a": "giraffe",
         "b": "rhino",
@@ -1405,11 +1359,7 @@
         "hint": "Riviere en damme is varswater.",
         "why": "Krokodille, paddas en baie visse leef in varswater. Haaie leef in die see."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ],
+      "answer": ["a", "b", "c"],
       "pictures": {
         "a": "crocodile",
         "b": "frog",
@@ -1487,11 +1437,7 @@
         "hint": "Die see is soutwater.",
         "why": "Haaie, krappe en walvisse leef in die see."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ],
+      "answer": ["a", "b", "c"],
       "pictures": {
         "a": "shark",
         "b": "crab",
@@ -1569,11 +1515,7 @@
         "hint": "Neste en korwe.",
         "why": "Voëls bou neste, bye maak korwe en miere grawe neste."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ],
+      "answer": ["a", "b", "c"],
       "pictures": {
         "a": "bird",
         "b": "bee",
@@ -1663,11 +1605,7 @@
         "hint": "Hulle gebruik gate, bome en rotse.",
         "why": "Slange, eekhorings en bobbejane vind huise in gate, bome en rotse."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ],
+      "answer": ["a", "b", "c"],
       "pictures": {
         "a": "snake",
         "b": "squirrel",
@@ -1835,11 +1773,7 @@
         "hint": "Drie is regte grondkleure.",
         "why": "Grond kan rooi, bruin of swart wees."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G2-T3-01-01-Q2",
@@ -2027,11 +1961,7 @@
         "hint": "Een word van melk gemaak.",
         "why": "Wortels, tamaties en aartappels groei in grond. Kaas word van melk gemaak."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ],
+      "answer": ["a", "b", "c"],
       "pictures": {
         "a": "carrot",
         "b": "tomato",
@@ -2093,11 +2023,7 @@
         "hint": "Een beweeg nie.",
         "why": "'n Bus, 'n trein en 'n boot is vervoer. 'n Huis nie."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ],
+      "answer": ["a", "b", "c"],
       "pictures": {
         "a": "bus",
         "b": "train",
@@ -2147,11 +2073,7 @@
         "hint": "Watter gebruik paaie?",
         "why": "Motors, busse en vragmotors gebruik paaie. 'n Vliegtuig vlieg."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ],
+      "answer": ["a", "b", "c"],
       "pictures": {
         "a": "car",
         "b": "bus",
@@ -2311,10 +2233,7 @@
         "hint": "Watter een vlieg?",
         "why": "Vliegtuie en helikopters vlieg."
       },
-      "answer": [
-        "a",
-        "b"
-      ],
+      "answer": ["a", "b"],
       "pictures": {
         "a": "plane",
         "b": "helicopter",
@@ -2390,10 +2309,7 @@
         "hint": "Watter een dryf?",
         "why": "Skepe en bote reis op water."
       },
-      "answer": [
-        "a",
-        "b"
-      ],
+      "answer": ["a", "b"],
       "pictures": {
         "a": "ship",
         "b": "boat",
@@ -2569,11 +2485,7 @@
         "hint": "Stop eers.",
         "why": "Stop, kyk regs, links en weer regs, en steek oor as dit veilig is."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G2-T3-03-01-Q2",
@@ -2789,11 +2701,7 @@
         "hint": "Een is 'n bakker se werk.",
         "why": "Verkeersbeamptes rig verkeer en hou paaie veilig."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G2-T3-03-04-Q2",
@@ -3121,10 +3029,7 @@
         "hint": "Hulle moet ons kan vind.",
         "why": "Ons sê vir hulle wat gebeur het en waar ons is."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G2-T3-04-04-Q3",
@@ -3196,11 +3101,7 @@
         "hint": "Een pas nie.",
         "why": "Die vlag wapper by skole, regeringsgeboue en sportwedstryde."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G2-T4-01-02-Q3",
@@ -3256,11 +3157,7 @@
         "hint": "Een gebruik net ons oë.",
         "why": "Ons praat as ons stories vertel, sing en gedigte opsê."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G2-T4-02-01-Q2",
@@ -3338,12 +3235,7 @@
         "hint": "Pos is laaste.",
         "why": "Skryf, sit dit in 'n koevert, skryf die adres en pos dit dan."
       },
-      "answer": [
-        "a",
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "b", "c", "d"]
     },
     {
       "id": "LS-G2-T4-02-02-Q2",
@@ -3543,11 +3435,7 @@
         "hint": "Ons kyk na een hiervan.",
         "why": "Ons luister na stories, die radio en liedjies. Ons kyk na prente."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G2-T4-02-05-Q1",
@@ -3647,12 +3535,7 @@
         "hint": "Slaap is laaste.",
         "why": "Bad, borsel tande, lees 'n storie en slaap dan."
       },
-      "answer": [
-        "a",
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "b", "c", "d"]
     },
     {
       "id": "LS-G2-T4-03-01-Q2",
@@ -3724,11 +3607,7 @@
         "hint": "Een werk bedags by die skool.",
         "why": "Sekuriteitswagte, dokters en vragmotorbestuurders werk dikwels snags."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G2-T4-03-02-Q2",
@@ -3800,11 +3679,7 @@
         "hint": "Een slaap snags.",
         "why": "Uile, luiperds en vlermuise is snags aktief."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ],
+      "answer": ["a", "b", "c"],
       "pictures": {
         "a": "owl",
         "b": "leopard",

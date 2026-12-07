@@ -200,10 +200,7 @@
         "hint": "Vrugte en groente is gesond.",
         "why": "'n Wortel en 'n piesang is gesond. Lekkers nie."
       },
-      "answer": [
-        "a",
-        "b"
-      ],
+      "answer": ["a", "b"],
       "pictures": {
         "a": "carrot",
         "b": "banana",
@@ -250,11 +247,7 @@
         "hint": "Wat doen ons laaste?",
         "why": "Gebruik die toilet, trek dit, en was dan hande."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G1-T1-03-03-Q2",
@@ -322,10 +315,7 @@
         "hint": "Twee is reg.",
         "why": "Ons was hande voor ons eet en ná die toilet."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G1-T1-03-04-Q2",
@@ -932,10 +922,7 @@
         "hint": "Twee help.",
         "why": "Om speelgoed weg te pak en die tafel te dek, help."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G1-T2-01-03-Q2",
@@ -1050,10 +1037,7 @@
         "hint": "Twee kan ons seermaak.",
         "why": "'n Warm stoof en 'n stukkende prop is gevare."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G1-T2-02-03-Q1",
@@ -1868,10 +1852,7 @@
         "hint": "Twee help.",
         "why": "Om rommel op te tel en 'n asblik te gebruik, hou plekke skoon."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G1-T3-02-01-Q1",
@@ -1928,10 +1909,7 @@
         "hint": "Twee kan in 'n huis woon.",
         "why": "'n Kat en 'n vis kan troeteldiere wees. 'n Tier is wild."
       },
-      "answer": [
-        "a",
-        "b"
-      ],
+      "answer": ["a", "b"],
       "pictures": {
         "a": "cat",
         "b": "fish",
@@ -1978,10 +1956,7 @@
         "hint": "Twee hou dit lewendig.",
         "why": "'n Troeteldier het kos en skoon water nodig."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G1-T3-02-02-Q2",
@@ -2295,10 +2270,7 @@
         "hint": "Twee is reg.",
         "why": "Goeie luisteraars is stil en kyk na die spreker."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G1-T3-03-04-Q1",
@@ -2439,10 +2411,7 @@
         "hint": "Twee is vriendelik.",
         "why": "Om 'n maat te help en asseblief te sê, is vriendelik."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G1-T3-03-06-Q1",
@@ -2604,10 +2573,7 @@
         "hint": "Twee kom van plante.",
         "why": "Plante gee vir ons kos en skaduwee."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G1-T3-04-01-Q2",
@@ -2914,10 +2880,7 @@
         "hint": "Twee help plante groei.",
         "why": "Plante het water en sonlig nodig om te groei."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G1-T3-04-05-Q2",
@@ -2985,11 +2948,7 @@
         "hint": "Wat kom eerste?",
         "why": "Ons plant die saad, 'n wortel groei en dan groei blare."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G1-T3-04-06-Q2",
@@ -3104,10 +3063,7 @@
         "hint": "Twee groei aan bome.",
         "why": "'n Piesang en 'n lemoen is vrugte."
       },
-      "answer": [
-        "a",
-        "b"
-      ],
+      "answer": ["a", "b"],
       "pictures": {
         "a": "banana",
         "b": "orange",
@@ -3309,10 +3265,7 @@
         "hint": "Twee is gesond.",
         "why": "Broccoli en melk help ons liggame groei. Lekkers is iets vir soms."
       },
-      "answer": [
-        "a",
-        "b"
-      ],
+      "answer": ["a", "b"],
       "pictures": {
         "a": "broccoli",
         "b": "milk",
@@ -3416,10 +3369,7 @@
         "hint": "Twee is plekke waar mense woon.",
         "why": "Woonstelle en huise is wonings."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G1-T4-01-01-Q2",
@@ -3560,10 +3510,7 @@
         "hint": "Twee is sterk.",
         "why": "Huise kan van bakstene of hout gemaak word."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G1-T4-01-03-Q2",
@@ -3636,10 +3583,7 @@
         "hint": "Twee het water nodig.",
         "why": "Ons gebruik water om te drink en te was."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G1-T4-03-01-Q2",
@@ -3754,10 +3698,7 @@
         "hint": "Twee mors water.",
         "why": "Oop krane en speel met 'n tuinslang mors water."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G1-T4-03-03-Q1",
@@ -4001,11 +3942,7 @@
         "hint": "Wanneer word ons wakker?",
         "why": "Oggend, dan middag, dan nag."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G1-T4-04-01-Q3",
@@ -4047,10 +3984,7 @@
         "hint": "Kyk op na 'n donker lug.",
         "why": "In die nag kan ons die maan en sterre sien."
       },
-      "answer": [
-        "a",
-        "b"
-      ],
+      "answer": ["a", "b"],
       "pictures": {
         "a": "moon",
         "b": "star",

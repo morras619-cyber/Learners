@@ -58,12 +58,7 @@
         "hint": "Wat het eerste gebeur?",
         "why": "Gebore, leer loop, begin skool en dan Graad 3."
       },
-      "answer": [
-        "a",
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "b", "c", "d"]
     },
     {
       "id": "LS-G3-T1-01-01-Q3",
@@ -215,10 +210,7 @@
         "hint": "Twee maak niemand seer nie.",
         "why": "Praat en diep asemhaal help. Slaan en breek maak seer."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G3-T1-02-03-Q2",
@@ -318,11 +310,7 @@
         "hint": "Een is nie vriendelik nie.",
         "why": "'n Goeie verskoning: sê jammer, kyk na die persoon, probeer dit regmaak."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G3-T1-02-04-Q3",
@@ -651,11 +639,7 @@
         "hint": "Een is 'n vrug.",
         "why": "Eiers, vis en hoender is proteïene. 'n Piesang is 'n vrug."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ],
+      "answer": ["a", "b", "c"],
       "pictures": {
         "a": "egg",
         "b": "fish",
@@ -827,11 +811,7 @@
         "hint": "Die middelste deel dra die bene.",
         "why": "'n Insek het drie liggaamsdele: kop, borsstuk, agterlyf."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G3-T2-02-01-Q3",
@@ -875,11 +855,7 @@
         "hint": "Een het agt bene.",
         "why": "Miere, bye en muskiete is insekte. 'n Spinnekop nie."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ],
+      "answer": ["a", "b", "c"],
       "pictures": {
         "a": "ant",
         "b": "bee",
@@ -1091,10 +1067,7 @@
         "hint": "Kieme en byte.",
         "why": "Vlieë dra kieme en muskiete byt. Lieweheersbesies en skoenlappers doen ons nie skade nie."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G3-T2-03-01-Q1",
@@ -1206,12 +1179,7 @@
         "hint": "Dit begin klein.",
         "why": "Eier, ruspe, papie, skoenlapper."
       },
-      "answer": [
-        "a",
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "b", "c", "d"]
     },
     {
       "id": "LS-G3-T2-03-02-Q2",
@@ -1239,12 +1207,7 @@
         "hint": "Paddavisse leef in water.",
         "why": "Eier, paddavis, paddatjie, padda."
       },
-      "answer": [
-        "a",
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "b", "c", "d"]
     },
     {
       "id": "LS-G3-T2-03-02-Q3",
@@ -1270,11 +1233,7 @@
         "hint": "Dit broei eers uit.",
         "why": "Eier, kuiken, hoender."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G3-T2-04-01-Q1",
@@ -1424,11 +1383,7 @@
         "hint": "Een is vuil.",
         "why": "Blikkies, flesse en bokse kan weer gebruik word. 'n Gebruikte snesie gaan in die asblik."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G3-T2-04-03-Q1",
@@ -1456,11 +1411,7 @@
         "hint": "Een vrot.",
         "why": "Papier, glas en blikkies kan herwin word. Kosoorskiet gaan na kompos."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G3-T2-04-03-Q2",
@@ -1576,10 +1527,7 @@
         "hint": "Twee spaar.",
         "why": "Kort storte en aan albei kante druk, gebruik minder."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G3-T2-04-05-Q1",
@@ -1607,10 +1555,7 @@
         "hint": "Twee is vuil.",
         "why": "Vuil goed soos gebruikte doeke en snesies kan nie herwin word nie."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G3-T2-04-05-Q2",
@@ -1766,11 +1711,7 @@
         "hint": "Goed wat vrot.",
         "why": "Skille, blare en eierdoppe vrot tot kompos. Plastiek vrot nie."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G3-T2-04-07-Q2",
@@ -1920,11 +1861,7 @@
         "hint": "Een is veilig.",
         "why": "Treinspore, vullishope en bouterreine is gevaarlike speelplekke."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G3-T3-01-01-Q2",
@@ -1996,10 +1933,7 @@
         "hint": "Twee is veilig.",
         "why": "Staan agter die geel lyn en wag dat die deure oopgaan."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G3-T3-01-02-Q2",
@@ -2087,11 +2021,7 @@
         "hint": "Een is veilig.",
         "why": "Afgevalle kraglyne, stukkende drade en vlieërs naby kraglyne is gevaarlik."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G3-T3-01-03-Q3",
@@ -2147,11 +2077,7 @@
         "hint": "Een is veilig om te drink.",
         "why": "Bleikmiddel, rottegif en paraffien kan ons vergiftig. Moet dit nooit drink nie."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G3-T3-01-04-Q2",
@@ -2590,11 +2516,7 @@
         "hint": "Een maak dit erger.",
         "why": "Rommel optel, herwin en bome plant help. Plastiek brand besoedel."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G3-T3-03-02-Q1",
@@ -2790,11 +2712,7 @@
         "hint": "Dit is baie ver.",
         "why": "Van die ruimte af wys die aarde land, see en wolke."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G3-T3-04-01-Q2",
@@ -2966,11 +2884,7 @@
         "hint": "Een is 'n straat.",
         "why": "Mars, Jupiter en Saturnus is planete."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G3-T3-04-03-Q3",
@@ -3130,11 +3044,7 @@
         "hint": "Een is in die kombuis.",
         "why": "Satelliete help met die weer, TV en kaarte."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G3-T3-04-05-Q3",
@@ -3178,12 +3088,7 @@
         "hint": "Eers word dit op die land gesny.",
         "why": "Sny, druk die sap uit, kook die sap en droog dan die suikerkristalle."
       },
-      "answer": [
-        "a",
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "b", "c", "d"]
     },
     {
       "id": "LS-G3-T4-01-01-Q2",
@@ -3211,11 +3116,7 @@
         "hint": "Een word van sand gemaak.",
         "why": "Plante gee ons kos, hout en katoen. Glas word van sand gemaak."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G3-T4-01-01-Q3",
@@ -3271,12 +3172,7 @@
         "hint": "Kry eers die klei.",
         "why": "Grawe, meng met water, vorm en bak dan die stene."
       },
-      "answer": [
-        "a",
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "b", "c", "d"]
     },
     {
       "id": "LS-G3-T4-01-02-Q2",
@@ -3304,11 +3200,7 @@
         "hint": "Een kom van skape.",
         "why": "Klei, steenkool en goud kom uit die aarde. Wol kom van skape."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G3-T4-01-02-Q3",
@@ -3370,10 +3262,7 @@
         "hint": "Vloedwater is vinnig.",
         "why": "In 'n vloed gaan ons na hoë grond en bly uit die water."
       },
-      "answer": [
-        "a",
-        "b"
-      ]
+      "answer": ["a", "b"]
     },
     {
       "id": "LS-G3-T4-02-01-Q2",
@@ -3399,11 +3288,7 @@
         "hint": "Moenie hardloop nie.",
         "why": "Stop, val op die grond en rol om die vlamme te doof."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G3-T4-02-01-Q3",
@@ -3678,11 +3563,7 @@
         "hint": "Groot en sterk.",
         "why": "Donkies, perde en osse kan karre trek. Katte kan nie."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LS-G3-T4-03-02-Q3",
