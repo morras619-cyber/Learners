@@ -699,7 +699,12 @@ that is already in the database.
     36d, a note asking parents of Grade 1 FAL children to read along until recordings exist,
     browser test, screenshots (`docs/screenshots/stage36-*.png`), FAL first in the clip list -
     **done**.
-37. Life Skills Grades 4-6; Grade 7 Life Orientation, EMS and Creative Arts theory
+37. Character artwork ([plan](docs/specs/stage-37-character-artwork.md)): our own code drawings of
+    the 12 animals in four moods (idle, happy, thinking, cheering), on every child screen and the
+    parent's animal choice; cheering for a finished mission, a level up and a new outfit; real
+    artwork files can replace any drawing later (`public/characters/`, listed in
+    `src/lib/character-art.json`); screenshots (`docs/screenshots/stage37-*.png`) - **done**.
+38. Life Skills Grades 4-6; Grade 7 Life Orientation, EMS and Creative Arts theory
     ([plan](docs/specs/stage-38-life-skills-lo-ems-creative-arts.md)).
     38a-c, Life Skills Grades 4-6, 324 questions on 108 objectives - **done**.
     38d, Grade 7 Life Orientation (29 questions) and EMS (97 questions, plus five money sums

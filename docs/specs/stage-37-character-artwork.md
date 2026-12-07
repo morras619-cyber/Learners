@@ -1,6 +1,6 @@
 # Stage 37: Character artwork and companion reactions
 
-Status: **plan, waiting for the founder's approval**. Nothing is built yet.
+Status: **built**, waiting for founder approval (plan approved 7 December 2026, with proposals for flags 2 and 3).
 
 ## 1. Founder decisions (7 December 2026)
 
@@ -74,3 +74,33 @@ differently, and the emoji cannot change its face.
 
 Reply "Yes" to build Stage 37 as planned (with my proposals for flags 2 and 3), or tell me what
 to change.
+
+## 8. As built
+
+- **Our own drawings.** The 12 animals are drawn in code (`src/components/kids/animals/`):
+  a shared kit (round body, eyes, cheeks, mouth or beak, arms, feet) and one short "look" per
+  animal (colours, ears, mane, spots, stripes, shell, wings, fin). Each drawing is under 6,000
+  characters, fetches nothing, and is hidden from screen readers (the screen names the animal in
+  words). All 12 in all 4 moods: `docs/screenshots/stage37-all-animals.png`.
+- **Four moods with four faces:** idle (smile), happy (closed happy eyes, open mouth), thinking
+  (eyes look up, small "o" mouth, never a sad face), cheering (happy face, arms up).
+- **Where cheering shows:** the end of a mission, a level up during practice, and straight after
+  a new hat or background is chosen in dress-up. The cheer jumps twice and stops; phones set to
+  "reduce motion" show it standing still.
+- **Where the drawings replaced the emoji:** the buddy everywhere, "Who is learning?", the PIN
+  screen, and the parent's animal choice when adding or editing a child. Parent account lists and
+  the activity lines still show the small emoji (grown-up screens; can change later).
+- **Swapping in real artwork later.** Put a file named `<animal>-<mood>.webp` (or `.png`) in
+  `public/characters/` **and** add its name to the list in `src/lib/character-art.json`. One
+  line in a data file, no code. A test fails with a clear message if the list and the folder
+  differ, if a file is over 30 KB, badly named, or has no see-through background. A missing
+  "cheering" picture uses the "happy" one. Any animal or mood without a file keeps the drawing.
+- **The teal mascot** stays on the logo and grown-up screens only (flag 2). **The crown hat**
+  stays (flag 3).
+- **No database change**, so no data inventory change. XP rules and unlocks are unchanged.
+- **Tests:** `src/components/kids/animals/animals.test.ts` (every animal in every mood, four
+  different faces, cheering arms, the art-file rules); `e2e/stage37.spec.ts` (drawings on the
+  add-child form, picker, PIN screen and home; the face changes after an answer; dress-up cheers;
+  accessibility checks). Screenshots: `docs/screenshots/stage37-*.png`.
+- **Sheet script:** `npx tsx scripts/design/character-sheet.tsx` redraws the all-animals
+  picture (set `PW_CHROMIUM_PATH` to the browser if Playwright's own is missing).

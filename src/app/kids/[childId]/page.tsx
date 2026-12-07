@@ -1,9 +1,9 @@
+import { AnimalArt } from "@/components/kids/animals/AnimalArt";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getDb } from "@/db/client";
-import { avatarFor } from "@/lib/avatars";
 import { getDeviceToken } from "@/lib/child-session";
 import { childForDevice } from "@/lib/family-device";
 import { pinLoginAction } from "../actions";
@@ -28,7 +28,7 @@ async function PinScreen({ params }: { params: Promise<{ childId: string }> }) {
         className="flex h-32 w-32 items-center justify-center rounded-full bg-[#e3f6f3] text-7xl shadow-[0_14px_30px_-14px_rgba(16,91,86,0.5)] ring-8 ring-white"
         aria-hidden
       >
-        {avatarFor(child.avatarKey).emoji}
+        <AnimalArt animal={child.avatarKey} px={108} />
       </span>
       <h1 className="text-brand-teal text-4xl font-black">{t.hi(child.nickname)}</h1>
       <p className="text-xl font-bold text-zinc-600">{t.typePin}</p>

@@ -121,6 +121,11 @@ scenery. Decisions:
 - **Still open:** who made the artwork and whether it may be used in a paid app (open question
   72); each character and face as a separate transparent file; a size budget per screen for
   mobile data.
+- **Stage 37 (founder, 7 December 2026):** the artwork was made with ChatGPT. Until the lawyer
+  questions are answered, the app uses our own code drawings of all 12 animals in four moods
+  (`docs/screenshots/stage37-all-animals.png`). Real files can replace them one by one later
+  (`public/characters/`, at most 30 KB each, see-through background). The teal mascot is for the
+  logo and grown-up screens only; the crown hat stays because it is earned with XP.
 
 ## The website is for testing; the goal is a phone app (founder, 6 December 2026)
 

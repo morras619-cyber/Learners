@@ -27,7 +27,8 @@ function ChosenTick() {
   );
 }
 
-async function DressUp() {
+async function DressUp({ searchParams }: { searchParams: Promise<{ changed?: string }> }) {
+  const { changed } = await searchParams;
   const { learner } = await requireChild();
   const m = messagesFor(learner.language);
   const t = m.kids;
@@ -50,6 +51,7 @@ async function DressUp() {
           avatarKey={learner.avatarKey}
           hat={learner.outfitHat}
           background={background}
+          mood={changed ? "cheering" : "idle"}
           size="lg"
         />
         <span className="flex items-center gap-1 rounded-full bg-[#fff1d6] px-4 py-1 text-xl font-extrabold text-[#8a4b00]">
@@ -136,11 +138,11 @@ async function DressUp() {
   );
 }
 
-export default function DressUpPage() {
+export default function DressUpPage({ searchParams }: PageProps<"/kids/dress-up">) {
   return (
     <KidsPage>
       <Suspense fallback={<p className="text-xl">Loading...</p>}>
-        <DressUp />
+        <DressUp searchParams={searchParams} />
       </Suspense>
     </KidsPage>
   );

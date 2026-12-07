@@ -100,6 +100,25 @@ body {
 .buddy-thinking {
   animation: buddy-tilt 1.2s ease-in-out 1;
 }
+/* Stage 37: arms up and a little wiggle-jump, for a finished mission, a level up or a new outfit */
+@keyframes buddy-cheer {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  25% {
+    transform: translateY(-18px) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(0) rotate(0);
+  }
+  75% {
+    transform: translateY(-18px) rotate(8deg);
+  }
+}
+.buddy-cheering {
+  animation: buddy-cheer 1s ease-in-out 2;
+}
 .star-pop {
   animation: star-pop 0.9s ease-out forwards;
 }
@@ -140,6 +159,7 @@ body {
   .buddy-idle,
   .buddy-happy,
   .buddy-thinking,
+  .buddy-cheering,
   .star-pop {
     animation: none;
   }

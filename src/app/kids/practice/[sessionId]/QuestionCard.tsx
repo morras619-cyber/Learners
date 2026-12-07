@@ -119,7 +119,13 @@ export function QuestionCard(props: Props) {
     if (f.tutor) setLesson({ heading: m.tutorUi.yourQuestion, prompt, steps: f.tutor });
   }
 
-  const mood: BuddyMood = !feedback ? "idle" : feedback.correct ? "happy" : "thinking";
+  const mood: BuddyMood = !feedback
+    ? "idle"
+    : feedback.levelUp
+      ? "cheering"
+      : feedback.correct
+        ? "happy"
+        : "thinking";
 
   function send(answer: string) {
     if (pending || feedback) return;

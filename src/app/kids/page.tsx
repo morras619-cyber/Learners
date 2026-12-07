@@ -1,9 +1,9 @@
+import { AnimalArt } from "@/components/kids/animals/AnimalArt";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getDb } from "@/db/client";
-import { avatarFor } from "@/lib/avatars";
 import { getChildToken, getDeviceToken } from "@/lib/child-session";
 import { childrenForDevice, findLearnerSession } from "@/lib/family-device";
 import { KidsPage } from "./KidsPage";
@@ -79,7 +79,7 @@ async function Picker() {
                 className={`flex h-20 w-20 items-center justify-center rounded-full text-5xl ${CIRCLES[i % CIRCLES.length]}`}
                 aria-hidden
               >
-                {avatarFor(c.avatarKey).emoji}
+                <AnimalArt animal={c.avatarKey} px={68} />
               </span>
               <span className="text-2xl font-extrabold text-[#1b2540]">{c.nickname}</span>
             </Link>

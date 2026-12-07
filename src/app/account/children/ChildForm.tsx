@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimalArt } from "@/components/kids/animals/AnimalArt";
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { Alert, Button, Field } from "@/components/ui";
@@ -197,9 +198,7 @@ function ChildFormFields({
                 className="sr-only"
                 aria-label={a.label}
               />
-              <span className="text-4xl" aria-hidden>
-                {a.emoji}
-              </span>
+              <AnimalArt animal={a.key} px={44} />
               <span className="text-xs">{a.label}</span>
             </label>
           ))}

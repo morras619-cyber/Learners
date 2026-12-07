@@ -157,7 +157,7 @@ async function Mission({ searchParams }: { searchParams: Promise<{ after?: strin
           lines={end?.reachedDailyCap ? [t.end.capped] : []}
           earnedLabel={t.end.earned}
           xpEarned={(end?.xp ?? 0) + (end?.bonus ?? 0)}
-          buddy={<Buddy {...buddy} mood="happy" size="md" />}
+          buddy={<Buddy {...buddy} mood="cheering" size="md" />}
         >
           {end && end.bonus > 0 && (
             <p className="flex items-center justify-center gap-1 text-lg font-extrabold text-[#8a4b00]">

@@ -1,18 +1,21 @@
 /**
  * The child's animal, wearing their dress-up choices. It bobs gently, jumps for joy on a
- * right answer and tilts its head thoughtfully after a mistake. Phones set to "reduce motion"
- * see it standing still.
+ * right answer, tilts its head thoughtfully after a mistake and cheers with its arms up for a
+ * finished mission, a level up or a new outfit (Stage 37). Its face changes with the mood.
+ * Phones set to "reduce motion" see it standing still.
  */
-import { avatarFor } from "@/lib/avatars";
+import { AnimalArt } from "@/components/kids/animals/AnimalArt";
+import type { Mood } from "@/components/kids/animals/kit";
 import { backgroundFor, hatFor } from "@/lib/outfits";
 
-export type BuddyMood = "idle" | "happy" | "thinking";
+export type BuddyMood = Mood;
 
+/** Circle size, drawing size and hat size, in CSS pixels. */
 const SIZES = {
-  xs: { box: "h-12 w-12", animal: "text-3xl", hat: "text-xl -top-3" },
-  sm: { box: "h-20 w-20", animal: "text-5xl", hat: "text-3xl -top-4" },
-  md: { box: "h-24 w-24", animal: "text-6xl", hat: "text-4xl -top-5" },
-  lg: { box: "h-36 w-36", animal: "text-8xl", hat: "text-6xl -top-8" },
+  xs: { box: "h-12 w-12", px: 40, hat: 20 },
+  sm: { box: "h-20 w-20", px: 68, hat: 30 },
+  md: { box: "h-24 w-24", px: 84, hat: 36 },
+  lg: { box: "h-36 w-36", px: 128, hat: 60 },
 };
 
 export function Buddy({
@@ -34,11 +37,20 @@ export function Buddy({
     <div
       className={`relative flex items-center justify-center rounded-full ${s.box} ${backgroundFor(background).className}`}
       aria-hidden
+      data-animal={avatarKey}
+      data-mood={mood}
     >
       {/* `key` restarts the animation each time the mood changes */}
-      <span key={mood} className={`relative leading-none buddy-${mood}`}>
-        <span className={s.animal}>{avatarFor(avatarKey).emoji}</span>
-        {h && <span className={`absolute left-1/2 -translate-x-1/2 ${s.hat}`}>{h.emoji}</span>}
+      <span key={mood} className={`relative block leading-none buddy-${mood}`}>
+        <AnimalArt animal={avatarKey} mood={mood} px={s.px} />
+        {h && (
+          <span
+            className="absolute left-1/2 -translate-x-1/2 leading-none"
+            style={{ top: Math.round(s.px * 0.3 - s.hat), fontSize: s.hat }}
+          >
+            {h.emoji}
+          </span>
+        )}
       </span>
     </div>
   );
