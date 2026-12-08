@@ -1,6 +1,6 @@
 # Stage 46: Written answers in practice tests
 
-Status: **approved by the founder (7 December 2026); built (section 11), awaiting approval.** The founder's answers are in
+Status: **approved by the founder (7 December 2026); built (section 11) and approved (8 December 2026).** The founder's answers are in
 section 10.
 
 Founder request (7 December 2026): in a practice test, children should also be able to write

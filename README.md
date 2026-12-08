@@ -738,6 +738,6 @@ that is already in the database.
     (Natural Sciences and Technology, History, Geography, English HL and FAL, Afrikaans HL and
     FAL) and review sheets. Typed answers are kept in the test history (lawyer: open question
     82). Browser test with separate parent and child phones, screenshots
-    (`docs/screenshots/stage46-*.png`) - **awaiting approval**.
+    (`docs/screenshots/stage46-*.png`) - **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
