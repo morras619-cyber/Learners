@@ -70,7 +70,15 @@ async function startTopic(page: Page, subject: string, topic: RegExp) {
 }
 
 /** Answer whatever is shown by tapping (right or wrong does not matter here). */
+/** A money sum seen for the first time opens with "Let's learn!" (a worked example): close it. */
+async function closeTutor(page: Page) {
+  const tutor = page.getByRole("dialog", { name: "Let's learn!" });
+  await tutor.waitFor({ timeout: 1_500 }).catch(() => {});
+  if (await tutor.isVisible()) await tutor.getByRole("button", { name: "Close" }).click();
+}
+
 async function answer(page: Page) {
+  await closeTutor(page);
   const tap = page.locator("[data-format]");
   const format = (await tap.count()) ? await tap.getAttribute("data-format") : null;
   const choices = page.getByTestId("choices").getByRole("button");
@@ -125,6 +133,7 @@ test("Grade 7: EMS money sums worked out by the code, and Music theory", async (
       await restart();
       continue;
     }
+    await closeTutor(page);
     const isSum = (await page.locator("[data-format]").count()) === 0;
     if (isSum && !sum) {
       await expect(page.getByText(/R\d/).first()).toBeVisible(); // amounts in rand
