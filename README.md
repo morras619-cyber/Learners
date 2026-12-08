@@ -747,6 +747,6 @@ that is already in the database.
     questions to ask at supper and a common mix-up to watch for; and free phone notifications
     (web push, no email or SMS) that the parent chooses, plus one friendly daily reminder on a
     child's phone when the parent switches it on. Browser test with separate parent and child
-    phones, screenshots (`docs/screenshots/stage47-*.png`) - **waiting for approval**.
+    phones, screenshots (`docs/screenshots/stage47-*.png`) - **done**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
