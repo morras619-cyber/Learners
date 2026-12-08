@@ -1,120 +1,145 @@
 # Stage 49b: understanding WHY a child gets fractions wrong, and teaching the idea
 
-Status: **detailed implementation plan, waiting for the founder's review. Nothing in this plan
-is built.** (Already built and passing: the 49b foundations, section 1.)
+Status: **detailed plan, version 2 (8 December 2026), waiting for the founder's final review.
+Nothing in this plan is built.** Version 1 was reviewed the same day: the direction and scope
+were approved, with the decisions and corrections now written in (section 0).
 
-Scope: **Grade 6 fractions only** (founder, 8 December 2026). No other grades or subjects. Other
-subjects keep today's help.
+Scope: **Grade 6 fractions only.** No other grades or subjects. Other subjects keep today's
+help.
 
-> **The founder's position:** Learners must become good at understanding why a child is
-> getting something wrong, not just recording that the answer was wrong. That is the
-> capability worth proving before we expand the product.
+> **The central test (founder):** if a Grade 6 child gets a fraction question wrong, can
+> Learners work out what they may not understand, teach that concept in a way the child can
+> actually follow, and later show independent evidence of improvement?
 
-**The standard for this example (founder):** the child gets clear, understandable teaching;
-Learners captures useful evidence about the child's reasoning; it tells supported progress
-apart from independent understanding; its diagnosis is cautious and explainable; it knows when
-there is not enough evidence; and it can show whether the child improves later. Teacher review
-comes before any real-world educational claim or a pilot with children.
+**The standard:** clear, understandable teaching; useful evidence about the child's reasoning;
+supported progress kept apart from independent understanding; a cautious, explainable
+diagnosis; honest "not enough evidence"; and evidence of improvement later. **Weak evidence
+must never produce a confident conclusion.**
 
 ---
+
+## 0. The founder's decisions on version 1 (8 December 2026)
+
+| #   | Point                              | Decision                                                                                                                                     |
+| --- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Teaching organised around 8 ideas  | **Approved**, but a mix-up can point to **more than one** idea (section 3.2); the 8 ideas stay drafts until a qualified teacher reviews them |
+| 2   | Reasoning Capture in practice only | **Approved.** Friendly, neutral, never feels like a test of the explanation; always skippable                                                |
+| 3   | Limits per session (2 / 2 / 1)     | **Approved.** After the limits, respond gently and come back to the idea in a later session                                                  |
+| 4   | Teacher review                     | **Required:** a qualified South African Grade 6 Mathematics teacher, not yet named. Nothing new reaches children before their approval       |
+| 5   | "Getting it" without a lesson      | **Approved.** A lesson is never a prerequisite for showing understanding                                                                     |
+
+Corrections asked for, and where they are now handled:
+
+- **A.** One right idea check never establishes a calculation slip: section 5.2 and case A in
+  3.3.
+- **B.** Speed alone never means guessing: sections 4.2 and 3.3 (case D).
+- **C.** Overlapping cases: one clear rule, never two explanations to a parent (3.4).
+- **D.** No pretending a question can tell two mix-ups apart when it can't (5.3).
+- **E.** Explanation B must be a genuinely different way of seeing the idea (6.2).
+- **New:** prove the teaching is working: the five-moment evidence record (section 7).
+
+**Release rule (founder):** the developer may build and test with made-up children and
+synthetic records. **No new child-facing teaching, Reasoning Capture or parent-facing
+diagnosis is released** until its content and rules have been reviewed and approved (8.4).
 
 ## 1. Where we start (already built)
 
 - **The one rule** for independent or supported answers (`src/learning/independence.ts`).
 - **The Learning Brain foundations** (`src/learning/brain.ts`): per skill, what the child
-  **did**, what the answers **show** (independent apart from supported; questions the child
-  has seen before don't count), and what we can **say** (provisional level, what is missing,
-  how sure, slips apart from a pattern, a later check, the next step). Parent page "What
-  Learners knows". The "Never gave up" sticker.
+  did, what the answers show, what we can say (provisional level, what is missing, how sure,
+  slips apart from a pattern, a later check, the next step); the parent page "What Learners
+  knows"; the "Never gave up" sticker. These stay as they are.
 - **Fractions content:** 6 Grade 6 skills plus 4 earlier-grade skills with "needs first"
-  links; 18 named mix-ups, each with a parent explanation; 60 question kinds in four groups
-  (idea, calculation, word problem, mix-up check); 40 picture lessons (10 skills, two
-  explanations each, English and Afrikaans) using fraction strips, hundred grids and dot
-  pictures.
-- **Today's help (49a)** after a wrong answer: a hint (the mix-up sentence, or the question's
-  own hint), the same question again, then the worked answer and a similar question. **The
-  founder tested this and it did not teach the idea.** It is replaced for fractions by
-  sections 5 and 6.
+  links; 18 named mix-ups with parent explanations; 60 question kinds (idea, calculation,
+  word problem, mix-up check); 40 picture lessons (fraction strips, hundred grids, dots).
+- **Today's help (49a)** gives a sentence about the method. The founder tested it: it did not
+  teach the idea. For fractions it is replaced by sections 5 and 6.
 
-## 2. What must change, in one picture
+## 2. The flow in one picture
 
-Today: _wrong answer -> a sentence about the method -> try again._
+_Wrong answer -> (sometimes) "How did you work that out?" -> a short question that tests the
+possible missing idea -> if the gap shows, teach the idea with pictures -> check the idea ->
+back to the original question -> a new question on another day, with no help -> later again._
 
-Planned: _wrong answer -> (sometimes) "How did you work that out?" -> a short question that
-tests the likely missing idea -> if the idea is missing, teach the idea with pictures -> check
-the idea -> back to the original question -> check again on another day with a new question._
+## 3. The learning-evidence model
 
-If the first explanation does not work, the second one is **different** (another picture, other
-words), never the same sentence again.
+### 3.1 Four things the Learning Brain knows, per skill
 
-## 3. The learning-evidence model (updated)
+| Layer                          | What it holds                                                                          | Counts towards levels? |
+| ------------------------------ | -------------------------------------------------------------------------------------- | ---------------------- |
+| **What the child does**        | answers, tries, help asked for, explanations seen, lessons, sessions                   | no                     |
+| **How the child thinks** (new) | reasons the child chose, idea-check results, repeated answer patterns                  | no (clues only)        |
+| **What the child understands** | independent evidence, and conclusions drawn from it: level, and **why it may be hard** | yes (independent only) |
+| **What the child needs next**  | the next explanation, check or practice, with the reason                               | no                     |
 
-### 3.1 Four things the Learning Brain knows about a child, per skill
+### 3.2 Ideas, with a flexible link to mix-ups (decision 1)
 
-| Layer                          | What it holds                                                                        | Counts towards levels? |
-| ------------------------------ | ------------------------------------------------------------------------------------ | ---------------------- |
-| **What the child does**        | answers, tries, help asked for, explanations seen, lessons and sessions (activity)   | no                     |
-| **How the child thinks** (new) | the reasons the child chose, idea-check results, repeated answer patterns            | no (clues only)        |
-| **What the child understands** | independent evidence, and the conclusions from it: level, and **why it may be hard** | yes (independent only) |
-| **What the child needs next**  | the next explanation, check or practice, with the reason                             | no                     |
+Teaching is organised by **idea**. A mix-up has **one or more possible ideas** behind it,
+each marked _main_ or _also possible_; the diagnostic question tries to tell them apart.
+**All of this is a draft for the teacher to check for accuracy and completeness.**
 
-Evidence and conclusions stay apart: every conclusion shows the evidence it came from.
+| Idea                                                    | Main for                                                                  | Also possible for                                                 |
+| ------------------------------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| **I1 What the top and bottom numbers mean**             | adds tops and bottoms; bigger bottom = bigger fraction; upside down       | part to part; per cent from the digits                            |
+| **I2 Same amount, different pieces** (equivalence)      | adds the same number to top and bottom; changes only one number           | no common bottom number; comparing by the numbers only            |
+| **I3 Only same-size pieces can be added or taken away** | no common bottom number                                                   | adds tops and bottoms                                             |
+| **I4 A mixed number is wholes and parts**               | drops the whole; converting wrongly; takes away backwards                 | -                                                                 |
+| **I5 A fraction of an amount**                          | only divides; multiplies by the bottom; swaps the numbers                 | upside down                                                       |
+| **I6 Per cent means out of 100**                        | per cent from the digits; per cent as a plain number                      | -                                                                 |
+| **I7 A part of the whole, not part to part**            | part to part                                                              | adds tops and bottoms                                             |
+| **I8 What the story asks** (word problems)              | stops after the first step; answers a different question; wrong operation | any mix-up in a word problem (it may be the story, not the maths) |
 
-### 3.2 "Ideas": the understanding behind the method
+Example: 1/2 + 1/4 = 2/6 may mean the child doesn't know what the numbers mean (I1), or knows
+that but thinks fractions add like whole numbers (I3). The diagnostic question is chosen to
+separate them (5.3).
 
-Teaching is organised by **idea**, not by mix-up. Each of the 18 mix-ups points to one idea, so
-one good explanation serves several mistakes. Draft list (for the teacher to check):
+### 3.3 Why it may be hard: four possible cases
 
-| Idea                                                                 | Mix-ups it explains                                                        |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| **I1 What the top and bottom numbers mean** (equal parts of a whole) | adds tops and bottoms; bigger bottom number = bigger fraction; upside down |
-| **I2 Same amount, different pieces** (equivalent fractions)          | adds the same number to top and bottom; changes only one number            |
-| **I3 Only same-size pieces can be added or taken away**              | no common bottom number                                                    |
-| **I4 A mixed number is wholes and parts**                            | drops the whole; converting wrongly; takes away backwards                  |
-| **I5 A fraction of an amount** (share equally, then take some)       | only divides; multiplies by the bottom; swaps the numbers                  |
-| **I6 Per cent means out of 100**                                     | per cent from the digits; per cent as a plain number                       |
-| **I7 A part of the whole, not part to part**                         | part to part                                                               |
-| **I8 What the story asks** (word problems)                           | stops after the first step; answers a different question; wrong operation  |
+Worked out per skill from **independent** evidence and idea checks, **across several questions
+and days**, never from one answer or one check. Each needs **all** its conditions; first
+guesses, to be calibrated and checked by the teacher.
 
-### 3.3 Why it may be hard: the four cases the founder asked for
+| Case                                                 | Rule                                                                                                                                                                                                                                                                         |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **A. Understands the idea, makes calculation slips** | 3+ wrong answers that match no mix-up, on 2+ days; **and** 3+ idea answers or idea checks on that skill's ideas, on 2+ days, at least 3 in 4 right; **and** no likely mix-up. (One right idea check is never enough: see 5.2.)                                               |
+| **B. The meaning of the numbers is not there yet**   | a mix-up whose main idea is I1 or I7 is "likely" (existing rule: 2+ times, 2+ kinds, 2+ days); **and** 2+ idea checks for I1/I7 wrong, on 2 different days                                                                                                                   |
+| **C. Can do the steps, not yet why they work**       | 4+ independent calculation answers, at least 3 in 4 right; **and** 3+ independent idea answers or idea checks, under half right; over 2+ days; **and** the wrong idea answers do **not** fit case B                                                                          |
+| **D. Guessing or unsure**                            | in recent independent answers, on 2+ days: 3+ "I'm not sure yet" or "I guessed", **or** wrong taps spread over 3+ different mix-ups with none repeating. **Speed is only a supporting signal** (decision B): a fast answer never counts on its own and never triggers case D |
 
-Worked out per skill from **independent** evidence (plus idea checks), never from one answer
-or one day. Each is a **possibility** with "how sure", the evidence in one sentence, and what
-Learners does next. If none applies: "Not enough evidence yet to say why."
+A reason the child chose can **start** an idea being checked. It never **confirms** a case.
 
-| Case                                                   | Rule (first guesses, to calibrate)                                                                                                                   | Next                                                     |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| **A. Understands the idea, made a calculation slip**   | wrong answers that match no mix-up, while the idea checks for that skill are right (2+ right on 2 days)                                              | worked step and practise; no reteaching                  |
-| **B. The meaning of the numbers is not there yet**     | a mix-up of idea I1 or I7 is "likely" (existing rule: 2+ times, 2+ kinds of question, 2+ days), **or** 2 idea checks for I1 wrong on 2 days          | teach I1 with pictures; earlier skill if that also fails |
-| **C. Can do the steps, doesn't yet see why they work** | independent calculation answers mostly right (4+, 3 in 4 right) **and** idea or idea-check answers mostly wrong (3+, under half right), over 2+ days | teach the idea behind the step; check the idea later     |
-| **D. Guessing or unsure**                              | in recent independent answers, 3+ "not sure yet" or "I guessed" over 2 days, **or** wrong taps spread over 3+ different mix-ups with none repeating  | start simpler (the earlier skill), with pictures         |
+### 3.4 When cases overlap (decision C)
 
-A reason the child gives can **start** a case being checked; it can never **confirm** one.
+- **Exactly one case met:** it is shown (with how sure and the evidence).
+- **More than one met, or the evidence fits more than one** (for example C's "steps right,
+  ideas wrong" also partly fits B): **nothing is shown as the reason**. The parent sees "Not
+  enough evidence yet to say why"; Learners plans a check that could tell them apart (5.3).
+- **None met:** "Not enough evidence yet to say why."
+- A parent never sees two explanations for one skill. A test walks every combination.
 
-### 3.4 Independent, supported and delayed evidence (the rules)
+### 3.5 Independent, supported and delayed evidence
 
-| What happened                                                        | Kind                     | Counts for levels / cases?                                         |
-| -------------------------------------------------------------------- | ------------------------ | ------------------------------------------------------------------ |
-| First try, no help, new question ("practise on my own", re-checks)   | independent              | yes                                                                |
-| The child's reason ("I added the tops and bottoms")                  | **said** (a clue)        | **never**; only decides which check to give                        |
-| Idea check **before** any teaching, in "practise on my own"          | independent              | yes (counts as an idea answer)                                     |
-| Idea check in "practise with hints", or **after** teaching           | supported                | no (shows learning)                                                |
-| Retry of the original question after teaching                        | supported                | no                                                                 |
-| A later idea check or question on **another day**, no teaching since | independent, **delayed** | yes; needed for "remembers it" and for a case to be "grown out of" |
+| What happened                                                   | Kind                     | Counts for levels / cases?                                             |
+| --------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------- |
+| First try, no help, new question                                | independent              | yes                                                                    |
+| A reason the child chose                                        | **said** (a clue)        | **never**                                                              |
+| Idea check **before** any teaching, in "practise on my own"     | independent              | yes (as an idea answer)                                                |
+| Idea check in "practise with hints", or **after** teaching      | supported                | no (shows learning)                                                    |
+| Retry of the original question after teaching                   | supported                | no                                                                     |
+| New question on **another day**, no teaching of that idea since | independent, **delayed** | yes; needed for "remembers it", for improvement and for "grown out of" |
 
-- The one rule in `independence.ts` stays the single place; "said" is added as a new kind that
-  is never independent.
-- **Delayed verification:** after teaching an idea, the next "practise on my own" (from the
-  next day) and the next "show what you learnt" each include **one idea check** for that idea,
-  on a question the child has not seen. "Remembers it" still needs the 6-day check (built).
-- **Improvement is only claimed** when delayed independent answers show it (the built rule).
+- "Said" is added to the one rule in `independence.ts` as a kind that is never independent.
+- **Getting it** (decision 5): right on 3 different questions on 2 days, with or without
+  help; **no lesson needed**. Levels: _getting it_ (can do it with guidance), _can do it
+  alone_ (right on new questions alone), _remembers it_ (alone after a delay), _can use it_
+  (alone in a different kind of problem; needs transfer questions, a later part).
 
-## 4. Reasoning Capture
+## 4. Reasoning Capture (decision 2)
 
 ### 4.1 What the child sees
 
-> **How did you work that out?**
-> It's fine if it wasn't right. It helps me explain it better.
+> **How did you work it out?**
+> Every way of thinking helps me explain things better.
 >
 > - I added the top numbers and the bottom numbers.
 > - I thought the bottom number had to stay the same.
@@ -124,208 +149,262 @@ A reason the child gives can **start** a case being checked; it can never **conf
 >
 > [Skip]
 
-- **Tap choices only.** 3-5 choices, written for the question kind: one per mix-up that kind
-  of question can show, plus "I guessed" and "I worked it out another way". Large buttons
-  (48px+), "Read to me" available, English and Afrikaans.
-- **Skip is always there.** A skip is recorded (so the question is not asked again soon) and
-  never costs anything.
-- **No right/wrong judgement in the wording**, no "wrong" in red on this screen, no score.
-- No typing, no voice recording, no chatbot (CLAUDE.md: no free text from children; voice
-  would need the lawyer).
+- Neutral and friendly: no "wrong" on this screen, no red, no score, **no reaction to the
+  choice** (Learners never says whether the reason was right). The next screen just carries on.
+- **Tap choices only** (3-5, written for the kind of question), large buttons, "Read to me",
+  English and Afrikaans. No typing, no voice, no chatbot.
+- **Skip is always there**, costs nothing, and is recorded only so the question isn't asked
+  again soon.
 
-### 4.2 When it is asked (selective)
+### 4.2 When it is asked
 
-Only in **"practise with hints" and "practise on my own"**, after a wrong first try, when **one**
+Only in **"practise with hints" and "practise on my own"**, after a wrong first try, when one
 of these holds:
 
-1. the answer fits **two different mix-ups** (Learners cannot tell which);
-2. it fits **no known mix-up** (unexpected);
+1. the answer fits **two or more mix-ups**, or a mix-up with **two possible ideas**;
+2. it fits **no known mix-up**;
 3. the **same mix-up the second time** on this skill;
-4. it **looks like a guess** (much faster than the child's usual time on this kind of question);
-5. a mix-up **not asked about** on this skill in the last 14 days.
+4. a mix-up **not asked about** on this skill in the last 14 days.
 
-**Never:** more than **2 times per session**, twice in a row, after "I'm not sure yet", in
-check-ups or "show what you learnt" (they find out without teaching, and asking only after
-wrong answers would reveal the mark), or about the same idea twice in 3 days.
-
-### 4.3 What the reason does
-
-It chooses **which idea to check** (section 5). If the reason and the answer point to different
-ideas, the **answer's** idea is checked first (it is the stronger evidence). "Another way":
-Learners gives a similar question to see whether the same answer comes back. "I guessed":
-the simpler starting question (section 5, route D).
+Speed is **not** a reason to ask (decision B). **Never:** more than 2 per session, twice in
+a row, after "I'm not sure yet", in check-ups or "show what you learnt", or about the same
+idea twice in 3 days.
 
 ## 5. The diagnostic flow (after a wrong first try in practice)
 
-```
-wrong first try
-  ├─ ask "How did you work that out?"  (only if section 4.2 allows; can be skipped)
-  ├─ pick the likely idea: the answer's mix-up(s) + the reason + this child's history
-  └─ ONE idea check: a short question (usually with a picture), no help before it,
-     designed so that the suspected mix-up gives its OWN wrong answer
-        ├─ right  -> the idea seems fine: likely a slip (case A). Show the worked step
-        │            for the original question, then retry it.
-        └─ wrong  -> the idea may be missing: TEACH THE IDEA (section 6)
-```
+### 5.1 Steps
 
-- **Guessing or unsure** (route D): instead of an idea check, a **simpler starting question**
-  from the earlier skill, with a picture. Right: step back up to the original with a picture
-  explanation. Wrong: note it; the earlier skill is checked properly in the next session
-  (the existing "needs first" rule decides, never one answer).
-- **No known idea** (an unexpected answer, reason "another way"): a similar question; if the
-  same answer comes back, the worked step and a note "not sure why yet". Nothing is told to
-  the parent.
-- **Limits so it never becomes exhausting:** at most **2 idea checks** and **1 full "teach the
-  idea"** per session; after that, wrong answers get the short help (the worked step and a
-  similar question), and the idea is picked up next time. The child can always tap "Show me
-  the answer" to finish a question.
+1. Maybe ask "How did you work it out?" (4.2); the child may skip.
+2. List the **possible ideas**: from the answer's mix-up(s) (main and also-possible), the
+   reason, and this child's history.
+3. Give **one idea check** that can tell them apart (5.3): a short question, usually with a
+   picture, no help before it.
+4. What happens next (5.2).
 
-## 6. Teaching the idea (replaces today's fractions help)
+### 5.2 What one idea check can and cannot show (decision A)
 
-1. **Explain the idea** in 3-5 short screens: one sentence each, with a picture (fraction
-   strips, number line, hundred grid, dots, money). Example for I3 with 1/2 + 1/4:
-   "1/2 and 1/4 are different-sized pieces." -> "Cut each half into 2 equal pieces: now they're
-   quarters, and 1/2 = 2/4. We didn't change how much we had." -> "Now the pieces are the
-   same size: 2 quarters + 1 quarter = 3 quarters." -> "So 1/2 + 1/4 = 3/4."
-2. **Check the idea** with a new idea-check question (not the sum). Shown right or wrong.
-3. Right: **apply it**: back to the original question. Wrong: **a different explanation**
-   (explanation B: another picture and other words), then another idea check.
+- **Wrong, with the answer the suspected idea predicts:** "the gap showed in this check". The
+  idea is taught (section 6). This is still **one** piece of evidence: a case needs the rules
+  in 3.3.
+- **Right:** "**the suspected gap was not shown in this check**". Nothing more. It is **not**
+  called a slip (the child may have guessed the check). The child sees the worked step for the
+  original question and retries it; the idea stays open and is checked again in a later
+  session. It is set aside only after **2+ right idea checks on 2 days**.
+- **Wrong in another way:** recorded, nothing concluded, the short help.
+- **Guessing or unsure** (the child said so, or chose "I guessed"): a simpler starting question
+  from the earlier skill, with a picture; then back up to the original with a picture
+  explanation.
+
+### 5.3 Telling mix-ups apart honestly (decision D)
+
+- Before a check is shown, the code works out what **each** candidate idea's mix-up would
+  answer, for these exact numbers. The check is used only if every candidate gives a
+  **different** answer from each other and from the right answer.
+- If two candidates give the same answer: try new numbers (up to 40 times), then **another
+  kind of check or another representation** (a picture instead of numbers, a number line
+  instead of strips).
+- If nothing can separate them: **the check is not used to choose**. The record says "could not
+  tell which idea", the child gets the explanation that covers both (or the more basic one,
+  I1 before I3), and no case is concluded from it.
+- Automated sweep (extends 49a): every check kind, 200 sets of numbers, with the share of
+  sets that separate each pair listed for the teacher.
+
+### 5.4 Limits (decision 3)
+
+At most **2** reasoning questions, **2** idea checks and **1** full teaching sequence per
+session. After that, a wrong answer gets the gentle short version ("That's a tricky one. Here's
+how it works; we'll look at the idea again next time."), the worked step, and the idea is put
+first in the next session. The child can always tap "Show me the answer".
+
+## 6. Teaching the idea
+
+### 6.1 The sequence
+
+1. **Explain the idea** in 3-5 short screens: one sentence each, with a picture or number line.
+2. **Check the idea** with a new idea-check question (not the sum).
+3. Right: **apply it** to the original question (supported). Wrong: **explanation B** (6.2),
+   then another check.
 4. Still wrong after B: a kind stop ("This one is tricky. Let's come back to it tomorrow."),
-   the answer shown, and the idea is marked for the next session: the earlier skill is
-   checked there (the "needs first" check).
-5. **Later, on another day:** a delayed idea check and new questions on their own (section
-   3.4). Only this can show the idea has stuck.
+   the answer shown, and the idea goes first in the next session, where the earlier skill is
+   checked.
+5. **On another day:** a new question on that idea, no help (section 7).
 
-**Word problems (idea I8)** get story steps instead of "Read the story again": "What happens
-in the story?" (things are put together / taken away / shared / a part of something) -> "What
-does the question ask for?" -> then the sum, with a picture.
+Word problems (I8) get story steps instead of "Read the story again": what happens in the
+story (put together / taken away / shared / a part of something), what the question asks,
+then the sum with a picture.
 
-## 7. Content to write (fractions only), all as DRAFT for teacher review
+### 6.2 Explanation B must be genuinely different (decision E)
 
-| Content                                                           | Amount (about)                | Exists?                                       |
-| ----------------------------------------------------------------- | ----------------------------- | --------------------------------------------- |
-| The 8 ideas, one or two child-friendly sentences each             | 8 x 2 languages               | new                                           |
-| Explanation A and B per idea, 3-5 picture screens each            | 16 x 2 languages              | partly (the 40 lessons; reuse their pictures) |
-| Idea-check question kinds (code makes the numbers and the answer) | 2-3 per idea, about 20        | 6 mix-up checks exist; most new               |
-| Reasons in child language, one per mix-up, for each question kind | 18 + 2 general, x 2 languages | new                                           |
-| Simpler starting questions (earlier-grade skills)                 | use the 4 earlier skills      | exist                                         |
-| Story steps for word problems                                     | per word-problem kind (15)    | new                                           |
+B approaches the idea from **another point of view**, not the same lesson with new artwork or
+reworded sentences. Each idea's A and B are planned as two different ways of reasoning:
 
-- Arithmetic answers are always **computed by code** from templates, never typed in by hand.
-- Each idea check is tested by code: the suspected mix-up must give a **different** answer from
-  the right one and from other mix-ups (the clash sweep built in 49a, extended).
-- **A review sheet** (Word document) of every idea, explanation, check and reason, for the
-  teacher. Until it is reviewed, the prototype banner shows and nothing is claimed.
-- The Afrikaans needs a first-language check.
+| Idea | Explanation A                                                                | Explanation B (a different way of seeing it)                                                                                 |
+| ---- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| I1   | A bar cut into equal parts: the bottom says how many, the top how many taken | Sharing: 1 pizza among 4 friends gives quarters; more friends, smaller pieces (why a bigger bottom number is smaller)        |
+| I2   | Strips: cut each half into 2 equal pieces, 1/2 becomes 2/4                   | A number line: 1/2 and 2/4 land on the **same point**                                                                        |
+| I3   | Strips: make the pieces the same size, then count them                       | Units: "2 quarters + 1 quarter = 3 quarters", like 2 apples + 1 apple; halves and quarters are different units until changed |
+| I4   | Pictures of whole bars and a part bar                                        | A number line counting on in wholes and parts; borrowing a whole as 4 quarters                                               |
+| I5   | Share 12 sweets into 4 equal groups, take 3 groups                           | A bar model of the amount, cut into equal parts                                                                              |
+| I6   | A hundred grid: 25 of 100 squares                                            | Money: 25c out of R1                                                                                                         |
+| I7   | A picture of the whole group, the part circled                               | The same group as a bar: the part out of **all** the parts                                                                   |
+| I8   | Act out the story with pictures                                              | Fill in a simple story frame: what we start with, what happens, what we are asked                                            |
 
-## 8. Parent-facing changes ("What Learners knows")
+The teacher judges whether each B really is a different way in (review point 6). Code can only
+check that A and B use different representations and different screens; it cannot judge
+"genuinely different", so this is a teacher check, said plainly.
 
-Per skill, two additions to the three boxes:
+## 7. Proving the teaching is working (founder's additional requirement)
 
-- **"How [child] seems to think"**: the reasons the child chose and idea-check results, as
-  counts ("Said 'I added the top and bottom numbers' twice; the picture checks agreed once").
-  Clues, never labels.
-- **"Why it may be hard"**: one of the four cases (3.3) **only when its rule is met**, with how
-  sure, the evidence, and what Learners is doing about it, e.g.
+Every time an idea is taught, Learners keeps a **teaching record** for that idea, with five
+moments, so "shown a lesson, then got the next one right" is never mistaken for improvement:
 
-  > "We think Thabo can follow the steps for adding fractions but doesn't yet see why they
-  > work: he got 5 of 6 sums right but 1 of 4 picture questions. We're teaching the idea with
-  > pictures and will check it again on another day. (How sure: fairly sure.)"
+| Moment                 | What is recorded                                                                                             | Kind of evidence           |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------- |
+| **1. Before teaching** | what the child could show **alone** on this idea before (independent answers and idea checks, with dates)    | independent (the baseline) |
+| **2. During teaching** | which explanation (A, B), the idea checks and their results, whether the child stopped                       | supported                  |
+| **3. Straight after**  | the retry of the original question                                                                           | **supported**              |
+| **4. On another day**  | the first new questions on this idea, alone, with no teaching of it since                                    | independent, delayed       |
+| **5. Later**           | a check 6+ days on (the "remembers it" rule), and later a different kind of problem (transfer, a later part) | independent, delayed       |
 
-  Otherwise: "Not enough evidence yet to say why."
+- **"Improved after teaching"** is only said when: moment 1 shows the gap (2+ independent
+  wrong on the idea), **and** moment 4 shows 2 of the first 3 new questions right alone, on
+  a different day from the teaching. Moment 5 then adds "and still could a week later".
+- Moment 3 alone is never called improvement. If moments 4-5 are missing: "Taught on 3 Mar;
+  not checked on another day yet."
+- Always "after teaching", never "because of Learners".
+- **Which explanation helped:** recorded per child and idea (A or B before moment-4 success).
+  Across children it can later show which explanations work, once there are real children
+  (the pilot, not now).
 
-- **After teaching:** "Taught the idea with pictures on 3 Mar; checked again on 5 Mar: right on
-  his own" or "not yet".
-- Wording rules (tested): never "struggling", "mastered", "proven", "diagnosed" or "we have
-  identified"; no percentages; "we think", "often", "so far". No comparison with other
-  children. A guide for parents, not a diagnosis.
-- The child never sees a case or a label: only kind words and the sticker.
+## 8. The parent page, privacy, and release
 
-## 9. Privacy and security
+### 8.1 Parent-facing changes ("What Learners knows")
 
-- **New stored data** (all in `docs/data-inventory.md`, the data download, and deleted with
-  the child):
-  - the reason chosen (a fixed code from the list, or "skipped"), when, for which answer;
-  - idea checks and the teaching steps shown (which idea, explanation A or B, check result),
-    stored like other answers and tries after help;
-  - **no free text, no voice, no new personal details**; nothing sent outside our server; no AI
-    service.
-- **Profiling (lawyer, open question 84, made more pressing):** "how the child thinks" is a
-  closer profile of a child's learning than before. It is used only to teach, parents can see,
-  download and delete it, and nothing automatic with any effect outside the app is decided
-  from it. The privacy notice wording and consent for a pilot need the lawyer.
-- **Server checks for every new step:** the session belongs to this child; a reason, idea
-  check or teaching step is accepted only when that step is open for that question (stored on
-  the server, as the 49a help is); one reason per answer (enforced in the database); the right
-  answers are never sent to the phone before the child has answered.
-- **Family tests:** another family's child can neither see nor answer a reasoning question,
-  idea check or teaching step, and the parent page shows only their own child.
-- Known limit stays: "hint opened" is reported by the phone (49a note).
+- **"How [child] seems to think":** reasons chosen and idea-check results, as counts. Clues,
+  never labels.
+- **"Why it may be hard":** at most **one** case (3.4), only when its rule is met, with how
+  sure, the evidence and what Learners is doing. Otherwise "Not enough evidence yet to say
+  why."
+- **"What we taught and what happened":** the teaching record (section 7) in plain words, e.g.
+  "Taught why the pieces must be the same size (pictures) on 3 Mar. On 5 Mar, on his own: 2 of
+  3 new questions right. Not checked a week later yet."
+- Wording rules (tested on every sentence the page can show): never "struggling",
+  "mastered", "proven", "diagnosed", "we have identified"; no percentages; "we think",
+  "often", "so far". No comparison with other children. A guide, not a diagnosis.
+
+### 8.2 Privacy
+
+- New stored data: the reason chosen (a fixed code or "skipped"), idea checks, teaching steps
+  shown (idea, explanation A or B, results) and the teaching record. **No free text, no voice,
+  no new personal details**, nothing sent outside our server, no AI service. All in
+  `docs/data-inventory.md`, the data download, and deleted with the child.
+- **For the lawyer (open question 84, now more pressing):** "how the child thinks" is a closer
+  profile of a child's learning. It is used only to teach; parents can see, download and
+  delete it; nothing outside the app is decided from it. Privacy notice wording and consent
+  for a pilot need the lawyer.
+
+### 8.3 Security
+
+- Every new step is checked on the server: the session belongs to this child; a reason, idea
+  check or teaching step is accepted only when that step is open for that question (kept on
+  the server, as the 49a help is); one reason per answer (a database rule); right answers
+  never reach the phone before the child has answered.
+- Family tests: another family can neither see nor answer any of it; the parent page shows
+  only their own child.
+
+### 8.4 Release only after review (founder)
+
+- All new content (ideas, explanations, idea checks, reasons, story steps) is stored as
+  **draft**. In production, draft content is hidden (`ALLOW_DRAFT_CONTENT` is off, and the
+  server refuses to start with it on unless deliberately overridden), so children see none of
+  it until the teacher's approval moves it to approved.
+- The new behaviour (Reasoning Capture, the diagnostic flow, the new teaching) and the new
+  parent sections ("How [child] seems to think", "Why it may be hard", the teaching record)
+  switch on **only where the content they use is approved**. With draft content they appear
+  only in development and tests, with the prototype banner.
+- Building and testing use **made-up children and synthetic records only**.
+
+## 9. Content to write and the teacher review
+
+| Content                                                              | Amount (about)                |
+| -------------------------------------------------------------------- | ----------------------------- |
+| The 8 ideas, one or two child-friendly sentences each                | 8 x 2 languages               |
+| Mix-up to idea links (main / also possible)                          | 18 mix-ups                    |
+| Explanations A and B per idea, 3-5 picture screens each (6.2)        | 16 x 2 languages              |
+| Idea-check kinds (code makes the numbers and works out every answer) | 2-3 per idea, about 20        |
+| Reasons in child language                                            | 18 + 2 general, x 2 languages |
+| Story steps for word problems                                        | 15 word-problem kinds         |
+
+The teacher review document (`docs/review/stage-49b-teacher-review.md`) covers the six review
+points: the ideas are mathematically correct; the explanations are understandable to Grade 6
+learners; the pictures communicate the concept; the diagnostic questions tell the mix-ups
+apart; the Afrikaans is mathematically and linguistically right; the parent conclusions are
+justified by the evidence. It is ready now as a frame with the rules and wording; the
+explanations, pictures and checks are added to it as they are drafted, made from the content
+files by a script (like the existing fractions review sheet), and given to the teacher as a
+Word document.
 
 ## 10. Tests and acceptance criteria
 
-### 10.1 Made-up children (rules and real-records tests)
+### 10.1 Made-up children
 
-| Child  | What they do                                                                  | Learners must conclude                                                          |
-| ------ | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Lindi  | Right on idea checks; wrong sums with arithmetic slips                        | case A (slips), no reteaching, nothing told as a weakness                       |
-| Sipho  | 1/2 + 1/4 = 2/6 on 2 days, 2 kinds; fails the I1 picture check                | case B, "fairly sure"; teaches I1; parent sentence as section 8                 |
-| Ayanda | Sums right, picture/idea questions wrong, over 3 days                         | case C; teaches the idea behind the step                                        |
-| Musa   | Many "not sure" and "I guessed", scattered wrong taps                         | case D; starts with the earlier skill                                           |
-| Thandi | Says "I added the tops and bottoms" once, but passes the I1 check             | **no** case B (a reason alone never confirms)                                   |
-| Kea    | Taught I3, gets the idea check right after teaching, wrong 2 days later alone | supported success does not count; not "grown out of"; idea checked again        |
-| Palesa | Taught I3 with explanation A, wrong; then B, right; right alone 2 days later  | B recorded as the explanation that came before independent success              |
-| Bongi  | Skips every reasoning question                                                | never penalised; asked at most 2 times per session; diagnosis from answers only |
-| Zola   | One wrong answer in one session                                               | no case, "not enough evidence to say why"                                       |
+| Child  | What they do                                                           | Learners must conclude                                                              |
+| ------ | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Lindi  | Arithmetic slips on 3 days; idea checks right on 2 days                | case A only after both conditions; **not** after one right check                    |
+| Lerato | One wrong sum, one right idea check                                    | "gap not shown in this check"; **no** case A                                        |
+| Sipho  | 1/2 + 1/4 = 2/6 on 2 days, 2 kinds; fails I1 checks on 2 days          | case B, fairly sure; teaches I1                                                     |
+| Ayanda | Sums right, idea questions wrong, 3 days, not fitting B                | case C; teaches the idea behind the step                                            |
+| Naledi | Evidence fits both B and C                                             | **no** case shown; "not enough evidence yet to say why"; a separating check planned |
+| Musa   | Many "not sure" and "I guessed", scattered wrong taps                  | case D; starts with the earlier skill                                               |
+| Tumi   | Very fast answers, all right                                           | **no** case D (speed alone never counts)                                            |
+| Thandi | Says "I added the tops and bottoms", passes the I1 check               | no case B; the idea stays open, not concluded                                       |
+| Kea    | Taught I3; right on the check after teaching; wrong alone 2 days later | moment 3 is not improvement; "not improved yet"; I3 first next session              |
+| Palesa | Taught I3 with A, wrong; B, right; alone on another day 2 of 3 right   | "improved after teaching"; B recorded as the explanation before success             |
+| Bongi  | Skips every reasoning question                                         | never penalised; at most 2 per session; diagnosis from answers only                 |
+| Zola   | One wrong answer in one session                                        | no case; "not enough evidence yet to say why"                                       |
+| Kgosi  | A check where two mix-ups give the same answer for every number set    | check not used to choose; "could not tell which idea"; no case from it              |
 
-### 10.2 Acceptance criteria (each is an automated test unless marked)
+### 10.2 Acceptance criteria (automated unless marked)
 
-1. A reason never counts as independent evidence and never confirms a case on its own.
-2. Reasoning questions follow section 4.2 exactly (never more than 2 a session, never twice in
-   a row, never in check-ups or re-checks, skip always possible and costs nothing).
-3. Every idea check makes the suspected mix-up give a distinct answer (sweep, every kind,
-   200 sets of numbers).
-4. A wrong answer whose idea check is right never leads to reteaching the idea.
-5. A failed idea check leads to the idea explained with pictures, then a different idea check,
-   then the original question.
-6. A second explanation is never the same as the first.
-7. Supported answers after teaching never raise a level or close a case; only delayed
-   independent answers do.
-8. Each of the four cases appears only when its rule is met, with how sure and its evidence;
-   otherwise "not enough evidence yet to say why".
-9. Parent wording: no banned words, no percentages (test over every sentence the page can show).
-10. Rewards unchanged: XP and the sticker never depend on reasons, idea checks or teaching.
-11. Family tests and the data download/delete cover every new record.
-12. Browser test: a child goes wrong, answers "How did you work that out?", fails the picture
-    check, sees the idea taught, passes a new check, retries the original; screenshots.
-13. **By hand (founder):** the founder (and later the teacher) works through each idea's
-    teaching and judges whether it actually explains the idea. Building cannot pass this for
-    them.
-
-### 10.3 Not claimed
-
-No claim that this improves learning until the pilot (with South African hosting, the lawyer
-and a teacher, section 9 of the main plan).
+1. A reason never counts as independent evidence and never confirms a case.
+2. Reasoning questions follow 4.2 exactly; skip always possible and costs nothing; no reaction
+   to the reason chosen.
+3. One right idea check never gives case A; one wrong idea check never gives case B on its own.
+4. Speed never triggers a reasoning question or case D by itself.
+5. At most one case per skill; overlapping evidence gives "not enough evidence yet to say why".
+6. A check is used to choose between ideas only when it separates them for those numbers.
+7. A failed check leads to explanation A, a new check, then the original question; a second
+   failure to explanation B, which uses a different representation and different screens.
+8. Limits per session hold (2 / 2 / 1), with the gentle wording after them.
+9. "Improved after teaching" needs moments 1 and 4 as defined in section 7; moment 3 is never
+   called improvement.
+10. Parent wording: no banned words, no percentages, over every sentence the page can show.
+11. Rewards unchanged: XP and the sticker never depend on reasons, checks or teaching.
+12. With draft content and `ALLOW_DRAFT_CONTENT` off, none of the new screens or parent
+    sections appear (release rule).
+13. Family tests, data download and delete cover every new record.
+14. Browser test of the whole flow with made-up data, with screenshots.
+15. **By hand:** the founder, then the teacher, work through each idea's teaching and judge
+    whether it actually explains the idea and whether B is a different way in.
 
 ## 11. Built in parts, with a report and a stop after each
 
-| Part      | What                                                                                                                |
-| --------- | ------------------------------------------------------------------------------------------------------------------- |
-| **49b-2** | The evidence model: ideas, "said" evidence, idea checks as evidence, the four cases, delayed checks (rules + tests) |
-| **49b-3** | Content drafts: the 8 ideas, explanations A/B, idea-check kinds, reasons, story steps; review sheet for the teacher |
-| **49b-4** | Reasoning Capture and the diagnostic flow on the child's screens (EN/AF), records, inventory, family tests          |
-| **49b-5** | Teaching the idea: replaces today's fractions help; delayed idea checks in later sessions                           |
-| **49b-6** | Parent page changes; acceptance tests (section 10); browser test and screenshots; full checks                       |
+| Part      | What                                                                                                                                       |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **49b-2** | The evidence model: ideas with flexible links, "said" evidence, idea checks, the four cases, overlaps, the teaching record (rules + tests) |
+| **49b-3** | Content drafts (section 9); the separation sweep; the teacher review document filled in and made into Word                                 |
+| **49b-4** | Reasoning Capture and the diagnostic flow on the child's screens (EN/AF), records, inventory, family tests                                 |
+| **49b-5** | Teaching the idea (A, B, checks, limits), replacing today's fractions help; delayed checks in later sessions                               |
+| **49b-6** | Parent page changes; the release rule; acceptance tests; browser test and screenshots; full checks                                         |
 
-The previous 49c-49h order (main plan section 19.7) moves after this. The prerequisite check
-("needs first") is used here only as described; its full version stays a later part.
+The later Stage 49 parts (main plan section 19.7) come after this.
 
-## 12. Decisions for the founder
+## 12. For the founder's final review
 
-1. **Teaching by idea (8 ideas, section 3.2)** rather than one explanation per mix-up: approve?
-2. **Reasoning in practice only** for now (not in check-ups or re-checks): approve?
-3. **Limits per session:** at most 2 "How did you work that out?", 2 idea checks and 1 full
-   "teach the idea": approve, or change the numbers?
-4. **The teacher:** who reviews the drafts (section 7), and when? Children should not see the
-   new teaching until then, except in testing with made-up data.
-5. Still open from before: "Getting it" does not require a lesson first (main plan section 18).
+Nothing new to decide; please confirm this version so the build can start with 49b-2. Two
+things to know:
+
+- **Finding the teacher** is on the critical path: everything can be built and tested before
+  the review, but children see nothing new until it is done. The costed teacher plan
+  (`docs/review/teacher-review-plan.md`) can be reused for this smaller review.
+- **The lawyer question** (profiling, 8.2) should go to the lawyer with the next batch.

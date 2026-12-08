@@ -683,7 +683,10 @@ and delete; a browser test of the parent page with a screenshot.
 
 **Status: the founder approved the direction (8 December 2026) and made Reasoning Capture
 and teaching the idea part of 49b. The detailed plan is in
-[stage-49b-plan.md](stage-49b-plan.md), waiting for review. Nothing in this section is built.**
+[stage-49b-plan.md](stage-49b-plan.md): version 2 (with the founder's decisions and
+corrections A-E, and the evidence that teaching is working) is waiting for final review. The
+teacher review document is [stage-49b-teacher-review.md](../review/stage-49b-teacher-review.md).
+Nothing in this section is built; it goes to children only after the teacher's approval.**
 
 ### 19.1 What the founder found
 
