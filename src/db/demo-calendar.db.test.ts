@@ -25,13 +25,14 @@ describe("demo calendar", () => {
     await expect(seedDemoCalendar(db, { isProduction: true })).rejects.toThrow(/production/);
   });
 
-  it("gives Lindi a week with a test coming up, a plan and a practice test, once", async () => {
+  it("gives Lindi a week with a test coming up, a plan, a check and a practice test, once", async () => {
     await seedDemoFamily(db, { isProduction: false });
     const first = await seedDemoCalendar(db, { isProduction: false, now: NOW });
-    expect(first).toEqual({ created: 5, practiceTests: 1 });
+    expect(first).toEqual({ created: 5, practiceTests: 1, checks: 1 });
     expect(await seedDemoCalendar(db, { isProduction: false, now: NOW })).toEqual({
       created: 0,
       practiceTests: 0,
+      checks: 0,
     });
 
     const parent = await db.user.findUniqueOrThrow({ where: { email: DEMO_PARENT_EMAIL } });
@@ -51,9 +52,11 @@ describe("demo calendar", () => {
     expect(plan.plan.length).toBeGreaterThan(2);
 
     const { tests } = await practiceTestsForParent(db, parent.id, lindi.id);
-    expect(tests).toHaveLength(1);
-    expect(tests[0].completedAt).not.toBeNull();
-    const r = (await practiceTestReport(db, parent.id, lindi.id, tests[0].id))!;
+    expect(tests.map((t) => t.kind).sort()).toEqual(["check", "full"]);
+    const full = tests.find((t) => t.kind === "full")!;
+    expect(full.completedAt).not.toBeNull();
+    expect(tests.find((t) => t.kind === "check")!.completedAt).not.toBeNull();
+    const r = (await practiceTestReport(db, parent.id, lindi.id, full.id))!;
     expect(r.test.correct).toBeGreaterThan(0);
     expect(r.test.correct).toBeLessThan(r.test.total);
     expect(r.perTopic).toHaveLength(3);

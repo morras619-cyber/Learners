@@ -1,6 +1,6 @@
 # Stage 47: Ready for the test
 
-Status: **approved by the founder with all proposals (8 December 2026); being built.**
+Status: **approved by the founder with all proposals (8 December 2026); built, waiting for approval.**
 
 Order agreed by the founder (8 December 2026): **Stage 47 (this plan)**, then **Stage 48
 (written answers for Grades 7, 4 and 5)**, then **Stage 42 (the learning world map)**.
@@ -144,6 +144,29 @@ works on any South African host.
 | **47c** | "Help tonight": question choice, answers, mix-ups and ANA patterns, the note on the test page                                                                        |
 | **47d** | Notifications: service worker, switch on/off screens for parents and child phones, the two tables, the 15-minute job, quiet hours, data inventory, export and delete |
 | **47e** | Demo family, browser tests (parent and child phones), accessibility, screenshots, docs, full check, report                                                           |
+
+## 7a. As built (8 December 2026)
+
+- **Readiness** (`src/exams/readiness.ts`, `src/exams/ready.ts`): the founder's numbers (at
+  least 2 sessions; 70% and at least 3 marks in a practice test). Card on the account page
+  under "Coming tests" and a full page per test (`/account/calendar/event/<id>/ready`).
+- **Quick check** (`kind = check` on practice tests): 6 questions for Grades 1-3, 10 for
+  Grades 4-7, no written answers, no clock, no score for the child; offered until 3 days
+  before the test. Topics under half their marks (at least 2 marks) get an extra study day and
+  come first. The dress rehearsal is the last free day at least 2 days before the test, when an
+  earlier study day exists.
+- **Help tonight** (`src/exams/help-tonight.ts`): two questions from our own question bank
+  (wrong recently first, then unseen), the answers, and the child's own mix-up (only after at
+  least 2) or a national pattern from the ANA 2014 report (`data/exams/national-mistakes.json`,
+  language subjects Grades 4-6 only).
+- **Notifications** (`src/lib/push.ts`, `src/notifications/notify.ts`, `public/sw.js`,
+  `/account/notifications`): standard web push with our own keys (`npm run push:keys`),
+  `npm run notify` every 15 minutes on the host. Quiet 20:00-07:00, children's phones never
+  after 19:00, each notification sent once, no nickname or typed title on the lock screen.
+  Without keys the settings page says notifications are not set up; everything else works.
+- **Demo:** Lindi has a quick check 4 days ago and a practice test 2 days ago.
+- **Tests:** readiness (unit), ready, study plan, demo and notifications (database, including
+  another family trying to reach ours), and `e2e/stage47.spec.ts` on two phones.
 
 ## 8. Flags (I will not decide these)
 

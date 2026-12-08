@@ -739,5 +739,14 @@ that is already in the database.
     FAL) and review sheets. Typed answers are kept in the test history (lawyer: open question
     82). Browser test with separate parent and child phones, screenshots
     (`docs/screenshots/stage46-*.png`) - **done**.
+43. Ready for the test ([plan](docs/specs/stage-47-ready-for-the-test.md)), built as Stage 47:
+    a "Ready for the test?" card for each test in the next two weeks (each topic: ready, nearly,
+    needs work, not started, too early to tell; never judged from one session); a short
+    "Quick check: where are we?" for the child with no clock and no score, which puts weak
+    topics first in the study plan; a dress rehearsal two days before; "Help tonight" with two
+    questions to ask at supper and a common mix-up to watch for; and free phone notifications
+    (web push, no email or SMS) that the parent chooses, plus one friendly daily reminder on a
+    child's phone when the parent switches it on. Browser test with separate parent and child
+    phones, screenshots (`docs/screenshots/stage47-*.png`) - **waiting for approval**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

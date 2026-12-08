@@ -5,8 +5,8 @@
  *
  * Lindi's week: a Maths test in 6 days (addition and subtraction, multiplication, division -
  * division is the topic she finds hard), a Natural Sciences worksheet, weekly netball, a school
- * concert and a poster project; study times Monday to Thursday; and one practice test she took
- * 2 days ago. Dates are counted from the day the seed runs, so running it again later adds a new
+ * concert and a poster project; study times Monday to Thursday; a short "Where are we?" check
+ * (Stage 47) she did 4 days ago, and one practice test she took 2 days ago. Dates are counted from the day the seed runs, so running it again later adds a new
  * test coming up (it never adds an event whose title is already on her calendar from today on).
  */
 import type { Db } from "@/db/client";
@@ -27,7 +27,7 @@ export async function seedDemoCalendar(
   const lindi = await db.learnerProfile.findFirst({
     where: { nickname: "Lindi", guardianLinks: { some: { user: { email: DEMO_PARENT_EMAIL } } } },
   });
-  if (!parent || !lindi) return { created: 0, practiceTests: 0 };
+  if (!parent || !lindi) return { created: 0, practiceTests: 0, checks: 0 };
 
   const today = todayInSA(now);
   const topics = await db.topic.findMany({
@@ -91,8 +91,38 @@ export async function seedDemoCalendar(
     where: { learnerProfileId: lindi.id, title: "Maths test", kind: "test" },
     orderBy: { date: "desc" },
   });
+  // Stage 47: a "Where are we?" check 4 days ago, about half right (it shapes the plan only).
+  let checks = 0;
+  if (
+    mathsTest &&
+    !(await db.practiceTest.count({ where: { calendarEventId: mathsTest.id, kind: "check" } }))
+  ) {
+    const rng = seededRng(47);
+    let at = new Date(Math.floor((now.getTime() - 4 * DAY) / DAY) * DAY + 13 * 3600_000);
+    const id = await startPracticeTest(db, lindi, mathsTest.id, {
+      allowDraftContent: true,
+      rng,
+      now: at,
+      kind: "check",
+    });
+    if (id) {
+      const plan = (await db.practiceTest.findUniqueOrThrow({ where: { id } })).plan as {
+        items: unknown[];
+      };
+      for (let i = 0; i < plan.items.length; i++) {
+        const answer = await scriptedTestAnswer(db, id, i, rng() < 0.5);
+        at = new Date(at.getTime() + 30_000);
+        await submitTestAnswer(db, lindi.id, { testId: id, index: i, answer }, at);
+      }
+      checks++;
+    }
+  }
+
   let practiceTests = 0;
-  if (mathsTest && !(await db.practiceTest.count({ where: { calendarEventId: mathsTest.id } }))) {
+  if (
+    mathsTest &&
+    !(await db.practiceTest.count({ where: { calendarEventId: mathsTest.id, kind: "full" } }))
+  ) {
     const rng = seededRng(31);
     // An afternoon after school (about 15:00 South African time).
     let at = new Date(Math.floor((now.getTime() - 2 * DAY) / DAY) * DAY + 13 * 3600_000);
@@ -114,5 +144,5 @@ export async function seedDemoCalendar(
       practiceTests++;
     }
   }
-  return { created, practiceTests };
+  return { created, practiceTests, checks };
 }
