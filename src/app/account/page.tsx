@@ -8,12 +8,16 @@ import { getDb } from "@/db/client";
 import { familyOverview } from "@/dashboard/dashboard";
 import { formatLastActive, formatMinutes } from "@/dashboard/format";
 import { avatarFor } from "@/lib/avatars";
+import { upcomingReady } from "@/exams/ready";
 import { familyCalendar } from "@/lib/calendar";
+import { getConfig } from "@/lib/config";
+import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { listAccountConsents } from "@/lib/consent";
 import { listDevices } from "@/lib/family-device";
 import { requireParent } from "@/lib/session";
 import { logoutAction, withdrawConsentAction } from "./actions";
 import { EventLine } from "./calendar/EventLine";
+import { ReadyCard } from "./calendar/ReadyCard";
 import { removeDeviceAction, setUpDeviceAction } from "./children/actions";
 
 export const metadata: Metadata = { title: "Your account - Learners" };
@@ -42,11 +46,13 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
   if (error) redirect("/login?notice=verify_error");
   const parent = await requireParent();
   const db = getDb();
-  const [children, devices, consents, calendar] = await Promise.all([
+  const [children, devices, consents, calendar, ready] = await Promise.all([
     familyOverview(db, parent.userId),
     listDevices(db, parent.userId),
     listAccountConsents(db, parent.userId),
     familyCalendar(db, parent.userId, { days: 8 }),
+    // Stage 47: "Ready for Friday?" for every test in the next two weeks.
+    upcomingReady(db, parent.userId, { allowDraftContent: getConfig().allowDraftContent }),
   ]);
   const now = new Date();
 
@@ -60,6 +66,18 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
         <Link href="/admin" className="text-lg font-semibold text-blue-700 underline">
           Admin area: curriculum review
         </Link>
+      )}
+
+      {ready.cards.length > 0 && (
+        <section className="flex flex-col gap-3" aria-labelledby="ready">
+          {ready.showsDraft && <PrototypeBanner />}
+          <h2 id="ready" className="text-xl font-bold">
+            Coming tests
+          </h2>
+          {ready.cards.map((card) => (
+            <ReadyCard key={card.eventId} card={card} today={calendar.today} />
+          ))}
+        </section>
       )}
 
       <section className="flex flex-col gap-3">

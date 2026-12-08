@@ -1,6 +1,6 @@
 # Stage 47: Ready for the test
 
-Status: **plan, waiting for the founder's approval.** Nothing is built yet.
+Status: **approved by the founder with all proposals (8 December 2026); being built.**
 
 Order agreed by the founder (8 December 2026): **Stage 47 (this plan)**, then **Stage 48
 (written answers for Grades 7, 4 and 5)**, then **Stage 42 (the learning world map)**.

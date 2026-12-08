@@ -143,6 +143,11 @@ export async function planFor(
     learner.id,
     events.flatMap((e) => e.topics.map((t) => t.topicId)),
   );
+  const checks = await checkResults(
+    db,
+    learner.id,
+    events.map((e) => e.id),
+  );
   for (const e of events) {
     const topics: PlanTopic[] = [];
     let subjectName = e.subject?.code ?? "";
@@ -157,6 +162,7 @@ export async function planFor(
         title: topic.title,
         practise: await hasPracticeQuestions(db, learner, topicId, opts.allowDraftContent),
         ...(evidence.get(topicId) ?? { evidence: "new", lastPractised: null }),
+        ...(checks.get(e.id)?.has(topicId) && { checkLow: true }),
       });
     }
     tests.push({
@@ -200,6 +206,51 @@ export async function planFor(
     showsDraft,
     rounds: roundsFor(availability.minutes),
   };
+}
+
+/** A topic went poorly in a "Where are we?" check: under half its marks, with at least 2. */
+export const CHECK_LOW = { minMarks: 2, share: 0.5 } as const;
+
+/**
+ * Stage 47: for each test, the topics that went poorly in its latest finished "Where are we?"
+ * check. Used only to share out the study days; never shown as a judgement of the child.
+ */
+async function checkResults(db: Db, learnerId: string, eventIds: string[]) {
+  const out = new Map<string, Set<string>>();
+  if (eventIds.length === 0) return out;
+  const tests = await db.practiceTest.findMany({
+    where: {
+      learnerProfileId: learnerId,
+      calendarEventId: { in: eventIds },
+      kind: "check",
+      completedAt: { not: null },
+    },
+    orderBy: { completedAt: "desc" },
+    select: {
+      calendarEventId: true,
+      answers: { select: { topicId: true, marks: true, marksAwarded: true, markedBy: true } },
+    },
+  });
+  for (const t of tests) {
+    if (!t.calendarEventId || out.has(t.calendarEventId)) continue; // the latest only
+    const byTopic = new Map<string, { got: number; of: number }>();
+    for (const a of t.answers) {
+      if (a.markedBy === "waiting") continue;
+      const m = byTopic.get(a.topicId) ?? { got: 0, of: 0 };
+      m.got += a.marksAwarded ?? 0;
+      m.of += a.marks;
+      byTopic.set(a.topicId, m);
+    }
+    out.set(
+      t.calendarEventId,
+      new Set(
+        [...byTopic]
+          .filter(([, m]) => m.of >= CHECK_LOW.minMarks && m.got / m.of < CHECK_LOW.share)
+          .map(([id]) => id),
+      ),
+    );
+  }
+  return out;
 }
 
 /** How sure we are about each topic, from the existing cautious progress rules (mastery). */

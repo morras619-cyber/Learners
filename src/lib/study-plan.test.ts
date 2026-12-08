@@ -39,7 +39,7 @@ const days = (plan: ReturnType<typeof makePlan>, kind?: string) =>
   plan.filter((d) => !kind || d.kind === kind).map((d) => d.day);
 
 describe("study days", () => {
-  it("uses Monday to Thursday up to the day before the test, then a review and the test day", () => {
+  it("uses Monday to Thursday up to the day before the test, the review two days before", () => {
     const plan = makePlan(base({ tests: [test("t", "2027-03-12", [topic("a"), topic("b")])] }));
     expect(days(plan, "study")).toEqual([
       "2027-03-01",
@@ -48,9 +48,10 @@ describe("study days", () => {
       "2027-03-04",
       "2027-03-08",
       "2027-03-09",
-      "2027-03-10",
+      "2027-03-11",
     ]);
-    expect(days(plan, "review")).toEqual(["2027-03-11"]);
+    // Stage 47: the dress rehearsal leaves a day to work on what it shows.
+    expect(days(plan, "review")).toEqual(["2027-03-10"]);
     expect(days(plan, "test_day")).toEqual(["2027-03-12"]);
     expect(plan.find((d) => d.kind === "review")!.topics.map((t) => t.id)).toEqual(["a", "b"]);
   });
@@ -69,8 +70,8 @@ describe("study days", () => {
         extra: new Set(["2027-03-02"]), // an extra day wins over sport on that day
       }),
     );
-    expect(days(plan, "study")).toEqual(["2027-03-01", "2027-03-02"]);
-    expect(days(plan, "review")).toEqual(["2027-03-04"]);
+    expect(days(plan, "study")).toEqual(["2027-03-01", "2027-03-04"]);
+    expect(days(plan, "review")).toEqual(["2027-03-02"]);
   });
 
   it("uses busy days when the parent says they are fine", () => {
@@ -184,5 +185,30 @@ describe("two tests close together", () => {
 describe("session length", () => {
   it("is counted in practice rounds of about 10 minutes", () => {
     expect([10, 15, 20, 25].map(roundsFor)).toEqual([1, 1, 2, 2]);
+  });
+});
+
+describe("Stage 47: the dress rehearsal and the Where are we? check", () => {
+  it("puts the dress rehearsal two days before the test, or the last day when it is close", () => {
+    const far = makePlan(base({ tests: [test("t", "2027-03-05", [topic("a")])] }));
+    expect(days(far, "review")).toEqual(["2027-03-03"]);
+    // Only Monday is free before a Wednesday test: the rehearsal goes there.
+    const near = makePlan(base({ tests: [test("t", "2027-03-03", [topic("a")])] }));
+    expect(days(near, "review")).toEqual(["2027-03-02"]);
+  });
+
+  it("gives a topic that went poorly in the check more days and puts it first", () => {
+    const plan = makePlan(
+      base({
+        tests: [
+          test("t", "2027-03-19", [topic("a"), { ...topic("b"), checkLow: true }, topic("c")]),
+        ],
+      }),
+    );
+    const study = plan.filter((d) => d.kind === "study").flatMap((d) => d.topics.map((t) => t.id));
+    const count = (id: string) => study.filter((x) => x === id).length;
+    expect(study[0]).toBe("b");
+    expect(count("b")).toBeGreaterThan(count("a"));
+    expect(count("b")).toBeGreaterThan(count("c"));
   });
 });

@@ -199,6 +199,14 @@ export const af: Messages = {
         ? "1 punt wag vir 'n grootmens om na te sien."
         : `${n} punte wag vir 'n grootmens om na te sien.`,
     checkedByGrownUp: "Deur 'n grootmens nagesien",
+    // Stage 47 (moet nog deur 'n Afrikaanssprekende nagegaan word).
+    checkStart: "Vinnige kyk: waar staan ons?",
+    checkContinue: "Gaan aan met die vinnige kyk",
+    checkIntro: "'n Paar vrae om te sien waar om te begin. Dis nie 'n toets nie, net 'n kykie.",
+    checkTitle: "Vinnige kyk",
+    checkDone: "Dankie! Jou plan is gereed.",
+    checkNext: "Jou studieplan weet nou wat om eerste te oefen.",
+    rehearsal: "Kleedrepetisie",
   },
   /** Daaglikse avonture (Stage 32). Moet nog deur 'n Afrikaanssprekende nagegaan word. */
   mission: {

@@ -7,7 +7,8 @@
  * - Study days: the child's usual study weekdays, minus days with sport or other events (unless
  *   the parent says those days are fine), minus days the parent skipped, plus extra days the
  *   parent added. Never on a test's own day.
- * - Each test's last study day is a review of all its topics (a practice test from Stage 31d).
+ * - Each test has a review day: all its topics, with the practice test (the "dress rehearsal",
+ *   Stage 31d), two days before the test where possible (Stage 47), else its last study day.
  *   On the test's own day only an optional short warm-up.
  * - When tests are close together they share the days, so every test gets some (no day ever has
  *   more than one session, so nothing piles up).
@@ -21,6 +22,8 @@
 import { addDays, daysBetween, weekdayOf } from "./calendar";
 
 export const PLAN_DAYS = 21;
+/** Stage 47: the dress rehearsal is at least this many days before the test, when it can be. */
+export const REHEARSAL_DAYS_BEFORE = 2;
 export const DEFAULT_AVAILABILITY = { weekdays: [1, 2, 3, 4], minutes: 20, busyDaysOff: true };
 export const SESSION_MINUTES = [10, 15, 20, 25] as const;
 
@@ -36,6 +39,12 @@ export type PlanTopic = {
   evidence: Evidence;
   /** "YYYY-MM-DD" of the last practice, if any. */
   lastPractised: string | null;
+  /**
+   * Stage 47: the "Where are we?" check went poorly on this topic, so it gets one more share of
+   * the days and comes first among topics with the same evidence. Planning only: it never
+   * changes what the topic is called.
+   */
+  checkLow?: boolean;
 };
 export type PlanTest = {
   eventId: string;
@@ -66,8 +75,11 @@ export type PlanDay = {
 /** Practice rounds (10 questions, about 10 minutes each) in a session of this length. */
 export const roundsFor = (minutes: number) => Math.max(1, Math.floor(minutes / 10));
 
+const shares = (t: PlanTopic) => SHARES[t.evidence] + (t.checkLow ? 1 : 0);
+
 const byNeed = (a: PlanTopic, b: PlanTopic) =>
   ORDER[a.evidence] - ORDER[b.evidence] ||
+  Number(!!b.checkLow) - Number(!!a.checkLow) ||
   (a.lastPractised ?? "").localeCompare(b.lastPractised ?? "") ||
   a.title.localeCompare(b.title);
 
@@ -99,14 +111,21 @@ export function makePlan(input: PlanInput): PlanDay[] {
     const w = windowOf(t);
     return d >= w.from && d <= w.to;
   };
-  // 1. Each test's last free day is its review day (earliest test first).
+  // 1. Each test's review day (the dress rehearsal, Stage 47): the last free day at least
+  //    REHEARSAL_DAYS_BEFORE before the test, so a day or two is left to work on what it shows,
+  //    when there is a study day before it; otherwise its last free day (earliest test first).
   for (const t of tests) {
-    const d = [...free].reverse().find((x) => inWindow(t, x) && !owner.has(x));
+    const open = [...free].reverse().filter((x) => inWindow(t, x) && !owner.has(x));
+    // Early only when a study day is still left before it (a test added late: the last day).
+    const early = open.find(
+      (x) => x <= addDays(t.day, -REHEARSAL_DAYS_BEFORE) && open.some((y) => y < x),
+    );
+    const d = early ?? open[0];
     if (d) owner.set(d, { test: t, review: true });
   }
   // 2. The other days go to the test with the fewest days so far for its topics.
   const given = new Map<string, number>(tests.map((t) => [t.eventId, 0]));
-  const need = (t: PlanTest) => t.topics.reduce((s, x) => s + SHARES[x.evidence], 0);
+  const need = (t: PlanTest) => t.topics.reduce((s, x) => s + shares(x), 0);
   for (const d of free) {
     if (owner.has(d)) continue;
     const candidates = tests.filter((t) => inWindow(t, d));
@@ -148,8 +167,8 @@ export function shareTopics(topics: PlanTopic[], days: number): PlanTopic[][] {
     return out.filter((s) => s.length > 0);
   }
   // At least one session each; the rest go where the share is furthest ahead of the count.
-  const total = topics.reduce((s, t) => s + SHARES[t.evidence], 0);
-  const target = topics.map((t) => (SHARES[t.evidence] / total) * days);
+  const total = topics.reduce((s, t) => s + shares(t), 0);
+  const target = topics.map((t) => (shares(t) / total) * days);
   const counts = topics.map(() => 1);
   for (let left = days - topics.length; left > 0; left--) {
     let best = 0;

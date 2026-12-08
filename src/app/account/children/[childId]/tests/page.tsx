@@ -50,6 +50,7 @@ async function Tests({
                 className="flex min-h-12 flex-col rounded-lg border-2 border-zinc-300 p-3 text-base"
               >
                 <span className="font-bold">
+                  {t.kind === "check" ? "Quick check: " : ""}
                   {t.calendarEvent?.title ?? t.subject.name} · {formatDay(t.startedAt, new Date())}{" "}
                   {formatTime(t.startedAt)}
                 </span>

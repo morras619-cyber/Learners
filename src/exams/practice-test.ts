@@ -25,6 +25,7 @@ import { visibleStatuses } from "@/curriculum/status";
 import { Prisma } from "@/generated/prisma/client";
 import { messagesFor } from "@/i18n";
 import { toLanguage, type Language } from "@/i18n/languages";
+import { dateToDay, daysBetween, todayInSA } from "@/lib/calendar";
 import { getChild } from "@/lib/learners";
 import { shuffle, type Rng } from "@/practice/numbers";
 import { TOP_LEVEL } from "@/practice/levels";
@@ -55,6 +56,17 @@ import {
 import { blueprintsFor, mathsContentArea, type Blueprint } from "./blueprints";
 
 export const TEST_LENGTH = 20;
+/**
+ * Stage 47: the short "Where are we?" check when a test is added: tap questions and sums only
+ * (no written answers, no clock, no score shown to the child), shared evenly over the topics.
+ */
+export const CHECK_LENGTH = { foundation: 6, other: 10 } as const;
+export const checkLength = (grade: number) =>
+  grade <= 3 ? CHECK_LENGTH.foundation : CHECK_LENGTH.other;
+/** The check is offered while the test is at least this many days away... */
+export const CHECK_OFFER_UNTIL_DAYS = 3;
+/** ...and only for tests added at least this many days before the date. */
+export const CHECK_MIN_NOTICE_DAYS = 5;
 /** At most this many answers in one test wait for the parent to check (Stage 46). */
 export const MAX_PARENT_CHECKS = 8;
 /** At most this many answers in one test are written on paper. */
@@ -238,10 +250,11 @@ export async function startPracticeTest(
   db: Db,
   learner: Learner,
   eventId: string,
-  opts: { allowDraftContent: boolean; rng?: Rng; now?: Date },
+  opts: { allowDraftContent: boolean; rng?: Rng; now?: Date; kind?: "full" | "check" },
 ) {
   if (!z.uuid().safeParse(eventId).success) return null;
   const rng = opts.rng ?? Math.random;
+  const isCheck = opts.kind === "check";
   const event = await db.calendarEvent.findFirst({
     // Only the child's own tests and exams.
     where: { id: eventId, learnerProfileId: learner.id, kind: { in: ["test", "exam"] } },
@@ -265,12 +278,15 @@ export async function startPracticeTest(
     topics.map((t) => t.id),
     opts.allowDraftContent,
   );
-  const written = await writtenForTopics(
-    db,
-    learner,
-    topics.map((t) => t.id),
-    opts.allowDraftContent,
-  );
+  // The "Where are we?" check is quick: no written answers.
+  const written = isCheck
+    ? []
+    : await writtenForTopics(
+        db,
+        learner,
+        topics.map((t) => t.id),
+        opts.allowDraftContent,
+      );
   const questions = [...tapQuestions, ...written];
   if (questions.length === 0) return null;
 
@@ -284,7 +300,10 @@ export async function startPracticeTest(
     (a, b) => terms.filter((x) => x === b).length - terms.filter((x) => x === a).length,
   )[0];
   const kind = event.kind as "test" | "exam";
-  const blueprint = chooseBlueprint(event.subject.code, learner.gradeNumber, kind, term);
+  // The check is spread evenly over the topics, not shaped like the school test.
+  const blueprint = isCheck
+    ? null
+    : chooseBlueprint(event.subject.code, learner.gradeNumber, kind, term);
   const isMaths = event.subject.code === "MATH";
 
   // Hand-written questions are asked once each, so a topic with few of them gets fewer.
@@ -293,7 +312,9 @@ export async function startPracticeTest(
     return qs.some((q) => q.source === "template") ? Infinity : qs.length;
   };
   const totalCapacity = withQuestions.reduce((s, t) => s + capacity(t.id), 0);
-  const n = Math.min(TEST_LENGTH, blueprint?.totalMarks ?? TEST_LENGTH, totalCapacity);
+  const n = isCheck
+    ? Math.min(checkLength(learner.gradeNumber), totalCapacity)
+    : Math.min(TEST_LENGTH, blueprint?.totalMarks ?? TEST_LENGTH, totalCapacity);
   const counts = questionsPerTopic(withQuestions, n, blueprint, isMaths);
   // Move what a topic cannot hold to topics that can.
   let spare = 0;
@@ -415,6 +436,7 @@ export async function startPracticeTest(
       subjectId: event.subject.id,
       blueprintId: blueprint?.id ?? null,
       minutes: suggestedMinutes(items.length, blueprint),
+      kind: isCheck ? "check" : "full",
       plan: plan as unknown as Prisma.InputJsonValue,
       ...(opts.now && { startedAt: opts.now }),
     },
@@ -453,6 +475,7 @@ export async function testView(db: Db, learnerId: string, testId: string) {
     total: plan.items.length,
     index,
     completed: !!t.completedAt,
+    kind: t.kind,
     minutes: t.minutes,
     startedAt: t.startedAt,
     showsDraft: plan.showsDraft,
@@ -691,6 +714,8 @@ export async function testResult(db: Db, learnerId: string, testId: string) {
     where: {
       learnerProfileId: learnerId,
       subjectId: t.subjectId,
+      // Last time's mark: the same kind of test (a check is never compared with a full test).
+      kind: t.kind,
       completedAt: { not: null, lt: t.completedAt },
     },
     orderBy: { completedAt: "desc" },
@@ -700,6 +725,7 @@ export async function testResult(db: Db, learnerId: string, testId: string) {
     id: t.id,
     subjectCode: t.subject.code,
     title: t.calendarEvent?.title ?? null,
+    kind: t.kind,
     correct: t.correctCount,
     total: t.questionCount,
     // Stage 46: marks so far (the parent may still add marks), and answers waiting.
@@ -733,6 +759,7 @@ export async function practiceTestsForParent(db: Db, parentId: string, childId: 
       marksTotal: true,
       waitingCount: true,
       minutes: true,
+      kind: true,
       plan: true,
       subject: { select: { name: true } },
       calendarEvent: { select: { title: true } },
@@ -963,4 +990,42 @@ export async function scriptedTestAnswer(db: Db, testId: string, index: number, 
   if (v.type === "numeric") return right ? v.answer : String(Number(v.answer) + 1);
   const k = v.choices!.indexOf(v.answer);
   return String(right ? k : (k + 1) % v.choices!.length);
+}
+
+/**
+ * Stage 47: should the child see "Quick check: where are we?" for this test? Only for a test or
+ * exam added at least CHECK_MIN_NOTICE_DAYS before its date, while it is at least
+ * CHECK_OFFER_UNTIL_DAYS away, when a check can be made and none was finished. Returns the
+ * unfinished check to carry on with, if there is one.
+ */
+export async function checkOffer(
+  db: Db,
+  learner: Learner,
+  eventId: string,
+  opts: { allowDraftContent: boolean; now?: Date },
+): Promise<{ continueId: string | null } | null> {
+  if (!z.uuid().safeParse(eventId).success) return null;
+  const event = await db.calendarEvent.findFirst({
+    where: { id: eventId, learnerProfileId: learner.id, kind: { in: ["test", "exam"] } },
+    select: {
+      date: true,
+      createdAt: true,
+      practiceTests: {
+        where: { kind: "check" },
+        select: { id: true, completedAt: true },
+        orderBy: { startedAt: "desc" },
+      },
+    },
+  });
+  if (!event) return null;
+  if (event.practiceTests.some((t) => t.completedAt)) return null;
+  const day = dateToDay(event.date);
+  const today = todayInSA(opts.now);
+  if (daysBetween(today, day) < CHECK_OFFER_UNTIL_DAYS) return null;
+  if (daysBetween(todayInSA(event.createdAt), day) < CHECK_MIN_NOTICE_DAYS) return null;
+  const open = event.practiceTests.find((t) => !t.completedAt);
+  if (open) return { continueId: open.id };
+  return (await canPracticeTest(db, learner, eventId, opts.allowDraftContent))
+    ? { continueId: null }
+    : null;
 }

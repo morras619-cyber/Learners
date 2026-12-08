@@ -12,7 +12,7 @@ import {
 import { IconTile, SOFT_SHADOW } from "@/components/kids/ui";
 import type { Messages } from "@/i18n";
 import { DONE_KINDS, daysBetween, type EventKind, type Occurrence } from "@/lib/calendar";
-import { startTestAction } from "../test/actions";
+import { startCheckAction, startTestAction } from "../test/actions";
 import { childDoneAction } from "./actions";
 
 const ICONS: Record<EventKind, (p: { className?: string }) => ReactNode> = {
@@ -48,6 +48,7 @@ export function EventCard({
   when,
   back,
   canTest = false,
+  check = null,
 }: {
   event: Occurrence;
   m: Messages;
@@ -56,6 +57,8 @@ export function EventCard({
   back: string;
   /** A test or exam with questions in the app: offer a practice test (Stage 31d). */
   canTest?: boolean;
+  /** Stage 47: the "Where are we?" check is offered (continueId: one already started). */
+  check?: { continueId: string | null } | null;
 }) {
   const c = m.calendar;
   const Icon = ICONS[event.kind];
@@ -107,7 +110,8 @@ export function EventCard({
           {event.done && <span className="sr-only">{c.notDone}</span>}
         </form>
       )}
-      {canTest && (
+      {check && <CheckButton eventId={event.id} check={check} m={m} />}
+      {canTest && !check && (
         <form action={startTestAction.bind(null, event.id)}>
           <button
             type="submit"
@@ -118,5 +122,28 @@ export function EventCard({
         </form>
       )}
     </div>
+  );
+}
+
+/** "Quick check: where are we?" (Stage 47): the first thing to do for a test just added. */
+export function CheckButton({
+  eventId,
+  check,
+  m,
+}: {
+  eventId: string;
+  check: { continueId: string | null };
+  m: Messages;
+}) {
+  return (
+    <form action={startCheckAction.bind(null, eventId)}>
+      <button
+        type="submit"
+        className="flex min-h-14 w-full items-center justify-center gap-2 rounded-[18px] bg-gradient-to-b from-[#3cc152] to-[#21a03a] px-3 text-xl font-extrabold text-white transition active:scale-[0.99]"
+      >
+        <TargetIcon className="h-6 w-6" />{" "}
+        {check.continueId ? m.test.checkContinue : m.test.checkStart}
+      </button>
+    </form>
   );
 }

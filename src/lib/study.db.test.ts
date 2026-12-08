@@ -94,8 +94,9 @@ describe("the plan", () => {
       "2027-03-04 study",
       "2027-03-08 study",
       "2027-03-09 study",
-      "2027-03-10 study",
-      "2027-03-11 review",
+      // Stage 47: the dress rehearsal two days before, then one more study day.
+      "2027-03-10 review",
+      "2027-03-11 study",
       "2027-03-12 test_day",
     ]);
     expect(p.plan[0].topics[0]).toMatchObject({ practise: true, evidence: "new" });

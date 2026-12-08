@@ -206,6 +206,14 @@ export const en = {
         ? "1 mark is waiting for a grown-up to check."
         : `${n} marks are waiting for a grown-up to check.`,
     checkedByGrownUp: "Checked by a grown-up",
+    // Stage 47: the "Where are we?" check and the dress rehearsal.
+    checkStart: "Quick check: where are we?",
+    checkContinue: "Carry on with the quick check",
+    checkIntro: "A few questions to see where to start. It's not a test, just a look.",
+    checkTitle: "Quick check",
+    checkDone: "Thanks! Your plan is ready.",
+    checkNext: "Your study plan now knows what to practise first.",
+    rehearsal: "Dress rehearsal",
   },
   /** Daily missions, "Today's adventure" (Stage 32). */
   mission: {

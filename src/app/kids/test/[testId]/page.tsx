@@ -154,12 +154,17 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
       <div lang={htmlLang(learner.language)} className="contents">
         {header}
         <h1 className="sr-only">{m.test.title}</h1>
-        {view.index === 0 && <HelperBubble>{m.test.noHints}</HelperBubble>}
-        <GentleClock
-          startedAt={view.startedAt.toISOString()}
-          minutes={view.minutes}
-          language={learner.language}
-        />
+        {view.index === 0 && (
+          <HelperBubble>{view.kind === "check" ? m.test.checkIntro : m.test.noHints}</HelperBubble>
+        )}
+        {/* Stage 47: the "Where are we?" check has no clock. */}
+        {view.kind !== "check" && (
+          <GentleClock
+            startedAt={view.startedAt.toISOString()}
+            minutes={view.minutes}
+            language={learner.language}
+          />
+        )}
         <TestQuestion
           key={view.index}
           testId={view.id}
@@ -185,6 +190,33 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
     hat: learner.outfitHat,
     background: learner.outfitBackground,
   };
+  if (r.kind === "check") {
+    // Stage 47: no score for the "Where are we?" check; it only shapes the study plan.
+    return (
+      <div lang={htmlLang(learner.language)} className="contents">
+        {header}
+        <FinishCard
+          title={m.test.checkTitle}
+          heading={m.test.checkDone}
+          lines={[
+            m.test.checkNext,
+            ...(r.xpEarned === 0 ? [m.kids.dailyCapReached(XP_DAILY_CAP)] : []),
+          ]}
+          earnedLabel={m.kids.youEarned}
+          xpEarned={r.xpEarned}
+          buddy={<Buddy {...buddy} mood="happy" size="md" />}
+        >
+          {null}
+        </FinishCard>
+        <Link href="/kids/study" className={BTN_PRIMARY}>
+          {m.study.title}
+        </Link>
+        <Link href="/kids/calendar" className={BTN_QUIET}>
+          {m.calendar.open}
+        </Link>
+      </div>
+    );
+  }
   return (
     <div lang={htmlLang(learner.language)} className="contents">
       {header}

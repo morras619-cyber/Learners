@@ -60,6 +60,14 @@ async function EditEvent({ params }: { params: Promise<{ eventId: string }> }) {
       />
       {(event.kind === "test" || event.kind === "exam") && (
         <Link
+          href={`/account/calendar/event/${event.id}/ready`}
+          className="flex min-h-12 items-center justify-center rounded-lg bg-blue-700 px-4 text-lg font-semibold text-white"
+        >
+          Ready for the test? How to help tonight
+        </Link>
+      )}
+      {(event.kind === "test" || event.kind === "exam") && (
+        <Link
           href={`/account/calendar/plan/${event.childId}`}
           className="flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 text-lg font-semibold"
         >

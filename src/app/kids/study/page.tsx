@@ -21,10 +21,10 @@ import { htmlLang, toLanguage } from "@/i18n/languages";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { todaysSession } from "@/lib/study";
-import { canPracticeTest } from "@/exams/practice-test";
+import { canPracticeTest, checkOffer } from "@/exams/practice-test";
 import { startTestAction } from "../test/actions";
 import type { PlanTopic } from "@/lib/study-plan";
-import { whenWords } from "../calendar/EventCard";
+import { CheckButton, whenWords } from "../calendar/EventCard";
 import { KidsPage } from "../KidsPage";
 import { bookDayDoneAction } from "./actions";
 
@@ -79,6 +79,13 @@ async function Study() {
   const canTest =
     session?.kind === "review" &&
     (await canPracticeTest(getDb(), learner, session.test.eventId, getConfig().allowDraftContent));
+  // Stage 47: on a study day, the "Where are we?" check comes first while it is offered.
+  const check =
+    session?.kind === "study"
+      ? await checkOffer(getDb(), learner, session.test.eventId, {
+          allowDraftContent: getConfig().allowDraftContent,
+        })
+      : null;
 
   return (
     <div lang={htmlLang(learner.language)} className="contents">
@@ -127,6 +134,14 @@ async function Study() {
               </span>
             )}
           </div>
+          {check && (
+            <>
+              <HelperBubble>{m.test.checkIntro}</HelperBubble>
+              <div className="w-full">
+                <CheckButton eventId={session.test.eventId} check={check} m={m} />
+              </div>
+            </>
+          )}
           {session.done && (
             <p className="text-brand-teal flex w-full items-center justify-center gap-2 rounded-[22px] bg-[#e3f6f3] p-4 text-xl font-extrabold">
               <Check className="h-7 w-7" /> {t.done}
