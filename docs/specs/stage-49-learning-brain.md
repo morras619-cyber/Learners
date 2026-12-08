@@ -1,6 +1,8 @@
 # Stage 49: The Learning Brain, proven on Grade 6 fractions
 
-Status: **revised plan (version 2, 8 December 2026), waiting for the founder's approval.**
+Status: **final plan (version 3, 8 December 2026), waiting for the founder's approval.** The
+direction and the order of parts are approved (third review, section 15); **nothing more is
+built until this final plan is approved.**
 Part 49a (help, then try again) was built under the first approval and is waiting for review;
 section 17 lists what it still needs to meet the decisions below. Nothing else is built.
 
@@ -91,7 +93,8 @@ Rules:
 
 - **Only the first independent try counts** (decision 2). Tries after help, and first tries
   made after opening a hint or "Show me how", are recorded as **supported** and never count
-  towards "Can do it alone", "Remembers it" or "Can use it" (section 4).
+  towards "Can do it alone", "Remembers it" or "Can use it" (section 4). This is about the
+  **academic record only**; rewards follow their own rules (section 4.10).
 - **A retry is never proof** (decision 9): the same question after its answer or explanation was
   shown, and the twin straight after an explanation, are supported tries by definition.
 - **At most two extra tries per question**, so a child is never stuck in a loop. "Show me the
@@ -100,7 +103,9 @@ Rules:
 - **No help during "show what you know" moments:** practice tests, mastery and memory
   challenges, check-ups and re-checks stay without help (that is what makes them honest). They
   end with **"Let's look at the tricky ones"** (part 49d).
-- **XP:** the usual session XP (effort counts), within the daily cap. No extra XP for retries.
+- **Rewards are never taken away for asking for help** (third review, decision 3): a hint, a
+  worked example, a retry or "Show me the answer" never costs a child stars, XP or mission
+  progress. See section 4.10.
 - **Grades 1-3:** the same ladder with the same short words; read-aloud later.
 - **Written answers** (typed, marked by the parent) are not part of the ladder: the app cannot
   tell they are wrong. The parent's marking guide shows the right points.
@@ -186,8 +191,15 @@ can run out of unfamiliar questions; the honest result is then "not enough evide
 
 ### 4.6 The four levels, with defined rules (decisions 6 and 11)
 
-Each level is worked out from the history by rules kept in **one rules file** (first guesses
-until real children and a teacher have looked, like every number here). Levels build on each
+Each level is worked out from the history by rules kept in **one rules file**.
+
+**These rules are provisional hypotheses** (third review, decision 4): sensible first rules,
+not scientifically validated or definitive standards of mastery. They will be evaluated and
+calibrated through the pilot and the teacher review. So the app never says "mastered",
+"proven" or "certified" to a parent or child; the report says what the child did ("right on 9
+of the last 10 new questions, over 4 days") next to the level word, with "how sure we are",
+and a short "How we decide" note says the rules are early ones being checked with teachers.
+Every change to a rule is dated in the rules file, so past reports can be explained. Levels build on each
 other: a child is only at "Remembers it" if they are also at "Can do it alone".
 
 | Level                  | Means                                            | Evidence needed (first guesses)                                                                                                                                                                                       |
@@ -241,6 +253,74 @@ after" rule (6+ answers on each side, the "after" ones on 2+ days, and 20 points
 counted on **independent** answers only, and always "after practice", never "because of
 Learners".
 
+### 4.9 Occasional mistakes are not weaknesses (third review, decision 5)
+
+Every child makes slips. The Brain only calls something a **weakness** when there is a
+**pattern**, never from one answer or one session:
+
+| What happened                                            | What the Brain does                                                                                                             |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| One wrong answer                                         | Help in the moment (section 3). Recorded. **No diagnosis**, nothing told to the parent.                                         |
+| A few wrong answers in one session                       | Still no diagnosis (the existing rule: never from one session). The next practice gives a few more questions on that skill.     |
+| Low on **independent** answers over 2+ days and 2+ kinds | "Still learning" or "needs help" on that skill (the existing evidence rule), with "how sure we are".                            |
+| The same mix-up 2+ times, in 2+ kinds, on 2+ days        | The mix-up is "likely" (existing rule; 3+ times if every sighting was a tapped answer, which could be a guess).                 |
+| A pattern that continues (section 4.7)                   | The prerequisite check: is an earlier skill the cause?                                                                          |
+| Right again later                                        | A mix-up is "grown out of" after 3 right answers where it could have shown (existing rule); a weakness eases with new evidence. |
+
+- A **weakness is only confirmed** by independent evidence: supported tries can show a child is
+  learning, never that they are weak or strong.
+- Patterns use **recent** evidence (the existing last-12 window), so an old weakness does not
+  follow a child forever.
+- The parent sees a weakness only with "how sure we are", and never the word "struggling".
+
+### 4.10 The academic record and rewards are kept apart (third review, decisions 3 and 6)
+
+Two separate things, with a wall between them:
+
+- **The academic record** (the Learning Brain): evidence, levels, weaknesses, the parent's
+  report. Accurate above all.
+- **Rewards** (XP, the mastery-challenge star, buddy outfits, mission ticks, the "Next" and
+  "Well done" messages): for **taking part, keeping going and finishing**. Cosmetic only, a
+  small daily cap, no buying, no loot boxes, no streaks that can be lost (CLAUDE.md).
+
+The rules:
+
+1. **Rewards never feed the academic record.** No level, weakness or report line ever reads XP,
+   stars or missions.
+2. **Rewards only ever add.** Two existing rewards look at right answers: the mastery-challenge
+   star (earned in a challenge that never has hints, so help can never cost it) and the small
+   "a weak topic improved" XP bonus (5 XP). That bonus will count right answers **with or
+   without help**, so using help can never cost it. Neither is ever shown as academic progress.
+3. **Asking for help never costs a reward.** Using a hint, an example, a retry or "Show me the
+   answer" earns the same session XP and mission progress as not using them.
+4. **Persistence is rewarded** with words now ("You worked out 2 more with help", "Well done
+   for trying again") and, if you agree (section 14), a small cosmetic sticker. No extra XP per
+   retry: XP for each retry would reward getting the first try wrong on purpose.
+5. **Parent screens show the academic record, not rewards,** as progress. XP and stars appear
+   only on the child's screens (and in the data download, labelled as rewards).
+
+**One rule for every path** (decision 6). The code decides "independent or supported" in **one
+place**, used by everyday practice, fractions practice, challenges, tests and the history; a
+test walks every path below and checks they agree.
+
+| What the child did                                      | Academic record: independent? | Academic record: kept as | Question difficulty (the 1-3 marker beside a question) | Rewards (XP, missions)         |
+| ------------------------------------------------------- | ----------------------------- | ------------------------ | ------------------------------------------------------ | ------------------------------ |
+| First try, no help, question new to them                | **Yes**                       | independent              | may go up or down (as today)                           | as usual                       |
+| First try after opening the hint                        | No                            | supported                | stays the same (no climb, no drop)                     | as usual (never less)          |
+| First try after "Show me how" (a similar example)       | No                            | supported                | stays the same                                         | as usual                       |
+| First try on a question seen before (or its answer)     | No                            | supported (familiar)     | as today                                               | as usual                       |
+| Retry of the same question after help                   | No                            | supported                | unchanged                                              | as usual; no extra XP          |
+| Twin after the explanation                              | No                            | supported                | unchanged                                              | as usual; no extra XP          |
+| "Show me the answer"                                    | No                            | supported (shown)        | unchanged                                              | as usual                       |
+| "I'm not sure yet" (fractions)                          | No (counts as not yet right)  | independent "not yet"    | as a wrong answer                                      | as usual                       |
+| "Practise with hints" (fractions)                       | No                            | supported                | n/a                                                    | as usual                       |
+| Check-up, re-check, test, challenge (no help available) | Yes, if the question is new   | independent              | n/a                                                    | as usual; star for a challenge |
+| Written answer marked by the parent                     | Yes, if the question is new   | independent              | n/a                                                    | as usual                       |
+
+The difficulty marker is a teaching choice (which numbers to give next), not a reward and not
+mastery; a supported answer neither raises nor lowers it, so a child is never moved down for
+asking for help.
+
 ## 5. Teaching in a different way (fractions first)
 
 Four approaches. The app tries another when one does not lead to better first-try answers.
@@ -285,13 +365,14 @@ are never punished, and the parent's study days and minutes still decide how muc
 
 ## 8. Telling the parent what matters
 
-- **A weekly report** (decision 5), **always on the parent's dashboard**: "This week: what Lerato
+- **A weekly report** (decision 5), **always on the parent's dashboard**, whether or not
+  notifications are on: "This week: what Lerato
   learnt, what she can now do alone, what she still remembers, one thing to try together."
   Words first, numbers only with enough evidence, "how sure we are", "not enough evidence yet"
   where that is the truth. Past weeks stay available.
-- **A Sunday-evening phone notification is optional:** the parent chooses it in the settings
-  (suggested: off until they switch it on; decision 2 in section 14). It only says the report is
-  ready; no child data in the notification text.
+- **A Sunday-evening phone notification is optional and starts OFF** (third review, decision
+  2). The parent can switch it on in the settings. It only says the report is ready; no child
+  data in the notification text.
 - **"This needs you" notes**, only on clear evidence over time:
   - stuck on a skill after three rounds (exists: "a teacher could help find out why");
   - an earlier skill seems to be the real gap (section 4.7);
@@ -365,20 +446,15 @@ foundations in 49b are built so they can be added as content); subscription and 
   are drafts waiting for the teacher review.
 - **Whether it works** can only be shown by the pilot.
 
-## 14. Decisions for you (second review)
+## 14. Decisions for you (final plan)
 
-1. **Approve this revised plan** (sections 3, 4, 8, 10 and 17), including the new order of parts:
-   the Learning Brain foundations (49b) straight after the 49a fixes?
-2. **The Sunday notification:** off until the parent switches it on (suggested), or on by
-   default with an easy switch-off?
-3. **Retrying hints opened before the first answer:** in everyday practice the hint button
-   stays (it helps), but an answer after opening it becomes "supported" and no longer counts
-   towards stars and levels. A child may notice fewer stars when they use hints. Agree
-   (suggested)?
-4. **The level rules in 4.6** as first guesses, to be tuned after the pilot and the teacher
-   review?
-5. **Cost:** none for building. The pilot needs hosting, the lawyer and a teacher (already on
-   your list); I will cost them in the pilot plan.
+1. **Approve this final plan**, so I can start the 49a fixes (section 17) and then 49b?
+2. **A persistence sticker** (section 4.10, rule 4): a cosmetic sticker for the buddy after a
+   week in which the child finished questions with help, for example "Never gave up". Suggested
+   yes; or words only for now?
+
+Already decided, no longer open: the order of parts, the notification (off until switched on),
+no lost rewards for help, the level rules as provisional.
 
 **Flagged for the lawyer (open question 84, unchanged):** the Learning Brain is a profile of a
 child's learning. Is that "profiling" under POPIA, what must the notice say, and what consent
@@ -415,6 +491,26 @@ should really help kids develop." Part 49a was built on this.
     learning history.
 11. Acknowledge insufficient evidence; never claim mastery from too few questions or from
     repeated assisted attempts.
+
+**Third review (8 December 2026):**
+
+1. The revised direction and order of development are approved, subject to the safeguards
+   below. Implementation stays paused until the final plan is approved.
+2. Sunday notifications start OFF; the weekly report is always on the parent dashboard;
+   parents can switch notifications on.
+3. Children must not lose stars or rewards for using hints. Academic mastery and gamification
+   are separate: hints and supported attempts never count towards independent mastery, but
+   children are still rewarded for taking part, persistence and finishing. Seeking help is
+   encouraged, not discouraged.
+4. The four levels and their first rules are approved as **provisional hypotheses**: not
+   presented as validated or definitive, and calibrated through the pilot and teacher review.
+5. Tell occasional mistakes apart from real recurring weaknesses: one wrong answer never
+   triggers a weakness; use patterns, prerequisite checks and independent assessments.
+6. The independent/supported distinction is the same across everyday practice, fractions
+   practice, hints, worked examples, retries and every reward calculation. Stars, XP and
+   rewards must never distort the academic record.
+
+Where these live: 2 -> section 8; 3 and 6 -> 3 and 4.10; 4 -> 4.6; 5 -> 4.9.
 
 Most important: Stage 49 lays the foundations of the complete Learning Brain, proven on Grade 6
 fractions, designed for every subject, grade and kind of assessment. Where each decision lives
@@ -479,15 +575,20 @@ Checked against the code, not from memory:
    question keeps only the first one listed, so the hint could name a mix-up the answer does
    not prove. Fix: such an answer gets the general hint and is stored with no mix-up; a test for
    it.
-2. **Hints opened before the first answer (decision 2).** Everyday practice does not record
-   that the child opened the hint or "Show me how" before answering, so that answer still counts
-   towards stars and levels as if it were independent (fractions practice already records it
-   and does not count "practise with hints" at all). Fix: record it, and treat the answer as
-   supported.
-3. **Tap questions:** today they always get the general hint after a wrong answer. That already
+2. **Hints opened before the first answer (decisions 2 and 6).** Everyday practice does not
+   record that the child opened the hint or "Show me how" before answering, so that answer is
+   treated as independent and can move the difficulty marker (fractions practice already
+   records it and does not count "practise with hints" at all). Fix: record it; the answer is
+   supported in the academic record and leaves the difficulty marker as it is; **rewards are
+   unchanged** (section 4.10). No child loses a star: the only star comes from mastery
+   challenges, which have no hints.
+3. **One place decides "independent or supported"** (section 4.10), used by everyday and
+   fractions practice, with the test that walks every path. 49b then moves the rest of the app
+   onto it.
+4. **Tap questions:** today they always get the general hint after a wrong answer. That already
    meets decision 1; mistake-specific hints for tap questions wait until their wrong options are
    linked to written, reviewed mix-ups.
-4. **Retries and twins (decision 9):** never counted as evidence. Already true; kept.
-5. **The browser tests and full checks** for 49a were running when work paused (the first run
-   failed only because the test mail server had stopped; all 2,801 unit and database tests
-   passed). They will be re-run with the fixes.
+5. **Retries and twins (decision 9):** never counted as evidence. Already true; kept.
+6. **Checks:** with the test mail server running again, the browser tests that failed in the
+   first run now pass, and all 2,801 unit and database tests pass. Everything is re-run with
+   the fixes.

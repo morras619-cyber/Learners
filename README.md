@@ -765,7 +765,9 @@ that is already in the database.
     AI marking (founder decision). **49a built** (help, then try again, in all everyday
     practice and Grade 6 fractions practice), waiting for review. **Plan revised after the
     founder's second review** (skills, a learning history, independent vs supported evidence,
-    four defined levels, "not enough evidence", looking underneath at earlier skills, the
-    report on the dashboard) - **waiting for approval**; nothing more built until then.
+    four provisional levels, "not enough evidence", slips told apart from real weaknesses,
+    looking underneath at earlier skills, rewards kept apart from the academic record, the
+    report on the dashboard with notifications off until a parent switches them on) - final
+    plan **waiting for approval**; nothing more built until then.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
