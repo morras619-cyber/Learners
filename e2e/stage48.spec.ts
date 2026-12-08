@@ -62,6 +62,8 @@ test("a Grade 7 child writes Life Orientation answers; the parent checks them", 
   await parent.locator("label", { hasText: "Zebra" }).click();
   await parent.getByLabel("PIN (4 numbers)").fill("1357");
   await parent.getByLabel("Type the PIN again").fill("1357");
+  for (const art of ["Visual Arts", "Music"])
+    await parent.getByRole("checkbox", { name: art, exact: true }).check();
   await parent.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
   await parent.getByRole("button", { name: "Add child" }).click();
   await expect(parent).toHaveURL(/notice=child_added/);
