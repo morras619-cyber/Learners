@@ -44,6 +44,7 @@ import {
   type Misconception,
 } from "./generators";
 import { lessonScreen, type LessonStep } from "./import";
+import { twinStrictness, type HelpStep } from "@/practice/help";
 
 export const QUESTIONS_PER_SKILL = 2;
 export const MAX_FOLLOW_UPS = 4;
@@ -87,7 +88,31 @@ type DxPlan = {
   followUps: number;
   /** A re-check had to use a form practised in the last few days (none fresh were left). */
   reusedForms?: true;
+  /** Stage 49a: the open help step after a wrong first answer (server only). */
+  pending?: DxPending;
 };
+
+/**
+ * Stage 49a, help then try again, in "practise with hints" and "practise on my own" (never in
+ * check-ups and "show what you learnt", which find out rather than teach). The same ladder as
+ * everyday practice (src/practice/help.ts): a hint and the same question again, then the first
+ * question explained and a twin to try alone. Only the first try is evidence.
+ */
+type DxPending = {
+  index: number;
+  step: HelpStep;
+  /** Step "again": the wrong first choice (multiple choice only). */
+  ruledOut: string[];
+  /** Step "again": what the child answered first, as shown to them; null for "not sure". */
+  given: string | null;
+  /** The mix-up the last wrong answer showed, if any (explained in the help). */
+  misconception: string | null;
+  /** Step "twin": the twin, with its answer (never sent to the phone). */
+  twin?: PlanItem;
+};
+
+/** Practice kinds with help after a wrong answer. */
+const HELP_KINDS: readonly DxKind[] = ["guided", "independent"];
 
 const readPlan = (json: Prisma.JsonValue) => json as unknown as DxPlan;
 const asJson = (plan: DxPlan) => plan as unknown as Prisma.InputJsonValue;
@@ -628,17 +653,82 @@ export type DxScreenQuestion = {
   hint: string | null;
 };
 
+/** The question as the screen shows it: never its answer. */
+function screenQuestion(q: DxQuestion, kind: DxKind): DxScreenQuestion {
+  return {
+    type: q.type,
+    prompt: q.prompt,
+    choices: q.type === "multiple_choice" ? q.choices : null,
+    visual: q.visual ?? null,
+    allowWhole: q.type === "fraction" ? q.allowWhole : false,
+    hint: kind === "guided" && q.hint ? q.hint : null,
+  };
+}
+
+/** The right answer as the child reads it (a choice's words, not its key). */
+const answerLabel = (q: DxQuestion) =>
+  q.type === "multiple_choice"
+    ? (q.choices.find((c) => c.key === q.answer)?.label ?? q.answer)
+    : q.answer;
+
+/** Why a wrong answer that matches a known mix-up is wrong, in the child's words. */
+const mixUpText = (language: Language, code: string | null) =>
+  code ? (messagesFor(language).dx.mixUp[code as Misconception] ?? null) : null;
+
+/** A question explained: its answer, the worked step, and the mix-up the child's answer showed. */
+export type DxExplained = { correctAnswer: string; workedStep: string; mixUp: string | null };
+
+/** Stage 49a: the open help step, as the screen shows it (no answer while a try is open). */
+export type DxHelpView =
+  | { step: "again"; ruledOut: string[]; hint: string; given: string | null }
+  | { step: "twin"; first: DxExplained; twin: DxScreenQuestion };
+
+function dxHelpView(plan: DxPlan, kind: DxKind): DxHelpView | null {
+  const p = plan.pending;
+  if (!p) return null;
+  const q = plan.items[p.index].q;
+  if (p.step === "again") {
+    return {
+      step: "again",
+      ruledOut: p.ruledOut,
+      // The mix-up the first answer showed says most; otherwise the question's own hint.
+      hint: mixUpText(plan.language, p.misconception) ?? q.hint,
+      given: p.given,
+    };
+  }
+  return {
+    step: "twin",
+    first: {
+      correctAnswer: answerLabel(q),
+      workedStep: q.workedStep,
+      mixUp: mixUpText(plan.language, p.misconception),
+    },
+    twin: screenQuestion(p.twin!.q, kind),
+  };
+}
+
 /** What the check-up/practice screen shows. Never includes the answer to the current question. */
 export async function dxView(db: Db, learnerId: string, sessionId: string) {
   const s = await ownSession(db, learnerId, sessionId);
   if (!s) return null;
   const plan = readPlan(s.plan);
-  const index = s._count.attempts;
-  const item = s.completedAt ? undefined : plan.items[index];
-  const q = item?.q;
+  const kind = s.kind as DxKind;
+  // While help is open the child is still on that question (even if it was the last one).
+  const p = plan.pending;
+  const index = p ? p.index : s._count.attempts;
+  const item = p ? plan.items[p.index] : s.completedAt ? undefined : plan.items[index];
+  const rightWithHelp = HELP_KINDS.includes(kind)
+    ? await db.helpTry.count({
+        where: {
+          learnerProfileId: learnerId,
+          isCorrect: true,
+          attempt: { practiceSessionId: s.id },
+        },
+      })
+    : 0;
   return {
     sessionId: s.id,
-    kind: s.kind as DxKind,
+    kind,
     topic: s.topic,
     skillId: s.skill?.id ?? null,
     skillName: s.skill ? (plan.language === "af" ? s.skill.childNameAf : s.skill.childName) : null,
@@ -647,16 +737,10 @@ export async function dxView(db: Db, learnerId: string, sessionId: string) {
     index,
     completed: !!s.completedAt,
     xpEarned: s.xpEntries.reduce((n, x) => n + x.amount, 0),
-    current: q
-      ? ({
-          type: q.type,
-          prompt: q.prompt,
-          choices: q.type === "multiple_choice" ? q.choices : null,
-          visual: q.visual ?? null,
-          allowWhole: q.type === "fraction" ? q.allowWhole : false,
-          hint: s.kind === "guided" && q.hint ? q.hint : null,
-        } satisfies DxScreenQuestion)
-      : null,
+    // During the twin step the twin is on screen.
+    current: item ? screenQuestion(p?.step === "twin" ? p.twin!.q : item.q, kind) : null,
+    help: dxHelpView(plan, kind),
+    rightWithHelp,
   };
 }
 
@@ -673,6 +757,11 @@ export type DxAnswerResult =
         mixUp: string | null;
       } | null;
       xp?: { earned: number; reachedDailyCap: boolean };
+      /**
+       * Stage 49a: a wrong first answer in practice opens help; the feedback then has no
+       * answer or worked step yet (the child has not finished with this question).
+       */
+      help: DxHelpView | null;
     }
   | {
       ok: false;
@@ -714,18 +803,46 @@ export async function submitDx(
     misconception = marked.misconception;
   }
 
+  // Moving on to the next question closes any help still open (the screen always finishes it
+  // first; only a script could skip it). Nothing more is recorded for the skipped help.
+  plan.pending = undefined;
+
   // Check-ups dig deeper after a wrong or "not sure" answer.
   if (kind === "checkup" && !correct && !item.followUp && plan.followUps < MAX_FOLLOW_UPS) {
-    const learner = await db.learnerProfile.findUnique({
-      where: { id: learnerId },
-      select: { id: true, gradeNumber: true, language: true, homeLanguage: true, artForms: true },
-    });
-    const content = learner && (await topicContent(db, learner, s.topicId, opts.allowDraftContent));
+    const content = await contentFor(db, learnerId, s.topicId, opts.allowDraftContent);
     const next =
       content && followUpFor(content, plan, item, misconception, rng, messagesFor(plan.language));
     if (next) {
       plan.items.push(next);
       plan.followUps++;
+    }
+  }
+
+  // Stage 49a: in practice, a wrong first answer (or "not sure") opens help, then another try.
+  if (HELP_KINDS.includes(kind) && !correct) {
+    const ruledOut = q.type === "multiple_choice" && !input.notSure ? [answerGiven] : [];
+    const given = input.notSure
+      ? null
+      : q.type === "multiple_choice"
+        ? (q.choices.find((c) => c.key === answerGiven)?.label ?? answerGiven)
+        : answerGiven;
+    // With one choice left, trying again would be a guess: straight to a twin.
+    const guessOnly = q.type === "multiple_choice" && q.choices.length - ruledOut.length <= 1;
+    if (!guessOnly) {
+      plan.pending = { index: input.index, step: "again", ruledOut, given, misconception };
+    } else {
+      const content = await contentFor(db, learnerId, s.topicId, opts.allowDraftContent);
+      const twin = content && findDxTwin(content, plan, item, rng, messagesFor(plan.language));
+      if (twin) {
+        plan.pending = {
+          index: input.index,
+          step: "twin",
+          ruledOut: [],
+          given: null,
+          misconception,
+          twin,
+        };
+      }
     }
   }
   const finished = input.index === plan.items.length - 1;
@@ -778,9 +895,20 @@ export async function submitDx(
       );
     });
     const showFeedback = kind === "guided" || kind === "independent";
+    if (plan.pending) {
+      // Help is open: not quite, and the answer stays a secret for now.
+      return {
+        ok: true,
+        finished,
+        feedback: { correct: false, correctAnswer: "", workedStep: "", mixUp: null },
+        xp,
+        help: dxHelpView(plan, kind),
+      };
+    }
     return {
       ok: true,
       finished,
+      help: null,
       feedback: showFeedback
         ? {
             correct,
@@ -804,6 +932,178 @@ export async function submitDx(
     }
     throw e;
   }
+}
+
+/** The topic content this child may see (for follow-ups and twins). */
+async function contentFor(db: Db, learnerId: string, topicId: string, allowDraft: boolean) {
+  const learner = await db.learnerProfile.findUnique({
+    where: { id: learnerId },
+    select: { id: true, gradeNumber: true, language: true, homeLanguage: true, artForms: true },
+  });
+  return learner && topicContent(db, learner, topicId, allowDraft);
+}
+
+/**
+ * Is a twin fair, not the same question in disguise? Always a different question; then, how
+ * strict (see isFairTwin in src/practice/help.ts): 2 = a different answer that is not one of
+ * the first question's choices, 1 = a different answer, 0 = only a different question.
+ */
+export function fairDxTwin(first: DxQuestion, twin: DxQuestion, strictness: 0 | 1 | 2) {
+  const same =
+    twin.prompt === first.prompt &&
+    JSON.stringify(twin.visual ?? null) === JSON.stringify(first.visual ?? null);
+  if (same) return false;
+  const answer = answerLabel(twin);
+  if (strictness >= 1 && answer === answerLabel(first)) return false;
+  if (strictness >= 2 && first.type === "multiple_choice") {
+    if (first.choices.some((c) => c.label === answer)) return false;
+  }
+  return true;
+}
+
+/**
+ * A twin for a question: the same form of question with new numbers, or else another practice
+ * form of the same skill (never a re-check form, kept to show what stuck). It is not any
+ * question already in this session. Null if no fair twin turns up.
+ */
+function findDxTwin(
+  content: Content,
+  plan: DxPlan,
+  item: PlanItem,
+  rng: Rng,
+  m: Messages,
+): PlanItem | null {
+  const skill = content.skills.find((s) => s.id === item.skillId);
+  if (!skill) return null;
+  const forms = practiceItems(skill);
+  const key = (q: DxQuestion) => `${q.prompt}|${JSON.stringify(q.visual ?? null)}`;
+  const inSession = new Set(plan.items.map((i) => key(i.q)));
+  const TRIES = 40;
+  for (const rows of [forms.filter((i) => i.id === item.itemId), forms]) {
+    if (rows.length === 0) continue;
+    for (let n = 0; n < TRIES; n++) {
+      const made = makeItem(skill, pick(rng, rows), rng, m);
+      if (inSession.has(key(made.q))) continue;
+      if (fairDxTwin(item.q, made.q, twinStrictness(n, TRIES))) return made;
+    }
+  }
+  return null;
+}
+
+export type DxHelpResult =
+  | {
+      ok: true;
+      outcome: "got_it" | "twin" | "explained" | "twin_right" | "twin_wrong" | "shown";
+      /** The question just tried, explained (after "twin", the first one is inside `help`). */
+      explained: DxExplained;
+      help: DxHelpView | null;
+      finished: boolean;
+    }
+  | {
+      ok: false;
+      reason: "not_found" | "already_answered" | "not_a_number" | "not_a_fraction" | "bad_choice";
+    };
+
+/** Stage 49a: a try after help in fractions practice, or "Show me the answer". */
+export async function submitDxHelp(
+  db: Db,
+  learnerId: string,
+  input: { sessionId: string; index: number; step: HelpStep; answer?: string; gaveUp?: boolean },
+  opts: { allowDraftContent: boolean; now?: Date; rng?: Rng },
+): Promise<DxHelpResult> {
+  const now = opts.now ?? new Date();
+  const rng = opts.rng ?? Math.random;
+  const s = await ownSession(db, learnerId, input.sessionId);
+  if (!s) return { ok: false, reason: "not_found" };
+  const kind = s.kind as DxKind;
+  const plan = readPlan(s.plan);
+  const p = plan.pending;
+  if (!HELP_KINDS.includes(kind) || !p || p.index !== input.index || p.step !== input.step) {
+    return { ok: false, reason: "already_answered" };
+  }
+  const item = plan.items[p.index];
+  const tried = p.step === "twin" ? p.twin! : item;
+  const q = tried.q;
+  const attempt = await db.attempt.findUnique({
+    where: { practiceSessionId_questionIndex: { practiceSessionId: s.id, questionIndex: p.index } },
+    select: { id: true },
+  });
+  if (!attempt) return { ok: false, reason: "not_found" };
+
+  let answerGiven = "";
+  let correct = false;
+  let misconception: string | null = null;
+  if (!input.gaveUp) {
+    const answer = (input.answer ?? "").trim();
+    // The choice already tried is greyed out on the screen: it cannot be tapped again.
+    if (p.step === "again" && p.ruledOut.includes(answer))
+      return { ok: false, reason: "bad_choice" };
+    const marked = markDx(q, answer);
+    if (!marked.ok) return { ok: false, reason: marked.reason };
+    ({ answerGiven, correct, misconception } = marked);
+  }
+
+  let outcome: Extract<DxHelpResult, { ok: true }>["outcome"];
+  let next: DxPending | undefined;
+  if (input.gaveUp) outcome = "shown";
+  else if (p.step === "twin") outcome = correct ? "twin_right" : "twin_wrong";
+  else if (correct) outcome = "got_it";
+  else {
+    const content = await contentFor(db, learnerId, s.topicId, opts.allowDraftContent);
+    const twin = content && findDxTwin(content, plan, item, rng, messagesFor(plan.language));
+    outcome = twin ? "twin" : "explained";
+    if (twin) {
+      next = { index: p.index, step: "twin", ruledOut: [], given: null, misconception, twin };
+    }
+  }
+  plan.pending = next;
+
+  try {
+    await db.$transaction(async (tx) => {
+      await tx.helpTry.create({
+        data: {
+          attemptId: attempt.id,
+          learnerProfileId: learnerId,
+          step: p.step,
+          // Step "again" always shows a hint (the mix-up or the question's own hint).
+          help: p.step === "twin" ? "explanation" : "hint",
+          ...(p.step === "twin" && {
+            shown: {
+              prompt: q.prompt,
+              choices: q.type === "multiple_choice" ? q.choices : null,
+              correctAnswer: q.answer,
+              workedStep: q.workedStep,
+              generatorKey: tried.generatorKey,
+              diagnosticItemId: tried.itemId,
+            },
+          }),
+          answerGiven,
+          isCorrect: correct,
+          gaveUp: !!input.gaveUp,
+          misconceptionCode: misconception,
+          answeredAt: now,
+        },
+      });
+      await tx.practiceSession.update({ where: { id: s.id }, data: { plan: asJson(plan) } });
+    });
+  } catch (e) {
+    // Two taps at once: one try per step.
+    if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") {
+      return { ok: false, reason: "already_answered" };
+    }
+    throw e;
+  }
+  return {
+    ok: true,
+    outcome,
+    explained: {
+      correctAnswer: answerLabel(q),
+      workedStep: q.workedStep,
+      mixUp: correct ? null : mixUpText(plan.language, misconception),
+    },
+    help: dxHelpView(plan, kind),
+    finished: !next && p.index === plan.items.length - 1,
+  };
 }
 
 /** The next question to dig deeper after a wrong answer, or null. */
@@ -868,7 +1168,35 @@ export async function scriptedDxAnswer(
   how: "right" | "wrong" | { misconception: string },
 ): Promise<string> {
   const s = await db.practiceSession.findUniqueOrThrow({ where: { id: sessionId } });
-  const q = readPlan(s.plan).items[index].q;
+  return scriptedFor(readPlan(s.plan).items[index].q, how);
+}
+
+/**
+ * Stage 49a: the next help try a child would make, right or wrong (never a choice already
+ * ruled out). Only for the demo history and tests; null when no help is open.
+ */
+export async function scriptedDxHelp(
+  db: Db,
+  sessionId: string,
+  right: boolean,
+): Promise<{ index: number; step: HelpStep; answer: string } | null> {
+  const s = await db.practiceSession.findUniqueOrThrow({ where: { id: sessionId } });
+  const plan = readPlan(s.plan);
+  const p = plan.pending;
+  if (!p) return null;
+  const q = p.step === "twin" ? p.twin!.q : plan.items[p.index].q;
+  return {
+    index: p.index,
+    step: p.step,
+    answer: scriptedFor(q, right ? "right" : "wrong", p.ruledOut),
+  };
+}
+
+function scriptedFor(
+  q: DxQuestion,
+  how: "right" | "wrong" | { misconception: string },
+  avoid: string[] = [],
+): string {
   if (how === "right") return q.answer;
   if (typeof how === "object") {
     const hit = Object.entries(q.wrong).find(([, code]) => code === how.misconception);
@@ -876,8 +1204,9 @@ export async function scriptedDxAnswer(
   }
   // A wrong answer that points to no particular misunderstanding, where there is one.
   if (q.type === "multiple_choice") {
-    const plain = q.choices.find((c) => c.key !== q.answer && !q.wrong[c.key]);
-    return (plain ?? q.choices.find((c) => c.key !== q.answer)!).key;
+    const open = q.choices.filter((c) => c.key !== q.answer && !avoid.includes(c.key));
+    const plain = open.find((c) => !q.wrong[c.key]);
+    return (plain ?? open[0] ?? q.choices.find((c) => c.key !== q.answer)!).key;
   }
   if (q.type === "numeric") {
     let n = Number(q.answer) + 1;

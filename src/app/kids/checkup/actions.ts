@@ -5,7 +5,14 @@ import { z } from "zod";
 import { getDb } from "@/db/client";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
-import { completeLesson, startCheckup, submitDx, type DxAnswerResult } from "@/diagnosis/checkup";
+import {
+  completeLesson,
+  startCheckup,
+  submitDx,
+  submitDxHelp,
+  type DxAnswerResult,
+  type DxHelpResult,
+} from "@/diagnosis/checkup";
 import { startPlannedStep, type StepKind } from "@/diagnosis/report";
 
 /** Start (or carry on) today's check-up for a topic. */
@@ -70,6 +77,25 @@ export async function dxAnswerAction(input: z.infer<typeof AnswerInput>): Promis
   if (!parsed.success) return { ok: false, reason: "not_found" };
   // submitDx checks the session belongs to THIS child.
   return submitDx(getDb(), learner.id, parsed.data, {
+    allowDraftContent: getConfig().allowDraftContent,
+  });
+}
+
+const HelpInput = z.object({
+  sessionId: z.string().max(64),
+  index: z.number().int().min(0).max(100),
+  step: z.enum(["again", "twin"]),
+  answer: z.string().max(50).optional(),
+  gaveUp: z.boolean().optional(),
+});
+
+/** Stage 49a: a try after help in fractions practice, or "Show me the answer". */
+export async function dxHelpAction(input: z.infer<typeof HelpInput>): Promise<DxHelpResult> {
+  const { learner } = await requireChild();
+  const parsed = HelpInput.safeParse(input);
+  if (!parsed.success) return { ok: false, reason: "not_found" };
+  // submitDxHelp checks the session belongs to THIS child and that this help step is open.
+  return submitDxHelp(getDb(), learner.id, parsed.data, {
     allowDraftContent: getConfig().allowDraftContent,
   });
 }

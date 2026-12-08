@@ -617,12 +617,19 @@ describe("evidence and the parent report", () => {
           now: day(2, 42 + i),
         },
       );
-      const feedback = (r as { feedback: { correct: boolean; mixUp: string | null } }).feedback;
-      expect(feedback.correct).toBe(false);
+      if (!r.ok) throw new Error(r.reason);
+      expect(r.feedback!.correct).toBe(false);
+      // Stage 49a: the mix-up is explained in the help that opens (or, with no help, as before).
+      const explainedMixUp =
+        r.help?.step === "again"
+          ? r.help.hint
+          : r.help?.step === "twin"
+            ? r.help.first.mixUp
+            : r.feedback!.mixUp;
       if (code) {
-        expect(feedback.mixUp).toBe(en.dx.mixUp[code as keyof typeof en.dx.mixUp]);
+        expect(explainedMixUp).toBe(en.dx.mixUp[code as keyof typeof en.dx.mixUp]);
         seen.push(code);
-      } else expect(feedback.mixUp).toBeNull();
+      } else if (!r.help) expect(explainedMixUp).toBeNull();
     }
     expect(seen.length).toBeGreaterThan(0);
   });

@@ -4,8 +4,15 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { playRight, playTryAgain } from "@/components/kids/sounds";
 import { messagesFor } from "@/i18n";
-import type { DxAnswerResult, DxKind, DxScreenQuestion } from "@/diagnosis/checkup";
-import { dxAnswerAction } from "../actions";
+import type {
+  DxAnswerResult,
+  DxExplained,
+  DxHelpResult,
+  DxHelpView,
+  DxKind,
+  DxScreenQuestion,
+} from "@/diagnosis/checkup";
+import { dxAnswerAction, dxHelpAction } from "../actions";
 import { Visual } from "@/components/kids/Visual";
 import {
   BTN_CHECK,
@@ -29,9 +36,17 @@ type Props = {
   language: string;
   grade: number;
   xp: number;
+  /** Stage 49a: help still open on this question (after a reload). */
+  help?: DxHelpView | null;
 };
 
 type Done = Extract<DxAnswerResult, { ok: true }> & { notSure: boolean };
+/** How the help ended (Stage 49a). */
+type HelpDone = {
+  outcome: Extract<DxHelpResult, { ok: true }>["outcome"];
+  explained: DxExplained;
+  finished: boolean;
+};
 
 /** One box of the fraction answer, filled with the number pad. Tap a box to choose it. */
 function Box({
@@ -108,7 +123,17 @@ type Field = "whole" | "top" | "bottom";
  * A check-up or practice question. In a check-up or "show what you learnt" the child is never
  * told right or wrong (we are finding out, not marking); in practice they see the worked step.
  */
-export function DxCard({ sessionId, kind, index, total, question, language, grade, xp }: Props) {
+export function DxCard({
+  sessionId,
+  kind,
+  index,
+  total,
+  question: own,
+  language,
+  grade,
+  xp,
+  ...props
+}: Props) {
   const m = messagesFor(language);
   const t = m.kids;
   const dx = m.dx.ui;
@@ -116,6 +141,12 @@ export function DxCard({ sessionId, kind, index, total, question, language, grad
   const [pending, startTransition] = useTransition();
   const [message, setMessage] = useState<string | null>(null);
   const [done, setDone] = useState<Done | null>(null);
+  // Stage 49a: the open help step, the question on screen (a twin during help), how help ended.
+  const [help, setHelp] = useState<DxHelpView | null>(props.help ?? null);
+  const [question, setQuestion] = useState<DxScreenQuestion>(
+    props.help?.step === "twin" ? props.help.twin : own,
+  );
+  const [helpDone, setHelpDone] = useState<HelpDone | null>(null);
   const [showHint, setShowHint] = useState(false);
   const [values, setValues] = useState<Record<Field, string>>({ whole: "", top: "", bottom: "" });
   const isFraction = question.type === "fraction";
@@ -133,12 +164,57 @@ export function DxCard({ sessionId, kind, index, total, question, language, grad
     setShowWhole(!showWhole);
   }
 
+  /** Stage 49a: show the next help step, with a fresh answer area. */
+  function openHelp(h: DxHelpView) {
+    setHelp(h);
+    setShowHint(false);
+    setValues({ whole: "", top: "", bottom: "" });
+    setShowWhole(false);
+    const q = h.step === "twin" ? h.twin : own;
+    setField(q.type === "fraction" ? "top" : "whole");
+    setQuestion(q);
+  }
+
+  function handleHelp(r: DxHelpResult) {
+    if (!r.ok) {
+      if (r.reason === "not_a_number") setMessage(t.typeANumber);
+      else if (r.reason === "not_a_fraction") setMessage(dx.typeAFraction);
+      else router.refresh();
+      return;
+    }
+    if (r.outcome === "twin" && r.help) {
+      playTryAgain();
+      openHelp(r.help);
+      return;
+    }
+    setHelp(null);
+    setHelpDone({ outcome: r.outcome, explained: r.explained, finished: r.finished });
+    if (r.outcome === "got_it" || r.outcome === "twin_right") playRight();
+    else if (r.outcome !== "shown") playTryAgain();
+  }
+
+  /** "Show me the answer": the help ends at once. */
+  function giveUp() {
+    if (pending || !help) return;
+    startTransition(async () => {
+      handleHelp(await dxHelpAction({ sessionId, index, step: help.step, gaveUp: true }));
+    });
+  }
+
   function send(answer: string, notSure = false) {
-    if (pending || done) return;
+    if (pending || done || helpDone) return;
     setMessage(null);
     startTransition(async () => {
+      if (help) {
+        handleHelp(await dxHelpAction({ sessionId, index, step: help.step, answer }));
+        return;
+      }
       const r = await dxAnswerAction({ sessionId, index, answer, notSure, hintShown: showHint });
-      if (r.ok) {
+      if (r.ok && r.help) {
+        // Not quite: help, then another try (Stage 49a). The answer stays a secret for now.
+        playTryAgain();
+        openHelp(r.help);
+      } else if (r.ok) {
         setDone({ ...r, notSure });
         if (r.feedback) {
           if (r.feedback.correct) playRight();
@@ -167,6 +243,10 @@ export function DxCard({ sessionId, kind, index, total, question, language, grad
   }
 
   const practice = kind === "guided" || kind === "independent";
+  const answering = !done && !helpDone;
+  const ruledOut = help?.step === "again" ? help.ruledOut : [];
+  const h = m.help;
+  const helpRight = helpDone?.outcome === "got_it" || helpDone?.outcome === "twin_right";
   const canSend =
     question.type === "fraction"
       ? values.top !== "" || values.bottom !== "" || values.whole !== ""
@@ -176,12 +256,39 @@ export function DxCard({ sessionId, kind, index, total, question, language, grad
     <div className="flex w-full flex-col items-center gap-4">
       <StatusRow
         grade={t.grade(grade)}
-        done={index + (done ? 1 : 0)}
+        done={index + (done || helpDone ? 1 : 0)}
         total={total}
         text={t.questionOf(index + 1, total)}
         label={t.progress}
         xp={xp}
       />
+
+      {/* Stage 49a: before a twin, the first question explained. */}
+      {help?.step === "twin" && answering && (
+        <div
+          data-testid="help-explained"
+          className={`w-full rounded-[24px] bg-white p-4 text-left text-xl text-zinc-900 ring-2 ring-[#8b80e8]/60 ${SOFT_SHADOW}`}
+        >
+          <p className="text-2xl font-extrabold text-[#2d2670]">{h.hereIsHow}</p>
+          <p className="mt-2 font-bold" data-testid="right-answer">
+            {t.rightAnswerWas} <FractionText text={help.first.correctAnswer} />
+          </p>
+          {help.first.mixUp && (
+            <p className="mt-2 flex items-start gap-2 rounded-2xl bg-[#fff1d6] p-3 font-semibold">
+              <BulbIcon className="h-7 w-7 shrink-0" />
+              <span>
+                {dx.mixUpTitle} <FractionText text={help.first.mixUp} />
+              </span>
+            </p>
+          )}
+          <p className="mt-2">
+            <FractionText text={help.first.workedStep} />
+          </p>
+          <p className="mt-4 text-2xl font-extrabold text-[#16756e]" data-testid="now-you">
+            {h.nowYou}
+          </p>
+        </div>
+      )}
 
       <HelperBubble big testId="prompt">
         <FractionText text={question.prompt} />
@@ -189,7 +296,29 @@ export function DxCard({ sessionId, kind, index, total, question, language, grad
 
       {question.visual && <Visual visual={question.visual} language={language} />}
 
-      {!done && question.hint && (
+      {/* Stage 49a: not quite. What the mix-up was (or a hint), then the same question again. */}
+      {help?.step === "again" && answering && (
+        <div
+          role="status"
+          data-testid="help-again"
+          className="w-full rounded-[22px] bg-[#fff8e1] p-4 text-center text-xl font-semibold text-[#5c4300] ring-2 ring-[#ffc83d]"
+        >
+          <p className="text-2xl font-extrabold">{h.notQuite}</p>
+          {help.given && (
+            <p className="mt-1">
+              <FractionText text={h.youSaid(help.given)} />
+            </p>
+          )}
+          <p data-testid="hint" className="mt-2 flex items-start justify-center gap-2 text-left">
+            <BulbIcon className="h-8 w-8 shrink-0" />
+            <span>
+              <FractionText text={help.hint} />
+            </span>
+          </p>
+        </div>
+      )}
+
+      {answering && question.hint && help?.step !== "again" && (
         <div className="w-full">
           {showHint ? (
             <p
@@ -214,28 +343,34 @@ export function DxCard({ sessionId, kind, index, total, question, language, grad
         </div>
       )}
 
-      {!done && question.type === "multiple_choice" && (
+      {answering && question.type === "multiple_choice" && (
         <div
           className={`grid w-full gap-3 ${
             question.choices?.every((c) => c.label.length <= 7) ? "grid-cols-2" : "grid-cols-1"
           }`}
           data-testid="choices"
         >
-          {question.choices?.map((c) => (
-            <button
-              key={c.key}
-              type="button"
-              disabled={pending}
-              onClick={() => send(c.key)}
-              className={CHOICE}
-            >
-              <FractionText text={c.label} />
-            </button>
-          ))}
+          {question.choices?.map((c) => {
+            // Stage 49a: the choice already tried is greyed out for the second try.
+            const tried = ruledOut.includes(c.key);
+            return (
+              <button
+                key={c.key}
+                type="button"
+                disabled={pending || tried}
+                data-tried={tried || undefined}
+                onClick={() => send(c.key)}
+                className={`${CHOICE} ${tried ? "line-through opacity-40" : ""}`}
+              >
+                <FractionText text={c.label} />
+                {tried && <span className="sr-only"> ({h.alreadyTried})</span>}
+              </button>
+            );
+          })}
         </div>
       )}
 
-      {!done && question.type !== "multiple_choice" && (
+      {answering && question.type !== "multiple_choice" && (
         <form
           className="flex w-full flex-col items-center gap-3"
           onSubmit={(e) => {
@@ -319,18 +454,20 @@ export function DxCard({ sessionId, kind, index, total, question, language, grad
             </span>
             {t.checkAnswer}
           </button>
-          <button
-            type="button"
-            disabled={pending}
-            onClick={() => send("?", true)}
-            className={BTN_QUIET}
-          >
-            {dx.notSure}
-          </button>
+          {!help && (
+            <button
+              type="button"
+              disabled={pending}
+              onClick={() => send("?", true)}
+              className={BTN_QUIET}
+            >
+              {dx.notSure}
+            </button>
+          )}
         </form>
       )}
 
-      {!done && question.type === "multiple_choice" && (
+      {answering && !help && question.type === "multiple_choice" && (
         <button
           type="button"
           disabled={pending}
@@ -338,6 +475,18 @@ export function DxCard({ sessionId, kind, index, total, question, language, grad
           className={BTN_QUIET}
         >
           {dx.notSure}
+        </button>
+      )}
+
+      {help && answering && (
+        <button
+          type="button"
+          onClick={giveUp}
+          disabled={pending}
+          data-testid="show-answer"
+          className="min-h-12 rounded-full px-4 text-lg font-bold text-[#2d2670] underline underline-offset-4 disabled:opacity-60"
+        >
+          {h.showAnswer}
         </button>
       )}
 
@@ -396,6 +545,59 @@ export function DxCard({ sessionId, kind, index, total, question, language, grad
           )}
           <button type="button" autoFocus onClick={() => router.refresh()} className={BTN_PRIMARY}>
             {done.finished ? t.seeResults : t.next}
+          </button>
+        </div>
+      )}
+      {helpDone && (
+        <div className="flex w-full flex-col gap-4" role="status">
+          <div
+            data-result={helpRight ? "right" : "wrong"}
+            data-outcome={helpDone.outcome}
+            className={`rounded-[24px] bg-white p-4 text-left text-xl text-zinc-900 ring-2 ${SOFT_SHADOW} ${
+              helpRight ? "ring-green-500" : "ring-brand-coral"
+            }`}
+          >
+            <p className="flex items-center gap-2 text-2xl font-extrabold">
+              <span
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white ${
+                  helpRight ? "bg-green-500" : "bg-brand-coral"
+                }`}
+                aria-hidden
+              >
+                {helpRight ? <Check className="h-6 w-6" /> : "!"}
+              </span>
+              <span>
+                {helpDone.outcome === "got_it"
+                  ? h.gotIt
+                  : helpDone.outcome === "twin_right"
+                    ? h.twinRight
+                    : helpDone.outcome === "shown"
+                      ? h.shown
+                      : h.twinWrong}
+              </span>
+            </p>
+            {!helpRight && (
+              <p className="mt-2 font-bold" data-testid="right-answer">
+                {t.rightAnswerWas} <FractionText text={helpDone.explained.correctAnswer} />
+              </p>
+            )}
+            {helpDone.explained.mixUp && (
+              <p
+                className="mt-3 flex items-start gap-2 rounded-2xl bg-[#fff1d6] p-3 font-semibold"
+                data-testid="mix-up"
+              >
+                <BulbIcon className="h-7 w-7 shrink-0" />
+                <span>
+                  {dx.mixUpTitle} <FractionText text={helpDone.explained.mixUp} />
+                </span>
+              </p>
+            )}
+            <p className="mt-2">
+              <FractionText text={helpDone.explained.workedStep} />
+            </p>
+          </div>
+          <button type="button" autoFocus onClick={() => router.refresh()} className={BTN_PRIMARY}>
+            {helpDone.finished ? t.seeResults : t.next}
           </button>
         </div>
       )}

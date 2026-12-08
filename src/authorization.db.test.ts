@@ -67,6 +67,14 @@ import { verifyPin } from "@/lib/pin";
 import { createLinkCode } from "@/lib/phone-link";
 import { seededRng } from "@/practice/numbers";
 import {
+  dxView,
+  scriptedDxAnswer,
+  scriptedDxHelp,
+  startSkillSession,
+  submitDx,
+  submitDxHelp,
+} from "@/diagnosis/checkup";
+import {
   practiceView,
   startPractice,
   submitAnswer,
@@ -241,6 +249,35 @@ describe("another CHILD cannot see or answer the owner's child's practice", () =
     expect(await tutorExample(db, nosy.childId, owner.sessionId)).toBeNull();
     expect(await db.helpTry.count()).toBe(0);
     expect(await snapshot()).toEqual(before);
+  });
+  it("help in fractions practice (Stage 49a): no view, no try, nothing stored", async () => {
+    const opts = { allowDraftContent: true, rng: seededRng(5) };
+    const skill = await db.diagnosticSkill.findFirstOrThrow({ where: { code: "FR6-EQUIV" } });
+    const started = await startSkillSession(
+      db,
+      { id: owner.childId, gradeNumber: 6, language: "en" },
+      skill.id,
+      "guided",
+      opts,
+    );
+    if (!started.ok) throw new Error(started.reason);
+    const sessionId = started.sessionId;
+    const answer = await scriptedDxAnswer(db, sessionId, 0, "wrong");
+    await submitDx(db, owner.childId, { sessionId, index: 0, answer }, opts);
+    const retry = (await scriptedDxHelp(db, sessionId, true))!;
+    const before = await db.practiceSession.findUniqueOrThrow({ where: { id: sessionId } });
+    expect(await dxView(db, nosy.childId, sessionId)).toBeNull();
+    expect(await submitDxHelp(db, nosy.childId, { sessionId, ...retry }, opts)).toEqual({
+      ok: false,
+      reason: "not_found",
+    });
+    expect(
+      await submitDxHelp(db, nosy.childId, { sessionId, ...retry, gaveUp: true }, opts),
+    ).toEqual({ ok: false, reason: "not_found" });
+    expect(await db.helpTry.count()).toBe(0);
+    const after = await db.practiceSession.findUniqueOrThrow({ where: { id: sessionId } });
+    expect(after.plan).toEqual(before.plan);
+    await db.practiceSession.delete({ where: { id: sessionId } });
   });
   it("XP is counted per child only", async () => {
     expect(await totalXp(db, nosy.childId)).toBe(0);

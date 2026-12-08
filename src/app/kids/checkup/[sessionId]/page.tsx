@@ -94,12 +94,14 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
           language={learner.language}
           grade={learner.gradeNumber}
           xp={xp}
+          help={view.help}
         />
       ) : (
         <FinishCard
           title={notYet ? dx.retestTitleNotYet : m.kids.greatWork}
           lines={[
             retestLine ?? dx.checkupFinished,
+            ...(view.rightWithHelp > 0 ? [m.help.rightWithHelp(view.rightWithHelp)] : []),
             ...(view.kind === "checkup" ? [dx.checkupThanks] : []),
           ]}
           earnedLabel={m.kids.youEarned}

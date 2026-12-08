@@ -16,9 +16,11 @@ import type { Db } from "@/db/client";
 import {
   completeLesson,
   scriptedDxAnswer,
+  scriptedDxHelp,
   startCheckup,
   startSkillSession,
   submitDx,
+  submitDxHelp,
 } from "@/diagnosis/checkup";
 import { seededRng } from "@/practice/numbers";
 
@@ -94,8 +96,21 @@ export async function seedDemoCheckups(
         { sessionId, index: i, answer, hintShown: i >= hintsFrom },
         { ...opts, now: at, rng: seededRng(seed++) },
       );
+      // Stage 49a: after a wrong answer in practice, Thabo tries again with help (made up).
+      for (let step = 0; step < 3; step++) {
+        const help = await scriptedDxHelp(db, sessionId, helpRng() < 0.6);
+        if (!help) break;
+        at = new Date(at.getTime() + 20_000);
+        await submitDxHelp(
+          db,
+          thabo!.id,
+          { sessionId, ...help },
+          { ...opts, now: at, rng: seededRng(seed++) },
+        );
+      }
     }
   }
+  const helpRng = seededRng(4903);
 
   async function checkup(daysAgo: number, how: Answer) {
     const at = when(daysAgo);
