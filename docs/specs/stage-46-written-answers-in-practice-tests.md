@@ -1,6 +1,6 @@
 # Stage 46: Written answers in practice tests
 
-Status: **approved by the founder (7 December 2026); being built.** The founder's answers are in
+Status: **approved by the founder (7 December 2026); built (section 11), awaiting approval.** The founder's answers are in
 section 10.
 
 Founder request (7 December 2026): in a practice test, children should also be able to write
@@ -202,3 +202,28 @@ children type no sentences. This stage **changes that decision for practice test
 7. **Marking points in English for the parent** too, on Afrikaans language-subject questions
    (suggested in the conversation; parent pages are in English).
 8. **The after-test question to parents** ("Was the real test like this?"): not now.
+
+## 11. As built (8 December 2026)
+
+- **Code:** `src/questions/written.ts` (formats, file checks, tidying, marking, ticks),
+  `src/questions/import-written.ts` (import), `src/exams/practice-test.ts` (tests, parent
+  checking), migration `20270423090000_written_answers`.
+- **Limits in a test:** at most 8 answers for the parent to check and at most 1 answer on
+  paper; about half of a topic's questions are written where it has both kinds; a summary on
+  paper only where the school test has a summary section. Grade 3 and below never get written
+  questions; everyday practice and missions never do.
+- **Marking:** right only on an exact match after tidying. A one-letter slip goes to the parent
+  with a note; a different single word is marked wrong only on "closed" questions (for example
+  a plural). Kind C and on-paper answers always go to the parent. The parent can also change an
+  app mark.
+- **Content:** 279 draft questions for Grade 6 (`data/questions/<subject>/grade6-written.json`):
+  NST 43, History 36, Geography 34, English HL 45, English FAL 41, Afrikaans HL 40, Afrikaans
+  FAL 40. Review sheets: `docs/review/questions/*-grade6-written.md` and the Word documents in
+  `docs/review/word/`.
+- **Summaries:** English HL and FAL have summaries for Term 1 (newspaper article) and Term 4
+  (instructions), as in the ATP. Afrikaans HL and FAL have one for Term 4 only, because the
+  Afrikaans ATP has no summary objective in Terms 1-2 (Term 1 is "Skryf 'n koerantberig").
+  The June Afrikaans test therefore has no summary on paper (flagged to the founder).
+- **Tests:** unit (`src/questions/written.test.ts`), database
+  (`src/exams/written-answers.db.test.ts`, plus `src/authorization.db.test.ts`), browser
+  (`e2e/stage46.spec.ts`, two phones), screenshots `docs/screenshots/stage46-*.png`.

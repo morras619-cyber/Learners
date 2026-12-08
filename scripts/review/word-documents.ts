@@ -14,6 +14,8 @@ import { TOPIC_MAPS, questionFiles } from "@/db/seed";
 import { readTopicMap } from "@/curriculum/topic-map";
 import { readQuestionFile } from "@/questions/import";
 import { questionSheet } from "@/questions/review-sheet";
+import { readWrittenFile, writtenFiles } from "@/questions/import-written";
+import { writtenSheet } from "@/questions/written-sheet";
 import { generateQuestion, TEMPLATES, type TemplateKey } from "@/practice/templates";
 import { seededRng } from "@/practice/numbers";
 import { af } from "@/i18n/af";
@@ -109,7 +111,7 @@ function gradeSection(sheet: string, objs: Map<string, ObjInfo>, label: string) 
       out.push("#" + line);
       const m = line.match(/^## ([A-Z0-9-]+)\s*$/);
       if (m) out.push("", ...objectiveBlock(m[1], objs.get(m[1])));
-      if (/^### .+-Q\d+:/.test(line)) out.push("", MARK);
+      if (/^### .+-[QW]\d+:/.test(line)) out.push("", MARK);
       continue;
     }
     out.push(line.replace(/see the curriculum pages for each code\./, "under each objective."));
@@ -218,6 +220,12 @@ async function main() {
           const label = `${s.title.split(",")[0].split(" (")[0]}: Grade ${file.grade}`;
           md.push(...classroomRows(gradeSection(questionSheet(file, source), objs, label), objs));
           md.push("");
+        }
+        // Written answers for practice tests (Stage 46), after the tap questions.
+        for (const source of writtenFiles().filter((x) => x.split("/")[2] === folder)) {
+          const { file, passages } = readWrittenFile(source);
+          const label = `${s.title.split(",")[0].split(" (")[0]}: Grade ${file.grade}, written answers for practice tests`;
+          md.push(...gradeSection(writtenSheet(file, source, passages), objs, label), "");
         }
       }
     }

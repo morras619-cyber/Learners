@@ -3,9 +3,12 @@
  * marks an answer it does not recognise wrong (unless only the listed words can be right), and
  * stores nothing that is too long, has odd characters or looks like a phone number.
  */
+import { readFileSync } from "node:fs";
+import { format, resolveConfig } from "prettier";
 import { describe, expect, it } from "vitest";
 import { QuestionImportError } from "./import";
 import { parseWrittenFile, readWrittenFile, writtenFiles } from "./import-written";
+import { writtenSheet, writtenSheetPath } from "./written-sheet";
 import {
   editDistance,
   marksForPoints,
@@ -309,6 +312,21 @@ describe("every written-question file in data/questions", () => {
           }
         }
       });
+    });
+  }
+});
+
+describe("the written-question review sheets", () => {
+  for (const source of writtenFiles()) {
+    it(`the sheet for ${source} is up to date (npm run review:questions)`, async () => {
+      const { file, passages } = readWrittenFile(source);
+      const path = writtenSheetPath(file);
+      const options = (await resolveConfig(path)) ?? {};
+      const made = await format(writtenSheet(file, source, passages), {
+        ...options,
+        filepath: path,
+      });
+      expect(readFileSync(path, "utf8")).toBe(made);
     });
   }
 });

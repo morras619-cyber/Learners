@@ -730,5 +730,14 @@ that is already in the database.
     at once. One shared device still works as before. Two home-screen apps, Learners and
     Learners Kids. Browser test with separate parent and child phones, screenshots
     (`docs/screenshots/stage41-*.png`) - **done**.
+42. Written answers in practice tests ([plan](docs/specs/stage-46-written-answers-in-practice-tests.md)),
+    built before Stage 42: Grades 4-7 type short answers in practice tests (a word, a short
+    answer or a few sentences) and write longer answers on paper. The app marks a typed answer
+    only when it matches an accepted answer; the rest waits for the parent, who ticks the
+    marking guide's points on their own phone. 279 draft Grade 6 questions with marking guides
+    (Natural Sciences and Technology, History, Geography, English HL and FAL, Afrikaans HL and
+    FAL) and review sheets. Typed answers are kept in the test history (lawyer: open question
+    82). Browser test with separate parent and child phones, screenshots
+    (`docs/screenshots/stage46-*.png`) - **awaiting approval**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

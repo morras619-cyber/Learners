@@ -113,7 +113,7 @@ test("a child takes a practice test; the parent sees the result and deletes it",
   await check(page, "practice tests list");
   await page.getByRole("link", { name: /Maths test/ }).click();
   await expect(page.getByRole("heading", { name: "Marks per topic" })).toBeVisible();
-  await expect(page.getByText(/^\d+ out of \d+$/).first()).toBeVisible();
+  await expect(page.getByText(/^\d+ out of \d+ marks$/).first()).toBeVisible();
   await expect(page.getByText(/Time taken: \d+ minute/)).toBeVisible();
   await check(page, "practice test report");
   await page.getByRole("button", { name: "Delete this practice test" }).click();
