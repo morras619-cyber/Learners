@@ -65,6 +65,14 @@ export function ideasReviewSheet(
     for (const e of ["A", "B"] as const) {
       const ex = i[e];
       out.push(`#### Explanation ${e}: ${ex.approach.en}`, "", `_${ex.approach.af}_`, "");
+      if (e === "B") {
+        const kind = {
+          representation: "a different picture of the same way of thinking",
+          strategy: "a different way of working it out",
+          both: "a different picture and a different way of thinking",
+        }[i.B.differs.kind];
+        out.push(`**How B differs from A:** ${kind}. ${i.B.differs.note}`, "");
+      }
       ex.screens.forEach((s, n) => {
         out.push(`**Screen ${n + 1}.** ${s.text.en}`, "", `_${s.text.af}_`, "");
         out.push(
@@ -134,6 +142,8 @@ export function ideasReviewSheet(
     "## 4. How well the checks tell ideas apart (the sweep)",
     "",
     `Each kind of check was made with ${rows[0].of} different sets of numbers. For each set, the computer asked: does a child missing this idea give a wrong answer here (the gap can show)? And for two ideas: do they lead to different choices, so the check can tell them apart?`,
+    "",
+    "**What this sweep does and does not show.** It tests our own model of children's mistakes, not real children. Each predicted wrong answer is an assumption written by the developer: no teacher has yet confirmed that children who miss an idea really give that answer. So \"200 of 200\" means the numbers never make two predictions collide, not that the check is educationally valid. Numbers that would make a predicted wrong answer equal the right answer, or make two predictions give the same answer, are thrown away and never shown. Where no check is listed for a pair, Learners does not claim to tell those ideas apart: it records the result as unclear and teaches the more basic idea. All thresholds (how many answers, how many days) are provisional until real use and a teacher's review.",
     "",
     "| Check | Own idea can show (sets) | Ideas told apart (sets) |",
     "| ----- | ------------------------ | ----------------------- |",

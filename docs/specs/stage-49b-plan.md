@@ -1,8 +1,9 @@
 # Stage 49b: understanding WHY a child gets fractions wrong, and teaching the idea
 
 Status: **version 2 confirmed by the founder (8 December 2026). Part 49b-2 (the evidence rules)
-approved. Part 49b-3 (the draft teaching content) is built and waiting for the founder's review
-(section 14); nothing new reaches children or parents.** Version 1 was reviewed the same day: the direction and scope
+approved. Part 49b-3 (the draft teaching content) was reviewed by the founder: revision
+required. The revision (section 15) is built and waiting for the founder's review; 49b-4 is not
+authorised. Nothing new reaches children or parents.** Version 1 was reviewed the same day: the direction and scope
 were approved, with the decisions and corrections now written in (section 0).
 
 Scope: **Grade 6 fractions only.** No other grades or subjects. Other subjects keep today's
@@ -192,9 +193,11 @@ idea twice in 3 days.
   original question and retries it; the idea stays open and is checked again in a later
   session. It is set aside only after **2+ right idea checks on 2 days**.
 - **Wrong in another way:** recorded, nothing concluded, the short help.
-- **Guessing or unsure** (the child said so, or chose "I guessed"): a simpler starting question
-  from the earlier skill, with a picture; then back up to the original with a picture
-  explanation.
+- **Guessing or unsure** (the child said so, or chose "I guessed"): we do not yet know why.
+  Learners first **checks** the earlier skills this one needs (a short question each, no help
+  before it). An earlier skill is taught only if that check shows a gap; otherwise Learners
+  goes back to the original with a picture explanation. It never assumes an earlier skill is
+  the problem (founder review of 49b-3).
 
 ### 5.3 Telling mix-ups apart honestly (decision D)
 
@@ -285,8 +288,14 @@ moments, so "shown a lesson, then got the next one right" is never mistaken for 
 - **"How [child] seems to think":** reasons chosen and idea-check results, as counts. Clues,
   never labels.
 - **"Why it may be hard":** at most **one** case (3.4), only when its rule is met, with how
-  sure, the evidence and what Learners is doing. Otherwise "Not enough evidence yet to say
-  why."
+  sure. Always in three separate parts, so the parent can tell what the app **observed** from
+  what it **believes might be happening** (founder review of 49b-3):
+  1. **What we saw** (facts only: counts and days);
+  2. **What we think may be happening** (always tentative: "the answers so far suggest", "may",
+     "appears to"; never the whole topic);
+  3. **What Learners will do next.**
+     Otherwise "Not enough evidence yet to say why. We have not yet seen enough to explain the
+     wrong answers."
 - **"What we taught and what happened":** the teaching record (section 7) in plain words, e.g.
   "Taught why the pieces must be the same size (pictures) on 3 Mar. On 5 Mar, on his own: 2 of
   3 new questions right. Not checked a week later yet."
@@ -465,10 +474,31 @@ separate way over 200 sets of numbers; no wrong choice equals the right answer; 
 show its own idea's gap in at least 8 of 10 sets; the honest limits below; no reason or message
 judges the child; the review sheet is up to date.
 
-**Honest limits found by the sweep:** no check yet tells I3 from I7, or I1 from I6; I1 and I5 are
-told apart in about 6 of 10 sets of numbers; in the left-over word problem, the story mix-up and
-the "fraction of" mix-up give the same answer in about a third of the sets. In those cases
-Learners says it could not tell which idea and teaches the more basic one.
+**Honest limits found by the sweep (draft 1; see section 15 for the revision):** no check yet
+tells I3 from I7, or I1 from I6; I1 and I5 were told apart in about 6 of 10 sets of numbers; in
+the left-over word problem, the story mix-up and the "fraction of" mix-up gave the same answer in
+about a third of the sets. In those cases Learners says it could not tell which idea and teaches
+the more basic one.
 
 **Not drafted:** separate story steps for each of the 15 word-problem kinds (section 9): one
 general way (I8) is drafted instead, and the teacher is asked whether that is enough.
+
+## 15. 49b-3 revision after the founder's review (8 December 2026)
+
+The founder reviewed the Word document: a worthwhile draft, **not approved for 49b-4**. Changes:
+
+| Founder point                                                                      | What changed                                                                                                                                                                                                               |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `I3_which_change` cannot separate I2 from I3 (changing the pieces needs I2 itself) | Its I2 prediction is removed. A wrong answer there is recorded as unclear between I2 and I3. The sweep now lists I2 and I3 as "cannot tell apart yet". A teacher may add a validated prediction later.                     |
+| `I8_left_over` example where "given away" equals "left"                            | The question maker now throws away any numbers where a predicted wrong answer equals the right answer, or two predictions give the same answer (every check, not only I8). Tests check this over 200 sets per check.       |
+| I6 taught "make the bottom number 100" as if universal                             | Screen 4 now shows how (5 × 20 = 100); a new screen 5 says it only works when the bottom number can be multiplied to make 100, and not for 1/3.                                                                            |
+| I1 needs improper fractions                                                        | A and B both end with 5/4 = 1 1/4 (one whole and one quarter more); the child wording says the top number can be bigger.                                                                                                   |
+| Parent conclusions (cases A and D)                                                 | Three separate parts: what we saw, what we think may be happening (tentative), what Learners will do next (8.1, teacher review G). Case D no longer assumes an earlier skill is the problem: it checks first (5.2).        |
+| I3 B apples analogy                                                                | Replaced by unit fractions as jumps on a number line (3/8 is three 1/8 jumps; only same-size jumps can be counted together).                                                                                               |
+| I5 A and B looked like one strategy                                                | I5 B is now a different strategy: 3/4 = a half and a quarter (halve R20, halve again). Every B now states how it differs (representation, strategy or both); the teacher sees this in the content.                         |
+| I8 too narrow                                                                      | I8 B ends by asking which kind of story it is (put together, taken away, shared, fraction of). It is stated that I8 does not cover all word-problem types; decision 11 asks the teacher which kinds need their own checks. |
+| Keep the limits explicit                                                           | The sweep section of the content says it tests our model, not children; predictions are unvalidated assumptions; thresholds are provisional. The same in the teacher frame (section E).                                    |
+
+Also: the "fraction of" checks now use only numbers where the swapped answer is a whole number,
+so I1 and I5 are told apart in every set shown (the old "about 6 in 10" note no longer applies).
+Content version: "2026-12 draft 2". Still draft; nothing is shown to children.

@@ -30,7 +30,9 @@ export type MadeCheck = Omit<CheckInstance<MadeQuestion>, "predicted"> & {
 };
 
 type Option = { id: string; value: number | null; word?: string };
-type Wrong = Option & { idea?: Idea; mixUp?: Misconception };
+/** A wrong option; with an idea and mix-up it is a PREDICTION. `expectRight` marks a prediction
+ * designed to be the right answer (a child missing only that idea would get this check right). */
+type Wrong = Option & { idea?: Idea; mixUp?: Misconception; expectRight?: true };
 
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 const F = (n: number, d: number): Option => ({ id: `${n}/${d}`, value: n / d });
@@ -43,9 +45,14 @@ const same = (a: number | null, b: number | null) =>
   a !== null && b !== null && Math.abs(a - b) < 1e-9;
 
 /**
- * The choices and predictions from the right answer and the wrong ones. A wrong option equal in
- * value to the right answer is dropped (its mix-up "predicts" the right answer); one equal to an
- * earlier wrong option shares that choice. Needs at least 3 choices, else null (new numbers).
+ * The choices and predictions from the right answer and the wrong ones.
+ *
+ * No accidental collisions (founder review, 8 December 2026): if, for these numbers, a predicted
+ * answer equals the right answer (unless designed to, `expectRight`) or another prediction, the
+ * numbers are thrown away (null) and new ones are made. So an example never shows a check that
+ * cannot tell a child's two ways of thinking apart. A plain wrong option equal in value to the
+ * right answer, or to an earlier option, is dropped (never a second right answer). Needs at
+ * least 3 choices.
  */
 function build(
   rng: Rng,
@@ -57,15 +64,22 @@ function build(
 ): MadeCheck | null {
   const options: Option[] = [correct];
   const predicted: Prediction[] = [];
+  const isRight = (o: Option) => o.id === correct.id || same(o.value, correct.value);
   for (const w of wrongs) {
-    let id = w.id;
-    if (w.id === correct.id || same(w.value, correct.value)) id = correct.id;
-    else {
-      const twin = options.find((o) => o.id === w.id || same(o.value, w.value));
-      if (twin) id = twin.id;
-      else options.push({ id: w.id, value: w.value, word: w.word });
+    const prediction = !!(w.idea && w.mixUp);
+    if (w.expectRight) {
+      if (!isRight(w)) throw new Error(`${key}: a prediction marked right is not right`);
+      predicted.push({ idea: w.idea!, mixUp: w.mixUp!, answer: correct.id });
+      continue;
     }
-    if (w.idea && w.mixUp) predicted.push({ idea: w.idea, mixUp: w.mixUp, answer: id });
+    if (isRight(w)) {
+      if (prediction) return null;
+      continue;
+    }
+    const twin = options.find((o) => o.id === w.id || same(o.value, w.value));
+    if (twin && prediction && predicted.some((p) => p.answer === twin.id)) return null;
+    if (!twin) options.push({ id: w.id, value: w.value, word: w.word });
+    if (prediction) predicted.push({ idea: w.idea!, mixUp: w.mixUp!, answer: twin?.id ?? w.id });
   }
   if (options.length < 3) return null;
   const choices = shuffle(rng, options).map((o) =>
@@ -131,7 +145,7 @@ export const IDEA_CHECKS: Record<string, CheckKind> = {
       return build(rng, "I1_same_bottom_add", { a, b, d }, F(a + b, d), [
         { ...F(a + b, 2 * d), idea: "I1", mixUp: "ADDS_TOPS_AND_BOTTOMS" },
         // Missing only "same-size pieces", a child still adds same-size pieces correctly.
-        { ...F(a + b, d), idea: "I3", mixUp: "NO_COMMON_DENOMINATOR" },
+        { ...F(a + b, d), idea: "I3", mixUp: "NO_COMMON_DENOMINATOR", expectRight: true },
         N(a + b),
       ]);
     },
@@ -236,8 +250,8 @@ export const IDEA_CHECKS: Record<string, CheckKind> = {
       return build(rng, "I3_which_change", { a, b, c, kb, ka: k * a, sum: b + kb }, W("change"), [
         { ...W("nothing"), idea: "I3", mixUp: "NO_COMMON_DENOMINATOR" },
         { ...W("add_bottoms"), idea: "I1", mixUp: "ADDS_TOPS_AND_BOTTOMS" },
-        // Missing only "equivalent fractions", a child can still know the pieces must match.
-        { ...W("change"), idea: "I2", mixUp: "NO_COMMON_DENOMINATOR" },
+        // No prediction for I2 (founder review): changing the pieces needs equivalence itself, so
+        // this check cannot tell I2 from I3. A teacher may add one after validating it.
       ]);
     },
   },
@@ -284,8 +298,8 @@ export const IDEA_CHECKS: Record<string, CheckKind> = {
         m = randomInt(rng, 2, 6),
         a = randomInt(rng, 2, d - 1);
       const total = d * m;
-      const swap: Wrong[] =
-        total % a === 0 ? [{ ...N((total / a) * d), idea: "I1", mixUp: "OF_SWAPS_NUMBERS" }] : [];
+      if (total % a !== 0) return null;
+      const swap: Wrong[] = [{ ...N((total / a) * d), idea: "I1", mixUp: "OF_SWAPS_NUMBERS" }];
       return build(
         rng,
         "I5_share_groups",
@@ -305,10 +319,8 @@ export const IDEA_CHECKS: Record<string, CheckKind> = {
         m = randomInt(rng, 2, 12),
         a = randomInt(rng, 2, d - 1);
       const total = d * m;
-      const swap: Wrong[] =
-        total % a === 0
-          ? [{ ...N((total / a) * d, "R"), idea: "I1", mixUp: "OF_SWAPS_NUMBERS" }]
-          : [];
+      if (total % a !== 0) return null;
+      const swap: Wrong[] = [{ ...N((total / a) * d, "R"), idea: "I1", mixUp: "OF_SWAPS_NUMBERS" }];
       return build(
         rng,
         "I5_bar_amount",

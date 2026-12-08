@@ -2,20 +2,20 @@
 
 > Made by `npm run review:ideas` from `data/diagnostics/grade6_fractions_ideas.json` and `src/learning/idea-checks.ts`. Do not edit by hand: change the content file or the code, then run it again.
 
-Content status: **draft** (version 2026-12 draft 1). Nothing here reaches a child until a qualified Grade 6 Mathematics teacher has approved it, and the Afrikaans has had a first-language review.
+Content status: **draft** (version 2026-12 draft 2). Nothing here reaches a child until a qualified Grade 6 Mathematics teacher has approved it, and the Afrikaans has had a first-language review.
 
 ## 1. The eight ideas in child language
 
-| Idea                                                        | English                                                                                                                                                     | Afrikaans                                                                                                                                                |
-| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **I1** What the top and bottom numbers mean                 | The bottom number (the denominator) tells how many equal parts the whole is cut into. The top number (the numerator) tells how many of those parts we have. | Die onderste getal (die noemer) sê in hoeveel gelyke dele die geheel verdeel is. Die boonste getal (die teller) sê hoeveel van daardie dele ons het.     |
-| **I2** Same amount, different pieces (equivalent fractions) | You can cut the same amount into more, smaller pieces. The amount stays the same, so the fractions are equivalent.                                          | Jy kan dieselfde hoeveelheid in meer, kleiner stukke sny. Die hoeveelheid bly dieselfde, dus is die breuke gelykwaardig.                                 |
-| **I3** Only same-size pieces can be added or taken away     | We can only add or take away pieces of the same size. If the pieces are different sizes, first cut them into pieces of the same size.                       | Ons kan net stukke van dieselfde grootte bymekaartel of aftrek. As die stukke verskillende groottes het, sny hulle eers in stukke van dieselfde grootte. |
-| **I4** A mixed number is wholes and parts                   | A mixed number is whole ones and a part. 2 1/4 means 2 wholes and 1 quarter more.                                                                           | 'n Gemengde getal is heles en 'n deel. 2 1/4 beteken 2 heles en nog 1 kwart.                                                                             |
-| **I5** A fraction of an amount                              | 3/4 of 12 means: share 12 equally into 4 groups, then take 3 of the groups.                                                                                 | 3/4 van 12 beteken: deel 12 gelyk in 4 groepe, en neem dan 3 van die groepe.                                                                             |
-| **I6** Per cent means out of 100                            | Per cent means 'out of 100'. 25% means 25 out of every 100.                                                                                                 | Persent beteken 'uit 100'. 25% beteken 25 uit elke 100.                                                                                                  |
-| **I7** A part of the whole, not part to part                | A fraction compares a part with the whole. For the bottom number, count all the parts, not just the other part.                                             | 'n Breuk vergelyk 'n deel met die geheel. Vir die onderste getal, tel al die dele, nie net die ander deel nie.                                           |
-| **I8** What the story asks (word problems)                  | First work out what happens in the story, and what the question asks. Then choose the sum.                                                                  | Werk eers uit wat in die storie gebeur, en wat die vraag vra. Kies dan die som.                                                                          |
+| Idea                                                        | English                                                                                                                                                                                                                                                                      | Afrikaans                                                                                                                                                                                                                                                          |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **I1** What the top and bottom numbers mean                 | The bottom number (the denominator) tells how many equal parts the whole is cut into. The top number (the numerator) tells how many of those parts we have. The top number can be bigger than the bottom number: 5/4 is 5 quarters, which is one whole and one quarter more. | Die onderste getal (die noemer) sê in hoeveel gelyke dele die geheel verdeel is. Die boonste getal (die teller) sê hoeveel van daardie dele ons het. Die boonste getal kan groter as die onderste getal wees: 5/4 is 5 kwarte, dit is een geheel en nog een kwart. |
+| **I2** Same amount, different pieces (equivalent fractions) | You can cut the same amount into more, smaller pieces. The amount stays the same, so the fractions are equivalent.                                                                                                                                                           | Jy kan dieselfde hoeveelheid in meer, kleiner stukke sny. Die hoeveelheid bly dieselfde, dus is die breuke gelykwaardig.                                                                                                                                           |
+| **I3** Only same-size pieces can be added or taken away     | We can only add or take away pieces of the same size. If the pieces are different sizes, first cut them into pieces of the same size.                                                                                                                                        | Ons kan net stukke van dieselfde grootte bymekaartel of aftrek. As die stukke verskillende groottes het, sny hulle eers in stukke van dieselfde grootte.                                                                                                           |
+| **I4** A mixed number is wholes and parts                   | A mixed number is whole ones and a part. 2 1/4 means 2 wholes and 1 quarter more.                                                                                                                                                                                            | 'n Gemengde getal is heles en 'n deel. 2 1/4 beteken 2 heles en nog 1 kwart.                                                                                                                                                                                       |
+| **I5** A fraction of an amount                              | 3/4 of 12 means: share 12 equally into 4 groups, then take 3 of the groups.                                                                                                                                                                                                  | 3/4 van 12 beteken: deel 12 gelyk in 4 groepe, en neem dan 3 van die groepe.                                                                                                                                                                                       |
+| **I6** Per cent means out of 100                            | Per cent means 'out of 100'. 25% means 25 out of every 100.                                                                                                                                                                                                                  | Persent beteken 'uit 100'. 25% beteken 25 uit elke 100.                                                                                                                                                                                                            |
+| **I7** A part of the whole, not part to part                | A fraction compares a part with the whole. For the bottom number, count all the parts, not just the other part.                                                                                                                                                              | 'n Breuk vergelyk 'n deel met die geheel. Vir die onderste getal, tel al die dele, nie net die ander deel nie.                                                                                                                                                     |
+| **I8** What the story asks (word problems)                  | First work out what happens in the story, and what the question asks. Then choose the sum.                                                                                                                                                                                   | Werk eers uit wat in die storie gebeur, en wat die vraag vra. Kies dan die som.                                                                                                                                                                                    |
 
 **Teacher's mark:** ☐ Agree ☐ Change ☐ Unsure. Notes: ______________________________
 
@@ -25,9 +25,9 @@ Each explanation is 3 to 5 short screens: one sentence and one picture each. Exp
 
 ### I1. What the top and bottom numbers mean (Wat die boonste en onderste getalle beteken)
 
-The idea, for the child: The bottom number (the denominator) tells how many equal parts the whole is cut into. The top number (the numerator) tells how many of those parts we have.
+The idea, for the child: The bottom number (the denominator) tells how many equal parts the whole is cut into. The top number (the numerator) tells how many of those parts we have. The top number can be bigger than the bottom number: 5/4 is 5 quarters, which is one whole and one quarter more.
 
-_Die onderste getal (die noemer) sê in hoeveel gelyke dele die geheel verdeel is. Die boonste getal (die teller) sê hoeveel van daardie dele ons het._
+_Die onderste getal (die noemer) sê in hoeveel gelyke dele die geheel verdeel is. Die boonste getal (die teller) sê hoeveel van daardie dele ons het. Die boonste getal kan groter as die onderste getal wees: 5/4 is 5 kwarte, dit is een geheel en nog een kwart._
 
 #### Explanation A: Cutting one bar into equal parts and taking some of them
 
@@ -57,6 +57,12 @@ _Dus beteken 3/4: die geheel is in 4 gelyke dele verdeel, en ons het 3 daarvan. 
 
 ![I1 A screen 4](stage-49b-pictures/I1-A4.svg)
 
+**Screen 5.** The top number can be bigger than the bottom number. 5/4 means 5 quarters: 4 quarters make one whole bar, and there is 1 quarter more. 5/4 = 1 1/4.
+
+_Die boonste getal kan groter as die onderste getal wees. 5/4 beteken 5 kwarte: 4 kwarte maak een hele staaf, en daar is nog 1 kwart. 5/4 = 1 1/4._
+
+![I1 A screen 5](stage-49b-pictures/I1-A5.svg)
+
 Please judge: Is it mathematically correct? Could a Grade 6 learner follow it alone? Does each picture show the idea (not just decorate)? Is the Afrikaans right?
 
 **Teacher's mark:** ☐ Agree ☐ Change ☐ Unsure. Notes: ______________________________
@@ -64,6 +70,8 @@ Please judge: Is it mathematically correct? Could a Grade 6 learner follow it al
 #### Explanation B: Fair sharing: more people sharing means smaller shares
 
 _Regverdige deling: meer mense wat deel beteken kleiner dele_
+
+**How B differs from A:** a different picture and a different way of thinking. Different picture (round pizzas, not a bar) and a different way in: fair sharing between people and comparing the size of the shares, rather than cutting one bar and counting parts.
 
 **Screen 1.** One pizza is shared equally by 2 friends. Each friend gets 1/2.
 
@@ -88,6 +96,12 @@ _Meer maats beteken kleiner snye. Dus is 1/4 kleiner as 1/2, al is 4 groter as 2
 _Die onderste getal sê hoeveel gelyke dele daar is. Die boonste getal sê hoeveel dele jy kry: 3/4 is 3 van die 4 dele._
 
 ![I1 B screen 4](stage-49b-pictures/I1-B4.svg)
+
+**Screen 5.** 5 friends each get a quarter of a pizza. 4 quarters use up one whole pizza, so we need 1 more quarter from a second pizza. 5 quarters = 5/4 = 1 1/4 pizzas.
+
+_5 maats kry elkeen 'n kwart van 'n pizza. 4 kwarte gebruik een hele pizza op, dus het ons nog 1 kwart van 'n tweede pizza nodig. 5 kwarte = 5/4 = 1 1/4 pizzas._
+
+![I1 B screen 5](stage-49b-pictures/I1-B5.svg)
 
 Please judge: Is it mathematically correct? Could a Grade 6 learner follow it alone? Does each picture show the idea (not just decorate)? Is the Afrikaans right? **Is B a genuinely different way in, not A again?**
 
@@ -140,6 +154,8 @@ Please judge: Is it mathematically correct? Could a Grade 6 learner follow it al
 #### Explanation B: A number line: equivalent fractions are the same point
 
 _'n Getallelyn: gelykwaardige breuke is dieselfde punt_
+
+**How B differs from A:** a different picture and a different way of thinking. Different picture (a number line, not strips) and a different way of thinking: equivalent fractions are the same point, the same distance from 0, rather than pieces cut into smaller pieces.
 
 **Screen 1.** Here is a number line from 0 to 1, cut into halves. 1/2 is exactly in the middle.
 
@@ -213,35 +229,33 @@ Please judge: Is it mathematically correct? Could a Grade 6 learner follow it al
 
 **Teacher's mark:** ☐ Agree ☐ Change ☐ Unsure. Notes: ______________________________
 
-#### Explanation B: Units: the bottom number names the size of piece, like 'apples'; jumps on a number line
+#### Explanation B: Unit fractions on a number line: 3/8 counts 3 jumps of one eighth; only jumps of the same size can be counted together
 
-_Eenhede: die onderste getal is die naam van die stuk, soos 'appels'; spronge op 'n getallelyn_
+_Eenheidsbreuke op 'n getallelyn: 3/8 tel 3 spronge van een agste; net spronge van dieselfde grootte kan saam getel word_
 
-**Screen 1.** 3 apples + 2 apples = 5 apples. We add how many. The kind of thing stays 'apples'.
+**How B differs from A:** a different picture and a different way of thinking. Different picture (jumps on a number line, not strips) and a different way of thinking: a fraction counts units of one size (3/8 is three 1/8 units), and only units of the same size can be counted together. A cuts the half into quarters; B measures the half-jump in quarter-jumps. Replaces the apples analogy (founder review).
 
-_3 appels + 2 appels = 5 appels. Ons tel bymekaar hoeveel. Die soort ding bly 'appels'._
+**Screen 1.** 1/8 is one jump of an eighth. 3/8 is 3 of those jumps: 1/8 + 1/8 + 1/8.
+
+_1/8 is een sprong van 'n agste. 3/8 is 3 van daardie spronge: 1/8 + 1/8 + 1/8._
 
 ![I3 B screen 1](stage-49b-pictures/I3-B1.svg)
 
-Afrikaans: ![I3 B screen 1 (Afrikaans)](stage-49b-pictures/I3-B1-af.svg)
+**Screen 2.** 3/8 + 2/8: 3 eighth-jumps and then 2 more eighth-jumps make 5 eighth-jumps. 3/8 + 2/8 = 5/8. The jumps are still eighths, so the bottom number stays 8.
 
-**Screen 2.** Fractions work the same way: 3 eighths + 2 eighths = 5 eighths. The bottom number names the piece. We add the top numbers.
-
-_Breuke werk net so: 3 agstes + 2 agstes = 5 agstes. Die onderste getal is die naam van die stuk. Ons tel die boonste getalle bymekaar._
+_3/8 + 2/8: 3 agste-spronge en dan nog 2 agste-spronge maak 5 agste-spronge. 3/8 + 2/8 = 5/8. Die spronge is steeds agstes, dus bly die onderste getal 8._
 
 ![I3 B screen 2](stage-49b-pictures/I3-B2.svg)
 
-**Screen 3.** But 1/2 + 1/4 is like 1 apple + 1 orange: different kinds. We can't say '2 apples'. First give them the same name.
+**Screen 3.** 1/2 + 1/4: a half-jump and a quarter-jump are different lengths. A half-jump is as long as 2 quarter-jumps, so we cannot just say '2 jumps'.
 
-_Maar 1/2 + 1/4 is soos 1 appel + 1 lemoen: verskillende soorte. Ons kan nie '2 appels' sê nie. Gee hulle eers dieselfde naam._
+_1/2 + 1/4: 'n halwe sprong en 'n kwartsprong is verskillend lank. 'n Halwe sprong is so lank soos 2 kwartspronge, dus kan ons nie net '2 spronge' sê nie._
 
 ![I3 B screen 3](stage-49b-pictures/I3-B3.svg)
 
-Afrikaans: ![I3 B screen 3 (Afrikaans)](stage-49b-pictures/I3-B3-af.svg)
+**Screen 4.** Measure the half in quarter-jumps: 1/2 = 2 quarter-jumps. Then 1 more quarter-jump: 3 quarter-jumps. 1/2 + 1/4 = 3/4.
 
-**Screen 4.** 1 half is the same as 2 quarters. So 2 quarters + 1 quarter = 3 quarters: 1/2 + 1/4 = 3/4.
-
-_1 helfte is dieselfde as 2 kwarte. Dus 2 kwarte + 1 kwart = 3 kwarte: 1/2 + 1/4 = 3/4._
+_Meet die helfte in kwartspronge: 1/2 = 2 kwartspronge. Dan nog 1 kwartsprong: 3 kwartspronge. 1/2 + 1/4 = 3/4._
 
 ![I3 B screen 4](stage-49b-pictures/I3-B4.svg)
 
@@ -290,6 +304,8 @@ Please judge: Is it mathematically correct? Could a Grade 6 learner follow it al
 #### Explanation B: Counting on and back along a number line in quarters
 
 _Vorentoe en terug tel op 'n getallelyn in kwarte_
+
+**How B differs from A:** a different picture and a different way of thinking. Different picture (a number line, not whole bars) and a different action: counting on and back in quarters along a line, rather than counting the quarters inside whole bars.
 
 **Screen 1.** Count along the number line in quarters, starting at 0.
 
@@ -357,9 +373,11 @@ Please judge: Is it mathematically correct? Could a Grade 6 learner follow it al
 
 **Teacher's mark:** ☐ Agree ☐ Change ☐ Unsure. Notes: ______________________________
 
-#### Explanation B: A bar model of an amount of money
+#### Explanation B: Halving a bar of money: 3/4 is a half and a quarter
 
-_'n Staafmodel van 'n bedrag geld_
+_'n Staaf geld halveer: 3/4 is 'n helfte en 'n kwart_
+
+**How B differs from A:** a different picture and a different way of thinking. Different picture (a bar of money, not objects in groups) and a different strategy: 3/4 is split into a half and a quarter (halve, then halve again), instead of dividing by 4 and taking 3 groups. Limit: halving works easily only for halves, quarters and eighths; A's way works for every fraction. Teacher to decide whether B should stay.
 
 **Screen 1.** What is 3/4 of R20? Draw a bar for the whole amount: R20.
 
@@ -367,21 +385,21 @@ _Wat is 3/4 van R20? Teken 'n staaf vir die hele bedrag: R20._
 
 ![I5 B screen 1](stage-49b-pictures/I5-B1.svg)
 
-**Screen 2.** Cut the bar into 4 equal parts. Each part is R20 ÷ 4 = R5.
+**Screen 2.** 3/4 is a half and a quarter: 3/4 = 2/4 + 1/4 = 1/2 + 1/4.
 
-_Verdeel die staaf in 4 gelyke dele. Elke deel is R20 ÷ 4 = R5._
+_3/4 is 'n helfte en 'n kwart: 3/4 = 2/4 + 1/4 = 1/2 + 1/4._
 
 ![I5 B screen 2](stage-49b-pictures/I5-B2.svg)
 
-**Screen 3.** 3/4 is 3 of the parts: R5 + R5 + R5 = R15.
+**Screen 3.** Half of R20 is R10. A quarter is half of a half: half of R10 is R5.
 
-_3/4 is 3 van die dele: R5 + R5 + R5 = R15._
+_Die helfte van R20 is R10. 'n Kwart is die helfte van 'n helfte: die helfte van R10 is R5._
 
 ![I5 B screen 3](stage-49b-pictures/I5-B3.svg)
 
-**Screen 4.** 3/4 of R20 = R15, and 1/4 (R5) is left. The answer is a part of R20, so it must be less than R20.
+**Screen 4.** 3/4 of R20 = R10 + R5 = R15. The answer is a part of R20, so it must be less than R20.
 
-_3/4 van R20 = R15, en 1/4 (R5) bly oor. Die antwoord is 'n deel van R20, dus moet dit minder as R20 wees._
+_3/4 van R20 = R10 + R5 = R15. Die antwoord is 'n deel van R20, dus moet dit minder as R20 wees._
 
 ![I5 B screen 4](stage-49b-pictures/I5-B4.svg)
 
@@ -417,11 +435,19 @@ _25 blokkies is 'n kwart van die rooster: 4 sulke blokke vul dit. Dus 1/4 = 25/1
 
 ![I6 A screen 3](stage-49b-pictures/I6-A3.svg)
 
-**Screen 4.** To write a fraction as a per cent, make the bottom number 100: 3/5 = 60/100 = 60%. Not 35%!
+**Screen 4.** 3/5 as a per cent: 5 × 20 = 100, so 3/5 = 60/100 = 60%. Not 35%!
 
-_Om 'n breuk as 'n persent te skryf, maak die onderste getal 100: 3/5 = 60/100 = 60%. Nie 35% nie!_
+_3/5 as 'n persent: 5 × 20 = 100, dus 3/5 = 60/100 = 60%. Nie 35% nie!_
 
 ![I6 A screen 4](stage-49b-pictures/I6-A4.svg)
+
+**Screen 5.** This way only works when the bottom number can be multiplied to make 100, like 2, 4, 5, 10, 20, 25 or 50. It does not work for 1/3: no whole number times 3 makes 100.
+
+_Hierdie manier werk net as die onderste getal vermenigvuldig kan word om 100 te maak, soos 2, 4, 5, 10, 20, 25 of 50. Dit werk nie vir 1/3 nie: geen heelgetal maal 3 maak 100 nie._
+
+![I6 A screen 5](stage-49b-pictures/I6-A5.svg)
+
+Afrikaans: ![I6 A screen 5 (Afrikaans)](stage-49b-pictures/I6-A5-af.svg)
 
 Please judge: Is it mathematically correct? Could a Grade 6 learner follow it alone? Does each picture show the idea (not just decorate)? Is the Afrikaans right?
 
@@ -430,6 +456,8 @@ Please judge: Is it mathematically correct? Could a Grade 6 learner follow it al
 #### Explanation B: Money: cents out of a rand (100 cents)
 
 _Geld: sent uit 'n rand (100 sent)_
+
+**How B differs from A:** a different picture and a different way of thinking. Different picture (cents in a rand, not a grid) and a different way in: per cent through something many children already use (100 cents in R1), rather than counting squares.
 
 **Screen 1.** R1 is 100 cents. Per cent works like cents in a rand.
 
@@ -500,6 +528,8 @@ Please judge: Is it mathematically correct? Could a Grade 6 learner follow it al
 #### Explanation B: The same marbles as a bar: a part and the other part make the whole
 
 _Dieselfde albasters as 'n staaf: 'n deel en die ander deel maak die geheel_
+
+**How B differs from A:** a different picture of the same way of thinking. Mostly the same thinking (ring the whole first) in a different picture: the same marbles drawn as a bar of part + other part. The teacher should judge whether this is different enough.
 
 **Screen 1.** Put all the marbles in one row, like a bar. Each marble is one equal part of the bar.
 
@@ -579,6 +609,8 @@ Please judge: Is it mathematically correct? Could a Grade 6 learner follow it al
 
 _'n Storieraam: begin, wat gebeur, wat gevra word, dan die som_
 
+**How B differs from A:** a different way of working it out. A different strategy: a written frame (start, what happens, question, sum) that can be used for any story, ending with which kind of story it is, rather than acting one story out with a picture. Limit: I8 covers only a few kinds of word problem (see teacher decisions).
+
 **Screen 1.** Use a story frame. Start: what do we have at the beginning?
 
 _Gebruik 'n storieraam. Begin: wat het ons aan die begin?_
@@ -610,6 +642,14 @@ _Die som: 3/4 − 1/4 = 2/4 = 1/2. Die tou is nou 1/2 m lank._
 ![I8 B screen 4](stage-49b-pictures/I8-B4.svg)
 
 Afrikaans: ![I8 B screen 4 (Afrikaans)](stage-49b-pictures/I8-B4-af.svg)
+
+**Screen 5.** With every story, ask: are things put together (+), taken away (−), shared equally (÷), or is a fraction of an amount taken? In this story, rope was taken away.
+
+_Vra by elke storie: word dinge bymekaargesit (+), weggeneem (−), gelyk gedeel (÷), of word 'n breuk van 'n hoeveelheid geneem? In hierdie storie is tou weggeneem._
+
+![I8 B screen 5](stage-49b-pictures/I8-B5.svg)
+
+Afrikaans: ![I8 B screen 5 (Afrikaans)](stage-49b-pictures/I8-B5-af.svg)
 
 Please judge: Is it mathematically correct? Could a Grade 6 learner follow it alone? Does each picture show the idea (not just decorate)? Is the Afrikaans right? **Is B a genuinely different way in, not A again?**
 
@@ -883,7 +923,6 @@ Example 1.
 | Right answer                                                       | Change 2/3 into 6/9, so both have 9 equal parts                                                                                   | Verander 2/3 na 6/9, sodat albei 9 gelyke dele het                                                                                                             |
 | Missing I3 (Adds without first making the bottom numbers the same) | Nothing: just add the top numbers                                                                                                 | Niks nie: tel net die boonste getalle bymekaar                                                                                                                 |
 | Missing I1 (Adds the top numbers and the bottom numbers)           | Add the bottom numbers too, to get 12 parts                                                                                       | Tel ook die onderste getalle bymekaar, om 12 dele te kry                                                                                                       |
-| Missing I2 (Adds without first making the bottom numbers the same) | the right answer                                                                                                                  | die regte antwoord                                                                                                                                             |
 
 Example 2.
 
@@ -894,7 +933,6 @@ Example 2.
 | Right answer                                                       | Change 1/2 into 3/6, so both have 6 equal parts                                                                                  | Verander 1/2 na 3/6, sodat albei 6 gelyke dele het                                                                                                            |
 | Missing I3 (Adds without first making the bottom numbers the same) | Nothing: just add the top numbers                                                                                                | Niks nie: tel net die boonste getalle bymekaar                                                                                                                |
 | Missing I1 (Adds the top numbers and the bottom numbers)           | Add the bottom numbers too, to get 8 parts                                                                                       | Tel ook die onderste getalle bymekaar, om 8 dele te kry                                                                                                       |
-| Missing I2 (Adds without first making the bottom numbers the same) | the right answer                                                                                                                 | die regte antwoord                                                                                                                                            |
 
 Example 3.
 
@@ -905,7 +943,6 @@ Example 3.
 | Right answer                                                       | Change 1/3 into 3/9, so both have 9 equal parts                                                                                   | Verander 1/3 na 3/9, sodat albei 9 gelyke dele het                                                                                                             |
 | Missing I3 (Adds without first making the bottom numbers the same) | Nothing: just add the top numbers                                                                                                 | Niks nie: tel net die boonste getalle bymekaar                                                                                                                 |
 | Missing I1 (Adds the top numbers and the bottom numbers)           | Add the bottom numbers too, to get 12 parts                                                                                       | Tel ook die onderste getalle bymekaar, om 12 dele te kry                                                                                                       |
-| Missing I2 (Adds without first making the bottom numbers the same) | the right answer                                                                                                                  | die regte antwoord                                                                                                                                             |
 
 Please judge: Does it test the idea it claims to? Could a child who understands get it wrong for another reason, or guess it right too easily?
 
@@ -1013,10 +1050,11 @@ Example 2.
 
 |                                                                      | English                                                        | Afrikaans                                                           |
 | -------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Question                                                             | What is 3/5 of 25? The 25 dots are shared into 5 equal groups. | Wat is 3/5 van 25? Die 25 kolletjies is in 5 gelyke groepe verdeel. |
-| Choices                                                              | 125 · 15 · 5                                                   | 125 · 15 · 5                                                        |
-| Right answer                                                         | 15                                                             | 15                                                                  |
-| Missing I5 (Divides by the bottom number but forgets the top number) | 5                                                              | 5                                                                   |
+| Question                                                             | What is 2/5 of 10? The 10 dots are shared into 5 equal groups. | Wat is 2/5 van 10? Die 10 kolletjies is in 5 gelyke groepe verdeel. |
+| Choices                                                              | 4 · 50 · 25 · 2                                                | 4 · 50 · 25 · 2                                                     |
+| Right answer                                                         | 4                                                              | 4                                                                   |
+| Missing I5 (Divides by the bottom number but forgets the top number) | 2                                                              | 2                                                                   |
+| Missing I1 (Uses the top and bottom numbers the wrong way round)     | 25                                                             | 25                                                                  |
 
 Example 3.
 
@@ -1024,11 +1062,11 @@ Example 3.
 
 |                                                                      | English                                                        | Afrikaans                                                           |
 | -------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Question                                                             | What is 2/3 of 12? The 12 dots are shared into 3 equal groups. | Wat is 2/3 van 12? Die 12 kolletjies is in 3 gelyke groepe verdeel. |
-| Choices                                                              | 18 · 4 · 8 · 36                                                | 18 · 4 · 8 · 36                                                     |
-| Right answer                                                         | 8                                                              | 8                                                                   |
-| Missing I5 (Divides by the bottom number but forgets the top number) | 4                                                              | 4                                                                   |
-| Missing I1 (Uses the top and bottom numbers the wrong way round)     | 18                                                             | 18                                                                  |
+| Question                                                             | What is 2/3 of 18? The 18 dots are shared into 3 equal groups. | Wat is 2/3 van 18? Die 18 kolletjies is in 3 gelyke groepe verdeel. |
+| Choices                                                              | 6 · 54 · 12 · 27                                               | 6 · 54 · 12 · 27                                                    |
+| Right answer                                                         | 12                                                             | 12                                                                  |
+| Missing I5 (Divides by the bottom number but forgets the top number) | 6                                                              | 6                                                                   |
+| Missing I1 (Uses the top and bottom numbers the wrong way round)     | 27                                                             | 27                                                                  |
 
 Please judge: Does it test the idea it claims to? Could a child who understands get it wrong for another reason, or guess it right too easily?
 
@@ -1042,36 +1080,37 @@ Example 1.
 
 ![I5_bar_amount example 1](stage-49b-pictures/I5_bar_amount-1.svg)
 
-|                                                                      | English             | Afrikaans           |
-| -------------------------------------------------------------------- | ------------------- | ------------------- |
-| Question                                                             | What is 2/5 of R55? | Wat is 2/5 van R55? |
-| Choices                                                              | R275 · R11 · R22    | R275 · R11 · R22    |
-| Right answer                                                         | R22                 | R22                 |
-| Missing I5 (Divides by the bottom number but forgets the top number) | R11                 | R11                 |
+|                                                                      | English              | Afrikaans            |
+| -------------------------------------------------------------------- | -------------------- | -------------------- |
+| Question                                                             | What is 2/3 of R24?  | Wat is 2/3 van R24?  |
+| Choices                                                              | R8 · R72 · R16 · R36 | R8 · R72 · R16 · R36 |
+| Right answer                                                         | R16                  | R16                  |
+| Missing I5 (Divides by the bottom number but forgets the top number) | R8                   | R8                   |
+| Missing I1 (Uses the top and bottom numbers the wrong way round)     | R36                  | R36                  |
 
 Example 2.
 
 ![I5_bar_amount example 2](stage-49b-pictures/I5_bar_amount-2.svg)
 
-|                                                                      | English                | Afrikaans              |
-| -------------------------------------------------------------------- | ---------------------- | ---------------------- |
-| Question                                                             | What is 2/5 of R40?    | Wat is 2/5 van R40?    |
-| Choices                                                              | R16 · R200 · R100 · R8 | R16 · R200 · R100 · R8 |
-| Right answer                                                         | R16                    | R16                    |
-| Missing I5 (Divides by the bottom number but forgets the top number) | R8                     | R8                     |
-| Missing I1 (Uses the top and bottom numbers the wrong way round)     | R100                   | R100                   |
+|                                                                      | English                 | Afrikaans               |
+| -------------------------------------------------------------------- | ----------------------- | ----------------------- |
+| Question                                                             | What is 2/6 of R60?     | Wat is 2/6 van R60?     |
+| Choices                                                              | R180 · R20 · R360 · R10 | R180 · R20 · R360 · R10 |
+| Right answer                                                         | R20                     | R20                     |
+| Missing I5 (Divides by the bottom number but forgets the top number) | R10                     | R10                     |
+| Missing I1 (Uses the top and bottom numbers the wrong way round)     | R180                    | R180                    |
 
 Example 3.
 
 ![I5_bar_amount example 3](stage-49b-pictures/I5_bar_amount-3.svg)
 
-|                                                                      | English              | Afrikaans            |
-| -------------------------------------------------------------------- | -------------------- | -------------------- |
-| Question                                                             | What is 2/3 of R18?  | Wat is 2/3 van R18?  |
-| Choices                                                              | R12 · R27 · R54 · R6 | R12 · R27 · R54 · R6 |
-| Right answer                                                         | R12                  | R12                  |
-| Missing I5 (Divides by the bottom number but forgets the top number) | R6                   | R6                   |
-| Missing I1 (Uses the top and bottom numbers the wrong way round)     | R27                  | R27                  |
+|                                                                      | English                | Afrikaans              |
+| -------------------------------------------------------------------- | ---------------------- | ---------------------- |
+| Question                                                             | What is 2/3 of R36?    | Wat is 2/3 van R36?    |
+| Choices                                                              | R12 · R54 · R108 · R24 | R12 · R54 · R108 · R24 |
+| Right answer                                                         | R24                    | R24                    |
+| Missing I5 (Divides by the bottom number but forgets the top number) | R12                    | R12                    |
+| Missing I1 (Uses the top and bottom numbers the wrong way round)     | R54                    | R54                    |
 
 Please judge: Does it test the idea it claims to? Could a child who understands get it wrong for another reason, or guess it right too easily?
 
@@ -1249,31 +1288,31 @@ Example 1.
 
 |                                                                      | English                                                                                       | Afrikaans                                                                             |
 | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Question                                                             | Sipho has 24 marbles. He gives 3/6 of them to his friend. How many marbles does he have left? | Sipho het 24 albasters. Hy gee 3/6 daarvan vir sy maat. Hoeveel albasters het hy oor? |
-| Choices                                                              | 20 · 12 · 36                                                                                  | 20 · 12 · 36                                                                          |
-| Right answer                                                         | 12                                                                                            | 12                                                                                    |
-| Missing I8 (Stops a word problem after the first step)               | the right answer                                                                              | die regte antwoord                                                                    |
-| Missing I5 (Divides by the bottom number but forgets the top number) | 20                                                                                            | 20                                                                                    |
+| Question                                                             | Sipho has 15 marbles. He gives 3/5 of them to his friend. How many marbles does he have left? | Sipho het 15 albasters. Hy gee 3/5 daarvan vir sy maat. Hoeveel albasters het hy oor? |
+| Choices                                                              | 6 · 24 · 9 · 12                                                                               | 6 · 24 · 9 · 12                                                                       |
+| Right answer                                                         | 6                                                                                             | 6                                                                                     |
+| Missing I8 (Stops a word problem after the first step)               | 9                                                                                             | 9                                                                                     |
+| Missing I5 (Divides by the bottom number but forgets the top number) | 12                                                                                            | 12                                                                                    |
 
 Example 2.
 
 |                                                                      | English                                                                                       | Afrikaans                                                                             |
 | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Question                                                             | Sipho has 30 marbles. He gives 2/6 of them to his friend. How many marbles does he have left? | Sipho het 30 albasters. Hy gee 2/6 daarvan vir sy maat. Hoeveel albasters het hy oor? |
-| Choices                                                              | 20 · 40 · 10 · 25                                                                             | 20 · 40 · 10 · 25                                                                     |
-| Right answer                                                         | 20                                                                                            | 20                                                                                    |
-| Missing I8 (Stops a word problem after the first step)               | 10                                                                                            | 10                                                                                    |
-| Missing I5 (Divides by the bottom number but forgets the top number) | 25                                                                                            | 25                                                                                    |
+| Question                                                             | Sipho has 20 marbles. He gives 3/5 of them to his friend. How many marbles does he have left? | Sipho het 20 albasters. Hy gee 3/5 daarvan vir sy maat. Hoeveel albasters het hy oor? |
+| Choices                                                              | 32 · 8 · 12 · 16                                                                              | 32 · 8 · 12 · 16                                                                      |
+| Right answer                                                         | 8                                                                                             | 8                                                                                     |
+| Missing I8 (Stops a word problem after the first step)               | 12                                                                                            | 12                                                                                    |
+| Missing I5 (Divides by the bottom number but forgets the top number) | 16                                                                                            | 16                                                                                    |
 
 Example 3.
 
 |                                                                      | English                                                                                       | Afrikaans                                                                             |
 | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Question                                                             | Sipho has 20 marbles. He gives 2/5 of them to his friend. How many marbles does he have left? | Sipho het 20 albasters. Hy gee 2/5 daarvan vir sy maat. Hoeveel albasters het hy oor? |
-| Choices                                                              | 28 · 12 · 8 · 16                                                                              | 28 · 12 · 8 · 16                                                                      |
-| Right answer                                                         | 12                                                                                            | 12                                                                                    |
-| Missing I8 (Stops a word problem after the first step)               | 8                                                                                             | 8                                                                                     |
-| Missing I5 (Divides by the bottom number but forgets the top number) | 16                                                                                            | 16                                                                                    |
+| Question                                                             | Sipho has 25 marbles. He gives 2/5 of them to his friend. How many marbles does he have left? | Sipho het 25 albasters. Hy gee 2/5 daarvan vir sy maat. Hoeveel albasters het hy oor? |
+| Choices                                                              | 15 · 35 · 10 · 20                                                                             | 15 · 35 · 10 · 20                                                                     |
+| Right answer                                                         | 15                                                                                            | 15                                                                                    |
+| Missing I8 (Stops a word problem after the first step)               | 10                                                                                            | 10                                                                                    |
+| Missing I5 (Divides by the bottom number but forgets the top number) | 20                                                                                            | 20                                                                                    |
 
 Please judge: Does it test the idea it claims to? Could a child who understands get it wrong for another reason, or guess it right too easily?
 
@@ -1318,35 +1357,37 @@ Please judge: Does it test the idea it claims to? Could a child who understands 
 
 Each kind of check was made with 200 different sets of numbers. For each set, the computer asked: does a child missing this idea give a wrong answer here (the gap can show)? And for two ideas: do they lead to different choices, so the check can tell them apart?
 
-| Check                    | Own idea can show (sets) | Ideas told apart (sets)                        |
-| ------------------------ | ------------------------ | ---------------------------------------------- |
-| `I1_name_shaded`         | 200 of 200               | I1 and I7: 200                                 |
-| `I1_unit_compare`        | 200 of 200               | -                                              |
-| `I1_same_bottom_add`     | 200 of 200               | I1 and I3: 200                                 |
-| `I2_strip_equiv`         | 200 of 200               | -                                              |
-| `I2_numberline_same`     | 200 of 200               | -                                              |
-| `I3_add_different`       | 200 of 200               | I1 and I3: 200                                 |
-| `I3_which_change`        | 200 of 200               | I1 and I2: 200; I1 and I3: 200; I2 and I3: 200 |
-| `I4_mixed_picture`       | 200 of 200               | -                                              |
-| `I4_to_improper`         | 200 of 200               | -                                              |
-| `I5_share_groups`        | 200 of 200               | I1 and I5: 115                                 |
-| `I5_bar_amount`          | 200 of 200               | I1 and I5: 114                                 |
-| `I6_fraction_to_percent` | 200 of 200               | -                                              |
-| `I6_percent_of`          | 184 of 200               | -                                              |
-| `I7_marbles`             | 200 of 200               | I1 and I7: 200                                 |
-| `I7_slices_story`        | 200 of 200               | I1 and I7: 200                                 |
-| `I8_left_over`           | 173 of 200               | I5 and I8: 134                                 |
-| `I8_which_sum`           | 200 of 200               | -                                              |
+**What this sweep does and does not show.** It tests our own model of children's mistakes, not real children. Each predicted wrong answer is an assumption written by the developer: no teacher has yet confirmed that children who miss an idea really give that answer. So "200 of 200" means the numbers never make two predictions collide, not that the check is educationally valid. Numbers that would make a predicted wrong answer equal the right answer, or make two predictions give the same answer, are thrown away and never shown. Where no check is listed for a pair, Learners does not claim to tell those ideas apart: it records the result as unclear and teaches the more basic idea. All thresholds (how many answers, how many days) are provisional until real use and a teacher's review.
+
+| Check                    | Own idea can show (sets) | Ideas told apart (sets) |
+| ------------------------ | ------------------------ | ----------------------- |
+| `I1_name_shaded`         | 200 of 200               | I1 and I7: 200          |
+| `I1_unit_compare`        | 200 of 200               | -                       |
+| `I1_same_bottom_add`     | 200 of 200               | I1 and I3: 200          |
+| `I2_strip_equiv`         | 200 of 200               | -                       |
+| `I2_numberline_same`     | 200 of 200               | -                       |
+| `I3_add_different`       | 200 of 200               | I1 and I3: 200          |
+| `I3_which_change`        | 200 of 200               | I1 and I3: 200          |
+| `I4_mixed_picture`       | 200 of 200               | -                       |
+| `I4_to_improper`         | 200 of 200               | -                       |
+| `I5_share_groups`        | 200 of 200               | I1 and I5: 200          |
+| `I5_bar_amount`          | 200 of 200               | I1 and I5: 200          |
+| `I6_fraction_to_percent` | 200 of 200               | -                       |
+| `I6_percent_of`          | 200 of 200               | -                       |
+| `I7_marbles`             | 200 of 200               | I1 and I7: 200          |
+| `I7_slices_story`        | 200 of 200               | I1 and I7: 200          |
+| `I8_left_over`           | 200 of 200               | I5 and I8: 200          |
+| `I8_which_sum`           | 200 of 200               | -                       |
 
 Pairs of ideas that one mix-up can come from, and the best check for telling them apart:
 
 | Ideas     | Mix-ups that link them                                                                     | Best check           | Sets told apart                                                                                       |
 | --------- | ------------------------------------------------------------------------------------------ | -------------------- | ----------------------------------------------------------------------------------------------------- |
 | I1 and I3 | Adds the top numbers and the bottom numbers                                                | `I1_same_bottom_add` | 200 of 200                                                                                            |
-| I1 and I5 | Writes fractions upside down; Uses the top and bottom numbers the wrong way round          | `I5_share_groups`    | 115 of 200                                                                                            |
+| I1 and I5 | Writes fractions upside down; Uses the top and bottom numbers the wrong way round          | `I5_share_groups`    | 200 of 200                                                                                            |
 | I1 and I6 | Makes a percentage from the digits of the fraction                                         | **none yet**         | **Cannot tell apart yet.** Learners says it could not tell which idea and teaches the more basic one. |
 | I1 and I7 | Adds the top numbers and the bottom numbers; Compares coloured parts with uncoloured parts | `I1_name_shaded`     | 200 of 200                                                                                            |
-| I2 and I3 | Adds without first making the bottom numbers the same                                      | `I3_which_change`    | 200 of 200                                                                                            |
+| I2 and I3 | Adds without first making the bottom numbers the same                                      | **none yet**         | **Cannot tell apart yet.** Learners says it could not tell which idea and teaches the more basic one. |
 | I3 and I7 | Adds the top numbers and the bottom numbers                                                | **none yet**         | **Cannot tell apart yet.** Learners says it could not tell which idea and teaches the more basic one. |
 
 ## 5. "How did you work it out?" (Reasoning Capture)

@@ -1,6 +1,6 @@
 {
   "status": "draft",
-  "version": "2026-12 draft 1",
+  "version": "2026-12 draft 2",
   "topicCode": "G6-T2-05",
   "note": "Stage 49b-3. DRAFT teaching content for the ideas behind Grade 6 fractions. Written by the developer for review: a qualified Grade 6 Mathematics teacher checks the mathematics and the teaching, and a first-language Afrikaans speaker checks the Afrikaans. Nothing here reaches a child until approved (plan 8.4). Numbers in idea checks are made by code (src/learning/idea-checks.ts), which also works out the right answer and each mix-up's answer.",
   "ideas": [
@@ -11,8 +11,8 @@
         "af": "Wat die boonste en onderste getalle beteken"
       },
       "child": {
-        "en": "The bottom number (the denominator) tells how many equal parts the whole is cut into. The top number (the numerator) tells how many of those parts we have.",
-        "af": "Die onderste getal (die noemer) sê in hoeveel gelyke dele die geheel verdeel is. Die boonste getal (die teller) sê hoeveel van daardie dele ons het."
+        "en": "The bottom number (the denominator) tells how many equal parts the whole is cut into. The top number (the numerator) tells how many of those parts we have. The top number can be bigger than the bottom number: 5/4 is 5 quarters, which is one whole and one quarter more.",
+        "af": "Die onderste getal (die noemer) sê in hoeveel gelyke dele die geheel verdeel is. Die boonste getal (die teller) sê hoeveel van daardie dele ons het. Die boonste getal kan groter as die onderste getal wees: 5/4 is 5 kwarte, dit is een geheel en nog een kwart."
       },
       "A": {
         "approach": {
@@ -25,21 +25,48 @@
               "en": "Here is one whole chocolate bar.",
               "af": "Hier is een hele sjokoladestafie."
             },
-            "picture": { "kind": "strips", "rows": [{ "d": 1, "n": 0, "label": "1" }] }
+            "picture": {
+              "kind": "strips",
+              "rows": [
+                {
+                  "d": 1,
+                  "n": 0,
+                  "label": "1"
+                }
+              ]
+            }
           },
           {
             "text": {
               "en": "We cut it into 4 equal parts. The bottom number is 4: 4 equal parts make the whole.",
               "af": "Ons sny dit in 4 gelyke dele. Die onderste getal is 4: 4 gelyke dele maak die geheel."
             },
-            "picture": { "kind": "strips", "rows": [{ "d": 4, "n": 0, "label": "?/4" }] }
+            "picture": {
+              "kind": "strips",
+              "rows": [
+                {
+                  "d": 4,
+                  "n": 0,
+                  "label": "?/4"
+                }
+              ]
+            }
           },
           {
             "text": {
               "en": "We take 3 of the parts. The top number is 3.",
               "af": "Ons neem 3 van die dele. Die boonste getal is 3."
             },
-            "picture": { "kind": "strips", "rows": [{ "d": 4, "n": 3, "label": "3/4" }] }
+            "picture": {
+              "kind": "strips",
+              "rows": [
+                {
+                  "d": 4,
+                  "n": 3,
+                  "label": "3/4"
+                }
+              ]
+            }
           },
           {
             "text": {
@@ -49,8 +76,37 @@
             "picture": {
               "kind": "strips",
               "rows": [
-                { "d": 4, "n": 3, "label": "3/4" },
-                { "d": 1, "n": 1, "label": "1" }
+                {
+                  "d": 4,
+                  "n": 3,
+                  "label": "3/4"
+                },
+                {
+                  "d": 1,
+                  "n": 1,
+                  "label": "1"
+                }
+              ]
+            }
+          },
+          {
+            "text": {
+              "en": "The top number can be bigger than the bottom number. 5/4 means 5 quarters: 4 quarters make one whole bar, and there is 1 quarter more. 5/4 = 1 1/4.",
+              "af": "Die boonste getal kan groter as die onderste getal wees. 5/4 beteken 5 kwarte: 4 kwarte maak een hele staaf, en daar is nog 1 kwart. 5/4 = 1 1/4."
+            },
+            "picture": {
+              "kind": "strips",
+              "rows": [
+                {
+                  "d": 4,
+                  "n": 4,
+                  "label": "4/4"
+                },
+                {
+                  "d": 4,
+                  "n": 1,
+                  "label": "1/4"
+                }
               ]
             }
           }
@@ -67,14 +123,32 @@
               "en": "One pizza is shared equally by 2 friends. Each friend gets 1/2.",
               "af": "Een pizza word gelyk deur 2 maats gedeel. Elke maat kry 1/2."
             },
-            "picture": { "kind": "pizzas", "pizzas": [{ "d": 2, "n": 1, "label": "1/2" }] }
+            "picture": {
+              "kind": "pizzas",
+              "pizzas": [
+                {
+                  "d": 2,
+                  "n": 1,
+                  "label": "1/2"
+                }
+              ]
+            }
           },
           {
             "text": {
               "en": "The same size pizza is shared equally by 4 friends. Each friend gets 1/4.",
               "af": "'n Pizza van dieselfde grootte word gelyk deur 4 maats gedeel. Elke maat kry 1/4."
             },
-            "picture": { "kind": "pizzas", "pizzas": [{ "d": 4, "n": 1, "label": "1/4" }] }
+            "picture": {
+              "kind": "pizzas",
+              "pizzas": [
+                {
+                  "d": 4,
+                  "n": 1,
+                  "label": "1/4"
+                }
+              ]
+            }
           },
           {
             "text": {
@@ -84,8 +158,16 @@
             "picture": {
               "kind": "pizzas",
               "pizzas": [
-                { "d": 2, "n": 1, "label": "1/2" },
-                { "d": 4, "n": 1, "label": "1/4" }
+                {
+                  "d": 2,
+                  "n": 1,
+                  "label": "1/2"
+                },
+                {
+                  "d": 4,
+                  "n": 1,
+                  "label": "1/4"
+                }
               ]
             }
           },
@@ -94,9 +176,43 @@
               "en": "The bottom number says how many equal shares there are. The top number says how many shares you get: 3/4 is 3 of the 4 shares.",
               "af": "Die onderste getal sê hoeveel gelyke dele daar is. Die boonste getal sê hoeveel dele jy kry: 3/4 is 3 van die 4 dele."
             },
-            "picture": { "kind": "pizzas", "pizzas": [{ "d": 4, "n": 3, "label": "3/4" }] }
+            "picture": {
+              "kind": "pizzas",
+              "pizzas": [
+                {
+                  "d": 4,
+                  "n": 3,
+                  "label": "3/4"
+                }
+              ]
+            }
+          },
+          {
+            "text": {
+              "en": "5 friends each get a quarter of a pizza. 4 quarters use up one whole pizza, so we need 1 more quarter from a second pizza. 5 quarters = 5/4 = 1 1/4 pizzas.",
+              "af": "5 maats kry elkeen 'n kwart van 'n pizza. 4 kwarte gebruik een hele pizza op, dus het ons nog 1 kwart van 'n tweede pizza nodig. 5 kwarte = 5/4 = 1 1/4 pizzas."
+            },
+            "picture": {
+              "kind": "pizzas",
+              "pizzas": [
+                {
+                  "d": 4,
+                  "n": 4,
+                  "label": "4/4"
+                },
+                {
+                  "d": 4,
+                  "n": 1,
+                  "label": "1/4"
+                }
+              ]
+            }
           }
-        ]
+        ],
+        "differs": {
+          "kind": "both",
+          "note": "Different picture (round pizzas, not a bar) and a different way in: fair sharing between people and comparing the size of the shares, rather than cutting one bar and counting parts."
+        }
       }
     },
     {
@@ -116,8 +232,20 @@
         },
         "screens": [
           {
-            "text": { "en": "Here is 1/2 of a strip.", "af": "Hier is 1/2 van 'n strook." },
-            "picture": { "kind": "strips", "rows": [{ "d": 2, "n": 1, "label": "1/2" }] }
+            "text": {
+              "en": "Here is 1/2 of a strip.",
+              "af": "Hier is 1/2 van 'n strook."
+            },
+            "picture": {
+              "kind": "strips",
+              "rows": [
+                {
+                  "d": 2,
+                  "n": 1,
+                  "label": "1/2"
+                }
+              ]
+            }
           },
           {
             "text": {
@@ -127,8 +255,16 @@
             "picture": {
               "kind": "strips",
               "rows": [
-                { "d": 2, "n": 1, "label": "1/2" },
-                { "d": 4, "n": 2, "label": "?" }
+                {
+                  "d": 2,
+                  "n": 1,
+                  "label": "1/2"
+                },
+                {
+                  "d": 4,
+                  "n": 2,
+                  "label": "?"
+                }
               ]
             }
           },
@@ -140,8 +276,16 @@
             "picture": {
               "kind": "strips",
               "rows": [
-                { "d": 2, "n": 1, "label": "1/2" },
-                { "d": 4, "n": 2, "label": "2/4" }
+                {
+                  "d": 2,
+                  "n": 1,
+                  "label": "1/2"
+                },
+                {
+                  "d": 4,
+                  "n": 2,
+                  "label": "2/4"
+                }
               ]
             }
           },
@@ -153,9 +297,21 @@
             "picture": {
               "kind": "strips",
               "rows": [
-                { "d": 2, "n": 1, "label": "1/2" },
-                { "d": 4, "n": 2, "label": "2/4" },
-                { "d": 8, "n": 4, "label": "4/8" }
+                {
+                  "d": 2,
+                  "n": 1,
+                  "label": "1/2"
+                },
+                {
+                  "d": 4,
+                  "n": 2,
+                  "label": "2/4"
+                },
+                {
+                  "d": 8,
+                  "n": 4,
+                  "label": "4/8"
+                }
               ]
             }
           },
@@ -167,8 +323,16 @@
             "picture": {
               "kind": "strips",
               "rows": [
-                { "d": 2, "n": 1, "label": "1/2" },
-                { "d": 3, "n": 2, "label": "2/3" }
+                {
+                  "d": 2,
+                  "n": 1,
+                  "label": "1/2"
+                },
+                {
+                  "d": 3,
+                  "n": 2,
+                  "label": "2/3"
+                }
               ]
             }
           }
@@ -189,7 +353,12 @@
               "kind": "numberLine",
               "max": 1,
               "ticks": [2],
-              "points": [{ "at": [1, 2], "label": "1/2" }]
+              "points": [
+                {
+                  "at": [1, 2],
+                  "label": "1/2"
+                }
+              ]
             }
           },
           {
@@ -201,7 +370,12 @@
               "kind": "numberLine",
               "max": 1,
               "ticks": [4],
-              "points": [{ "at": [1, 2], "label": "1/2" }]
+              "points": [
+                {
+                  "at": [1, 2],
+                  "label": "1/2"
+                }
+              ]
             }
           },
           {
@@ -213,7 +387,12 @@
               "kind": "numberLine",
               "max": 1,
               "ticks": [4],
-              "points": [{ "at": [2, 4], "label": "1/2 = 2/4" }]
+              "points": [
+                {
+                  "at": [2, 4],
+                  "label": "1/2 = 2/4"
+                }
+              ]
             }
           },
           {
@@ -225,10 +404,19 @@
               "kind": "numberLine",
               "max": 1,
               "ticks": [8],
-              "points": [{ "at": [4, 8], "label": "1/2 = 2/4 = 4/8" }]
+              "points": [
+                {
+                  "at": [4, 8],
+                  "label": "1/2 = 2/4 = 4/8"
+                }
+              ]
             }
           }
-        ]
+        ],
+        "differs": {
+          "kind": "both",
+          "note": "Different picture (a number line, not strips) and a different way of thinking: equivalent fractions are the same point, the same distance from 0, rather than pieces cut into smaller pieces."
+        }
       }
     },
     {
@@ -255,8 +443,16 @@
             "picture": {
               "kind": "strips",
               "rows": [
-                { "d": 2, "n": 1, "label": "1/2" },
-                { "d": 4, "n": 1, "label": "1/4" }
+                {
+                  "d": 2,
+                  "n": 1,
+                  "label": "1/2"
+                },
+                {
+                  "d": 4,
+                  "n": 1,
+                  "label": "1/4"
+                }
               ]
             }
           },
@@ -268,8 +464,16 @@
             "picture": {
               "kind": "strips",
               "rows": [
-                { "d": 2, "n": 1, "label": "1/2" },
-                { "d": 4, "n": 1, "label": "1/4" }
+                {
+                  "d": 2,
+                  "n": 1,
+                  "label": "1/2"
+                },
+                {
+                  "d": 4,
+                  "n": 1,
+                  "label": "1/4"
+                }
               ]
             }
           },
@@ -281,8 +485,16 @@
             "picture": {
               "kind": "strips",
               "rows": [
-                { "d": 4, "n": 2, "label": "2/4" },
-                { "d": 4, "n": 1, "label": "1/4" }
+                {
+                  "d": 4,
+                  "n": 2,
+                  "label": "2/4"
+                },
+                {
+                  "d": 4,
+                  "n": 1,
+                  "label": "1/4"
+                }
               ]
             }
           },
@@ -291,7 +503,16 @@
               "en": "Now all the pieces are quarters: 2 quarters + 1 quarter = 3 quarters. 1/2 + 1/4 = 3/4.",
               "af": "Nou is al die stukke kwarte: 2 kwarte + 1 kwart = 3 kwarte. 1/2 + 1/4 = 3/4."
             },
-            "picture": { "kind": "strips", "rows": [{ "d": 4, "n": 3, "label": "3/4" }] }
+            "picture": {
+              "kind": "strips",
+              "rows": [
+                {
+                  "d": 4,
+                  "n": 3,
+                  "label": "3/4"
+                }
+              ]
+            }
           },
           {
             "text": {
@@ -301,8 +522,16 @@
             "picture": {
               "kind": "strips",
               "rows": [
-                { "d": 2, "n": 1, "label": "1/2" },
-                { "d": 6, "n": 2, "label": "2/6" }
+                {
+                  "d": 2,
+                  "n": 1,
+                  "label": "1/2"
+                },
+                {
+                  "d": 6,
+                  "n": 2,
+                  "label": "2/6"
+                }
               ]
             }
           }
@@ -310,76 +539,126 @@
       },
       "B": {
         "approach": {
-          "en": "Units: the bottom number names the size of piece, like 'apples'; jumps on a number line",
-          "af": "Eenhede: die onderste getal is die naam van die stuk, soos 'appels'; spronge op 'n getallelyn"
+          "en": "Unit fractions on a number line: 3/8 counts 3 jumps of one eighth; only jumps of the same size can be counted together",
+          "af": "Eenheidsbreuke op 'n getallelyn: 3/8 tel 3 spronge van een agste; net spronge van dieselfde grootte kan saam getel word"
         },
         "screens": [
           {
             "text": {
-              "en": "3 apples + 2 apples = 5 apples. We add how many. The kind of thing stays 'apples'.",
-              "af": "3 appels + 2 appels = 5 appels. Ons tel bymekaar hoeveel. Die soort ding bly 'appels'."
-            },
-            "picture": {
-              "kind": "frame",
-              "boxes": [
-                {
-                  "title": { "en": "Apples", "af": "Appels" },
-                  "body": {
-                    "en": "3 apples + 2 apples = 5 apples",
-                    "af": "3 appels + 2 appels = 5 appels"
-                  }
-                }
-              ]
-            }
-          },
-          {
-            "text": {
-              "en": "Fractions work the same way: 3 eighths + 2 eighths = 5 eighths. The bottom number names the piece. We add the top numbers.",
-              "af": "Breuke werk net so: 3 agstes + 2 agstes = 5 agstes. Die onderste getal is die naam van die stuk. Ons tel die boonste getalle bymekaar."
+              "en": "1/8 is one jump of an eighth. 3/8 is 3 of those jumps: 1/8 + 1/8 + 1/8.",
+              "af": "1/8 is een sprong van 'n agste. 3/8 is 3 van daardie spronge: 1/8 + 1/8 + 1/8."
             },
             "picture": {
               "kind": "numberLine",
               "max": 1,
               "ticks": [8],
               "jumps": [
-                { "from": [0, 8], "to": [3, 8] },
-                { "from": [3, 8], "to": [5, 8] }
-              ],
-              "points": [{ "at": [5, 8], "label": "5/8" }]
-            }
-          },
-          {
-            "text": {
-              "en": "But 1/2 + 1/4 is like 1 apple + 1 orange: different kinds. We can't say '2 apples'. First give them the same name.",
-              "af": "Maar 1/2 + 1/4 is soos 1 appel + 1 lemoen: verskillende soorte. Ons kan nie '2 appels' sê nie. Gee hulle eers dieselfde naam."
-            },
-            "picture": {
-              "kind": "frame",
-              "boxes": [
                 {
-                  "title": { "en": "Different names", "af": "Verskillende name" },
-                  "body": { "en": "1 half + 1 quarter = ?", "af": "1 helfte + 1 kwart = ?" }
+                  "from": [0, 8],
+                  "to": [1, 8]
+                },
+                {
+                  "from": [1, 8],
+                  "to": [2, 8]
+                },
+                {
+                  "from": [2, 8],
+                  "to": [3, 8]
+                }
+              ],
+              "points": [
+                {
+                  "at": [3, 8],
+                  "label": "3/8"
                 }
               ]
             }
           },
           {
             "text": {
-              "en": "1 half is the same as 2 quarters. So 2 quarters + 1 quarter = 3 quarters: 1/2 + 1/4 = 3/4.",
-              "af": "1 helfte is dieselfde as 2 kwarte. Dus 2 kwarte + 1 kwart = 3 kwarte: 1/2 + 1/4 = 3/4."
+              "en": "3/8 + 2/8: 3 eighth-jumps and then 2 more eighth-jumps make 5 eighth-jumps. 3/8 + 2/8 = 5/8. The jumps are still eighths, so the bottom number stays 8.",
+              "af": "3/8 + 2/8: 3 agste-spronge en dan nog 2 agste-spronge maak 5 agste-spronge. 3/8 + 2/8 = 5/8. Die spronge is steeds agstes, dus bly die onderste getal 8."
+            },
+            "picture": {
+              "kind": "numberLine",
+              "max": 1,
+              "ticks": [8],
+              "jumps": [
+                {
+                  "from": [0, 8],
+                  "to": [3, 8]
+                },
+                {
+                  "from": [3, 8],
+                  "to": [5, 8]
+                }
+              ],
+              "points": [
+                {
+                  "at": [5, 8],
+                  "label": "5/8"
+                }
+              ]
+            }
+          },
+          {
+            "text": {
+              "en": "1/2 + 1/4: a half-jump and a quarter-jump are different lengths. A half-jump is as long as 2 quarter-jumps, so we cannot just say '2 jumps'.",
+              "af": "1/2 + 1/4: 'n halwe sprong en 'n kwartsprong is verskillend lank. 'n Halwe sprong is so lank soos 2 kwartspronge, dus kan ons nie net '2 spronge' sê nie."
+            },
+            "picture": {
+              "kind": "numberLine",
+              "max": 1,
+              "ticks": [2, 4],
+              "jumps": [
+                {
+                  "from": [0, 2],
+                  "to": [1, 2]
+                },
+                {
+                  "from": [2, 4],
+                  "to": [3, 4]
+                }
+              ],
+              "points": []
+            }
+          },
+          {
+            "text": {
+              "en": "Measure the half in quarter-jumps: 1/2 = 2 quarter-jumps. Then 1 more quarter-jump: 3 quarter-jumps. 1/2 + 1/4 = 3/4.",
+              "af": "Meet die helfte in kwartspronge: 1/2 = 2 kwartspronge. Dan nog 1 kwartsprong: 3 kwartspronge. 1/2 + 1/4 = 3/4."
             },
             "picture": {
               "kind": "numberLine",
               "max": 1,
               "ticks": [4],
               "jumps": [
-                { "from": [0, 4], "to": [2, 4] },
-                { "from": [2, 4], "to": [3, 4] }
+                {
+                  "from": [0, 4],
+                  "to": [1, 4]
+                },
+                {
+                  "from": [1, 4],
+                  "to": [2, 4]
+                },
+                {
+                  "from": [2, 4],
+                  "to": [3, 4]
+                }
               ],
-              "points": [{ "at": [3, 4], "label": "3/4" }]
+              "points": [
+                {
+                  "at": [3, 4],
+                  "label": "3/4"
+                }
+              ]
             }
           }
-        ]
+        ],
+        "differs": {
+          "kind": "both",
+          "note": "Different picture (jumps on a number line, not strips) and a different way of thinking: a fraction counts units of one size (3/8 is three 1/8 units), and only units of the same size can be counted together. A cuts the half into quarters; B measures the half-jump in quarter-jumps. Replaces the apples analogy (founder review)."
+        }
       }
     },
     {
@@ -406,20 +685,47 @@
             "picture": {
               "kind": "strips",
               "rows": [
-                { "d": 1, "n": 1, "label": "1" },
-                { "d": 1, "n": 1, "label": "1" },
-                { "d": 4, "n": 1, "label": "1/4" }
+                {
+                  "d": 1,
+                  "n": 1,
+                  "label": "1"
+                },
+                {
+                  "d": 1,
+                  "n": 1,
+                  "label": "1"
+                },
+                {
+                  "d": 4,
+                  "n": 1,
+                  "label": "1/4"
+                }
               ]
             }
           },
           {
-            "text": { "en": "Each whole bar is 4 quarters.", "af": "Elke hele staaf is 4 kwarte." },
+            "text": {
+              "en": "Each whole bar is 4 quarters.",
+              "af": "Elke hele staaf is 4 kwarte."
+            },
             "picture": {
               "kind": "strips",
               "rows": [
-                { "d": 4, "n": 4, "label": "4/4" },
-                { "d": 4, "n": 4, "label": "4/4" },
-                { "d": 4, "n": 1, "label": "1/4" }
+                {
+                  "d": 4,
+                  "n": 4,
+                  "label": "4/4"
+                },
+                {
+                  "d": 4,
+                  "n": 4,
+                  "label": "4/4"
+                },
+                {
+                  "d": 4,
+                  "n": 1,
+                  "label": "1/4"
+                }
               ]
             }
           },
@@ -431,9 +737,21 @@
             "picture": {
               "kind": "strips",
               "rows": [
-                { "d": 4, "n": 4, "label": "4/4" },
-                { "d": 4, "n": 4, "label": "4/4" },
-                { "d": 4, "n": 1, "label": "1/4" }
+                {
+                  "d": 4,
+                  "n": 4,
+                  "label": "4/4"
+                },
+                {
+                  "d": 4,
+                  "n": 4,
+                  "label": "4/4"
+                },
+                {
+                  "d": 4,
+                  "n": 1,
+                  "label": "1/4"
+                }
               ]
             }
           },
@@ -445,10 +763,26 @@
             "picture": {
               "kind": "strips",
               "rows": [
-                { "d": 1, "n": 1, "label": "1" },
-                { "d": 1, "n": 1, "label": "1" },
-                { "d": 4, "n": 1, "label": "1/4" },
-                { "d": 4, "n": 1, "label": "1/4 ?" }
+                {
+                  "d": 1,
+                  "n": 1,
+                  "label": "1"
+                },
+                {
+                  "d": 1,
+                  "n": 1,
+                  "label": "1"
+                },
+                {
+                  "d": 4,
+                  "n": 1,
+                  "label": "1/4"
+                },
+                {
+                  "d": 4,
+                  "n": 1,
+                  "label": "1/4 ?"
+                }
               ]
             }
           }
@@ -470,8 +804,14 @@
               "max": 3,
               "ticks": [4],
               "jumps": [
-                { "from": [0, 4], "to": [1, 4] },
-                { "from": [1, 4], "to": [2, 4] }
+                {
+                  "from": [0, 4],
+                  "to": [1, 4]
+                },
+                {
+                  "from": [1, 4],
+                  "to": [2, 4]
+                }
               ]
             }
           },
@@ -485,8 +825,14 @@
               "max": 3,
               "ticks": [4],
               "points": [
-                { "at": [4, 4], "label": "4/4 = 1" },
-                { "at": [8, 4], "label": "8/4 = 2" }
+                {
+                  "at": [4, 4],
+                  "label": "4/4 = 1"
+                },
+                {
+                  "at": [8, 4],
+                  "label": "8/4 = 2"
+                }
               ]
             }
           },
@@ -499,8 +845,18 @@
               "kind": "numberLine",
               "max": 3,
               "ticks": [4],
-              "jumps": [{ "from": [8, 4], "to": [9, 4] }],
-              "points": [{ "at": [9, 4], "label": "9/4 = 2 1/4" }]
+              "jumps": [
+                {
+                  "from": [8, 4],
+                  "to": [9, 4]
+                }
+              ],
+              "points": [
+                {
+                  "at": [9, 4],
+                  "label": "9/4 = 2 1/4"
+                }
+              ]
             }
           },
           {
@@ -513,19 +869,40 @@
               "max": 3,
               "ticks": [4],
               "jumps": [
-                { "from": [9, 4], "to": [8, 4] },
-                { "from": [8, 4], "to": [7, 4] },
-                { "from": [7, 4], "to": [6, 4] }
+                {
+                  "from": [9, 4],
+                  "to": [8, 4]
+                },
+                {
+                  "from": [8, 4],
+                  "to": [7, 4]
+                },
+                {
+                  "from": [7, 4],
+                  "to": [6, 4]
+                }
               ],
-              "points": [{ "at": [6, 4], "label": "1 2/4 = 1 1/2" }]
+              "points": [
+                {
+                  "at": [6, 4],
+                  "label": "1 2/4 = 1 1/2"
+                }
+              ]
             }
           }
-        ]
+        ],
+        "differs": {
+          "kind": "both",
+          "note": "Different picture (a number line, not whole bars) and a different action: counting on and back in quarters along a line, rather than counting the quarters inside whole bars."
+        }
       }
     },
     {
       "code": "I5",
-      "name": { "en": "A fraction of an amount", "af": "'n Breuk van 'n hoeveelheid" },
+      "name": {
+        "en": "A fraction of an amount",
+        "af": "'n Breuk van 'n hoeveelheid"
+      },
       "child": {
         "en": "3/4 of 12 means: share 12 equally into 4 groups, then take 3 of the groups.",
         "af": "3/4 van 12 beteken: deel 12 gelyk in 4 groepe, en neem dan 3 van die groepe."
@@ -541,7 +918,12 @@
               "en": "What is 3/4 of 12 sweets? The bottom number is 4: share the 12 sweets equally into 4 groups.",
               "af": "Wat is 3/4 van 12 lekkers? Die onderste getal is 4: deel die 12 lekkers gelyk in 4 groepe."
             },
-            "picture": { "kind": "groups", "groups": 4, "per": 3, "take": 0 }
+            "picture": {
+              "kind": "groups",
+              "groups": 4,
+              "per": 3,
+              "take": 0
+            }
           },
           {
             "text": {
@@ -574,14 +956,20 @@
               "en": "So 3/4 of 12 = 9. Check: 9 is less than 12, because 3/4 is less than one whole.",
               "af": "Dus is 3/4 van 12 = 9. Kontroleer: 9 is minder as 12, want 3/4 is minder as een geheel."
             },
-            "picture": { "kind": "groups", "groups": 4, "per": 3, "take": 3, "label": "9 < 12" }
+            "picture": {
+              "kind": "groups",
+              "groups": 4,
+              "per": 3,
+              "take": 3,
+              "label": "9 < 12"
+            }
           }
         ]
       },
       "B": {
         "approach": {
-          "en": "A bar model of an amount of money",
-          "af": "'n Staafmodel van 'n bedrag geld"
+          "en": "Halving a bar of money: 3/4 is a half and a quarter",
+          "af": "'n Staaf geld halveer: 3/4 is 'n helfte en 'n kwart"
         },
         "screens": [
           {
@@ -589,60 +977,100 @@
               "en": "What is 3/4 of R20? Draw a bar for the whole amount: R20.",
               "af": "Wat is 3/4 van R20? Teken 'n staaf vir die hele bedrag: R20."
             },
-            "picture": { "kind": "bar", "whole": "R20", "parts": [{ "size": 20 }] }
-          },
-          {
-            "text": {
-              "en": "Cut the bar into 4 equal parts. Each part is R20 ÷ 4 = R5.",
-              "af": "Verdeel die staaf in 4 gelyke dele. Elke deel is R20 ÷ 4 = R5."
-            },
             "picture": {
               "kind": "bar",
               "whole": "R20",
               "parts": [
-                { "size": 5, "label": "R5" },
-                { "size": 5, "label": "R5" },
-                { "size": 5, "label": "R5" },
-                { "size": 5, "label": "R5" }
+                {
+                  "size": 20
+                }
               ]
             }
           },
           {
             "text": {
-              "en": "3/4 is 3 of the parts: R5 + R5 + R5 = R15.",
-              "af": "3/4 is 3 van die dele: R5 + R5 + R5 = R15."
+              "en": "3/4 is a half and a quarter: 3/4 = 2/4 + 1/4 = 1/2 + 1/4.",
+              "af": "3/4 is 'n helfte en 'n kwart: 3/4 = 2/4 + 1/4 = 1/2 + 1/4."
             },
             "picture": {
               "kind": "bar",
               "whole": "R20",
               "parts": [
-                { "size": 5, "label": "R5", "shaded": true },
-                { "size": 5, "label": "R5", "shaded": true },
-                { "size": 5, "label": "R5", "shaded": true },
-                { "size": 5, "label": "R5" }
+                {
+                  "size": 10,
+                  "label": "1/2"
+                },
+                {
+                  "size": 5,
+                  "label": "1/4"
+                },
+                {
+                  "size": 5,
+                  "label": "1/4"
+                }
               ]
             }
           },
           {
             "text": {
-              "en": "3/4 of R20 = R15, and 1/4 (R5) is left. The answer is a part of R20, so it must be less than R20.",
-              "af": "3/4 van R20 = R15, en 1/4 (R5) bly oor. Die antwoord is 'n deel van R20, dus moet dit minder as R20 wees."
+              "en": "Half of R20 is R10. A quarter is half of a half: half of R10 is R5.",
+              "af": "Die helfte van R20 is R10. 'n Kwart is die helfte van 'n helfte: die helfte van R10 is R5."
             },
             "picture": {
               "kind": "bar",
               "whole": "R20",
               "parts": [
-                { "size": 15, "label": "R15", "shaded": true },
-                { "size": 5, "label": "R5" }
+                {
+                  "size": 10,
+                  "label": "R10",
+                  "shaded": true
+                },
+                {
+                  "size": 5,
+                  "label": "R5",
+                  "shaded": true
+                },
+                {
+                  "size": 5,
+                  "label": "R5"
+                }
+              ]
+            }
+          },
+          {
+            "text": {
+              "en": "3/4 of R20 = R10 + R5 = R15. The answer is a part of R20, so it must be less than R20.",
+              "af": "3/4 van R20 = R10 + R5 = R15. Die antwoord is 'n deel van R20, dus moet dit minder as R20 wees."
+            },
+            "picture": {
+              "kind": "bar",
+              "whole": "R20",
+              "parts": [
+                {
+                  "size": 15,
+                  "label": "R15",
+                  "shaded": true
+                },
+                {
+                  "size": 5,
+                  "label": "R5"
+                }
               ]
             }
           }
-        ]
+        ],
+        "differs": {
+          "kind": "both",
+          "note": "Different picture (a bar of money, not objects in groups) and a different strategy: 3/4 is split into a half and a quarter (halve, then halve again), instead of dividing by 4 and taking 3 groups. Limit: halving works easily only for halves, quarters and eighths; A's way works for every fraction. Teacher to decide whether B should stay."
+        }
       }
     },
     {
       "code": "I6",
-      "name": { "en": "Per cent means out of 100", "af": "Persent beteken uit 100" },
+      "name": {
+        "en": "Per cent means out of 100",
+        "af": "Persent beteken uit 100"
+      },
       "child": {
         "en": "Per cent means 'out of 100'. 25% means 25 out of every 100.",
         "af": "Persent beteken 'uit 100'. 25% beteken 25 uit elke 100."
@@ -658,28 +1086,70 @@
               "en": "This grid has 100 equal squares.",
               "af": "Hierdie rooster het 100 gelyke blokkies."
             },
-            "picture": { "kind": "hundredGrid", "shaded": 0 }
+            "picture": {
+              "kind": "hundredGrid",
+              "shaded": 0
+            }
           },
           {
             "text": {
               "en": "25 squares are shaded: 25 out of 100 = 25/100 = 25%.",
               "af": "25 blokkies is ingekleur: 25 uit 100 = 25/100 = 25%."
             },
-            "picture": { "kind": "hundredGrid", "shaded": 25, "block": true }
+            "picture": {
+              "kind": "hundredGrid",
+              "shaded": 25,
+              "block": true
+            }
           },
           {
             "text": {
               "en": "25 squares is a quarter of the grid: 4 blocks like this fill it. So 1/4 = 25/100 = 25%.",
               "af": "25 blokkies is 'n kwart van die rooster: 4 sulke blokke vul dit. Dus 1/4 = 25/100 = 25%."
             },
-            "picture": { "kind": "hundredGrid", "shaded": 25, "block": true }
+            "picture": {
+              "kind": "hundredGrid",
+              "shaded": 25,
+              "block": true
+            }
           },
           {
             "text": {
-              "en": "To write a fraction as a per cent, make the bottom number 100: 3/5 = 60/100 = 60%. Not 35%!",
-              "af": "Om 'n breuk as 'n persent te skryf, maak die onderste getal 100: 3/5 = 60/100 = 60%. Nie 35% nie!"
+              "en": "3/5 as a per cent: 5 × 20 = 100, so 3/5 = 60/100 = 60%. Not 35%!",
+              "af": "3/5 as 'n persent: 5 × 20 = 100, dus 3/5 = 60/100 = 60%. Nie 35% nie!"
             },
-            "picture": { "kind": "hundredGrid", "shaded": 60 }
+            "picture": {
+              "kind": "hundredGrid",
+              "shaded": 60
+            }
+          },
+          {
+            "text": {
+              "en": "This way only works when the bottom number can be multiplied to make 100, like 2, 4, 5, 10, 20, 25 or 50. It does not work for 1/3: no whole number times 3 makes 100.",
+              "af": "Hierdie manier werk net as die onderste getal vermenigvuldig kan word om 100 te maak, soos 2, 4, 5, 10, 20, 25 of 50. Dit werk nie vir 1/3 nie: geen heelgetal maal 3 maak 100 nie."
+            },
+            "picture": {
+              "kind": "frame",
+              "boxes": [
+                {
+                  "title": {
+                    "en": "This way works",
+                    "af": "Hierdie manier werk"
+                  },
+                  "body": "1/4 = 25/100,  3/5 = 60/100"
+                },
+                {
+                  "title": {
+                    "en": "Not this way",
+                    "af": "Nie op hierdie manier nie"
+                  },
+                  "body": {
+                    "en": "1/3 = ?/100: 3 × ? is never 100",
+                    "af": "1/3 = ?/100: 3 × ? is nooit 100 nie"
+                  }
+                }
+              ]
+            }
           }
         ]
       },
@@ -694,7 +1164,16 @@
               "en": "R1 is 100 cents. Per cent works like cents in a rand.",
               "af": "R1 is 100 sent. Persent werk soos sent in 'n rand."
             },
-            "picture": { "kind": "bar", "whole": "R1", "parts": [{ "size": 100, "label": "100c" }] }
+            "picture": {
+              "kind": "bar",
+              "whole": "R1",
+              "parts": [
+                {
+                  "size": 100,
+                  "label": "100c"
+                }
+              ]
+            }
           },
           {
             "text": {
@@ -705,8 +1184,15 @@
               "kind": "bar",
               "whole": "R1",
               "parts": [
-                { "size": 25, "label": "25c", "shaded": true },
-                { "size": 75, "label": "75c" }
+                {
+                  "size": 25,
+                  "label": "25c",
+                  "shaded": true
+                },
+                {
+                  "size": 75,
+                  "label": "75c"
+                }
               ]
             }
           },
@@ -719,10 +1205,23 @@
               "kind": "bar",
               "whole": "R1",
               "parts": [
-                { "size": 25, "label": "25c", "shaded": true },
-                { "size": 25, "label": "25c" },
-                { "size": 25, "label": "25c" },
-                { "size": 25, "label": "25c" }
+                {
+                  "size": 25,
+                  "label": "25c",
+                  "shaded": true
+                },
+                {
+                  "size": 25,
+                  "label": "25c"
+                },
+                {
+                  "size": 25,
+                  "label": "25c"
+                },
+                {
+                  "size": 25,
+                  "label": "25c"
+                }
               ]
             }
           },
@@ -735,12 +1234,23 @@
               "kind": "bar",
               "whole": "R40",
               "parts": [
-                { "size": 20, "label": "R20", "shaded": true },
-                { "size": 20, "label": "R20" }
+                {
+                  "size": 20,
+                  "label": "R20",
+                  "shaded": true
+                },
+                {
+                  "size": 20,
+                  "label": "R20"
+                }
               ]
             }
           }
-        ]
+        ],
+        "differs": {
+          "kind": "both",
+          "note": "Different picture (cents in a rand, not a grid) and a different way in: per cent through something many children already use (100 cents in R1), rather than counting squares."
+        }
       }
     },
     {
@@ -764,28 +1274,47 @@
               "en": "There are 2 red and 3 blue marbles.",
               "af": "Daar is 2 rooi en 3 blou albasters."
             },
-            "picture": { "kind": "marbles", "red": 2, "blue": 3 }
+            "picture": {
+              "kind": "marbles",
+              "red": 2,
+              "blue": 3
+            }
           },
           {
             "text": {
               "en": "How many marbles are there altogether? 2 + 3 = 5. That is the whole: the bottom number is 5.",
               "af": "Hoeveel albasters is daar altesaam? 2 + 3 = 5. Dit is die geheel: die onderste getal is 5."
             },
-            "picture": { "kind": "marbles", "red": 2, "blue": 3, "ring": "all" }
+            "picture": {
+              "kind": "marbles",
+              "red": 2,
+              "blue": 3,
+              "ring": "all"
+            }
           },
           {
             "text": {
               "en": "2 of the 5 marbles are red. So 2/5 of the marbles are red.",
               "af": "2 van die 5 albasters is rooi. Dus is 2/5 van die albasters rooi."
             },
-            "picture": { "kind": "marbles", "red": 2, "blue": 3, "ring": "red" }
+            "picture": {
+              "kind": "marbles",
+              "red": 2,
+              "blue": 3,
+              "ring": "red"
+            }
           },
           {
             "text": {
               "en": "Not 2/3: 3 is only the blue marbles, not the whole group.",
               "af": "Nie 2/3 nie: 3 is net die blou albasters, nie die hele groep nie."
             },
-            "picture": { "kind": "marbles", "red": 2, "blue": 3, "ring": "all" }
+            "picture": {
+              "kind": "marbles",
+              "red": 2,
+              "blue": 3,
+              "ring": "all"
+            }
           }
         ]
       },
@@ -803,11 +1332,31 @@
             "picture": {
               "kind": "bar",
               "parts": [
-                { "size": 1, "shaded": true, "colour": "red" },
-                { "size": 1, "shaded": true, "colour": "red" },
-                { "size": 1, "shaded": true, "colour": "blue" },
-                { "size": 1, "shaded": true, "colour": "blue" },
-                { "size": 1, "shaded": true, "colour": "blue" }
+                {
+                  "size": 1,
+                  "shaded": true,
+                  "colour": "red"
+                },
+                {
+                  "size": 1,
+                  "shaded": true,
+                  "colour": "red"
+                },
+                {
+                  "size": 1,
+                  "shaded": true,
+                  "colour": "blue"
+                },
+                {
+                  "size": 1,
+                  "shaded": true,
+                  "colour": "blue"
+                },
+                {
+                  "size": 1,
+                  "shaded": true,
+                  "colour": "blue"
+                }
               ]
             }
           },
@@ -820,11 +1369,36 @@
               "kind": "bar",
               "whole": "5",
               "parts": [
-                { "size": 1, "label": "1", "shaded": true, "colour": "red" },
-                { "size": 1, "label": "2", "shaded": true, "colour": "red" },
-                { "size": 1, "label": "3", "shaded": true, "colour": "blue" },
-                { "size": 1, "label": "4", "shaded": true, "colour": "blue" },
-                { "size": 1, "label": "5", "shaded": true, "colour": "blue" }
+                {
+                  "size": 1,
+                  "label": "1",
+                  "shaded": true,
+                  "colour": "red"
+                },
+                {
+                  "size": 1,
+                  "label": "2",
+                  "shaded": true,
+                  "colour": "red"
+                },
+                {
+                  "size": 1,
+                  "label": "3",
+                  "shaded": true,
+                  "colour": "blue"
+                },
+                {
+                  "size": 1,
+                  "label": "4",
+                  "shaded": true,
+                  "colour": "blue"
+                },
+                {
+                  "size": 1,
+                  "label": "5",
+                  "shaded": true,
+                  "colour": "blue"
+                }
               ]
             }
           },
@@ -837,8 +1411,18 @@
               "kind": "bar",
               "whole": "5/5",
               "parts": [
-                { "size": 2, "label": "2/5", "shaded": true, "colour": "red" },
-                { "size": 3, "label": "3/5", "shaded": true, "colour": "blue" }
+                {
+                  "size": 2,
+                  "label": "2/5",
+                  "shaded": true,
+                  "colour": "red"
+                },
+                {
+                  "size": 3,
+                  "label": "3/5",
+                  "shaded": true,
+                  "colour": "blue"
+                }
               ]
             }
           },
@@ -851,12 +1435,26 @@
               "kind": "bar",
               "whole": "5/5 = 1",
               "parts": [
-                { "size": 2, "label": "2/5", "shaded": true, "colour": "red" },
-                { "size": 3, "label": "3/5", "shaded": true, "colour": "blue" }
+                {
+                  "size": 2,
+                  "label": "2/5",
+                  "shaded": true,
+                  "colour": "red"
+                },
+                {
+                  "size": 3,
+                  "label": "3/5",
+                  "shaded": true,
+                  "colour": "blue"
+                }
               ]
             }
           }
-        ]
+        ],
+        "differs": {
+          "kind": "representation",
+          "note": "Mostly the same thinking (ring the whole first) in a different picture: the same marbles drawn as a bar of part + other part. The teacher should judge whether this is different enough."
+        }
       }
     },
     {
@@ -885,7 +1483,10 @@
               "groups": 1,
               "per": 12,
               "take": 0,
-              "label": { "en": "12 sweets", "af": "12 lekkers" }
+              "label": {
+                "en": "12 sweets",
+                "af": "12 lekkers"
+              }
             }
           },
           {
@@ -898,7 +1499,10 @@
               "groups": 3,
               "per": 4,
               "take": 1,
-              "label": { "en": "1 group to her brother", "af": "1 groep vir haar broer" }
+              "label": {
+                "en": "1 group to her brother",
+                "af": "1 groep vir haar broer"
+              }
             }
           },
           {
@@ -911,7 +1515,10 @@
               "groups": 3,
               "per": 4,
               "take": 1,
-              "label": { "en": "4 given away. How many left?", "af": "4 weggegee. Hoeveel oor?" }
+              "label": {
+                "en": "4 given away. How many left?",
+                "af": "4 weggegee. Hoeveel oor?"
+              }
             }
           },
           {
@@ -924,7 +1531,10 @@
               "groups": 3,
               "per": 4,
               "take": 1,
-              "label": { "en": "8 left", "af": "8 oor" }
+              "label": {
+                "en": "8 left",
+                "af": "8 oor"
+              }
             }
           }
         ]
@@ -944,8 +1554,14 @@
               "kind": "frame",
               "boxes": [
                 {
-                  "title": { "en": "Start", "af": "Begin" },
-                  "body": { "en": "A rope is 3/4 m long.", "af": "'n Tou is 3/4 m lank." }
+                  "title": {
+                    "en": "Start",
+                    "af": "Begin"
+                  },
+                  "body": {
+                    "en": "A rope is 3/4 m long.",
+                    "af": "'n Tou is 3/4 m lank."
+                  }
                 }
               ]
             }
@@ -959,11 +1575,20 @@
               "kind": "frame",
               "boxes": [
                 {
-                  "title": { "en": "Start", "af": "Begin" },
-                  "body": { "en": "A rope is 3/4 m long.", "af": "'n Tou is 3/4 m lank." }
+                  "title": {
+                    "en": "Start",
+                    "af": "Begin"
+                  },
+                  "body": {
+                    "en": "A rope is 3/4 m long.",
+                    "af": "'n Tou is 3/4 m lank."
+                  }
                 },
                 {
-                  "title": { "en": "What happens", "af": "Wat gebeur" },
+                  "title": {
+                    "en": "What happens",
+                    "af": "Wat gebeur"
+                  },
                   "body": {
                     "en": "Sipho cuts off 1/4 m: taken away.",
                     "af": "Sipho sny 1/4 m af: weggeneem."
@@ -981,18 +1606,30 @@
               "kind": "frame",
               "boxes": [
                 {
-                  "title": { "en": "Start", "af": "Begin" },
-                  "body": { "en": "A rope is 3/4 m long.", "af": "'n Tou is 3/4 m lank." }
+                  "title": {
+                    "en": "Start",
+                    "af": "Begin"
+                  },
+                  "body": {
+                    "en": "A rope is 3/4 m long.",
+                    "af": "'n Tou is 3/4 m lank."
+                  }
                 },
                 {
-                  "title": { "en": "What happens", "af": "Wat gebeur" },
+                  "title": {
+                    "en": "What happens",
+                    "af": "Wat gebeur"
+                  },
                   "body": {
                     "en": "Sipho cuts off 1/4 m: taken away.",
                     "af": "Sipho sny 1/4 m af: weggeneem."
                   }
                 },
                 {
-                  "title": { "en": "Question", "af": "Vraag" },
+                  "title": {
+                    "en": "Question",
+                    "af": "Vraag"
+                  },
                   "body": {
                     "en": "How long is it now? What is left.",
                     "af": "Hoe lank is dit nou? Wat oorbly."
@@ -1010,28 +1647,92 @@
               "kind": "frame",
               "boxes": [
                 {
-                  "title": { "en": "Start", "af": "Begin" },
-                  "body": { "en": "A rope is 3/4 m long.", "af": "'n Tou is 3/4 m lank." }
+                  "title": {
+                    "en": "Start",
+                    "af": "Begin"
+                  },
+                  "body": {
+                    "en": "A rope is 3/4 m long.",
+                    "af": "'n Tou is 3/4 m lank."
+                  }
                 },
                 {
-                  "title": { "en": "What happens", "af": "Wat gebeur" },
+                  "title": {
+                    "en": "What happens",
+                    "af": "Wat gebeur"
+                  },
                   "body": {
                     "en": "Sipho cuts off 1/4 m: taken away.",
                     "af": "Sipho sny 1/4 m af: weggeneem."
                   }
                 },
                 {
-                  "title": { "en": "Question", "af": "Vraag" },
+                  "title": {
+                    "en": "Question",
+                    "af": "Vraag"
+                  },
                   "body": {
                     "en": "How long is it now? What is left.",
                     "af": "Hoe lank is dit nou? Wat oorbly."
                   }
                 },
-                { "title": { "en": "Sum", "af": "Som" }, "body": "3/4 − 1/4 = 2/4 = 1/2 m" }
+                {
+                  "title": {
+                    "en": "Sum",
+                    "af": "Som"
+                  },
+                  "body": "3/4 − 1/4 = 2/4 = 1/2 m"
+                }
+              ]
+            }
+          },
+          {
+            "text": {
+              "en": "With every story, ask: are things put together (+), taken away (−), shared equally (÷), or is a fraction of an amount taken? In this story, rope was taken away.",
+              "af": "Vra by elke storie: word dinge bymekaargesit (+), weggeneem (−), gelyk gedeel (÷), of word 'n breuk van 'n hoeveelheid geneem? In hierdie storie is tou weggeneem."
+            },
+            "picture": {
+              "kind": "frame",
+              "boxes": [
+                {
+                  "title": "+",
+                  "body": {
+                    "en": "put together",
+                    "af": "bymekaargesit"
+                  }
+                },
+                {
+                  "title": "−",
+                  "body": {
+                    "en": "taken away: the rope",
+                    "af": "weggeneem: die tou"
+                  }
+                },
+                {
+                  "title": "÷",
+                  "body": {
+                    "en": "shared equally",
+                    "af": "gelyk gedeel"
+                  }
+                },
+                {
+                  "title": {
+                    "en": "of",
+                    "af": "van"
+                  },
+                  "body": {
+                    "en": "a fraction of an amount",
+                    "af": "'n breuk van 'n hoeveelheid"
+                  }
+                }
               ]
             }
           }
-        ]
+        ],
+        "differs": {
+          "kind": "strategy",
+          "note": "A different strategy: a written frame (start, what happens, question, sum) that can be used for any story, ending with which kind of story it is, rather than acting one story out with a picture. Limit: I8 covers only a few kinds of word problem (see teacher decisions)."
+        }
       }
     }
   ],
@@ -1053,13 +1754,21 @@
         "en": "The same cake is cut into {a} equal pieces, or into {b} equal pieces. Which piece is bigger?",
         "af": "Dieselfde koek word in {a} gelyke stukke gesny, of in {b} gelyke stukke. Watter stuk is groter?"
       },
-      "words": { "same": { "en": "They are the same size", "af": "Hulle is ewe groot" } }
+      "words": {
+        "same": {
+          "en": "They are the same size",
+          "af": "Hulle is ewe groot"
+        }
+      }
     },
     {
       "key": "I1_same_bottom_add",
       "idea": "I1",
       "tests": "Adding fractions with the same denominator: the denominator names the piece and does not change.",
-      "prompt": { "en": "Work out: {a}/{d} + {b}/{d}", "af": "Werk uit: {a}/{d} + {b}/{d}" }
+      "prompt": {
+        "en": "Work out: {a}/{d} + {b}/{d}",
+        "af": "Werk uit: {a}/{d} + {b}/{d}"
+      }
     },
     {
       "key": "I2_strip_equiv",
@@ -1083,7 +1792,10 @@
       "key": "I3_add_different",
       "idea": "I3",
       "tests": "Adding fractions with different denominators (one a multiple of the other).",
-      "prompt": { "en": "Work out: {a}/{b} + {c}/{kb}", "af": "Werk uit: {a}/{b} + {c}/{kb}" }
+      "prompt": {
+        "en": "Work out: {a}/{b} + {c}/{kb}",
+        "af": "Werk uit: {a}/{b} + {c}/{kb}"
+      }
     },
     {
       "key": "I3_which_change",
@@ -1139,19 +1851,28 @@
       "key": "I5_bar_amount",
       "idea": "I5",
       "tests": "A fraction of an amount of money with a bar model.",
-      "prompt": { "en": "What is {a}/{d} of R{N}?", "af": "Wat is {a}/{d} van R{N}?" }
+      "prompt": {
+        "en": "What is {a}/{d} of R{N}?",
+        "af": "Wat is {a}/{d} van R{N}?"
+      }
     },
     {
       "key": "I6_fraction_to_percent",
       "idea": "I6",
       "tests": "Writing a fraction as a per cent (out of 100).",
-      "prompt": { "en": "Write {n}/{d} as a per cent.", "af": "Skryf {n}/{d} as 'n persent." }
+      "prompt": {
+        "en": "Write {n}/{d} as a per cent.",
+        "af": "Skryf {n}/{d} as 'n persent."
+      }
     },
     {
       "key": "I6_percent_of",
       "idea": "I6",
       "tests": "A per cent of an amount: the per cent is a part of the amount, not the answer.",
-      "prompt": { "en": "What is {p}% of R{N}?", "af": "Wat is {p}% van R{N}?" }
+      "prompt": {
+        "en": "What is {p}% of R{N}?",
+        "af": "Wat is {p}% van R{N}?"
+      }
     },
     {
       "key": "I7_marbles",
@@ -1191,12 +1912,18 @@
     }
   ],
   "reasons": {
-    "title": { "en": "How did you work it out?", "af": "Hoe het jy dit uitgewerk?" },
+    "title": {
+      "en": "How did you work it out?",
+      "af": "Hoe het jy dit uitgewerk?"
+    },
     "intro": {
       "en": "Every way of thinking helps me explain things better.",
       "af": "Elke manier van dink help my om dinge beter te verduidelik."
     },
-    "skip": { "en": "Skip", "af": "Slaan oor" },
+    "skip": {
+      "en": "Skip",
+      "af": "Slaan oor"
+    },
     "words": {
       "added_tops_and_bottoms": {
         "en": "I added the top numbers and the bottom numbers.",
@@ -1242,7 +1969,10 @@
         "en": "I used the numbers in the story straight away.",
         "af": "Ek het die getalle in die storie dadelik gebruik."
       },
-      "guessed": { "en": "I guessed.", "af": "Ek het geraai." },
+      "guessed": {
+        "en": "I guessed.",
+        "af": "Ek het geraai."
+      },
       "another_way": {
         "en": "I worked it out another way.",
         "af": "Ek het dit op 'n ander manier uitgewerk."

@@ -31,7 +31,13 @@ export const IdeaContent = z.object({
         name: Text,
         child: Text,
         A: Explanation,
-        B: Explanation,
+        /** B must be a different way in (founder review): say how, for the teacher to judge. */
+        B: Explanation.extend({
+          differs: z.object({
+            kind: z.enum(["representation", "strategy", "both"]),
+            note: z.string().min(20),
+          }),
+        }),
       }),
     )
     .length(IDEAS.length),

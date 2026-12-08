@@ -4,6 +4,13 @@
 Prepared 8 December 2026. Nothing in this document has reached a child. Children see none of
 it until you have reviewed and approved it.
 
+**Draft 2 (revised after the founder's review, 8 December 2026).** Changed: `I3_which_change`
+no longer claims to tell I2 from I3; `I8_left_over` never uses numbers where "given away" equals
+"left"; I6 no longer teaches "make the bottom number 100" as if it always works; I1 now shows
+5/4 = 1 1/4; I3 B uses fraction units instead of apples; I5 B is a different strategy; I8 B asks
+which kind of story it is; each B says how it differs from A; parent messages separate what was
+seen from what may be happening (section G); the limits of the checks are stated (section E).
+
 ## About this review
 
 Learners is a practice app for Grades 1-7. For Grade 6 fractions only, we are building:
@@ -112,16 +119,20 @@ Each idea has two explanations, 3-5 screens each, one short sentence and one pic
 screen. **Explanation B must be a genuinely different way of seeing the idea**, not the same
 lesson with new pictures. The approaches:
 
-| Idea | Explanation A                                              | Explanation B (a different way in)                        |
-| ---- | ---------------------------------------------------------- | --------------------------------------------------------- |
-| I1   | A bar cut into equal parts                                 | Sharing a pizza: more friends, smaller pieces             |
-| I2   | Fraction strips: halves cut into quarters                  | A number line: 1/2 and 2/4 are the same point             |
-| I3   | Fraction strips: make the pieces the same size, then count | Units: "2 quarters + 1 quarter = 3 quarters", like apples |
-| I4   | Whole bars and a part bar                                  | Counting on along a number line; a whole as 4 quarters    |
-| I5   | Sharing 12 sweets into 4 groups, taking 3                  | A bar model of the amount                                 |
-| I6   | A hundred grid                                             | Money: 25c of R1                                          |
-| I7   | A group of objects, the part circled                       | The same group as a bar: the part out of all the parts    |
-| I8   | Acting out the story with pictures                         | A story frame: start, what happens, what is asked         |
+| Idea | Explanation A                                              | Explanation B (a different way in)                                   |
+| ---- | ---------------------------------------------------------- | -------------------------------------------------------------------- |
+| I1   | A bar cut into equal parts                                 | Sharing a pizza: more friends, smaller pieces                        |
+| I2   | Fraction strips: halves cut into quarters                  | A number line: 1/2 and 2/4 are the same point                        |
+| I3   | Fraction strips: make the pieces the same size, then count | Unit fractions as jumps on a number line: count same-size jumps only |
+| I4   | Whole bars and a part bar                                  | Counting on along a number line; a whole as 4 quarters               |
+| I5   | Sharing 12 sweets into 4 groups, taking 3                  | Halving a bar of R20: 3/4 is a half and a quarter                    |
+| I6   | A hundred grid                                             | Money: 25c of R1                                                     |
+| I7   | A group of objects, the part circled                       | The same group as a bar: the part out of all the parts               |
+| I8   | Acting out the story with pictures                         | A story frame, then "which kind of story is it?"                     |
+
+Under each explanation B, the content now says **how B differs from A**: a different picture
+of the same thinking (representation), a different way of working it out (strategy), or both.
+I7's B is only a different picture; please judge whether that is enough.
 
 In the content, each explanation is shown screen by screen with its picture. Please judge:
 
@@ -138,7 +149,15 @@ makes the numbers and works out the right answer and what each mix-up would answ
 only used to choose between two ideas when, for those numbers, they lead to **different**
 answers (one of them may be the right answer: a child missing only that idea would get the check
 right). Where two mix-ups always give the same answer, we say so and do not
-pretend the check can tell them apart.
+pretend the check can tell them apart. Numbers that would make a predicted wrong answer equal
+the right answer, or make two predictions give the same answer, are thrown away and never
+shown (founder review: an `I8_left_over` example had "given away" equal to "left").
+
+**Important limits.** A check that works mathematically is not yet shown to be educationally
+valid. Every "a child missing this idea would tap ..." is the developer's assumption, until you
+validate it. The sweep tests the developer's model, not real children. Where a check cannot
+really tell two ideas apart (for example `I3_which_change` and I2, see section I), Learners
+records the result as **unclear** and does not choose.
 
 The content shows three examples of each of the 17 kinds of check, and the sweep: how often, over
 200 sets of numbers, each check could tell each pair of ideas apart. Please judge:
@@ -172,15 +191,17 @@ you, as a teacher, draw the same conclusion from this evidence?
 
 ## G. What parents are told
 
-Draft sentences, shown only when a case's rule is met (with "how sure" and the evidence):
+Revised after the founder's review. Every message has three separate parts, so a parent can
+tell what Learners **saw** from what it **thinks may be happening**. Nothing claims the whole
+topic is understood or not understood, and nothing is said as certain.
 
-| Case | Parent wording (draft)                                                                                                                             |
-| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A    | "[Child] seems to understand the idea, and the wrong answers look like slips in working out. Over [n] days, [x] of [y] idea questions were right." |
-| B    | "We think [child] is still working out what the top and bottom numbers of a fraction mean. We are teaching this with pictures."                    |
-| C    | "[Child] can often do the steps, but the questions about why they work were harder. We are teaching the idea behind the steps."                    |
-| D    | "[Child] often said they were not sure, or guessed. We are starting with an easier, earlier skill to build confidence."                            |
-| none | "Not enough evidence yet to say why."                                                                                                              |
+| Case | What we saw (facts)                                                                                          | What we think may be happening (tentative)                                                                                                                            | What Learners will do next                                                                                  |
+| ---- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| A    | "Over [n] days, [x] of [y] questions about the idea were right. The wrong answers did not follow a pattern." | "The answers so far suggest [child] understands this idea, and the wrong answers may be slips in working out. This does not show that the whole topic is understood." | "Keep practising, and check the working out step by step."                                                  |
+| B    | "The same kind of wrong answer came up [x] times on [n] days, also in short picture questions."              | "[Child] appears to be still working out what the top and bottom numbers of a fraction mean."                                                                         | "Teach this with pictures, then check again on another day."                                                |
+| C    | "Most working-out questions were right; most questions about why it works were not ([x] of [y])."            | "[Child] appears to be able to do the steps, but may not yet see why they work."                                                                                      | "Teach the idea behind the steps, then check again on another day."                                         |
+| D    | "[Child] often said they were not sure, or guessed ([x] times on [n] days)."                                 | "We don't know yet why this is hard. We have not yet seen enough to explain the wrong answers."                                                                       | "First check the earlier skills this one needs. An earlier skill is only taught if that check shows a gap." |
+| none | (the facts, if any)                                                                                          | "Not enough evidence yet to say why."                                                                                                                                 | "Keep practising and watch for a pattern."                                                                  |
 
 After teaching, "improved after teaching" is only said when the child was wrong alone on the
 idea before, and then right on 2 of the first 3 new questions alone **on another day**. Right
@@ -213,30 +234,38 @@ enough).
 1. **Words for the numbers.** The child wording says "the bottom number (the denominator)" and
    "the top number (the numerator)". Should Grade 6 learners see the terms first, as CAPS uses
    them, or the everyday words first?
-2. **I1 and improper fractions.** "The top number tells how many of those parts we have": does
-   this mislead for 5/4? Should I1 say more?
+2. **I1 and improper fractions.** Both explanations now end with 5/4 = 1 1/4 (one whole and
+   one quarter more). Is that enough, or should improper fractions be an idea of their own?
 3. **Are the 8 ideas complete?** Is anything missing, or should I7 (part of the whole) be part
    of I1?
-4. **Is each B really different?** We are least sure about I5 (groups of sweets, then a bar of
-   money) and I8 (acting out a story, then a story frame).
-5. **Analogy.** I3 B compares fractions to apples and oranges ("give them the same name").
-   Helpful, or does it suggest fractions are things rather than numbers?
+4. **Is each B really different?** Each B now says how it differs. I5 B is a different
+   strategy (3/4 as a half and a quarter), but halving only works easily for halves, quarters
+   and eighths: keep it, or choose another B? I7 B is only a different picture of the same
+   thinking: enough?
+5. **I3 B no longer uses apples** (founder review). It now treats 1/8, 1/4 and 1/2 as units:
+   3/8 is three jumps of 1/8, and only jumps of the same size can be counted together. Is this
+   clear for Grade 6?
 6. **Showing a wrong method.** Some screens show what does not work (I2 A: "1/2 is not 2/3";
-   I3 A: "the answer is not 2/6"). Helpful contrast, or does it plant the wrong method?
-7. **The predicted answers.** Each check assumes what a child missing an idea would tap. The
-   least certain: in `I3_which_change`, that a child missing only equivalence (I2) still knows
-   the pieces must match and chooses "change". Please check every "Missing ..." row.
-8. **Two pairs no check can tell apart yet:** I3 and I7 (both can lead to adding tops and
-   bottoms), and I1 and I6 (both can lead to a per cent made from the digits). For now Learners
-   says it could not tell and teaches the more basic idea (I1). Is that right, or can you
-   suggest a question that separates them?
-9. **I1 and I5** are told apart in only about 6 of every 10 sets of numbers (only when the
-   swapped answer is a whole number). Acceptable?
+   I3 A: "the answer is not 2/6"; I6 A: "not 35%"). Helpful contrast, or does it plant the wrong
+   method?
+7. **The predicted answers.** Each check assumes what a child missing an idea would tap. None
+   has been checked with real children. Please check every "Missing ..." row.
+8. **`I3_which_change` and I2 (changed after the founder's review).** Changing 1/2 into 2/4
+   needs equivalence (I2) itself, so this check cannot separate I2 from I3. Its I2 prediction
+   was removed: a wrong answer here is recorded as unclear between I2 and I3. Can you suggest a
+   question that does separate them, with the answer a child missing only I2 would give?
+9. **Three pairs no check can tell apart yet:** I2 and I3 (above), I3 and I7 (both can lead to
+   adding tops and bottoms), and I1 and I6 (both can lead to a per cent made from the digits).
+   For now Learners says it could not tell and teaches the more basic idea. Is that right?
 10. **Answers not in simplest form.** Checks show the answer the way a child would get it
     (1/5 + 2/5 = 3/5, but also 2/6 + 1/6 = 3/6). Should a check ever expect the simplest form?
-11. **Story steps.** The plan mentions story steps for each of the 15 kinds of word problem. We
-    drafted one general way (I8, with a story frame) instead. Is that enough for Grade 6?
-12. **Thresholds** in section F (for example "3 in 4 right", "2 days") are first guesses.
+11. **I8 is narrow.** Its two checks cover only "how much is left after a fraction is given
+    away" and "which sum matches a take-away story". The plan mentions 15 kinds of word problem;
+    I8 B now ends by asking which kind of story it is (put together, taken away, shared
+    equally, a fraction of an amount), but I8 does not represent all word-problem types. Which
+    kinds matter most for Grade 6, and should each have its own check?
+12. **Thresholds** in section F (for example "3 in 4 right", "2 days") are first guesses,
+    provisional until real use and your review.
 13. **"I'm not sure yet"** answers count as not right in the other rules (for example, they can
     stop "can do the steps, not yet why" being shown). Agree?
 14. **Afrikaans terms** for the first-language reviewer: heles, agstes, breukstroke, persent

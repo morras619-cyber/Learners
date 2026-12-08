@@ -61,7 +61,24 @@ describe("the content file", () => {
         i.code,
       ).toEqual([]);
       expect(i.A.approach.en).not.toBe(i.B.approach.en);
+      // The teacher is told plainly whether B is only a new picture or a new way of working.
+      expect(i.B.differs.note.length, i.code).toBeGreaterThan(40);
     }
+  });
+
+  it("founder review fixes stay fixed", () => {
+    const idea = (c: string) => content.ideas.find((i) => i.code === c)!;
+    const words = (c: string, e: "A" | "B") =>
+      idea(c)
+        [e].screens.map((s) => `${s.text.en} ${s.text.af}`)
+        .join(" ");
+    // I1 shows a fraction bigger than one whole: 5/4 = 1 1/4, in both explanations.
+    for (const e of ["A", "B"] as const) expect(words("I1", e)).toContain("5/4 = 1 1/4");
+    // I6 never teaches "make the bottom number 100" as if it always works.
+    expect(words("I6", "A")).not.toMatch(/make the bottom number 100/i);
+    expect(words("I6", "A")).toContain("1/3");
+    // I3 B is about fraction units, not apples.
+    expect(words("I3", "B")).not.toMatch(/apple|appel/i);
   });
 });
 
@@ -204,12 +221,10 @@ describe("idea checks", () => {
     expect(best("I3", "I7")).toBe(0);
     expect(best("I1", "I6")).toBe(0);
     expect(best("I1", "I3")).toBe(200);
-    expect(best("I2", "I3")).toBe(200);
-    // Some numbers make two mix-ups give the same answer: those sets are not used to choose.
-    const leftOver = rows.find((r) => r.key === "I8_left_over")!;
-    const pair = leftOver.pairs.find((p) => p.a === "I5" && p.b === "I8")!;
-    expect(pair.sets).toBeGreaterThan(0);
-    expect(pair.sets).toBeLessThan(leftOver.of);
+    // Founder review: I3_which_change cannot tell I2 from I3 (changing the pieces needs
+    // equivalence itself), so no check claims to separate them until a teacher validates one.
+    expect(best("I2", "I3")).toBe(0);
+    // When two mix-ups would give the same answer, the numbers are thrown away, never used.
     const m = {
       question: null,
       correct: "2",
@@ -219,6 +234,31 @@ describe("idea checks", () => {
       ],
     };
     expect(separates(m, ["I5", "I8"])).toBe(false);
+  });
+
+  it("no check ever predicts the right answer by accident, or two mix-ups giving one answer", () => {
+    for (const key of CHECK_KEYS) {
+      const rng = seededRng(key.length * 13);
+      for (let i = 0; i < 200; i++) {
+        const made = makeCheck(key, rng);
+        const answers = made.predicted
+          .filter((p) => p.answer !== made.correct)
+          .map((p) => p.answer);
+        expect(new Set(answers).size, key).toBe(answers.length);
+        for (const p of made.predicted)
+          if (p.answer === made.correct)
+            expect(key === "I1_same_bottom_add" && p.idea === "I3", `${key} ${p.idea}`).toBe(true);
+      }
+    }
+  });
+
+  it("I8_left_over: the amount given away is never the amount left", () => {
+    const rng = seededRng(49);
+    for (let i = 0; i < 300; i++) {
+      const made = makeCheck("I8_left_over", rng);
+      const { N: total, a, d } = made.question.vars as { N: number; a: number; d: number };
+      expect((a * total) / d).not.toBe(total - (a * total) / d);
+    }
   });
 });
 
