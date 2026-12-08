@@ -132,7 +132,9 @@ test("ready for the test: the parent's card and the child's quick check", async 
   await expect(kid.getByText(/minutes? left/i)).toHaveCount(0);
 
   // Answer every question (any answer: there is no score).
-  const done = kid.getByText("Thanks! Your plan is ready.").filter({ visible: true });
+  const done = kid
+    .getByRole("heading", { name: "Thanks! Your plan is ready." })
+    .filter({ visible: true });
   for (let i = 1; i <= 12; i++) {
     const status = kid.getByText(new RegExp(`^Question ${i} of \\d+$`)).filter({ visible: true });
     await expect(status.or(done).first()).toBeVisible();
