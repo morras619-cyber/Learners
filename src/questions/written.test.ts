@@ -312,6 +312,24 @@ describe("every written-question file in data/questions", () => {
           }
         }
       });
+      // Stage 48 safety rule (founder decision; lawyer question 82e): in Life Orientation and
+      // Life Skills a written question never speaks to the child ("you", "jy") at all: only
+      // made-up people or general facts. Puberty and abuse topics get no written questions.
+      if (f.subject === "LO" || f.subject === "LS") {
+        it("Life Orientation / Life Skills: no 'you', no puberty or abuse questions", () => {
+          const TO_CHILD =
+            /\b(you|your|yours|yourself|feel|feelings)\b|\b(jy|jou|joune|jouself|voel|gevoelens?)\b/i;
+          const TOPIC =
+            /abuse|puberty|menstruat|sexual|\brape\b|misbruik|puberteit|menstruas|seksue|verkragting/i;
+          for (const wq of f.questions) {
+            for (const lang of ["en", "af"] as const) {
+              expect(wq[lang].prompt, `${wq.id} ${lang}`).not.toMatch(TO_CHILD);
+              const text = [wq[lang].prompt, wq[lang].model, ...wq[lang].points].join(" ");
+              expect(text, `${wq.id} ${lang}`).not.toMatch(TOPIC);
+            }
+          }
+        });
+      }
     });
   }
 });

@@ -1,0 +1,695 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "LO",
+  "grade": 7,
+  "note": "Stage 48: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "questions": [
+    {
+      "id": "LO-G7-T1-01-01-W1",
+      "objective": "LO-G7-T1-01-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is self-image?",
+        "model": "Self-image is the way a person sees and thinks about themselves: their looks, abilities and worth.",
+        "points": [
+          "How a person sees / thinks about themselves",
+          "Includes looks, abilities, worth (positive or negative)"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is selfbeeld?",
+        "model": "Selfbeeld is die manier waarop 'n persoon homself of haarself sien en oor homself of haarself dink: sy of haar voorkoms, vermoëns en waarde.",
+        "points": [
+          "Hoe 'n persoon homself / haarself sien / oor homself / haarself dink",
+          "Sluit voorkoms, vermoëns, waarde in (positief of negatief)"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T1-01-01-W2",
+      "objective": "LO-G7-T1-01-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Sizwe often says “I'm useless at everything.” Give two things Sizwe could do to build a more positive self-image.",
+        "model": "He could make a list of his good qualities and the things he does well, and set small goals he can achieve. Spending time with friends who encourage him also helps.",
+        "points": [
+          "Notice / list his strengths and good qualities (positive self-talk)",
+          "Set and reach small goals / spend time with supportive people / do activities he is good at"
+        ]
+      },
+      "af": {
+        "prompt": "Sizwe sê dikwels: “Ek is nutteloos met alles.” Gee twee dinge wat Sizwe kan doen om 'n meer positiewe selfbeeld op te bou.",
+        "model": "Hy kan 'n lys maak van sy goeie eienskappe en die dinge wat hy goed doen, en klein doelwitte stel wat hy kan bereik. Om tyd saam met vriende deur te bring wat hom aanmoedig, help ook.",
+        "points": [
+          "Raaksien / lys sy sterkpunte en goeie eienskappe (positiewe selfpraat)",
+          "Stel en bereik klein doelwitte / tyd saam met ondersteunende mense / doen aktiwiteite waarin hy goed is"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T1-01-01-W3",
+      "objective": "LO-G7-T1-01-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two basic hygiene habits that help to keep a teenager healthy.",
+        "model": "Bathing or showering every day and washing hands before eating and after using the toilet. Brushing teeth twice a day and wearing clean clothes also help.",
+        "points": [
+          "One habit (bath / shower daily, wash hands, brush teeth, clean clothes, clean hair)",
+          "A second, different habit"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee basiese higiënegewoontes wat help om 'n tiener gesond te hou.",
+        "model": "Om elke dag te bad of te stort en hande te was voor ete en ná die toilet. Om twee keer per dag tande te borsel en skoon klere te dra, help ook.",
+        "points": [
+          "Een gewoonte (daagliks bad / stort, hande was, tande borsel, skoon klere, skoon hare)",
+          "'n Tweede, ander gewoonte"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T1-01-03-W1",
+      "objective": "LO-G7-T1-01-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is peer pressure? Give one example of negative peer pressure.",
+        "model": "Peer pressure is when people of the same age try to make someone act in a certain way to fit in. Negative example: friends pushing someone to bunk school or to bully another learner.",
+        "points": [
+          "Influence / pressure from people of the same age (to fit in)",
+          "A negative example (bunking, bullying, stealing, smoking, breaking rules)"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is groepsdruk? Gee een voorbeeld van negatiewe groepsdruk.",
+        "model": "Groepsdruk is wanneer mense van dieselfde ouderdom iemand probeer dwing om op 'n sekere manier op te tree om in te pas. Negatiewe voorbeeld: vriende wat iemand druk om skool te stokkies of 'n ander leerder te boelie.",
+        "points": [
+          "Invloed / druk van mense van dieselfde ouderdom (om in te pas)",
+          "'n Negatiewe voorbeeld (stokkies draai, boelie, steel, rook, reëls breek)"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T1-01-03-W2",
+      "objective": "LO-G7-T1-01-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Thabo's friends want him to help them write on the school wall. Name two ways Thabo could say no.",
+        "model": "He could say “No” firmly and give a reason, and walk away. He could also suggest something else to do, or stay with friends who make good choices.",
+        "points": [
+          "Say no clearly / firmly (with a reason)",
+          "Walk away / suggest something else / choose other friends / tell a trusted adult"
+        ]
+      },
+      "af": {
+        "prompt": "Thabo se vriende wil hê hy moet hulle help om op die skoolmuur te skryf. Noem twee maniere waarop Thabo nee kan sê.",
+        "model": "Hy kan ferm “Nee” sê en 'n rede gee, en wegstap. Hy kan ook iets anders voorstel om te doen, of by vriende bly wat goeie keuses maak.",
+        "points": [
+          "Sê duidelik / ferm nee (met 'n rede)",
+          "Stap weg / stel iets anders voor / kies ander vriende / vertel 'n volwassene wat hy vertrou"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T1-01-03-W3",
+      "objective": "LO-G7-T1-01-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two possible results for a learner who gives in to negative peer pressure.",
+        "model": "The learner could get into trouble at school or with the police, and could lose the trust of others. Their schoolwork or health could also suffer.",
+        "points": [
+          "One result (trouble at school / with police, punishment)",
+          "A second result (lose trust / reputation, poor marks, health or safety at risk)"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee moontlike gevolge vir 'n leerder wat aan negatiewe groepsdruk toegee.",
+        "model": "Die leerder kan by die skool of met die polisie in die moeilikheid kom, en kan die vertroue van ander verloor. Sy of haar skoolwerk of gesondheid kan ook skade ly.",
+        "points": [
+          "Een gevolg (moeilikheid by die skool / met die polisie, straf)",
+          "'n Tweede gevolg (verloor vertroue / reputasie, swak punte, gesondheid of veiligheid in gevaar)"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T1-02-01-W1",
+      "objective": "LO-G7-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two reasons why reading is important for learners.",
+        "model": "Reading improves vocabulary and language, and it helps learners to understand and learn all their school subjects. It can also be enjoyable.",
+        "points": [
+          "Builds vocabulary / language / spelling",
+          "Helps with learning in all subjects / understanding / general knowledge / enjoyment"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee redes waarom lees belangrik is vir leerders.",
+        "model": "Lees verbeter woordeskat en taal, en dit help leerders om al hul skoolvakke te verstaan en te leer. Dit kan ook genotvol wees.",
+        "points": [
+          "Bou woordeskat / taal / spelling",
+          "Help met leer in alle vakke / begrip / algemene kennis / genot"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T1-02-01-W2",
+      "objective": "LO-G7-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name two memory techniques that can help a learner study for a test.",
+        "model": "Making a mind map, and using a mnemonic (a word or rhyme made from the first letters). Revising a little every day also helps.",
+        "points": [
+          "One technique (mind maps, mnemonics, summaries, flash cards, repetition)",
+          "A second, different technique"
+        ]
+      },
+      "af": {
+        "prompt": "Noem twee geheuetegnieke wat 'n leerder kan help om vir 'n toets te leer.",
+        "model": "Om 'n breinkaart te maak, en om 'n geheuehulp te gebruik ('n woord of rympie gemaak van die eerste letters). Om elke dag 'n bietjie te hersien, help ook.",
+        "points": [
+          "Een tegniek (breinkaarte, geheuehulpe, opsommings, flitskaarte, herhaling)",
+          "'n Tweede, ander tegniek"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T1-03-01-W1",
+      "objective": "LO-G7-T1-03-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two safety rules to follow during a fitness programme.",
+        "model": "Warm up before exercising and cool down afterwards, and drink enough water. Wear the right clothes and shoes.",
+        "points": [
+          "One rule (warm up / cool down, drink water)",
+          "A second rule (correct clothing / shoes, safe space, stop when hurt, supervision)"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee veiligheidsreëls om tydens 'n fiksheidsprogram te volg.",
+        "model": "Warm op voor oefening en koel af daarna, en drink genoeg water. Dra die regte klere en skoene.",
+        "points": [
+          "Een reël (opwarm / afkoel, drink water)",
+          "'n Tweede reël (regte klere / skoene, veilige ruimte, stop by besering, toesig)"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T1-03-01-W2",
+      "objective": "LO-G7-T1-03-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why should exercise start with a warm-up?",
+        "model": "A warm-up slowly raises the heart rate and warms the muscles, so the body is ready and injuries such as pulled muscles are less likely.",
+        "points": ["Warms the muscles / raises heart rate / prepares the body", "Prevents injuries"]
+      },
+      "af": {
+        "prompt": "Waarom moet oefening met 'n opwarming begin?",
+        "model": "'n Opwarming verhoog stadig die hartklop en maak die spiere warm, sodat die liggaam gereed is en beserings soos verrekte spiere minder waarskynlik is.",
+        "points": [
+          "Maak die spiere warm / verhoog hartklop / berei die liggaam voor",
+          "Voorkom beserings"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T2-01-01-W1",
+      "objective": "LO-G7-T2-01-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name two human rights in the South African Constitution and one responsibility that goes with one of them.",
+        "model": "The right to education and the right to safety. With the right to education comes the responsibility to attend school and respect teachers and other learners.",
+        "points": [
+          "Two rights (education, equality, life, dignity, freedom of speech, safety, privacy, health care)",
+          "A matching responsibility"
+        ]
+      },
+      "af": {
+        "prompt": "Noem twee menseregte in die Suid-Afrikaanse Grondwet en een verantwoordelikheid wat by een van hulle hoort.",
+        "model": "Die reg op onderwys en die reg op veiligheid. By die reg op onderwys hoort die verantwoordelikheid om skool by te woon en onderwysers en ander leerders te respekteer.",
+        "points": [
+          "Twee regte (onderwys, gelykheid, lewe, waardigheid, vryheid van spraak, veiligheid, privaatheid, gesondheidsorg)",
+          "'n Verantwoordelikheid wat daarby pas"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T2-01-01-W2",
+      "objective": "LO-G7-T2-01-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Ayanda is laughed at by others because of her religion. Which right is not being respected, and what should the others do instead?",
+        "model": "Her right to freedom of religion (and to equality and dignity). The others should respect her beliefs and treat her fairly.",
+        "points": [
+          "Freedom of religion / equality / dignity",
+          "Respect her beliefs / treat her equally (responsibility)"
+        ]
+      },
+      "af": {
+        "prompt": "Ander lag vir Ayanda oor haar godsdiens. Watter reg word nie gerespekteer nie, en wat moet die ander eerder doen?",
+        "model": "Haar reg op vryheid van godsdiens (en op gelykheid en waardigheid). Die ander moet haar oortuigings respekteer en haar regverdig behandel.",
+        "points": [
+          "Vryheid van godsdiens / gelykheid / waardigheid",
+          "Respekteer haar oortuigings / behandel haar gelyk (verantwoordelikheid)"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T2-01-01-W3",
+      "objective": "LO-G7-T2-01-01",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "What is the highest law of South Africa called?",
+        "model": "Constitution",
+        "points": ["Writes “Constitution”"],
+        "accept": ["Constitution"]
+      },
+      "af": {
+        "prompt": "Wat word die hoogste wet van Suid-Afrika genoem?",
+        "model": "Grondwet",
+        "points": ["Skryf “Grondwet”"],
+        "accept": ["Grondwet"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "LO-G7-T2-02-01-W1",
+      "objective": "LO-G7-T2-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name two career fields and one job in each.",
+        "model": "Health sciences (a nurse) and engineering (a civil engineer). Other fields: education (teacher), law (lawyer), arts (musician).",
+        "points": [
+          "A career field with a matching job",
+          "A second career field with a matching job"
+        ]
+      },
+      "af": {
+        "prompt": "Noem twee beroepsvelde en een beroep in elk.",
+        "model": "Gesondheidswetenskappe ('n verpleegster) en ingenieurswese ('n siviele ingenieur). Ander velde: onderwys (onderwyser), regte (prokureur), kunste (musikant).",
+        "points": [
+          "'n Beroepsveld met 'n beroep wat daarby pas",
+          "'n Tweede beroepsveld met 'n beroep wat daarby pas"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T2-02-01-W2",
+      "objective": "LO-G7-T2-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Lindiwe wants to become an engineer. Name two school subjects that are important for this career.",
+        "model": "Mathematics and Physical Sciences (Natural Sciences in Grade 7). Technology also helps.",
+        "points": [
+          "Mathematics",
+          "Physical / Natural Sciences (or Technology, Engineering Graphics and Design)"
+        ]
+      },
+      "af": {
+        "prompt": "Lindiwe wil 'n ingenieur word. Noem twee skoolvakke wat belangrik is vir hierdie beroep.",
+        "model": "Wiskunde en Fisiese Wetenskappe (Natuurwetenskappe in Graad 7). Tegnologie help ook.",
+        "points": [
+          "Wiskunde",
+          "Fisiese / Natuurwetenskappe (of Tegnologie, Ingenieursgrafika en -ontwerp)"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T2-04-01-W1",
+      "objective": "LO-G7-T2-04-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is an invasion game? Give one example.",
+        "model": "It is a team game in which players try to move into the other team's area to score, while defending their own. An example is soccer.",
+        "points": [
+          "Teams try to enter the other team's area / goal to score (attack and defend)",
+          "An example (soccer, netball, rugby, hockey, basketball)"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is 'n invalspeletjie? Gee een voorbeeld.",
+        "model": "Dit is 'n spanspel waarin spelers probeer om die ander span se gebied binne te gaan om punte aan te teken, terwyl hulle hul eie gebied verdedig. 'n Voorbeeld is sokker.",
+        "points": [
+          "Spanne probeer die ander span se gebied / doel binnegaan om punte aan te teken (aanval en verdedig)",
+          "'n Voorbeeld (sokker, netbal, rugby, hokkie, basketbal)"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T2-04-01-W2",
+      "objective": "LO-G7-T2-04-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two safety rules for playing invasion games.",
+        "model": "Play on a safe, clear field and follow the rules of fair play (no rough tackling). Warm up first and wear suitable shoes.",
+        "points": [
+          "One rule (safe / clear playing area, follow the rules, no rough play)",
+          "A second rule (warm up, suitable clothes / shoes, drink water, first aid nearby)"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee veiligheidsreëls vir die speel van invalspeletjies.",
+        "model": "Speel op 'n veilige, skoon veld en volg die reëls van regverdige spel (geen growwe duikslae nie). Warm eers op en dra geskikte skoene.",
+        "points": [
+          "Een reël (veilige / skoon speelarea, volg die reëls, geen growwe spel)",
+          "'n Tweede reël (opwarm, geskikte klere / skoene, drink water, noodhulp naby)"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T3-01-02-W1",
+      "objective": "LO-G7-T3-01-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two environmental health problems in many South African communities.",
+        "model": "Polluted water and rubbish that is dumped illegally (also air pollution, blocked drains and poor sanitation).",
+        "points": [
+          "One problem (water pollution, illegal dumping / litter, air pollution, poor sanitation)",
+          "A second, different problem"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee omgewingsgesondheidsprobleme in baie Suid-Afrikaanse gemeenskappe.",
+        "model": "Besoedelde water en rommel wat onwettig gestort word (ook lugbesoedeling, verstopte dreine en swak sanitasie).",
+        "points": [
+          "Een probleem (waterbesoedeling, onwettige storting / rommel, lugbesoedeling, swak sanitasie)",
+          "'n Tweede, ander probleem"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T3-01-02-W2",
+      "objective": "LO-G7-T3-01-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Describe one community project that could deal with illegal dumping, and how it helps.",
+        "model": "A clean-up day where people collect rubbish and start a recycling point. It removes breeding places for rats and flies, so fewer people get sick.",
+        "points": [
+          "A suitable project (clean-up campaign, recycling project, community garden on the dump site)",
+          "How it helps (less disease / pests, cleaner and safer area)"
+        ]
+      },
+      "af": {
+        "prompt": "Beskryf een gemeenskapsprojek wat onwettige storting kan aanpak, en hoe dit help.",
+        "model": "'n Skoonmaakdag waar mense rommel optel en 'n herwinningspunt begin. Dit verwyder broeiplekke vir rotte en vlieë, sodat minder mense siek word.",
+        "points": [
+          "'n Geskikte projek (skoonmaakveldtog, herwinningsprojek, gemeenskapstuin op die stortterrein)",
+          "Hoe dit help (minder siektes / plae, skoner en veiliger area)"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T3-02-01-W1",
+      "objective": "LO-G7-T3-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name the dress code and one tool of a made-up chef called Mr Dlamini.",
+        "model": "A white chef's jacket, an apron and a hat (to keep food clean). Tools: knives, pots or an oven.",
+        "points": [
+          "Dress code: chef's jacket / apron / hat / closed shoes",
+          "One tool (knives, pots, pans, oven, chopping board)"
+        ]
+      },
+      "af": {
+        "prompt": "Noem die kleredrag en een stuk gereedskap van 'n opgemaakte sjef genaamd mnr. Dlamini.",
+        "model": "'n Wit sjefsbaadjie, 'n voorskoot en 'n hoed (om kos skoon te hou). Gereedskap: messe, potte of 'n oond.",
+        "points": [
+          "Kleredrag: sjefsbaadjie / voorskoot / hoed / toe skoene",
+          "Een stuk gereedskap (messe, potte, panne, oond, snyplank)"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T3-03-01-W1",
+      "objective": "LO-G7-T3-03-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two safety rules when doing rotation and balance activities, such as forward rolls.",
+        "model": "Use a mat on a soft, clear surface, and have someone to support (spot) the person. Tuck the chin in during a roll.",
+        "points": [
+          "Use mats / a soft, clear surface",
+          "Spotter / supervision, tuck the chin, warm up first"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee veiligheidsreëls by rotasie- en balansaktiwiteite, soos voorwaartse rolle.",
+        "model": "Gebruik 'n mat op 'n sagte, oop oppervlak, en laat iemand die persoon ondersteun. Druk die ken in tydens 'n rol.",
+        "points": [
+          "Gebruik matte / 'n sagte, oop oppervlak",
+          "Ondersteuner / toesig, ken in, eers opwarm"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T4-01-01-W1",
+      "objective": "LO-G7-T4-01-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two factors that influence what food a family chooses to eat.",
+        "model": "Economic factors (how much money the family has) and social or cultural factors (traditions and religion). Ecological factors, such as what grows in the area, also play a role.",
+        "points": [
+          "One factor (economic: money / prices; social: culture, religion, traditions)",
+          "A second factor (ecological: what grows locally / season; advertising; health)"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee faktore wat beïnvloed watter kos 'n gesin kies om te eet.",
+        "model": "Ekonomiese faktore (hoeveel geld die gesin het) en sosiale of kulturele faktore (tradisies en godsdiens). Ekologiese faktore, soos wat in die gebied groei, speel ook 'n rol.",
+        "points": [
+          "Een faktor (ekonomies: geld / pryse; sosiaal: kultuur, godsdiens, tradisies)",
+          "'n Tweede faktor (ekologies: wat plaaslik groei / seisoen; advertensies; gesondheid)"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T4-01-01-W2",
+      "objective": "LO-G7-T4-01-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why is a balanced diet important? Name two food groups it should include.",
+        "model": "A balanced diet gives the body all the nutrients it needs to grow and stay healthy. It should include starches, fruit and vegetables, and proteins such as beans or meat.",
+        "points": [
+          "Gives all the nutrients for growth / health / energy",
+          "Two food groups (starches, fruit and vegetables, proteins, dairy, healthy fats)"
+        ]
+      },
+      "af": {
+        "prompt": "Waarom is 'n gebalanseerde dieet belangrik? Noem twee voedselgroepe wat dit moet insluit.",
+        "model": "'n Gebalanseerde dieet gee die liggaam al die voedingstowwe wat dit nodig het om te groei en gesond te bly. Dit moet stysel, vrugte en groente, en proteïene soos bone of vleis insluit.",
+        "points": [
+          "Gee al die voedingstowwe vir groei / gesondheid / energie",
+          "Twee voedselgroepe (stysel, vrugte en groente, proteïene, suiwel, gesonde vette)"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T4-02-01-W1",
+      "objective": "LO-G7-T4-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How does tuberculosis (TB) spread, and how is it treated?",
+        "model": "TB spreads through the air when an infected person coughs or sneezes. It is treated with medicine from the clinic that must be taken every day for the full course (about six months).",
+        "points": [
+          "Spreads through the air (coughing / sneezing)",
+          "Treated with TB medicine taken for the full course"
+        ]
+      },
+      "af": {
+        "prompt": "Hoe versprei tuberkulose (TB), en hoe word dit behandel?",
+        "model": "TB versprei deur die lug wanneer 'n besmette persoon hoes of nies. Dit word behandel met medisyne van die kliniek wat elke dag vir die volle kursus (ongeveer ses maande) geneem moet word.",
+        "points": [
+          "Versprei deur die lug (hoes / nies)",
+          "Word behandel met TB-medisyne wat vir die volle kursus geneem word"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T4-02-01-W2",
+      "objective": "LO-G7-T4-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is diabetes, and name one way to lower the risk of type 2 diabetes.",
+        "model": "Diabetes is a disease in which the body cannot control the sugar level in the blood. Eating healthy food with less sugar and exercising regularly lowers the risk.",
+        "points": [
+          "The body cannot control blood sugar",
+          "Healthy diet / less sugar / regular exercise / healthy weight"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is diabetes, en noem een manier om die risiko van tipe 2-diabetes te verlaag.",
+        "model": "Diabetes is 'n siekte waarin die liggaam nie die suikervlak in die bloed kan beheer nie. Om gesonde kos met minder suiker te eet en gereeld te oefen, verlaag die risiko.",
+        "points": [
+          "Die liggaam kan nie bloedsuiker beheer nie",
+          "Gesonde dieet / minder suiker / gereelde oefening / gesonde gewig"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T4-02-01-W3",
+      "objective": "LO-G7-T4-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "A classmate called Pieter has an epileptic seizure. Give two things the others should do to keep him safe.",
+        "model": "Move hard or sharp objects away and put something soft under his head. Do not put anything in his mouth, and call a teacher.",
+        "points": [
+          "Clear the space / protect the head",
+          "Do not hold him down or put anything in his mouth; call an adult / time the seizure"
+        ]
+      },
+      "af": {
+        "prompt": "'n Klasmaat genaamd Pieter kry 'n epileptiese aanval. Gee twee dinge wat die ander moet doen om hom veilig te hou.",
+        "model": "Skuif harde of skerp voorwerpe weg en sit iets sags onder sy kop. Moenie enigiets in sy mond sit nie, en roep 'n onderwyser.",
+        "points": [
+          "Maak die ruimte skoon / beskerm die kop",
+          "Moenie hom vashou of iets in sy mond sit nie; roep 'n volwassene / hou die tyd dop"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T4-03-01-W1",
+      "objective": "LO-G7-T4-03-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name the holy book (scripture) of two major religions in South Africa.",
+        "model": "Christianity: the Bible. Islam: the Qur'an. (Judaism: the Torah; Hinduism: the Vedas or Bhagavad Gita.)",
+        "points": ["One religion with its scripture", "A second religion with its scripture"]
+      },
+      "af": {
+        "prompt": "Noem die heilige boek (geskrif) van twee hoofgodsdienste in Suid-Afrika.",
+        "model": "Christendom: die Bybel. Islam: die Koran. (Judaïsme: die Torah; Hindoeïsme: die Vedas of Bhagavad Gita.)",
+        "points": ["Een godsdiens met sy geskrif", "'n Tweede godsdiens met sy geskrif"]
+      }
+    },
+    {
+      "id": "LO-G7-T4-03-01-W2",
+      "objective": "LO-G7-T4-03-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is an oral tradition, and why is it important in African religion?",
+        "model": "An oral tradition is knowledge and beliefs passed on by word of mouth (stories, songs, praises) rather than in writing. In African religion it keeps the history, values and beliefs alive from one generation to the next.",
+        "points": [
+          "Passed on by word of mouth / spoken, not written",
+          "Keeps beliefs, values and history alive across generations"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is 'n mondelinge tradisie, en waarom is dit belangrik in Afrika-godsdiens?",
+        "model": "'n Mondelinge tradisie is kennis en gelowe wat mondeling oorgedra word (stories, liedere, lofsange) eerder as op skrif. In Afrika-godsdiens hou dit die geskiedenis, waardes en gelowe van geslag tot geslag lewend.",
+        "points": [
+          "Mondeling oorgedra / gepraat, nie geskryf nie",
+          "Hou gelowe, waardes en geskiedenis oor geslagte lewend"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T4-05-01-W1",
+      "objective": "LO-G7-T4-05-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two safety rules for an outdoor activity such as hiking.",
+        "model": "Tell someone where the group is going, and take enough water, sunscreen and a hat. Stay on the path and stay together.",
+        "points": [
+          "One rule (tell someone the plan, stay together / on the path, go with an adult)",
+          "A second rule (water, sunscreen / hat, suitable shoes, first-aid kit, check the weather)"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee veiligheidsreëls vir 'n buitelugaktiwiteit soos stap.",
+        "model": "Laat iemand weet waarheen die groep gaan, en neem genoeg water, sonroom en 'n hoed. Bly op die paadjie en bly bymekaar.",
+        "points": [
+          "Een reël (sê vir iemand wat die plan is, bly bymekaar / op die paadjie, gaan saam met 'n volwassene)",
+          "'n Tweede reël (water, sonroom / hoed, geskikte skoene, noodhulpkassie, kyk na die weer)"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T1-01-03-W4",
+      "objective": "LO-G7-T1-01-03",
+      "format": "on_paper",
+      "marks": 6,
+      "en": {
+        "prompt": "On paper: Kagiso is new at school. Popular learners say he can join them if he takes money from a younger learner's bag. (a) What kind of pressure is this? (b) Give two possible results if he does it. (c) Give three steps Kagiso can take.",
+        "model": "(a) Negative peer pressure. (b) He could get into trouble at school, and he would hurt the younger learner (and lose trust). (c) Say no firmly; walk away and find other friends; tell a teacher or another trusted adult.",
+        "points": [
+          "(a) Negative peer pressure",
+          "(b) One result (trouble / punishment)",
+          "(b) A second result (hurts the victim, loses trust, it is theft)",
+          "(c) Say no firmly / give a reason",
+          "(c) Walk away / find other friends",
+          "(c) Tell a trusted adult (teacher, counsellor)"
+        ]
+      },
+      "af": {
+        "prompt": "Op papier: Kagiso is nuut by die skool. Gewilde leerders sê hy kan by hulle aansluit as hy geld uit 'n jonger leerder se tas haal. (a) Watter soort druk is dit? (b) Gee twee moontlike gevolge as hy dit doen. (c) Gee drie stappe wat Kagiso kan neem.",
+        "model": "(a) Negatiewe groepsdruk. (b) Hy kan by die skool in die moeilikheid kom, en hy sal die jonger leerder benadeel (en vertroue verloor). (c) Sê ferm nee; stap weg en vind ander vriende; vertel 'n onderwyser of 'n ander volwassene wat hy vertrou.",
+        "points": [
+          "(a) Negatiewe groepsdruk",
+          "(b) Een gevolg (moeilikheid / straf)",
+          "(b) 'n Tweede gevolg (benadeel die slagoffer, verloor vertroue, dit is diefstal)",
+          "(c) Sê ferm nee / gee 'n rede",
+          "(c) Stap weg / vind ander vriende",
+          "(c) Vertel 'n volwassene wat hy vertrou (onderwyser, berader)"
+        ]
+      }
+    },
+    {
+      "id": "LO-G7-T3-01-02-W3",
+      "objective": "LO-G7-T3-01-02",
+      "format": "on_paper",
+      "marks": 6,
+      "en": {
+        "prompt": "On paper, write a short paragraph (about 8 lines) on this topic: “How a made-up community called Kwanele can keep its river clean.” Mention two problems, two actions and one benefit.",
+        "model": "Problems: people dump rubbish and wash clothes or cars in the river; sewage leaks in. Actions: a clean-up group, bins and recycling points, signs and an awareness campaign, reporting leaks to the municipality. Benefit: safe water and less disease.",
+        "points": [
+          "First problem",
+          "Second problem",
+          "First action",
+          "Second action",
+          "One benefit (less disease, safe water, healthy plants / animals)",
+          "Written as a clear paragraph that stays on the topic"
+        ]
+      },
+      "af": {
+        "prompt": "Skryf op papier 'n kort paragraaf (omtrent 8 reëls) oor hierdie onderwerp: “Hoe 'n opgemaakte gemeenskap genaamd Kwanele sy rivier skoon kan hou.” Noem twee probleme, twee aksies en een voordeel.",
+        "model": "Probleme: mense stort rommel en was klere of motors in die rivier; riool lek in. Aksies: 'n skoonmaakgroep, asblikke en herwinningspunte, tekens en 'n bewusmakingsveldtog, lekkasies by die munisipaliteit aanmeld. Voordeel: veilige water en minder siektes.",
+        "points": [
+          "Eerste probleem",
+          "Tweede probleem",
+          "Eerste aksie",
+          "Tweede aksie",
+          "Een voordeel (minder siektes, veilige water, gesonde plante / diere)",
+          "Geskryf as 'n duidelike paragraaf wat by die onderwerp bly"
+        ]
+      }
+    }
+  ]
+}
