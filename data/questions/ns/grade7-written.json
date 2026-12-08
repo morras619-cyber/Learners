@@ -1,0 +1,1061 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "NS",
+  "grade": 7,
+  "note": "Stage 48: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "questions": [
+    {
+      "id": "NS-G7-T1-01-01-W1",
+      "objective": "NS-G7-T1-01-01",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "Name the three parts of the biosphere that are not alive, and say what each one is made of.",
+        "model": "The lithosphere is soil and rocks, the hydrosphere is water, and the atmosphere is the gases (air).",
+        "points": ["Lithosphere: soil and rocks", "Hydrosphere: water", "Atmosphere: gases / air"]
+      },
+      "af": {
+        "prompt": "Noem die drie dele van die biosfeer wat nie lewe nie, en sê waarvan elkeen gemaak is.",
+        "model": "Die litosfeer is grond en rotse, die hidrosfeer is water, en die atmosfeer is die gasse (lug).",
+        "points": ["Litosfeer: grond en rotse", "Hidrosfeer: water", "Atmosfeer: gasse / lug"]
+      }
+    },
+    {
+      "id": "NS-G7-T1-01-01-W2",
+      "objective": "NS-G7-T1-01-01",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Which part of the biosphere is made up of all the water on Earth?",
+        "model": "hydrosphere",
+        "points": ["Writes “hydrosphere”"],
+        "accept": ["hydrosphere"]
+      },
+      "af": {
+        "prompt": "Watter deel van die biosfeer bestaan uit al die water op Aarde?",
+        "model": "hidrosfeer",
+        "points": ["Skryf “hidrosfeer”"],
+        "accept": ["hidrosfeer"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "NS-G7-T1-01-04-W1",
+      "objective": "NS-G7-T1-01-04",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "Name any three of the seven life processes that all living things carry out.",
+        "model": "Growth, reproduction and respiration (also nutrition, excretion, sensitivity and movement).",
+        "points": [
+          "One life process",
+          "A second life process",
+          "A third life process (nutrition, growth, reproduction, respiration, excretion, sensitivity, movement)"
+        ]
+      },
+      "af": {
+        "prompt": "Noem enige drie van die sewe lewensprosesse wat alle lewende dinge uitvoer.",
+        "model": "Groei, voortplanting en respirasie (ook voeding, uitskeiding, sensitiwiteit en beweging).",
+        "points": [
+          "Een lewensproses",
+          "'n Tweede lewensproses",
+          "'n Derde lewensproses (voeding, groei, voortplanting, respirasie, uitskeiding, sensitiwiteit, beweging)"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T1-01-04-W2",
+      "objective": "NS-G7-T1-01-04",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Which life process releases energy from food inside living things?",
+        "model": "respiration",
+        "points": ["Writes “respiration”"],
+        "accept": ["respiration"]
+      },
+      "af": {
+        "prompt": "Watter lewensproses stel energie uit voedsel binne-in lewende dinge vry?",
+        "model": "respirasie",
+        "points": ["Skryf “respirasie”"],
+        "accept": ["respirasie"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "NS-G7-T1-01-06-W1",
+      "objective": "NS-G7-T1-01-06",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "A fish has fins and gills. Explain how each of these helps it to live in water.",
+        "model": "Its fins help it to move and steer through the water, and its gills let it take in oxygen from the water.",
+        "points": [
+          "Fins: help it move / swim / steer in water",
+          "Gills: let it breathe / take oxygen from the water"
+        ]
+      },
+      "af": {
+        "prompt": "'n Vis het vinne en kieue. Verduidelik hoe elkeen help dat dit in water kan lewe.",
+        "model": "Sy vinne help dit om deur die water te beweeg en te stuur, en sy kieue laat dit suurstof uit die water opneem.",
+        "points": [
+          "Vinne: help dit beweeg / swem / stuur in water",
+          "Kieue: laat dit asemhaal / suurstof uit die water opneem"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T1-02-04-W1",
+      "objective": "NS-G7-T1-02-04",
+      "format": "written",
+      "marks": 5,
+      "en": {
+        "prompt": "Scientists sort living things into five kingdoms. Name all five.",
+        "model": "Bacteria, Protista, Fungi, Plants and Animals.",
+        "points": ["Bacteria", "Protista", "Fungi", "Plants", "Animals"]
+      },
+      "af": {
+        "prompt": "Wetenskaplikes sorteer lewende dinge in vyf koninkryke. Noem al vyf.",
+        "model": "Bakterieë, Protista, Swamme, Plante en Diere.",
+        "points": ["Bakterieë", "Protista", "Swamme (fungi)", "Plante", "Diere"]
+      }
+    },
+    {
+      "id": "NS-G7-T1-02-07-W1",
+      "objective": "NS-G7-T1-02-07",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "What do we call animals that have a backbone?",
+        "model": "vertebrates",
+        "points": ["Writes “vertebrates”"],
+        "accept": ["vertebrates", "vertebrate"]
+      },
+      "af": {
+        "prompt": "Wat noem ons diere wat 'n ruggraat het?",
+        "model": "gewerweldes",
+        "points": ["Skryf “gewerweldes”"],
+        "accept": ["gewerweldes", "gewerwelde"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "NS-G7-T1-02-08-W1",
+      "objective": "NS-G7-T1-02-08",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two differences between a reptile and a mammal.",
+        "model": "A reptile has dry, scaly skin, but a mammal has hair or fur. Most reptiles lay eggs, but most mammals give birth to live young and feed them milk.",
+        "points": [
+          "One correct difference (for example scales against hair or fur)",
+          "A second correct difference (for example eggs against live young, or milk)"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee verskille tussen 'n reptiel en 'n soogdier.",
+        "model": "'n Reptiel het 'n droë, geskubde vel, maar 'n soogdier het hare of pels. Die meeste reptiele lê eiers, maar die meeste soogdiere kry lewende kleintjies en voed hulle met melk.",
+        "points": [
+          "Een korrekte verskil (byvoorbeeld skubbe teenoor hare of pels)",
+          "'n Tweede korrekte verskil (byvoorbeeld eiers teenoor lewende kleintjies, of melk)"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T1-02-10-W1",
+      "objective": "NS-G7-T1-02-10",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two features that all arthropods have.",
+        "model": "They have a hard outer covering (an exoskeleton) and jointed legs.",
+        "points": ["A hard outer covering / exoskeleton", "Jointed legs"]
+      },
+      "af": {
+        "prompt": "Gee twee kenmerke wat alle geleedpotiges het.",
+        "model": "Hulle het 'n harde buitenste bedekking ('n eksoskelet) en gelede pote.",
+        "points": ["'n Harde buitenste bedekking / eksoskelet", "Gelede pote"]
+      }
+    },
+    {
+      "id": "NS-G7-T1-02-11-W1",
+      "objective": "NS-G7-T1-02-11",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "To which group of invertebrates does a snail belong?",
+        "model": "molluscs",
+        "points": ["Writes “molluscs” (Mollusca)"],
+        "accept": ["molluscs", "mollusc", "mollusca", "mollusks", "mollusk"]
+      },
+      "af": {
+        "prompt": "Aan watter groep ongewerweldes behoort 'n slak?",
+        "model": "weekdiere",
+        "points": ["Skryf “weekdiere” (Mollusca)"],
+        "accept": ["weekdiere", "weekdier", "mollusca"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "NS-G7-T1-02-14-W1",
+      "objective": "NS-G7-T1-02-14",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is the difference between angiosperms and gymnosperms?",
+        "model": "Angiosperms produce their seeds in flowers (inside fruit), while gymnosperms produce their seeds in cones.",
+        "points": ["Angiosperms: seeds in flowers / fruit", "Gymnosperms: seeds in cones"]
+      },
+      "af": {
+        "prompt": "Wat is die verskil tussen bedeksadiges en naaksadiges?",
+        "model": "Bedeksadiges vorm hulle sade in blomme (binne-in vrugte), terwyl naaksadiges hulle sade in keëls vorm.",
+        "points": ["Bedeksadiges: sade in blomme / vrugte", "Naaksadiges: sade in keëls"]
+      }
+    },
+    {
+      "id": "NS-G7-T1-02-15-W1",
+      "objective": "NS-G7-T1-02-15",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two differences between monocotyledons and dicotyledons.",
+        "model": "A monocotyledon has one seed leaf, parallel veins and fibrous roots; a dicotyledon has two seed leaves, net-like veins and a taproot.",
+        "points": [
+          "One correct difference (seed leaves, leaf veins or roots)",
+          "A second correct difference"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee verskille tussen eensaadlobbiges en tweesaadlobbiges.",
+        "model": "'n Eensaadlobbige het een saadlob, parallelle are en bywortels; 'n tweesaadlobbige het twee saadlobbe, netvormige are en 'n penwortel.",
+        "points": [
+          "Een korrekte verskil (saadlobbe, blaarare of wortels)",
+          "'n Tweede korrekte verskil"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T1-03-02-W1",
+      "objective": "NS-G7-T1-03-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name the male part of a flower and say what it produces.",
+        "model": "The stamen; it produces pollen, which contains the male sex cells.",
+        "points": ["Stamen (anther)", "Produces pollen (male sex cells)"]
+      },
+      "af": {
+        "prompt": "Noem die manlike deel van 'n blom en sê wat dit vorm.",
+        "model": "Die meeldraad; dit vorm stuifmeel, wat die manlike geslagselle bevat.",
+        "points": ["Meeldraad (helmknop)", "Vorm stuifmeel (manlike geslagselle)"]
+      }
+    },
+    {
+      "id": "NS-G7-T1-03-02-W2",
+      "objective": "NS-G7-T1-03-02",
+      "format": "on_paper",
+      "marks": 4,
+      "en": {
+        "prompt": "On paper, draw a flower and label these parts: petal, stamen, stigma and ovary.",
+        "model": "A drawing of a flower with the petal, the stamen (stalk with the anther), the stigma (top of the female part) and the ovary (at the base) correctly labelled.",
+        "points": [
+          "Petal labelled correctly",
+          "Stamen labelled correctly",
+          "Stigma labelled correctly",
+          "Ovary labelled correctly"
+        ]
+      },
+      "af": {
+        "prompt": "Teken 'n blom op papier en benoem hierdie dele: kroonblaar, meeldraad, stempel en vrugbeginsel.",
+        "model": "'n Tekening van 'n blom met die kroonblaar, die meeldraad (steeltjie met die helmknop), die stempel (bopunt van die vroulike deel) en die vrugbeginsel (onderaan) reg benoem.",
+        "points": [
+          "Kroonblaar reg benoem",
+          "Meeldraad reg benoem",
+          "Stempel reg benoem",
+          "Vrugbeginsel reg benoem"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T1-03-04-W1",
+      "objective": "NS-G7-T1-03-04",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "What is the transfer of pollen from the anther to the stigma called?",
+        "model": "pollination",
+        "points": ["Writes “pollination”"],
+        "accept": ["pollination"]
+      },
+      "af": {
+        "prompt": "Wat word die oordrag van stuifmeel van die helmknop na die stempel genoem?",
+        "model": "bestuiwing",
+        "points": ["Skryf “bestuiwing”"],
+        "accept": ["bestuiwing"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "NS-G7-T1-03-07-W1",
+      "objective": "NS-G7-T1-03-07",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two ways in which flowers attract insects to pollinate them.",
+        "model": "They have large, colourful petals, and they have a sweet scent and nectar.",
+        "points": ["One way (large / colourful petals)", "A second way (scent, sweet nectar)"]
+      },
+      "af": {
+        "prompt": "Gee twee maniere waarop blomme insekte lok om hulle te bestuif.",
+        "model": "Hulle het groot, kleurryke kroonblare, en hulle het 'n soet geur en nektar.",
+        "points": [
+          "Een manier (groot / kleurryke kroonblare)",
+          "'n Tweede manier (geur, soet nektar)"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T1-03-08-W1",
+      "objective": "NS-G7-T1-03-08",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Explain why bees are important to farmers who grow food crops.",
+        "model": "Bees pollinate the flowers of the crops. Without pollination the plants cannot make seeds and fruit, so there would be less food.",
+        "points": [
+          "Bees pollinate the crop flowers",
+          "Without pollination there are no / fewer seeds or fruit (less food)"
+        ]
+      },
+      "af": {
+        "prompt": "Verduidelik waarom bye belangrik is vir boere wat voedselgewasse kweek.",
+        "model": "Bye bestuif die blomme van die gewasse. Sonder bestuiwing kan die plante nie sade en vrugte vorm nie, so daar sou minder voedsel wees.",
+        "points": [
+          "Bye bestuif die blomme van die gewasse",
+          "Sonder bestuiwing is daar geen / minder sade of vrugte (minder voedsel)"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T1-03-09-W1",
+      "objective": "NS-G7-T1-03-09",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "What do we call the joining of a male sex cell and a female sex cell?",
+        "model": "fertilisation",
+        "points": ["Writes “fertilisation”"],
+        "accept": ["fertilisation", "fertilization"]
+      },
+      "af": {
+        "prompt": "Wat noem ons die samesmelting van 'n manlike en 'n vroulike geslagsel?",
+        "model": "bevrugting",
+        "points": ["Skryf “bevrugting”"],
+        "accept": ["bevrugting"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "NS-G7-T1-03-12-W1",
+      "objective": "NS-G7-T1-03-12",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name two ways in which seeds and fruit can be dispersed (spread).",
+        "model": "By the wind and by animals (also by water, or when the fruit bursts open).",
+        "points": ["One way (wind, water, animals, bursting open)", "A second, different way"]
+      },
+      "af": {
+        "prompt": "Noem twee maniere waarop sade en vrugte versprei kan word.",
+        "model": "Deur die wind en deur diere (ook deur water, of wanneer die vrug oopbars).",
+        "points": ["Een manier (wind, water, diere, oopbars)", "'n Tweede, ander manier"]
+      }
+    },
+    {
+      "id": "NS-G7-T1-04-04-W1",
+      "objective": "NS-G7-T1-04-04",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "What do we call the differences between living things of the same species?",
+        "model": "variation",
+        "points": ["Writes “variation”"],
+        "accept": ["variation"]
+      },
+      "af": {
+        "prompt": "Wat noem ons die verskille tussen lewende dinge van dieselfde spesie?",
+        "model": "variasie",
+        "points": ["Skryf “variasie”"],
+        "accept": ["variasie"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "NS-G7-T1-04-05-W1",
+      "objective": "NS-G7-T1-04-05",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name two human characteristics that can be inherited from parents.",
+        "model": "Height and being able to roll your tongue (also eye colour or hair colour).",
+        "points": [
+          "One inherited characteristic (height, tongue-rolling, eye or hair colour)",
+          "A second inherited characteristic"
+        ]
+      },
+      "af": {
+        "prompt": "Noem twee menslike eienskappe wat van ouers geërf kan word.",
+        "model": "Lengte en of jy jou tong kan rol (ook oogkleur of haarkleur).",
+        "points": [
+          "Een oorerflike eienskap (lengte, tongrol, oog- of haarkleur)",
+          "'n Tweede oorerflike eienskap"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T2-01-02-W1",
+      "objective": "NS-G7-T2-01-02",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Who drew up the first Periodic Table of Elements in the 1860s?",
+        "model": "Dmitri Mendeleev",
+        "points": ["Writes Mendeleev"],
+        "accept": ["Dmitri Mendeleev", "Mendeleev", "Mendeleyev", "Dmitri Mendeleyev"]
+      },
+      "af": {
+        "prompt": "Wie het die eerste Periodieke Tabel van Elemente in die 1860's opgestel?",
+        "model": "Dmitri Mendelejef",
+        "points": ["Skryf Mendelejef (Mendeleev)"],
+        "accept": ["Dmitri Mendelejef", "Mendelejef", "Mendeleev", "Dmitri Mendeleev", "Mendelejev"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "NS-G7-T2-01-03-W1",
+      "objective": "NS-G7-T2-01-03",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "Name the three main groups of elements on the Periodic Table.",
+        "model": "Metals, semi-metals and non-metals.",
+        "points": ["Metals", "Semi-metals (metalloids)", "Non-metals"]
+      },
+      "af": {
+        "prompt": "Noem die drie hoofgroepe elemente op die Periodieke Tabel.",
+        "model": "Metale, semi-metale en nie-metale.",
+        "points": ["Metale", "Semi-metale (metalloïede)", "Nie-metale"]
+      }
+    },
+    {
+      "id": "NS-G7-T2-01-04-W1",
+      "objective": "NS-G7-T2-01-04",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "What is the chemical symbol for iron?",
+        "model": "Fe",
+        "points": ["Writes “Fe” (capital F, small e)"],
+        "accept": ["Fe"]
+      },
+      "af": {
+        "prompt": "Wat is die chemiese simbool vir yster?",
+        "model": "Fe",
+        "points": ["Skryf “Fe” (hoofletter F, klein e)"],
+        "accept": ["Fe"]
+      },
+      "closed": true,
+      "caseMatters": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "NS-G7-T2-01-05-W1",
+      "objective": "NS-G7-T2-01-05",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "Give three properties of metals.",
+        "model": "Metals are shiny, they can be hammered into shape (malleable) and they conduct heat and electricity well.",
+        "points": [
+          "One property (shiny, malleable, ductile, conducts heat / electricity, high melting point, solid)",
+          "A second property",
+          "A third property"
+        ]
+      },
+      "af": {
+        "prompt": "Gee drie eienskappe van metale.",
+        "model": "Metale is blink, hulle kan in vorm geslaan word (smeebaar) en hulle gelei hitte en elektrisiteit goed.",
+        "points": [
+          "Een eienskap (blink, smeebaar, rekbaar, gelei hitte / elektrisiteit, hoë smeltpunt, vaste stof)",
+          "'n Tweede eienskap",
+          "'n Derde eienskap"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T2-02-01-W1",
+      "objective": "NS-G7-T2-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Copper is used to make electrical wires. Give two properties of copper that make it suitable.",
+        "model": "Copper conducts electricity very well, and it is ductile, so it can be pulled into thin wires.",
+        "points": [
+          "It is a good conductor of electricity",
+          "It is ductile / can be pulled into wires (or bends without breaking)"
+        ]
+      },
+      "af": {
+        "prompt": "Koper word gebruik om elektriese drade te maak. Gee twee eienskappe van koper wat dit geskik maak.",
+        "model": "Koper gelei elektrisiteit baie goed, en dit is rekbaar, so dit kan in dun drade uitgetrek word.",
+        "points": [
+          "Dit is 'n goeie geleier van elektrisiteit",
+          "Dit is rekbaar / kan in drade uitgetrek word (of buig sonder om te breek)"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T2-02-04-W1",
+      "objective": "NS-G7-T2-02-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Explain one way in which plastic harms the environment.",
+        "model": "Plastic does not break down easily, so it piles up on land and in the sea, where animals get caught in it or eat it.",
+        "points": [
+          "Names a harm (pollutes land / water, harms animals, toxic smoke when burnt)",
+          "Explains why (does not break down, animals eat it or get caught)"
+        ]
+      },
+      "af": {
+        "prompt": "Verduidelik een manier waarop plastiek die omgewing skade aandoen.",
+        "model": "Plastiek breek nie maklik af nie, so dit hoop op land en in die see op, waar diere daarin vasgevang word of dit eet.",
+        "points": [
+          "Noem 'n skade (besoedel land / water, skaad diere, giftige rook as dit verbrand word)",
+          "Verduidelik waarom (breek nie af nie, diere eet dit of raak daarin vas)"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T2-03-03-W1",
+      "objective": "NS-G7-T2-03-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How would you separate a mixture of sand and water? Explain how it works.",
+        "model": "Pour it through filter paper (filtration). The water passes through the paper, but the sand stays behind.",
+        "points": [
+          "Filtration / pour through a filter or filter paper",
+          "The water passes through and the sand stays behind"
+        ]
+      },
+      "af": {
+        "prompt": "Hoe sou jy 'n mengsel van sand en water skei? Verduidelik hoe dit werk.",
+        "model": "Gooi dit deur filtreerpapier (filtrasie). Die water gaan deur die papier, maar die sand bly agter.",
+        "points": [
+          "Filtrasie / gooi deur 'n filter of filtreerpapier",
+          "Die water gaan deur en die sand bly agter"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T2-03-04-W1",
+      "objective": "NS-G7-T2-03-04",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Which separation method gives pure water from sea water?",
+        "model": "distillation",
+        "points": ["Writes “distillation”"],
+        "accept": ["distillation", "distilling"]
+      },
+      "af": {
+        "prompt": "Watter skeidingsmetode gee suiwer water uit seewater?",
+        "model": "distillasie",
+        "points": ["Skryf “distillasie”"],
+        "accept": ["distillasie", "distilleer"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "NS-G7-T2-03-04-W2",
+      "objective": "NS-G7-T2-03-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How can you separate iron filings from sand? Why does this work?",
+        "model": "Use a magnet. Iron is magnetic and is pulled to the magnet, but sand is not.",
+        "points": ["Use a magnet", "Iron is magnetic / attracted to the magnet, sand is not"]
+      },
+      "af": {
+        "prompt": "Hoe kan jy ystervylsel van sand skei? Waarom werk dit?",
+        "model": "Gebruik 'n magneet. Yster is magneties en word na die magneet getrek, maar sand nie.",
+        "points": ["Gebruik 'n magneet", "Yster is magneties / word aangetrek, sand nie"]
+      }
+    },
+    {
+      "id": "NS-G7-T2-03-08-W1",
+      "objective": "NS-G7-T2-03-08",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two negative consequences of poor waste management.",
+        "model": "It pollutes water and soil, and it can spread diseases.",
+        "points": [
+          "One consequence (water, soil or air pollution, disease, harm to animals, bad smell)",
+          "A second, different consequence"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee negatiewe gevolge van swak afvalbestuur.",
+        "model": "Dit besoedel water en grond, en dit kan siektes versprei.",
+        "points": [
+          "Een gevolg (water-, grond- of lugbesoedeling, siekte, skade aan diere, slegte reuk)",
+          "'n Tweede, ander gevolg"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T2-04-04-W1",
+      "objective": "NS-G7-T2-04-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two properties of acids.",
+        "model": "Acids taste sour, and they turn blue litmus paper red (many are also dangerous and can burn the skin).",
+        "points": [
+          "One property (sour taste, turns blue litmus red, many are corrosive / dangerous)",
+          "A second property"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee eienskappe van sure.",
+        "model": "Sure proe suur, en hulle maak blou lakmoespapier rooi (baie is ook gevaarlik en kan die vel brand).",
+        "points": [
+          "Een eienskap (suur smaak, maak blou lakmoes rooi, baie is bytend / gevaarlik)",
+          "'n Tweede eienskap"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T2-04-07-W1",
+      "objective": "NS-G7-T2-04-07",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Lerato tests a liquid with litmus paper. The blue litmus turns red and the red litmus stays red. Is the liquid an acid, a base or neutral? Give a reason.",
+        "model": "It is an acid, because acids turn blue litmus paper red.",
+        "points": ["Acid", "Reason: an acid turns blue litmus red"]
+      },
+      "af": {
+        "prompt": "Lerato toets 'n vloeistof met lakmoespapier. Die blou lakmoes word rooi en die rooi lakmoes bly rooi. Is die vloeistof 'n suur, 'n basis of neutraal? Gee 'n rede.",
+        "model": "Dit is 'n suur, want sure maak blou lakmoespapier rooi.",
+        "points": ["Suur", "Rede: 'n suur maak blou lakmoes rooi"]
+      },
+      "reasonNeedsFirst": true
+    },
+    {
+      "id": "NS-G7-T2-04-06-W1",
+      "objective": "NS-G7-T2-04-06",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Name one substance that is neutral (neither an acid nor a base).",
+        "model": "pure water",
+        "points": ["Names a neutral substance (pure water, salt or sugar solution, cooking oil)"],
+        "accept": [
+          "pure water",
+          "water",
+          "salt water",
+          "salt solution",
+          "sugar water",
+          "sugar solution",
+          "cooking oil",
+          "oil"
+        ]
+      },
+      "af": {
+        "prompt": "Noem een stof wat neutraal is (nie 'n suur of 'n basis nie).",
+        "model": "suiwer water",
+        "points": ["Noem 'n neutrale stof (suiwer water, sout- of suikeroplossing, kookolie)"],
+        "accept": [
+          "suiwer water",
+          "water",
+          "soutwater",
+          "soutoplossing",
+          "suikerwater",
+          "suikeroplossing",
+          "kookolie",
+          "olie"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "NS-G7-T3-01-03-W1",
+      "objective": "NS-G7-T3-01-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give one example of a renewable source of energy and one example of a non-renewable source of energy.",
+        "model": "Renewable: sunlight (or wind, water). Non-renewable: coal (or oil, gas).",
+        "points": [
+          "A renewable source (sunlight, wind, hydro power, wood)",
+          "A non-renewable source (coal, oil, natural gas)"
+        ]
+      },
+      "af": {
+        "prompt": "Gee een voorbeeld van 'n hernubare energiebron en een voorbeeld van 'n nie-hernubare energiebron.",
+        "model": "Hernubaar: sonlig (of wind, water). Nie-hernubaar: steenkool (of olie, gas).",
+        "points": [
+          "'n Hernubare bron (sonlig, wind, waterkrag, hout)",
+          "'n Nie-hernubare bron (steenkool, olie, aardgas)"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T3-02-01-W1",
+      "objective": "NS-G7-T3-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "A stretched rubber band is let go. What kind of energy does it have before it is let go, and what kind while it snaps back?",
+        "model": "Before: potential (stored) energy. While it snaps back: kinetic (movement) energy.",
+        "points": ["Before: potential (stored) energy", "While moving: kinetic energy"]
+      },
+      "af": {
+        "prompt": "'n Uitgerekte rekkie word gelos. Watter soort energie het dit voordat dit gelos word, en watter soort terwyl dit terugskiet?",
+        "model": "Voor: potensiële (gestoorde) energie. Terwyl dit terugskiet: kinetiese (bewegings-) energie.",
+        "points": ["Voor: potensiële (gestoorde) energie", "Terwyl dit beweeg: kinetiese energie"]
+      }
+    },
+    {
+      "id": "NS-G7-T3-02-03-W1",
+      "objective": "NS-G7-T3-02-03",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "What is the energy that a moving object has called? (One word: ... energy)",
+        "model": "kinetic",
+        "points": ["Writes “kinetic”"],
+        "accept": ["kinetic"]
+      },
+      "af": {
+        "prompt": "Wat word die energie wat 'n bewegende voorwerp het, genoem? (Een woord: ... energie)",
+        "model": "kinetiese",
+        "points": ["Skryf “kinetiese”"],
+        "accept": ["kinetiese", "kineties"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "NS-G7-T3-02-05-W1",
+      "objective": "NS-G7-T3-02-05",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Sipho says: “When a car uses petrol, the energy is used up and gone.” Is he correct? Explain.",
+        "model": "No. Energy cannot be created or destroyed; it is only changed into other forms, such as movement, heat and sound.",
+        "points": [
+          "No / not correct",
+          "Energy is not destroyed; it changes into other forms (movement, heat, sound)"
+        ]
+      },
+      "af": {
+        "prompt": "Sipho sê: “Wanneer 'n motor petrol gebruik, is die energie opgebruik en weg.” Is hy reg? Verduidelik.",
+        "model": "Nee. Energie kan nie geskep of vernietig word nie; dit word net in ander vorme verander, soos beweging, hitte en klank.",
+        "points": [
+          "Nee / nie reg nie",
+          "Energie word nie vernietig nie; dit verander in ander vorme (beweging, hitte, klank)"
+        ]
+      },
+      "reasonNeedsFirst": true
+    },
+    {
+      "id": "NS-G7-T3-03-03-W1",
+      "objective": "NS-G7-T3-03-03",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "Name the three ways in which heat can be transferred.",
+        "model": "Conduction, convection and radiation.",
+        "points": ["Conduction", "Convection", "Radiation"]
+      },
+      "af": {
+        "prompt": "Noem die drie maniere waarop hitte oorgedra kan word.",
+        "model": "Geleiding, konveksie en straling.",
+        "points": ["Geleiding", "Konveksie", "Straling"]
+      }
+    },
+    {
+      "id": "NS-G7-T3-03-08-W1",
+      "objective": "NS-G7-T3-03-08",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why do many cooking pots have plastic or wooden handles?",
+        "model": "Plastic and wood are insulators (poor conductors of heat), so the handle stays cool and you do not burn your hand.",
+        "points": [
+          "Plastic / wood are insulators (do not conduct heat well)",
+          "So the handle stays cool / you do not get burnt"
+        ]
+      },
+      "af": {
+        "prompt": "Waarom het baie kookpotte plastiek- of houthandvatsels?",
+        "model": "Plastiek en hout is isolators (swak hittegeleiers), so die handvatsel bly koel en jy brand nie jou hand nie.",
+        "points": [
+          "Plastiek / hout is isolators (gelei nie hitte goed nie)",
+          "So bly die handvatsel koel / jy brand jou nie"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T3-03-09-W1",
+      "objective": "NS-G7-T3-03-09",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "A heater is switched on near the floor of a cold room. Explain how convection warms the whole room.",
+        "model": "The air near the heater gets warm, expands and rises. Cooler air sinks to take its place and is heated in turn, so a convection current moves warm air around the room.",
+        "points": [
+          "Warm air rises (expands, becomes less dense)",
+          "Cool air sinks and is heated (a convection current)"
+        ]
+      },
+      "af": {
+        "prompt": "'n Verwarmer word naby die vloer van 'n koue kamer aangeskakel. Verduidelik hoe konveksie die hele kamer warm maak.",
+        "model": "Die lug naby die verwarmer word warm, sit uit en styg. Koeler lug sak om sy plek in te neem en word ook verhit, so 'n konveksiestroom beweeg warm lug deur die kamer.",
+        "points": [
+          "Warm lug styg (sit uit, word minder dig)",
+          "Koel lug sak en word verhit ('n konveksiestroom)"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T3-03-12-W1",
+      "objective": "NS-G7-T3-03-12",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why do people in hot places often paint their roofs white or silver?",
+        "model": "Light, shiny surfaces reflect the Sun's radiant heat, so the house stays cooler inside.",
+        "points": [
+          "White / shiny surfaces reflect radiant heat (absorb less)",
+          "So the house stays cooler"
+        ]
+      },
+      "af": {
+        "prompt": "Waarom verf mense in warm plekke dikwels hulle dakke wit of silwer?",
+        "model": "Ligte, blink oppervlakke weerkaats die Son se stralingshitte, so die huis bly koeler binne.",
+        "points": [
+          "Wit / blink oppervlakke weerkaats stralingshitte (absorbeer minder)",
+          "So bly die huis koeler"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T3-04-03-W1",
+      "objective": "NS-G7-T3-04-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two ways to stop a house from losing heat in winter.",
+        "model": "Put insulation in the ceiling, and close the gaps under doors and around windows (also thick curtains).",
+        "points": [
+          "One way (ceiling insulation, close gaps / draught stoppers, thick curtains, carpets, double windows)",
+          "A second, different way"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee maniere om te keer dat 'n huis in die winter hitte verloor.",
+        "model": "Sit isolasie in die plafon, en maak die gapings onder deure en om vensters toe (ook dik gordyne).",
+        "points": [
+          "Een manier (plafonisolasie, gapings toemaak / trekstoppers, dik gordyne, matte, dubbelvensters)",
+          "'n Tweede, ander manier"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T3-05-04-W1",
+      "objective": "NS-G7-T3-05-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "A hair dryer gives off some “wasted” energy. Name one form of wasted energy it gives off, and say why it is called wasted.",
+        "model": "Sound (noise). It is not the useful output we want; it escapes into the surroundings.",
+        "points": [
+          "Sound (noise) or heat that is not needed",
+          "It is not the useful output / it escapes into the surroundings"
+        ]
+      },
+      "af": {
+        "prompt": "'n Haardroër gee 'n bietjie “vermorste” energie af. Noem een vorm van vermorste energie wat dit afgee, en sê waarom dit vermors genoem word.",
+        "model": "Klank (geraas). Dit is nie die nuttige uitset wat ons wil hê nie; dit ontsnap na die omgewing.",
+        "points": [
+          "Klank (geraas) of hitte wat nie nodig is nie",
+          "Dit is nie die nuttige uitset nie / dit ontsnap na die omgewing"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T4-01-03-W1",
+      "objective": "NS-G7-T4-01-03",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "How long does it take the Earth to spin once on its axis?",
+        "model": "one day",
+        "points": ["One day (24 hours)"],
+        "accept": ["one day", "1 day", "a day", "24 hours", "24 hrs", "24 h", "24hours"]
+      },
+      "af": {
+        "prompt": "Hoe lank neem dit die Aarde om een keer om sy as te draai?",
+        "model": "een dag",
+        "points": ["Een dag (24 uur)"],
+        "accept": ["een dag", "1 dag", "'n dag", "24 uur", "24 h", "24uur"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "NS-G7-T4-01-07-W1",
+      "objective": "NS-G7-T4-01-07",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Explain why we have seasons on Earth.",
+        "model": "The Earth's axis is tilted. As the Earth orbits the Sun, each hemisphere receives the Sun's energy more directly at some times of the year (summer) and at a slant at other times (winter).",
+        "points": [
+          "The Earth's axis is tilted (23,5°)",
+          "So the intensity of the Sun's energy on a hemisphere changes as the Earth orbits the Sun"
+        ]
+      },
+      "af": {
+        "prompt": "Verduidelik waarom ons seisoene op Aarde het.",
+        "model": "Die Aarde se as is skuins. Soos die Aarde om die Son wentel, ontvang elke halfrond die Son se energie op sommige tye van die jaar meer direk (somer) en op ander tye skuins (winter).",
+        "points": [
+          "Die Aarde se as is skuins (23,5°)",
+          "So verander die intensiteit van die Son se energie op 'n halfrond soos die Aarde om die Son wentel"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T4-01-16-W1",
+      "objective": "NS-G7-T4-01-16",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "Describe how coal is formed.",
+        "model": "Dead plants are covered by layers of mud and soil. More and more layers press down on them, and over millions of years the pressure and heat change the remains into coal.",
+        "points": [
+          "Dead plants are covered by layers of mud / soil",
+          "The layers press down (pressure and heat)",
+          "Over millions of years the remains change into coal"
+        ]
+      },
+      "af": {
+        "prompt": "Beskryf hoe steenkool gevorm word.",
+        "model": "Dooie plante word deur lae modder en grond bedek. Al hoe meer lae druk op hulle, en oor miljoene jare verander die druk en hitte die oorblyfsels in steenkool.",
+        "points": [
+          "Dooie plante word deur lae modder / grond bedek",
+          "Die lae druk af (druk en hitte)",
+          "Oor miljoene jare verander die oorblyfsels in steenkool"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T4-01-18-W1",
+      "objective": "NS-G7-T4-01-18",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why are coal, oil and gas called non-renewable sources of energy?",
+        "model": "They take millions of years to form, and we use them much faster than they form, so they cannot be replaced.",
+        "points": [
+          "They take millions of years to form",
+          "We use them faster than they form / they cannot be replaced"
+        ]
+      },
+      "af": {
+        "prompt": "Waarom word steenkool, olie en gas nie-hernubare energiebronne genoem?",
+        "model": "Hulle neem miljoene jare om te vorm, en ons gebruik hulle baie vinniger as wat hulle vorm, so hulle kan nie vervang word nie.",
+        "points": [
+          "Hulle neem miljoene jare om te vorm",
+          "Ons gebruik hulle vinniger as wat hulle vorm / hulle kan nie vervang word nie"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T4-02-05-W1",
+      "objective": "NS-G7-T4-02-05",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Which force keeps the Moon in its orbit around the Earth?",
+        "model": "gravity",
+        "points": ["Writes “gravity”"],
+        "accept": ["gravity"]
+      },
+      "af": {
+        "prompt": "Watter krag hou die Maan in sy wentelbaan om die Aarde?",
+        "model": "swaartekrag",
+        "points": ["Skryf “swaartekrag”"],
+        "accept": ["swaartekrag", "gravitasie"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "NS-G7-T4-02-08-W1",
+      "objective": "NS-G7-T4-02-08",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What causes the tides in the sea? Explain.",
+        "model": "Mainly the Moon's gravity. It pulls on the water in the seas and oceans, which causes high and low tides.",
+        "points": [
+          "Mainly the gravity of the Moon",
+          "It pulls on the ocean water, causing high and low tides"
+        ]
+      },
+      "af": {
+        "prompt": "Wat veroorsaak die getye in die see? Verduidelik.",
+        "model": "Hoofsaaklik die Maan se swaartekrag. Dit trek aan die water in die seë en oseane, wat hoog- en laagwater veroorsaak.",
+        "points": [
+          "Hoofsaaklik die swaartekrag van die Maan",
+          "Dit trek aan die seewater, wat hoog- en laagwater veroorsaak"
+        ]
+      }
+    },
+    {
+      "id": "NS-G7-T4-02-11-W1",
+      "objective": "NS-G7-T4-02-11",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "When are the high tides at their highest? Explain why.",
+        "model": "At full moon and new moon, when the Moon and the Sun are in line, because then the Sun's gravity adds to the Moon's pull.",
+        "points": [
+          "At full moon / new moon (the Moon and Sun in line)",
+          "The Sun's and the Moon's gravity pull together"
+        ]
+      },
+      "af": {
+        "prompt": "Wanneer is hoogwater op sy hoogste? Verduidelik waarom.",
+        "model": "By volmaan en nuwemaan, wanneer die Maan en die Son in lyn is, want dan tel die Son se swaartekrag by die Maan se trekkrag.",
+        "points": [
+          "By volmaan / nuwemaan (Maan en Son in lyn)",
+          "Die Son en die Maan se swaartekrag trek saam"
+        ]
+      }
+    }
+  ]
+}

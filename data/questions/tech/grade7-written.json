@@ -1,0 +1,744 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "TECH",
+  "grade": 7,
+  "note": "Stage 48: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "questions": [
+    {
+      "id": "TECH-G7-T1-01-01-W1",
+      "objective": "TECH-G7-T1-01-01",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "Name, in the right order, the steps of the design process that you follow to solve a problem.",
+        "model": "Investigate, design, make, evaluate and communicate.",
+        "points": [
+          "Investigate (first)",
+          "Design and make (in this order)",
+          "Evaluate and communicate (at the end)"
+        ]
+      },
+      "af": {
+        "prompt": "Noem, in die regte volgorde, die stappe van die ontwerpproses wat jy volg om 'n probleem op te los.",
+        "model": "Ondersoek, ontwerp, maak, evalueer en kommunikeer.",
+        "points": [
+          "Ondersoek (eerste)",
+          "Ontwerp en maak (in hierdie volgorde)",
+          "Evalueer en kommunikeer (aan die einde)"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T1-02-01-W1",
+      "objective": "TECH-G7-T1-02-01",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "Name the three parts of every lever.",
+        "model": "The fulcrum (pivot), the load and the effort.",
+        "points": ["Fulcrum (pivot)", "Load", "Effort"]
+      },
+      "af": {
+        "prompt": "Noem die drie dele van elke hefboom.",
+        "model": "Die steunpunt (spilpunt), die las en die krag.",
+        "points": ["Steunpunt (spilpunt)", "Las", "Krag (inset)"]
+      }
+    },
+    {
+      "id": "TECH-G7-T1-02-01-W2",
+      "objective": "TECH-G7-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "You use a long crowbar to lift a heavy rock. Why is it easier if you push near the end of the crowbar, far from the fulcrum?",
+        "model": "The further the effort is from the fulcrum, the less effort you need to lift the same load. This gives a bigger mechanical advantage.",
+        "points": [
+          "The effort is further from the fulcrum",
+          "So less effort is needed / bigger mechanical advantage"
+        ]
+      },
+      "af": {
+        "prompt": "Jy gebruik 'n lang koevoet om 'n swaar rots op te lig. Waarom is dit makliker as jy naby die punt van die koevoet druk, ver van die steunpunt af?",
+        "model": "Hoe verder die krag van die steunpunt af is, hoe minder krag het jy nodig om dieselfde las op te lig. Dit gee 'n groter meganiese voordeel.",
+        "points": [
+          "Die krag is verder van die steunpunt af",
+          "Dus is minder krag nodig / groter meganiese voordeel"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T1-02-02-W1",
+      "objective": "TECH-G7-T1-02-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "A wheelbarrow is a second-class lever. Where is the load in a second-class lever? Give another example of a second-class lever.",
+        "model": "The load is between the fulcrum and the effort. Another example is a bottle opener (or a nutcracker).",
+        "points": [
+          "The load is between the fulcrum and the effort",
+          "A correct example (bottle opener, nutcracker)"
+        ]
+      },
+      "af": {
+        "prompt": "'n Kruiwa is 'n tweedeklashefboom. Waar is die las in 'n tweedeklashefboom? Gee nog 'n voorbeeld van 'n tweedeklashefboom.",
+        "model": "Die las is tussen die steunpunt en die krag. Nog 'n voorbeeld is 'n botteloopmaker (of 'n neutkraker).",
+        "points": [
+          "Die las is tussen die steunpunt en die krag",
+          "'n Korrekte voorbeeld (botteloopmaker, neutkraker)"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T1-02-02-W2",
+      "objective": "TECH-G7-T1-02-02",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "In a first-class lever, such as a see-saw, which part is in the middle?",
+        "model": "fulcrum",
+        "points": ["Writes “fulcrum” (or pivot)"],
+        "accept": ["fulcrum", "pivot"]
+      },
+      "af": {
+        "prompt": "In 'n eersteklashefboom, soos 'n wipplank, watter deel is in die middel?",
+        "model": "steunpunt",
+        "points": ["Skryf “steunpunt” (of spilpunt)"],
+        "accept": ["steunpunt", "spilpunt"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "TECH-G7-T1-02-03-W1",
+      "objective": "TECH-G7-T1-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Two equal syringes are joined by a tube. Why does the system work better when it is filled with water than with air?",
+        "model": "Water cannot be squashed (compressed), so all the push is passed on. Air can be squashed, so some of the push is lost.",
+        "points": [
+          "Water cannot be compressed (so the force is passed on fully)",
+          "Air can be compressed (so some force is lost)"
+        ]
+      },
+      "af": {
+        "prompt": "Twee ewe groot spuite word met 'n buis verbind. Waarom werk die stelsel beter as dit met water gevul is as met lug?",
+        "model": "Water kan nie saamgedruk word nie, so al die druk word oorgedra. Lug kan saamgedruk word, so van die druk gaan verlore.",
+        "points": [
+          "Water kan nie saamgedruk word nie (so die krag word ten volle oorgedra)",
+          "Lug kan saamgedruk word (so van die krag gaan verlore)"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T1-02-03-W2",
+      "objective": "TECH-G7-T1-02-03",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "What do we call systems that use a liquid under pressure to move things?",
+        "model": "hydraulics",
+        "points": ["Writes “hydraulics” (hydraulic systems)"],
+        "accept": ["hydraulics", "hydraulic"]
+      },
+      "af": {
+        "prompt": "Wat noem ons stelsels wat 'n vloeistof onder druk gebruik om dinge te beweeg?",
+        "model": "hidroulika",
+        "points": ["Skryf “hidroulika” (hidrouliese stelsels)"],
+        "accept": ["hidroulika", "hidroulies", "hidrouliese"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "TECH-G7-T1-02-03-W3",
+      "objective": "TECH-G7-T1-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "A small syringe is joined to a large syringe with water in between. You push the small one. What happens to the force and the distance at the large syringe?",
+        "model": "The large syringe pushes with a bigger force, but it moves a shorter distance.",
+        "points": ["The force is bigger (mechanical advantage)", "It moves a shorter distance"]
+      },
+      "af": {
+        "prompt": "'n Klein spuit is met water tussenin aan 'n groot spuit verbind. Jy druk die kleintjie. Wat gebeur met die krag en die afstand by die groot spuit?",
+        "model": "Die groot spuit druk met 'n groter krag, maar dit beweeg 'n korter afstand.",
+        "points": ["Die krag is groter (meganiese voordeel)", "Dit beweeg 'n korter afstand"]
+      }
+    },
+    {
+      "id": "TECH-G7-T1-03-01-W1",
+      "objective": "TECH-G7-T1-03-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is a design brief, and what are specifications?",
+        "model": "A design brief is a short statement of what must be made and for whom. Specifications are the detailed requirements the product must meet (such as size, materials and cost).",
+        "points": [
+          "Design brief: a short statement of what must be made (and for whom / why)",
+          "Specifications: the detailed requirements the product must meet"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is 'n ontwerpopdrag, en wat is spesifikasies?",
+        "model": "'n Ontwerpopdrag is 'n kort stelling van wat gemaak moet word en vir wie. Spesifikasies is die besonderhede waaraan die produk moet voldoen (soos grootte, materiale en koste).",
+        "points": [
+          "Ontwerpopdrag: 'n kort stelling van wat gemaak moet word (en vir wie / waarom)",
+          "Spesifikasies: die besonderhede waaraan die produk moet voldoen"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T1-03-01-W2",
+      "objective": "TECH-G7-T1-03-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two constraints (limits) a designer might have when making a model.",
+        "model": "Limited money (cost) and the time available (also the materials or tools you have, or size).",
+        "points": [
+          "One constraint (cost / money, time, materials, tools, size, safety)",
+          "A second, different constraint"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee beperkings wat 'n ontwerper kan hê wanneer hy 'n model maak.",
+        "model": "Beperkte geld (koste) en die tyd beskikbaar (ook die materiale of gereedskap wat jy het, of grootte).",
+        "points": [
+          "Een beperking (koste / geld, tyd, materiale, gereedskap, grootte, veiligheid)",
+          "'n Tweede, ander beperking"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T1-04-01-W1",
+      "objective": "TECH-G7-T1-04-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "In a technical drawing, how are outlines and construction lines drawn?",
+        "model": "Outlines are drawn thick and dark; construction lines are drawn thin and faint (light).",
+        "points": ["Outlines: thick and dark", "Construction lines: thin and faint / light"]
+      },
+      "af": {
+        "prompt": "Hoe word buitelyne en konstruksielyne in 'n tegniese tekening geteken?",
+        "model": "Buitelyne word dik en donker geteken; konstruksielyne word dun en lig geteken.",
+        "points": ["Buitelyne: dik en donker", "Konstruksielyne: dun en lig"]
+      }
+    },
+    {
+      "id": "TECH-G7-T1-04-02-W1",
+      "objective": "TECH-G7-T1-04-02",
+      "format": "on_paper",
+      "marks": 3,
+      "en": {
+        "prompt": "On paper, draw a box (a rectangular prism) in oblique projection.",
+        "model": "The front face is drawn as a true rectangle; the depth lines go back at 45° and are drawn at about half their real length; hidden edges are left out or drawn as dashed lines.",
+        "points": [
+          "The front face is drawn flat (a true rectangle)",
+          "The depth lines go back at 45°, all parallel",
+          "The depth lines are shorter (about half) / hidden edges dashed or left out"
+        ]
+      },
+      "af": {
+        "prompt": "Teken 'n boks ('n reghoekige prisma) op papier in skuinsprojeksie.",
+        "model": "Die voorvlak word as 'n ware reghoek geteken; die dieptelyne gaan teen 45° terug en word ongeveer half so lank as hulle ware lengte geteken; versteekte rande word uitgelaat of met stippellyne geteken.",
+        "points": [
+          "Die voorvlak is plat geteken ('n ware reghoek)",
+          "Die dieptelyne gaan teen 45° terug, almal parallel",
+          "Die dieptelyne is korter (omtrent die helfte) / versteekte rande gestippel of uitgelaat"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T1-05-01-W1",
+      "objective": "TECH-G7-T1-05-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why do rescue teams use the “Jaws of Life”? Explain how hydraulics help them.",
+        "model": "To cut or pull open a crashed car to free trapped people. Hydraulics give a very large force from a small push, so the metal can be cut or bent.",
+        "points": [
+          "To open a crashed car / free trapped people",
+          "Hydraulics give a large force (mechanical advantage)"
+        ]
+      },
+      "af": {
+        "prompt": "Waarom gebruik reddingspanne die “Kake van die Lewe” (Jaws of Life)? Verduidelik hoe hidroulika hulle help.",
+        "model": "Om 'n motor wat verongeluk het oop te sny of oop te trek om vasgekeerde mense te bevry. Hidroulika gee 'n baie groot krag uit 'n klein druk, sodat die metaal gesny of gebuig kan word.",
+        "points": [
+          "Om 'n verongelukte motor oop te maak / vasgekeerde mense te bevry",
+          "Hidroulika gee 'n groot krag (meganiese voordeel)"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T2-01-01-W1",
+      "objective": "TECH-G7-T2-01-01",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "Name the three types of structures and give one example of each.",
+        "model": "Shell structure (an egg or a tin), frame structure (a cell phone tower or a bicycle frame) and solid structure (a dam wall or a brick wall).",
+        "points": [
+          "Shell structure with an example",
+          "Frame structure with an example",
+          "Solid structure with an example"
+        ]
+      },
+      "af": {
+        "prompt": "Noem die drie soorte strukture en gee een voorbeeld van elk.",
+        "model": "Dopstruktuur ('n eier of 'n blikkie), raamstruktuur ('n selfoontoring of 'n fietsraam) en soliede struktuur ('n damwal of 'n baksteenmuur).",
+        "points": [
+          "Dopstruktuur met 'n voorbeeld",
+          "Raamstruktuur met 'n voorbeeld",
+          "Soliede struktuur met 'n voorbeeld"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T2-01-01-W2",
+      "objective": "TECH-G7-T2-01-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two purposes of structures.",
+        "model": "Structures can protect things (like a box) and support things (like a table). They can also contain or span.",
+        "points": ["One purpose (contain, protect, support, span)", "A second, different purpose"]
+      },
+      "af": {
+        "prompt": "Gee twee doele van strukture.",
+        "model": "Strukture kan dinge beskerm (soos 'n boks) en dinge ondersteun (soos 'n tafel). Hulle kan ook iets bevat of oorspan.",
+        "points": ["Een doel (bevat, beskerm, ondersteun, oorspan)", "'n Tweede, ander doel"]
+      }
+    },
+    {
+      "id": "TECH-G7-T2-02-01-W1",
+      "objective": "TECH-G7-T2-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Cell phone towers and electricity pylons are made of many triangles. Why?",
+        "model": "A triangle is a rigid shape that does not change shape under force, so triangles make the frame strong and stable (triangulation).",
+        "points": [
+          "Triangles are rigid / do not change shape (a square can be pushed out of shape)",
+          "This makes the structure stronger / more stable"
+        ]
+      },
+      "af": {
+        "prompt": "Selfoontorings en kragmaste is van baie driehoeke gemaak. Waarom?",
+        "model": "'n Driehoek is 'n starre vorm wat nie onder krag van vorm verander nie, so driehoeke maak die raam sterk en stabiel (triangulasie).",
+        "points": [
+          "Driehoeke is styf / verander nie van vorm nie ('n vierkant kan skeefgedruk word)",
+          "Dit maak die struktuur sterker / meer stabiel"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T2-02-01-W2",
+      "objective": "TECH-G7-T2-02-01",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "What do we call strengthening a frame by adding diagonal pieces to make triangles?",
+        "model": "triangulation",
+        "points": ["Writes “triangulation”"],
+        "accept": ["triangulation"]
+      },
+      "af": {
+        "prompt": "Wat noem ons dit wanneer 'n raam versterk word deur skuins stukke by te sit om driehoeke te maak?",
+        "model": "triangulasie",
+        "points": ["Skryf “triangulasie”"],
+        "accept": ["triangulasie", "driehoeksverspanning"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "TECH-G7-T2-03-02-W1",
+      "objective": "TECH-G7-T2-03-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two ways to make a tall tower more stable so that it does not fall over.",
+        "model": "Give it a wide base and keep the heavy parts low down (a low centre of gravity). Guy ropes or a strong foundation also help.",
+        "points": [
+          "One way (wide base, low centre of gravity, heavy base, guy ropes / cables, strong foundation)",
+          "A second, different way"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee maniere om 'n hoë toring meer stabiel te maak sodat dit nie omval nie.",
+        "model": "Gee dit 'n breë basis en hou die swaar dele laag (‘n lae swaartepunt). Ankertoue of 'n sterk fondament help ook.",
+        "points": [
+          "Een manier (breë basis, lae swaartepunt, swaar basis, ankertoue / kabels, sterk fondament)",
+          "'n Tweede, ander manier"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T2-03-02-W2",
+      "objective": "TECH-G7-T2-03-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How can you make a thin sheet of paper stiff enough to hold up a book?",
+        "model": "Fold it, roll it into a tube, or corrugate it (fold it into a zigzag). This changes its shape so that it can carry a bigger load.",
+        "points": [
+          "Names a way (fold, roll into a tube, corrugate / zigzag)",
+          "It changes the shape so it is stiffer / carries more load"
+        ]
+      },
+      "af": {
+        "prompt": "Hoe kan jy 'n dun vel papier styf genoeg maak om 'n boek te dra?",
+        "model": "Vou dit, rol dit in 'n buis, of riffel dit (vou dit in 'n sigsag). Dit verander die vorm sodat dit 'n groter las kan dra.",
+        "points": [
+          "Noem 'n manier (vou, rol in 'n buis, riffel / sigsag)",
+          "Dit verander die vorm sodat dit stywer is / meer las dra"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T2-06-01-W1",
+      "objective": "TECH-G7-T2-06-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is a working drawing, and why do you draw one before you start making?",
+        "model": "A working drawing shows the sizes (measurements) and the materials of each part. It helps you to make the product accurately.",
+        "points": [
+          "It shows the measurements / sizes and materials of the parts",
+          "It helps you make the product accurately / plan the making"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is 'n werkstekening, en waarom teken jy een voordat jy begin maak?",
+        "model": "'n Werkstekening wys die groottes (afmetings) en die materiale van elke deel. Dit help jou om die produk akkuraat te maak.",
+        "points": [
+          "Dit wys die afmetings / groottes en materiale van die dele",
+          "Dit help jou om die produk akkuraat te maak / die maak te beplan"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T3-01-02-W1",
+      "objective": "TECH-G7-T3-01-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "A scrap-metal dealer uses a magnet to sort metals. Name one metal the magnet will pick up and one it will not.",
+        "model": "It will pick up iron (or steel or nickel), but not aluminium (or copper or brass).",
+        "points": [
+          "Magnetic: iron, steel, nickel or cobalt",
+          "Not magnetic: aluminium, copper, brass, tin, gold"
+        ]
+      },
+      "af": {
+        "prompt": "'n Skrootmetaalhandelaar gebruik 'n magneet om metale te sorteer. Noem een metaal wat die magneet sal optel en een wat dit nie sal optel nie.",
+        "model": "Dit sal yster (of staal of nikkel) optel, maar nie aluminium (of koper of geelkoper) nie.",
+        "points": [
+          "Magneties: yster, staal, nikkel of kobalt",
+          "Nie magneties nie: aluminium, koper, geelkoper, tin, goud"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T3-01-02-W2",
+      "objective": "TECH-G7-T3-01-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Two bar magnets are brought close together. When do they pull towards each other, and when do they push apart?",
+        "model": "Unlike poles (north and south) attract each other; like poles (north and north, or south and south) repel each other.",
+        "points": ["Unlike poles attract", "Like poles repel"]
+      },
+      "af": {
+        "prompt": "Twee staafmagnete word naby mekaar gebring. Wanneer trek hulle na mekaar, en wanneer stoot hulle mekaar weg?",
+        "model": "Ongelyke pole (noord en suid) trek mekaar aan; gelyke pole (noord en noord, of suid en suid) stoot mekaar af.",
+        "points": ["Ongelyke pole trek aan", "Gelyke pole stoot af"]
+      }
+    },
+    {
+      "id": "TECH-G7-T3-02-01-W1",
+      "objective": "TECH-G7-T3-02-01",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "Name three parts you need to make a simple electric circuit that lights a bulb.",
+        "model": "A cell (battery), conductors (wires) and a light bulb. A switch can be added to turn it on and off.",
+        "points": ["An energy source (cell / battery)", "Conductors (wires)", "A bulb (or switch)"]
+      },
+      "af": {
+        "prompt": "Noem drie dele wat jy nodig het om 'n eenvoudige elektriese stroombaan te maak wat 'n gloeilamp laat brand.",
+        "model": "'n Sel (battery), geleiers (drade) en 'n gloeilamp. 'n Skakelaar kan bygevoeg word om dit aan en af te skakel.",
+        "points": [
+          "'n Energiebron (sel / battery)",
+          "Geleiers (drade)",
+          "'n Gloeilamp (of skakelaar)"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T3-02-01-W2",
+      "objective": "TECH-G7-T3-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "The bulb in a circuit does not light up when the switch is open. Explain why.",
+        "model": "An open switch makes a gap in the circuit, so the circuit is not complete and electricity cannot flow.",
+        "points": [
+          "There is a gap / the circuit is not complete (open)",
+          "So the current cannot flow"
+        ]
+      },
+      "af": {
+        "prompt": "Die gloeilamp in 'n stroombaan brand nie wanneer die skakelaar oop is nie. Verduidelik waarom.",
+        "model": "'n Oop skakelaar maak 'n gaping in die stroombaan, so die stroombaan is nie volledig nie en elektrisiteit kan nie vloei nie.",
+        "points": [
+          "Daar is 'n gaping / die stroombaan is nie volledig nie (oop)",
+          "So kan die stroom nie vloei nie"
+        ]
+      },
+      "reasonNeedsFirst": false
+    },
+    {
+      "id": "TECH-G7-T3-02-01-W3",
+      "objective": "TECH-G7-T3-02-01",
+      "format": "on_paper",
+      "marks": 3,
+      "en": {
+        "prompt": "On paper, draw a circuit diagram of a cell, a switch and a bulb in a closed circuit. Use the correct symbols.",
+        "model": "A closed loop with the cell symbol (long and short line), a closed switch symbol and a bulb symbol (circle with a cross), joined by straight lines.",
+        "points": [
+          "Correct cell symbol",
+          "Correct switch and bulb symbols",
+          "The circuit is a closed loop with straight lines"
+        ]
+      },
+      "af": {
+        "prompt": "Teken 'n stroombaandiagram op papier van 'n sel, 'n skakelaar en 'n gloeilamp in 'n geslote stroombaan. Gebruik die regte simbole.",
+        "model": "'n Geslote lus met die selsimbool (lang en kort lyn), 'n geslote skakelaarsimbool en 'n gloeilampsimbool (sirkel met 'n kruis), verbind met reguit lyne.",
+        "points": [
+          "Korrekte selsimbool",
+          "Korrekte skakelaar- en gloeilampsimbole",
+          "Die stroombaan is 'n geslote lus met reguit lyne"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T3-03-01-W1",
+      "objective": "TECH-G7-T3-03-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How do you make a simple electromagnet? Why is it more useful on a scrap-yard crane than a permanent magnet?",
+        "model": "Wind insulated wire around an iron nail and connect it to a cell. It can be switched off, so the crane can drop the metal where it is needed.",
+        "points": [
+          "Wire coiled around an iron core (nail), connected to a cell",
+          "It can be switched on and off (to drop the load)"
+        ]
+      },
+      "af": {
+        "prompt": "Hoe maak jy 'n eenvoudige elektromagneet? Waarom is dit nuttiger op 'n kraan by 'n skrootwerf as 'n permanente magneet?",
+        "model": "Draai geïsoleerde draad om 'n ysterspyker en koppel dit aan 'n sel. Dit kan afgeskakel word, so die kraan kan die metaal laat val waar dit nodig is.",
+        "points": [
+          "Draad om 'n ysterkern (spyker) gedraai, aan 'n sel gekoppel",
+          "Dit kan aan en af geskakel word (om die las te laat val)"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T3-03-01-W2",
+      "objective": "TECH-G7-T3-03-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two ways to make an electromagnet stronger.",
+        "model": "Wind more turns of wire around the core, and use more cells (a bigger current).",
+        "points": ["More turns / coils of wire", "More cells / a bigger current (or an iron core)"]
+      },
+      "af": {
+        "prompt": "Gee twee maniere om 'n elektromagneet sterker te maak.",
+        "model": "Draai meer windings draad om die kern, en gebruik meer selle ('n groter stroom).",
+        "points": [
+          "Meer windings / draaie draad",
+          "Meer selle / 'n groter stroom (of 'n ysterkern)"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T3-04-01-W1",
+      "objective": "TECH-G7-T3-04-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "A crane lifts loads with a crank and a pulley. What does each one do?",
+        "model": "The crank is a handle that turns the axle to wind the cable; the pulley is a wheel with a groove that changes the direction of the pull on the cable.",
+        "points": [
+          "Crank: a handle that turns an axle / winds the cable",
+          "Pulley: a grooved wheel that changes the direction of the force"
+        ]
+      },
+      "af": {
+        "prompt": "'n Hyskraan lig vragte met 'n slinger en 'n katrol. Wat doen elkeen?",
+        "model": "Die slinger is 'n handvatsel wat die as draai om die kabel op te draai; die katrol is 'n wiel met 'n groef wat die rigting van die trek aan die kabel verander.",
+        "points": [
+          "Slinger: 'n handvatsel wat 'n as draai / die kabel opdraai",
+          "Katrol: 'n gegroefde wiel wat die rigting van die krag verander"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T3-04-01-W2",
+      "objective": "TECH-G7-T3-04-01",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "What do we call a wheel with a groove for a rope or cable, used to lift loads?",
+        "model": "pulley",
+        "points": ["Writes “pulley”"],
+        "accept": ["pulley"]
+      },
+      "af": {
+        "prompt": "Wat noem ons 'n wiel met 'n groef vir 'n tou of kabel, wat gebruik word om vragte op te lig?",
+        "model": "katrol",
+        "points": ["Skryf “katrol”"],
+        "accept": ["katrol"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "TECH-G7-T4-01-01-W1",
+      "objective": "TECH-G7-T4-01-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two situations that can cause people to become refugees.",
+        "model": "War or political violence, and natural disasters such as floods or earthquakes.",
+        "points": [
+          "One situation (war / conflict, floods, drought, earthquakes, fires)",
+          "A second, different situation"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee situasies wat kan veroorsaak dat mense vlugtelinge word.",
+        "model": "Oorlog of politieke geweld, en natuurrampe soos vloede of aardbewings.",
+        "points": [
+          "Een situasie (oorlog / konflik, vloede, droogte, aardbewings, brande)",
+          "'n Tweede, ander situasie"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T4-02-01-W1",
+      "objective": "TECH-G7-T4-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two requirements (specifications) for food that is sent to a refugee camp.",
+        "model": "It must keep for a long time without a fridge, and it must be nutritious (also easy to transport and to cook).",
+        "points": [
+          "One requirement (keeps / does not spoil, nutritious, light / easy to transport, easy to prepare, cheap)",
+          "A second, different requirement"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee vereistes (spesifikasies) vir voedsel wat na 'n vlugtelingkamp gestuur word.",
+        "model": "Dit moet lank hou sonder 'n yskas, en dit moet voedsaam wees (ook maklik om te vervoer en gaar te maak).",
+        "points": [
+          "Een vereiste (hou lank / bederf nie, voedsaam, lig / maklik om te vervoer, maklik om voor te berei, goedkoop)",
+          "'n Tweede, ander vereiste"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T4-03-01-W1",
+      "objective": "TECH-G7-T4-03-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two hygiene rules to follow when you prepare food.",
+        "model": "Wash your hands before you start, and keep the surfaces and utensils clean (also cover your hair and keep raw meat apart).",
+        "points": [
+          "One rule (wash hands, clean surfaces / utensils, cover hair, keep raw meat apart, cook food properly)",
+          "A second, different rule"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee higiëne-reëls om te volg wanneer jy kos voorberei.",
+        "model": "Was jou hande voordat jy begin, en hou die oppervlakke en gereedskap skoon (bedek ook jou hare en hou rou vleis apart).",
+        "points": [
+          "Een reël (was hande, skoon oppervlakke / gereedskap, bedek hare, hou rou vleis apart, maak kos deeglik gaar)",
+          "'n Tweede, ander reël"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T4-04-01-W1",
+      "objective": "TECH-G7-T4-04-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Firefighters wear special clothing. Give two properties the fabric must have.",
+        "model": "It must be fire-resistant (not burn easily) and it must protect against heat; it should also be strong and reflective.",
+        "points": [
+          "One property (fire-resistant, heat-resistant / insulating, strong, reflective, waterproof)",
+          "A second, different property"
+        ]
+      },
+      "af": {
+        "prompt": "Brandweerlede dra spesiale klere. Gee twee eienskappe wat die materiaal moet hê.",
+        "model": "Dit moet brandbestand wees (nie maklik brand nie) en dit moet teen hitte beskerm; dit moet ook sterk en weerkaatsend wees.",
+        "points": [
+          "Een eienskap (brandbestand, hittebestand / isolerend, sterk, weerkaatsend, waterdig)",
+          "'n Tweede, ander eienskap"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T4-05-01-W1",
+      "objective": "TECH-G7-T4-05-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "An emergency shelter must be put up quickly after a flood. Give two requirements for such a shelter.",
+        "model": "It must be quick and easy to put up, and it must keep people dry and warm (also light to carry and strong in the wind).",
+        "points": [
+          "One requirement (quick / easy to put up, waterproof, warm, light / easy to transport, cheap, strong / stable)",
+          "A second, different requirement"
+        ]
+      },
+      "af": {
+        "prompt": "'n Noodskuiling moet vinnig na 'n vloed opgesit word. Gee twee vereistes vir so 'n skuiling.",
+        "model": "Dit moet vinnig en maklik wees om op te sit, en dit moet mense droog en warm hou (ook lig om te dra en sterk in die wind).",
+        "points": [
+          "Een vereiste (vinnig / maklik om op te sit, waterdig, warm, lig / maklik om te vervoer, goedkoop, sterk / stabiel)",
+          "'n Tweede, ander vereiste"
+        ]
+      }
+    },
+    {
+      "id": "TECH-G7-T4-06-01-W1",
+      "objective": "TECH-G7-T4-06-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name two natural materials that indigenous people in rural South Africa use to build houses.",
+        "model": "Mud (clay) and thatch grass (also poles, stones and cow dung).",
+        "points": [
+          "One material (mud / clay, thatch / grass, wooden poles, reeds, stone, cow dung)",
+          "A second, different material"
+        ]
+      },
+      "af": {
+        "prompt": "Noem twee natuurlike materiale wat inheemse mense op die platteland van Suid-Afrika gebruik om huise te bou.",
+        "model": "Modder (klei) en dekgras (ook pale, klippe en beesmis).",
+        "points": [
+          "Een materiaal (modder / klei, dekgras / gras, houtpale, riete, klip, beesmis)",
+          "'n Tweede, ander materiaal"
+        ]
+      }
+    }
+  ]
+}
