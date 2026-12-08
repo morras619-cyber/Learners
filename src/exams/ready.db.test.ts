@@ -18,6 +18,7 @@ import {
   testResult,
   testView,
 } from "./practice-test";
+import { helpTonight, nationalMistakes, MIX_UP_MIN } from "./help-tonight";
 import { readyForTest, ReadyNotFoundError, upcomingReady } from "./ready";
 
 const db = testDb();
@@ -245,5 +246,101 @@ describe("the Where are we? check", () => {
     expect(r.previous).toBeNull();
     const ready = await readyForTest(db, parentId, event.id, opts);
     expect(ready.card!.dressRehearsal).toMatchObject({ got: 0 });
+  });
+});
+
+describe("Help tonight", () => {
+  it("gives two maths questions with answers the code worked out, for the topic needing work", async () => {
+    const { parentId, child } = await family("a@example.com");
+    const [a, b] = await mathsTopics();
+    const event = await addTest(parentId, child.id, [a.id, b.id]);
+    await mastery(child.id, b.id, { level: "getting_started", needsPractice: true, sessions: 2 });
+    const { help } = await readyForTest(db, parentId, event.id, opts);
+    expect(help!.topic.id).toBe(b.id);
+    expect(help!.questions).toHaveLength(2);
+    for (const q of help!.questions) {
+      expect(q.question.length).toBeGreaterThan(5);
+      expect(q.answer).not.toBe("");
+    }
+    // The same questions all evening.
+    expect((await readyForTest(db, parentId, event.id, opts)).help).toEqual(help);
+  });
+
+  /** A finished practice round with wrong answers showing one mix-up `times` times. */
+  async function mixUps(learnerId: string, topicId: string, code: string, times: number) {
+    const q = await db.question.findFirstOrThrow({
+      where: {
+        objective: { topicId },
+        source: "authored",
+        content: { path: ["mixUpText", code], not: "null" as never },
+      },
+    });
+    const session = await db.practiceSession.create({
+      data: { learnerProfileId: learnerId, topicId, completedAt: NOW, questionCount: times },
+    });
+    for (let i = 0; i < times; i++) {
+      await db.attempt.create({
+        data: {
+          practiceSessionId: session.id,
+          learnerProfileId: learnerId,
+          objectiveId: q.objectiveId,
+          questionId: q.id,
+          questionIndex: i,
+          shown: {},
+          answerGiven: "b",
+          isCorrect: false,
+          misconceptionCode: code,
+          answeredAt: NOW,
+        },
+      });
+    }
+    return q;
+  }
+
+  it("names the child's own mix-up only after it happened twice, else a national pattern", async () => {
+    const { parentId, child } = await family("a@example.com");
+    const topic = await db.topic.findFirstOrThrow({
+      where: {
+        subject: { code: "ENGHL" },
+        grade: { number: 5 },
+        kind: "topic",
+        objectives: {
+          some: {
+            questions: {
+              some: { content: { path: ["mixUpText", "TENSE_MIXED"], not: "null" as never } },
+            },
+          },
+        },
+      },
+    });
+    const learner = { ...child, homeLanguage: "en" };
+    const help = () => helpTonight(db, learner, topic, "ENGHL", opts);
+
+    await mixUps(child.id, topic.id, "TENSE_MIXED", 1);
+    let h = await help();
+    // One answer is never enough: the note falls back to the national pattern.
+    expect(h.watchOut?.kind).toBe("national");
+    expect(nationalMistakes().areas.map((x) => x.en)).toContain(h.watchOut!.text);
+    // The question answered wrongly comes first at supper.
+    expect(h.questions).toHaveLength(2);
+
+    await mixUps(child.id, topic.id, "TENSE_MIXED", MIX_UP_MIN);
+    h = await help();
+    expect(h.watchOut?.kind).toBe("own");
+    void parentId;
+  });
+
+  it("every national pattern names a mix-up code that questions in the app use", async () => {
+    const n = nationalMistakes();
+    for (const area of n.areas) {
+      const found = await db.question.count({
+        where: {
+          OR: area.codes.map((c) => ({
+            content: { path: ["mixUpText", c], not: "null" as never },
+          })),
+        },
+      });
+      expect(found, area.en).toBeGreaterThan(0);
+    }
   });
 });

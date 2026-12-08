@@ -10,6 +10,7 @@ import type { Db } from "@/db/client";
 import { addDays, dateToDay } from "@/lib/calendar";
 import { getChild, listChildren } from "@/lib/learners";
 import { planFor } from "@/lib/study";
+import { helpTonight, helpTopic } from "./help-tonight";
 import {
   planSentence,
   readiness,
@@ -178,7 +179,17 @@ export async function readyForTest(
   const child = await getChild(db, parentId, event.learnerProfileId);
   const data = await planFor(db, child, { ...opts, forParent: true });
   const [card] = await cardsFromPlan(db, child, data, [event.id]);
+  // "Help tonight" (Stage 47c): for the topic needing most work, or the next one planned.
+  const nextPlanned =
+    data.plan.find((d) => d.test.eventId === event.id && d.day >= data.today && d.kind === "study")
+      ?.topics[0]?.id ?? null;
+  const topic = card && card.day >= data.today ? helpTopic(card, nextPlanned) : null;
+  const subjectCode = data.tests.find((t) => t.eventId === event.id)?.subject.code ?? "";
+  const help = topic
+    ? await helpTonight(db, child, { id: topic.id, title: topic.title }, subjectCode, opts)
+    : null;
   return {
+    help,
     child,
     event: { id: event.id, title: event.title, day: dateToDay(event.date) },
     today: data.today,

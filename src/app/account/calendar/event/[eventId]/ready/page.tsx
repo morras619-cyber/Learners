@@ -9,6 +9,7 @@ import { readyForTest, ReadyNotFoundError } from "@/exams/ready";
 import { ChildNotFoundError } from "@/lib/learners";
 import { getConfig } from "@/lib/config";
 import { requireParent } from "@/lib/session";
+import { HelpTonight } from "../../../HelpTonight";
 import { ReadyCard } from "../../../ReadyCard";
 
 export const metadata: Metadata = { title: "Ready for the test? - Learners" };
@@ -35,6 +36,7 @@ async function Ready({ params }: { params: Promise<{ eventId: string }> }) {
             : "Tick the test's topics to see how ready your child is."}
         </p>
       )}
+      {data.help && <HelpTonight help={data.help} nickname={data.child.nickname} />}
       <section className="flex flex-col gap-1 text-sm text-zinc-700">
         <h2 className="text-base font-bold text-zinc-900">What the words mean</h2>
         <p>
