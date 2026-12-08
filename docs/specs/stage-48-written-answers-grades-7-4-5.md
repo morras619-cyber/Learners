@@ -1,6 +1,6 @@
 # Stage 48: Written answers for Grades 7, 4 and 5
 
-Status: **plan, waiting for the founder's approval.** Nothing is built yet.
+Status: **approved by the founder with all suggestions (8 December 2026); being built, Grade 7 first.**
 
 Founder decision (8 December 2026): after Stage 47, add written answers to practice tests for
 Grades 7, 4 and 5, in that order, as Stage 46 did for Grade 6. Grades 1-3 get none (they are
@@ -121,3 +121,13 @@ current code leaves them out. Any other change I will tell you about first.
    add this to the lawyer's list with question 82.
 4. **Creative Arts:** leave out, because there is no written test pattern for it (suggested)?
 5. **Cost:** none. No paid services; the questions are written here.
+
+## 8. The founder's answers (8 December 2026)
+
+"Yes" to all suggestions:
+
+1. One grade at a time, with a report and approval after each.
+2. Grade 4: a shorter typing limit and at most one "few sentences" question per test.
+3. The Life Orientation and Life Skills safety rule (section 4), and it goes on the lawyer's
+   list with question 82.
+4. Creative Arts left out.
