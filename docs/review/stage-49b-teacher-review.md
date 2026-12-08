@@ -11,6 +11,36 @@ no longer claims to tell I2 from I3; `I8_left_over` never uses numbers where "gi
 which kind of story it is; each B says how it differs from A; parent messages separate what was
 seen from what may be happening (section G); the limits of the checks are stated (section E).
 
+**Draft 3 (revision 2, 8 December 2026), after a second review.** Checked against the official
+documents in the project (see "Curriculum sources" below). Changed: the I4 check that asked for
+a conversion to an improper fraction is gone (CAPS Grade 6 p. 227 says learners are not
+expected to know rules for converting); I4 now teaches and checks adding and taking away mixed
+numbers with regrouping; I5 now includes answers that are fractions or mixed numbers (CAPS pp.
+226-227), with a new check that is **review only**; unsimplified equal answers are always
+accepted (CAPS p. 227); I6 says the shortcut, not the per cent, fails for 1/3; I7 B explains
+what 2/3 and 3/2 compare; I8 B works from the whole and its parts instead of key words. In the
+evidence rules: a wrong check counts towards case B only when it shows the suspected mix-up;
+case D says a child was unsure or guessed only when that was recorded; case B speaks of "what a
+fraction represents".
+
+## Curriculum sources
+
+The content was checked against these documents (in `docs/sources/`; content, "Curriculum
+sources"):
+
+| Document                                                | Pages      | What it settles                                                                                                                                                                                               |
+| ------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CAPS Mathematics, Intermediate Phase, Grades 4-6 (2011) | 226-227    | Grade 6: add and subtract mixed numbers (adding wholes and parts, then regrouping); fractions of whole numbers with whole, fraction or mixed-number answers; no rules for simplifying or converting expected. |
+| CAPS Mathematics, Intermediate Phase, Grades 4-6 (2011) | 266        | Grade 6 percentages: only fractions whose denominators are factors of 10 or 100; not every fraction.                                                                                                          |
+| Annual Teaching Plan, Mathematics, Grade 6 (2023/24)    | 2 (Term 2) | The Grade 6 fraction topics, including "one denominator is a multiple of another".                                                                                                                            |
+
+**Not checked:** the 2026 Grade 6 Mathematics ATP (not in the project). **For the founder:**
+CAPS (p. 226) places common fractions in Grade 6 Term 1, while the 2023/24 ATP places them in
+Term 2. Learners follows the ATP term (topic G6-T2-05).
+
+What the documents cannot settle, and only you can: whether a child who misses an idea really
+gives the wrong answer each check predicts.
+
 ## About this review
 
 Learners is a practice app for Grades 1-7. For Grade 6 fractions only, we are building:
@@ -119,16 +149,16 @@ Each idea has two explanations, 3-5 screens each, one short sentence and one pic
 screen. **Explanation B must be a genuinely different way of seeing the idea**, not the same
 lesson with new pictures. The approaches:
 
-| Idea | Explanation A                                              | Explanation B (a different way in)                                   |
-| ---- | ---------------------------------------------------------- | -------------------------------------------------------------------- |
-| I1   | A bar cut into equal parts                                 | Sharing a pizza: more friends, smaller pieces                        |
-| I2   | Fraction strips: halves cut into quarters                  | A number line: 1/2 and 2/4 are the same point                        |
-| I3   | Fraction strips: make the pieces the same size, then count | Unit fractions as jumps on a number line: count same-size jumps only |
-| I4   | Whole bars and a part bar                                  | Counting on along a number line; a whole as 4 quarters               |
-| I5   | Sharing 12 sweets into 4 groups, taking 3                  | Halving a bar of R20: 3/4 is a half and a quarter                    |
-| I6   | A hundred grid                                             | Money: 25c of R1                                                     |
-| I7   | A group of objects, the part circled                       | The same group as a bar: the part out of all the parts               |
-| I8   | Acting out the story with pictures                         | A story frame, then "which kind of story is it?"                     |
+| Idea | Explanation A                                                  | Explanation B (a different way in)                                   |
+| ---- | -------------------------------------------------------------- | -------------------------------------------------------------------- |
+| I1   | A bar cut into equal parts                                     | Sharing a pizza: more friends, smaller pieces                        |
+| I2   | Fraction strips: halves cut into quarters                      | A number line: 1/2 and 2/4 are the same point                        |
+| I3   | Fraction strips: make the pieces the same size, then count     | Unit fractions as jumps on a number line: count same-size jumps only |
+| I4   | Whole bars: add wholes, add parts, swap 4 quarters for a whole | Jumps on a number line, passing a whole number                       |
+| I5   | Sharing 12 sweets into 4 groups, taking 3                      | Halving a bar of R20: 3/4 is a half and a quarter                    |
+| I6   | A hundred grid                                                 | Money: 25c of R1                                                     |
+| I7   | A group of objects, the part circled                           | The same group as a bar: the part out of all the parts               |
+| I8   | Acting out the story with pictures                             | A story frame and a bar: the whole, the parts, the missing part      |
 
 Under each explanation B, the content now says **how B differs from A**: a different picture
 of the same thinking (representation), a different way of working it out (strategy), or both.
@@ -191,17 +221,21 @@ you, as a teacher, draw the same conclusion from this evidence?
 
 ## G. What parents are told
 
-Revised after the founder's review. Every message has three separate parts, so a parent can
-tell what Learners **saw** from what it **thinks may be happening**. Nothing claims the whole
-topic is understood or not understood, and nothing is said as certain.
+Every message has three separate parts, so a parent can tell what Learners **saw** from what
+it **thinks may be happening**: "What we saw" (facts only), "What we think may be happening"
+(always tentative), "What Learners will do next". Nothing claims the whole topic is understood
+or not understood, and nothing is said as certain. The full draft wording, in English and
+Afrikaans, is in the content, **section 7** (made from `src/learning/why-wording.ts`).
 
-| Case | What we saw (facts)                                                                                          | What we think may be happening (tentative)                                                                                                                            | What Learners will do next                                                                                  |
-| ---- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| A    | "Over [n] days, [x] of [y] questions about the idea were right. The wrong answers did not follow a pattern." | "The answers so far suggest [child] understands this idea, and the wrong answers may be slips in working out. This does not show that the whole topic is understood." | "Keep practising, and check the working out step by step."                                                  |
-| B    | "The same kind of wrong answer came up [x] times on [n] days, also in short picture questions."              | "[Child] appears to be still working out what the top and bottom numbers of a fraction mean."                                                                         | "Teach this with pictures, then check again on another day."                                                |
-| C    | "Most working-out questions were right; most questions about why it works were not ([x] of [y])."            | "[Child] appears to be able to do the steps, but may not yet see why they work."                                                                                      | "Teach the idea behind the steps, then check again on another day."                                         |
-| D    | "[Child] often said they were not sure, or guessed ([x] times on [n] days)."                                 | "We don't know yet why this is hard. We have not yet seen enough to explain the wrong answers."                                                                       | "First check the earlier skills this one needs. An earlier skill is only taught if that check shows a gap." |
-| none | (the facts, if any)                                                                                          | "Not enough evidence yet to say why."                                                                                                                                 | "Keep practising and watch for a pattern."                                                                  |
+Changed in revision 2:
+
+- **Case B** speaks of "what a fraction represents: the whole, its equal parts, and the part we
+  are talking about", because it covers I1 and I7, not only the top and bottom numbers. A wrong
+  check now counts only when its answer shows the suspected mix-up; a check wrong in another way
+  is recorded and concludes nothing.
+- **Case D** has three versions. A child is said to have been unsure or to have guessed **only**
+  when they tapped "I'm not sure yet" or chose "I guessed". Reached through several different
+  kinds of mistake alone, the message says exactly that.
 
 After teaching, "improved after teaching" is only said when the child was wrong alone on the
 idea before, and then right on 2 of the first 3 new questions alone **on another day**. Right
@@ -234,8 +268,9 @@ enough).
 1. **Words for the numbers.** The child wording says "the bottom number (the denominator)" and
    "the top number (the numerator)". Should Grade 6 learners see the terms first, as CAPS uses
    them, or the everyday words first?
-2. **I1 and improper fractions.** Both explanations now end with 5/4 = 1 1/4 (one whole and
-   one quarter more). Is that enough, or should improper fractions be an idea of their own?
+2. **I1 and fractions more than one whole.** Both explanations now end with 5/4 = 1 1/4 (one whole and
+   one quarter more). CAPS (p. 227) asks that learners know when a fraction is equal to or
+   greater than 1, but not rules for converting. Is this the right amount?
 3. **Are the 8 ideas complete?** Is anything missing, or should I7 (part of the whole) be part
    of I1?
 4. **Is each B really different?** Each B now says how it differs. I5 B is a different
@@ -257,16 +292,27 @@ enough).
 9. **Three pairs no check can tell apart yet:** I2 and I3 (above), I3 and I7 (both can lead to
    adding tops and bottoms), and I1 and I6 (both can lead to a per cent made from the digits).
    For now Learners says it could not tell and teaches the more basic idea. Is that right?
-10. **Answers not in simplest form.** Checks show the answer the way a child would get it
-    (1/5 + 2/5 = 3/5, but also 2/6 + 1/6 = 3/6). Should a check ever expect the simplest form?
+10. **Answers not in simplest form (settled by CAPS p. 227).** Learners are not expected to know
+    rules for simplifying, so an equal answer is always right (4 2/4 and 4 1/2; 5 7/5 and
+    6 2/5), and an unsimplified right answer is never shown as a wrong choice. Tested.
 11. **I8 is narrow.** Its two checks cover only "how much is left after a fraction is given
-    away" and "which sum matches a take-away story". The plan mentions 15 kinds of word problem;
-    I8 B now ends by asking which kind of story it is (put together, taken away, shared
-    equally, a fraction of an amount), but I8 does not represent all word-problem types. Which
-    kinds matter most for Grade 6, and should each have its own check?
+    away" and "which sum matches a take-away story". The plan mentions 15 kinds of word problem.
+    I8 B now teaches the child to find the whole, the parts and the missing part (with a bar
+    drawing), not to choose the sum from key words, but I8 does not represent all word-problem
+    types. Which kinds matter most for Grade 6, and should each have its own check?
 12. **Thresholds** in section F (for example "3 in 4 right", "2 days") are first guesses,
     provisional until real use and your review.
 13. **"I'm not sure yet"** answers count as not right in the other rules (for example, they can
     stop "can do the steps, not yet why" being shown). Agree?
-14. **Afrikaans terms** for the first-language reviewer: heles, agstes, breukstroke, persent
-    (or persentasie?), onegte breuk, albasters, "Slaan oor".
+14. **The new I5 check (`I5_mixed_answer`) is review only.** For example 3/4 of 18 = 13 2/4. A
+    wrong answer may come from the idea (I5), from the numbers swapped (I1), or from what to do
+    with the part left over (for example 12, the left-over dropped), which is not I5. Learners
+    does not use it as evidence until you have reviewed its predicted answers. Should it count,
+    and should handling the part left over be an idea of its own?
+15. **I4 now tests regrouping** (`I4_add_mixed`, `I4_subtract_mixed`), the CAPS way: wholes and
+    parts separately, then swap 4 quarters for a whole (or a whole for 4 quarters). Are the
+    predicted answers right ("forgets the wholes", "takes the smaller part from the bigger",
+    "adds tops and bottoms")?
+16. **Afrikaans terms** for the first-language reviewer: heles, agstes, breukstroke, persent
+    (or persentasie?), albasters, "Slaan oor", kwartsprong, kortpad, "ruil 4 kwarte vir 1 heel".
+    **The Afrikaans throughout is a developer draft and is not approved.**

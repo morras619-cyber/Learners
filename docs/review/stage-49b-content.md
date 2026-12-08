@@ -2,7 +2,17 @@
 
 > Made by `npm run review:ideas` from `data/diagnostics/grade6_fractions_ideas.json` and `src/learning/idea-checks.ts`. Do not edit by hand: change the content file or the code, then run it again.
 
-Content status: **draft** (version 2026-12 draft 2). Nothing here reaches a child until a qualified Grade 6 Mathematics teacher has approved it, and the Afrikaans has had a first-language review.
+Content status: **draft** (version 2026-12 draft 3). Nothing here reaches a child until a qualified Grade 6 Mathematics teacher has approved it, and the Afrikaans has had a first-language review.
+
+## Curriculum sources
+
+The content was checked against these documents (in `docs/sources/`). Where they settle a question, the content follows them; whether the checks are good evidence is still for the teacher.
+
+| Document                                         | Version | Pages                        | What it says                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Used for                       |
+| ------------------------------------------------ | ------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| CAPS Mathematics, Intermediate Phase, Grades 4-6 | 2011    | 226-227                      | Grade 6 common fractions: add and subtract fractions in which one denominator is a multiple of another; add and subtract mixed numbers (example 2 3/5 + 3 4/5 = 5 7/5 = 6 2/5); 'It is not expected that learners know rules for simplifying fractions or for converting between mixed numbers and fraction forms. Learners should know when a fraction is equal to or greater than 1.'; fractions of whole numbers: 'the answer can be a whole number, a fraction or a mixed number e.g. What is 1/4 of 18?' | I1, I3, I4, I5                 |
+| CAPS Mathematics, Intermediate Phase, Grades 4-6 | 2011    | 266                          | Grade 6 percentages: convert tenths and hundredths, and fractions whose denominators are factors of 10 or 100 (2, 4, 5, 20, 25, 50), to hundredths; 'Learners are not expected to be able to convert any common fraction into its percentage form.'                                                                                                                                                                                                                                                           | I6                             |
+| Annual Teaching Plan, Mathematics, Grade 6       | 2023/24 | 2 (Term 2, common fractions) | Compare and order common fractions; addition and subtraction of common fractions in which one denominator is a multiple of another; addition and subtraction of mixed numbers; fractions of whole numbers; solve problems including grouping and sharing; percentages of whole numbers; equivalent forms. The 2026 Grade 6 ATP has NOT been checked: it is not in the project.                                                                                                                                | I1, I2, I3, I4, I5, I6, I7, I8 |
 
 ## 1. The eight ideas in child language
 
@@ -11,8 +21,8 @@ Content status: **draft** (version 2026-12 draft 2). Nothing here reaches a chil
 | **I1** What the top and bottom numbers mean                 | The bottom number (the denominator) tells how many equal parts the whole is cut into. The top number (the numerator) tells how many of those parts we have. The top number can be bigger than the bottom number: 5/4 is 5 quarters, which is one whole and one quarter more. | Die onderste getal (die noemer) sê in hoeveel gelyke dele die geheel verdeel is. Die boonste getal (die teller) sê hoeveel van daardie dele ons het. Die boonste getal kan groter as die onderste getal wees: 5/4 is 5 kwarte, dit is een geheel en nog een kwart. |
 | **I2** Same amount, different pieces (equivalent fractions) | You can cut the same amount into more, smaller pieces. The amount stays the same, so the fractions are equivalent.                                                                                                                                                           | Jy kan dieselfde hoeveelheid in meer, kleiner stukke sny. Die hoeveelheid bly dieselfde, dus is die breuke gelykwaardig.                                                                                                                                           |
 | **I3** Only same-size pieces can be added or taken away     | We can only add or take away pieces of the same size. If the pieces are different sizes, first cut them into pieces of the same size.                                                                                                                                        | Ons kan net stukke van dieselfde grootte bymekaartel of aftrek. As die stukke verskillende groottes het, sny hulle eers in stukke van dieselfde grootte.                                                                                                           |
-| **I4** A mixed number is wholes and parts                   | A mixed number is whole ones and a part. 2 1/4 means 2 wholes and 1 quarter more.                                                                                                                                                                                            | 'n Gemengde getal is heles en 'n deel. 2 1/4 beteken 2 heles en nog 1 kwart.                                                                                                                                                                                       |
-| **I5** A fraction of an amount                              | 3/4 of 12 means: share 12 equally into 4 groups, then take 3 of the groups.                                                                                                                                                                                                  | 3/4 van 12 beteken: deel 12 gelyk in 4 groepe, en neem dan 3 van die groepe.                                                                                                                                                                                       |
+| **I4** A mixed number is wholes and parts                   | A mixed number is whole ones and a part: 2 1/4 means 2 wholes and 1 quarter more. To add or take away, work with the wholes and the parts. 4 quarters can be swapped for 1 whole, and 1 whole for 4 quarters.                                                                | 'n Gemengde getal is hele ene en 'n deel: 2 1/4 beteken 2 hele en nog 1 kwart. Om bymekaar te tel of af te trek, werk met die hele en die dele. 4 kwarte kan vir 1 heel geruil word, en 1 heel vir 4 kwarte.                                                       |
+| **I5** A fraction of an amount                              | 3/4 of 12 means: share 12 equally into 4 groups, then take 3 of the groups. The answer can be a whole number (3/4 of 12 = 9), a mixed number (1/4 of 18 = 4 1/2) or a fraction (1/4 of 2 = 2/4).                                                                             | 3/4 van 12 beteken: deel 12 gelyk in 4 groepe, en neem dan 3 van die groepe. Die antwoord kan 'n heelgetal wees (3/4 van 12 = 9), 'n gemengde getal (1/4 van 18 = 4 1/2) of 'n breuk (1/4 van 2 = 2/4).                                                            |
 | **I6** Per cent means out of 100                            | Per cent means 'out of 100'. 25% means 25 out of every 100.                                                                                                                                                                                                                  | Persent beteken 'uit 100'. 25% beteken 25 uit elke 100.                                                                                                                                                                                                            |
 | **I7** A part of the whole, not part to part                | A fraction compares a part with the whole. For the bottom number, count all the parts, not just the other part.                                                                                                                                                              | 'n Breuk vergelyk 'n deel met die geheel. Vir die onderste getal, tel al die dele, nie net die ander deel nie.                                                                                                                                                     |
 | **I8** What the story asks (word problems)                  | First work out what happens in the story, and what the question asks. Then choose the sum.                                                                                                                                                                                   | Werk eers uit wat in die storie gebeur, en wat die vraag vra. Kies dan die som.                                                                                                                                                                                    |
@@ -265,13 +275,13 @@ Please judge: Is it mathematically correct? Could a Grade 6 learner follow it al
 
 ### I4. A mixed number is wholes and parts ('n Gemengde getal is heles en dele)
 
-The idea, for the child: A mixed number is whole ones and a part. 2 1/4 means 2 wholes and 1 quarter more.
+The idea, for the child: A mixed number is whole ones and a part: 2 1/4 means 2 wholes and 1 quarter more. To add or take away, work with the wholes and the parts. 4 quarters can be swapped for 1 whole, and 1 whole for 4 quarters.
 
-_'n Gemengde getal is heles en 'n deel. 2 1/4 beteken 2 heles en nog 1 kwart._
+_'n Gemengde getal is hele ene en 'n deel: 2 1/4 beteken 2 hele en nog 1 kwart. Om bymekaar te tel of af te trek, werk met die hele en die dele. 4 kwarte kan vir 1 heel geruil word, en 1 heel vir 4 kwarte._
 
-#### Explanation A: Whole bars and a part bar, counted in quarters
+#### Explanation A: Whole bars and part bars: add the wholes, add the parts, then swap 4 quarters for 1 whole
 
-_Hele stawe en 'n deelstaaf, in kwarte getel_
+_Hele stawe en deelstawe: tel die hele bymekaar, tel die dele bymekaar, en ruil dan 4 kwarte vir 1 heel_
 
 **Screen 1.** Here are 2 whole bars and 1/4 of another bar. Together: 2 1/4.
 
@@ -279,55 +289,61 @@ _Hier is 2 hele stawe en 1/4 van nog 'n staaf. Saam: 2 1/4._
 
 ![I4 A screen 1](stage-49b-pictures/I4-A1.svg)
 
-**Screen 2.** Each whole bar is 4 quarters.
+**Screen 2.** Each whole bar is 4 quarters. So 4 quarters make 1 whole.
 
-_Elke hele staaf is 4 kwarte._
+_Elke hele staaf is 4 kwarte. Dus maak 4 kwarte 1 heel._
 
 ![I4 A screen 2](stage-49b-pictures/I4-A2.svg)
 
-**Screen 3.** Count all the quarters: 4 + 4 + 1 = 9 quarters. So 2 1/4 = 9/4.
+**Screen 3.** 1 3/4 + 1 2/4: add the wholes: 1 + 1 = 2. Add the parts: 3 quarters + 2 quarters = 5 quarters.
 
-_Tel al die kwarte: 4 + 4 + 1 = 9 kwarte. Dus 2 1/4 = 9/4._
+_1 3/4 + 1 2/4: tel die hele bymekaar: 1 + 1 = 2. Tel die dele bymekaar: 3 kwarte + 2 kwarte = 5 kwarte._
 
 ![I4 A screen 3](stage-49b-pictures/I4-A3.svg)
 
-**Screen 4.** Never leave out the wholes: 2 1/4 is much more than 1/4.
+**Screen 4.** 5 quarters is more than a whole. Swap 4 quarters for 1 whole: 1 quarter is left. 2 wholes + 1 whole + 1 quarter = 3 1/4.
 
-_Moet nooit die heles uitlaat nie: 2 1/4 is baie meer as 1/4._
+_5 kwarte is meer as 'n heel. Ruil 4 kwarte vir 1 heel: 1 kwart bly oor. 2 hele + 1 heel + 1 kwart = 3 1/4._
 
 ![I4 A screen 4](stage-49b-pictures/I4-A4.svg)
+
+**Screen 5.** So 1 3/4 + 1 2/4 = 3 1/4. Never leave out the wholes: the answer is much more than the 5 quarters alone.
+
+_Dus 1 3/4 + 1 2/4 = 3 1/4. Moet nooit die hele uitlaat nie: die antwoord is baie meer as die 5 kwarte alleen._
+
+![I4 A screen 5](stage-49b-pictures/I4-A5.svg)
 
 Please judge: Is it mathematically correct? Could a Grade 6 learner follow it alone? Does each picture show the idea (not just decorate)? Is the Afrikaans right?
 
 **Teacher's mark:** ☐ Agree ☐ Change ☐ Unsure. Notes: ______________________________
 
-#### Explanation B: Counting on and back along a number line in quarters
+#### Explanation B: Jumping along a number line: whole jumps and quarter jumps, passing a whole number on the way
 
-_Vorentoe en terug tel op 'n getallelyn in kwarte_
+_Spring op 'n getallelyn: heel spronge en kwartspronge, verby 'n heelgetal op pad_
 
-**How B differs from A:** a different picture and a different way of thinking. Different picture (a number line, not whole bars) and a different action: counting on and back in quarters along a line, rather than counting the quarters inside whole bars.
+**How B differs from A:** a different picture and a different way of thinking. Different picture (a number line, not bars) and a different action: jumping a whole, then quarter-jumps that pass a whole number, instead of swapping 4 quarters for a whole bar. Neither explanation uses a rule for changing a mixed number into an improper fraction (CAPS Grade 6 p. 227).
 
-**Screen 1.** Count along the number line in quarters, starting at 0.
+**Screen 1.** On a number line, 2 1/4 is 2 wholes, then one quarter-jump more.
 
-_Tel op die getallelyn in kwarte, begin by 0._
+_Op 'n getallelyn is 2 1/4 twee hele, en dan nog een kwartsprong._
 
 ![I4 B screen 1](stage-49b-pictures/I4-B1.svg)
 
-**Screen 2.** After 4 quarters you reach 1 whole. After 8 quarters you reach 2 wholes.
+**Screen 2.** 1 3/4 + 1 2/4: start at 1 3/4. Jump 1 whole: you land on 2 3/4.
 
-_Ná 4 kwarte is jy by 1 heel. Ná 8 kwarte is jy by 2 heles._
+_1 3/4 + 1 2/4: begin by 1 3/4. Spring 1 heel: jy land op 2 3/4._
 
 ![I4 B screen 2](stage-49b-pictures/I4-B2.svg)
 
-**Screen 3.** One more quarter: 9 quarters. That is 2 1/4.
+**Screen 3.** Now 2 quarter-jumps. The first one takes you to 3, a whole number. The second one: 3 1/4. So 1 3/4 + 1 2/4 = 3 1/4.
 
-_Nog een kwart: 9 kwarte. Dit is 2 1/4._
+_Nou 2 kwartspronge. Die eerste een bring jou by 3, 'n heelgetal. Die tweede een: 3 1/4. Dus 1 3/4 + 1 2/4 = 3 1/4._
 
 ![I4 B screen 3](stage-49b-pictures/I4-B3.svg)
 
-**Screen 4.** Taking away: 2 1/4 − 3/4. Count back 3 quarters from 2 1/4. You pass 2 and land on 1 2/4, which is 1 1/2.
+**Screen 4.** Taking away: 2 1/4 − 3/4. Jump back 3 quarters from 2 1/4. You pass 2: one whole is broken into quarters on the way. You land on 1 2/4.
 
-_Aftrek: 2 1/4 − 3/4. Tel 3 kwarte terug van 2 1/4 af. Jy gaan verby 2 en land op 1 2/4, dit is 1 1/2._
+_Aftrek: 2 1/4 − 3/4. Spring 3 kwarte terug van 2 1/4. Jy gaan verby 2: een heel word op pad in kwarte opgebreek. Jy land op 1 2/4._
 
 ![I4 B screen 4](stage-49b-pictures/I4-B4.svg)
 
@@ -337,9 +353,9 @@ Please judge: Is it mathematically correct? Could a Grade 6 learner follow it al
 
 ### I5. A fraction of an amount ('n Breuk van 'n hoeveelheid)
 
-The idea, for the child: 3/4 of 12 means: share 12 equally into 4 groups, then take 3 of the groups.
+The idea, for the child: 3/4 of 12 means: share 12 equally into 4 groups, then take 3 of the groups. The answer can be a whole number (3/4 of 12 = 9), a mixed number (1/4 of 18 = 4 1/2) or a fraction (1/4 of 2 = 2/4).
 
-_3/4 van 12 beteken: deel 12 gelyk in 4 groepe, en neem dan 3 van die groepe._
+_3/4 van 12 beteken: deel 12 gelyk in 4 groepe, en neem dan 3 van die groepe. Die antwoord kan 'n heelgetal wees (3/4 van 12 = 9), 'n gemengde getal (1/4 van 18 = 4 1/2) of 'n breuk (1/4 van 2 = 2/4)._
 
 #### Explanation A: Sharing objects into equal groups and taking some groups
 
@@ -368,6 +384,14 @@ _Die boonste getal is 3: neem 3 groepe. 3 + 3 + 3 = 9._
 _Dus is 3/4 van 12 = 9. Kontroleer: 9 is minder as 12, want 3/4 is minder as een geheel._
 
 ![I5 A screen 4](stage-49b-pictures/I5-A4.svg)
+
+**Screen 5.** 1/4 of 18: share 18 sweets into 4 equal groups. Each group gets 4, and 2 are left over. Cut the 2 into halves: 4 halves, one more for each group. Each group gets 4 1/2, so 1/4 of 18 = 4 1/2.
+
+_1/4 van 18: deel 18 lekkers in 4 gelyke groepe. Elke groep kry 4, en 2 bly oor. Sny die 2 in helftes: 4 helftes, een ekstra vir elke groep. Elke groep kry 4 1/2, dus 1/4 van 18 = 4 1/2._
+
+![I5 A screen 5](stage-49b-pictures/I5-A5.svg)
+
+Afrikaans: ![I5 A screen 5 (Afrikaans)](stage-49b-pictures/I5-A5-af.svg)
 
 Please judge: Is it mathematically correct? Could a Grade 6 learner follow it alone? Does each picture show the idea (not just decorate)? Is the Afrikaans right?
 
@@ -402,6 +426,12 @@ _Die helfte van R20 is R10. 'n Kwart is die helfte van 'n helfte: die helfte van
 _3/4 van R20 = R10 + R5 = R15. Die antwoord is 'n deel van R20, dus moet dit minder as R20 wees._
 
 ![I5 B screen 4](stage-49b-pictures/I5-B4.svg)
+
+**Screen 5.** The answer is not always a whole number. 1/4 of 18: half of 18 is 9, and half of 9 is 4 1/2. So 1/4 of 18 = 4 1/2.
+
+_Die antwoord is nie altyd 'n heelgetal nie. 1/4 van 18: die helfte van 18 is 9, en die helfte van 9 is 4 1/2. Dus 1/4 van 18 = 4 1/2._
+
+![I5 B screen 5](stage-49b-pictures/I5-B5.svg)
 
 Please judge: Is it mathematically correct? Could a Grade 6 learner follow it alone? Does each picture show the idea (not just decorate)? Is the Afrikaans right? **Is B a genuinely different way in, not A again?**
 
@@ -441,9 +471,9 @@ _3/5 as 'n persent: 5 × 20 = 100, dus 3/5 = 60/100 = 60%. Nie 35% nie!_
 
 ![I6 A screen 4](stage-49b-pictures/I6-A4.svg)
 
-**Screen 5.** This way only works when the bottom number can be multiplied to make 100, like 2, 4, 5, 10, 20, 25 or 50. It does not work for 1/3: no whole number times 3 makes 100.
+**Screen 5.** This shortcut only works when the bottom number can be multiplied to make 100, like 2, 4, 5, 10, 20, 25 or 50. It does not work for 1/3, because no whole number times 3 makes 100. 1/3 can still be written as a per cent, just not with this shortcut.
 
-_Hierdie manier werk net as die onderste getal vermenigvuldig kan word om 100 te maak, soos 2, 4, 5, 10, 20, 25 of 50. Dit werk nie vir 1/3 nie: geen heelgetal maal 3 maak 100 nie._
+_Hierdie kortpad werk net as die onderste getal vermenigvuldig kan word om 100 te maak, soos 2, 4, 5, 10, 20, 25 of 50. Dit werk nie vir 1/3 nie, want geen heelgetal maal 3 maak 100 nie. 1/3 kan steeds as 'n persent geskryf word, net nie met hierdie kortpad nie._
 
 ![I6 A screen 5](stage-49b-pictures/I6-A5.svg)
 
@@ -549,11 +579,19 @@ _2 dele is rooi: 2/5 van die staaf. 3 dele is blou: 3/5 van die staaf._
 
 ![I7 B screen 3](stage-49b-pictures/I7-B3.svg)
 
-**Screen 4.** Check: 2/5 + 3/5 = 5/5, one whole bar. A part and the other part make the whole. 2/3 and 3/2 would not.
+**Screen 4.** Check: 2/5 + 3/5 = 5/5, one whole bar. The red part and the blue part together make the whole.
 
-_Kontroleer: 2/5 + 3/5 = 5/5, een hele staaf. 'n Deel en die ander deel maak die geheel. 2/3 en 3/2 sou nie._
+_Kontroleer: 2/5 + 3/5 = 5/5, een hele staaf. Die rooi deel en die blou deel maak saam die geheel._
 
 ![I7 B screen 4](stage-49b-pictures/I7-B4.svg)
+
+**Screen 5.** The question asks what part of ALL the marbles is red, so we compare the 2 red marbles with all 5: 2/5. 2/3 compares the red marbles with the blue ones only, and 3/2 compares blue with red. Neither compares a part with the whole.
+
+_Die vraag vra watter deel van AL die albasters rooi is, dus vergelyk ons die 2 rooi albasters met al 5: 2/5. 2/3 vergelyk die rooi albasters net met die blou, en 3/2 vergelyk blou met rooi. Nie een van die twee vergelyk 'n deel met die geheel nie._
+
+![I7 B screen 5](stage-49b-pictures/I7-B5.svg)
+
+Afrikaans: ![I7 B screen 5 (Afrikaans)](stage-49b-pictures/I7-B5-af.svg)
 
 Please judge: Is it mathematically correct? Could a Grade 6 learner follow it alone? Does each picture show the idea (not just decorate)? Is the Afrikaans right? **Is B a genuinely different way in, not A again?**
 
@@ -605,11 +643,11 @@ Please judge: Is it mathematically correct? Could a Grade 6 learner follow it al
 
 **Teacher's mark:** ☐ Agree ☐ Change ☐ Unsure. Notes: ______________________________
 
-#### Explanation B: A story frame: start, what happens, what is asked, then the sum
+#### Explanation B: A story frame and a bar drawing: what is the whole, what are the parts, and which part is asked for
 
-_'n Storieraam: begin, wat gebeur, wat gevra word, dan die som_
+_'n Storieraam en 'n staaftekening: wat is die geheel, wat is die dele, en na watter deel word gevra_
 
-**How B differs from A:** a different way of working it out. A different strategy: a written frame (start, what happens, question, sum) that can be used for any story, ending with which kind of story it is, rather than acting one story out with a picture. Limit: I8 covers only a few kinds of word problem (see teacher decisions).
+**How B differs from A:** a different way of working it out. A different strategy: a written frame plus a bar drawing that shows how the quantities in the story are related (a whole and its parts, and which part is missing), instead of acting one story out with a picture. It deliberately does not teach choosing the sum from words like 'away' (founder review). Limit: I8 covers only a few kinds of word problem (see teacher decisions).
 
 **Screen 1.** Use a story frame. Start: what do we have at the beginning?
 
@@ -619,33 +657,33 @@ _Gebruik 'n storieraam. Begin: wat het ons aan die begin?_
 
 Afrikaans: ![I8 B screen 1 (Afrikaans)](stage-49b-pictures/I8-B1-af.svg)
 
-**Screen 2.** What happens: Sipho cuts off 1/4 m. Something is taken away, so we will take away.
+**Screen 2.** What happens: Sipho cuts off 1/4 m. Now the rope is in two pieces: the piece cut off, and the piece that is left.
 
-_Wat gebeur: Sipho sny 1/4 m af. Iets word weggeneem, dus gaan ons aftrek._
+_Wat gebeur: Sipho sny 1/4 m af. Nou is die tou in twee stukke: die stuk wat afgesny is, en die stuk wat oorbly._
 
 ![I8 B screen 2](stage-49b-pictures/I8-B2.svg)
 
 Afrikaans: ![I8 B screen 2 (Afrikaans)](stage-49b-pictures/I8-B2-af.svg)
 
-**Screen 3.** What is asked: how long is the rope now? We want what is left.
+**Screen 3.** What is asked: how long is the rope now? That is the piece that is left. We know the whole rope and one piece. We want the other piece.
 
-_Wat word gevra: hoe lank is die tou nou? Ons wil weet wat oorbly._
+_Wat word gevra: hoe lank is die tou nou? Dit is die stuk wat oorbly. Ons ken die hele tou en een stuk. Ons soek die ander stuk._
 
 ![I8 B screen 3](stage-49b-pictures/I8-B3.svg)
 
 Afrikaans: ![I8 B screen 3 (Afrikaans)](stage-49b-pictures/I8-B3-af.svg)
 
-**Screen 4.** The sum: 3/4 − 1/4 = 2/4 = 1/2. The rope is now 1/2 m long.
+**Screen 4.** Draw it. The whole bar is the rope, 3/4 m. One part is the 1/4 m cut off. The other part, the piece left, is what we want.
 
-_Die som: 3/4 − 1/4 = 2/4 = 1/2. Die tou is nou 1/2 m lank._
+_Teken dit. Die hele staaf is die tou, 3/4 m. Een deel is die 1/4 m wat afgesny is. Die ander deel, die stuk wat oorbly, is wat ons soek._
 
 ![I8 B screen 4](stage-49b-pictures/I8-B4.svg)
 
 Afrikaans: ![I8 B screen 4 (Afrikaans)](stage-49b-pictures/I8-B4-af.svg)
 
-**Screen 5.** With every story, ask: are things put together (+), taken away (−), shared equally (÷), or is a fraction of an amount taken? In this story, rope was taken away.
+**Screen 5.** The whole and one part are known, so the missing part is the whole minus that part: 3/4 − 1/4 = 2/4. The rope is now 2/4 m long. With any story, ask: what is the whole, what are the parts, and which one is missing?
 
-_Vra by elke storie: word dinge bymekaargesit (+), weggeneem (−), gelyk gedeel (÷), of word 'n breuk van 'n hoeveelheid geneem? In hierdie storie is tou weggeneem._
+_Die geheel en een deel is bekend, dus is die ontbrekende deel die geheel min daardie deel: 3/4 − 1/4 = 2/4. Die tou is nou 2/4 m lank. Vra by elke storie: wat is die geheel, wat is die dele, en watter een ontbreek?_
 
 ![I8 B screen 5](stage-49b-pictures/I8-B5.svg)
 
@@ -991,36 +1029,74 @@ Please judge: Does it test the idea it claims to? Could a child who understands 
 
 **Teacher's mark:** ☐ Agree ☐ Change ☐ Unsure. Notes: ______________________________
 
-#### `I4_to_improper` (numbers)
+#### `I4_add_mixed` (numbers)
 
-What it tests: Changing a mixed number into an improper fraction.
+What it tests: Adding mixed numbers when the parts make more than a whole: add the wholes, add the parts, then regroup (CAPS Grade 6 p. 227). No conversion to improper fractions.
 
 Example 1.
 
-|                                                               | English                              | Afrikaans                       |
-| ------------------------------------------------------------- | ------------------------------------ | ------------------------------- |
-| Question                                                      | Write 4 2/4 as an improper fraction. | Skryf 4 2/4 as 'n onegte breuk. |
-| Choices                                                       | 6/4 · 2/4 · 8/4 · 18/4               | 6/4 · 2/4 · 8/4 · 18/4          |
-| Right answer                                                  | 18/4                                 | 18/4                            |
-| Missing I4 (Mixes up how to change a mixed number into parts) | 6/4                                  | 6/4                             |
+|                                                          | English                     | Afrikaans                   |
+| -------------------------------------------------------- | --------------------------- | --------------------------- |
+| Question                                                 | 1 3/4 + 4 3/4 = ?           | 1 3/4 + 4 3/4 = ?           |
+| Choices                                                  | 5 2/4 · 6 2/4 · 6/4 · 5 6/8 | 5 2/4 · 6 2/4 · 6/4 · 5 6/8 |
+| Right answer                                             | 6 2/4                       | 6 2/4                       |
+| Missing I4 (Loses the whole numbers in mixed numbers)    | 6/4                         | 6/4                         |
+| Missing I1 (Adds the top numbers and the bottom numbers) | 5 6/8                       | 5 6/8                       |
 
 Example 2.
 
-|                                                               | English                              | Afrikaans                       |
-| ------------------------------------------------------------- | ------------------------------------ | ------------------------------- |
-| Question                                                      | Write 2 1/2 as an improper fraction. | Skryf 2 1/2 as 'n onegte breuk. |
-| Choices                                                       | 3/2 · 2/2 · 1/2 · 5/2                | 3/2 · 2/2 · 1/2 · 5/2           |
-| Right answer                                                  | 5/2                                  | 5/2                             |
-| Missing I4 (Mixes up how to change a mixed number into parts) | 3/2                                  | 3/2                             |
+|                                                          | English                        | Afrikaans                      |
+| -------------------------------------------------------- | ------------------------------ | ------------------------------ |
+| Question                                                 | 3 7/8 + 4 6/8 = ?              | 3 7/8 + 4 6/8 = ?              |
+| Choices                                                  | 13/8 · 8 5/8 · 7 13/16 · 7 5/8 | 13/8 · 8 5/8 · 7 13/16 · 7 5/8 |
+| Right answer                                             | 8 5/8                          | 8 5/8                          |
+| Missing I4 (Loses the whole numbers in mixed numbers)    | 13/8                           | 13/8                           |
+| Missing I1 (Adds the top numbers and the bottom numbers) | 7 13/16                        | 7 13/16                        |
 
 Example 3.
 
-|                                                               | English                              | Afrikaans                       |
-| ------------------------------------------------------------- | ------------------------------------ | ------------------------------- |
-| Question                                                      | Write 2 2/4 as an improper fraction. | Skryf 2 2/4 as 'n onegte breuk. |
-| Choices                                                       | 10/4 · 2/4 · 4/4                     | 10/4 · 2/4 · 4/4                |
-| Right answer                                                  | 10/4                                 | 10/4                            |
-| Missing I4 (Mixes up how to change a mixed number into parts) | 4/4                                  | 4/4                             |
+|                                                          | English                        | Afrikaans                      |
+| -------------------------------------------------------- | ------------------------------ | ------------------------------ |
+| Question                                                 | 2 5/8 + 3 5/8 = ?              | 2 5/8 + 3 5/8 = ?              |
+| Choices                                                  | 6 2/8 · 10/8 · 5 10/16 · 5 2/8 | 6 2/8 · 10/8 · 5 10/16 · 5 2/8 |
+| Right answer                                             | 6 2/8                          | 6 2/8                          |
+| Missing I4 (Loses the whole numbers in mixed numbers)    | 10/8                           | 10/8                           |
+| Missing I1 (Adds the top numbers and the bottom numbers) | 5 10/16                        | 5 10/16                        |
+
+Please judge: Does it test the idea it claims to? Could a child who understands get it wrong for another reason, or guess it right too easily?
+
+**Teacher's mark:** ☐ Agree ☐ Change ☐ Unsure. Notes: ______________________________
+
+#### `I4_subtract_mixed` (numbers)
+
+What it tests: Taking away mixed numbers when a whole must be broken into parts first (regrouping). No conversion to improper fractions.
+
+Example 1.
+
+|                                                                                    | English                       | Afrikaans                     |
+| ---------------------------------------------------------------------------------- | ----------------------------- | ----------------------------- |
+| Question                                                                           | 3 1/4 − 1 2/4 = ?             | 3 1/4 − 1 2/4 = ?             |
+| Choices                                                                            | 1 3/4 · 1 1/4 · 2 1/4 · 2 3/4 | 1 3/4 · 1 1/4 · 2 1/4 · 2 3/4 |
+| Right answer                                                                       | 1 3/4                         | 1 3/4                         |
+| Missing I4 (Takes the smaller fraction from the bigger one, whichever comes first) | 2 1/4                         | 2 1/4                         |
+
+Example 2.
+
+|                                                                                    | English                       | Afrikaans                     |
+| ---------------------------------------------------------------------------------- | ----------------------------- | ----------------------------- |
+| Question                                                                           | 4 1/5 − 2 4/5 = ?             | 4 1/5 − 2 4/5 = ?             |
+| Choices                                                                            | 1 2/5 · 1 3/5 · 2 2/5 · 2 3/5 | 1 2/5 · 1 3/5 · 2 2/5 · 2 3/5 |
+| Right answer                                                                       | 1 2/5                         | 1 2/5                         |
+| Missing I4 (Takes the smaller fraction from the bigger one, whichever comes first) | 2 3/5                         | 2 3/5                         |
+
+Example 3.
+
+|                                                                                    | English                       | Afrikaans                     |
+| ---------------------------------------------------------------------------------- | ----------------------------- | ----------------------------- |
+| Question                                                                           | 5 1/7 − 2 3/7 = ?             | 5 1/7 − 2 3/7 = ?             |
+| Choices                                                                            | 3 2/7 · 3 5/7 · 2 5/7 · 2 2/7 | 3 2/7 · 3 5/7 · 2 5/7 · 2 2/7 |
+| Right answer                                                                       | 2 5/7                         | 2 5/7                         |
+| Missing I4 (Takes the smaller fraction from the bigger one, whichever comes first) | 3 2/7                         | 3 2/7                         |
 
 Please judge: Does it test the idea it claims to? Could a child who understands get it wrong for another reason, or guess it right too easily?
 
@@ -1111,6 +1187,46 @@ Example 3.
 | Right answer                                                         | R24                    | R24                    |
 | Missing I5 (Divides by the bottom number but forgets the top number) | R12                    | R12                    |
 | Missing I1 (Uses the top and bottom numbers the wrong way round)     | R54                    | R54                    |
+
+Please judge: Does it test the idea it claims to? Could a child who understands get it wrong for another reason, or guess it right too easily?
+
+**Teacher's mark:** ☐ Agree ☐ Change ☐ Unsure. Notes: ______________________________
+
+#### `I5_mixed_answer` (numbers)
+
+What it tests: A fraction of a whole number where the answer is a fraction or mixed number (CAPS Grade 6 pp. 226-227). REVIEW ONLY: not used as evidence until a teacher has reviewed its predicted answers.
+
+**Review only.** Shown to the teacher, but not used as evidence or to choose between ideas until its predicted answers have been reviewed.
+
+Example 1.
+
+|                                                                      | English                            | Afrikaans                          |
+| -------------------------------------------------------------------- | ---------------------------------- | ---------------------------------- |
+| Question                                                             | What is 6/8 of 29?                 | Wat is 6/8 van 29?                 |
+| Choices                                                              | 174 · 21 6/8 · 18 · 38 4/6 · 3 5/8 | 174 · 21 6/8 · 18 · 38 4/6 · 3 5/8 |
+| Right answer                                                         | 21 6/8                             | 21 6/8                             |
+| Missing I5 (Divides by the bottom number but forgets the top number) | 3 5/8                              | 3 5/8                              |
+| Missing I1 (Uses the top and bottom numbers the wrong way round)     | 38 4/6                             | 38 4/6                             |
+
+Example 2.
+
+|                                                                      | English                | Afrikaans              |
+| -------------------------------------------------------------------- | ---------------------- | ---------------------- |
+| Question                                                             | What is 2/4 of 17?     | Wat is 2/4 van 17?     |
+| Choices                                                              | 4 1/4 · 8 · 8 2/4 · 34 | 4 1/4 · 8 · 8 2/4 · 34 |
+| Right answer                                                         | 8 2/4                  | 8 2/4                  |
+| Missing I5 (Divides by the bottom number but forgets the top number) | 4 1/4                  | 4 1/4                  |
+| Missing I1 (Uses the top and bottom numbers the wrong way round)     | 34                     | 34                     |
+
+Example 3.
+
+|                                                                      | English                            | Afrikaans                          |
+| -------------------------------------------------------------------- | ---------------------------------- | ---------------------------------- |
+| Question                                                             | What is 6/8 of 25?                 | Wat is 6/8 van 25?                 |
+| Choices                                                              | 18 · 33 2/6 · 3 1/8 · 150 · 18 6/8 | 18 · 33 2/6 · 3 1/8 · 150 · 18 6/8 |
+| Right answer                                                         | 18 6/8                             | 18 6/8                             |
+| Missing I5 (Divides by the bottom number but forgets the top number) | 3 1/8                              | 3 1/8                              |
+| Missing I1 (Uses the top and bottom numbers the wrong way round)     | 33 2/6                             | 33 2/6                             |
 
 Please judge: Does it test the idea it claims to? Could a child who understands get it wrong for another reason, or guess it right too easily?
 
@@ -1359,25 +1475,27 @@ Each kind of check was made with 200 different sets of numbers. For each set, th
 
 **What this sweep does and does not show.** It tests our own model of children's mistakes, not real children. Each predicted wrong answer is an assumption written by the developer: no teacher has yet confirmed that children who miss an idea really give that answer. So "200 of 200" means the numbers never make two predictions collide, not that the check is educationally valid. Numbers that would make a predicted wrong answer equal the right answer, or make two predictions give the same answer, are thrown away and never shown. Where no check is listed for a pair, Learners does not claim to tell those ideas apart: it records the result as unclear and teaches the more basic idea. All thresholds (how many answers, how many days) are provisional until real use and a teacher's review.
 
-| Check                    | Own idea can show (sets) | Ideas told apart (sets) |
-| ------------------------ | ------------------------ | ----------------------- |
-| `I1_name_shaded`         | 200 of 200               | I1 and I7: 200          |
-| `I1_unit_compare`        | 200 of 200               | -                       |
-| `I1_same_bottom_add`     | 200 of 200               | I1 and I3: 200          |
-| `I2_strip_equiv`         | 200 of 200               | -                       |
-| `I2_numberline_same`     | 200 of 200               | -                       |
-| `I3_add_different`       | 200 of 200               | I1 and I3: 200          |
-| `I3_which_change`        | 200 of 200               | I1 and I3: 200          |
-| `I4_mixed_picture`       | 200 of 200               | -                       |
-| `I4_to_improper`         | 200 of 200               | -                       |
-| `I5_share_groups`        | 200 of 200               | I1 and I5: 200          |
-| `I5_bar_amount`          | 200 of 200               | I1 and I5: 200          |
-| `I6_fraction_to_percent` | 200 of 200               | -                       |
-| `I6_percent_of`          | 200 of 200               | -                       |
-| `I7_marbles`             | 200 of 200               | I1 and I7: 200          |
-| `I7_slices_story`        | 200 of 200               | I1 and I7: 200          |
-| `I8_left_over`           | 200 of 200               | I5 and I8: 200          |
-| `I8_which_sum`           | 200 of 200               | -                       |
+| Check                           | Own idea can show (sets) | Ideas told apart (sets) |
+| ------------------------------- | ------------------------ | ----------------------- |
+| `I1_name_shaded`                | 200 of 200               | I1 and I7: 200          |
+| `I1_unit_compare`               | 200 of 200               | -                       |
+| `I1_same_bottom_add`            | 200 of 200               | I1 and I3: 200          |
+| `I2_strip_equiv`                | 200 of 200               | -                       |
+| `I2_numberline_same`            | 200 of 200               | -                       |
+| `I3_add_different`              | 200 of 200               | I1 and I3: 200          |
+| `I3_which_change`               | 200 of 200               | I1 and I3: 200          |
+| `I4_mixed_picture`              | 200 of 200               | -                       |
+| `I4_add_mixed`                  | 200 of 200               | I1 and I4: 200          |
+| `I4_subtract_mixed`             | 200 of 200               | -                       |
+| `I5_share_groups`               | 200 of 200               | I1 and I5: 200          |
+| `I5_bar_amount`                 | 200 of 200               | I1 and I5: 200          |
+| `I5_mixed_answer` (review only) | 200 of 200               | I1 and I5: 200          |
+| `I6_fraction_to_percent`        | 200 of 200               | -                       |
+| `I6_percent_of`                 | 200 of 200               | -                       |
+| `I7_marbles`                    | 200 of 200               | I1 and I7: 200          |
+| `I7_slices_story`               | 200 of 200               | I1 and I7: 200          |
+| `I8_left_over`                  | 200 of 200               | I5 and I8: 200          |
+| `I8_which_sum`                  | 200 of 200               | -                       |
 
 Pairs of ideas that one mix-up can come from, and the best check for telling them apart:
 
@@ -1485,5 +1603,35 @@ The choices shown for each kind of question:
 | kindStop        | This one is tricky. Let's come back to it tomorrow.                               | Hierdie een is moeilik. Kom ons kyk môre weer daarna.                              |
 | notShownInCheck | Good thinking. Let's look at the first question again.                            | Goed gedink. Kom ons kyk weer na die eerste vraag.                                 |
 | backToQuestion  | Now try the first question again, with this idea.                                 | Probeer nou weer die eerste vraag, met hierdie idee.                               |
+
+**Teacher's mark:** ☐ Agree ☐ Change ☐ Unsure. Notes: ______________________________
+
+## 7. What parents are told (draft wording)
+
+From `src/learning/why-wording.ts`. Each message has three separate parts, so a parent can tell what Learners saw from what it thinks may be happening. {child} is the nickname; {days} the number of different days. Case D says the child was unsure or guessed only when that was recorded.
+
+| Message             | Part                           | English                                                                                                                                                             | Afrikaans                                                                                                                                                                               |
+| ------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| slips               | What we saw                    | On {days} different days, most of {child}'s answers to questions about the idea were right. The wrong answers did not follow one pattern.                           | Op {days} verskillende dae was die meeste van {child} se antwoorde op vrae oor die idee reg. Die verkeerde antwoorde het nie een patroon gevolg nie.                                    |
+| slips               | What we think may be happening | The answers so far suggest {child} understands this idea, and the wrong answers may be slips in working out. This does not show that the whole topic is understood. | Die antwoorde tot dusver dui daarop dat {child} hierdie idee verstaan, en die verkeerde antwoorde kan glipse in die uitwerk wees. Dit wys nie dat die hele onderwerp verstaan word nie. |
+| slips               | What Learners will do next     | Keep practising, and check the working out step by step.                                                                                                            | Hou aan oefen, en kontroleer die uitwerk stap vir stap.                                                                                                                                 |
+| meaning             | What we saw                    | On {days} different days, the same kind of mistake about what a fraction means came up in practice, and also in short picture questions on that idea.               | Op {days} verskillende dae het dieselfde soort fout oor wat 'n breuk beteken in oefening voorgekom, en ook in kort prentvrae oor daardie idee.                                          |
+| meaning             | What we think may be happening | {child} appears to be still working out what a fraction represents: the whole, its equal parts, and the part we are talking about.                                  | Dit lyk of {child} nog besig is om uit te werk wat 'n breuk voorstel: die geheel, sy gelyke dele, en die deel waaroor ons praat.                                                        |
+| meaning             | What Learners will do next     | Teach this idea with pictures, then check again on another day.                                                                                                     | Leer hierdie idee met prente, en kontroleer dan weer op 'n ander dag.                                                                                                                   |
+| steps_not_why       | What we saw                    | On {days} different days, most working-out questions were right, but most questions about why the working out works were not.                                       | Op {days} verskillende dae was die meeste uitwerkvrae reg, maar die meeste vrae oor hoekom die uitwerk werk, nie.                                                                       |
+| steps_not_why       | What we think may be happening | {child} appears to be able to do the steps, but may not yet see why they work.                                                                                      | Dit lyk of {child} die stappe kan doen, maar dalk nog nie sien hoekom hulle werk nie.                                                                                                   |
+| steps_not_why       | What Learners will do next     | Teach the idea behind the steps, then check again on another day.                                                                                                   | Leer die idee agter die stappe, en kontroleer dan weer op 'n ander dag.                                                                                                                 |
+| unsure_said         | What we saw                    | On {days} different days, {child} tapped "I'm not sure yet" or chose "I guessed" several times.                                                                     | Op {days} verskillende dae het {child} 'n paar keer "Ek is nog nie seker nie" gedruk of "Ek het geraai" gekies.                                                                         |
+| unsure_said         | What we think may be happening | We don't know yet why this is hard. We have not yet seen enough to explain the wrong answers.                                                                       | Ons weet nog nie hoekom dit moeilik is nie. Ons het nog nie genoeg gesien om die verkeerde antwoorde te verduidelik nie.                                                                |
+| unsure_said         | What Learners will do next     | First check the earlier skills this one needs. An earlier skill is only taught if that check shows a gap.                                                           | Kontroleer eers die vroeëre vaardighede wat hierdie een nodig het. 'n Vroeëre vaardigheid word net geleer as daardie kontrole 'n gaping wys.                                            |
+| unsure_scattered    | What we saw                    | On {days} different days, {child}'s wrong answers showed several different kinds of mistake, with no one kind repeating.                                            | Op {days} verskillende dae het {child} se verkeerde antwoorde verskillende soorte foute gewys, sonder dat een soort herhaal het.                                                        |
+| unsure_scattered    | What we think may be happening | We don't know yet why this is hard. The mistakes do not point to one idea, and we have not yet seen enough to explain them.                                         | Ons weet nog nie hoekom dit moeilik is nie. Die foute wys nie na een idee nie, en ons het nog nie genoeg gesien om hulle te verduidelik nie.                                            |
+| unsure_scattered    | What Learners will do next     | First check the earlier skills this one needs. An earlier skill is only taught if that check shows a gap.                                                           | Kontroleer eers die vroeëre vaardighede wat hierdie een nodig het. 'n Vroeëre vaardigheid word net geleer as daardie kontrole 'n gaping wys.                                            |
+| unsure_both         | What we saw                    | On {days} different days, {child} tapped "I'm not sure yet" or chose "I guessed" several times, and the wrong answers showed several different kinds of mistake.    | Op {days} verskillende dae het {child} 'n paar keer "Ek is nog nie seker nie" gedruk of "Ek het geraai" gekies, en die verkeerde antwoorde het verskillende soorte foute gewys.         |
+| unsure_both         | What we think may be happening | We don't know yet why this is hard. We have not yet seen enough to explain the wrong answers.                                                                       | Ons weet nog nie hoekom dit moeilik is nie. Ons het nog nie genoeg gesien om die verkeerde antwoorde te verduidelik nie.                                                                |
+| unsure_both         | What Learners will do next     | First check the earlier skills this one needs. An earlier skill is only taught if that check shows a gap.                                                           | Kontroleer eers die vroeëre vaardighede wat hierdie een nodig het. 'n Vroeëre vaardigheid word net geleer as daardie kontrole 'n gaping wys.                                            |
+| not_enough_evidence | What we saw                    | Not enough answers on enough days yet.                                                                                                                              | Nog nie genoeg antwoorde op genoeg dae nie.                                                                                                                                             |
+| not_enough_evidence | What we think may be happening | Not enough evidence yet to say why.                                                                                                                                 | Nog nie genoeg bewys om te sê hoekom nie.                                                                                                                                               |
+| not_enough_evidence | What Learners will do next     | Keep practising and watch for a pattern.                                                                                                                            | Hou aan oefen en kyk uit vir 'n patroon.                                                                                                                                                |
 
 **Teacher's mark:** ☐ Agree ☐ Change ☐ Unsure. Notes: ______________________________

@@ -24,6 +24,18 @@ export const IdeaContent = z.object({
   version: z.string().min(1),
   topicCode: z.string().min(1),
   note: z.string(),
+  /** The curriculum documents the content was checked against, with pages (revision 2). */
+  sources: z
+    .array(
+      z.object({
+        document: z.string().min(1),
+        version: z.string().min(1),
+        pages: z.string().min(1),
+        says: z.string().min(1),
+        usedFor: z.array(z.enum(IDEAS)).min(1),
+      }),
+    )
+    .min(1),
   ideas: z
     .array(
       z.object({

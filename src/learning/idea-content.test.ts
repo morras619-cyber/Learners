@@ -11,7 +11,15 @@ import { describe, expect, it } from "vitest";
 import { readDiagnosticFile } from "@/diagnosis/import";
 import { seededRng } from "@/practice/numbers";
 import { IDEAS, REASON_IDEAS } from "./fractions-ideas";
-import { CHECK_KEYS, IDEA_CHECKS, makeCheck, renderCheck, separationSweep } from "./idea-checks";
+import {
+  CHECK_KEYS,
+  DIAGNOSTIC_CHECK_KEYS,
+  IDEA_CHECKS,
+  isRightAnswer,
+  makeCheck,
+  renderCheck,
+  separationSweep,
+} from "./idea-checks";
 import { fill, readIdeaContent, releasable } from "./idea-content";
 import { drawPicture, type IdeaPicture } from "./idea-pictures";
 import { ideasReviewSheet, PICTURE_FOLDER } from "./ideas-review-sheet";
@@ -79,6 +87,26 @@ describe("the content file", () => {
     expect(words("I6", "A")).toContain("1/3");
     // I3 B is about fraction units, not apples.
     expect(words("I3", "B")).not.toMatch(/apple|appel/i);
+    // Revision 2. I4 teaches wholes and parts with regrouping, never a conversion rule (CAPS p. 227).
+    for (const e of ["A", "B"] as const)
+      expect(words("I4", e)).not.toMatch(/improper|onegte|9\/4/i);
+    expect(words("I4", "A")).toContain("1 3/4 + 1 2/4");
+    // I5 shows an answer that is not a whole number, in both explanations (CAPS pp. 226-227).
+    for (const e of ["A", "B"] as const) expect(words("I5", e)).toContain("1/4 of 18 = 4 1/2");
+    expect(idea("I5").child.en).toMatch(/whole number.*mixed number.*fraction/);
+    // I6: the shortcut, not the per cent, fails for 1/3.
+    expect(words("I6", "A")).toMatch(/1\/3 can still be written as a per cent/);
+    // I7 B says what 2/3 and 3/2 compare, and why neither answers the question.
+    expect(words("I7", "B")).toMatch(/2\/3 compares the red marbles with the blue/);
+    // I8 B works from the whole and its parts, not from words like "away".
+    expect(words("I8", "B")).not.toMatch(/taken away|weggeneem/i);
+    expect(words("I8", "B")).toMatch(/what is the whole, what are the parts/);
+    // Every idea is covered by a curriculum source with pages.
+    for (const i of content.ideas)
+      expect(
+        content.sources.some((x) => x.usedFor.includes(i.code)),
+        i.code,
+      ).toBe(true);
   });
 });
 
@@ -129,7 +157,9 @@ const TRUTH: Record<string, (v: Record<string, number>) => string> = {
   I3_add_different: () => "",
   I3_which_change: () => "w:change",
   I4_mixed_picture: (v) => `${v.w} ${v.n}/${v.d}`,
-  I4_to_improper: (v) => `${v.w * v.d + v.n}/${v.d}`,
+  I4_add_mixed: () => "",
+  I4_subtract_mixed: () => "",
+  I5_mixed_answer: () => "",
   I5_share_groups: (v) => `${(v.a * v.N) / v.d}`,
   I5_bar_amount: (v) => `R${(v.a * v.N) / v.d}`,
   I6_fraction_to_percent: (v) => `${(100 * v.n) / v.d}%`,
@@ -142,6 +172,9 @@ const TRUTH: Record<string, (v: Record<string, number>) => string> = {
 const VALUE: Record<string, (v: Record<string, number>) => number> = {
   I2_numberline_same: (v) => v.a / v.b,
   I3_add_different: (v) => v.a / v.b + v.c / v.kb,
+  I4_add_mixed: (v) => v.a + v.b / v.d + v.c + v.e / v.d,
+  I4_subtract_mixed: (v) => v.a + v.b / v.d - (v.c + v.e / v.d),
+  I5_mixed_answer: (v) => (v.a * v.N) / v.d,
 };
 
 describe("idea checks", () => {
@@ -250,6 +283,56 @@ describe("idea checks", () => {
             expect(key === "I1_same_bottom_add" && p.idea === "I3", `${key} ${p.idea}`).toBe(true);
       }
     }
+  });
+
+  it("unsimplified equal answers are right (CAPS Grade 6 p. 227)", () => {
+    const check = { correct: "4 1/2" };
+    for (const a of ["4 1/2", "4 2/4", "4 4/8", "9/2", "18/4"])
+      expect(isRightAnswer(check, a), a).toBe(true);
+    for (const a of ["4", "4 1/4", "5 1/2", "1 2/4"])
+      expect(isRightAnswer(check, a), a).toBe(false);
+    expect(isRightAnswer({ correct: "6 2/5" }, "5 7/5")).toBe(true);
+    expect(isRightAnswer({ correct: "R15" }, "R15")).toBe(true);
+    expect(isRightAnswer({ correct: "w:change" }, "w:nothing")).toBe(false);
+    // In every generated check, only the right choice has the right value: an unsimplified
+    // right answer can never be shown as a wrong choice.
+    for (const key of CHECK_KEYS) {
+      const rng = seededRng(key.length * 17);
+      for (let i = 0; i < 200; i++) {
+        const made = makeCheck(key, rng);
+        for (const c of made.question.choices)
+          expect(isRightAnswer(made, c.id), `${key} ${c.id}`).toBe(c.id === made.correct);
+      }
+    }
+  });
+
+  it("I4 checks need regrouping and never ask for a conversion to an improper fraction", () => {
+    expect(CHECK_KEYS).not.toContain("I4_to_improper");
+    const words = content.checks
+      .filter((c) => c.idea === "I4")
+      .map((c) => `${c.prompt.en} ${c.prompt.af}`)
+      .join(" ");
+    expect(words).not.toMatch(/improper|onegte/i);
+    for (const key of ["I4_add_mixed", "I4_subtract_mixed"]) {
+      const rng = seededRng(key.length * 5);
+      for (let i = 0; i < 200; i++) {
+        const v = makeCheck(key, rng).question.vars;
+        if (key === "I4_add_mixed")
+          expect(v.b + v.e, key).toBeGreaterThan(v.d); // parts > a whole
+        else expect(v.e, key).toBeGreaterThan(v.b); // a whole must be broken into parts
+      }
+    }
+  });
+
+  it("I5_mixed_answer: always a fraction or mixed-number answer, and review only", () => {
+    const rng = seededRng(18);
+    for (let i = 0; i < 200; i++) {
+      const made = makeCheck("I5_mixed_answer", rng);
+      expect(Number.isInteger(valueOf(made.correct)), made.correct).toBe(false);
+    }
+    expect(IDEA_CHECKS.I5_mixed_answer.reviewOnly).toBe(true);
+    expect(DIAGNOSTIC_CHECK_KEYS).not.toContain("I5_mixed_answer");
+    expect(DIAGNOSTIC_CHECK_KEYS).toContain("I5_share_groups");
   });
 
   it("I8_left_over: the amount given away is never the amount left", () => {

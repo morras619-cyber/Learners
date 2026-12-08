@@ -71,6 +71,11 @@ export type IdeaCheck = {
   afterTeaching: boolean;
   /** The mix-up the wrong answer matched, if any. */
   mixUp: string | null;
+  /**
+   * From a check not yet reviewed by a teacher (revision 2): recorded, but never evidence and
+   * never used to set an idea aside.
+   */
+  reviewOnly?: boolean;
 };
 
 /** A "How did you work it out?" answer. Said, never evidence. */
@@ -120,7 +125,7 @@ export function checkResult(c: Pick<IdeaCheck, "correct" | "mixUp">, suspected: 
  */
 export function suspicion(checks: readonly IdeaCheck[], idea: Idea): "open" | "set_aside" {
   const mine = checks
-    .filter((c) => c.idea === idea && !c.afterTeaching)
+    .filter((c) => c.idea === idea && !c.afterTeaching && !c.reviewOnly)
     .sort((a, b) => a.at.getTime() - b.at.getTime());
   const lastWrong = mine.findLastIndex((c) => !c.correct);
   const since = mine.slice(lastWrong + 1);
@@ -136,8 +141,15 @@ export function suspicion(checks: readonly IdeaCheck[], idea: Idea): "open" | "s
 /** A, B, C, D in the plan. */
 export type WhyCase = "slips" | "meaning" | "steps_not_why" | "unsure";
 
+/**
+ * How case D was reached (founder review, revision 2). Parents are told a child said they were
+ * unsure or guessed ONLY when that was recorded ("said" or "both"); "scattered" means the wrong
+ * answers showed several different kinds of mistake, and nothing was said.
+ */
+export type UnsureRoute = "said" | "scattered" | "both";
+
 export type Why =
-  | { show: WhyCase; sure: HowSure; days: number }
+  | { show: WhyCase; sure: HowSure; days: number; route?: UnsureRoute }
   | {
       show: null;
       /** Parents see "Not enough evidence yet to say why." for both. */
@@ -173,7 +185,9 @@ export function whyHard(input: WhyInput): Why {
   const ind = recent(
     input.answers.filter((a, i) => answerIndependence(a, input.familiar[i] ?? false).independent),
   );
-  const indChecks = recent(input.checks.filter((c) => checkIndependence(c).independent));
+  const indChecks = recent(
+    input.checks.filter((c) => !c.reviewOnly && checkIndependence(c).independent),
+  );
   const calc = ind.filter((a) => a.category === "procedural");
   const ideaAnswers = ind.filter(
     (a) => a.category === "conceptual" || a.category === "misconception_check",
@@ -203,7 +217,11 @@ export function whyHard(input: WhyInput): Why {
   // B. The meaning: a likely meaning mix-up AND failed meaning checks on 2 days.
   const B = WHY_RULES.meaning;
   const meaningLikely = likely.filter((f) => isMeaningMixUp(f.code));
-  const failedMeaning = indChecks.filter((c) => !c.correct && MEANING_IDEAS.includes(c.idea));
+  // Only a check whose wrong answer showed the suspected gap counts (revision 2): a check wrong
+  // in another way ("wrong_other") is recorded, but says nothing about the meaning.
+  const failedMeaning = indChecks.filter(
+    (c) => MEANING_IDEAS.includes(c.idea) && checkResult(c, c.idea) === "gap_shown",
+  );
   if (
     meaningLikely.length > 0 &&
     failedMeaning.length >= B.failedChecks &&
@@ -242,14 +260,18 @@ export function whyHard(input: WhyInput): Why {
     new Set(codes).size >= D.scatteredMixUps &&
     new Set(codes).size === codes.length &&
     days(wrongMixUps) >= D.days;
-  if ((signals.length >= D.signals && days(signals) >= D.days) || scattered)
-    met.set("unsure", days(scattered ? wrongMixUps : signals));
+  const said = signals.length >= D.signals && days(signals) >= D.days;
+  const unsureRoute: UnsureRoute = said && scattered ? "both" : said ? "said" : "scattered";
+  if (said || scattered) met.set("unsure", days(scattered ? wrongMixUps : signals));
 
   // The overlap rule: exactly one case, and nothing else fits, or no reason at all.
   const fits = [...new Set<WhyCase>([...met.keys(), ...partly])];
   if (met.size === 1 && fits.length === 1) {
     const [[show, d]] = [...met];
-    return { show, sure: d >= WHY_RULES.quiteSureDays ? "quite_sure" : "fairly_sure", days: d };
+    const sure = d >= WHY_RULES.quiteSureDays ? "quite_sure" : "fairly_sure";
+    return show === "unsure"
+      ? { show, sure, days: d, route: unsureRoute }
+      : { show, sure, days: d };
   }
   const planCheck = met.size === 0 && partly.size === 0 ? [] : ideasToSplit(ind, indChecks);
   return {

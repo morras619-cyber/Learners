@@ -1,6 +1,6 @@
 {
   "status": "draft",
-  "version": "2026-12 draft 2",
+  "version": "2026-12 draft 3",
   "topicCode": "G6-T2-05",
   "note": "Stage 49b-3. DRAFT teaching content for the ideas behind Grade 6 fractions. Written by the developer for review: a qualified Grade 6 Mathematics teacher checks the mathematics and the teaching, and a first-language Afrikaans speaker checks the Afrikaans. Nothing here reaches a child until approved (plan 8.4). Numbers in idea checks are made by code (src/learning/idea-checks.ts), which also works out the right answer and each mix-up's answer.",
   "ideas": [
@@ -668,13 +668,13 @@
         "af": "'n Gemengde getal is heles en dele"
       },
       "child": {
-        "en": "A mixed number is whole ones and a part. 2 1/4 means 2 wholes and 1 quarter more.",
-        "af": "'n Gemengde getal is heles en 'n deel. 2 1/4 beteken 2 heles en nog 1 kwart."
+        "en": "A mixed number is whole ones and a part: 2 1/4 means 2 wholes and 1 quarter more. To add or take away, work with the wholes and the parts. 4 quarters can be swapped for 1 whole, and 1 whole for 4 quarters.",
+        "af": "'n Gemengde getal is hele ene en 'n deel: 2 1/4 beteken 2 hele en nog 1 kwart. Om bymekaar te tel of af te trek, werk met die hele en die dele. 4 kwarte kan vir 1 heel geruil word, en 1 heel vir 4 kwarte."
       },
       "A": {
         "approach": {
-          "en": "Whole bars and a part bar, counted in quarters",
-          "af": "Hele stawe en 'n deelstaaf, in kwarte getel"
+          "en": "Whole bars and part bars: add the wholes, add the parts, then swap 4 quarters for 1 whole",
+          "af": "Hele stawe en deelstawe: tel die hele bymekaar, tel die dele bymekaar, en ruil dan 4 kwarte vir 1 heel"
         },
         "screens": [
           {
@@ -705,8 +705,8 @@
           },
           {
             "text": {
-              "en": "Each whole bar is 4 quarters.",
-              "af": "Elke hele staaf is 4 kwarte."
+              "en": "Each whole bar is 4 quarters. So 4 quarters make 1 whole.",
+              "af": "Elke hele staaf is 4 kwarte. Dus maak 4 kwarte 1 heel."
             },
             "picture": {
               "kind": "strips",
@@ -731,16 +731,52 @@
           },
           {
             "text": {
-              "en": "Count all the quarters: 4 + 4 + 1 = 9 quarters. So 2 1/4 = 9/4.",
-              "af": "Tel al die kwarte: 4 + 4 + 1 = 9 kwarte. Dus 2 1/4 = 9/4."
+              "en": "1 3/4 + 1 2/4: add the wholes: 1 + 1 = 2. Add the parts: 3 quarters + 2 quarters = 5 quarters.",
+              "af": "1 3/4 + 1 2/4: tel die hele bymekaar: 1 + 1 = 2. Tel die dele bymekaar: 3 kwarte + 2 kwarte = 5 kwarte."
             },
             "picture": {
               "kind": "strips",
               "rows": [
                 {
+                  "d": 1,
+                  "n": 1,
+                  "label": "1"
+                },
+                {
+                  "d": 1,
+                  "n": 1,
+                  "label": "1"
+                },
+                {
                   "d": 4,
-                  "n": 4,
-                  "label": "4/4"
+                  "n": 3,
+                  "label": "3/4"
+                },
+                {
+                  "d": 4,
+                  "n": 2,
+                  "label": "2/4"
+                }
+              ]
+            }
+          },
+          {
+            "text": {
+              "en": "5 quarters is more than a whole. Swap 4 quarters for 1 whole: 1 quarter is left. 2 wholes + 1 whole + 1 quarter = 3 1/4.",
+              "af": "5 kwarte is meer as 'n heel. Ruil 4 kwarte vir 1 heel: 1 kwart bly oor. 2 hele + 1 heel + 1 kwart = 3 1/4."
+            },
+            "picture": {
+              "kind": "strips",
+              "rows": [
+                {
+                  "d": 1,
+                  "n": 1,
+                  "label": "1"
+                },
+                {
+                  "d": 1,
+                  "n": 1,
+                  "label": "1"
                 },
                 {
                   "d": 4,
@@ -757,8 +793,8 @@
           },
           {
             "text": {
-              "en": "Never leave out the wholes: 2 1/4 is much more than 1/4.",
-              "af": "Moet nooit die heles uitlaat nie: 2 1/4 is baie meer as 1/4."
+              "en": "So 1 3/4 + 1 2/4 = 3 1/4. Never leave out the wholes: the answer is much more than the 5 quarters alone.",
+              "af": "Dus 1 3/4 + 1 2/4 = 3 1/4. Moet nooit die hele uitlaat nie: die antwoord is baie meer as die 5 kwarte alleen."
             },
             "picture": {
               "kind": "strips",
@@ -774,14 +810,14 @@
                   "label": "1"
                 },
                 {
-                  "d": 4,
+                  "d": 1,
                   "n": 1,
-                  "label": "1/4"
+                  "label": "1"
                 },
                 {
                   "d": 4,
                   "n": 1,
-                  "label": "1/4 ?"
+                  "label": "1/4"
                 }
               ]
             }
@@ -790,60 +826,18 @@
       },
       "B": {
         "approach": {
-          "en": "Counting on and back along a number line in quarters",
-          "af": "Vorentoe en terug tel op 'n getallelyn in kwarte"
+          "en": "Jumping along a number line: whole jumps and quarter jumps, passing a whole number on the way",
+          "af": "Spring op 'n getallelyn: heel spronge en kwartspronge, verby 'n heelgetal op pad"
         },
         "screens": [
           {
             "text": {
-              "en": "Count along the number line in quarters, starting at 0.",
-              "af": "Tel op die getallelyn in kwarte, begin by 0."
+              "en": "On a number line, 2 1/4 is 2 wholes, then one quarter-jump more.",
+              "af": "Op 'n getallelyn is 2 1/4 twee hele, en dan nog een kwartsprong."
             },
             "picture": {
               "kind": "numberLine",
-              "max": 3,
-              "ticks": [4],
-              "jumps": [
-                {
-                  "from": [0, 4],
-                  "to": [1, 4]
-                },
-                {
-                  "from": [1, 4],
-                  "to": [2, 4]
-                }
-              ]
-            }
-          },
-          {
-            "text": {
-              "en": "After 4 quarters you reach 1 whole. After 8 quarters you reach 2 wholes.",
-              "af": "Ná 4 kwarte is jy by 1 heel. Ná 8 kwarte is jy by 2 heles."
-            },
-            "picture": {
-              "kind": "numberLine",
-              "max": 3,
-              "ticks": [4],
-              "points": [
-                {
-                  "at": [4, 4],
-                  "label": "4/4 = 1"
-                },
-                {
-                  "at": [8, 4],
-                  "label": "8/4 = 2"
-                }
-              ]
-            }
-          },
-          {
-            "text": {
-              "en": "One more quarter: 9 quarters. That is 2 1/4.",
-              "af": "Nog een kwart: 9 kwarte. Dit is 2 1/4."
-            },
-            "picture": {
-              "kind": "numberLine",
-              "max": 3,
+              "max": 4,
               "ticks": [4],
               "jumps": [
                 {
@@ -854,19 +848,73 @@
               "points": [
                 {
                   "at": [9, 4],
-                  "label": "9/4 = 2 1/4"
+                  "label": "2 1/4"
                 }
               ]
             }
           },
           {
             "text": {
-              "en": "Taking away: 2 1/4 − 3/4. Count back 3 quarters from 2 1/4. You pass 2 and land on 1 2/4, which is 1 1/2.",
-              "af": "Aftrek: 2 1/4 − 3/4. Tel 3 kwarte terug van 2 1/4 af. Jy gaan verby 2 en land op 1 2/4, dit is 1 1/2."
+              "en": "1 3/4 + 1 2/4: start at 1 3/4. Jump 1 whole: you land on 2 3/4.",
+              "af": "1 3/4 + 1 2/4: begin by 1 3/4. Spring 1 heel: jy land op 2 3/4."
             },
             "picture": {
               "kind": "numberLine",
-              "max": 3,
+              "max": 4,
+              "ticks": [4],
+              "jumps": [
+                {
+                  "from": [7, 4],
+                  "to": [11, 4]
+                }
+              ],
+              "points": [
+                {
+                  "at": [7, 4],
+                  "label": "1 3/4"
+                },
+                {
+                  "at": [11, 4],
+                  "label": "2 3/4"
+                }
+              ]
+            }
+          },
+          {
+            "text": {
+              "en": "Now 2 quarter-jumps. The first one takes you to 3, a whole number. The second one: 3 1/4. So 1 3/4 + 1 2/4 = 3 1/4.",
+              "af": "Nou 2 kwartspronge. Die eerste een bring jou by 3, 'n heelgetal. Die tweede een: 3 1/4. Dus 1 3/4 + 1 2/4 = 3 1/4."
+            },
+            "picture": {
+              "kind": "numberLine",
+              "max": 4,
+              "ticks": [4],
+              "jumps": [
+                {
+                  "from": [11, 4],
+                  "to": [12, 4]
+                },
+                {
+                  "from": [12, 4],
+                  "to": [13, 4]
+                }
+              ],
+              "points": [
+                {
+                  "at": [13, 4],
+                  "label": "3 1/4"
+                }
+              ]
+            }
+          },
+          {
+            "text": {
+              "en": "Taking away: 2 1/4 − 3/4. Jump back 3 quarters from 2 1/4. You pass 2: one whole is broken into quarters on the way. You land on 1 2/4.",
+              "af": "Aftrek: 2 1/4 − 3/4. Spring 3 kwarte terug van 2 1/4. Jy gaan verby 2: een heel word op pad in kwarte opgebreek. Jy land op 1 2/4."
+            },
+            "picture": {
+              "kind": "numberLine",
+              "max": 4,
               "ticks": [4],
               "jumps": [
                 {
@@ -884,8 +932,12 @@
               ],
               "points": [
                 {
+                  "at": [9, 4],
+                  "label": "2 1/4"
+                },
+                {
                   "at": [6, 4],
-                  "label": "1 2/4 = 1 1/2"
+                  "label": "1 2/4"
                 }
               ]
             }
@@ -893,7 +945,7 @@
         ],
         "differs": {
           "kind": "both",
-          "note": "Different picture (a number line, not whole bars) and a different action: counting on and back in quarters along a line, rather than counting the quarters inside whole bars."
+          "note": "Different picture (a number line, not bars) and a different action: jumping a whole, then quarter-jumps that pass a whole number, instead of swapping 4 quarters for a whole bar. Neither explanation uses a rule for changing a mixed number into an improper fraction (CAPS Grade 6 p. 227)."
         }
       }
     },
@@ -904,8 +956,8 @@
         "af": "'n Breuk van 'n hoeveelheid"
       },
       "child": {
-        "en": "3/4 of 12 means: share 12 equally into 4 groups, then take 3 of the groups.",
-        "af": "3/4 van 12 beteken: deel 12 gelyk in 4 groepe, en neem dan 3 van die groepe."
+        "en": "3/4 of 12 means: share 12 equally into 4 groups, then take 3 of the groups. The answer can be a whole number (3/4 of 12 = 9), a mixed number (1/4 of 18 = 4 1/2) or a fraction (1/4 of 2 = 2/4).",
+        "af": "3/4 van 12 beteken: deel 12 gelyk in 4 groepe, en neem dan 3 van die groepe. Die antwoord kan 'n heelgetal wees (3/4 van 12 = 9), 'n gemengde getal (1/4 van 18 = 4 1/2) of 'n breuk (1/4 van 2 = 2/4)."
       },
       "A": {
         "approach": {
@@ -962,6 +1014,23 @@
               "per": 3,
               "take": 3,
               "label": "9 < 12"
+            }
+          },
+          {
+            "text": {
+              "en": "1/4 of 18: share 18 sweets into 4 equal groups. Each group gets 4, and 2 are left over. Cut the 2 into halves: 4 halves, one more for each group. Each group gets 4 1/2, so 1/4 of 18 = 4 1/2.",
+              "af": "1/4 van 18: deel 18 lekkers in 4 gelyke groepe. Elke groep kry 4, en 2 bly oor. Sny die 2 in helftes: 4 helftes, een ekstra vir elke groep. Elke groep kry 4 1/2, dus 1/4 van 18 = 4 1/2."
+            },
+            "picture": {
+              "kind": "groups",
+              "groups": 4,
+              "per": 4,
+              "take": 1,
+              "half": true,
+              "label": {
+                "en": "1/4 of 18 = 4 1/2",
+                "af": "1/4 van 18 = 4 1/2"
+              }
             }
           }
         ]
@@ -1057,6 +1126,31 @@
                 }
               ]
             }
+          },
+          {
+            "text": {
+              "en": "The answer is not always a whole number. 1/4 of 18: half of 18 is 9, and half of 9 is 4 1/2. So 1/4 of 18 = 4 1/2.",
+              "af": "Die antwoord is nie altyd 'n heelgetal nie. 1/4 van 18: die helfte van 18 is 9, en die helfte van 9 is 4 1/2. Dus 1/4 van 18 = 4 1/2."
+            },
+            "picture": {
+              "kind": "bar",
+              "whole": "18",
+              "parts": [
+                {
+                  "size": 9,
+                  "label": "9"
+                },
+                {
+                  "size": 4.5,
+                  "label": "4 1/2",
+                  "shaded": true
+                },
+                {
+                  "size": 4.5,
+                  "label": "4 1/2"
+                }
+              ]
+            }
           }
         ],
         "differs": {
@@ -1125,23 +1219,23 @@
           },
           {
             "text": {
-              "en": "This way only works when the bottom number can be multiplied to make 100, like 2, 4, 5, 10, 20, 25 or 50. It does not work for 1/3: no whole number times 3 makes 100.",
-              "af": "Hierdie manier werk net as die onderste getal vermenigvuldig kan word om 100 te maak, soos 2, 4, 5, 10, 20, 25 of 50. Dit werk nie vir 1/3 nie: geen heelgetal maal 3 maak 100 nie."
+              "en": "This shortcut only works when the bottom number can be multiplied to make 100, like 2, 4, 5, 10, 20, 25 or 50. It does not work for 1/3, because no whole number times 3 makes 100. 1/3 can still be written as a per cent, just not with this shortcut.",
+              "af": "Hierdie kortpad werk net as die onderste getal vermenigvuldig kan word om 100 te maak, soos 2, 4, 5, 10, 20, 25 of 50. Dit werk nie vir 1/3 nie, want geen heelgetal maal 3 maak 100 nie. 1/3 kan steeds as 'n persent geskryf word, net nie met hierdie kortpad nie."
             },
             "picture": {
               "kind": "frame",
               "boxes": [
                 {
                   "title": {
-                    "en": "This way works",
-                    "af": "Hierdie manier werk"
+                    "en": "The shortcut works",
+                    "af": "Die kortpad werk"
                   },
                   "body": "1/4 = 25/100,  3/5 = 60/100"
                 },
                 {
                   "title": {
-                    "en": "Not this way",
-                    "af": "Nie op hierdie manier nie"
+                    "en": "Not with this shortcut",
+                    "af": "Nie met hierdie kortpad nie"
                   },
                   "body": {
                     "en": "1/3 = ?/100: 3 × ? is never 100",
@@ -1428,8 +1522,8 @@
           },
           {
             "text": {
-              "en": "Check: 2/5 + 3/5 = 5/5, one whole bar. A part and the other part make the whole. 2/3 and 3/2 would not.",
-              "af": "Kontroleer: 2/5 + 3/5 = 5/5, een hele staaf. 'n Deel en die ander deel maak die geheel. 2/3 en 3/2 sou nie."
+              "en": "Check: 2/5 + 3/5 = 5/5, one whole bar. The red part and the blue part together make the whole.",
+              "af": "Kontroleer: 2/5 + 3/5 = 5/5, een hele staaf. Die rooi deel en die blou deel maak saam die geheel."
             },
             "picture": {
               "kind": "bar",
@@ -1444,6 +1538,39 @@
                 {
                   "size": 3,
                   "label": "3/5",
+                  "shaded": true,
+                  "colour": "blue"
+                }
+              ]
+            }
+          },
+          {
+            "text": {
+              "en": "The question asks what part of ALL the marbles is red, so we compare the 2 red marbles with all 5: 2/5. 2/3 compares the red marbles with the blue ones only, and 3/2 compares blue with red. Neither compares a part with the whole.",
+              "af": "Die vraag vra watter deel van AL die albasters rooi is, dus vergelyk ons die 2 rooi albasters met al 5: 2/5. 2/3 vergelyk die rooi albasters net met die blou, en 3/2 vergelyk blou met rooi. Nie een van die twee vergelyk 'n deel met die geheel nie."
+            },
+            "picture": {
+              "kind": "bar",
+              "whole": {
+                "en": "all 5 marbles: the whole",
+                "af": "al 5 albasters: die geheel"
+              },
+              "parts": [
+                {
+                  "size": 2,
+                  "label": {
+                    "en": "2 red",
+                    "af": "2 rooi"
+                  },
+                  "shaded": true,
+                  "colour": "red"
+                },
+                {
+                  "size": 3,
+                  "label": {
+                    "en": "3 blue",
+                    "af": "3 blou"
+                  },
                   "shaded": true,
                   "colour": "blue"
                 }
@@ -1541,8 +1668,8 @@
       },
       "B": {
         "approach": {
-          "en": "A story frame: start, what happens, what is asked, then the sum",
-          "af": "'n Storieraam: begin, wat gebeur, wat gevra word, dan die som"
+          "en": "A story frame and a bar drawing: what is the whole, what are the parts, and which part is asked for",
+          "af": "'n Storieraam en 'n staaftekening: wat is die geheel, wat is die dele, en na watter deel word gevra"
         },
         "screens": [
           {
@@ -1568,8 +1695,8 @@
           },
           {
             "text": {
-              "en": "What happens: Sipho cuts off 1/4 m. Something is taken away, so we will take away.",
-              "af": "Wat gebeur: Sipho sny 1/4 m af. Iets word weggeneem, dus gaan ons aftrek."
+              "en": "What happens: Sipho cuts off 1/4 m. Now the rope is in two pieces: the piece cut off, and the piece that is left.",
+              "af": "Wat gebeur: Sipho sny 1/4 m af. Nou is die tou in twee stukke: die stuk wat afgesny is, en die stuk wat oorbly."
             },
             "picture": {
               "kind": "frame",
@@ -1590,8 +1717,8 @@
                     "af": "Wat gebeur"
                   },
                   "body": {
-                    "en": "Sipho cuts off 1/4 m: taken away.",
-                    "af": "Sipho sny 1/4 m af: weggeneem."
+                    "en": "Sipho cuts off 1/4 m: now there are two pieces.",
+                    "af": "Sipho sny 1/4 m af: nou is daar twee stukke."
                   }
                 }
               ]
@@ -1599,8 +1726,8 @@
           },
           {
             "text": {
-              "en": "What is asked: how long is the rope now? We want what is left.",
-              "af": "Wat word gevra: hoe lank is die tou nou? Ons wil weet wat oorbly."
+              "en": "What is asked: how long is the rope now? That is the piece that is left. We know the whole rope and one piece. We want the other piece.",
+              "af": "Wat word gevra: hoe lank is die tou nou? Dit is die stuk wat oorbly. Ons ken die hele tou en een stuk. Ons soek die ander stuk."
             },
             "picture": {
               "kind": "frame",
@@ -1621,8 +1748,8 @@
                     "af": "Wat gebeur"
                   },
                   "body": {
-                    "en": "Sipho cuts off 1/4 m: taken away.",
-                    "af": "Sipho sny 1/4 m af: weggeneem."
+                    "en": "Sipho cuts off 1/4 m: now there are two pieces.",
+                    "af": "Sipho sny 1/4 m af: nou is daar twee stukke."
                   }
                 },
                 {
@@ -1631,8 +1758,8 @@
                     "af": "Vraag"
                   },
                   "body": {
-                    "en": "How long is it now? What is left.",
-                    "af": "Hoe lank is dit nou? Wat oorbly."
+                    "en": "How long is the piece that is left?",
+                    "af": "Hoe lank is die stuk wat oorbly?"
                   }
                 }
               ]
@@ -1640,8 +1767,38 @@
           },
           {
             "text": {
-              "en": "The sum: 3/4 − 1/4 = 2/4 = 1/2. The rope is now 1/2 m long.",
-              "af": "Die som: 3/4 − 1/4 = 2/4 = 1/2. Die tou is nou 1/2 m lank."
+              "en": "Draw it. The whole bar is the rope, 3/4 m. One part is the 1/4 m cut off. The other part, the piece left, is what we want.",
+              "af": "Teken dit. Die hele staaf is die tou, 3/4 m. Een deel is die 1/4 m wat afgesny is. Die ander deel, die stuk wat oorbly, is wat ons soek."
+            },
+            "picture": {
+              "kind": "bar",
+              "whole": {
+                "en": "the whole rope: 3/4 m",
+                "af": "die hele tou: 3/4 m"
+              },
+              "parts": [
+                {
+                  "size": 1,
+                  "label": {
+                    "en": "1/4 m cut off",
+                    "af": "1/4 m afgesny"
+                  },
+                  "shaded": true
+                },
+                {
+                  "size": 2,
+                  "label": {
+                    "en": "left: ?",
+                    "af": "oor: ?"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "text": {
+              "en": "The whole and one part are known, so the missing part is the whole minus that part: 3/4 − 1/4 = 2/4. The rope is now 2/4 m long. With any story, ask: what is the whole, what are the parts, and which one is missing?",
+              "af": "Die geheel en een deel is bekend, dus is die ontbrekende deel die geheel min daardie deel: 3/4 − 1/4 = 2/4. Die tou is nou 2/4 m lank. Vra by elke storie: wat is die geheel, wat is die dele, en watter een ontbreek?"
             },
             "picture": {
               "kind": "frame",
@@ -1662,8 +1819,8 @@
                     "af": "Wat gebeur"
                   },
                   "body": {
-                    "en": "Sipho cuts off 1/4 m: taken away.",
-                    "af": "Sipho sny 1/4 m af: weggeneem."
+                    "en": "Sipho cuts off 1/4 m: now there are two pieces.",
+                    "af": "Sipho sny 1/4 m af: nou is daar twee stukke."
                   }
                 },
                 {
@@ -1672,8 +1829,8 @@
                     "af": "Vraag"
                   },
                   "body": {
-                    "en": "How long is it now? What is left.",
-                    "af": "Hoe lank is dit nou? Wat oorbly."
+                    "en": "How long is the piece that is left?",
+                    "af": "Hoe lank is die stuk wat oorbly?"
                   }
                 },
                 {
@@ -1681,48 +1838,9 @@
                     "en": "Sum",
                     "af": "Som"
                   },
-                  "body": "3/4 − 1/4 = 2/4 = 1/2 m"
-                }
-              ]
-            }
-          },
-          {
-            "text": {
-              "en": "With every story, ask: are things put together (+), taken away (−), shared equally (÷), or is a fraction of an amount taken? In this story, rope was taken away.",
-              "af": "Vra by elke storie: word dinge bymekaargesit (+), weggeneem (−), gelyk gedeel (÷), of word 'n breuk van 'n hoeveelheid geneem? In hierdie storie is tou weggeneem."
-            },
-            "picture": {
-              "kind": "frame",
-              "boxes": [
-                {
-                  "title": "+",
                   "body": {
-                    "en": "put together",
-                    "af": "bymekaargesit"
-                  }
-                },
-                {
-                  "title": "−",
-                  "body": {
-                    "en": "taken away: the rope",
-                    "af": "weggeneem: die tou"
-                  }
-                },
-                {
-                  "title": "÷",
-                  "body": {
-                    "en": "shared equally",
-                    "af": "gelyk gedeel"
-                  }
-                },
-                {
-                  "title": {
-                    "en": "of",
-                    "af": "van"
-                  },
-                  "body": {
-                    "en": "a fraction of an amount",
-                    "af": "'n breuk van 'n hoeveelheid"
+                    "en": "whole − piece cut off = piece left: 3/4 − 1/4 = 2/4 m",
+                    "af": "geheel − stuk afgesny = stuk oor: 3/4 − 1/4 = 2/4 m"
                   }
                 }
               ]
@@ -1731,7 +1849,7 @@
         ],
         "differs": {
           "kind": "strategy",
-          "note": "A different strategy: a written frame (start, what happens, question, sum) that can be used for any story, ending with which kind of story it is, rather than acting one story out with a picture. Limit: I8 covers only a few kinds of word problem (see teacher decisions)."
+          "note": "A different strategy: a written frame plus a bar drawing that shows how the quantities in the story are related (a whole and its parts, and which part is missing), instead of acting one story out with a picture. It deliberately does not teach choosing the sum from words like 'away' (founder review). Limit: I8 covers only a few kinds of word problem (see teacher decisions)."
         }
       }
     }
@@ -1830,12 +1948,21 @@
       }
     },
     {
-      "key": "I4_to_improper",
+      "key": "I4_add_mixed",
       "idea": "I4",
-      "tests": "Changing a mixed number into an improper fraction.",
+      "tests": "Adding mixed numbers when the parts make more than a whole: add the wholes, add the parts, then regroup (CAPS Grade 6 p. 227). No conversion to improper fractions.",
       "prompt": {
-        "en": "Write {w} {n}/{d} as an improper fraction.",
-        "af": "Skryf {w} {n}/{d} as 'n onegte breuk."
+        "en": "{a} {b}/{d} + {c} {e}/{d} = ?",
+        "af": "{a} {b}/{d} + {c} {e}/{d} = ?"
+      }
+    },
+    {
+      "key": "I4_subtract_mixed",
+      "idea": "I4",
+      "tests": "Taking away mixed numbers when a whole must be broken into parts first (regrouping). No conversion to improper fractions.",
+      "prompt": {
+        "en": "{a} {b}/{d} − {c} {e}/{d} = ?",
+        "af": "{a} {b}/{d} − {c} {e}/{d} = ?"
       }
     },
     {
@@ -1854,6 +1981,15 @@
       "prompt": {
         "en": "What is {a}/{d} of R{N}?",
         "af": "Wat is {a}/{d} van R{N}?"
+      }
+    },
+    {
+      "key": "I5_mixed_answer",
+      "idea": "I5",
+      "tests": "A fraction of a whole number where the answer is a fraction or mixed number (CAPS Grade 6 pp. 226-227). REVIEW ONLY: not used as evidence until a teacher has reviewed its predicted answers.",
+      "prompt": {
+        "en": "What is {a}/{d} of {N}?",
+        "af": "Wat is {a}/{d} van {N}?"
       }
     },
     {
@@ -2016,5 +2152,28 @@
       "en": "Now try the first question again, with this idea.",
       "af": "Probeer nou weer die eerste vraag, met hierdie idee."
     }
-  }
+  },
+  "sources": [
+    {
+      "document": "CAPS Mathematics, Intermediate Phase, Grades 4-6",
+      "version": "2011",
+      "pages": "226-227",
+      "says": "Grade 6 common fractions: add and subtract fractions in which one denominator is a multiple of another; add and subtract mixed numbers (example 2 3/5 + 3 4/5 = 5 7/5 = 6 2/5); 'It is not expected that learners know rules for simplifying fractions or for converting between mixed numbers and fraction forms. Learners should know when a fraction is equal to or greater than 1.'; fractions of whole numbers: 'the answer can be a whole number, a fraction or a mixed number e.g. What is 1/4 of 18?'",
+      "usedFor": ["I1", "I3", "I4", "I5"]
+    },
+    {
+      "document": "CAPS Mathematics, Intermediate Phase, Grades 4-6",
+      "version": "2011",
+      "pages": "266",
+      "says": "Grade 6 percentages: convert tenths and hundredths, and fractions whose denominators are factors of 10 or 100 (2, 4, 5, 20, 25, 50), to hundredths; 'Learners are not expected to be able to convert any common fraction into its percentage form.'",
+      "usedFor": ["I6"]
+    },
+    {
+      "document": "Annual Teaching Plan, Mathematics, Grade 6",
+      "version": "2023/24",
+      "pages": "2 (Term 2, common fractions)",
+      "says": "Compare and order common fractions; addition and subtraction of common fractions in which one denominator is a multiple of another; addition and subtraction of mixed numbers; fractions of whole numbers; solve problems including grouping and sharing; percentages of whole numbers; equivalent forms. The 2026 Grade 6 ATP has NOT been checked: it is not in the project.",
+      "usedFor": ["I1", "I2", "I3", "I4", "I5", "I6", "I7", "I8"]
+    }
+  ]
 }

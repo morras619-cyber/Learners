@@ -4,6 +4,7 @@
  * what each mix-up would answer, the separation sweep, the reason choices and the messages,
  * in English and Afrikaans. Made by `npm run review:ideas`; a test checks it is up to date.
  */
+import { WHY_WORDS } from "./why-wording";
 import { MIX_UP_IDEAS, type Idea } from "./fractions-ideas";
 import { CHECK_KEYS, IDEA_CHECKS, makeCheck, renderCheck, separationSweep } from "./idea-checks";
 import type { IdeaContent } from "./idea-content";
@@ -17,6 +18,11 @@ const EXAMPLES = 3;
 export type ReviewSheet = { markdown: string; pictures: Map<string, string> };
 
 /** Seeds are fixed so the sheet only changes when the content or the code does. */
+const PART = {
+  saw: "What we saw",
+  think: "What we think may be happening",
+  next: "What Learners will do next",
+};
 const seedFor = (key: string) => [...key].reduce((s, c) => s * 31 + c.charCodeAt(0), 7) >>> 0;
 
 export function ideasReviewSheet(
@@ -45,6 +51,16 @@ export function ideasReviewSheet(
     `> Made by \`npm run review:ideas\` from \`${source}\` and \`src/learning/idea-checks.ts\`. Do not edit by hand: change the content file or the code, then run it again.`,
     "",
     `Content status: **${content.status}** (version ${content.version}). Nothing here reaches a child until a qualified Grade 6 Mathematics teacher has approved it, and the Afrikaans has had a first-language review.`,
+    "",
+    "## Curriculum sources",
+    "",
+    "The content was checked against these documents (in `docs/sources/`). Where they settle a question, the content follows them; whether the checks are good evidence is still for the teacher.",
+    "",
+    "| Document | Version | Pages | What it says | Used for |",
+    "| -------- | ------- | ----- | ------------ | -------- |",
+    ...content.sources.map(
+      (x) => `| ${x.document} | ${x.version} | ${x.pages} | ${x.says} | ${x.usedFor.join(", ")} |`,
+    ),
     "",
     "## 1. The eight ideas in child language",
     "",
@@ -103,6 +119,11 @@ export function ideasReviewSheet(
     for (const key of CHECK_KEYS.filter((k) => IDEA_CHECKS[k].idea === idea)) {
       const c = content.checks.find((x) => x.key === key)!;
       out.push(`#### \`${key}\` (${IDEA_CHECKS[key].shown})`, "", `What it tests: ${c.tests}`, "");
+      if (IDEA_CHECKS[key].reviewOnly)
+        out.push(
+          "**Review only.** Shown to the teacher, but not used as evidence or to choose between ideas until its predicted answers have been reviewed.",
+          "",
+        );
       const rng = seededRng(seedFor(key));
       for (let n = 1; n <= EXAMPLES; n++) {
         const m = makeCheck(key, rng);
@@ -149,7 +170,7 @@ export function ideasReviewSheet(
     "| ----- | ------------------------ | ----------------------- |",
     ...rows.map(
       (r) =>
-        `| \`${r.key}\` | ${r.single.find((x) => x.idea === r.idea)!.sets} of ${r.of} | ${r.pairs.length ? r.pairs.map((p) => `${p.a} and ${p.b}: ${p.sets}`).join("; ") : "-"} |`,
+        `| \`${r.key}\`${r.reviewOnly ? " (review only)" : ""} | ${r.single.find((x) => x.idea === r.idea)!.sets} of ${r.of} | ${r.pairs.length ? r.pairs.map((p) => `${p.a} and ${p.b}: ${p.sets}`).join("; ") : "-"} |`,
     ),
     "",
     "Pairs of ideas that one mix-up can come from, and the best check for telling them apart:",
@@ -169,7 +190,7 @@ export function ideasReviewSheet(
   for (const [k, mixUps] of [...pairs].sort()) {
     const [a, b] = k.split("-");
     let best = { key: "", sets: 0 };
-    for (const r of rows)
+    for (const r of rows.filter((x) => !x.reviewOnly))
       for (const p of r.pairs)
         if (((p.a === a && p.b === b) || (p.a === b && p.b === a)) && p.sets > best.sets)
           best = { key: r.key, sets: p.sets };
@@ -202,6 +223,24 @@ export function ideasReviewSheet(
   }
   out.push(MARK, "", "## 6. Messages", "", "| When | English | Afrikaans |", "| --- | --- | --- |");
   for (const [k, t] of Object.entries(content.messages)) out.push(`| ${k} | ${t.en} | ${t.af} |`);
-  out.push("", MARK, "");
+  out.push(
+    "",
+    MARK,
+    "",
+    "## 7. What parents are told (draft wording)",
+    "",
+    "From `src/learning/why-wording.ts`. Each message has three separate parts, so a parent can tell what Learners saw from what it thinks may be happening. {child} is the nickname; {days} the number of different days. Case D says the child was unsure or guessed only when that was recorded.",
+    "",
+    "| Message | Part | English | Afrikaans |",
+    "| ------- | ---- | ------- | --------- |",
+    ...Object.entries(WHY_WORDS).flatMap(([key, w]) =>
+      (["saw", "think", "next"] as const).map(
+        (part) => `| ${key} | ${PART[part]} | ${w[part].en} | ${w[part].af} |`,
+      ),
+    ),
+    "",
+    MARK,
+    "",
+  );
   return { markdown: out.join("\n"), pictures };
 }

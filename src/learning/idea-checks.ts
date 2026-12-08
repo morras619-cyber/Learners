@@ -41,6 +41,13 @@ const N = (n: number, unit = ""): Option => ({
   value: n,
 });
 const W = (word: string): Option => ({ id: `w:${word}`, value: null, word });
+/** A mixed number as a child writes it, NOT simplified (CAPS Grade 6 p. 227): "6 2/4", "3/4", "5". */
+const M = (whole: number, n: number, d: number): Option => ({
+  id: n === 0 ? `${whole}` : whole === 0 ? `${n}/${d}` : `${whole} ${n}/${d}`,
+  value: whole + n / d,
+});
+/** n/d written as a mixed number with the same bottom number: 54/4 -> "13 2/4". */
+const asMixed = (n: number, d: number) => M(Math.floor(n / d), n % d, d);
 const same = (a: number | null, b: number | null) =>
   a !== null && b !== null && Math.abs(a - b) < 1e-9;
 
@@ -90,6 +97,11 @@ function build(
 
 export type CheckKind = {
   idea: Idea;
+  /**
+   * Made and shown to the teacher, but NOT used as evidence or to choose between ideas until a
+   * teacher has reviewed its predicted wrong answers (founder instruction, revision 2).
+   */
+  reviewOnly?: true;
   /** How the question is shown: a picture, numbers only, or a short story. */
   shown: "picture" | "numbers" | "story";
   /** Which "How did you work it out?" choices fit (content reasons.forKind). */
@@ -274,18 +286,43 @@ export const IDEA_CHECKS: Record<string, CheckKind> = {
       );
     },
   },
-  I4_to_improper: {
+  // Mixed numbers: add or take away, wholes and parts separately, regrouping when needed (CAPS
+  // Grade 6 p. 227: 2 3/5 + 3 4/5 = 5 7/5 = 6 2/5). Converting to improper fractions is NOT
+  // tested: CAPS p. 227 says learners are not expected to know rules for converting.
+  I4_add_mixed: {
     idea: "I4",
     shown: "numbers",
     reasonKind: "mixed",
     make(rng) {
-      const w = randomInt(rng, 1, 5),
-        d = randomInt(rng, 2, 9),
-        n = randomInt(rng, 1, d - 1);
-      return build(rng, "I4_to_improper", { w, n, d }, F(w * d + n, d), [
-        { ...F(w + n, d), idea: "I4", mixUp: "MIXED_CONVERSION" },
-        F(w * n, d),
-        F(n, d),
+      const d = randomInt(rng, 3, 8),
+        a = randomInt(rng, 1, 4),
+        c = randomInt(rng, 1, 4),
+        b = randomInt(rng, 1, d - 1),
+        e = randomInt(rng, 1, d - 1);
+      if (b + e <= d) return null; // the parts must make more than a whole: regrouping needed
+      return build(rng, "I4_add_mixed", { a, b, c, e, d }, M(a + c + 1, b + e - d, d), [
+        { ...F(b + e, d), idea: "I4", mixUp: "MIXED_DROPS_WHOLE" },
+        { ...M(a + c, b + e, 2 * d), idea: "I1", mixUp: "ADDS_TOPS_AND_BOTTOMS" },
+        // Regrouped the parts but did not add the new whole: a regrouping slip, no idea predicted.
+        M(a + c, b + e - d, d),
+      ]);
+    },
+  },
+  I4_subtract_mixed: {
+    idea: "I4",
+    shown: "numbers",
+    reasonKind: "mixed",
+    make(rng) {
+      const d = randomInt(rng, 3, 8),
+        c = randomInt(rng, 1, 3),
+        a = c + randomInt(rng, 2, 4),
+        b = randomInt(rng, 1, d - 2),
+        e = randomInt(rng, b + 1, d - 1); // e > b: a whole must be broken into parts
+      return build(rng, "I4_subtract_mixed", { a, b, c, e, d }, M(a - c - 1, d + b - e, d), [
+        { ...M(a - c, e - b, d), idea: "I4", mixUp: "MIXED_SUBTRACTS_BACKWARDS" },
+        // Broke a whole into parts but did not take it from the wholes: no idea predicted.
+        M(a - c, d + b - e, d),
+        M(a - c - 1, e - b, d),
       ]);
     },
   },
@@ -306,7 +343,7 @@ export const IDEA_CHECKS: Record<string, CheckKind> = {
         { a, d, N: total },
         N(a * m),
         [{ ...N(m), idea: "I5", mixUp: "OF_DIVIDES_ONLY" }, ...swap, N(total * d)],
-        { kind: "groups", groups: d, per: m, take: 0 },
+        { kind: "groups", groups: d, per: m, take: 0, half: false },
       );
     },
   },
@@ -337,6 +374,28 @@ export const IDEA_CHECKS: Record<string, CheckKind> = {
           })),
         },
       );
+    },
+  },
+  // CAPS Grade 6 pp. 226-227: answers can be a whole number, a fraction or a mixed number
+  // (1/4 of 18, then 3/4 of 18). REVIEW ONLY: a wrong answer here may come from handling the
+  // left-over part (for example dropping it), not from the idea, so it is not evidence yet.
+  I5_mixed_answer: {
+    idea: "I5",
+    shown: "numbers",
+    reasonKind: "of_amount",
+    reviewOnly: true,
+    make(rng) {
+      const d = pick(rng, [3, 4, 5, 8, 10]),
+        a = randomInt(rng, 2, d - 1),
+        total = randomInt(rng, d + 1, 30);
+      if ((a * total) % d === 0) return null; // the answer must not be a whole number
+      return build(rng, "I5_mixed_answer", { a, d, N: total }, asMixed(a * total, d), [
+        { ...asMixed(total, d), idea: "I5", mixUp: "OF_DIVIDES_ONLY" },
+        { ...asMixed(total * d, a), idea: "I1", mixUp: "OF_SWAPS_NUMBERS" },
+        // Shared, took the groups, but dropped the part left over: no idea predicted.
+        N(a * Math.floor(total / d)),
+        N(a * total),
+      ]);
     },
   },
   I6_fraction_to_percent: {
@@ -455,6 +514,28 @@ export const IDEA_CHECKS: Record<string, CheckKind> = {
 };
 
 export const CHECK_KEYS = Object.keys(IDEA_CHECKS);
+/** The checks that may be used as evidence and to choose between ideas (not review-only). */
+export const DIAGNOSTIC_CHECK_KEYS = CHECK_KEYS.filter((k) => !IDEA_CHECKS[k].reviewOnly);
+
+/** The value of an answer as written: "6 2/4", "13/4", "R15", "60%", "7". Null for words. */
+export function answerValue(id: string): number | null {
+  let m = /^(\d+) (\d+)\/(\d+)$/.exec(id);
+  if (m) return Number(m[1]) + Number(m[2]) / Number(m[3]);
+  m = /^(\d+)\/(\d+)$/.exec(id);
+  if (m) return Number(m[1]) / Number(m[2]);
+  m = /^R?(\d+)%?$/.exec(id);
+  return m ? Number(m[1]) : null;
+}
+
+/**
+ * Is this answer right? Any EQUAL value is right: 4 2/4 and 4 1/2, or 5 7/5 and 6 2/5 (CAPS
+ * Grade 6 p. 227: learners are not expected to know rules for simplifying). Words must match.
+ */
+export function isRightAnswer(check: Pick<MadeCheck, "correct">, answer: string): boolean {
+  if (answer === check.correct) return true;
+  const v = answerValue(answer);
+  return v !== null && same(v, answerValue(check.correct));
+}
 
 /** One check of this kind, with new numbers until the choices are sound. */
 export function makeCheck(key: string, rng: Rng): MadeCheck {
@@ -491,6 +572,8 @@ export const SWEEP_SETS = 200;
 export type SweepRow = {
   key: string;
   idea: Idea;
+  /** Shown to the teacher only; not used as evidence until reviewed. */
+  reviewOnly: boolean;
   /** Ideas this check predicts an answer for. */
   ideas: Idea[];
   /** For each idea alone: how many of the sets give it a wrong answer to show. */
@@ -514,6 +597,14 @@ export function separationSweep(rngFor: (key: string) => Rng, sets = SWEEP_SETS)
         .slice(i + 1)
         .map((b) => ({ a, b, sets: made.filter((m) => separates(m, [a, b])).length })),
     );
-    return { key, idea: IDEA_CHECKS[key].idea, ideas, single, pairs, of: sets };
+    return {
+      key,
+      idea: IDEA_CHECKS[key].idea,
+      reviewOnly: !!IDEA_CHECKS[key].reviewOnly,
+      ideas,
+      single,
+      pairs,
+      of: sets,
+    };
   });
 }

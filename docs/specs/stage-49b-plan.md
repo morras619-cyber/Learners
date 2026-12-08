@@ -1,9 +1,9 @@
 # Stage 49b: understanding WHY a child gets fractions wrong, and teaching the idea
 
 Status: **version 2 confirmed by the founder (8 December 2026). Part 49b-2 (the evidence rules)
-approved. Part 49b-3 (the draft teaching content) was reviewed by the founder: revision
-required. The revision (section 15) is built and waiting for the founder's review; 49b-4 is not
-authorised. Nothing new reaches children or parents.** Version 1 was reviewed the same day: the direction and scope
+approved. Part 49b-3 (the draft teaching content) has had two reviews; revision 2 (section 16)
+is built and waiting for the founder's review. 49b-4 is not authorised. Nothing new reaches
+children or parents.** Version 1 was reviewed the same day: the direction and scope
 were approved, with the decisions and corrections now written in (section 0).
 
 Scope: **Grade 6 fractions only.** No other grades or subjects. Other subjects keep today's
@@ -397,6 +397,11 @@ Word document.
 14. Browser test of the whole flow with made-up data, with screenshots.
 15. **By hand:** the founder, then the teacher, work through each idea's teaching and judge
     whether it actually explains the idea and whether B is a different way in.
+16. **On a phone (49b-4, founder instruction):** the I3 explanation B number lines (eighth-jumps
+    with small labels) and the I4 number lines to 4 are checked on a real phone screen: every
+    label readable and no jump hidden. Recorded now; not started.
+17. Only a wrong idea check that shows the suspected mix-up counts as evidence; a check from a
+    review-only kind never counts; case D says "unsure" or "guessed" only when recorded.
 
 ## 11. Built in parts, with a report and a stop after each
 
@@ -502,3 +507,33 @@ The founder reviewed the Word document: a worthwhile draft, **not approved for 4
 Also: the "fraction of" checks now use only numbers where the swapped answer is a whole number,
 so I1 and I5 are told apart in every set shown (the old "about 6 in 10" note no longer applies).
 Content version: "2026-12 draft 2". Still draft; nothing is shown to children.
+
+## 16. 49b-3 revision 2 after the second review (8 December 2026)
+
+The second review (an independent read of the code on this branch) found that the evidence
+rules could count answers that do not support a conclusion, and some content did not match the
+Grade 6 curriculum. Approved to implement by the founder the same day. Checked against the
+documents in `docs/sources/`: **CAPS Mathematics Intermediate Phase Grades 4-6 (2011)** and the
+**Grade 6 Mathematics ATP 2023/24**. The 2026 Grade 6 ATP has not been checked (not in the
+project).
+
+| Finding                                                     | What changed                                                                                                                                                                                                                                                                                 |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Case B counted every wrong I1/I7 check                      | `why.ts`: only a check whose wrong answer shows the suspected mix-up (`gap_shown`) counts; `wrong_other` concludes nothing, not even a partial fit. Regression tests for I1, I7, a real match, and many unrelated errors.                                                                    |
+| Case D could tell parents a child guessed when they had not | `whyHard` now says how case D was reached (`said`, `scattered`, `both`). `src/learning/why-wording.ts` holds the draft parent wording with a separate message for each; only "said" and "both" mention being unsure or guessing. Test for the scattered route.                               |
+| Case B wording covered only the top and bottom numbers      | "What a fraction represents: the whole, its equal parts, and the part we are talking about" (covers I1 and I7).                                                                                                                                                                              |
+| I4 tested conversion to improper fractions                  | CAPS Grade 6 p. 227: not expected. `I4_to_improper` removed. New `I4_add_mixed` and `I4_subtract_mixed` need regrouping, the CAPS way (2 3/5 + 3 4/5 = 5 7/5 = 6 2/5). I4 A and B rewritten: wholes and parts, swapping 4 quarters for a whole; no conversion rule anywhere.                 |
+| I5 only had whole-number answers                            | CAPS pp. 226-227: answers can be whole, fraction or mixed. I5 A and B now show 1/4 of 18 = 4 1/2; the child wording names all three. New check `I5_mixed_answer` (fraction or mixed answers), **review only**: made and shown, never evidence or used to choose, until a teacher reviews it. |
+| Unsimplified answers                                        | CAPS p. 227: no rules for simplifying expected. `isRightAnswer` accepts any equal value (4 2/4 = 4 1/2; 5 7/5 = 6 2/5); generated checks never show an equal value as a wrong choice (tested over 200 sets per check).                                                                       |
+| I6 screen 5                                                 | The shortcut, not the per cent, fails for 1/3: "1/3 can still be written as a per cent, just not with this shortcut." Checks stay within CAPS p. 266 (denominators 2, 4, 5, 10, 20, 25, 50).                                                                                                 |
+| I3 scope                                                    | Kept: one denominator a multiple of the other (CAPS p. 226, ATP).                                                                                                                                                                                                                            |
+| I7 B screen 4                                               | Split: screen 4 shows part + part = whole; new screen 5 says what 2/3 and 3/2 compare and why neither answers "what part of all the marbles".                                                                                                                                                |
+| I8 B encouraged key words                                   | Rewritten: the story frame plus a bar drawing (the whole rope, the piece cut off, the missing piece). "With any story, ask: what is the whole, what are the parts, and which one is missing?" The limit (few word-problem types) stays stated.                                               |
+
+Also: the content file lists its curriculum sources with pages (`sources`), shown at the top of
+the review sheet; content version "2026-12 draft 3"; the parent wording is in the review sheet
+(section 7). **Flagged, not changed (outside 49b-3):** today's Grade 6 fractions check-up
+(`data/diagnostics/grade6_fractions.json`) still has a "simplify" question that accepts only the
+simplest form and two conversion questions (mixed to improper and back), and one of its
+mix-up texts says "Struggles". CAPS p. 227 bears on these; the founder decides whether and when
+to change them. CAPS (p. 226) puts Grade 6 common fractions in Term 1; the 2023/24 ATP in Term 2.

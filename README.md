@@ -771,8 +771,8 @@ that is already in the database.
     confirmed):** find the missing idea and teach it (`docs/specs/stage-49b-plan.md`), released
     only after a Grade 6 teacher's review (`docs/review/stage-49b-teacher-review.md`). **49b-2
     approved:** the evidence rules (ideas, the four cases, overlaps, the teaching record). **49b-3
-    revised after the founder's review (plan section 15), waiting for review; 49b-4 not
-    authorised:** the draft teaching content (8 ideas, explanations A and B with
+    revised twice (plan sections 15 and 16; checked against CAPS and the 2023/24 ATP), waiting
+    for review; 49b-4 not authorised:** the draft teaching content (8 ideas, explanations A and B with
     pictures, 17 idea checks, reason choices, EN/AF), the separation sweep, and the teacher review
     in Word (`docs/review/word/13-grade6-fractions-ideas.docx`); nothing shown to children.
 

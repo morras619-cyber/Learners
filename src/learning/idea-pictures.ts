@@ -34,7 +34,7 @@ export const IdeaPicture = z.discriminatedUnion("kind", [
   /** A number line from 0 to `max`, with tick rows (one per denominator), points and jumps. */
   z.object({
     kind: z.literal("numberLine"),
-    max: z.number().int().min(1).max(3),
+    max: z.number().int().min(1).max(4),
     ticks: z.array(z.number().int().min(1).max(12)).min(1).max(3),
     /** Write the fractions under the ticks (off when the picture must not give the answer). */
     tickLabels: z.boolean().default(true),
@@ -67,6 +67,8 @@ export const IdeaPicture = z.discriminatedUnion("kind", [
     groups: z.number().int().min(1).max(6),
     per: z.number().int().min(1).max(12),
     take: z.number().int().min(0),
+    /** Each group also gets half a dot (a share of the ones left over, cut in half). */
+    half: z.boolean().default(false),
     label: Label.optional(),
   }),
   /** Red and blue marbles; a ring around the red ones, or around all of them. */
@@ -225,7 +227,7 @@ export function drawPicture(p: IdeaPicture, lang: Lang): string {
       const gw = (W - 10) / p.groups,
         dot = 9,
         cols = Math.min(p.per, p.groups === 1 ? 6 : 2),
-        rows = Math.ceil(p.per / cols);
+        rows = Math.ceil((p.per + (p.half ? 1 : 0)) / cols);
       const gh = rows * 24 + 16;
       const body = Array.from({ length: p.groups }, (_, g) => {
         const gx = 5 + g * gw;
@@ -235,6 +237,12 @@ export function drawPicture(p: IdeaPicture, lang: Lang): string {
           const cx = gx + gw / 2 + ((k % cols) - (cols - 1) / 2) * 24,
             cy = 6 + 20 + Math.floor(k / cols) * 24;
           s += `<circle cx="${cx}" cy="${cy}" r="${dot}" fill="${on ? COLOURS.teal : "#a1a1aa"}"/>`;
+        }
+        if (p.half) {
+          const k = p.per,
+            cx = gx + gw / 2 + ((k % cols) - (cols - 1) / 2) * 24,
+            cy = 6 + 20 + Math.floor(k / cols) * 24;
+          s += `<path d="M ${cx - dot} ${cy + 3} A ${dot} ${dot} 0 0 1 ${cx + dot} ${cy + 3} Z" fill="#f59e0b" stroke="${INK}" stroke-width="1.5"/>`;
         }
         return s;
       }).join("");

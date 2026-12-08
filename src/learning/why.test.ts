@@ -22,6 +22,7 @@ import {
   type ReasonRecord,
   type WhyInput,
 } from "./why";
+import { parentWhy, WHY_WORDS } from "./why-wording";
 
 /** 10:00 in South Africa on 1 March 2027 plus `d` days. */
 const day = (d: number, minute = 0) => new Date(Date.UTC(2027, 2, 1 + d, 8, minute));
@@ -164,6 +165,113 @@ describe("the four cases need several questions and days", () => {
       checks: s.checks.map((c) => ({ ...c, afterTeaching: true })),
     };
     expect(whyHard(supported).show).toBeNull();
+  });
+});
+
+describe("revision 2: evidence must match what it claims (founder review)", () => {
+  // Sipho's answers keep their meaning mix-up; only the idea checks change.
+  const siphoWith = (checks: IdeaCheck[]) => ({ ...sipho(), checks });
+
+  it("an unrelated wrong answer on an I1 check is not evidence about the meaning", () => {
+    const unrelated = [
+      check(0, "I1", false, { mixUp: null }),
+      check(1, "I1", false, { mixUp: "OF_DIVIDES_ONLY" }),
+    ];
+    for (const c of unrelated) expect(checkResult(c, "I1")).toBe("wrong_other");
+    expect(whyHard(siphoWith(unrelated)).show).not.toBe("meaning");
+  });
+
+  it("an unrelated wrong answer on an I7 check is not evidence about the meaning", () => {
+    const unrelated = [
+      check(0, "I7", false, { mixUp: "NO_COMMON_DENOMINATOR" }),
+      check(1, "I7", false, { mixUp: null }),
+    ];
+    for (const c of unrelated) expect(checkResult(c, "I7")).toBe("wrong_other");
+    expect(whyHard(siphoWith(unrelated)).show).not.toBe("meaning");
+  });
+
+  it("wrong answers that match the predicted mix-up do count (I1 and I7)", () => {
+    expect(whyHard(sipho()).show).toBe("meaning");
+    const i7 = [
+      check(0, "I7", false, { mixUp: "PART_TO_PART" }),
+      check(1, "I7", false, { mixUp: "PART_TO_PART" }),
+    ];
+    for (const c of i7) expect(checkResult(c, "I7")).toBe("gap_shown");
+    expect(whyHard(siphoWith(i7))).toMatchObject({ show: "meaning" });
+  });
+
+  it("unrelated errors can never make case B on their own, however many", () => {
+    const many = [0, 1, 2, 3].flatMap((d) => [
+      check(d, "I1", false, { mixUp: null }),
+      check(d, "I7", false, { mixUp: "OF_DIVIDES_ONLY" }),
+    ]);
+    // With a likely meaning mix-up in the answers: still not shown, and the checks add nothing.
+    expect(whyHard(siphoWith(many)).show).toBeNull();
+    // Checks alone: not even a partial fit.
+    const alone = whyHard(child([], many));
+    expect(alone.show).toBeNull();
+    if (alone.show === null) expect(alone.fits).not.toContain("meaning");
+  });
+
+  it("a check not yet reviewed by a teacher is never evidence", () => {
+    const reviewOnly = sipho().checks.map((c) => ({ ...c, reviewOnly: true }));
+    expect(whyHard(siphoWith(reviewOnly)).show).toBeNull();
+    const right = [0, 2].map((d) => check(d, "I5", true, { reviewOnly: true }));
+    expect(suspicion([check(0, "I5", false, { mixUp: "OF_DIVIDES_ONLY" }), ...right], "I5")).toBe(
+      "open",
+    );
+  });
+
+  it("case D through scattered mistakes alone never says the child was unsure or guessed", () => {
+    const w = whyHard(
+      child([
+        calc(0, false, { misconception: "NO_COMMON_DENOMINATOR" }),
+        calc(0, false, { misconception: "EQUIV_CHANGES_ONE_PART" }),
+        calc(1, false, { misconception: "MIXED_DROPS_WHOLE" }),
+      ]),
+    );
+    expect(w).toMatchObject({ show: "unsure", route: "scattered" });
+    for (const lang of ["en", "af"] as const) {
+      const words = parentWhy(w, "Musa", lang);
+      expect(`${words.saw} ${words.think}`).not.toMatch(/sure|guess|seker|geraai/i);
+    }
+  });
+
+  it("case D from what the child said: says so", () => {
+    const w = whyHard(musa());
+    expect(w).toMatchObject({ show: "unsure", route: "said" });
+    expect(parentWhy(w, "Musa", "en").saw).toMatch(/I'm not sure yet/);
+  });
+});
+
+describe("parent wording (draft, plan 8.1)", () => {
+  const all = Object.entries(WHY_WORDS).flatMap(([key, w]) =>
+    (["saw", "think", "next"] as const).flatMap((part) =>
+      (["en", "af"] as const).map((l) => ({ where: `${key}.${part}.${l}`, text: w[part][l] })),
+    ),
+  );
+
+  it("case B speaks of what a fraction represents (it covers I1 and I7)", () => {
+    expect(WHY_WORDS.meaning.think.en).toMatch(/what a fraction represents/);
+    expect(WHY_WORDS.meaning.think.en).not.toMatch(/top and bottom/);
+  });
+
+  it("never labels, never certain, no percentages; both languages filled", () => {
+    for (const { where, text } of all) {
+      expect(text, where).toBeTruthy();
+      expect(text, where).not.toMatch(
+        /struggl|master|proven|prove|diagnos|identified|definitely|certainly|%|sukkel|bemeester|bewys dat/i,
+      );
+    }
+    // The "what we think" part is always tentative.
+    for (const [key, w] of Object.entries(WHY_WORDS))
+      expect(w.think.en, key).toMatch(/suggest|appears|may|don't know|Not enough/);
+  });
+
+  it("only the 'said' routes mention being unsure or guessing", () => {
+    for (const [key, w] of Object.entries(WHY_WORDS))
+      if (!key.startsWith("unsure_said") && key !== "unsure_both")
+        expect(`${w.saw.en} ${w.think.en}`, key).not.toMatch(/sure yet|guess/i);
   });
 });
 
