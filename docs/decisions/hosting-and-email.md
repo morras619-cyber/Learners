@@ -62,6 +62,16 @@ If you choose AWS for hosting, use **Amazon SES in Cape Town** and let me make t
 change to send through its API. Otherwise, use the hosting provider's own South African email,
 and keep a dedicated service as a fall-back.
 
+## Founder decision, 8 December 2026: no paid email for reminders or summaries
+
+Nothing is sent by email that would cost money. Reminders, the "ready for the test" card and
+parent notes reach families as **notifications from the app on their phone** (web push from the
+home-screen apps added in Stage 41), not by email. The weekly summary email above is dropped.
+
+Still open: sign-up confirmation and password reset need some email. The free options are the
+SA host's own email (often included in the hosting package) or a provider's free tier; to be
+chosen with the hosting decision. Phone notifications: see open question 83.
+
 ## What happens after you decide
 
 1. You create the account(s) and add a payment method (I can't do that for you).

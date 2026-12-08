@@ -70,9 +70,9 @@ a day count as busy unless the parent says otherwise.
 kind of event. The child cannot type anything (CLAUDE.md: no free-text fields for children); the
 child can tap "done" on homework and projects, and tap to start today's study session.
 
-**Reminders** are shown in the app (parent dashboard and child home screen). Email reminders
-come later, after the email provider decision (`docs/decisions/hosting-and-email.md`); they would
-cost money at scale.
+**Reminders** are shown in the app (parent dashboard and child home screen). Reminders will not
+be emailed (founder decision, 8 December 2026: nothing that costs money is sent by email); they
+are planned as notifications from the app on the phone (`docs/decisions/hosting-and-email.md`).
 
 ## 4. Exam preparation (study plans)
 
