@@ -589,6 +589,9 @@ Checked against the code, not from memory:
    meets decision 1; mistake-specific hints for tap questions wait until their wrong options are
    linked to written, reviewed mix-ups.
 5. **Retries and twins (decision 9):** never counted as evidence. Already true; kept.
-6. **Checks:** with the test mail server running again, the browser tests that failed in the
-   first run now pass, and all 2,801 unit and database tests pass. Everything is re-run with
-   the fixes.
+6. **Checks (full run, 8 December 2026):** all 2,801 unit and database tests pass; 62 of 65
+   browser tests pass. **3 browser tests fail** because I did not update their scripts for
+   the help step: they tap a wrong answer and expect the answer card straight away, but now
+   "Not quite. Have another look." comes first (maths for Grades 1 and 7, spelling, and Grade 1
+   picture and letter-tile questions). The app behaves as designed; the scripts need the same
+   "finish the help" step the other tests already have. To fix with the 49a fixes.
