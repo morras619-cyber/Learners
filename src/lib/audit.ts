@@ -27,6 +27,8 @@ export type AuditAction =
   | "device.revoked"
   | "device.link_code_created"
   | "device.linked_with_code"
+  | "notifications.on"
+  | "notifications.off"
   | "admin.granted"
   | "admin.revoked"
   | "admin.content_status_changed";

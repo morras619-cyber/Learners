@@ -32,6 +32,11 @@ export type AppConfig = {
   mailTransport: "smtp" | "memory";
   /** May learners see curriculum content that is not yet teacher-approved? */
   allowDraftContent: boolean;
+  /**
+   * Stage 47: notifications on the phone (standard web push). Our own key pair, made once with
+   * `npm run push:keys`; null when not set (the app then offers no notifications).
+   */
+  push: { publicKey: string; privateKey: string; subject: string } | null;
 };
 
 export class ConfigError extends Error {
@@ -67,6 +72,15 @@ const envSchema = z.object({
   MAIL_TRANSPORT: z.enum(["smtp", "memory"]).optional(),
   ALLOW_DRAFT_CONTENT: booleanString.optional(),
   [DRAFT_OVERRIDE_VAR]: z.string().optional(),
+  // Stage 47: web push keys (base64url). Both or neither.
+  VAPID_PUBLIC_KEY: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{80,100}$/, { error: "must be a base64url public key" })
+    .optional(),
+  VAPID_PRIVATE_KEY: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{40,50}$/, { error: "must be a base64url private key" })
+    .optional(),
 });
 
 type Env = Record<string, string | undefined>;
@@ -124,6 +138,9 @@ export function parseConfig(env: Env): AppConfig {
   if (isProduction && e.MAIL_TRANSPORT === "memory") {
     problems.push("MAIL_TRANSPORT=memory is only for tests; production must send real email.");
   }
+  if (!!e.VAPID_PUBLIC_KEY !== !!e.VAPID_PRIVATE_KEY) {
+    problems.push("Set both VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY, or neither.");
+  }
   if (problems.length > 0) throw new ConfigError(problems);
 
   return {
@@ -142,6 +159,17 @@ export function parseConfig(env: Env): AppConfig {
     },
     mailTransport: e.MAIL_TRANSPORT ?? "smtp",
     allowDraftContent,
+    push:
+      e.VAPID_PUBLIC_KEY && e.VAPID_PRIVATE_KEY
+        ? {
+            publicKey: e.VAPID_PUBLIC_KEY,
+            privateKey: e.VAPID_PRIVATE_KEY,
+            // Push services want a way to reach the sender: our site's address (https only).
+            subject: e.APP_URL.startsWith("https://")
+              ? e.APP_URL.replace(/\/+$/, "")
+              : "mailto:no-reply@localhost",
+          }
+        : null,
   };
 }
 

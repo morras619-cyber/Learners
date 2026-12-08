@@ -66,6 +66,8 @@ export async function listDevices(db: Db, parentId: string) {
       createdAt: true,
       lastUsedAt: true,
       onlyChosen: true,
+      notifyOn: true,
+      notifyTime: true,
       children: {
         select: { learnerProfile: { select: { nickname: true } } },
         orderBy: { learnerProfile: { createdAt: "asc" } },
@@ -88,6 +90,8 @@ export async function revokeDevice(db: Db, parentId: string, deviceId: string) {
     where: { familyDeviceId: deviceId, revokedAt: null },
     data: { revokedAt: now },
   });
+  // Stage 47: a removed phone gets no more notifications.
+  await db.pushSubscription.deleteMany({ where: { familyDeviceId: deviceId } });
   await audit(db, {
     action: "device.revoked",
     actorType: "parent",
@@ -100,10 +104,14 @@ export async function revokeDevice(db: Db, parentId: string, deviceId: string) {
 
 /** Stop ALL of a parent's devices and child sessions (e.g. when consent is withdrawn). */
 export async function revokeAllDevices(
-  db: Pick<Db, "familyDevice" | "learnerSession">,
+  db: Pick<Db, "familyDevice" | "learnerSession" | "pushSubscription">,
   parentId: string,
 ) {
   const now = new Date();
+  // Stage 47: no more notifications to the parent's phones or the children's phones.
+  await db.pushSubscription.deleteMany({
+    where: { OR: [{ userId: parentId }, { familyDevice: { userId: parentId } }] },
+  });
   await db.learnerSession.updateMany({
     where: { familyDevice: { userId: parentId }, revokedAt: null },
     data: { revokedAt: now },

@@ -47,14 +47,15 @@ addresses cannot be typed in.
 
 ## Family devices and children's log-ins
 
-| Table                     | Field(s)                                                                    | Why                                                                                                                                                                       |
-| ------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| family_devices            | parent, hash of the device token, set-up / last-used / removed time         | Lets children log in with a PIN only on devices their parent set up. No device name, model, IP or browser stored                                                          |
-| learner_sessions          | child, device, hash of the session token, start / expiry (2 h) / ended time | Keeps a child logged in for a short time; gives access to that one child only. Database refuses sessions longer than 12 hours                                             |
-| family_devices.onlyChosen | yes / no                                                                    | Stage 41: yes for a child's phone linked with a code, which shows only the children chosen for it                                                                         |
-| family_device_children    | device, child                                                               | Stage 41: which children a phone linked with a code may show. Deleted with the child or the device                                                                        |
-| device_link_codes         | parent, hash of the one-time code, made / end (10 min) / used time          | Stage 41: links a child's own phone without the parent logging in on it. Works once; deleted a day after it ends. Database refuses codes that last longer than 30 minutes |
-| device_link_code_children | code, child                                                                 | Stage 41: the children a link code is for. Deleted with the code, the child or the parent                                                                                 |
+| Table                               | Field(s)                                                                    | Why                                                                                                                                                                                               |
+| ----------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| family_devices                      | parent, hash of the device token, set-up / last-used / removed time         | Lets children log in with a PIN only on devices their parent set up. No device name, model, IP or browser stored                                                                                  |
+| learner_sessions                    | child, device, hash of the session token, start / expiry (2 h) / ended time | Keeps a child logged in for a short time; gives access to that one child only. Database refuses sessions longer than 12 hours                                                                     |
+| family_devices.onlyChosen           | yes / no                                                                    | Stage 41: yes for a child's phone linked with a code, which shows only the children chosen for it                                                                                                 |
+| family_device_children              | device, child                                                               | Stage 41: which children a phone linked with a code may show. Deleted with the child or the device                                                                                                |
+| device_link_codes                   | parent, hash of the one-time code, made / end (10 min) / used time          | Stage 41: links a child's own phone without the parent logging in on it. Works once; deleted a day after it ends. Database refuses codes that last longer than 30 minutes                         |
+| device_link_code_children           | code, child                                                                 | Stage 41: the children a link code is for. Deleted with the code, the child or the parent                                                                                                         |
+| family_devices.notifyOn, notifyTime | yes / no, a time (14:00-18:30)                                              | Stage 47: the parent switched on one daily "Time for today's adventure!" reminder for this phone, and when. Off unless the parent turns it on; switching off deletes the phone's delivery address |
 
 Cookies: `learners.family_device` (random token, 180 days, HttpOnly) and
 `learners.child_session` (random token, 2 hours, HttpOnly). Neither contains personal data.
@@ -63,6 +64,22 @@ is shown as text and as a QR code drawn by our own server; tries to use a code a
 together for everyone (rate-limit key `app:linkcode:tries`, no IP), and codes made per parent
 (`app:linkcode:<parent ID>`). The child's data download lists the linked phones that show the
 child (dates only).
+
+## Phone notifications (Stage 47)
+
+Sent with standard web push: the phone's own browser gives us a delivery address at Google,
+Apple or Mozilla's push service and two keys; each message is encrypted for that phone. No
+email, no SMS, nothing paid. Lawyer question: open question 83.
+
+| Table                 | Field(s)                                                                                                                         | Why                                                                                                                                                                                                                                     |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| push_subscriptions    | delivery address (URL), two keys, the parent **or** the linked child phone it belongs to (never a child), added / last-sent time | So a notification can reach a phone the person allowed. Deleted when the person stops notifications, the phone is removed, the push service says the address is gone, or the account is deleted. Nothing else about the phone is stored |
+| notification_settings | parent, four on/off choices (answers to check, coming up, ready for the test, help tonight), a time (07:00-19:30)                | The parent's own choices. Deleted with the account                                                                                                                                                                                      |
+| notifications_sent    | parent or linked phone, kind of notification, what it was about (a test's ID or a day), sent time                                | So the same notification is never sent twice. Deleted after 30 days                                                                                                                                                                     |
+
+What a notification shows on the lock screen: no nickname, no event title or anything the
+family typed; only the subject name, the kind of event and the day. Nothing is sent between
+20:00 and 07:00, and a child's phone never after 19:00.
 
 **Not collected:** surname, photo, date of birth, ID number, address, school, phone, email,
 free-text answers outside practice tests (Stage 46 allows short typed answers in practice tests

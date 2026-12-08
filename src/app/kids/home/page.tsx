@@ -11,7 +11,11 @@ import {
 } from "@/curriculum/browse";
 import { Buddy } from "@/components/kids/Buddy";
 import { SoundToggle } from "@/components/kids/SoundToggle";
-import { requireChild } from "@/lib/child-session";
+import { getDeviceToken, requireChild } from "@/lib/child-session";
+import { findDevice } from "@/lib/family-device";
+import { deviceMayNotify } from "@/lib/push";
+import { PushButton } from "@/components/PushButton";
+import { addDevicePhoneAction } from "../../account/notifications/actions";
 import { getConfig } from "@/lib/config";
 import { switchChildAction } from "../actions";
 import { totalXp } from "@/practice/session";
@@ -19,7 +23,14 @@ import { KidsPage } from "../KidsPage";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
 import { checkupTopicIds, topicDiagnosis } from "@/diagnosis/report";
-import { BTN_QUIET, cardClass, IconTile, SOFT_SHADOW, type Accent } from "@/components/kids/ui";
+import {
+  BTN_PRIMARY,
+  BTN_QUIET,
+  cardClass,
+  IconTile,
+  SOFT_SHADOW,
+  type Accent,
+} from "@/components/kids/ui";
 import {
   ArrowRight,
   BookIcon,
@@ -92,6 +103,10 @@ async function ChildHome() {
   });
   const showMission = mission !== null && mission.steps.length > 0;
   const soon = (due.length > 0 ? due : week.filter((e) => e.day <= addDays(today, 2))).slice(0, 3);
+  // Stage 47: the parent switched on the daily reminder for this phone; the child allows it.
+  const device = await findDevice(getDb(), await getDeviceToken());
+  const mayNotify = device ? await deviceMayNotify(getDb(), device.id) : null;
+  const pushKey = getConfig().push?.publicKey;
 
   return (
     <div lang={htmlLang(learner.language)} className="contents">
@@ -129,6 +144,20 @@ async function ChildHome() {
         </h1>
         <p className="text-2xl leading-tight font-extrabold text-[#1b2540]">{t.readyToLearn}</p>
       </div>
+
+      {pushKey && mayNotify && !mayNotify.subscribed && (
+        <div
+          className={`flex w-full flex-col gap-3 rounded-[24px] bg-white p-4 text-left ring-1 ring-black/5 ${SOFT_SHADOW}`}
+        >
+          <p className="text-xl font-bold">{t.notify.title}</p>
+          <PushButton
+            publicKey={pushKey}
+            save={addDevicePhoneAction}
+            className={BTN_PRIMARY}
+            labels={{ ...t.notify, turnOn: t.notify.allow }}
+          />
+        </div>
+      )}
 
       <XpCard xp={xp} m={m} />
 

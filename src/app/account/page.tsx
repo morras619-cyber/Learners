@@ -209,6 +209,13 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
         )}
       </section>
 
+      <Link
+        href="/account/notifications"
+        className="flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 text-lg font-semibold"
+      >
+        Notifications on your phone
+      </Link>
+
       <section className="flex flex-col gap-2">
         <h2 className="text-xl font-bold">What you agreed to</h2>
         <ul className="flex flex-col gap-2">
