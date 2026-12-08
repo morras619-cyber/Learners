@@ -21,6 +21,7 @@ import {
   topicOffers,
 } from "./activities";
 import { fromStored, type StoredContent } from "@/questions/import";
+import { WRITTEN_DB_TYPES } from "@/questions/written";
 import { practiceView, scriptedAnswer, startPractice, submitAnswer, tutorExample } from "./session";
 import { TOP_LEVEL } from "./levels";
 import { seededRng } from "./numbers";
@@ -138,7 +139,9 @@ describe("quick challenge", () => {
         subject: { code: "ENGHL" },
         grade: { number: 6 },
         kind: "topic",
-        objectives: { some: { questions: { some: { source: "authored" } } } },
+        objectives: {
+          some: { questions: { some: { source: "authored", type: { notIn: WRITTEN_DB_TYPES } } } },
+        },
       },
       orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
     });

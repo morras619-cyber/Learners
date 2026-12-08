@@ -22,6 +22,7 @@ import {
   QuestionImportError,
   readQuestionFile,
 } from "./import";
+import { WRITTEN_DB_TYPES } from "./written";
 
 const db = testDb();
 const DRAFTS = { allowDraftContent: true };
@@ -91,7 +92,8 @@ describe("importing question files", () => {
 
   it("stores every question as a draft with its full marking plan, once", async () => {
     const stored = await db.question.findMany({
-      where: { authoredKey: { startsWith: "NST-G6-" } },
+      // Tap questions only: the written questions (Stage 46) come from their own file.
+      where: { authoredKey: { startsWith: "NST-G6-" }, type: { notIn: WRITTEN_DB_TYPES } },
     });
     expect(stored.length).toBe(file().questions.length);
     expect(stored.every((q) => q.status === "draft" && q.source === "authored")).toBe(true);
@@ -321,7 +323,11 @@ describe("coverage of finished stages", () => {
         select: {
           code: true,
           topic: { select: { code: true } },
-          questions: { where: { authoredKey: { not: null } }, select: { type: true } },
+          // Everyday-practice questions only; written ones (Stage 46) are for practice tests.
+          questions: {
+            where: { authoredKey: { not: null }, type: { notIn: WRITTEN_DB_TYPES } },
+            select: { type: true },
+          },
         },
       });
       expect(objectives.length).toBeGreaterThan(0);
