@@ -24,7 +24,9 @@ import {
 } from "@/lib/calendar";
 import { deleteChild, exportChildData } from "@/lib/child-data";
 import {
+  answersToCheck,
   canPracticeTest,
+  checkTestAnswer,
   deletePracticeTest,
   practiceTestReport,
   practiceTestsForParent,
@@ -339,6 +341,26 @@ describe("another family cannot reach the owner's PRACTICE TESTS", () => {
       ChildNotFoundError,
     );
     expect(await deletePracticeTest(db, nosy.parentId, nosy.childId, id)).toBe(false);
+    // Written answers (Stage 46): the nosy parent can neither count nor mark the owner's.
+    await expect(answersToCheck(db, nosy.parentId, owner.childId)).rejects.toBeInstanceOf(
+      ChildNotFoundError,
+    );
+    await expect(
+      checkTestAnswer(db, nosy.parentId, {
+        childId: owner.childId,
+        testId: id,
+        index: 0,
+        ticked: [0],
+      }),
+    ).rejects.toBeInstanceOf(ChildNotFoundError);
+    expect(
+      await checkTestAnswer(db, nosy.parentId, {
+        childId: nosy.childId,
+        testId: id,
+        index: 0,
+        ticked: [0],
+      }),
+    ).toEqual({ ok: false, reason: "not_found" });
 
     expect(await db.practiceTest.findUniqueOrThrow({ where: { id } })).toEqual(before);
     expect(await db.practiceTestAnswer.count()).toBe(0);

@@ -184,6 +184,28 @@ export const en = {
     rightAnswer: "Right answer:",
     onPaper: "The real test also has parts on paper:",
     again: "Try another practice test",
+    // Stage 46: written answers.
+    yourAnswerHere: "Write your answer here",
+    lettersLeft: (n: number) => (n === 1 ? "1 letter left" : `${n} letters left`),
+    worth: (n: number) => (n === 1 ? "1 mark" : `${n} marks`),
+    onPaperNow: "Write this part on paper. Show a grown-up when you're done.",
+    wroteOnPaper: "I wrote it on paper",
+    typed: {
+      empty: "Write your answer first.",
+      too_long: "That's too long. Make it a bit shorter.",
+      not_allowed: "Use only letters, numbers and ordinary punctuation.",
+      long_number: "Numbers that long aren't needed here.",
+    },
+    waiting: "A grown-up will check this one.",
+    goodAnswer: "A good answer:",
+    youWrote: "You wrote:",
+    writtenOnPaper: "You wrote this one on paper.",
+    marksGot: (n: number, of: number) => `${n} of ${of} ${of === 1 ? "mark" : "marks"}`,
+    waitingMarks: (n: number) =>
+      n === 1
+        ? "1 mark is waiting for a grown-up to check."
+        : `${n} marks are waiting for a grown-up to check.`,
+    checkedByGrownUp: "Checked by a grown-up",
   },
   /** Daily missions, "Today's adventure" (Stage 32). */
   mission: {

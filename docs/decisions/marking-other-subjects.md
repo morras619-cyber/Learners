@@ -40,3 +40,13 @@
 
 Someone has to write each non-maths question, its answer key and its tempting wrong answers:
 teachers, licensed material, or drafts by Claude marked for teacher review. See open question 56.
+
+## Update, 7 December 2026 (Stage 46)
+
+The founder changed point 3 **for practice tests only**: in a practice test, children in Grades
+4-7 may type short answers (a word, a short answer, or 1-3 sentences, at most 300 characters).
+The app marks a typed answer only when it matches an accepted answer exactly (after tidying
+capitals, spaces and a final full stop); everything else goes to the parent with a marking guide
+(memo). Longer writing, such as a summary or a paragraph, is done on paper and only the parent's
+marks are stored. Everyday practice, missions and Grades 1-3 stay as decided above: tapping and
+the single spelled word. See `docs/specs/stage-46-written-answers-in-practice-tests.md`.

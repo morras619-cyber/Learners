@@ -11,6 +11,7 @@
  * - Every answer is stored, mastery is updated, and XP is given when the session is finished.
  * - Every function checks that the session belongs to the signed-in child.
  */
+import { WRITTEN_DB_TYPES } from "@/questions/written";
 import { isPictureWord, pictureName, PICTURES } from "@/questions/pictures";
 import { z } from "zod";
 import type { Db } from "@/db/client";
@@ -140,6 +141,8 @@ export async function questionsForTopics(
     where: {
       // Made by code, or hand-written with a marking plan (Stage 25a).
       OR: [{ source: "template" }, { source: "authored", authoredKey: { not: null } }],
+      // Written answers (Stage 46) are for practice tests only, never everyday practice.
+      type: { notIn: WRITTEN_DB_TYPES },
       status: { in: statuses },
       objective: {
         status: { in: statuses },

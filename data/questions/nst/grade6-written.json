@@ -1,0 +1,1051 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "NST",
+  "grade": 6,
+  "note": "Stage 46: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "questions": [
+    {
+      "id": "NST-G6-T1-01-01-W1",
+      "objective": "NST-G6-T1-01-01",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "What is the process called in which plants make their own food?",
+        "model": "photosynthesis",
+        "points": ["Writes “photosynthesis”"],
+        "accept": ["photosynthesis"]
+      },
+      "af": {
+        "prompt": "Wat word die proses genoem waarin plante hul eie voedsel maak?",
+        "model": "fotosintese",
+        "points": ["Skryf “fotosintese”"],
+        "accept": ["fotosintese"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T1-01-02-W1",
+      "objective": "NST-G6-T1-01-02",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Name the three things a plant needs to make food during photosynthesis.",
+        "model": "sunlight, carbon dioxide and water",
+        "points": ["Names all three: sunlight (light energy), carbon dioxide and water"],
+        "accept": [
+          "sunlight, carbon dioxide and water",
+          "sunlight, water and carbon dioxide",
+          "water, sunlight and carbon dioxide",
+          "water, carbon dioxide and sunlight",
+          "carbon dioxide, water and sunlight",
+          "carbon dioxide, sunlight and water",
+          "sunlight carbon dioxide water",
+          "light, carbon dioxide and water",
+          "sun, water and carbon dioxide"
+        ]
+      },
+      "af": {
+        "prompt": "Noem die drie dinge wat 'n plant nodig het om tydens fotosintese voedsel te maak.",
+        "model": "sonlig, koolstofdioksied en water",
+        "points": ["Noem al drie: sonlig (ligenergie), koolstofdioksied en water"],
+        "accept": [
+          "sonlig, koolstofdioksied en water",
+          "sonlig, water en koolstofdioksied",
+          "water, sonlig en koolstofdioksied",
+          "koolstofdioksied, water en sonlig",
+          "lig, koolstofdioksied en water",
+          "son, water en koolstofdioksied"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T1-01-02-W2",
+      "objective": "NST-G6-T1-01-02",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "In which part of a plant does most photosynthesis take place?",
+        "model": "leaves",
+        "points": ["Writes “leaves”"],
+        "accept": ["leaves", "leaf"]
+      },
+      "af": {
+        "prompt": "In watter deel van 'n plant vind die meeste fotosintese plaas?",
+        "model": "blare",
+        "points": ["Skryf “blare”"],
+        "accept": ["blare", "blaar"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T1-01-03-W1",
+      "objective": "NST-G6-T1-01-03",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Plants change some of the glucose they make into another substance to store it. What is it called?",
+        "model": "starch",
+        "points": ["Writes “starch”"],
+        "accept": ["starch"]
+      },
+      "af": {
+        "prompt": "Plante verander van die glukose wat hulle maak in 'n ander stof om dit te stoor. Wat word dit genoem?",
+        "model": "stysel",
+        "points": ["Skryf “stysel”"],
+        "accept": ["stysel"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T1-01-05-W1",
+      "objective": "NST-G6-T1-01-05",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Explain how plants and animals help each other through the gases they use and give off.",
+        "model": "Plants use carbon dioxide and give off oxygen during photosynthesis. Animals and people breathe in that oxygen and breathe out carbon dioxide, which plants use again.",
+        "points": [
+          "Plants give off oxygen that animals/people use for breathing",
+          "Animals/people give out carbon dioxide that plants use for photosynthesis"
+        ]
+      },
+      "af": {
+        "prompt": "Verduidelik hoe plante en diere mekaar help deur die gasse wat hulle gebruik en afgee.",
+        "model": "Plante gebruik koolstofdioksied en gee suurstof af tydens fotosintese. Diere en mense asem daardie suurstof in en asem koolstofdioksied uit, wat plante weer gebruik.",
+        "points": [
+          "Plante gee suurstof af wat diere/mense vir asemhaling gebruik",
+          "Diere/mense gee koolstofdioksied uit wat plante vir fotosintese gebruik"
+        ]
+      }
+    },
+    {
+      "id": "NST-G6-T1-02-01-W1",
+      "objective": "NST-G6-T1-02-01",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Which nutrient group gives us most of our energy?",
+        "model": "carbohydrates",
+        "points": ["Carbohydrates"],
+        "accept": ["carbohydrates", "carbohydrate", "starches and sugars", "carbs"]
+      },
+      "af": {
+        "prompt": "Watter voedingstofgroep gee ons die meeste van ons energie?",
+        "model": "koolhidrate",
+        "points": ["Koolhidrate"],
+        "accept": ["koolhidrate", "koolhidraat", "stysels en suikers"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T1-02-01-W2",
+      "objective": "NST-G6-T1-02-01",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Which nutrient group do we need for growth and repair of the body?",
+        "model": "proteins",
+        "points": ["Proteins"],
+        "accept": ["proteins", "protein", "proteins (body-building foods)"]
+      },
+      "af": {
+        "prompt": "Watter voedingstofgroep het ons nodig vir groei en herstel van die liggaam?",
+        "model": "proteïene",
+        "points": ["Proteïene"],
+        "accept": ["proteïene", "proteïen", "proteiene", "proteien"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T1-03-02-W1",
+      "objective": "NST-G6-T1-03-02",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "What is a balanced diet? Name two things it must also contain besides food from the nutrient groups.",
+        "model": "A balanced diet has enough food from all four nutrient groups (carbohydrates, proteins, fats, and vitamins and minerals), as well as water and fibre.",
+        "points": [
+          "Says: enough food from all four nutrient groups",
+          "Mentions water",
+          "Mentions fibre"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is 'n gebalanseerde dieet? Noem twee dinge wat dit ook moet bevat behalwe voedsel uit die voedingstofgroepe.",
+        "model": "'n Gebalanseerde dieet het genoeg voedsel uit al vier voedingstofgroepe (koolhidrate, proteïene, vette, en vitamiene en minerale), asook water en vesel.",
+        "points": ["Sê: genoeg voedsel uit al vier voedingstofgroepe", "Noem water", "Noem vesel"]
+      }
+    },
+    {
+      "id": "NST-G6-T1-03-03-W1",
+      "objective": "NST-G6-T1-03-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name one disease that can be related to diet and say what kind of eating can cause it.",
+        "model": "Tooth decay can be caused by eating too much sugar. (Also right: obesity from too much fatty or sugary food; kwashiorkor from too little protein; scurvy from too little vitamin C; high blood pressure from too much salt.)",
+        "points": [
+          "Names a disease related to diet (e.g. tooth decay, obesity, kwashiorkor, scurvy, diabetes, high blood pressure)",
+          "Gives a matching cause in the diet"
+        ]
+      },
+      "af": {
+        "prompt": "Noem een siekte wat met dieet verband kan hou en sê watter soort eetgewoonte dit kan veroorsaak.",
+        "model": "Tandbederf kan veroorsaak word deur te veel suiker te eet. (Ook reg: vetsug van te veel vetterige of soet kos; kwashiorkor van te min proteïen; skeurbuik van te min vitamien C; hoë bloeddruk van te veel sout.)",
+        "points": [
+          "Noem 'n siekte wat met dieet verband hou (bv. tandbederf, vetsug, kwashiorkor, skeurbuik, diabetes, hoë bloeddruk)",
+          "Gee 'n ooreenstemmende oorsaak in die dieet"
+        ]
+      }
+    },
+    {
+      "id": "NST-G6-T1-04-06-W1",
+      "objective": "NST-G6-T1-04-06",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "What do we call the microorganisms that break down dead plants and animals?",
+        "model": "decomposers",
+        "points": ["Writes “decomposers”"],
+        "accept": ["decomposers", "decomposer"]
+      },
+      "af": {
+        "prompt": "Wat noem ons die mikro-organismes wat dooie plante en diere afbreek?",
+        "model": "ontbinders",
+        "points": ["Skryf “ontbinders”"],
+        "accept": ["ontbinders", "ontbinder"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T1-04-05-W1",
+      "objective": "NST-G6-T1-04-05",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "In a food web, what is a producer, a herbivore and a carnivore? Give one example of each.",
+        "model": "A producer is a plant that makes its own food, e.g. grass. A herbivore is an animal that eats only plants, e.g. a zebra. A carnivore is an animal that eats only other animals, e.g. a lion.",
+        "points": [
+          "Producer: a plant that makes its own food, with an example",
+          "Herbivore: eats only plants, with an example",
+          "Carnivore: eats other animals, with an example"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is 'n produseerder, 'n herbivoor en 'n karnivoor in 'n voedselweb? Gee een voorbeeld van elk.",
+        "model": "'n Produseerder is 'n plant wat sy eie voedsel maak, bv. gras. 'n Herbivoor is 'n dier wat net plante eet, bv. 'n sebra. 'n Karnivoor is 'n dier wat net ander diere eet, bv. 'n leeu.",
+        "points": [
+          "Produseerder: 'n plant wat sy eie voedsel maak, met 'n voorbeeld",
+          "Herbivoor: eet net plante, met 'n voorbeeld",
+          "Karnivoor: eet ander diere, met 'n voorbeeld"
+        ]
+      }
+    },
+    {
+      "id": "NST-G6-T1-04-04-W1",
+      "objective": "NST-G6-T1-04-04",
+      "format": "on_paper",
+      "marks": 3,
+      "en": {
+        "prompt": "On paper, draw a food chain with grass, a grasshopper and a bird. Use arrows.",
+        "model": "grass → grasshopper → bird (the arrows point from the food to the animal that eats it).",
+        "points": [
+          "Puts the three in the right order: grass, grasshopper, bird",
+          "Uses arrows",
+          "The arrows point from the food to the eater"
+        ]
+      },
+      "af": {
+        "prompt": "Teken op papier 'n voedselketting met gras, 'n sprinkaan en 'n voël. Gebruik pyltjies.",
+        "model": "gras → sprinkaan → voël (die pyltjies wys van die voedsel na die dier wat dit eet).",
+        "points": [
+          "Sit die drie in die regte volgorde: gras, sprinkaan, voël",
+          "Gebruik pyltjies",
+          "Die pyltjies wys van die voedsel na die eter"
+        ]
+      }
+    },
+    {
+      "id": "NST-G6-T2-01-01-W1",
+      "objective": "NST-G6-T2-01-01",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "All matter is made up of tiny ___. Write the missing word.",
+        "model": "particles",
+        "points": ["Writes “particles”"],
+        "accept": ["particles", "particle"]
+      },
+      "af": {
+        "prompt": "Alle materie bestaan uit klein ___. Skryf die woord wat ontbreek.",
+        "model": "deeltjies",
+        "points": ["Skryf “deeltjies”"],
+        "accept": ["deeltjies", "deeltjie"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T2-01-02-W1",
+      "objective": "NST-G6-T2-01-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Compare how the particles are arranged in a solid and in a gas.",
+        "model": "In a solid the particles are packed closely together in a regular pattern. In a gas the particles are far apart and move in all directions.",
+        "points": [
+          "Solid: particles close together / in a regular pattern",
+          "Gas: particles far apart / moving in all directions"
+        ]
+      },
+      "af": {
+        "prompt": "Vergelyk hoe die deeltjies in 'n vaste stof en in 'n gas gerangskik is.",
+        "model": "In 'n vaste stof is die deeltjies dig teen mekaar in 'n reëlmatige patroon. In 'n gas is die deeltjies ver uitmekaar en beweeg in alle rigtings.",
+        "points": [
+          "Vaste stof: deeltjies dig teen mekaar / in 'n reëlmatige patroon",
+          "Gas: deeltjies ver uitmekaar / beweeg in alle rigtings"
+        ]
+      }
+    },
+    {
+      "id": "NST-G6-T2-01-02-W2",
+      "objective": "NST-G6-T2-01-02",
+      "format": "on_paper",
+      "marks": 3,
+      "en": {
+        "prompt": "On paper, draw three boxes: show the particles in a solid, a liquid and a gas.",
+        "model": "Solid: dots close together in neat rows. Liquid: dots close together but not in rows. Gas: a few dots far apart.",
+        "points": [
+          "Solid: particles close together in a regular pattern",
+          "Liquid: particles close but not in a pattern",
+          "Gas: particles far apart"
+        ]
+      },
+      "af": {
+        "prompt": "Teken drie blokke op papier: wys die deeltjies in 'n vaste stof, 'n vloeistof en 'n gas.",
+        "model": "Vaste stof: kolletjies dig teen mekaar in netjiese rye. Vloeistof: kolletjies naby mekaar maar nie in rye nie. Gas: 'n paar kolletjies ver uitmekaar.",
+        "points": [
+          "Vaste stof: deeltjies dig teen mekaar in 'n reëlmatige patroon",
+          "Vloeistof: deeltjies naby mekaar maar nie in 'n patroon nie",
+          "Gas: deeltjies ver uitmekaar"
+        ]
+      }
+    },
+    {
+      "id": "NST-G6-T2-02-03-W1",
+      "objective": "NST-G6-T2-02-03",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Name a way to separate a mixture of sand and small stones.",
+        "model": "sieving",
+        "points": ["Sieving (or hand sorting)"],
+        "accept": [
+          "sieving",
+          "sieve",
+          "use a sieve",
+          "sieve it",
+          "by sieving",
+          "hand sorting",
+          "pick out the stones",
+          "sorting by hand"
+        ]
+      },
+      "af": {
+        "prompt": "Noem 'n manier om 'n mengsel van sand en klein klippies te skei.",
+        "model": "sif",
+        "points": ["Sif (of met die hand uitsoek)"],
+        "accept": [
+          "sif",
+          "sifting",
+          "gebruik 'n sif",
+          "deur te sif",
+          "met 'n sif",
+          "uitsoek met die hand",
+          "sorteer met die hand",
+          "haal die klippies uit"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T2-03-04-W1",
+      "objective": "NST-G6-T2-03-04",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "In salty water, the salt is the solute. What is the water called?",
+        "model": "solvent",
+        "points": ["Writes “solvent”"],
+        "accept": ["solvent"]
+      },
+      "af": {
+        "prompt": "In soutwater is die sout die opgeloste stof. Wat word die water genoem?",
+        "model": "oplosmiddel",
+        "points": ["Skryf “oplosmiddel”"],
+        "accept": ["oplosmiddel"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T2-03-06-W1",
+      "objective": "NST-G6-T2-03-06",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How can you get the salt back from salt water? Explain what happens.",
+        "model": "Leave the salt water in the sun or heat it so that the water evaporates. The salt stays behind.",
+        "points": [
+          "The water evaporates (heat it / leave it in the sun)",
+          "The salt is left behind"
+        ]
+      },
+      "af": {
+        "prompt": "Hoe kan jy die sout uit soutwater terugkry? Verduidelik wat gebeur.",
+        "model": "Laat die soutwater in die son staan of verhit dit sodat die water verdamp. Die sout bly agter.",
+        "points": ["Die water verdamp (verhit dit / laat dit in die son)", "Die sout bly agter"]
+      }
+    },
+    {
+      "id": "NST-G6-T2-03-08-W1",
+      "objective": "NST-G6-T2-03-08",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "What do we call a solution in which no more solute can dissolve?",
+        "model": "a saturated solution",
+        "points": ["Saturated (solution)"],
+        "accept": ["a saturated solution", "saturated", "saturated solution", "it is saturated"]
+      },
+      "af": {
+        "prompt": "Wat noem ons 'n oplossing waarin geen meer opgeloste stof kan oplos nie?",
+        "model": "'n versadigde oplossing",
+        "points": ["Versadigde oplossing"],
+        "accept": ["'n versadigde oplossing", "versadig", "versadigde oplossing", "dit is versadig"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T2-04-01-W1",
+      "objective": "NST-G6-T2-04-01",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "Give three things you can do to make sugar dissolve faster in water.",
+        "model": "Use warmer water, stir or shake the mixture, and use smaller grains (e.g. castor sugar instead of sugar cubes).",
+        "points": ["Warmer/hot water", "Stir or shake", "Smaller grains / crush the sugar"]
+      },
+      "af": {
+        "prompt": "Noem drie dinge wat jy kan doen om suiker vinniger in water te laat oplos.",
+        "model": "Gebruik warmer water, roer of skud die mengsel, en gebruik kleiner korrels (bv. strooisuiker in plaas van suikerblokkies).",
+        "points": ["Warmer/warm water", "Roer of skud", "Kleiner korrels / maak die suiker fyn"]
+      }
+    },
+    {
+      "id": "NST-G6-T2-05-03-W1",
+      "objective": "NST-G6-T2-05-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why are wetlands important for clean water? Give two reasons.",
+        "model": "Wetlands remove soluble and insoluble substances (dirt) from the water, and they act like sponges that hold water and slow down its flow.",
+        "points": [
+          "They clean the water / remove substances from it",
+          "They act like sponges / control the flow of water"
+        ]
+      },
+      "af": {
+        "prompt": "Hoekom is vleilande belangrik vir skoon water? Gee twee redes.",
+        "model": "Vleilande verwyder oplosbare en onoplosbare stowwe (vuilheid) uit die water, en hulle werk soos sponse wat water hou en die vloei vertraag.",
+        "points": [
+          "Hulle maak die water skoon / verwyder stowwe daaruit",
+          "Hulle werk soos sponse / beheer die vloei van water"
+        ]
+      }
+    },
+    {
+      "id": "NST-G6-T2-06-02-W1",
+      "objective": "NST-G6-T2-06-02",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Name one process that kills the germs in water.",
+        "model": "boiling",
+        "points": ["Boiling or adding chemicals (e.g. chlorine)"],
+        "accept": [
+          "boiling",
+          "boil it",
+          "boil the water",
+          "by boiling",
+          "adding chemicals",
+          "add chlorine",
+          "chlorine",
+          "adding chlorine",
+          "add chemicals",
+          "add bleach",
+          "adding bleach"
+        ]
+      },
+      "af": {
+        "prompt": "Noem een proses wat die kieme in water doodmaak.",
+        "model": "kook",
+        "points": ["Kook of chemikalieë byvoeg (bv. chloor)"],
+        "accept": [
+          "kook",
+          "kook dit",
+          "kook die water",
+          "deur te kook",
+          "chemikalieë byvoeg",
+          "voeg chloor by",
+          "chloor",
+          "voeg chemikalieë by",
+          "voeg bleikmiddel by"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T3-01-02-W1",
+      "objective": "NST-G6-T3-01-02",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "Name the three parts that every simple circuit must have.",
+        "model": "A source of energy (a cell or battery), conducting wires, and a device such as a light bulb.",
+        "points": [
+          "A source of energy (cell/battery)",
+          "Conducting material (wires)",
+          "A device (e.g. a bulb)"
+        ]
+      },
+      "af": {
+        "prompt": "Noem die drie dele wat elke eenvoudige stroombaan moet hê.",
+        "model": "'n Energiebron ('n sel of battery), geleidende drade, en 'n toestel soos 'n gloeilamp.",
+        "points": [
+          "'n Energiebron (sel/battery)",
+          "Geleidende materiaal (drade)",
+          "'n Toestel (bv. 'n gloeilamp)"
+        ]
+      }
+    },
+    {
+      "id": "NST-G6-T3-01-03-W1",
+      "objective": "NST-G6-T3-01-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "A bulb in a circuit does not light up. Give two possible reasons.",
+        "model": "The circuit is not complete (a wire is loose or broken, or the switch is open), or the cell is flat. (Also right: the bulb is broken.)",
+        "points": [
+          "The circuit is broken/not complete (loose wire, open switch)",
+          "Another reason: flat cell/battery or a broken bulb"
+        ]
+      },
+      "af": {
+        "prompt": "'n Gloeilamp in 'n stroombaan brand nie. Gee twee moontlike redes.",
+        "model": "Die stroombaan is nie volledig nie ('n draad is los of gebreek, of die skakelaar is oop), of die sel is pap. (Ook reg: die gloeilamp is stukkend.)",
+        "points": [
+          "Die stroombaan is gebreek/nie volledig nie (los draad, oop skakelaar)",
+          "Nog 'n rede: pap sel/battery of 'n stukkende gloeilamp"
+        ]
+      }
+    },
+    {
+      "id": "NST-G6-T3-01-05-W1",
+      "objective": "NST-G6-T3-01-05",
+      "format": "on_paper",
+      "marks": 3,
+      "en": {
+        "prompt": "On paper, draw a circuit diagram with one cell, one switch and one bulb.",
+        "model": "A closed loop drawn with straight lines, using the symbols for a cell, a switch and a bulb.",
+        "points": [
+          "Correct symbol for the cell",
+          "Correct symbols for the switch and the bulb",
+          "A complete, closed loop with straight lines"
+        ]
+      },
+      "af": {
+        "prompt": "Teken op papier 'n stroombaandiagram met een sel, een skakelaar en een gloeilamp.",
+        "model": "'n Geslote lus met reguit lyne, met die simbole vir 'n sel, 'n skakelaar en 'n gloeilamp.",
+        "points": [
+          "Korrekte simbool vir die sel",
+          "Korrekte simbole vir die skakelaar en die gloeilamp",
+          "'n Volledige, geslote lus met reguit lyne"
+        ]
+      }
+    },
+    {
+      "id": "NST-G6-T3-02-01-W1",
+      "objective": "NST-G6-T3-02-01",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "What do we call a material that lets electricity pass through it?",
+        "model": "conductor",
+        "points": ["Writes “conductor”"],
+        "accept": ["conductor", "conductors"]
+      },
+      "af": {
+        "prompt": "Wat noem ons 'n materiaal wat elektrisiteit deurlaat?",
+        "model": "geleier",
+        "points": ["Skryf “geleier”"],
+        "accept": ["geleier", "geleiers"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T3-02-03-W1",
+      "objective": "NST-G6-T3-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why are electric wires covered with plastic?",
+        "model": "Plastic is an insulator: it does not conduct electricity, so it stops the electricity from reaching people and keeps us safe from shocks.",
+        "points": [
+          "Plastic is an insulator / does not conduct electricity",
+          "It keeps people safe from shocks"
+        ]
+      },
+      "af": {
+        "prompt": "Hoekom is elektriese drade met plastiek bedek?",
+        "model": "Plastiek is 'n isolator: dit gelei nie elektrisiteit nie, so dit keer dat die elektrisiteit mense bereik en beskerm ons teen skokke.",
+        "points": [
+          "Plastiek is 'n isolator / gelei nie elektrisiteit nie",
+          "Dit beskerm mense teen skokke"
+        ]
+      }
+    },
+    {
+      "id": "NST-G6-T3-03-01-W1",
+      "objective": "NST-G6-T3-03-01",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Name one way electric circuits are used to solve problems in a town.",
+        "model": "street lights",
+        "points": ["Any one: street lights, traffic lights, alarms, electric gates"],
+        "accept": [
+          "street lights",
+          "street lighting",
+          "traffic lights",
+          "alarms",
+          "an alarm",
+          "burglar alarms",
+          "electric gates",
+          "an electric gate",
+          "electric fences",
+          "lights",
+          "streetlights"
+        ]
+      },
+      "af": {
+        "prompt": "Noem een manier hoe elektriese stroombane in 'n dorp gebruik word om probleme op te los.",
+        "model": "straatligte",
+        "points": ["Enige een: straatligte, verkeersligte, alarms, elektriese hekke"],
+        "accept": [
+          "straatligte",
+          "straatbeligting",
+          "verkeersligte",
+          "alarms",
+          "'n alarm",
+          "diefwering alarms",
+          "elektriese hekke",
+          "'n elektriese hek",
+          "elektriese heinings",
+          "ligte"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T3-04-03-W1",
+      "objective": "NST-G6-T3-04-03",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Which fossil fuel is mostly used in South African power stations?",
+        "model": "coal",
+        "points": ["Writes “coal”"],
+        "accept": ["coal"]
+      },
+      "af": {
+        "prompt": "Watter fossielbrandstof word meestal in Suid-Afrikaanse kragstasies gebruik?",
+        "model": "steenkool",
+        "points": ["Skryf “steenkool”"],
+        "accept": ["steenkool", "kool"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T3-04-05-W1",
+      "objective": "NST-G6-T3-04-05",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "Describe how a coal power station makes electricity.",
+        "model": "Coal is burned to boil water. The steam turns a turbine, and the turbine turns a generator, which produces electricity.",
+        "points": [
+          "Burning coal boils water to make steam",
+          "The steam turns a turbine",
+          "The turbine turns a generator that makes electricity"
+        ]
+      },
+      "af": {
+        "prompt": "Beskryf hoe 'n steenkoolkragstasie elektrisiteit opwek.",
+        "model": "Steenkool word gebrand om water te kook. Die stoom draai 'n turbine, en die turbine draai 'n generator, wat elektrisiteit opwek.",
+        "points": [
+          "Brandende steenkool kook water om stoom te maak",
+          "Die stoom draai 'n turbine",
+          "Die turbine draai 'n generator wat elektrisiteit opwek"
+        ]
+      }
+    },
+    {
+      "id": "NST-G6-T3-04-09-W1",
+      "objective": "NST-G6-T3-04-09",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two ways a family can save electricity at home.",
+        "model": "Use energy-saving light bulbs and switch off lights and appliances when they are not used. (Also right: a solar water heater, shorter hot showers, boiling only the water you need.)",
+        "points": ["One sensible way to save electricity", "A second, different way"]
+      },
+      "af": {
+        "prompt": "Gee twee maniere hoe 'n gesin by die huis elektrisiteit kan bespaar.",
+        "model": "Gebruik energiebesparende gloeilampe en skakel ligte en toestelle af as hulle nie gebruik word nie. (Ook reg: 'n sonwaterverwarmer, korter warm storte, kook net die water wat jy nodig het.)",
+        "points": ["Een sinvolle manier om elektrisiteit te bespaar", "'n Tweede, ander manier"]
+      }
+    },
+    {
+      "id": "NST-G6-T3-04-10-W1",
+      "objective": "NST-G6-T3-04-10",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Name one renewable way to generate electricity.",
+        "model": "solar power",
+        "points": ["Any one: sun (solar), wind, water (hydro), waves"],
+        "accept": [
+          "solar power",
+          "solar energy",
+          "sunlight",
+          "the sun",
+          "solar panels",
+          "wind",
+          "wind power",
+          "wind energy",
+          "wind turbines",
+          "water",
+          "hydro power",
+          "hydroelectric power",
+          "hydroelectricity",
+          "waves",
+          "wave power",
+          "solar"
+        ]
+      },
+      "af": {
+        "prompt": "Noem een hernubare manier om elektrisiteit op te wek.",
+        "model": "sonkrag",
+        "points": ["Enige een: son, wind, water (hidro), golwe"],
+        "accept": [
+          "sonkrag",
+          "sonenergie",
+          "sonlig",
+          "die son",
+          "sonpanele",
+          "wind",
+          "windkrag",
+          "windenergie",
+          "windturbines",
+          "water",
+          "hidro-elektrisiteit",
+          "waterkrag",
+          "golwe",
+          "golfkrag"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T4-01-01-W1",
+      "objective": "NST-G6-T4-01-01",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Which star is at the centre of our Solar System?",
+        "model": "Sun",
+        "points": ["Writes “Sun”"],
+        "accept": ["Sun"]
+      },
+      "af": {
+        "prompt": "Watter ster is in die middel van ons Sonnestelsel?",
+        "model": "Son",
+        "points": ["Skryf “Son”"],
+        "accept": ["Son"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T4-01-02-W1",
+      "objective": "NST-G6-T4-01-02",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Which planet is closest to the Sun?",
+        "model": "Mercury",
+        "points": ["Mercury"],
+        "accept": ["Mercury"]
+      },
+      "af": {
+        "prompt": "Watter planeet is die naaste aan die Son?",
+        "model": "Mercurius",
+        "points": ["Mercurius"],
+        "accept": ["Mercurius"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T4-01-02-W2",
+      "objective": "NST-G6-T4-01-02",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "What lies between the orbits of Mars and Jupiter?",
+        "model": "the asteroid belt",
+        "points": ["The asteroid belt"],
+        "accept": [
+          "the asteroid belt",
+          "asteroid belt",
+          "asteroids",
+          "the asteroids",
+          "an asteroid belt"
+        ]
+      },
+      "af": {
+        "prompt": "Wat lê tussen die wentelbane van Mars en Jupiter?",
+        "model": "die asteroïdegordel",
+        "points": ["Die asteroïdegordel"],
+        "accept": [
+          "die asteroïdegordel",
+          "asteroïdegordel",
+          "asteroïdes",
+          "die asteroïdes",
+          "asteroiedegordel",
+          "die asteroiedegordel"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T4-01-06-W1",
+      "objective": "NST-G6-T4-01-06",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "The Moon does not give out its own light. Why can we see it from Earth?",
+        "model": "Light from the Sun shines on the Moon's surface, and that light is reflected to the Earth.",
+        "points": ["Sunlight shines on the Moon", "The Moon reflects that light to Earth"]
+      },
+      "af": {
+        "prompt": "Die Maan gee nie sy eie lig af nie. Hoekom kan ons dit van die Aarde af sien?",
+        "model": "Lig van die Son skyn op die Maan se oppervlak, en daardie lig word na die Aarde teruggekaats.",
+        "points": ["Sonlig skyn op die Maan", "Die Maan kaats daardie lig na die Aarde"]
+      }
+    },
+    {
+      "id": "NST-G6-T4-01-07-W1",
+      "objective": "NST-G6-T4-01-07",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "What are the round holes on the Moon's surface called?",
+        "model": "craters",
+        "points": ["Craters"],
+        "accept": ["craters", "crater", "the craters"]
+      },
+      "af": {
+        "prompt": "Wat word die ronde gate op die Maan se oppervlak genoem?",
+        "model": "kraters",
+        "points": ["Kraters"],
+        "accept": ["kraters", "krater", "die kraters"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T4-02-01-W1",
+      "objective": "NST-G6-T4-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Explain why we have day and night.",
+        "model": "The Earth rotates (spins) on its axis once in about 24 hours. The side facing the Sun has day, and the side facing away from the Sun has night.",
+        "points": [
+          "The Earth rotates/spins on its axis",
+          "The side facing the Sun has day, the other side has night"
+        ]
+      },
+      "af": {
+        "prompt": "Verduidelik hoekom ons dag en nag het.",
+        "model": "Die Aarde roteer (draai) om sy as een keer in omtrent 24 uur. Die kant wat na die Son kyk, het dag, en die kant wat wegkyk van die Son het nag.",
+        "points": [
+          "Die Aarde roteer/draai om sy as",
+          "Die kant na die Son het dag, die ander kant het nag"
+        ]
+      }
+    },
+    {
+      "id": "NST-G6-T4-02-03-W1",
+      "objective": "NST-G6-T4-02-03",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "How long does it take the Earth to revolve once around the Sun?",
+        "model": "365 ¼ days",
+        "points": ["About 365 ¼ days (one year)"],
+        "accept": [
+          "365 ¼ days",
+          "365 days",
+          "365 and a quarter days",
+          "365,25 days",
+          "365.25 days",
+          "a year",
+          "one year",
+          "1 year",
+          "about 365 days"
+        ]
+      },
+      "af": {
+        "prompt": "Hoe lank neem dit die Aarde om een keer om die Son te wentel?",
+        "model": "365 ¼ dae",
+        "points": ["Omtrent 365 ¼ dae (een jaar)"],
+        "accept": [
+          "365 ¼ dae",
+          "365 dae",
+          "365 en 'n kwart dae",
+          "365,25 dae",
+          "'n jaar",
+          "een jaar",
+          "1 jaar",
+          "omtrent 365 dae"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T4-02-03-W2",
+      "objective": "NST-G6-T4-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is the difference between the Earth's rotation and its revolution?",
+        "model": "Rotation is the Earth spinning on its own axis (once a day). Revolution is the Earth travelling around the Sun in its orbit (once a year).",
+        "points": [
+          "Rotation: spinning on its axis (day and night)",
+          "Revolution: moving around the Sun in its orbit (a year)"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is die verskil tussen die Aarde se rotasie en sy omwenteling?",
+        "model": "Rotasie is die Aarde wat om sy eie as draai (een keer per dag). Omwenteling is die Aarde wat in sy wentelbaan om die Son beweeg (een keer per jaar).",
+        "points": [
+          "Rotasie: draai om sy as (dag en nag)",
+          "Omwenteling: beweeg om die Son in sy wentelbaan ('n jaar)"
+        ]
+      }
+    },
+    {
+      "id": "NST-G6-T4-03-02-W1",
+      "objective": "NST-G6-T4-03-02",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "About how long does the Moon take to revolve once around the Earth?",
+        "model": "about 28 days",
+        "points": ["About 28 days (about a month)"],
+        "accept": [
+          "about 28 days",
+          "28 days",
+          "a month",
+          "one month",
+          "about a month",
+          "about 1 month",
+          "27 days",
+          "29 days",
+          "4 weeks",
+          "about four weeks"
+        ]
+      },
+      "af": {
+        "prompt": "Omtrent hoe lank neem die Maan om een keer om die Aarde te wentel?",
+        "model": "omtrent 28 dae",
+        "points": ["Omtrent 28 dae (omtrent 'n maand)"],
+        "accept": [
+          "omtrent 28 dae",
+          "28 dae",
+          "'n maand",
+          "een maand",
+          "omtrent 'n maand",
+          "27 dae",
+          "29 dae",
+          "4 weke",
+          "omtrent vier weke"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "NST-G6-T4-04-01-W1",
+      "objective": "NST-G6-T4-04-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is a telescope used for? Name one large telescope in South Africa.",
+        "model": "A telescope is used to look far into space and gather information about stars and planets. South Africa has SALT (the Southern African Large Telescope) and MeerKAT.",
+        "points": [
+          "Used to look into space / gather information about space",
+          "Names SALT or MeerKAT (or the SKA)"
+        ]
+      },
+      "af": {
+        "prompt": "Waarvoor word 'n teleskoop gebruik? Noem een groot teleskoop in Suid-Afrika.",
+        "model": "'n Teleskoop word gebruik om ver die ruimte in te kyk en inligting oor sterre en planete in te samel. Suid-Afrika het SALT (die Suider-Afrikaanse Groot Teleskoop) en MeerKAT.",
+        "points": [
+          "Word gebruik om die ruimte in te kyk / inligting oor die ruimte in te samel",
+          "Noem SALT of MeerKAT (of die SKA)"
+        ]
+      }
+    },
+    {
+      "id": "NST-G6-T4-05-02-W1",
+      "objective": "NST-G6-T4-05-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why do we use robot rovers to explore Mars instead of sending people?",
+        "model": "Mars is very far away and dangerous for people (no air to breathe, very cold), and people have not yet travelled there. Robots can go safely and send back information.",
+        "points": [
+          "Mars is too far / too dangerous for people (or people have not been there yet)",
+          "Robots can explore and send back information safely"
+        ]
+      },
+      "af": {
+        "prompt": "Hoekom gebruik ons robotvoertuie om Mars te verken in plaas daarvan om mense te stuur?",
+        "model": "Mars is baie ver en gevaarlik vir mense (geen lug om in te asem nie, baie koud), en mense het nog nie daarheen gereis nie. Robotte kan veilig gaan en inligting terugstuur.",
+        "points": [
+          "Mars is te ver / te gevaarlik vir mense (of mense was nog nie daar nie)",
+          "Robotte kan veilig verken en inligting terugstuur"
+        ]
+      }
+    }
+  ]
+}

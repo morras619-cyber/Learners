@@ -1,0 +1,687 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "AFRFAL",
+  "grade": 6,
+  "language": "af",
+  "note": "Stage 46: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "questions": [
+    {
+      "id": "AFRFAL-G6-T1-02-01-W1",
+      "objective": "AFRFAL-G6-T1-02-01",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t1-koerant",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Waarheen gaan die geld wat die skool ingesamel het?",
+        "model": "na die skool se biblioteek",
+        "points": ["Na die skool se biblioteek"],
+        "accept": [
+          "na die skool se biblioteek",
+          "die biblioteek",
+          "biblioteek",
+          "die skool se biblioteek",
+          "na die biblioteek",
+          "vir die biblioteek",
+          "vir die skool se biblioteek"
+        ]
+      },
+      "pointsEn": ["To the school library"]
+    },
+    {
+      "id": "AFRFAL-G6-T1-02-01-W2",
+      "objective": "AFRFAL-G6-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-koerant",
+      "af": {
+        "prompt": "Noem twee dinge wat die leerders op Erfenisdag gedoen het.",
+        "model": "Hulle het tradisionele kos geëet (soos pap en sous of vetkoek) en tradisionele klere gedra. (Ook reg: liedjies in hul huistale gesing.)",
+        "points": [
+          "Een aktiwiteit (tradisionele kos, klere of liedjies)",
+          "'n Tweede, ander aktiwiteit"
+        ]
+      },
+      "pointsEn": [
+        "One activity (traditional food, clothes or songs)",
+        "A second, different activity"
+      ]
+    },
+    {
+      "id": "AFRFAL-G6-T1-02-01-W3",
+      "objective": "AFRFAL-G6-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-koerant",
+      "af": {
+        "prompt": "\"Ons lag almal in dieselfde taal.\" Wat bedoel Tshepo?",
+        "model": "Al praat hulle verskillende tale, is hulle almal vriende en is hulle almal bly saam; vreugde verstaan almal.",
+        "points": [
+          "Hulle praat verskillende tale",
+          "Maar hulle is vriende / almal verstaan vreugde en lag"
+        ]
+      },
+      "pointsEn": [
+        "They speak different languages",
+        "But they are friends / everyone understands joy and laughter"
+      ]
+    },
+    {
+      "id": "AFRFAL-G6-T1-02-02-W1",
+      "objective": "AFRFAL-G6-T1-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-novelle",
+      "af": {
+        "prompt": "Hoe voel Neo in die tonnel voordat Sarah kom? Haal woorde aan wat dit wys.",
+        "model": "Hy is bang. \"Neo se hart het gebons\" en hy het hom teen die muur vasgedruk.",
+        "points": [
+          "Bang / angstig",
+          "'n Aanhaling (bv. \"se hart het gebons\", \"sy asem opgehou\")"
+        ]
+      },
+      "pointsEn": [
+        "Scared / anxious",
+        "A quotation (e.g. \"his heart was pounding\", \"held his breath\")"
+      ]
+    },
+    {
+      "id": "AFRFAL-G6-T1-02-02-W2",
+      "objective": "AFRFAL-G6-T1-02-02",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t1-novelle",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Waarom ken Oupa Daniel elke tonnel?",
+        "model": "hy het vroeër in die myn gewerk",
+        "points": ["Hy het vroeër in die myn gewerk"],
+        "accept": [
+          "hy het vroeër in die myn gewerk",
+          "hy het in die myn gewerk",
+          "omdat hy in die myn gewerk het",
+          "want hy het vroeër in die myn gewerk",
+          "hy het daar gewerk",
+          "hy het in hierdie myn gewerk"
+        ]
+      },
+      "pointsEn": ["He used to work in the mine"]
+    },
+    {
+      "id": "AFRFAL-G6-T1-02-03-W1",
+      "objective": "AFRFAL-G6-T1-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-oortuig",
+      "af": {
+        "prompt": "Wat is die verskil tussen die doel van Teks A en Teks B?",
+        "model": "Teks A wil mense oorreed om water te spaar (vir almal se toekoms). Teks B wil mense oorreed om 'n produk, die stortkop, te koop.",
+        "points": [
+          "Teks A: om mense te laat water spaar",
+          "Teks B: om 'n produk (die stortkop) te verkoop"
+        ]
+      },
+      "pointsEn": [
+        "Text A: to get people to save water",
+        "Text B: to sell a product (the shower head)"
+      ]
+    },
+    {
+      "id": "AFRFAL-G6-T1-02-03-W2",
+      "objective": "AFRFAL-G6-T1-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-oortuig",
+      "af": {
+        "prompt": "Noem twee maniere hoe jy volgens Teks A water kan spaar.",
+        "model": "Draai die kraan toe terwyl jy tande borsel, en stort net vyf minute lank. (Ook reg: gebruik badwater vir die tuin.)",
+        "points": ["Een manier uit die plakkaat", "'n Tweede, ander manier"]
+      },
+      "pointsEn": ["One way from the poster", "A second, different way"]
+    },
+    {
+      "id": "AFRFAL-G6-T1-02-04-W1",
+      "objective": "AFRFAL-G6-T1-02-04",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-drama",
+      "af": {
+        "prompt": "Waarom besluit Kabelo om nie na die antwoorde te kyk nie? Wat wys dit oor hom?",
+        "model": "As hy kul, weet hy nie of hy die werk regtig verstaan nie. Dit wys hy is eerlik.",
+        "points": ["Hy wil weet of hy die werk regtig verstaan", "Dit wys hy is eerlik"]
+      },
+      "pointsEn": ["He wants to know if he really understands the work", "It shows he is honest"]
+    },
+    {
+      "id": "AFRFAL-G6-T1-02-05-W1",
+      "objective": "AFRFAL-G6-T1-02-05",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-gedig",
+      "reasonNeedsFirst": true,
+      "af": {
+        "prompt": "\"Die son is 'n goue bal.\" Benoem die beeldspraak en verduidelik dit.",
+        "model": "Dit is 'n metafoor: die son is rond en blink geel, soos 'n goue bal.",
+        "points": ["Metafoor", "Die son is rond en geel/blink soos 'n bal"]
+      },
+      "pointsEn": ["Metaphor", "The sun is round and yellow/shiny like a ball"]
+    },
+    {
+      "id": "AFRFAL-G6-T1-04-01-W1",
+      "objective": "AFRFAL-G6-T1-04-01",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Skryf die meervoud van \"kind\".",
+        "model": "kinders",
+        "points": ["Writes “kinders”"],
+        "accept": ["kinders"]
+      },
+      "pointsEn": ["Writes “kinders”"]
+    },
+    {
+      "id": "AFRFAL-G6-T1-04-01-W2",
+      "objective": "AFRFAL-G6-T1-04-01",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Skryf die verkleinwoord van \"hond\".",
+        "model": "hondjie",
+        "points": ["Writes “hondjie”"],
+        "accept": ["hondjie"]
+      },
+      "pointsEn": ["Writes “hondjie”"]
+    },
+    {
+      "id": "AFRFAL-G6-T1-04-04-W1",
+      "objective": "AFRFAL-G6-T1-04-04",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Skryf die antoniem (teenoorgestelde) van \"warm\".",
+        "model": "koud",
+        "points": ["Writes “koud”"],
+        "accept": ["koud", "koel"]
+      },
+      "pointsEn": ["Writes “koud”"]
+    },
+    {
+      "id": "AFRFAL-G6-T1-04-05-W1",
+      "objective": "AFRFAL-G6-T1-04-05",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Skryf een voorbeeld van onomatopee (klanknabootsing) uit die gedig \"Die stad word wakker\".",
+        "model": "toet-toet",
+        "points": ["Writes “toet-toet”"],
+        "accept": ["toet-toet", "toet"]
+      },
+      "pointsEn": ["Writes “toet-toet”"]
+    },
+    {
+      "id": "AFRFAL-G6-T2-02-01-W1",
+      "objective": "AFRFAL-G6-T2-02-01",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t2-resep",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Hoe weet jy dat die brood gaar is?",
+        "model": "'n toetspen kom skoon uit",
+        "points": ["'n Toetspen kom skoon uit (ná 50 minute)"],
+        "accept": [
+          "'n toetspen kom skoon uit",
+          "as 'n toetspen skoon uitkom",
+          "die toetspen kom skoon uit",
+          "wanneer die toetspen skoon uitkom",
+          "na 50 minute",
+          "ná 50 minute",
+          "as die toetspen skoon uitkom"
+        ]
+      },
+      "pointsEn": ["A skewer comes out clean (after 50 minutes)"]
+    },
+    {
+      "id": "AFRFAL-G6-T2-02-01-W2",
+      "objective": "AFRFAL-G6-T2-02-01",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t2-resep",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Watter soort piesangs maak die brood soeter?",
+        "model": "ryp piesangs",
+        "points": ["Ryp (ryper) piesangs"],
+        "accept": [
+          "ryp piesangs",
+          "ryper piesangs",
+          "baie ryp piesangs",
+          "ryp",
+          "ryper",
+          "hoe ryper hoe soeter",
+          "die ryp piesangs"
+        ]
+      },
+      "pointsEn": ["Ripe (riper) bananas"]
+    },
+    {
+      "id": "AFRFAL-G6-T2-02-02-W1",
+      "objective": "AFRFAL-G6-T2-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-storie",
+      "af": {
+        "prompt": "Hoe het Ayanda geld vir die tekkies gespaar?",
+        "model": "Sy het elke Saterdag vir tannie Grace die wasgoed opgehang en R20 gekry. Sy het die geld in 'n blikkie onder haar bed gebêre.",
+        "points": [
+          "Sy het vir tannie Grace wasgoed opgehang (R20 per keer)",
+          "Sy het die geld gebêre / gespaar in 'n blikkie"
+        ]
+      },
+      "pointsEn": [
+        "She hung up washing for Aunt Grace (R20 each time)",
+        "She kept / saved the money in a tin"
+      ]
+    },
+    {
+      "id": "AFRFAL-G6-T2-02-02-W2",
+      "objective": "AFRFAL-G6-T2-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-storie",
+      "af": {
+        "prompt": "Wat het Ayanda die trotsste gemaak? Waarom?",
+        "model": "Dat sy die tekkies self verdien het, want sy het drie maande lank hard gewerk en self betaal.",
+        "points": [
+          "Dat sy die tekkies self verdien / betaal het",
+          "Sy het lank / hard daarvoor gewerk"
+        ]
+      },
+      "pointsEn": [
+        "That she earned / paid for the shoes herself",
+        "She worked long / hard for them"
+      ]
+    },
+    {
+      "id": "AFRFAL-G6-T2-02-02-W3",
+      "objective": "AFRFAL-G6-T2-02-02",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t2-storie",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Hoeveel geld het Ayanda oorgehad nadat sy die tekkies gekoop het?",
+        "model": "R20",
+        "points": ["R20"],
+        "accept": ["R20", "20", "R 20", "twintig rand", "r20.00", "R20,00", "20 rand"]
+      },
+      "pointsEn": ["R20"]
+    },
+    {
+      "id": "AFRFAL-G6-T2-02-03-W1",
+      "objective": "AFRFAL-G6-T2-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-gedig",
+      "af": {
+        "prompt": "In die eerste strofe is die see 'n reus. In die tweede strofe is hy 'n kat. Verduidelik die verskil.",
+        "model": "As 'n reus is die see wild, hard en sterk (hy brul en slaan). As 'n kat is die see soggens rustig en sag (hy spin en lek aan die voet).",
+        "points": ["Reus: wild / hard / sterk", "Kat: rustig / sag / vriendelik"]
+      },
+      "pointsEn": ["Giant: wild / loud / strong", "Cat: calm / gentle / friendly"]
+    },
+    {
+      "id": "AFRFAL-G6-T2-02-04-W1",
+      "objective": "AFRFAL-G6-T2-02-04",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t2-weer",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Watter stad sal die koudste wees?",
+        "model": "Bloemfontein",
+        "points": ["Bloemfontein (-2 °C)"],
+        "accept": ["Bloemfontein", "Bloem"]
+      },
+      "pointsEn": ["Bloemfontein (-2 °C)"]
+    },
+    {
+      "id": "AFRFAL-G6-T2-02-04-W2",
+      "objective": "AFRFAL-G6-T2-02-04",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t2-weer",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "In watter stad sal dit Sondag ook reën?",
+        "model": "Gqeberha",
+        "points": ["Gqeberha"],
+        "accept": ["Gqeberha", "in Gqeberha", "Port Elizabeth", "PE"]
+      },
+      "pointsEn": ["Gqeberha"]
+    },
+    {
+      "id": "AFRFAL-G6-T2-04-01-W1",
+      "objective": "AFRFAL-G6-T2-04-01",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Voeg 'n voorvoegsel by om die teenoorgestelde van \"eerlik\" te maak.",
+        "model": "oneerlik",
+        "points": ["Writes “oneerlik”"],
+        "accept": ["oneerlik"]
+      },
+      "pointsEn": ["Writes “oneerlik”"]
+    },
+    {
+      "id": "AFRFAL-G6-T2-04-02-W1",
+      "objective": "AFRFAL-G6-T2-04-02",
+      "format": "type_short",
+      "marks": 1,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Skryf in die verlede tyd: \"Ayanda koop tekkies.\"",
+        "model": "Ayanda het tekkies gekoop.",
+        "points": ["Ayanda het tekkies gekoop."],
+        "accept": ["Ayanda het tekkies gekoop."]
+      },
+      "pointsEn": ["Ayanda het tekkies gekoop. (past tense: \"het\" + \"ge-\")"]
+    },
+    {
+      "id": "AFRFAL-G6-T2-04-04-W1",
+      "objective": "AFRFAL-G6-T2-04-04",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Vul die vraende voornaamwoord in: \"___ het die tekkies gekoop?\" (Wie / Wat)",
+        "model": "Wie",
+        "points": ["Writes “Wie”"],
+        "accept": ["Wie"]
+      },
+      "pointsEn": ["Writes “Wie”"]
+    },
+    {
+      "id": "AFRFAL-G6-T3-02-01-W1",
+      "objective": "AFRFAL-G6-T3-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-fabel",
+      "af": {
+        "prompt": "Hoe het Hennie die hoenders van die jakkals gered?",
+        "model": "Sy het tot bo-op die skuur se dak gefladder en so hard gekekkel dat die boer en sy hond uitgehardloop het. Toe het die jakkals gevlug.",
+        "points": [
+          "Sy het tot op die dak gefladder / gevlieg (omdat sy geoefen het)",
+          "Sy het hard gekekkel sodat die boer en hond gekom het"
+        ]
+      },
+      "pointsEn": [
+        "She fluttered / flew onto the roof (because she had practised)",
+        "She cackled loudly so the farmer and dog came"
+      ]
+    },
+    {
+      "id": "AFRFAL-G6-T3-02-01-W2",
+      "objective": "AFRFAL-G6-T3-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-fabel",
+      "af": {
+        "prompt": "Wat is die moraal van die fabel? Stem jy saam? Gee 'n rede.",
+        "model": "Moenie ophou probeer nie, al lag ander vir jou. Ek stem saam, want Hennie het aangehou oefen en kon later die hoenders red.",
+        "points": [
+          "Noem die moraal (moenie ophou probeer nie)",
+          "Stem saam of nie, met 'n sinvolle rede"
+        ]
+      },
+      "pointsEn": [
+        "States the moral (don't give up trying)",
+        "Agrees or disagrees with a sensible reason"
+      ]
+    },
+    {
+      "id": "AFRFAL-G6-T3-02-02-W1",
+      "objective": "AFRFAL-G6-T3-02-02",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t3-navorsing",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Volgens die notas, wat is verhoogaanwysings?",
+        "model": "woorde tussen hakies wat sê wat die akteurs doen",
+        "points": ["Woorde tussen hakies wat sê wat die akteurs doen / hoe hulle praat"],
+        "accept": [
+          "woorde tussen hakies wat sê wat die akteurs doen",
+          "woorde tussen hakies",
+          "die woorde tussen hakies",
+          "woorde wat sê wat die akteurs doen",
+          "woorde tussen hakies wat die akteurs nie hardop sê nie",
+          "dit sê wat die akteurs doen en hoe hulle praat"
+        ]
+      },
+      "pointsEn": ["Words in brackets that say what actors do / how they speak"]
+    },
+    {
+      "id": "AFRFAL-G6-T3-02-04-W1",
+      "objective": "AFRFAL-G6-T3-02-04",
+      "format": "written",
+      "marks": 3,
+      "passage": "t3-resensie",
+      "af": {
+        "prompt": "Noem een goeie ding en een swak ding van die toneelstuk volgens die resensie. Hoeveel sterre gee Zanele?",
+        "model": "Goed: Thabo Ngema was uitstekend as Koning Kobus (of die kostuums). Swak: die musiek was te hard (of die tweede toneel was te lank). Sy gee 4 uit 5 sterre.",
+        "points": [
+          "Goed: Thabo se spel of die kostuums",
+          "Swak: die musiek te hard of die tweede toneel te lank",
+          "4 uit 5 sterre"
+        ]
+      },
+      "pointsEn": [
+        "Good: Thabo's acting or the costumes",
+        "Weak: music too loud or the second scene too long",
+        "4 out of 5 stars"
+      ]
+    },
+    {
+      "id": "AFRFAL-G6-T3-02-05-W1",
+      "objective": "AFRFAL-G6-T3-02-05",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-strokie",
+      "af": {
+        "prompt": "Hoe voel Bolla in Prent 3? Hoekom voel hy so?",
+        "model": "Hy is hartseer (sy ore hang af), want Lerato het die hele middag op haar selfoon gekyk en nie met hom gespeel nie.",
+        "points": [
+          "Hartseer / teleurgesteld",
+          "Lerato het nie met hom gespeel nie (sy was op haar foon)"
+        ]
+      },
+      "pointsEn": ["Sad / disappointed", "Lerato did not play with him (she was on her phone)"]
+    },
+    {
+      "id": "AFRFAL-G6-T3-04-01-W1",
+      "objective": "AFRFAL-G6-T3-04-01",
+      "format": "type_short",
+      "marks": 1,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Skryf in die lydende vorm: \"Die jakkals vang die hoender.\"",
+        "model": "Die hoender word deur die jakkals gevang.",
+        "points": ["Die hoender word deur die jakkals gevang."],
+        "accept": ["Die hoender word deur die jakkals gevang."]
+      },
+      "pointsEn": ["Die hoender word deur die jakkals gevang. (passive voice)"]
+    },
+    {
+      "id": "AFRFAL-G6-T3-04-01-W2",
+      "objective": "AFRFAL-G6-T3-04-01",
+      "format": "type_short",
+      "marks": 1,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Skryf in die ontkennende vorm: \"Hoenders kan vlieg.\"",
+        "model": "Hoenders kan nie vlieg nie.",
+        "points": ["Hoenders kan nie vlieg nie."],
+        "accept": ["Hoenders kan nie vlieg nie."]
+      },
+      "pointsEn": ["Hoenders kan nie vlieg nie. (negative: double \"nie\")"]
+    },
+    {
+      "id": "AFRFAL-G6-T3-04-02-W1",
+      "objective": "AFRFAL-G6-T3-04-02",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Skryf een woord vir: iemand wat in 'n toneelstuk speel.",
+        "model": "akteur",
+        "points": ["Writes “akteur”"],
+        "accept": ["akteur", "aktrise", "speler"]
+      },
+      "pointsEn": ["Writes “akteur”"]
+    },
+    {
+      "id": "AFRFAL-G6-T4-02-01-W1",
+      "objective": "AFRFAL-G6-T4-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-legende",
+      "af": {
+        "prompt": "Waarom het die broers opgehou om met mekaar te praat?",
+        "model": "Hulle het oor 'n mooi bees gestry, want elkeen het gesê die bees is syne. Hulle het so kwaad geword dat hulle uitmekaar getrek het.",
+        "points": ["Hulle het oor 'n bees gestry", "Hulle het kwaad geword / uitmekaar getrek"]
+      },
+      "pointsEn": ["They argued over a cow", "They became angry / moved apart"]
+    },
+    {
+      "id": "AFRFAL-G6-T4-02-01-W2",
+      "objective": "AFRFAL-G6-T4-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-legende",
+      "af": {
+        "prompt": "Wat verduidelik hierdie legende? Wat is die les?",
+        "model": "Dit verduidelik waarom water altyd oor Die Huilende Rots drup. Die les is dat 'n rusie oor besittings nie familie moet skei nie.",
+        "points": [
+          "Waarom die rots altyd drup",
+          "Les: moenie dat besittings / 'n rusie familie skei nie"
+        ]
+      },
+      "pointsEn": [
+        "Why the rock always drips",
+        "Lesson: don't let possessions / a quarrel split a family"
+      ]
+    },
+    {
+      "id": "AFRFAL-G6-T4-02-02-W1",
+      "objective": "AFRFAL-G6-T4-02-02",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t4-aanwysings",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Langs watter gebou is die biblioteek?",
+        "model": "die poskantoor",
+        "points": ["Die poskantoor"],
+        "accept": ["die poskantoor", "poskantoor", "langs die poskantoor"]
+      },
+      "pointsEn": ["The post office"]
+    },
+    {
+      "id": "AFRFAL-G6-T4-02-02-W2",
+      "objective": "AFRFAL-G6-T4-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-aanwysings",
+      "reasonNeedsFirst": true,
+      "af": {
+        "prompt": "Wie se aanwysings is beter, Thandi of Pieter? Gee 'n rede.",
+        "model": "Thandi s'n, want sy gee duidelike stappe in die regte volgorde met straatname, en sê presies watter gebou dit is. Pieter s'n is vaag (\"iewers ... of so\").",
+        "points": ["Thandi", "Rede: duidelike, genommerde stappe / straatname; Pieter s'n is vaag"]
+      },
+      "pointsEn": ["Thandi", "Reason: clear, numbered steps / street names; Pieter's are vague"]
+    },
+    {
+      "id": "AFRFAL-G6-T4-02-03-W1",
+      "objective": "AFRFAL-G6-T4-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-gedig",
+      "reasonNeedsFirst": true,
+      "af": {
+        "prompt": "\"Die donderweer rol soos 'n trom.\" Benoem die beeldspraak en verduidelik dit.",
+        "model": "Dit is 'n vergelyking (met \"soos\"): die donderweer maak 'n diep, harde geluid soos 'n trom.",
+        "points": ["Vergelyking", "Die donderweer klink diep en hard soos 'n trom"]
+      },
+      "pointsEn": ["Simile", "The thunder sounds deep and loud like a drum"]
+    },
+    {
+      "id": "AFRFAL-G6-T4-04-01-W1",
+      "objective": "AFRFAL-G6-T4-04-01",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Skryf die vergrotende trap van \"groot\".",
+        "model": "groter",
+        "points": ["Writes “groter”"],
+        "accept": ["groter"]
+      },
+      "pointsEn": ["Writes “groter”"]
+    },
+    {
+      "id": "AFRFAL-G6-T4-04-02-W1",
+      "objective": "AFRFAL-G6-T4-04-02",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Watter woord is die voorsetsel? \"Die boek lê op die tafel.\"",
+        "model": "op",
+        "points": ["Writes “op”"],
+        "accept": ["op"]
+      },
+      "pointsEn": ["Writes “op”"]
+    },
+    {
+      "id": "AFRFAL-G6-T4-03-02-W1",
+      "objective": "AFRFAL-G6-T4-03-02",
+      "format": "on_paper",
+      "marks": 5,
+      "passage": "t4-aanwysings",
+      "summary": true,
+      "af": {
+        "prompt": "Skryf op papier 'n opsomming van Thandi se aanwysings in 5 punte, in jou eie woorde.",
+        "model": "1. Loop by die skoolhek uit en draai links in Kerkstraat. 2. Loop reguit tot by die robot. 3. Steek by die voetoorgang oor. 4. Draai regs in Markstraat. 5. Die biblioteek is die derde gebou links, langs die poskantoor.",
+        "points": [
+          "Uit by die skoolhek, links in Kerkstraat",
+          "Reguit tot by die robot",
+          "Oor by die voetoorgang",
+          "Regs in Markstraat",
+          "Derde gebou links, langs die poskantoor"
+        ]
+      },
+      "pointsEn": [
+        "Out of the school gate, left into Kerkstraat",
+        "Straight to the traffic light",
+        "Cross at the pedestrian crossing",
+        "Right into Markstraat",
+        "Third building on the left, next to the post office"
+      ]
+    }
+  ]
+}

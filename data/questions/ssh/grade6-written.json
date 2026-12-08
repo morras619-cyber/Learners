@@ -1,0 +1,848 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "SSH",
+  "grade": 6,
+  "note": "Stage 46: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "questions": [
+    {
+      "id": "SSH-G6-T1-01-03-W1",
+      "objective": "SSH-G6-T1-01-03",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Name one settlement in the Limpopo Valley that came before Mapungubwe.",
+        "model": "K2",
+        "points": ["K2 (Bambandyanalo) or Schroda"],
+        "accept": ["K2", "Schroda", "K2 and Schroda", "Bambandyanalo", "k 2"]
+      },
+      "af": {
+        "prompt": "Noem een nedersetting in die Limpopovallei wat voor Mapungubwe bestaan het.",
+        "model": "K2",
+        "points": ["K2 (Bambandyanalo) of Schroda"],
+        "accept": ["K2", "Schroda", "K2 en Schroda", "Bambandyanalo", "k 2"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "SSH-G6-T1-01-02-W1",
+      "objective": "SSH-G6-T1-01-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How did societies in the Limpopo Valley change between 900 AD and 1300 AD?",
+        "model": "They became bigger, more organised and more complex: more people lived together, and there were leaders, rich and poor people, and trade.",
+        "points": [
+          "Societies became bigger / more people lived together",
+          "They became more organised or complex (leaders, classes, trade)"
+        ]
+      },
+      "af": {
+        "prompt": "Hoe het gemeenskappe in die Limpopovallei tussen 900 n.C. en 1300 n.C. verander?",
+        "model": "Hulle het groter, meer georganiseerd en meer kompleks geword: meer mense het saam gewoon, en daar was leiers, ryk en arm mense, en handel.",
+        "points": [
+          "Gemeenskappe het groter geword / meer mense het saam gewoon",
+          "Hulle het meer georganiseerd of kompleks geword (leiers, klasse, handel)"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T1-01-04-W1",
+      "objective": "SSH-G6-T1-01-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why did the king of Mapungubwe live on top of Mapungubwe Hill?",
+        "model": "Living on the hill showed that the king was more important than ordinary people (sacred leadership). It also kept him apart and safe from the people living below.",
+        "points": [
+          "It showed the king's importance / power / sacred leadership",
+          "It kept him apart from (or above) ordinary people, or safe"
+        ]
+      },
+      "af": {
+        "prompt": "Hoekom het die koning van Mapungubwe bo-op Mapungubwe-heuwel gewoon?",
+        "model": "Om op die heuwel te woon het gewys dat die koning belangriker as gewone mense was (heilige leierskap). Dit het hom ook apart en veilig gehou van die mense wat onder gewoon het.",
+        "points": [
+          "Dit het die koning se belangrikheid / mag / heilige leierskap gewys",
+          "Dit het hom apart van (of bo) gewone mense gehou, of veilig"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T1-01-05-W1",
+      "objective": "SSH-G6-T1-01-05",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Which famous golden object was found at Mapungubwe?",
+        "model": "the golden rhinoceros",
+        "points": ["The golden rhinoceros"],
+        "accept": [
+          "the golden rhinoceros",
+          "golden rhinoceros",
+          "a golden rhinoceros",
+          "golden rhino",
+          "the golden rhino",
+          "a golden rhino",
+          "gold rhino",
+          "gold rhinoceros",
+          "rhino",
+          "rhinoceros"
+        ]
+      },
+      "af": {
+        "prompt": "Watter bekende goue voorwerp is by Mapungubwe gevind?",
+        "model": "die goue renoster",
+        "points": ["Die goue renoster"],
+        "accept": ["die goue renoster", "goue renoster", "'n goue renoster", "renoster"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "SSH-G6-T1-01-05-W2",
+      "objective": "SSH-G6-T1-01-05",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Mapungubwe had distinct social classes. Explain what this means, using the king and ordinary people as examples.",
+        "model": "People were not all equal. The king and the rich (elite) lived on top of the hill with gold and fine things, while ordinary people lived below the hill.",
+        "points": [
+          "People were divided into groups that were not equal (rich and poor)",
+          "Example: the king/elite on the hill, ordinary people below"
+        ]
+      },
+      "af": {
+        "prompt": "Mapungubwe het duidelike sosiale klasse gehad. Verduidelik wat dit beteken, met die koning en gewone mense as voorbeelde.",
+        "model": "Mense was nie almal gelyk nie. Die koning en die ryk mense (elite) het bo-op die heuwel gewoon met goud en mooi goed, terwyl gewone mense onder die heuwel gewoon het.",
+        "points": [
+          "Mense was in groepe verdeel wat nie gelyk was nie (ryk en arm)",
+          "Voorbeeld: die koning/elite op die heuwel, gewone mense onder"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T1-01-06-W1",
+      "objective": "SSH-G6-T1-01-06",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name one good that Mapungubwe traded away and one good it received in return.",
+        "model": "Mapungubwe traded gold (or ivory, animal skins) and received glass beads (or cloth, Chinese porcelain).",
+        "points": [
+          "Sold/traded away: gold, ivory, animal skins or copper",
+          "Received: glass beads, cloth or porcelain"
+        ]
+      },
+      "af": {
+        "prompt": "Noem een produk wat Mapungubwe verhandel het en een produk wat hulle in ruil ontvang het.",
+        "model": "Mapungubwe het goud (of ivoor, diervelle) verhandel en glaskrale (of lap, Chinese porselein) ontvang.",
+        "points": [
+          "Verhandel: goud, ivoor, diervelle of koper",
+          "Ontvang: glaskrale, lap of porselein"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T1-01-06-W2",
+      "objective": "SSH-G6-T1-01-06",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Traders walked long distances from Mapungubwe to the coast. Name two dangers they faced on the way.",
+        "model": "Wild animals and robbers who could steal their goods. (Also right: getting lost, illness, running out of food or water, crossing rivers.)",
+        "points": [
+          "One danger on the journey (e.g. wild animals)",
+          "A second, different danger (e.g. robbers, getting lost, illness)"
+        ]
+      },
+      "af": {
+        "prompt": "Handelaars het lang afstande van Mapungubwe na die kus geloop. Noem twee gevare wat hulle op pad teëgekom het.",
+        "model": "Wilde diere en rowers wat hul goedere kon steel. (Ook reg: verdwaal, siekte, kos of water raak op, riviere oorsteek.)",
+        "points": [
+          "Een gevaar op die reis (bv. wilde diere)",
+          "'n Tweede, ander gevaar (bv. rowers, verdwaal, siekte)"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T1-01-04-W2",
+      "objective": "SSH-G6-T1-01-04",
+      "format": "on_paper",
+      "marks": 4,
+      "en": {
+        "prompt": "On paper, write a paragraph (6-8 lines) explaining why Mapungubwe is called the first state in southern Africa.",
+        "model": "Mapungubwe had a king who ruled many people from the hill. It was the first town, with thousands of people and different social classes. It became rich through trade in gold and ivory with the East Coast and across the Indian Ocean. Its golden objects, like the rhinoceros, show the king's power.",
+        "points": [
+          "A king/leader who ruled over many people",
+          "A large town with social classes",
+          "Wealth from trade (gold, ivory, East Coast/Indian Ocean)",
+          "Written as a paragraph with linked sentences"
+        ]
+      },
+      "af": {
+        "prompt": "Skryf op papier 'n paragraaf (6-8 reëls) wat verduidelik hoekom Mapungubwe die eerste staat in Suider-Afrika genoem word.",
+        "model": "Mapungubwe het 'n koning gehad wat baie mense vanaf die heuwel regeer het. Dit was die eerste dorp, met duisende mense en verskillende sosiale klasse. Dit het ryk geword deur handel in goud en ivoor met die Ooskus en oor die Indiese Oseaan. Die goue voorwerpe, soos die renoster, wys die koning se mag.",
+        "points": [
+          "'n Koning/leier wat oor baie mense regeer het",
+          "'n Groot dorp met sosiale klasse",
+          "Rykdom uit handel (goud, ivoor, Ooskus/Indiese Oseaan)",
+          "Geskryf as 'n paragraaf met sinne wat aansluit"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T2-01-02-W1",
+      "objective": "SSH-G6-T2-01-02",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "The European period of new ideas in art and science in the 15th and 16th centuries is called the ___.",
+        "model": "Renaissance",
+        "points": ["Writes “Renaissance”"],
+        "accept": ["Renaissance"]
+      },
+      "af": {
+        "prompt": "Die tydperk van nuwe idees in kuns en wetenskap in Europa in die 15de en 16de eeu word die ___ genoem.",
+        "model": "Renaissance",
+        "points": ["Skryf “Renaissance”"],
+        "accept": ["Renaissance"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "SSH-G6-T2-01-03-W1",
+      "objective": "SSH-G6-T2-01-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Choose Leonardo da Vinci or Galileo. Name one thing this person did and why it was important.",
+        "model": "Galileo improved the telescope and showed that the Earth moves around the Sun, which changed how people saw the universe. (Or: Leonardo da Vinci painted the Mona Lisa and drew designs for machines such as a flying machine.)",
+        "points": [
+          "Names a correct contribution of the chosen person",
+          "Says why it was important or new"
+        ]
+      },
+      "af": {
+        "prompt": "Kies Leonardo da Vinci of Galileo. Noem een ding wat hierdie persoon gedoen het en hoekom dit belangrik was.",
+        "model": "Galileo het die teleskoop verbeter en gewys dat die Aarde om die Son beweeg, wat verander het hoe mense die heelal gesien het. (Of: Leonardo da Vinci het die Mona Lisa geskilder en ontwerpe vir masjiene soos 'n vliegmasjien geteken.)",
+        "points": [
+          "Noem 'n korrekte bydrae van die gekose persoon",
+          "Sê hoekom dit belangrik of nuut was"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T2-01-04-W1",
+      "objective": "SSH-G6-T2-01-04",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Which invention helped sailors find their direction at sea?",
+        "model": "the magnetic compass",
+        "points": ["The (magnetic) compass"],
+        "accept": [
+          "the magnetic compass",
+          "magnetic compass",
+          "a magnetic compass",
+          "compass",
+          "the compass",
+          "a compass"
+        ]
+      },
+      "af": {
+        "prompt": "Watter uitvinding het seemanne gehelp om hul rigting op see te vind?",
+        "model": "die magnetiese kompas",
+        "points": ["Die (magnetiese) kompas"],
+        "accept": [
+          "die magnetiese kompas",
+          "magnetiese kompas",
+          "'n magnetiese kompas",
+          "kompas",
+          "die kompas",
+          "'n kompas"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "SSH-G6-T2-01-04-W2",
+      "objective": "SSH-G6-T2-01-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why was the caravel a good ship for exploring?",
+        "model": "It was light and fast, and its triangular (lateen) sails let it sail against the wind, so it could travel far along unknown coasts.",
+        "points": [
+          "It was light/fast/easy to steer",
+          "Its sails let it sail against (into) the wind"
+        ]
+      },
+      "af": {
+        "prompt": "Hoekom was die karveel 'n goeie skip om mee te verken?",
+        "model": "Dit was lig en vinnig, en sy driehoekige (latynse) seile het dit teen die wind laat seil, so dit kon ver langs onbekende kuste reis.",
+        "points": [
+          "Dit was lig/vinnig/maklik om te stuur",
+          "Sy seile het dit teen die wind laat seil"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T2-01-05-W1",
+      "objective": "SSH-G6-T2-01-05",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "Give three reasons why Europeans explored the world in the 15th century.",
+        "model": "They were curious about the world, they wanted to trade (especially for spices) and make profit, and they wanted to spread the Christian religion.",
+        "points": [
+          "Curiosity about the world",
+          "Trade and profit (e.g. spices from the East)",
+          "Spreading the Christian religion"
+        ]
+      },
+      "af": {
+        "prompt": "Gee drie redes waarom Europeërs in die 15de eeu die wêreld verken het.",
+        "model": "Hulle was nuuskierig oor die wêreld, hulle wou handel dryf (veral in speserye) en wins maak, en hulle wou die Christelike geloof versprei.",
+        "points": [
+          "Nuuskierigheid oor die wêreld",
+          "Handel en wins (bv. speserye uit die Ooste)",
+          "Die Christelike geloof versprei"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T2-01-08-W1",
+      "objective": "SSH-G6-T2-01-08",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Which Portuguese explorer sailed around the southern tip of Africa in 1488?",
+        "model": "Bartolomeu Dias",
+        "points": ["Bartolomeu Dias"],
+        "accept": [
+          "Bartolomeu Dias",
+          "Dias",
+          "Bartholomew Dias",
+          "Bartolomeu Diaz",
+          "Diaz",
+          "Bartholomeu Dias"
+        ]
+      },
+      "af": {
+        "prompt": "Watter Portugese ontdekkingsreisiger het in 1488 om die suidpunt van Afrika geseil?",
+        "model": "Bartolomeu Dias",
+        "points": ["Bartolomeu Dias"],
+        "accept": [
+          "Bartolomeu Dias",
+          "Dias",
+          "Bartolomeus Dias",
+          "Bartolomeu Diaz",
+          "Diaz",
+          "Bartholomeu Dias"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "SSH-G6-T2-01-08-W2",
+      "objective": "SSH-G6-T2-01-08",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What happened when Dias and his crew met the Khoikhoi at Mossel Bay in 1488?",
+        "model": "The Portuguese took water from a spring without asking. The Khoikhoi tried to stop them by throwing stones, and Dias shot and killed one of the Khoikhoi with a crossbow.",
+        "points": [
+          "The Portuguese took water without asking / there was a disagreement over water",
+          "There was fighting: a Khoikhoi man was killed"
+        ]
+      },
+      "af": {
+        "prompt": "Wat het gebeur toe Dias en sy bemanning die Khoikhoi in 1488 by Mosselbaai ontmoet het?",
+        "model": "Die Portugese het water uit 'n fontein geneem sonder om te vra. Die Khoikhoi het hulle met klippe probeer keer, en Dias het een van die Khoikhoi met 'n kruisboog doodgeskiet.",
+        "points": [
+          "Die Portugese het water geneem sonder om te vra / daar was onenigheid oor water",
+          "Daar was geweld: 'n Khoikhoi-man is doodgemaak"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T2-01-09-W1",
+      "objective": "SSH-G6-T2-01-09",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Which explorer was the first European to reach India by sailing around Africa?",
+        "model": "Vasco da Gama",
+        "points": ["Vasco da Gama"],
+        "accept": ["Vasco da Gama", "da Gama", "Vasco de Gama", "de Gama"]
+      },
+      "af": {
+        "prompt": "Watter ontdekkingsreisiger was die eerste Europeër wat Indië bereik het deur om Afrika te seil?",
+        "model": "Vasco da Gama",
+        "points": ["Vasco da Gama"],
+        "accept": ["Vasco da Gama", "da Gama", "Vasco de Gama", "de Gama"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "SSH-G6-T2-01-07-W1",
+      "objective": "SSH-G6-T2-01-07",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why did the sea route around southern Africa matter to European traders?",
+        "model": "It was a way to reach the East (India) by sea to buy spices and other goods, without travelling over land through countries controlled by others. Ships could stop at the Cape for fresh water and food.",
+        "points": [
+          "It was a sea route to the East / India for trade (spices)",
+          "It avoided the land routes, or the Cape was a place to get water and food"
+        ]
+      },
+      "af": {
+        "prompt": "Hoekom was die seeroete om Suider-Afrika belangrik vir Europese handelaars?",
+        "model": "Dit was 'n manier om die Ooste (Indië) per see te bereik om speserye en ander goedere te koop, sonder om oor land deur lande te reis wat deur ander beheer is. Skepe kon by die Kaap stop vir vars water en kos.",
+        "points": [
+          "Dit was 'n seeroete na die Ooste / Indië vir handel (speserye)",
+          "Dit het die landroetes vermy, of die Kaap was 'n plek om water en kos te kry"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T3-01-03-W1",
+      "objective": "SSH-G6-T3-01-03",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "In which year did South Africa hold its first democratic election?",
+        "model": "1994",
+        "points": ["1994"],
+        "accept": ["1994", "in 1994", "27 april 1994"]
+      },
+      "af": {
+        "prompt": "In watter jaar het Suid-Afrika sy eerste demokratiese verkiesing gehou?",
+        "model": "1994",
+        "points": ["1994"],
+        "accept": ["1994", "in 1994", "27 april 1994"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "SSH-G6-T3-01-03-W2",
+      "objective": "SSH-G6-T3-01-03",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Who became South Africa's first democratically elected president?",
+        "model": "Nelson Mandela",
+        "points": ["Nelson Mandela"],
+        "accept": [
+          "Nelson Mandela",
+          "Mandela",
+          "Nelson Rolihlahla Mandela",
+          "Madiba",
+          "president Mandela",
+          "Rolihlahla Mandela"
+        ]
+      },
+      "af": {
+        "prompt": "Wie het Suid-Afrika se eerste demokraties verkose president geword?",
+        "model": "Nelson Mandela",
+        "points": ["Nelson Mandela"],
+        "accept": [
+          "Nelson Mandela",
+          "Mandela",
+          "Nelson Rolihlahla Mandela",
+          "Madiba",
+          "president Mandela",
+          "Rolihlahla Mandela"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "SSH-G6-T3-01-02-W1",
+      "objective": "SSH-G6-T3-01-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is a democracy? Give one way citizens take part in it.",
+        "model": "A democracy is a way of governing in which the people choose their government. Citizens take part by voting in elections.",
+        "points": [
+          "The people choose/elect their government (rule by the people)",
+          "A way to take part: voting (or joining a party, giving opinions)"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is 'n demokrasie? Noem een manier hoe burgers daaraan deelneem.",
+        "model": "'n Demokrasie is 'n manier van regeer waarin die mense hul regering kies. Burgers neem deel deur in verkiesings te stem.",
+        "points": [
+          "Die mense kies hul regering (regering deur die mense)",
+          "'n Manier om deel te neem: stem (of by 'n party aansluit, menings gee)"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T3-01-04-W1",
+      "objective": "SSH-G6-T3-01-04",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Which body in our national government makes the laws?",
+        "model": "Parliament",
+        "points": ["Writes “Parliament”"],
+        "accept": ["Parliament"]
+      },
+      "af": {
+        "prompt": "Watter liggaam in ons nasionale regering maak die wette?",
+        "model": "Parlement",
+        "points": ["Skryf “Parlement”"],
+        "accept": ["Parlement"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "SSH-G6-T3-01-04-W2",
+      "objective": "SSH-G6-T3-01-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is the purpose of the Constitution of South Africa?",
+        "model": "The Constitution is the highest law of the country. It sets out how the country is governed and protects the rights of all people (the Bill of Rights).",
+        "points": [
+          "It is the highest/supreme law: all other laws must follow it",
+          "It protects people's rights / says how the country is governed"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is die doel van die Grondwet van Suid-Afrika?",
+        "model": "Die Grondwet is die hoogste wet van die land. Dit bepaal hoe die land regeer word en beskerm die regte van alle mense (die Handves van Regte).",
+        "points": [
+          "Dit is die hoogste wet: alle ander wette moet daarby hou",
+          "Dit beskerm mense se regte / sê hoe die land regeer word"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T3-01-05-W1",
+      "objective": "SSH-G6-T3-01-05",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why are rules and laws important in a country? Give two reasons.",
+        "model": "They keep people safe and help people live together in peace. They make sure everyone is treated fairly.",
+        "points": ["They keep people safe / keep order", "They make things fair / protect rights"]
+      },
+      "af": {
+        "prompt": "Hoekom is reëls en wette belangrik in 'n land? Gee twee redes.",
+        "model": "Hulle hou mense veilig en help mense om in vrede saam te leef. Hulle sorg dat almal regverdig behandel word.",
+        "points": [
+          "Hulle hou mense veilig / handhaaf orde",
+          "Hulle maak dinge regverdig / beskerm regte"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T3-01-06-W1",
+      "objective": "SSH-G6-T3-01-06",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "What is the highest court in South Africa on matters about the Constitution?",
+        "model": "the Constitutional Court",
+        "points": ["The Constitutional Court"],
+        "accept": ["the Constitutional Court", "Constitutional Court", "ConCourt"]
+      },
+      "af": {
+        "prompt": "Wat is die hoogste hof in Suid-Afrika oor sake van die Grondwet?",
+        "model": "die Konstitusionele Hof",
+        "points": ["Die Konstitusionele Hof"],
+        "accept": ["die Konstitusionele Hof", "Konstitusionele Hof"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "SSH-G6-T3-01-08-W1",
+      "objective": "SSH-G6-T3-01-08",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name one right that children have and one responsibility that goes with it.",
+        "model": "Children have the right to education, and the responsibility to go to school and do their best. (Any matching right and responsibility is right.)",
+        "points": [
+          "Names a child's right (e.g. education, safety, health care, a name)",
+          "Gives a responsibility that goes with it"
+        ]
+      },
+      "af": {
+        "prompt": "Noem een reg wat kinders het en een verantwoordelikheid wat daarmee saamgaan.",
+        "model": "Kinders het die reg op onderwys, en die verantwoordelikheid om skool toe te gaan en hul bes te doen. (Enige reg met 'n verantwoordelikheid wat daarby pas, is reg.)",
+        "points": [
+          "Noem 'n kind se reg (bv. onderwys, veiligheid, gesondheidsorg, 'n naam)",
+          "Gee 'n verantwoordelikheid wat daarmee saamgaan"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T3-01-07-W1",
+      "objective": "SSH-G6-T3-01-07",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Choose Fatima Meer or Pius Langa. Write two facts about how this person helped build democracy.",
+        "model": "Fatima Meer was an anti-apartheid activist and writer who fought for equal rights and was banned and jailed for it. (Or: Pius Langa was a lawyer who became a judge of the Constitutional Court and later Chief Justice.)",
+        "points": [
+          "One correct fact about the chosen person",
+          "A second correct fact linked to building democracy"
+        ]
+      },
+      "af": {
+        "prompt": "Kies Fatima Meer of Pius Langa. Skryf twee feite oor hoe hierdie persoon gehelp het om demokrasie te bou.",
+        "model": "Fatima Meer was 'n anti-apartheidsaktivis en skrywer wat vir gelyke regte geveg het en daarvoor ingeperk en gevange geneem is. (Of: Pius Langa was 'n prokureur wat 'n regter van die Konstitusionele Hof en later Hoofregter geword het.)",
+        "points": [
+          "Een korrekte feit oor die gekose persoon",
+          "'n Tweede korrekte feit wat met demokrasie bou verband hou"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T3-01-09-W1",
+      "objective": "SSH-G6-T3-01-09",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name two national symbols of South Africa.",
+        "model": "The national flag and the coat of arms. (Also right: the national anthem.)",
+        "points": [
+          "One national symbol (flag, coat of arms or anthem)",
+          "A second, different national symbol"
+        ]
+      },
+      "af": {
+        "prompt": "Noem twee nasionale simbole van Suid-Afrika.",
+        "model": "Die nasionale vlag en die wapen. (Ook reg: die volkslied.)",
+        "points": [
+          "Een nasionale simbool (vlag, wapen of volkslied)",
+          "'n Tweede, ander nasionale simbool"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T3-01-07-W2",
+      "objective": "SSH-G6-T3-01-07",
+      "format": "on_paper",
+      "marks": 4,
+      "en": {
+        "prompt": "On paper, write a paragraph (6-8 lines) about the rights and responsibilities of citizens in a democracy.",
+        "model": "In a democracy citizens have rights, such as the right to vote, to equality and to freedom of speech. With rights come responsibilities: citizens must obey the law, respect other people's rights and vote in elections. When people use their rights and take up their responsibilities, democracy works for everyone.",
+        "points": [
+          "Names at least two rights of citizens",
+          "Names at least two responsibilities",
+          "Links rights and responsibilities to democracy",
+          "Written as a paragraph with linked sentences"
+        ]
+      },
+      "af": {
+        "prompt": "Skryf op papier 'n paragraaf (6-8 reëls) oor die regte en verantwoordelikhede van burgers in 'n demokrasie.",
+        "model": "In 'n demokrasie het burgers regte, soos die reg om te stem, gelykheid en vryheid van spraak. Met regte kom verantwoordelikhede: burgers moet die wet gehoorsaam, ander mense se regte respekteer en in verkiesings stem. As mense hul regte gebruik en hul verantwoordelikhede nakom, werk demokrasie vir almal.",
+        "points": [
+          "Noem minstens twee regte van burgers",
+          "Noem minstens twee verantwoordelikhede",
+          "Verbind regte en verantwoordelikhede met demokrasie",
+          "Geskryf as 'n paragraaf met sinne wat aansluit"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T4-01-02-W1",
+      "objective": "SSH-G6-T4-01-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How did indigenous healers in South Africa treat illness? Give two examples.",
+        "model": "They used indigenous plants as medicine (for example aloe or buchu), and they used spiritual healing, such as calling on the ancestors.",
+        "points": [
+          "Use of indigenous plants / herbs as medicine",
+          "Spiritual healing (e.g. the ancestors, a diviner/sangoma)"
+        ]
+      },
+      "af": {
+        "prompt": "Hoe het inheemse genesers in Suid-Afrika siektes behandel? Gee twee voorbeelde.",
+        "model": "Hulle het inheemse plante as medisyne gebruik (byvoorbeeld aalwyn of boegoe), en hulle het geestelike genesing gebruik, soos om die voorvaders aan te roep.",
+        "points": [
+          "Gebruik van inheemse plante / kruie as medisyne",
+          "Geestelike genesing (bv. die voorvaders, 'n waarsêer/sangoma)"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T4-01-03-W1",
+      "objective": "SSH-G6-T4-01-03",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Who made the first vaccine against smallpox?",
+        "model": "Edward Jenner",
+        "points": ["Edward Jenner"],
+        "accept": ["Edward Jenner", "Jenner", "dr jenner", "doctor jenner", "dr edward jenner"]
+      },
+      "af": {
+        "prompt": "Wie het die eerste entstof teen pokke gemaak?",
+        "model": "Edward Jenner",
+        "points": ["Edward Jenner"],
+        "accept": ["Edward Jenner", "Jenner", "dr jenner", "dokter jenner", "dr edward jenner"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "SSH-G6-T4-01-03-W2",
+      "objective": "SSH-G6-T4-01-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How did Edward Jenner protect people against smallpox?",
+        "model": "He took material from a cowpox sore and put it into a healthy boy. The boy got the mild cowpox, and afterwards he did not get smallpox: he was vaccinated.",
+        "points": [
+          "Used cowpox (a milder disease) on a healthy person",
+          "That person then did not get smallpox (vaccination / immunity)"
+        ]
+      },
+      "af": {
+        "prompt": "Hoe het Edward Jenner mense teen pokke beskerm?",
+        "model": "Hy het stof uit 'n koeipokseer geneem en dit in 'n gesonde seun gesit. Die seun het die ligte koeipokke gekry, en daarna het hy nie pokke gekry nie: hy is ingeënt.",
+        "points": [
+          "Het koeipokke ('n ligter siekte) by 'n gesonde persoon gebruik",
+          "Daardie persoon het toe nie pokke gekry nie (inenting / immuniteit)"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T4-01-04-W1",
+      "objective": "SSH-G6-T4-01-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What did Louis Pasteur discover about germs?",
+        "model": "He showed that germs (tiny living things in the air) cause disease and make food go bad. He found that heating kills germs (pasteurisation).",
+        "points": [
+          "Germs cause disease / make things go bad",
+          "Heating kills germs (pasteurisation), or he made vaccines"
+        ]
+      },
+      "af": {
+        "prompt": "Wat het Louis Pasteur oor kieme ontdek?",
+        "model": "Hy het gewys dat kieme (klein lewende dinge in die lug) siektes veroorsaak en kos laat bederf. Hy het gevind dat verhitting kieme doodmaak (pasteurisasie).",
+        "points": [
+          "Kieme veroorsaak siektes / laat dinge bederf",
+          "Verhitting maak kieme dood (pasteurisasie), of hy het entstowwe gemaak"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T4-01-05-W1",
+      "objective": "SSH-G6-T4-01-05",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Which disease's germ did Robert Koch discover?",
+        "model": "TB",
+        "points": ["TB (tuberculosis)"],
+        "accept": ["TB", "tuberculosis", "T.B.", "cholera", "anthrax"]
+      },
+      "af": {
+        "prompt": "Watter siekte se kiem het Robert Koch ontdek?",
+        "model": "TB",
+        "points": ["TB (tuberkulose)"],
+        "accept": ["TB", "tuberkulose", "T.B.", "cholera", "miltsiekte"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "SSH-G6-T4-01-06-W1",
+      "objective": "SSH-G6-T4-01-06",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name two discoveries that made modern surgery possible, and say how one of them helped.",
+        "model": "Anaesthetics and X-rays. Anaesthetics put the patient to sleep so that they feel no pain during an operation.",
+        "points": [
+          "Names two discoveries (anaesthetics, avoiding infection/antiseptics, blood transfusions, X-rays)",
+          "Says correctly how one of them helped"
+        ]
+      },
+      "af": {
+        "prompt": "Noem twee ontdekkings wat moderne chirurgie moontlik gemaak het, en sê hoe een daarvan gehelp het.",
+        "model": "Narkose en X-strale. Narkose laat die pasiënt slaap sodat hulle geen pyn tydens 'n operasie voel nie.",
+        "points": [
+          "Noem twee ontdekkings (narkose, infeksie vermy/antiseptika, bloedoortappings, X-strale)",
+          "Sê korrek hoe een daarvan gehelp het"
+        ]
+      }
+    },
+    {
+      "id": "SSH-G6-T4-01-07-W1",
+      "objective": "SSH-G6-T4-01-07",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Who did the world's first heart transplant in 1967?",
+        "model": "Christiaan Barnard",
+        "points": ["Christiaan Barnard"],
+        "accept": [
+          "Christiaan Barnard",
+          "Barnard",
+          "Chris Barnard",
+          "Dr Christiaan Barnard",
+          "Christian Barnard",
+          "dr barnard",
+          "professor barnard"
+        ]
+      },
+      "af": {
+        "prompt": "Wie het in 1967 die wêreld se eerste hartoorplanting gedoen?",
+        "model": "Christiaan Barnard",
+        "points": ["Christiaan Barnard"],
+        "accept": [
+          "Christiaan Barnard",
+          "Barnard",
+          "Chris Barnard",
+          "Dr Christiaan Barnard",
+          "Christian Barnard",
+          "dr barnard",
+          "professor barnard"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "SSH-G6-T4-01-07-W2",
+      "objective": "SSH-G6-T4-01-07",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "In which hospital was the first heart transplant done?",
+        "model": "Groote Schuur Hospital",
+        "points": ["Groote Schuur Hospital (Cape Town)"],
+        "accept": [
+          "Groote Schuur Hospital",
+          "Groote Schuur",
+          "groote schuur hospital in cape town",
+          "Groote Schuur in Cape Town",
+          "Grootte Schuur"
+        ]
+      },
+      "af": {
+        "prompt": "In watter hospitaal is die eerste hartoorplanting gedoen?",
+        "model": "Groote Schuur-hospitaal",
+        "points": ["Groote Schuur-hospitaal (Kaapstad)"],
+        "accept": [
+          "Groote Schuur-hospitaal",
+          "Groote Schuur",
+          "Groote Schuur hospitaal",
+          "Groote Schuur in Kaapstad",
+          "Grootte Schuur"
+        ]
+      },
+      "spellingCounts": false
+    }
+  ]
+}

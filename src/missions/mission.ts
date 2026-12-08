@@ -16,6 +16,7 @@
  * functions go through getChild (ChildNotFoundError for another family's child).
  * Spec: docs/specs/stage-32-daily-missions.md.
  */
+import { WRITTEN_DB_TYPES } from "@/questions/written";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { Prisma } from "@/generated/prisma/client";
@@ -119,6 +120,8 @@ async function topicsWithQuestions(
       questions: {
         some: {
           OR: [{ source: "template" }, { source: "authored", authoredKey: { not: null } }],
+          // Written answers (Stage 46) are for practice tests only.
+          type: { notIn: WRITTEN_DB_TYPES },
           status: { in: statuses },
         },
       },

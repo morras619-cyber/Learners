@@ -22,7 +22,9 @@ export async function startTestAction(eventId: string) {
 const AnswerInput = z.object({
   testId: z.string().max(64),
   index: z.number().int().min(0).max(99),
-  answer: z.string().max(50), // a number, a choice, or tapped keys
+  // A number, a choice, tapped keys, or (Stage 46) a typed answer: the server checks its length
+  // (at most 300 characters after tidying) and characters before anything is stored.
+  answer: z.string().max(600),
   timeTakenMs: z.number().min(0).max(86_400_000).optional(),
 });
 

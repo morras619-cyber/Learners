@@ -13,6 +13,7 @@ import { readTopicMap } from "@/curriculum/topic-map";
 import { importQuestionTemplates, readTemplateFile } from "@/practice/import-templates";
 import { importDiagnostics, readDiagnosticFile } from "@/diagnosis/import";
 import { importQuestionFile, readQuestionFile } from "@/questions/import";
+import { importWrittenFile, readWrittenFile, writtenFiles } from "@/questions/import-written";
 import { hashPin } from "@/lib/pin";
 import { hashPassword } from "@/lib/password";
 import { PRIVACY_NOTICE_VERSION, TERMS_VERSION } from "@/legal/versions";
@@ -163,6 +164,10 @@ export async function seedCurriculum(db: Db) {
   }
   for (const file of questionFiles()) {
     await importQuestionFile(db, readQuestionFile(file));
+  }
+  // Written answers for practice tests (Stage 46).
+  for (const file of writtenFiles()) {
+    await importWrittenFile(db, readWrittenFile(file));
   }
   const anyActive = await db.curriculumVersion.findFirst({ where: { isActive: true } });
   if (!anyActive) {

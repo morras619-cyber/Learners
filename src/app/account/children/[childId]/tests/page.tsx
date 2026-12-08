@@ -56,9 +56,16 @@ async function Tests({
                 <span>
                   {t.subject.name} ·{" "}
                   {t.completedAt
-                    ? `${t.correctCount} out of ${t.total}`
+                    ? `${t.marksAwarded} out of ${t.marksTotal} marks`
                     : `Not finished (${t.questionCount} of ${t.total} answered)`}
                 </span>
+                {t.completedAt && t.waitingCount > 0 && (
+                  <span className="font-semibold">
+                    {t.waitingCount === 1
+                      ? "1 answer to check"
+                      : `${t.waitingCount} answers to check`}
+                  </span>
+                )}
               </Link>
             </li>
           ))}

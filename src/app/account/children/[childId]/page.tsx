@@ -16,6 +16,7 @@ import { ChildNotFoundError } from "@/lib/learners";
 import { requireParent } from "@/lib/session";
 import { checkupTopicIds } from "@/diagnosis/report";
 import { missionsOn } from "@/missions/mission";
+import { answersToCheck } from "@/exams/practice-test";
 import { MissionsSwitch } from "./missions/MissionsSwitch";
 import { readWithChildNote } from "@/questions/read-aloud";
 
@@ -56,6 +57,8 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
     child.nickname,
   );
   const missionsOff = !(await missionsOn(getDb(), child.id));
+  // Written answers in practice tests waiting for the parent to check (Stage 46).
+  const toCheck = await answersToCheck(getDb(), parent.userId, child.id);
   const inClass = await classTopicsForLearner(getDb(), child.id, {
     ...learnerOptions(child, getConfig().allowDraftContent),
     language: undefined, // parent screens are in English
@@ -286,7 +289,9 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
         href={`/account/children/${child.id}/tests`}
         className="flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 text-lg font-semibold"
       >
-        Practice test results
+        {toCheck > 0
+          ? `Practice test results (${toCheck} ${toCheck === 1 ? "answer" : "answers"} to check)`
+          : "Practice test results"}
       </Link>
 
       <Link

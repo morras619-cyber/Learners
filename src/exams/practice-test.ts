@@ -11,13 +11,17 @@
  *   gentle: the child may finish after it.
  * - No hints and no right/wrong during the test; afterwards every answer with its explanation.
  * - Kept apart from everyday practice: answers go to practice_test_answers, never to mastery.
- * - Parts of the school test that need written answers are listed as "on paper".
+ * - Stage 46: Grades 4-7 also get written answers (src/questions/written.ts): typed answers the
+ *   code marks only when it is certain, the rest marked by the parent with the memo, and on-paper
+ *   answers (nothing typed is stored). Parts of the school test with no written questions in the
+ *   app yet are still listed as "on paper".
  * - Every child function checks the test is the child's own; every parent function checks the
  *   child is the parent's own.
  */
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { learnerOptions, topicFilter } from "@/curriculum/browse";
+import { visibleStatuses } from "@/curriculum/status";
 import { Prisma } from "@/generated/prisma/client";
 import { messagesFor } from "@/i18n";
 import { toLanguage, type Language } from "@/i18n/languages";
@@ -34,9 +38,27 @@ import {
 } from "@/practice/session";
 import { awardXp, XP_SESSION_COMPLETED } from "@/practice/xp";
 import { rightAnswer, wrongAnswer } from "@/questions/formats";
+import { writtenFromStored, type StoredWritten } from "@/questions/import-written";
+import {
+  markWritten,
+  marksForPoints,
+  MAX_TYPED,
+  rightTyped,
+  WRITTEN_DB_TYPES,
+  WRITTEN_MIN_GRADE,
+  writtenKey,
+  writtenMemo,
+  type WrittenKey,
+  type WrittenMemo,
+  type WrittenView,
+} from "@/questions/written";
 import { blueprintsFor, mathsContentArea, type Blueprint } from "./blueprints";
 
 export const TEST_LENGTH = 20;
+/** At most this many answers in one test wait for the parent to check (Stage 46). */
+export const MAX_PARENT_CHECKS = 8;
+/** At most this many answers in one test are written on paper. */
+const MAX_ON_PAPER = 1;
 /** Minutes per question when the blueprint gives no time. */
 const MINUTES_PER_QUESTION = 1.5;
 
@@ -49,11 +71,17 @@ type Learner = {
 };
 type Text = { en: string; af: string };
 
+/** A written question in a test (Stage 46): what the child sees, the key, and the memo. */
+export type WrittenItem = { view: WrittenView; key: WrittenKey; memo: WrittenMemo };
+
 type Item = {
   questionId: string;
   objectiveId: string;
   topicId: string;
-  variant: Variant;
+  /** Tap questions and questions made by code (everything before Stage 46). */
+  variant?: Variant;
+  /** Written answers (Stage 46). */
+  written?: WrittenItem;
   /** Plain-English and Afrikaans explanations of the mix-ups a wrong tap can show. */
   mixUps?: Record<string, Text>;
 };
@@ -152,6 +180,54 @@ export function suggestedMinutes(n: number, blueprint: Blueprint | null) {
   return Math.max(5, Math.min(90, Math.round(raw)));
 }
 
+// ─── Written answers (Stage 46) ───
+
+/** Written questions for these topics: Grades 4-7 only, practice tests only. */
+async function writtenForTopics(db: Db, learner: Learner, topicIds: string[], allowDraft: boolean) {
+  if (learner.gradeNumber < WRITTEN_MIN_GRADE || topicIds.length === 0) return [];
+  const statuses = visibleStatuses(allowDraft);
+  return db.question.findMany({
+    where: {
+      source: "authored",
+      authoredKey: { not: null },
+      type: { in: WRITTEN_DB_TYPES },
+      status: { in: statuses },
+      objective: {
+        status: { in: statuses },
+        topic: {
+          id: { in: topicIds },
+          ...topicFilter({ gradeNumber: learner.gradeNumber, allowDraftContent: allowDraft }),
+        },
+      },
+    },
+    include: {
+      objective: { select: { status: true, topicId: true, topic: { select: { status: true } } } },
+    },
+    orderBy: [{ objective: { sortOrder: "asc" } }, { authoredKey: "asc" }],
+  });
+}
+
+/** A written question as asked in a test: the child's view, the key and the memo. */
+export function writtenItem(key: string, content: unknown, language: Language): WrittenItem {
+  const stored = content as StoredWritten;
+  const q = writtenFromStored(key, "", content);
+  // A language subject is in its own language; other subjects in the child's language.
+  const lang = stored.ownLanguage ?? (language === "af" ? "af" : "en");
+  const passage = stored.passageText?.[lang];
+  return {
+    view: {
+      format: q.format,
+      ...(passage && { passage }),
+      prompt: q[lang].prompt,
+      marks: q.marks,
+      maxLength: MAX_TYPED[q.format],
+      language: lang,
+    },
+    key: writtenKey(q, lang),
+    memo: writtenMemo(q, lang),
+  };
+}
+
 // ─── Starting a test ───
 
 /**
@@ -183,12 +259,19 @@ export async function startPracticeTest(
     select: { id: true, title: true, status: true, term: { select: { number: true } } },
     orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
   });
-  const questions = await questionsForTopics(
+  const tapQuestions = await questionsForTopics(
     db,
     learner,
     topics.map((t) => t.id),
     opts.allowDraftContent,
   );
+  const written = await writtenForTopics(
+    db,
+    learner,
+    topics.map((t) => t.id),
+    opts.allowDraftContent,
+  );
+  const questions = [...tapQuestions, ...written];
   if (questions.length === 0) return null;
 
   const byTopic = new Map<string, typeof questions>();
@@ -231,18 +314,58 @@ export async function startPracticeTest(
   const language = toLanguage(learner.language);
   const m = messagesFor(language);
   const items: Item[] = [];
+  // Written answers the parent must check, and answers on paper, so far (Stage 46).
+  let parentChecks = 0;
+  let onPaperCount = 0;
+  const hasSummarySection = !!blueprint?.sections.some((s) => s.pool === "summary");
+  /** May this written question still be added (the limits on checking and on paper)? */
+  const fits = (format: string, content: StoredWritten) => {
+    const needsParent = format === "written" || format === "on_paper";
+    if (needsParent && parentChecks >= MAX_PARENT_CHECKS) return false;
+    if (format === "on_paper") {
+      if (onPaperCount >= MAX_ON_PAPER) return false;
+      // A summary on paper only where the school test has a summary section.
+      if (content.summary && !hasSummarySection) return false;
+    }
+    return true;
+  };
   for (const t of withQuestions) {
     const pool = byTopic.get(t.id)!;
+    const want = counts.get(t.id)!;
+    const isWritten = (q: (typeof pool)[number]) => WRITTEN_DB_TYPES.includes(q.type as never);
+    const tapPool = pool.filter((q) => !isWritten(q));
+    const writtenPool = shuffle(
+      rng,
+      pool.filter((q) => isWritten(q)),
+    );
+    // School tests are mostly written answers: about half of a topic's questions are written
+    // where it has both (all of them where it has only written questions).
+    const tapCapacity = tapPool.some((q) => q.source === "template") ? Infinity : tapPool.length;
+    const writtenWanted = Math.min(
+      writtenPool.length,
+      tapPool.length ? Math.max(1, Math.ceil(want / 2)) : want,
+      want,
+    );
+    const pickedWritten: typeof pool = [];
+    for (const q of writtenPool) {
+      if (pickedWritten.length >= writtenWanted) break;
+      const content = q.content as unknown as StoredWritten;
+      if (!fits(q.type, content)) continue;
+      pickedWritten.push(q);
+      if (q.type === "written" || q.type === "on_paper") parentChecks++;
+      if (q.type === "on_paper") onPaperCount++;
+    }
+    const tapWanted = Math.min(want - pickedWritten.length, tapCapacity);
     let picked: typeof pool = [];
-    while (picked.length < counts.get(t.id)!) {
-      for (const q of shuffle(rng, pool)) {
-        if (picked.length === counts.get(t.id)!) break;
+    while (tapPool.length && picked.length < tapWanted) {
+      for (const q of shuffle(rng, tapPool)) {
+        if (picked.length === tapWanted) break;
         if (q.source === "authored" && picked.includes(q)) continue;
         picked.push(q);
       }
-      if (pool.every((q) => q.source === "authored")) break;
+      if (tapPool.every((q) => q.source === "authored")) break;
     }
-    picked = picked.slice(0, counts.get(t.id)!);
+    picked = picked.slice(0, tapWanted);
     for (const q of picked) {
       const content = q.content as { mixUpText?: Record<string, Text> } | null;
       items.push({
@@ -256,10 +379,23 @@ export async function startPracticeTest(
         ...(content?.mixUpText && { mixUps: content.mixUpText }),
       });
     }
+    // Written answers after the tap questions of the topic, on paper last (as in a school test).
+    pickedWritten.sort((a, b) => Number(a.type === "on_paper") - Number(b.type === "on_paper"));
+    for (const q of pickedWritten) {
+      items.push({
+        questionId: q.id,
+        objectiveId: q.objectiveId,
+        topicId: t.id,
+        written: writtenItem(q.authoredKey!, q.content, language),
+      });
+    }
   }
 
+  const summaryInTest = items.some((i) => i.written?.memo.summary);
   const onPaper: Text[] = [
-    ...(blueprint?.sections.filter((s) => s.markedBy === "paper").map((s) => s.title) ?? []),
+    ...(blueprint?.sections
+      .filter((s) => s.markedBy === "paper" && !(summaryInTest && s.pool === "summary"))
+      .map((s) => s.title) ?? []),
     ...(blueprint?.onPaper ?? []),
   ];
   const plan: Plan = {
@@ -308,7 +444,8 @@ export async function testView(db: Db, learnerId: string, testId: string) {
   if (!t) return null;
   const plan = readPlan(t.plan);
   const index = t._count.answers;
-  const item = t.completedAt ? undefined : plan.items[index]?.variant;
+  const planItem = t.completedAt ? undefined : plan.items[index];
+  const item = planItem?.variant;
   return {
     id: t.id,
     subjectCode: t.subject.code,
@@ -327,8 +464,18 @@ export async function testView(db: Db, learnerId: string, testId: string) {
           choices: item.choices,
           visual: item.visual ?? null,
           tap: item.tap ? { ...item.tap, hint: "" } : null, // no hints in a test
+          written: null,
         }
-      : null,
+      : planItem?.written
+        ? {
+            type: "written" as const,
+            prompt: planItem.written.view.prompt,
+            choices: undefined,
+            visual: null,
+            tap: null,
+            written: planItem.written.view,
+          }
+        : null,
   };
 }
 
@@ -336,7 +483,18 @@ export type TestAnswerResult =
   | { ok: true; finished: boolean }
   | {
       ok: false;
-      reason: "not_found" | "already_answered" | "not_a_number" | "bad_choice" | "cannot_mark";
+      reason:
+        | "not_found"
+        | "already_answered"
+        | "not_a_number"
+        | "bad_choice"
+        | "cannot_mark"
+        // A typed answer that cannot be stored (Stage 46): nothing typed, too long, a character
+        // that is not allowed, or a long number (like a phone number).
+        | "empty"
+        | "too_long"
+        | "not_allowed"
+        | "long_number";
     };
 
 /** Store an answer. Says nothing about right or wrong until the test is finished. */
@@ -353,10 +511,61 @@ export async function submitTestAnswer(
     return { ok: false, reason: "already_answered" };
   }
   const item = plan.items[input.index];
-  const marked = markVariant(item.variant, input.answer);
-  if (!marked.ok) return marked;
   const finished = input.index === plan.items.length - 1;
-  const v = item.variant;
+  let row: {
+    shown: Prisma.InputJsonValue;
+    answerGiven: string;
+    isCorrect: boolean;
+    misconceptionCode: string | null;
+    marks: number;
+    marksAwarded: number | null;
+    markedBy: "app" | "waiting";
+  };
+  if (item.written) {
+    const w = item.written;
+    const marked = markWritten(w.key, input.answer);
+    if (marked.status === "refused") return { ok: false, reason: marked.reason };
+    row = {
+      shown: {
+        prompt: w.view.prompt,
+        choices: null,
+        correctAnswer: w.memo.model,
+        workedStep: "",
+        format: w.view.format,
+        written: w.memo,
+        ...(marked.nearMiss && { nearMiss: marked.nearMiss }),
+      },
+      answerGiven: marked.given,
+      isCorrect: marked.status === "right",
+      misconceptionCode: null,
+      marks: w.memo.marks,
+      marksAwarded: marked.awarded,
+      markedBy: marked.status === "check" ? "waiting" : "app",
+    };
+  } else {
+    const v = item.variant!;
+    const marked = markVariant(v, input.answer);
+    if (!marked.ok) return marked;
+    row = {
+      shown: {
+        prompt: v.prompt,
+        choices: v.choices ?? null,
+        correctAnswer: v.answer,
+        workedStep: v.workedStep,
+        ...(v.tap && {
+          format: v.tap.format,
+          options: v.tap.options,
+          targets: v.tap.targets ?? null,
+        }),
+      },
+      answerGiven: marked.answerGiven,
+      isCorrect: marked.correct,
+      misconceptionCode: marked.correct ? null : marked.mixUp,
+      marks: 1,
+      marksAwarded: marked.correct ? 1 : 0,
+      markedBy: "app",
+    };
+  }
   try {
     await db.$transaction(async (tx) => {
       await tx.practiceTestAnswer.create({
@@ -365,20 +574,7 @@ export async function submitTestAnswer(
           questionIndex: input.index,
           topicId: item.topicId,
           questionId: item.questionId,
-          shown: {
-            prompt: v.prompt,
-            choices: v.choices ?? null,
-            correctAnswer: v.answer,
-            workedStep: v.workedStep,
-            ...(v.tap && {
-              format: v.tap.format,
-              options: v.tap.options,
-              targets: v.tap.targets ?? null,
-            }),
-          },
-          answerGiven: marked.answerGiven,
-          isCorrect: marked.correct,
-          misconceptionCode: marked.correct ? null : marked.mixUp,
+          ...row,
           timeTakenMs:
             input.timeTakenMs === undefined
               ? null
@@ -390,7 +586,10 @@ export async function submitTestAnswer(
         where: { id: t.id },
         data: {
           questionCount: { increment: 1 },
-          correctCount: { increment: marked.correct ? 1 : 0 },
+          correctCount: { increment: row.isCorrect ? 1 : 0 },
+          marksTotal: { increment: row.marks },
+          marksAwarded: { increment: row.marksAwarded ?? 0 },
+          waitingCount: { increment: row.markedBy === "waiting" ? 1 : 0 },
           completedAt: finished ? now : undefined,
         },
       });
@@ -451,14 +650,17 @@ async function answersOf(db: Db, testId: string) {
       correctAnswer: string;
       workedStep: string;
       format?: string;
+      written?: WrittenMemo;
+      nearMiss?: string;
     };
     const numeric = /^-?\d+$/.test(shown.correctAnswer) && !shown.format;
     return {
       index: r.questionIndex,
       topicId: r.topicId,
       prompt: shown.prompt,
-      given:
-        numeric && /^-?\d+$/.test(r.answerGiven)
+      given: shown.written
+        ? r.answerGiven
+        : numeric && /^-?\d+$/.test(r.answerGiven)
           ? shownAnswer({ type: "numeric", answer: r.answerGiven } as Variant)
           : givenInWords(r.shown, r.answerGiven),
       right: numeric
@@ -468,6 +670,15 @@ async function answersOf(db: Db, testId: string) {
       workedStep: shown.workedStep,
       misconceptionCode: r.misconceptionCode,
       timeTakenMs: r.timeTakenMs,
+      // Stage 46: marks, and who gave them.
+      marks: r.marks,
+      marksAwarded: r.marksAwarded,
+      markedBy: r.markedBy,
+      /** Written answers only: the memo (model answer and marking points). */
+      written: shown.written ?? null,
+      nearMiss: shown.nearMiss ?? null,
+      pointsTicked: (r.pointsTicked as number[] | null) ?? null,
+      checkedAt: r.checkedAt,
     };
   });
 }
@@ -483,7 +694,7 @@ export async function testResult(db: Db, learnerId: string, testId: string) {
       completedAt: { not: null, lt: t.completedAt },
     },
     orderBy: { completedAt: "desc" },
-    select: { correctCount: true, questionCount: true },
+    select: { correctCount: true, questionCount: true, marksAwarded: true, marksTotal: true },
   });
   return {
     id: t.id,
@@ -491,6 +702,10 @@ export async function testResult(db: Db, learnerId: string, testId: string) {
     title: t.calendarEvent?.title ?? null,
     correct: t.correctCount,
     total: t.questionCount,
+    // Stage 46: marks so far (the parent may still add marks), and answers waiting.
+    marksAwarded: t.marksAwarded,
+    marksTotal: t.marksTotal,
+    waitingCount: t.waitingCount,
     previous,
     eventId: t.calendarEventId,
     xpEarned: t.xpEntries.reduce((s, x) => s + x.amount, 0),
@@ -514,6 +729,9 @@ export async function practiceTestsForParent(db: Db, parentId: string, childId: 
       completedAt: true,
       correctCount: true,
       questionCount: true,
+      marksAwarded: true,
+      marksTotal: true,
+      waitingCount: true,
       minutes: true,
       plan: true,
       subject: { select: { name: true } },
@@ -565,6 +783,9 @@ export async function practiceTestReport(
       questions: plan.items.filter((i) => i.topicId === id).length,
       answered: mine.length,
       right: mine.filter((a) => a.correct).length,
+      // Marks given so far (answers still waiting for the parent are left out of both).
+      marksAwarded: mine.reduce((s, a) => s + (a.marksAwarded ?? 0), 0),
+      marksChecked: mine.reduce((s, a) => s + (a.marksAwarded === null ? 0 : a.marks), 0),
     };
   });
   // Mix-ups: the explanation written with the question (English for the parent).
@@ -587,18 +808,110 @@ export async function practiceTestReport(
       completed: !!t.completedAt,
       correct: t.correctCount,
       total: plan.items.length,
+      marksAwarded: t.marksAwarded,
+      marksTotal: t.marksTotal,
+      waitingCount: t.waitingCount,
       minutes: t.minutes,
       minutesTaken,
       blueprintTitle: plan.blueprint?.title.en ?? null,
       showsDraft: plan.showsDraft,
     },
     perTopic,
-    workOnNext: perTopic.filter((p) => p.answered >= 2 && p.right / p.answered < WORK_ON_BELOW),
+    workOnNext: perTopic.filter(
+      (p) =>
+        p.answered >= 2 && p.marksChecked > 0 && p.marksAwarded / p.marksChecked < WORK_ON_BELOW,
+    ),
     mixUps: [...mixUps.entries()].map(([text, count]) => ({ text, count })),
     onPaper: plan.onPaper.map((x) => x.en),
     missingTopics: plan.missingTopicIds.map((id) => titles.get(id) ?? ""),
     answers,
   };
+}
+
+// ─── The parent checks written answers (Stage 46) ───
+
+const Ticks = z.array(z.number().int().min(0).max(9)).max(10);
+
+export type CheckResult =
+  | { ok: true; marksAwarded: number }
+  | { ok: false; reason: "not_found" | "not_written" | "not_finished" | "bad_points" };
+
+/**
+ * The parent marks one written answer by ticking the memo's points (one mark each). Only their
+ * own child's finished test; only written answers (tap answers are always marked by the code).
+ * A parent may change a mark, including one the app gave (to accept a spelling slip). The test's
+ * totals are worked out again from all its answers.
+ */
+export async function checkTestAnswer(
+  db: Db,
+  parentId: string,
+  input: { childId: string; testId: string; index: number; ticked: unknown },
+  now = new Date(),
+): Promise<CheckResult> {
+  const child = await getChild(db, parentId, input.childId); // throws for another family's child
+  if (!z.uuid().safeParse(input.testId).success) return { ok: false, reason: "not_found" };
+  if (!Number.isInteger(input.index) || input.index < 0 || input.index > 99) {
+    return { ok: false, reason: "not_found" };
+  }
+  const ticked = Ticks.safeParse(input.ticked);
+  if (!ticked.success || new Set(ticked.data).size !== ticked.data.length) {
+    return { ok: false, reason: "bad_points" };
+  }
+  return db.$transaction(async (tx) => {
+    const test = await tx.practiceTest.findFirst({
+      where: { id: input.testId, learnerProfileId: child.id },
+      select: { id: true, completedAt: true },
+    });
+    if (!test) return { ok: false, reason: "not_found" } as const;
+    if (!test.completedAt) return { ok: false, reason: "not_finished" } as const;
+    const answer = await tx.practiceTestAnswer.findUnique({
+      where: {
+        practiceTestId_questionIndex: { practiceTestId: test.id, questionIndex: input.index },
+      },
+    });
+    if (!answer) return { ok: false, reason: "not_found" } as const;
+    const memo = (answer.shown as { written?: WrittenMemo }).written;
+    if (!memo) return { ok: false, reason: "not_written" } as const;
+    if (ticked.data.some((i) => i >= answer.marks))
+      return { ok: false, reason: "bad_points" } as const;
+    const awarded = marksForPoints(ticked.data, answer.marks, memo.reasonNeedsFirst);
+    await tx.practiceTestAnswer.update({
+      where: {
+        practiceTestId_questionIndex: { practiceTestId: test.id, questionIndex: input.index },
+      },
+      data: {
+        marksAwarded: awarded,
+        isCorrect: awarded === answer.marks,
+        markedBy: "parent",
+        pointsTicked: [...ticked.data].sort((a, b) => a - b),
+        checkedAt: now,
+      },
+    });
+    const all = await tx.practiceTestAnswer.findMany({
+      where: { practiceTestId: test.id },
+      select: { marks: true, marksAwarded: true, isCorrect: true, markedBy: true },
+    });
+    await tx.practiceTest.update({
+      where: { id: test.id },
+      data: {
+        correctCount: all.filter((a) => a.isCorrect).length,
+        marksTotal: all.reduce((s, a) => s + a.marks, 0),
+        marksAwarded: all.reduce((s, a) => s + (a.marksAwarded ?? 0), 0),
+        waitingCount: all.filter((a) => a.markedBy === "waiting").length,
+      },
+    });
+    return { ok: true, marksAwarded: awarded } as const;
+  });
+}
+
+/** How many written answers are waiting for this parent to check, per child (for the lists). */
+export async function answersToCheck(db: Db, parentId: string, childId: string) {
+  const child = await getChild(db, parentId, childId);
+  const r = await db.practiceTest.aggregate({
+    where: { learnerProfileId: child.id, completedAt: { not: null } },
+    _sum: { waitingCount: true },
+  });
+  return r._sum.waitingCount ?? 0;
 }
 
 export async function deletePracticeTest(
@@ -639,7 +952,13 @@ export async function canPracticeTest(
 /** A right or wrong answer to one question, as the child would send it (demo data and tests). */
 export async function scriptedTestAnswer(db: Db, testId: string, index: number, right: boolean) {
   const t = await db.practiceTest.findUniqueOrThrow({ where: { id: testId } });
-  const v = readPlan(t.plan).items[index].variant;
+  const item = readPlan(t.plan).items[index];
+  if (item.written) {
+    if (item.written.key.format === "on_paper") return "";
+    if (item.written.key.format === "written") return "My answer in my own words.";
+    return right ? rightTyped(item.written.key) : "qqq zzz";
+  }
+  const v = item.variant!;
   if (v.type === "tap") return right ? rightAnswer(v.mark!) : wrongAnswer(v.mark!);
   if (v.type === "numeric") return right ? v.answer : String(Number(v.answer) + 1);
   const k = v.choices!.indexOf(v.answer);

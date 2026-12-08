@@ -1,0 +1,718 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "ENGHL",
+  "grade": 6,
+  "language": "en",
+  "note": "Stage 46: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "questions": [
+    {
+      "id": "ENGHL-G6-T1-02-01-W1",
+      "objective": "ENGHL-G6-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-news",
+      "en": {
+        "prompt": "Why did the learners start the bottle garden? Give two reasons from the article.",
+        "model": "They were tired of seeing plastic bottles lying in the street, and they wanted to grow vegetables for the school's lunch programme.",
+        "points": [
+          "They were tired of seeing bottles in the street (to clean up / recycle)",
+          "To grow vegetables / food for the school's lunch programme"
+        ]
+      }
+    },
+    {
+      "id": "ENGHL-G6-T1-02-01-W2",
+      "objective": "ENGHL-G6-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-news",
+      "en": {
+        "prompt": "\"It is the best project our school has ever done.\" Is this a fact or an opinion? Give a reason for your answer.",
+        "model": "It is an opinion, because it is what Mrs Naidoo thinks or feels; it cannot be proved.",
+        "points": ["Opinion", "Reason: it is what she thinks/feels; it cannot be proved"]
+      },
+      "reasonNeedsFirst": true
+    },
+    {
+      "id": "ENGHL-G6-T1-02-01-W3",
+      "objective": "ENGHL-G6-T1-02-01",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t1-news",
+      "en": {
+        "prompt": "What do the learners plan to add next year?",
+        "model": "a rainwater tank",
+        "points": ["A rainwater tank"],
+        "accept": [
+          "a rainwater tank",
+          "rainwater tank",
+          "a rain water tank",
+          "rain water tank",
+          "a water tank",
+          "water tank",
+          "a tank for rainwater",
+          "they plan to add a rainwater tank"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G6-T1-02-02-W1",
+      "objective": "ENGHL-G6-T1-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-novel",
+      "en": {
+        "prompt": "How does Lerato feel about meeting Ma? Quote words from the text that show this.",
+        "model": "She is nervous (anxious), because she says her stomach \"felt as if it was full of moths\" and she wonders \"What if Ma did not recognise her?\"",
+        "points": [
+          "Nervous / anxious / worried (also: excited and nervous)",
+          "A quotation that shows it (e.g. \"full of moths\", \"What if Ma did not recognise her?\")"
+        ]
+      }
+    },
+    {
+      "id": "ENGHL-G6-T1-02-02-W2",
+      "objective": "ENGHL-G6-T1-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-novel",
+      "en": {
+        "prompt": "Why does Lerato hold the photograph \"against her heart\"? What does this show?",
+        "model": "The photograph is precious to her because it is of Ma. It shows that she loves and misses her mother.",
+        "points": ["The photo is precious / it is of Ma", "It shows she loves / misses her mother"]
+      }
+    },
+    {
+      "id": "ENGHL-G6-T1-02-03-W1",
+      "objective": "ENGHL-G6-T1-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-advert",
+      "en": {
+        "prompt": "Name two ways the advertisement tries to persuade people to buy Crunchy Oats.",
+        "model": "It asks a question about feeling sleepy in class, and it offers a free bowl this week only. (Also right: it says mothers everywhere agree; it uses capital letters and exclamation marks; it says it is the tastiest.)",
+        "points": ["One persuasive technique from the text", "A second, different technique"]
+      }
+    },
+    {
+      "id": "ENGHL-G6-T1-02-04-W1",
+      "objective": "ENGHL-G6-T1-02-04",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-story",
+      "en": {
+        "prompt": "What lesson does \"The Borrowed Bicycle\" teach? Use the story to explain.",
+        "model": "It is important to be honest and take responsibility for your mistakes. Thabo paid for the repair and told Mr Mokoena the truth, and Mr Mokoena trusted him even more.",
+        "points": [
+          "A lesson: honesty / owning up to mistakes / taking responsibility",
+          "Explained with an event from the story"
+        ]
+      }
+    },
+    {
+      "id": "ENGHL-G6-T1-02-05-W1",
+      "objective": "ENGHL-G6-T1-02-05",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-play",
+      "en": {
+        "prompt": "Look at the words in brackets in the play. What are they called, and why are they there?",
+        "model": "They are stage directions. They tell the actors how to speak or move and describe the setting.",
+        "points": [
+          "Stage directions",
+          "They tell actors how to act/move/speak, or describe the setting"
+        ]
+      }
+    },
+    {
+      "id": "ENGHL-G6-T1-04-01-W1",
+      "objective": "ENGHL-G6-T1-04-01",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Write the abstract noun formed from the adjective \"brave\".",
+        "model": "bravery",
+        "points": ["Writes “bravery”"],
+        "accept": ["bravery"]
+      },
+      "closed": true,
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGHL-G6-T1-04-01-W2",
+      "objective": "ENGHL-G6-T1-04-01",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Rewrite in the simple past tense: \"Ayanda collects bottles every day.\"",
+        "model": "Ayanda collected bottles every day.",
+        "points": ["Ayanda collected bottles every day."],
+        "accept": ["Ayanda collected bottles every day."]
+      },
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGHL-G6-T1-04-03-W1",
+      "objective": "ENGHL-G6-T1-04-03",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Change to indirect (reported) speech: \"I am tired of the bottles,\" said Ayanda.",
+        "model": "Ayanda said that she was tired of the bottles.",
+        "points": ["Ayanda said (that) she/he was tired of the bottles."],
+        "accept": [
+          "Ayanda said that she was tired of the bottles.",
+          "Ayanda said she was tired of the bottles.",
+          "Ayanda said that he was tired of the bottles.",
+          "Ayanda said he was tired of the bottles."
+        ]
+      },
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGHL-G6-T1-04-03-W2",
+      "objective": "ENGHL-G6-T1-04-03",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "What does the idiom \"to let the cat out of the bag\" mean?",
+        "model": "to tell a secret",
+        "points": ["To tell a secret (by accident)"],
+        "accept": [
+          "to tell a secret",
+          "tell a secret",
+          "to give away a secret",
+          "give away a secret",
+          "to reveal a secret",
+          "reveal a secret",
+          "it means to tell a secret",
+          "telling a secret",
+          "to tell a secret by mistake"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G6-T1-04-04-W1",
+      "objective": "ENGHL-G6-T1-04-04",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Fill in the future perfect tense: By next year, the learners ___ (add) a rainwater tank.",
+        "model": "will have added",
+        "points": ["will have added"],
+        "accept": ["will have added"]
+      },
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGHL-G6-T1-03-01-W1",
+      "objective": "ENGHL-G6-T1-03-01",
+      "format": "on_paper",
+      "marks": 5,
+      "passage": "t1-news",
+      "en": {
+        "prompt": "On paper, write a summary of the newspaper article \"Learners turn plastic into a school garden\" in 5 points. Use your own words and full sentences.",
+        "model": "1. Grade 6 learners at Umlazi Primary built a garden from plastic bottles. 2. They collected 2 000 bottles over three months. 3. The bottles were cut, filled with soil and hung on the fence. 4. Vegetables grow in them and are used for school lunches. 5. Next year they plan to add a rainwater tank.",
+        "points": [
+          "Learners built a garden from plastic bottles",
+          "2 000 bottles collected over three months",
+          "Bottles cut, filled with soil and hung on the fence",
+          "The vegetables are used for school lunches",
+          "They plan a rainwater tank next year"
+        ]
+      },
+      "summary": true
+    },
+    {
+      "id": "ENGHL-G6-T2-02-01-W1",
+      "objective": "ENGHL-G6-T2-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-recipe",
+      "en": {
+        "prompt": "Why does step 1 say \"Ask an adult to heat the oven\"? Why must the muffins cool before eating?",
+        "model": "Ovens are hot and can be dangerous for children. The muffins are very hot when they come out and could burn your mouth.",
+        "points": ["For safety: the oven is hot / dangerous", "Hot muffins could burn you"]
+      }
+    },
+    {
+      "id": "ENGHL-G6-T2-02-01-W2",
+      "objective": "ENGHL-G6-T2-02-01",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t2-recipe",
+      "en": {
+        "prompt": "How do you know when the muffins are ready?",
+        "model": "when they are golden brown",
+        "points": ["After 20 minutes, when they are golden brown"],
+        "accept": [
+          "when they are golden brown",
+          "golden brown",
+          "they are golden brown",
+          "when golden brown",
+          "after 20 minutes when golden brown",
+          "after 20 minutes",
+          "after twenty minutes",
+          "when they are golden brown after 20 minutes"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G6-T2-02-02-W1",
+      "objective": "ENGHL-G6-T2-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-story",
+      "en": {
+        "prompt": "What did Gogo Mavuso mean when she said, \"A drum is like a friend. You cannot shout at it\"?",
+        "model": "She meant that Nandi must be gentle and patient with the drum and listen to it, not just hit it harder and faster.",
+        "points": [
+          "Be gentle / patient (not force it)",
+          "Listen to it / get to know it, as you would a friend"
+        ]
+      }
+    },
+    {
+      "id": "ENGHL-G6-T2-02-02-W2",
+      "objective": "ENGHL-G6-T2-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-story",
+      "en": {
+        "prompt": "Describe how Nandi changes from the beginning to the end of the story.",
+        "model": "At first she is frustrated and only tries to hit the drum harder and faster. At the end she listens, plays gently and makes the drum sound, so everyone dances.",
+        "points": [
+          "Beginning: frustrated / forcing the drum",
+          "End: patient / listens and succeeds"
+        ]
+      }
+    },
+    {
+      "id": "ENGHL-G6-T2-02-03-W1",
+      "objective": "ENGHL-G6-T2-02-03",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t2-poem",
+      "en": {
+        "prompt": "Quote one example of alliteration from the poem \"Highveld Storm\".",
+        "model": "The wind whips washing",
+        "points": [
+          "Any line with repeated first sounds, e.g. \"wind whips washing\", \"clouds crowd close\""
+        ],
+        "accept": [
+          "The wind whips washing",
+          "wind whips washing",
+          "the wind whips washing off the line",
+          "clouds crowd close in a crackling crowd",
+          "clouds crowd close",
+          "crowd close in a crackling crowd",
+          "crackling crowd",
+          "dusty yard drinks deep",
+          "drinks deep",
+          "the dusty yard drinks deep and slow",
+          "grumbles low like a hungry lion"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G6-T2-02-03-W2",
+      "objective": "ENGHL-G6-T2-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-poem",
+      "en": {
+        "prompt": "\"The dusty yard drinks deep and slow.\" Name the figure of speech and explain what it means.",
+        "model": "Personification: the dry ground soaks up the rain slowly, as if it were a thirsty person drinking.",
+        "points": ["Personification", "The dry ground soaks up the rain (as if it were thirsty)"]
+      },
+      "reasonNeedsFirst": true
+    },
+    {
+      "id": "ENGHL-G6-T2-02-04-W1",
+      "objective": "ENGHL-G6-T2-02-04",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t2-weather",
+      "en": {
+        "prompt": "Which province will be the hottest on Friday?",
+        "model": "the Northern Cape",
+        "points": ["The Northern Cape (34 °C)"],
+        "accept": ["the Northern Cape", "Northern Cape", "northern cape province"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G6-T2-02-04-W2",
+      "objective": "ENGHL-G6-T2-02-04",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-weather",
+      "en": {
+        "prompt": "You live in Gauteng. What should you take with you on Friday, and why?",
+        "model": "A hat and sunscreen, because the UV is very high, and an umbrella or raincoat, because there are thundershowers in the afternoon.",
+        "points": [
+          "A hat / sunscreen because of the high UV (sun)",
+          "An umbrella / raincoat because of the afternoon thundershowers"
+        ]
+      }
+    },
+    {
+      "id": "ENGHL-G6-T2-04-01-W1",
+      "objective": "ENGHL-G6-T2-04-01",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Add a prefix to make the opposite of \"possible\".",
+        "model": "impossible",
+        "points": ["Writes “impossible”"],
+        "accept": ["impossible"]
+      },
+      "closed": true,
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGHL-G6-T2-04-01-W2",
+      "objective": "ENGHL-G6-T2-04-01",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Fill in the reflexive pronoun: Nandi taught ___ to play the drum.",
+        "model": "herself",
+        "points": ["Writes “herself”"],
+        "accept": ["herself"]
+      },
+      "closed": true,
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGHL-G6-T2-04-02-W1",
+      "objective": "ENGHL-G6-T2-04-02",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Rewrite in the past continuous tense: \"Nandi beats the drum.\"",
+        "model": "Nandi was beating the drum.",
+        "points": ["Nandi was beating the drum."],
+        "accept": ["Nandi was beating the drum."]
+      },
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGHL-G6-T2-04-04-W1",
+      "objective": "ENGHL-G6-T2-04-04",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Write the adjective formed from the noun \"danger\".",
+        "model": "dangerous",
+        "points": ["Writes “dangerous”"],
+        "accept": ["dangerous"]
+      },
+      "closed": true,
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGHL-G6-T3-02-01-W1",
+      "objective": "ENGHL-G6-T3-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-fable",
+      "en": {
+        "prompt": "Describe Tortoise's character. Give one action from the fable that shows it.",
+        "model": "Tortoise is greedy (and sly). He called himself \"All of You\" so that he could eat all the food while the birds went hungry.",
+        "points": [
+          "A suitable trait: greedy / selfish / sly / cunning",
+          "An action from the fable that shows it"
+        ]
+      }
+    },
+    {
+      "id": "ENGHL-G6-T3-02-01-W2",
+      "objective": "ENGHL-G6-T3-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-fable",
+      "en": {
+        "prompt": "A fable often explains something or teaches a lesson. What does this fable explain, and what lesson does it teach?",
+        "model": "It explains why the tortoise has a cracked shell. It teaches that greed and trickery are punished.",
+        "points": [
+          "Explains why the tortoise's shell is cracked",
+          "Lesson: do not be greedy / tricking others is punished"
+        ]
+      }
+    },
+    {
+      "id": "ENGHL-G6-T3-02-02-W1",
+      "objective": "ENGHL-G6-T3-02-02",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t3-genre",
+      "en": {
+        "prompt": "According to the notes, what is a simile?",
+        "model": "a comparison using like or as",
+        "points": ["It compares two things using \"like\" or \"as\""],
+        "accept": [
+          "a comparison using like or as",
+          "compares two things using like or as",
+          "it compares two things using like or as",
+          "a comparison of two things using like or as",
+          "comparing two things with like or as",
+          "a figure of speech that compares two things using like or as",
+          "comparing using like or as"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G6-T3-02-04-W1",
+      "objective": "ENGHL-G6-T3-02-04",
+      "format": "written",
+      "marks": 3,
+      "passage": "t3-review",
+      "en": {
+        "prompt": "Did the reviewer enjoy the play? Give one thing the reviewer liked and one thing they did not like.",
+        "model": "Yes, the reviewer enjoyed it (4 out of 5 stars). They liked Thando Khumalo's acting as the hornbill (or the recycled set), but felt the middle part was too long.",
+        "points": [
+          "Yes (4 out of 5 stars / \"a joyful show\")",
+          "Liked: the hornbill's jokes and singing, or the recycled set",
+          "Did not like: the middle part was too long"
+        ]
+      }
+    },
+    {
+      "id": "ENGHL-G6-T3-02-05-W1",
+      "objective": "ENGHL-G6-T3-02-05",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-comic",
+      "en": {
+        "prompt": "What does the thought bubble in Panel 3 show? Why is it drawn like this?",
+        "model": "It shows that Max realises he cannot play soccer now. The cross over the ball shows the idea without words.",
+        "points": [
+          "Max realises he cannot play soccer (yet)",
+          "The picture/cross shows his thought without words"
+        ]
+      }
+    },
+    {
+      "id": "ENGHL-G6-T3-02-05-W2",
+      "objective": "ENGHL-G6-T3-02-05",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t3-comic",
+      "en": {
+        "prompt": "What lesson does the sign in Panel 4 give?",
+        "model": "Read the instructions",
+        "points": ["Read the instructions"],
+        "accept": [
+          "Read the instructions",
+          "to read the instructions",
+          "always read the instructions",
+          "read instructions",
+          "read the instructions carefully"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G6-T3-04-01-W1",
+      "objective": "ENGHL-G6-T3-04-01",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Change to the passive voice: \"Tortoise ate all the food.\"",
+        "model": "All the food was eaten by Tortoise.",
+        "points": ["All the food was eaten by Tortoise."],
+        "accept": ["All the food was eaten by Tortoise."]
+      },
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGHL-G6-T3-04-01-W2",
+      "objective": "ENGHL-G6-T3-04-01",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Write in the negative form: \"Tortoise can fly.\"",
+        "model": "Tortoise cannot fly.",
+        "points": ["Tortoise cannot fly."],
+        "accept": ["Tortoise cannot fly."]
+      },
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGHL-G6-T3-04-02-W1",
+      "objective": "ENGHL-G6-T3-04-02",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Write one word for: a person who writes poems.",
+        "model": "poet",
+        "points": ["Writes “poet”"],
+        "accept": ["poet", "poetess"]
+      },
+      "closed": true,
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGHL-G6-T3-04-04-W1",
+      "objective": "ENGHL-G6-T3-04-04",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Change into a question: \"The hornbill helps the lion.\"",
+        "model": "Does the hornbill help the lion?",
+        "points": ["Does the hornbill help the lion?"],
+        "accept": ["Does the hornbill help the lion?"]
+      },
+      "spellingCounts": true,
+      "punctuationMatters": true
+    },
+    {
+      "id": "ENGHL-G6-T4-02-01-W1",
+      "objective": "ENGHL-G6-T4-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-legend",
+      "en": {
+        "prompt": "Give two features that show \"The Legend of the Rain Queen\" is a legend.",
+        "model": "It is set long ago and is told by the people (passed down), and it is about a special person with a magical gift who may have been real.",
+        "points": [
+          "Set long ago / passed down by the people",
+          "About a special (real) person or place with something magical"
+        ]
+      }
+    },
+    {
+      "id": "ENGHL-G6-T4-02-01-W2",
+      "objective": "ENGHL-G6-T4-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-legend",
+      "en": {
+        "prompt": "How was the queen's way of calling the rain different from what people might expect?",
+        "model": "She did not dance or shout. She sat quietly alone in the sacred forest for three days, speaking softly to the clouds.",
+        "points": [
+          "She did not dance or shout",
+          "She sat quietly / spoke softly in the sacred forest"
+        ]
+      }
+    },
+    {
+      "id": "ENGHL-G6-T4-02-02-W1",
+      "objective": "ENGHL-G6-T4-02-02",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t4-directions",
+      "en": {
+        "prompt": "Which room is opposite the library?",
+        "model": "the computer room",
+        "points": ["The computer room"],
+        "accept": ["the computer room", "computer room", "the computer lab", "computer lab"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G6-T4-02-02-W2",
+      "objective": "ENGHL-G6-T4-02-02",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t4-directions",
+      "en": {
+        "prompt": "At which place do you turn right?",
+        "model": "at the netball court",
+        "points": ["At the netball court"],
+        "accept": [
+          "at the netball court",
+          "the netball court",
+          "netball court",
+          "at the netball courts",
+          "the netball courts"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G6-T4-02-03-W1",
+      "objective": "ENGHL-G6-T4-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-poem",
+      "en": {
+        "prompt": "\"Grandfather's hands are maps of old roads.\" Name the figure of speech and explain it.",
+        "model": "It is a metaphor: the lines on his hands are like the roads on a map, showing the long life and many journeys he has had.",
+        "points": [
+          "Metaphor",
+          "The lines on his hands show his long life / journeys, like roads on a map"
+        ]
+      },
+      "reasonNeedsFirst": true
+    },
+    {
+      "id": "ENGHL-G6-T4-02-03-W2",
+      "objective": "ENGHL-G6-T4-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-poem",
+      "en": {
+        "prompt": "How does the speaker feel about Grandfather? Give a reason from the poem.",
+        "model": "The speaker loves and respects him. Even though his hands shake now, \"still they are steady when they hold me\".",
+        "points": [
+          "Loves / admires / respects him",
+          "A reason from the poem (e.g. the last line, the stories in his hands)"
+        ]
+      }
+    },
+    {
+      "id": "ENGHL-G6-T4-04-01-W1",
+      "objective": "ENGHL-G6-T4-04-01",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Write the superlative form of \"good\".",
+        "model": "best",
+        "points": ["Writes “best”"],
+        "accept": ["best"]
+      },
+      "closed": true,
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGHL-G6-T4-04-03-W1",
+      "objective": "ENGHL-G6-T4-04-03",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "\"The sky grumbles low like a hungry lion.\" Which figure of speech is used?",
+        "model": "simile",
+        "points": ["Writes “simile”"],
+        "accept": ["simile"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G6-T4-03-02-W1",
+      "objective": "ENGHL-G6-T4-03-02",
+      "format": "on_paper",
+      "marks": 5,
+      "passage": "t4-directions",
+      "en": {
+        "prompt": "On paper, summarise the directions from the school gate to the library in 5 points, in your own words.",
+        "model": "1. Go in at the main gate and turn left. 2. Walk past the tuck shop to the netball court. 3. Turn right at the netball court. 4. Go up the stairs to the first floor. 5. The library is the second door on the left, opposite the computer room.",
+        "points": [
+          "Enter the main gate and turn left",
+          "Walk past the tuck shop to the netball court",
+          "Turn right at the netball court",
+          "Go up the stairs to the first floor",
+          "Second door on the left, opposite the computer room"
+        ]
+      },
+      "summary": true
+    }
+  ]
+}

@@ -1,0 +1,680 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "AFRHL",
+  "grade": 6,
+  "language": "af",
+  "note": "Stage 46: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "questions": [
+    {
+      "id": "AFRHL-G6-T1-02-01-W1",
+      "objective": "AFRHL-G6-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-koerant",
+      "af": {
+        "prompt": "Hoekom het die leerders die byehotel gebou? Gee twee redes uit die berig.",
+        "model": "Hulle wil die bye terugbring na die skooltuin, want verlede jaar was daar byna geen bye nie. Sonder bye sal ons nie genoeg vrugte en groente hê nie.",
+        "points": [
+          "Om die bye terug te bring (daar was byna geen bye nie)",
+          "Sonder bye is daar nie genoeg vrugte en groente nie"
+        ]
+      },
+      "pointsEn": [
+        "To bring the bees back (there were almost no bees)",
+        "Without bees there is not enough fruit and vegetables"
+      ]
+    },
+    {
+      "id": "AFRHL-G6-T1-02-01-W2",
+      "objective": "AFRHL-G6-T1-02-01",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t1-koerant",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Hoe weet die leerders dat 'n by eiers in 'n gaatjie gelê het?",
+        "model": "die gaatjie is toegemaak",
+        "points": ["Die gaatjie is toegemaak"],
+        "accept": [
+          "die gaatjie is toegemaak",
+          "die gaatjie is toe",
+          "'n toe gaatjie",
+          "as die gaatjie toe is",
+          "as die gaatjie toegemaak is",
+          "die gat is toegemaak",
+          "die gaatjie word toegemaak",
+          "wanneer die gaatjie toe is"
+        ]
+      },
+      "pointsEn": ["The hole has been closed up"]
+    },
+    {
+      "id": "AFRHL-G6-T1-02-01-W3",
+      "objective": "AFRHL-G6-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-koerant",
+      "af": {
+        "prompt": "Hoe kan ouers help? Waarom dink jy is dit nodig?",
+        "model": "Ouers kan ou bamboesstokke by die skoolkantoor afgee. Die leerders het meer bamboesstokkies nodig vir die gaatjies waarin die bye eiers lê.",
+        "points": [
+          "Ou bamboesstokke by die skoolkantoor afgee",
+          "'n Sinvolle rede (bv. meer gaatjies vir bye om eiers te lê)"
+        ]
+      },
+      "pointsEn": [
+        "Bring old bamboo sticks to the school office",
+        "A sensible reason (e.g. more holes for bees to lay eggs)"
+      ]
+    },
+    {
+      "id": "AFRHL-G6-T1-02-02-W1",
+      "objective": "AFRHL-G6-T1-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-novelle",
+      "af": {
+        "prompt": "Hoe voel Nomsa voordat sy die grot binnegaan? Haal woorde aan wat dit wys.",
+        "model": "Sy is senuweeagtig (bang). \"Haar maag was op 'n knop.\"",
+        "points": [
+          "Senuweeagtig / bang / angstig",
+          "'n Aanhaling (bv. \"haar maag was op 'n knop\")"
+        ]
+      },
+      "pointsEn": ["Nervous / scared / anxious", "A quotation (e.g. \"her stomach was in a knot\")"]
+    },
+    {
+      "id": "AFRHL-G6-T1-02-02-W2",
+      "objective": "AFRHL-G6-T1-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-novelle",
+      "af": {
+        "prompt": "Waarom sê Nomsa die prente is \"iets baie beter\" as 'n skat?",
+        "model": "Die rotskuns is baie oud en deel van ons geskiedenis. Dit is meer werd as goud, want dit kan nie vervang word nie.",
+        "points": [
+          "Die prente is baie oud / deel van die geskiedenis",
+          "Dit is kosbaarder as goud / kan nie vervang word nie"
+        ]
+      },
+      "pointsEn": [
+        "The paintings are very old / part of history",
+        "They are more precious than gold / cannot be replaced"
+      ]
+    },
+    {
+      "id": "AFRHL-G6-T1-02-03-W1",
+      "objective": "AFRHL-G6-T1-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-advertensie",
+      "af": {
+        "prompt": "Noem twee maniere waarop die advertensie mense oorreed om die skoolsak te koop.",
+        "model": "Dit gebruik 'n aanhaling van 'n leerder (Thandi), en dit sê die prys is net R299 in plaas van R399, maar net tot 31 Januarie. (Ook reg: 'n vraag aan die leser, \"die beste in die land\", uitroepe, \"Moenie uitmis nie!\")",
+        "points": ["Een oorredingstegniek uit die teks", "'n Tweede, ander tegniek"]
+      },
+      "pointsEn": ["One persuasive technique from the text", "A second, different technique"]
+    },
+    {
+      "id": "AFRHL-G6-T1-02-03-W2",
+      "objective": "AFRHL-G6-T1-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-advertensie",
+      "reasonNeedsFirst": true,
+      "af": {
+        "prompt": "\"Die beste skoolsak in die land!\" Is dit 'n feit of 'n mening? Gee 'n rede.",
+        "model": "Dit is 'n mening, want dit kan nie bewys word nie; dit is wat die maatskappy wil hê ons moet glo.",
+        "points": ["Mening", "Rede: dit kan nie bewys word nie"]
+      },
+      "pointsEn": ["Opinion", "Reason: it cannot be proved"]
+    },
+    {
+      "id": "AFRHL-G6-T1-02-04-W1",
+      "objective": "AFRHL-G6-T1-02-04",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-drama",
+      "af": {
+        "prompt": "Hoekom bly Lerato skielik stil? Wat wys haar laaste woorde oor haar karakter?",
+        "model": "Sy besef dat sy die hek oopgelos het. Sy is eerlik, want sy erken die fout vir Ma.",
+        "points": ["Sy besef sy het die hek oopgelos", "Sy is eerlik (sy erken haar fout)"]
+      },
+      "pointsEn": ["She realises she left the gate open", "She is honest (she admits her mistake)"]
+    },
+    {
+      "id": "AFRHL-G6-T1-02-05-W1",
+      "objective": "AFRHL-G6-T1-02-05",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-gedig",
+      "reasonNeedsFirst": true,
+      "af": {
+        "prompt": "\"Die wind is 'n dief in die nag.\" Benoem die beeldspraak en verduidelik dit.",
+        "model": "Dit is 'n metafoor: die wind \"steel\" die blare van die boom, soos 'n dief wat snags dinge vat.",
+        "points": ["Metafoor", "Die wind vat die blare stilletjies weg, soos 'n dief"]
+      },
+      "pointsEn": ["Metaphor", "The wind takes the leaves away quietly, like a thief"]
+    },
+    {
+      "id": "AFRHL-G6-T1-04-01-W1",
+      "objective": "AFRHL-G6-T1-04-01",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Skryf die meervoud van \"skip\".",
+        "model": "skepe",
+        "points": ["Writes “skepe”"],
+        "accept": ["skepe"]
+      },
+      "pointsEn": ["Writes “skepe”"]
+    },
+    {
+      "id": "AFRHL-G6-T1-04-01-W2",
+      "objective": "AFRHL-G6-T1-04-01",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Skryf die verkleinwoord van \"boom\".",
+        "model": "boompie",
+        "points": ["Writes “boompie”"],
+        "accept": ["boompie"]
+      },
+      "pointsEn": ["Writes “boompie”"]
+    },
+    {
+      "id": "AFRHL-G6-T1-04-03-W1",
+      "objective": "AFRHL-G6-T1-04-03",
+      "format": "type_short",
+      "marks": 1,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Skryf in die indirekte rede: \"Ek is moeg,\" sê Amahle.",
+        "model": "Amahle sê dat sy moeg is.",
+        "points": ["Amahle sê (dat) sy moeg is."],
+        "accept": ["Amahle sê dat sy moeg is.", "Amahle sê sy is moeg."]
+      },
+      "pointsEn": [
+        "Amahle sê (dat) sy moeg is. (reported speech: \"sy\", verb at the end after \"dat\")"
+      ]
+    },
+    {
+      "id": "AFRHL-G6-T1-04-04-W1",
+      "objective": "AFRHL-G6-T1-04-04",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Skryf die antoniem (teenoorgestelde) van \"oud\".",
+        "model": "jonk",
+        "points": ["Writes “jonk”"],
+        "accept": ["jonk", "nuut"]
+      },
+      "pointsEn": ["Writes “jonk”"]
+    },
+    {
+      "id": "AFRHL-G6-T2-02-01-W1",
+      "objective": "AFRHL-G6-T2-02-01",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t2-resep",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Hoe lank moet die piesangbrood in die oond bak?",
+        "model": "50 minute",
+        "points": ["50 minute"],
+        "accept": ["50 minute", "vyftig minute", "50 min", "50 minute lank", "vir 50 minute"]
+      },
+      "pointsEn": ["50 minutes"]
+    },
+    {
+      "id": "AFRHL-G6-T2-02-01-W2",
+      "objective": "AFRHL-G6-T2-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-resep",
+      "af": {
+        "prompt": "Waarom moet die brood eers in die pan afkoel? Waarom vra jy 'n grootmens om te help?",
+        "model": "Warm brood breek maklik as jy dit te gou uithaal. Die oond is warm en jy kan jou brand.",
+        "points": [
+          "Die brood kan breek / is te warm om uit te haal",
+          "Veiligheid: die oond is warm, jy kan jou brand"
+        ]
+      },
+      "pointsEn": [
+        "The bread may break / is too hot to take out",
+        "Safety: the oven is hot, you could get burnt"
+      ]
+    },
+    {
+      "id": "AFRHL-G6-T2-02-02-W1",
+      "objective": "AFRHL-G6-T2-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-storie",
+      "af": {
+        "prompt": "Waarom het Amahle se oë \"gebrand\" toe sy die uitslag sien?",
+        "model": "Sy was teleurgesteld en wou huil, want sy het die hele jaar hard gewerk en wou eerste wees.",
+        "points": ["Teleurgesteld / hartseer / wou huil", "Sy het hard gewerk en wou eerste wees"]
+      },
+      "pointsEn": ["Disappointed / sad / about to cry", "She worked hard and wanted to come first"]
+    },
+    {
+      "id": "AFRHL-G6-T2-02-02-W2",
+      "objective": "AFRHL-G6-T2-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-storie",
+      "af": {
+        "prompt": "Wat wou Oupa vir Amahle leer? Hoe weet ons dat sy dit verstaan het?",
+        "model": "Sy moet kyk hoe ver sy al gevorder het, nie net na die uitslag nie. Die volgende aand het sy weer geoefen en geglimlag.",
+        "points": [
+          "Kyk hoe ver sy al gekom het / sy het baie verbeter",
+          "Sy oefen weer en glimlag die volgende aand"
+        ]
+      },
+      "pointsEn": [
+        "See how far she has come / she has improved a lot",
+        "She practises again and smiles the next evening"
+      ]
+    },
+    {
+      "id": "AFRHL-G6-T2-02-03-W1",
+      "objective": "AFRHL-G6-T2-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-gedig",
+      "reasonNeedsFirst": true,
+      "af": {
+        "prompt": "\"Die ketel fluit sy vrolike liedjie.\" Benoem die beeldspraak en verduidelik dit.",
+        "model": "Personifikasie: die ketel doen iets wat 'n mens doen (fluit 'n liedjie). Dit wys die kombuis is gelukkig en gesellig.",
+        "points": [
+          "Personifikasie",
+          "Die ketel doen iets menslik / dit skep 'n vrolike, gesellige gevoel"
+        ]
+      },
+      "pointsEn": [
+        "Personification",
+        "The kettle does something human / it creates a happy, cosy feeling"
+      ]
+    },
+    {
+      "id": "AFRHL-G6-T2-02-04-W1",
+      "objective": "AFRHL-G6-T2-02-04",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t2-weer",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Watter stad sal môreoggend die koudste wees?",
+        "model": "Bloemfontein",
+        "points": ["Bloemfontein (1 °C)"],
+        "accept": ["Bloemfontein", "Bloem", "bloemfontein 1 grade"]
+      },
+      "pointsEn": ["Bloemfontein (1 °C)"]
+    },
+    {
+      "id": "AFRHL-G6-T2-02-04-W2",
+      "objective": "AFRHL-G6-T2-02-04",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-weer",
+      "af": {
+        "prompt": "Waarom moet boere in die Vrystaat hul diere beskerm?",
+        "model": "Ryp word verwag, want dit word baie koud in die nag (1 °C in Bloemfontein). Die koue kan die diere skade aandoen.",
+        "points": [
+          "Daar word ryp / baie koue weer verwag",
+          "Die koue kan die diere skade aandoen / siek maak"
+        ]
+      },
+      "pointsEn": [
+        "Frost / very cold weather is expected",
+        "The cold can harm the animals / make them ill"
+      ]
+    },
+    {
+      "id": "AFRHL-G6-T2-04-01-W1",
+      "objective": "AFRHL-G6-T2-04-01",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Voeg 'n voorvoegsel by om die teenoorgestelde van \"gelukkig\" te maak.",
+        "model": "ongelukkig",
+        "points": ["Writes “ongelukkig”"],
+        "accept": ["ongelukkig"]
+      },
+      "pointsEn": ["Writes “ongelukkig”"]
+    },
+    {
+      "id": "AFRHL-G6-T2-04-02-W1",
+      "objective": "AFRHL-G6-T2-04-02",
+      "format": "type_short",
+      "marks": 1,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Skryf in die verlede tyd: \"Oupa sit op sy bankie.\"",
+        "model": "Oupa het op sy bankie gesit.",
+        "points": ["Oupa het op sy bankie gesit."],
+        "accept": ["Oupa het op sy bankie gesit."]
+      },
+      "pointsEn": ["Oupa het op sy bankie gesit. (past tense: \"het\" + \"ge-\")"]
+    },
+    {
+      "id": "AFRHL-G6-T2-04-02-W2",
+      "objective": "AFRHL-G6-T2-04-02",
+      "format": "type_short",
+      "marks": 1,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Skryf in die toekomende tyd: \"Ek bak piesangbrood.\"",
+        "model": "Ek sal piesangbrood bak.",
+        "points": ["Ek sal piesangbrood bak."],
+        "accept": ["Ek sal piesangbrood bak."]
+      },
+      "pointsEn": ["Ek sal piesangbrood bak. (future tense: \"sal\", verb at the end)"]
+    },
+    {
+      "id": "AFRHL-G6-T3-02-01-W1",
+      "objective": "AFRHL-G6-T3-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-fabel",
+      "af": {
+        "prompt": "Waarom was dit gevaarlik toe Mosa van die rots afklim?",
+        "model": "Niemand het wag gestaan nie, so niemand het die arend gesien en 'n waarskuwing gegee nie.",
+        "points": [
+          "Niemand het wag gestaan nie",
+          "Niemand kon die ander waarsku toe die arend kom nie"
+        ]
+      },
+      "pointsEn": ["Nobody was on guard", "Nobody could warn the others when the eagle came"]
+    },
+    {
+      "id": "AFRHL-G6-T3-02-01-W2",
+      "objective": "AFRHL-G6-T3-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-fabel",
+      "af": {
+        "prompt": "Wat is die sedeles van die fabel? Verduidelik dit met 'n voorbeeld uit die verhaal.",
+        "model": "'n Klein plig kan 'n groot verskil maak. Mosa se werk om wag te staan het die hele familie veilig gehou.",
+        "points": [
+          "Die sedeles: 'n klein plig kan 'n groot verskil maak",
+          "'n Voorbeeld: wag staan hou die familie veilig"
+        ]
+      },
+      "pointsEn": [
+        "The moral: a small duty can make a big difference",
+        "An example: keeping watch keeps the family safe"
+      ]
+    },
+    {
+      "id": "AFRHL-G6-T3-02-02-W1",
+      "objective": "AFRHL-G6-T3-02-02",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t3-navorsing",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Volgens die notas, wat verduidelik 'n mite?",
+        "model": "hoe of waarom iets in die natuur ontstaan het",
+        "points": ["Hoe of waarom iets in die natuur ontstaan het"],
+        "accept": [
+          "hoe of waarom iets in die natuur ontstaan het",
+          "hoe iets in die natuur ontstaan het",
+          "waarom iets in die natuur ontstaan het",
+          "hoekom iets in die natuur ontstaan het",
+          "dit verduidelik hoe iets in die natuur ontstaan het",
+          "hoe of hoekom iets in die natuur ontstaan het"
+        ]
+      },
+      "pointsEn": ["How or why something in nature came to be"]
+    },
+    {
+      "id": "AFRHL-G6-T3-02-04-W1",
+      "objective": "AFRHL-G6-T3-02-04",
+      "format": "written",
+      "marks": 3,
+      "passage": "t3-resensie",
+      "af": {
+        "prompt": "Het die resensent van die toneelstuk gehou? Noem een ding wat sy goed gevind het en een ding wat beter kan.",
+        "model": "Ja (4 uit 5 sterre). Neo Khumalo het pragtig gesing (of: die beligting het die dekor soos 'n regte kombuis laat lyk). Die akteurs moet harder praat, want party karakters kon nie gehoor word nie.",
+        "points": [
+          "Ja (4 uit 5 sterre / sterk aanbeveel)",
+          "Goed: Neo se sang of die beligting",
+          "Beter: die akteurs moet harder praat"
+        ]
+      },
+      "pointsEn": [
+        "Yes (4 out of 5 stars / strongly recommended)",
+        "Good: Neo's singing or the lighting",
+        "Could be better: the actors must speak louder"
+      ]
+    },
+    {
+      "id": "AFRHL-G6-T3-02-05-W1",
+      "objective": "AFRHL-G6-T3-02-05",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-strokie",
+      "af": {
+        "prompt": "Waarom is Tumi se oë rooi in Prent 2? Wat leer sy teen die einde?",
+        "model": "Sy het tot laat (21:30) na video's gekyk en is moeg. Sy leer om eers haar werk te doen en dan te speel.",
+        "points": ["Sy het tot laat video's gekyk / is moeg", "Eers werk, dan speel"]
+      },
+      "pointsEn": ["She watched videos until late / is tired", "Work first, then play"]
+    },
+    {
+      "id": "AFRHL-G6-T3-04-01-W1",
+      "objective": "AFRHL-G6-T3-04-01",
+      "format": "type_short",
+      "marks": 1,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Skryf in die lydende vorm: \"Die arend vang die meerkat.\"",
+        "model": "Die meerkat word deur die arend gevang.",
+        "points": ["Die meerkat word deur die arend gevang."],
+        "accept": ["Die meerkat word deur die arend gevang."]
+      },
+      "pointsEn": [
+        "Die meerkat word deur die arend gevang. (passive voice: \"word ... deur ... gevang\")"
+      ]
+    },
+    {
+      "id": "AFRHL-G6-T3-04-01-W2",
+      "objective": "AFRHL-G6-T3-04-01",
+      "format": "type_short",
+      "marks": 1,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Skryf in die ontkennende vorm: \"Mosa staan wag.\"",
+        "model": "Mosa staan nie wag nie.",
+        "points": ["Mosa staan nie wag nie."],
+        "accept": ["Mosa staan nie wag nie."]
+      },
+      "pointsEn": ["Mosa staan nie wag nie. (negative: double \"nie\")"]
+    },
+    {
+      "id": "AFRHL-G6-T3-04-02-W1",
+      "objective": "AFRHL-G6-T3-04-02",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Skryf een woord vir: iemand wat boeke skryf.",
+        "model": "skrywer",
+        "points": ["Writes “skrywer”"],
+        "accept": ["skrywer", "outeur", "skryfster"]
+      },
+      "pointsEn": ["Writes “skrywer”"]
+    },
+    {
+      "id": "AFRHL-G6-T4-02-01-W1",
+      "objective": "AFRHL-G6-T4-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-legende",
+      "af": {
+        "prompt": "Hoe het Naledi die reën gebring?",
+        "model": "Sy het die kloof ingeklim en vir die Reënvoël 'n nuwe lied gefluit oor die dorp se dors en haar hoop. Toe het hy sy vlerke oopgesprei en die reën gebring.",
+        "points": [
+          "Sy het die kloof ingeklim en vir die Reënvoël gefluit",
+          "'n Nuwe lied wat hy nog nooit gehoor het nie / oor die dorp se dors"
+        ]
+      },
+      "pointsEn": [
+        "She climbed into the ravine and whistled for the Rain Bird",
+        "A new song he had never heard / about the village's thirst"
+      ]
+    },
+    {
+      "id": "AFRHL-G6-T4-02-01-W2",
+      "objective": "AFRHL-G6-T4-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-legende",
+      "af": {
+        "prompt": "Noem twee kenmerke wat wys dat die verhaal 'n legende is.",
+        "model": "Dit begin met \"Lank gelede\", en dit verduidelik hoe 'n plek (Reënvoëlkloof) sy naam gekry het. (Ook reg: 'n held, dinge in drieë, 'n towerdier.)",
+        "points": [
+          "Een kenmerk (bv. \"Lank gelede\", 'n held)",
+          "'n Tweede kenmerk (bv. verduidelik 'n plek se naam, dinge in drieë)"
+        ]
+      },
+      "pointsEn": [
+        "One feature (e.g. \"Long ago\", a hero)",
+        "A second feature (e.g. explains a place's name, things in threes)"
+      ]
+    },
+    {
+      "id": "AFRHL-G6-T4-02-02-W1",
+      "objective": "AFRHL-G6-T4-02-02",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t4-rigting",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Langs watter gebou is die biblioteek?",
+        "model": "die bakkery",
+        "points": ["Die bakkery"],
+        "accept": ["die bakkery", "bakkery", "langs die bakkery"]
+      },
+      "pointsEn": ["The bakery"]
+    },
+    {
+      "id": "AFRHL-G6-T4-02-02-W2",
+      "objective": "AFRHL-G6-T4-02-02",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t4-rigting",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Waar moet jy die straat oorsteek?",
+        "model": "by die voetoorgang",
+        "points": ["By die voetoorgang"],
+        "accept": [
+          "by die voetoorgang",
+          "voetoorgang",
+          "die voetoorgang",
+          "by die verkeersligte",
+          "by die voetoorgang by die verkeersligte",
+          "by die polisiekantoor"
+        ]
+      },
+      "pointsEn": ["At the pedestrian crossing"]
+    },
+    {
+      "id": "AFRHL-G6-T4-02-03-W1",
+      "objective": "AFRHL-G6-T4-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-gedig",
+      "reasonNeedsFirst": true,
+      "af": {
+        "prompt": "\"Die bome buig soos ou mense.\" Benoem die beeldspraak en verduidelik dit.",
+        "model": "Dit is 'n vergelyking (met \"soos\"): die bome buig in die wind soos ou, moeë mense wat krom loop.",
+        "points": ["Vergelyking", "Die bome buig in die wind soos ou, moeë mense"]
+      },
+      "pointsEn": ["Simile", "The trees bend in the wind like old, tired people"]
+    },
+    {
+      "id": "AFRHL-G6-T4-02-03-W2",
+      "objective": "AFRHL-G6-T4-02-03",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Skryf een voorbeeld van onomatopee (klanknabootsing) uit die gedig.",
+        "model": "drup",
+        "points": ["Writes “drup”"],
+        "accept": ["drup", "klap", "woe-oe"]
+      },
+      "pointsEn": ["Writes “drup”"]
+    },
+    {
+      "id": "AFRHL-G6-T4-04-01-W1",
+      "objective": "AFRHL-G6-T4-04-01",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Skryf die oortreffende trap van \"goed\".",
+        "model": "beste",
+        "points": ["Writes “beste”"],
+        "accept": ["beste"]
+      },
+      "pointsEn": ["Writes “beste”"]
+    },
+    {
+      "id": "AFRHL-G6-T4-04-02-W1",
+      "objective": "AFRHL-G6-T4-04-02",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": true,
+      "af": {
+        "prompt": "Watter woord is die voorsetsel? \"Die kat slaap onder die bed.\"",
+        "model": "onder",
+        "points": ["Writes “onder”"],
+        "accept": ["onder"]
+      },
+      "pointsEn": ["Writes “onder”"]
+    },
+    {
+      "id": "AFRHL-G6-T4-03-02-W1",
+      "objective": "AFRHL-G6-T4-03-02",
+      "format": "on_paper",
+      "marks": 5,
+      "passage": "t2-resep",
+      "summary": true,
+      "af": {
+        "prompt": "Skryf op papier 'n opsomming van die resep vir piesangbrood in 5 punte, in jou eie woorde.",
+        "model": "1. Verhit die oond en smeer die pan. 2. Druk die piesangs fyn. 3. Klits die eiers, suiker en olie by. 4. Sif die droë bestanddele by en meng liggies. 5. Bak 50 minute en laat dit 10 minute afkoel.",
+        "points": [
+          "Verhit die oond en smeer die pan",
+          "Druk die piesangs fyn",
+          "Klits eiers, suiker en olie by",
+          "Sif die koekmeel, bakpoeier en sout by en meng",
+          "Bak 50 minute en laat afkoel"
+        ]
+      },
+      "pointsEn": [
+        "Heat the oven and grease the pan",
+        "Mash the bananas",
+        "Beat in the eggs, sugar and oil",
+        "Sift in the flour, baking powder and salt and mix",
+        "Bake for 50 minutes and let it cool"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,631 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "ENGFAL",
+  "grade": 6,
+  "language": "en",
+  "note": "Stage 46: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "questions": [
+    {
+      "id": "ENGFAL-G6-T1-02-01-W1",
+      "objective": "ENGFAL-G6-T1-02-01",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t1-news",
+      "en": {
+        "prompt": "Where will the national finals be played?",
+        "model": "in Johannesburg",
+        "points": ["In Johannesburg"],
+        "accept": ["in Johannesburg", "Johannesburg", "Joburg", "in Joburg", "Jhb"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G6-T1-02-01-W2",
+      "objective": "ENGFAL-G6-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-news",
+      "en": {
+        "prompt": "How are the parents helping the team? Why is this help needed?",
+        "model": "They are selling cakes every Friday, because the school needs R15 000 to pay for the bus and the hotel.",
+        "points": ["Selling cakes (every Friday)", "To raise R15 000 for the bus and hotel"]
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T1-02-01-W3",
+      "objective": "ENGFAL-G6-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-news",
+      "en": {
+        "prompt": "\"We are a small school, but we have big hearts.\" What does the captain mean?",
+        "model": "She means that even though their school is small, the players are brave and work very hard, and they care a lot about the team.",
+        "points": [
+          "The school is small (not many learners / not rich)",
+          "But the players are brave / work hard / care a lot"
+        ]
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T1-02-02-W1",
+      "objective": "ENGFAL-G6-T1-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-novel",
+      "en": {
+        "prompt": "Why did Tumi take the path through the bush? Give two reasons.",
+        "model": "It was very hot and she was tired, and the path was much shorter.",
+        "points": ["It was hot / she was tired", "The path was shorter"]
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T1-02-02-W2",
+      "objective": "ENGFAL-G6-T1-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-novel",
+      "en": {
+        "prompt": "How does Tumi feel at the end of the extract? Which words show this?",
+        "model": "She is scared. \"Her heart was beating fast\" and she turned around \"slowly, very slowly\".",
+        "points": [
+          "Scared / afraid / nervous",
+          "Words from the text (e.g. \"her heart was beating fast\")"
+        ]
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T1-02-03-W1",
+      "objective": "ENGFAL-G6-T1-02-03",
+      "format": "written",
+      "marks": 3,
+      "passage": "t1-persuade",
+      "en": {
+        "prompt": "The learners give three reasons for a longer break. Name all three.",
+        "model": "They are hungry and cannot finish their lunch in 15 minutes; children who run and play learn better; fewer learners will be late for class.",
+        "points": [
+          "Hungry / cannot finish lunch in 15 minutes",
+          "Playing/exercise helps them learn better",
+          "Fewer learners will be late for class"
+        ]
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T1-02-04-W1",
+      "objective": "ENGFAL-G6-T1-02-04",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-story",
+      "en": {
+        "prompt": "Lwazi did not take the R100. What does this tell you about him?",
+        "model": "He is honest and kind: he helped because it was the right thing to do, not to get a reward.",
+        "points": ["Honest / kind / good", "He did not want a reward for doing the right thing"]
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T1-02-05-W1",
+      "objective": "ENGFAL-G6-T1-02-05",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-play",
+      "en": {
+        "prompt": "Write down one stage direction from the play and say why it is there.",
+        "model": "(jumping up) - it tells the actor playing Lebo how to move.",
+        "points": [
+          "Quotes a stage direction from the play (words in brackets)",
+          "Says it tells the actor how to move/speak or describes the setting"
+        ]
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T1-04-01-W1",
+      "objective": "ENGFAL-G6-T1-04-01",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Write the plural of \"child\".",
+        "model": "children",
+        "points": ["Writes “children”"],
+        "accept": ["children"]
+      },
+      "closed": true,
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGFAL-G6-T1-04-01-W2",
+      "objective": "ENGFAL-G6-T1-04-01",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Rewrite in the simple future tense: \"The team plays in Johannesburg.\"",
+        "model": "The team will play in Johannesburg.",
+        "points": ["The team will play in Johannesburg."],
+        "accept": ["The team will play in Johannesburg."]
+      },
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGFAL-G6-T1-04-03-W1",
+      "objective": "ENGFAL-G6-T1-04-03",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Change to indirect speech: \"I found a phone,\" said Lwazi.",
+        "model": "Lwazi said that he had found a phone.",
+        "points": ["Lwazi said (that) he had found a phone."],
+        "accept": [
+          "Lwazi said that he had found a phone.",
+          "Lwazi said he had found a phone.",
+          "Lwazi said that he found a phone.",
+          "Lwazi said he found a phone."
+        ]
+      },
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGFAL-G6-T1-04-03-W2",
+      "objective": "ENGFAL-G6-T1-04-03",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Fill in the conjunction: Tumi was tired, ___ she took the short path. (so / but)",
+        "model": "so",
+        "points": ["Writes “so”"],
+        "accept": ["so"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G6-T1-03-01-W1",
+      "objective": "ENGFAL-G6-T1-03-01",
+      "format": "on_paper",
+      "marks": 5,
+      "passage": "t1-news",
+      "en": {
+        "prompt": "On paper, write a summary of the newspaper article about the netball team in 5 points. Use your own words.",
+        "model": "1. Edendale Primary's under-13 netball team will play in the national finals. 2. The finals are in Johannesburg next month. 3. The team won all eight matches this season. 4. The girls practised every afternoon, even in the rain. 5. Parents sell cakes to raise R15 000 for the bus and hotel.",
+        "points": [
+          "The team will play in the national finals",
+          "In Johannesburg, next month",
+          "They won all eight matches",
+          "They practised every afternoon, even in the rain",
+          "Parents sell cakes to raise R15 000 for the bus and hotel"
+        ]
+      },
+      "summary": true
+    },
+    {
+      "id": "ENGFAL-G6-T2-02-01-W1",
+      "objective": "ENGFAL-G6-T2-02-01",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t2-instructions",
+      "en": {
+        "prompt": "What do the birds stand on when they eat from the feeder?",
+        "model": "the wooden spoon",
+        "points": ["The wooden spoon"],
+        "accept": [
+          "the wooden spoon",
+          "wooden spoon",
+          "a wooden spoon",
+          "the spoon",
+          "spoon",
+          "on the wooden spoon",
+          "on the spoon"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G6-T2-02-01-W2",
+      "objective": "ENGFAL-G6-T2-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-instructions",
+      "en": {
+        "prompt": "Why must you hang the feeder where cats cannot reach it? Why should an adult cut the holes?",
+        "model": "Cats could catch and eat the birds. Scissors are sharp, so an adult should cut the holes for safety.",
+        "points": [
+          "Cats could catch / kill the birds",
+          "Cutting is dangerous / scissors are sharp (safety)"
+        ]
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T2-02-02-W1",
+      "objective": "ENGFAL-G6-T2-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-story",
+      "en": {
+        "prompt": "How did Sello fix the radio? How did he know what to do?",
+        "model": "He twisted a loose wire back into place. He remembered what his science teacher had said about circuits.",
+        "points": [
+          "He twisted the loose wire back into place",
+          "He remembered his science lesson about circuits"
+        ]
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T2-02-02-W2",
+      "objective": "ENGFAL-G6-T2-02-02",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t2-story",
+      "en": {
+        "prompt": "Why did Granny call Sello \"the engineer\"?",
+        "model": "because he fixed the radio",
+        "points": ["Because he fixed the radio"],
+        "accept": [
+          "because he fixed the radio",
+          "he fixed the radio",
+          "he fixed her radio",
+          "because he fixed her radio",
+          "because he repaired the radio",
+          "he repaired the radio",
+          "he made the radio work again",
+          "because he made the radio work"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G6-T2-02-03-W1",
+      "objective": "ENGFAL-G6-T2-02-03",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t2-poem",
+      "en": {
+        "prompt": "Write down one example of onomatopoeia from the poem.",
+        "model": "clickety-clack",
+        "points": ["\"clickety-clack\" or \"whoo\""],
+        "accept": ["clickety-clack", "clickety clack", "whoo", "clickety-clack, clickety-clack"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G6-T2-02-03-W2",
+      "objective": "ENGFAL-G6-T2-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-poem",
+      "en": {
+        "prompt": "\"A silver snake through fields of gold.\" What is the train compared to, and why?",
+        "model": "The train is compared to a snake, because it is long and moves in a winding way, and it shines silver.",
+        "points": ["A snake", "Why: it is long / winds along / is shiny like a snake"]
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T2-02-04-W1",
+      "objective": "ENGFAL-G6-T2-02-04",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t2-map",
+      "en": {
+        "prompt": "Which city will be the coldest tomorrow?",
+        "model": "Cape Town",
+        "points": ["Cape Town (15 °C)"],
+        "accept": ["Cape Town", "capetown", "Cape Town 15", "cape town at 15 degrees"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G6-T2-02-04-W2",
+      "objective": "ENGFAL-G6-T2-02-04",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t2-map",
+      "en": {
+        "prompt": "What will the weather be like in Polokwane?",
+        "model": "sunny and hot",
+        "points": ["Sunny (31 °C)"],
+        "accept": [
+          "sunny and hot",
+          "sunny",
+          "hot and sunny",
+          "it will be sunny",
+          "sunny, 31 degrees",
+          "sunny and 31 degrees",
+          "hot",
+          "sunny and warm"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G6-T2-04-01-W1",
+      "objective": "ENGFAL-G6-T2-04-01",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Add a suffix to \"care\" to make an adjective that means \"full of care\".",
+        "model": "careful",
+        "points": ["Writes “careful”"],
+        "accept": ["careful"]
+      },
+      "closed": true,
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGFAL-G6-T2-04-02-W1",
+      "objective": "ENGFAL-G6-T2-04-02",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Rewrite in the present continuous tense: \"Sello fixes the radio.\"",
+        "model": "Sello is fixing the radio.",
+        "points": ["Sello is fixing the radio."],
+        "accept": ["Sello is fixing the radio."]
+      },
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGFAL-G6-T2-04-04-W1",
+      "objective": "ENGFAL-G6-T2-04-04",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Write a homophone for \"right\".",
+        "model": "write",
+        "points": ["Writes “write”"],
+        "accept": ["write", "rite", "wright"]
+      },
+      "closed": true,
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGFAL-G6-T3-02-01-W1",
+      "objective": "ENGFAL-G6-T3-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-fable",
+      "en": {
+        "prompt": "How did Crow get the water to rise in the jug?",
+        "model": "She dropped small stones into the jug one by one, and the water rose higher until she could reach it.",
+        "points": ["She dropped stones into the jug", "The water rose until she could drink"]
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T3-02-01-W2",
+      "objective": "ENGFAL-G6-T3-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-fable",
+      "en": {
+        "prompt": "What is the moral of the fable? Do you agree with it? Give a reason.",
+        "model": "When you think carefully, you can solve a hard problem. I agree, because Crow could not push the jug over, but thinking gave her a better idea.",
+        "points": [
+          "States the moral (thinking carefully solves problems)",
+          "Agrees or disagrees with a sensible reason"
+        ]
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T3-02-02-W1",
+      "objective": "ENGFAL-G6-T3-02-02",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t3-notes",
+      "en": {
+        "prompt": "According to the notes, what are props?",
+        "model": "things the actors use on stage",
+        "points": ["Things the actors use on stage"],
+        "accept": [
+          "things the actors use on stage",
+          "things actors use on stage",
+          "objects the actors use on stage",
+          "things that actors use on the stage",
+          "things used by actors on stage",
+          "things the actors use, like a cup or a bag"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G6-T3-02-04-W1",
+      "objective": "ENGFAL-G6-T3-02-04",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-review",
+      "en": {
+        "prompt": "Give one good thing and one bad thing the reviewer says about \"Mama's Kitchen\".",
+        "model": "Good: the actor who plays Mama is wonderful and funny (or the set looks real). Bad: the second half is too long.",
+        "points": [
+          "Good: Mama's actor / the jokes / the real-looking set",
+          "Bad: the second half is too long"
+        ]
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T3-02-05-W1",
+      "objective": "ENGFAL-G6-T3-02-05",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-comic",
+      "en": {
+        "prompt": "Why is the class laughing in Frame 3? How does Neo feel?",
+        "model": "Neo brought one school shoe and one fluffy pink slipper. He feels embarrassed (his face is bright red).",
+        "points": ["He brought a slipper instead of a shoe", "Embarrassed / ashamed"]
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T3-02-05-W2",
+      "objective": "ENGFAL-G6-T3-02-05",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t3-comic",
+      "en": {
+        "prompt": "What lesson does Neo learn?",
+        "model": "to pack the night before",
+        "points": ["To pack the night before (not to rush)"],
+        "accept": [
+          "to pack the night before",
+          "pack the night before",
+          "he must pack the night before",
+          "to pack his bag the night before",
+          "pack your bag the night before",
+          "do not rush",
+          "not to rush",
+          "to look when packing"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G6-T3-04-01-W1",
+      "objective": "ENGFAL-G6-T3-04-01",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Change to the passive voice: \"Crow dropped a stone.\"",
+        "model": "A stone was dropped by Crow.",
+        "points": ["A stone was dropped by Crow."],
+        "accept": ["A stone was dropped by Crow."]
+      },
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGFAL-G6-T3-04-01-W2",
+      "objective": "ENGFAL-G6-T3-04-01",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Write in the negative form: \"Neo is late.\"",
+        "model": "Neo is not late.",
+        "points": ["Neo is not late."],
+        "accept": ["Neo is not late."]
+      },
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGFAL-G6-T3-04-02-W1",
+      "objective": "ENGFAL-G6-T3-04-02",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Write one word for: a person who writes plays.",
+        "model": "playwright",
+        "points": ["Writes “playwright”"],
+        "accept": ["playwright", "dramatist"]
+      },
+      "closed": true,
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGFAL-G6-T4-02-01-W1",
+      "objective": "ENGFAL-G6-T4-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-myth",
+      "en": {
+        "prompt": "Why did Lion give Tortoise a shell?",
+        "model": "Tortoise forgot to say thank you and stayed behind to eat more, so Lion said he would carry his house on his back forever.",
+        "points": [
+          "Tortoise was rude / greedy (did not say thank you, stayed to eat more)",
+          "Lion said he must carry his house on his back"
+        ]
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T4-02-01-W2",
+      "objective": "ENGFAL-G6-T4-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-myth",
+      "en": {
+        "prompt": "Is the shell a punishment or a gift for Tortoise? Give a reason from the story.",
+        "model": "Both: it keeps him safe from eagles (a gift), but he can never move fast (a punishment).",
+        "points": [
+          "Gives a view (gift, punishment or both)",
+          "A reason from the story (safe from eagles / can never move fast)"
+        ]
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T4-02-02-W1",
+      "objective": "ENGFAL-G6-T4-02-02",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t4-directions",
+      "en": {
+        "prompt": "What colour is the door of Lerato's house?",
+        "model": "blue",
+        "points": ["Blue"],
+        "accept": ["blue", "it is blue", "a blue door"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G6-T4-02-02-W2",
+      "objective": "ENGFAL-G6-T4-02-02",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t4-directions",
+      "en": {
+        "prompt": "Into which street do you turn at the traffic lights?",
+        "model": "Rose Avenue",
+        "points": ["Rose Avenue (turn left)"],
+        "accept": ["Rose Avenue", "into Rose Avenue", "Rose Ave"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G6-T4-02-03-W1",
+      "objective": "ENGFAL-G6-T4-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-poem",
+      "en": {
+        "prompt": "Why does the speaker put on Grandfather's hat? How does it make them feel?",
+        "model": "The speaker misses Grandfather. Wearing the hat makes them feel close to him, as if he is standing beside them.",
+        "points": ["Misses / remembers Grandfather", "Feels close to him / as if he is there"]
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T4-04-01-W1",
+      "objective": "ENGFAL-G6-T4-04-01",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Write the comparative form of \"big\".",
+        "model": "bigger",
+        "points": ["Writes “bigger”"],
+        "accept": ["bigger"]
+      },
+      "closed": true,
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGFAL-G6-T4-04-02-W1",
+      "objective": "ENGFAL-G6-T4-04-02",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Which word in this sentence is an adverb of frequency? \"Tumi always walks home the long way.\"",
+        "model": "always",
+        "points": ["Writes “always”"],
+        "accept": ["always"]
+      },
+      "closed": true,
+      "spellingCounts": true
+    },
+    {
+      "id": "ENGFAL-G6-T4-03-02-W1",
+      "objective": "ENGFAL-G6-T4-03-02",
+      "format": "on_paper",
+      "marks": 4,
+      "passage": "t2-instructions",
+      "en": {
+        "prompt": "On paper, summarise the instructions for making a bird feeder in 4 points, in your own words.",
+        "model": "1. An adult cuts two holes near the bottom of a plastic bottle. 2. Push a wooden spoon through the holes as a perch. 3. Fill the bottle with birdseed and close it. 4. Tie string around the neck and hang it from a branch, away from cats.",
+        "points": [
+          "Cut two holes near the bottom of the bottle (with an adult)",
+          "Push a wooden spoon through the holes",
+          "Fill it with birdseed and close the lid",
+          "Tie string around the neck and hang it from a tree"
+        ]
+      },
+      "summary": true
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 # Stage 46: Written answers in practice tests
 
-Status: **plan, waiting for the founder's approval.** Nothing is built yet.
+Status: **approved by the founder (7 December 2026); being built.** The founder's answers are in
+section 10.
 
 Founder request (7 December 2026): in a practice test, children should also be able to write
 answers, not only tap. The founder chose steps 1 and 2 of the suggested order:
@@ -106,10 +107,11 @@ children type no sentences. This stage **changes that decision for practice test
 - **Seen only** by the child (on their own test) and their own parent. Admins and the audit log
   never see typed answers. Every query checks the family on the server, with a test that tries
   to read another family's typed answers.
-- **Deleted after 30 days.** Typed answers are deleted automatically 30 days after the test,
-  even if the parent never checked them. The marks are kept, and the results page shows "answer
-  deleted after 30 days". The lawyer should confirm the 30 days (question 3).
-- **In the parent's download** while kept, and deleted with the child's data.
+- **Kept in the child's test history** (founder decision, 7 December 2026: parents see how the
+  child did over time). Typed answers are kept with the test until the parent deletes that test or
+  the child's profile, and are never deleted automatically. The lawyer should confirm this is
+  acceptable (open question 82).
+- **In the parent's download**, and deleted with the child's data.
   `docs/data-inventory.md` gets the new fields.
 - **Kind D (on paper):** nothing typed is stored, only the parent's marks.
 - **Safeguarding:** a child might type something worrying, for example about being hurt at
@@ -161,7 +163,7 @@ children type no sentences. This stage **changes that decision for practice test
   grown-up"), in English and Afrikaans.
 - **46c:** the parent's checking screens.
   - Family checks, and a test that another family's parent cannot read or mark the answers.
-  - The 30-day delete, the data download, `docs/data-inventory.md`.
+  - The data download (typed answers included), `docs/data-inventory.md`.
 - **46d:** the Grade 6 written questions and memos, with review sheets (Word) for a teacher.
 - **46e:** a two-phone e2e (child writes, parent checks, child sees the total), the
   accessibility check, screenshots, docs, the full `npm run ci`, and the report.
@@ -173,7 +175,6 @@ children type no sentences. This stage **changes that decision for practice test
 - **A non-matching kind B answer is never marked wrong** by the app.
 - **A parent can only see and mark their own children's tests** (server-side checks plus a
   cross-family test).
-- **Typed text is gone after 30 days;** the marks are still there.
 - **The test total and the "waiting" count always add up.**
 
 ## 9. What is uncertain
@@ -188,13 +189,16 @@ children type no sentences. This stage **changes that decision for practice test
 - **The memos are written by Claude.** Until a teacher reviews them, they may be stricter or
   looser than a real teacher. The prototype banner stays on.
 
-## 10. Decisions for the founder
+## 10. Decisions for the founder (answered 7 December 2026)
 
-1. **Approve this plan?**
-2. **Who checks:** only the parent (suggested), or may the child also mark their own answers
-   with the memo, with a parent able to change it later?
-3. **Keeping typed answers 30 days** (suggested), then deleting them. Lawyer to confirm.
-4. **Safeguarding:** add to the lawyer list what the app should do if a child types something
-   worrying. Today: nothing is scanned, and only the parent sees it.
-5. **Order:** build Stage 46 next, before the world map (Stage 42)?
-6. **First grade:** Grade 6 (suggested), or another grade first?
+1. **Plan approved.** "The test exams should be as accurate as possible."
+2. **Who checks:** the parent (the suggested default; the founder did not ask for child
+   self-marking).
+3. **Typed answers are kept** in the child's test history, not deleted after 30 days. Lawyer to
+   confirm (open question 82).
+4. **Safeguarding** (a child typing something worrying): on the lawyer list (open question 82).
+5. **Order:** built now, before the world map (Stage 42).
+6. **First grade:** Grade 6.
+7. **Marking points in English for the parent** too, on Afrikaans language-subject questions
+   (suggested in the conversation; parent pages are in English).
+8. **The after-test question to parents** ("Was the real test like this?"): not now.

@@ -177,6 +177,28 @@ export const af: Messages = {
     rightAnswer: "Regte antwoord:",
     onPaper: "Die regte toets het ook dele op papier:",
     again: "Probeer nog 'n oefentoets",
+    // Stage 46: geskrewe antwoorde. Moet nog deur 'n Afrikaanssprekende nagegaan word.
+    yourAnswerHere: "Skryf jou antwoord hier",
+    lettersLeft: (n: number) => (n === 1 ? "1 letter oor" : `${n} letters oor`),
+    worth: (n: number) => (n === 1 ? "1 punt" : `${n} punte`),
+    onPaperNow: "Skryf hierdie deel op papier. Wys dit vir 'n grootmens as jy klaar is.",
+    wroteOnPaper: "Ek het dit op papier geskryf",
+    typed: {
+      empty: "Skryf eers jou antwoord.",
+      too_long: "Dis te lank. Maak dit 'n bietjie korter.",
+      not_allowed: "Gebruik net letters, syfers en gewone leestekens.",
+      long_number: "Sulke lang getalle is nie hier nodig nie.",
+    },
+    waiting: "'n Grootmens sal hierdie een nasien.",
+    goodAnswer: "'n Goeie antwoord:",
+    youWrote: "Jy het geskryf:",
+    writtenOnPaper: "Jy het hierdie een op papier geskryf.",
+    marksGot: (n: number, of: number) => `${n} uit ${of} ${of === 1 ? "punt" : "punte"}`,
+    waitingMarks: (n: number) =>
+      n === 1
+        ? "1 punt wag vir 'n grootmens om na te sien."
+        : `${n} punte wag vir 'n grootmens om na te sien.`,
+    checkedByGrownUp: "Deur 'n grootmens nagesien",
   },
   /** Daaglikse avonture (Stage 32). Moet nog deur 'n Afrikaanssprekende nagegaan word. */
   mission: {

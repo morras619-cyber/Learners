@@ -29,14 +29,23 @@ export const metadata: Metadata = { title: "Practice test - Learners" };
 
 type Result = NonNullable<Awaited<ReturnType<typeof testResult>>>;
 
-/** "31 out of 40", and last time's mark said gently (never "down", never a percentage). */
+/** Marks still waiting for a grown-up to check (Stage 46). */
+const waitingMarks = (r: Result) =>
+  r.answers.reduce((s, a) => s + (a.markedBy === "waiting" ? a.marks : 0), 0);
+
+/**
+ * "31 out of 40" in marks, and last time's mark said gently (never "down", never a percentage).
+ * Marks still waiting for a grown-up are said separately, not counted as wrong.
+ */
 function ResultLines({ r, m }: { r: Result; m: Messages }) {
   const lines: string[] = [];
-  if (r.previous) {
+  const waiting = waitingMarks(r);
+  if (waiting > 0) lines.push(m.test.waitingMarks(waiting));
+  if (r.previous && waiting === 0) {
     lines.push(
-      r.previous.questionCount === r.total && r.correct > r.previous.correctCount
-        ? m.test.upFrom(r.previous.correctCount)
-        : m.test.lastTime(r.previous.correctCount, r.previous.questionCount),
+      r.previous.marksTotal === r.marksTotal && r.marksAwarded > r.previous.marksAwarded
+        ? m.test.upFrom(r.previous.marksAwarded)
+        : m.test.lastTime(r.previous.marksAwarded, r.previous.marksTotal),
     );
   }
   if (r.xpEarned === 0) lines.push(m.kids.dailyCapReached(XP_DAILY_CAP));
@@ -50,38 +59,69 @@ function Review({ r, m }: { r: Result; m: Messages }) {
         {m.test.yourAnswers}
       </h2>
       <ol className="flex flex-col gap-3">
-        {r.answers.map((a) => (
-          <li
-            key={a.index}
-            data-result={a.correct ? "right" : "wrong"}
-            className={`rounded-[24px] bg-white p-4 text-xl text-zinc-900 ring-2 ${SOFT_SHADOW} ${
-              a.correct ? "ring-green-500" : "ring-brand-coral"
-            }`}
-          >
-            <p className="flex items-start gap-2 font-extrabold">
-              <span
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white ${
-                  a.correct ? "bg-green-500" : "bg-brand-coral"
-                }`}
-                aria-hidden
-              >
-                {a.correct ? <Check className="h-5 w-5" /> : "!"}
-              </span>
-              <span>
-                {a.index + 1}. <FractionText text={a.prompt} />
-              </span>
-            </p>
-            <p className="mt-2">
-              {m.test.youSaid} <strong>{a.given}</strong>
-            </p>
-            {!a.correct && (
-              <p className="mt-1">
-                {m.test.rightAnswer} <strong>{a.right}</strong>
+        {r.answers.map((a) => {
+          const waiting = a.markedBy === "waiting";
+          const state = waiting ? "waiting" : a.correct ? "right" : "wrong";
+          const ring = waiting
+            ? "ring-amber-400"
+            : a.correct
+              ? "ring-green-500"
+              : "ring-brand-coral";
+          const dot = waiting ? "bg-amber-500" : a.correct ? "bg-green-500" : "bg-brand-coral";
+          return (
+            <li
+              key={a.index}
+              data-result={state}
+              className={`rounded-[24px] bg-white p-4 text-xl text-zinc-900 ring-2 ${SOFT_SHADOW} ${ring}`}
+            >
+              <p className="flex items-start gap-2 font-extrabold">
+                <span
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white ${dot}`}
+                  aria-hidden
+                >
+                  {waiting ? "?" : a.correct ? <Check className="h-5 w-5" /> : "!"}
+                </span>
+                <span>
+                  {a.index + 1}. <FractionText text={a.prompt} />
+                </span>
               </p>
-            )}
-            <p className="mt-2 text-lg text-zinc-700">{a.workedStep}</p>
-          </li>
-        ))}
+              {a.written ? (
+                <>
+                  {a.written.format === "on_paper" ? (
+                    <p className="mt-2">{m.test.writtenOnPaper}</p>
+                  ) : (
+                    <p className="mt-2 whitespace-pre-line">
+                      {m.test.youWrote} <strong>{a.given}</strong>
+                    </p>
+                  )}
+                  <p className="mt-1 font-semibold">
+                    {waiting
+                      ? m.test.waiting
+                      : m.test.marksGot(a.marksAwarded ?? 0, a.marks) +
+                        (a.markedBy === "parent" ? ` (${m.test.checkedByGrownUp})` : "")}
+                  </p>
+                  {(!a.correct || waiting) && (
+                    <p className="mt-1 whitespace-pre-line">
+                      {m.test.goodAnswer} <strong>{a.right}</strong>
+                    </p>
+                  )}
+                </>
+              ) : (
+                <>
+                  <p className="mt-2">
+                    {m.test.youSaid} <strong>{a.given}</strong>
+                  </p>
+                  {!a.correct && (
+                    <p className="mt-1">
+                      {m.test.rightAnswer} <strong>{a.right}</strong>
+                    </p>
+                  )}
+                  <p className="mt-2 text-lg text-zinc-700">{a.workedStep}</p>
+                </>
+              )}
+            </li>
+          );
+        })}
       </ol>
     </section>
   );
@@ -128,6 +168,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
           type={view.current.type}
           prompt={view.current.prompt}
           tap={view.current.tap}
+          written={view.current.written}
           choices={view.current.choices}
           visual={view.current.visual}
           language={learner.language}
@@ -149,7 +190,11 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
       {header}
       <FinishCard
         title={m.test.done}
-        heading={m.test.outOf(r.correct, r.total)}
+        heading={
+          r.marksTotal > waitingMarks(r)
+            ? m.test.outOf(r.marksAwarded, r.marksTotal - waitingMarks(r))
+            : m.test.done
+        }
         lines={ResultLines({ r, m })}
         earnedLabel={m.kids.youEarned}
         xpEarned={r.xpEarned}
