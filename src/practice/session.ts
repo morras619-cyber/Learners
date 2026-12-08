@@ -12,6 +12,7 @@
  * - Every answer is stored, mastery is updated, and XP is given when the session is finished.
  * - Every function checks that the session belongs to the signed-in child.
  */
+import { independence } from "@/learning/independence";
 import { WRITTEN_DB_TYPES } from "@/questions/written";
 import { isPictureWord, pictureName, PICTURES } from "@/questions/pictures";
 import { z } from "zod";
@@ -121,6 +122,11 @@ type Plan = {
   allowDraft?: boolean;
   /** Stage 49a: help after a wrong first answer that is still open (server only). */
   pending?: PendingHelp;
+  /**
+   * Stage 49a: questions (by index) where the child watched "Show me how" BEFORE their first
+   * answer. That answer is then supported, not independent (src/learning/independence.ts).
+   */
+  exampleBefore?: number[];
 };
 
 /** The question the child gets for this slot. */
@@ -767,7 +773,14 @@ export type AnswerResult =
 export async function submitAnswer(
   db: Db,
   learnerId: string,
-  input: { sessionId: string; index: number; answer: string; timeTakenMs?: number },
+  input: {
+    sessionId: string;
+    index: number;
+    answer: string;
+    timeTakenMs?: number;
+    /** The child opened the question's hint before answering (Stage 49a). */
+    hintShown?: boolean;
+  },
   now = new Date(),
   rng: Rng = Math.random,
 ): Promise<AnswerResult> {
@@ -788,6 +801,12 @@ export async function submitAnswer(
   const { answerGiven, correct, mixUp } = marked;
   const finished = input.index === plan.items.length - 1;
 
+  // Was this the child's own, unaided work? (The one rule: src/learning/independence.ts.)
+  // A hint only counts as seen where there was one to open.
+  const hintBefore = !!input.hintShown && !!item.tap?.hint && !plan.noHints;
+  const exampleBefore = !!plan.exampleBefore?.includes(input.index);
+  const { independent } = independence({ attempt: "first", hintBefore, exampleBefore });
+
   // Stage 49a: a wrong first answer opens help, then another try. The answer stays secret.
   if (!correct && helpAllowed(plan)) {
     const key = ruledOutKey(item, item.type === "tap" ? answerGiven : input.answer);
@@ -803,7 +822,9 @@ export async function submitAnswer(
   const answeredAt: Level = slot.variants ? (slot.level ?? 1) : TOP_LEVEL;
   let levelNow: Level = answeredAt;
   let levelUp = false;
-  if (plan.level && slot.variants && !plan.fixedLevel) {
+  // A supported answer leaves the level as it is: no climb, and never a drop for asking for
+  // help (Stage 49, spec section 4.10).
+  if (plan.level && slot.variants && !plan.fixedLevel && independent) {
     plan.level = nextLevel(plan.level, correct);
     levelUp = plan.level.level > answeredAt;
     levelNow = plan.level.level;
@@ -843,6 +864,8 @@ export async function submitAnswer(
           isCorrect: correct,
           // The mix-up this wrong tap MAY show; one answer is never enough to tell a parent.
           misconceptionCode: mixUp,
+          hintShown: hintBefore,
+          exampleShown: exampleBefore,
           timeTakenMs,
           answeredAt: now,
         },
@@ -1013,19 +1036,24 @@ export async function tutorExample(
   if (s.completedAt && !helping) return null;
   const slot = plan.items[helping ? plan.pending!.index : s._count.attempts];
   if (!slot?.variants) return null;
-  if (helping && !plan.pending!.exampleShown) {
-    plan.pending!.exampleShown = true;
+  const question = await db.question.findUnique({
+    where: { id: slot.questionId },
+    select: { templateKey: true, params: true },
+  });
+  if (!question?.templateKey) return null;
+  const index = helping ? plan.pending!.index : s._count.attempts;
+  // Remember the example was seen: during help (49a), or before the first answer (then that
+  // answer is supported, not independent).
+  const seen = helping ? !!plan.pending!.exampleShown : !!plan.exampleBefore?.includes(index);
+  if (!seen) {
+    if (helping) plan.pending!.exampleShown = true;
+    else plan.exampleBefore = [...(plan.exampleBefore ?? []), index];
     await db.practiceSession.update({
       where: { id: s.id },
       data: { plan: plan as unknown as Prisma.InputJsonValue },
     });
   }
   const m = messagesFor(plan.language);
-  const question = await db.question.findUnique({
-    where: { id: slot.questionId },
-    select: { templateKey: true, params: true },
-  });
-  if (!question?.templateKey) return null;
   const level = slot.level ?? 1;
   const current = served(slot);
   for (let tries = 0; tries < 40; tries++) {

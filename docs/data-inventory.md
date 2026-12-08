@@ -159,7 +159,11 @@ Notes:
   sure yet"; then the answer is stored as `?`). Since Stage 24c, `attempts.laterRecheck` (yes/no)
   marks the few questions mixed in about a week after a skill was learnt, to see whether it
   stuck; the child sees nothing different. Since Stage 24d, `attempts.hintShown` (yes/no) says
-  whether the child opened the hint in "practise with hints" before answering, and a lesson's
+  whether the child opened the hint in "practise with hints" before answering (since Stage 49a
+  also in everyday practice), and `attempts.exampleShown` (yes/no, Stage 49a) whether they
+  watched "Show me how" before answering; either makes the answer "supported", not the child's
+  own unaided work, and never changes rewards. While a round is open its `plan` also lists the
+  questions where "Show me how" was opened before answering. A lesson's
   `practice_sessions.plan` holds only which explanation was read (1, or 2 for "learn it another
   way"); which step an answer came from is `practice_sessions.kind`. The round a skill is in
   (first, once more, another way, a step back, a break) is not stored: it is worked out from

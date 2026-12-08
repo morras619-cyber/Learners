@@ -119,6 +119,7 @@ export function QuestionCard(props: Props) {
   const { type, prompt, choices, visual, level } = q;
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [hintOpen, setHintOpen] = useState(false);
+  const hintUsed = useRef(false);
   const [loadingLesson, startLoadingLesson] = useTransition();
   const router = useRouter();
   const [typed, setTyped] = useState("");
@@ -207,6 +208,8 @@ export function QuestionCard(props: Props) {
         index,
         answer,
         timeTakenMs: shownAt.current === null ? undefined : performance.now() - shownAt.current,
+        // Stage 49a: a hint opened (even if closed again) makes this answer "supported".
+        hintShown: hintUsed.current,
       });
       if (r.ok && r.help) {
         // Not quite: help, then another try (Stage 49a). The answer stays a secret for now.
@@ -380,7 +383,10 @@ export function QuestionCard(props: Props) {
           <button
             type="button"
             aria-expanded={hintOpen}
-            onClick={() => setHintOpen((o) => !o)}
+            onClick={() => {
+              hintUsed.current = true;
+              setHintOpen((o) => !o);
+            }}
             className="flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] px-4 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95"
           >
             <BulbIcon className="h-8 w-8" /> {t.hint}

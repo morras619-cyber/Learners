@@ -946,9 +946,13 @@ model Attempt {
   /// One of the few questions mixed in about a week after a skill was learnt, to see whether
   /// it stuck (Stage 24c; the child sees nothing special).
   laterRecheck      Boolean             @default(false)
-  /// "Practise with hints" only: the child opened the hint before answering (Stage 24d). Shows
-  /// the parent and teacher how much help was used; it never changes what counts.
+  /// The child opened the hint before answering: fractions "practise with hints" (Stage 24d)
+  /// and, from Stage 49a, everyday practice. The answer is then SUPPORTED, not independent
+  /// (src/learning/independence.ts). Never changes rewards.
   hintShown         Boolean             @default(false)
+  /// Stage 49a: the child watched "Show me how" (a worked example of a similar question)
+  /// before answering. The answer is then supported, not independent. Never changes rewards.
+  exampleShown      Boolean             @default(false)
   /// Stage 49a: the tries after help that followed this (wrong) first try.
   helpTries         HelpTry[]
 

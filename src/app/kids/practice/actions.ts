@@ -64,6 +64,7 @@ const AnswerInput = z.object({
   index: z.number().int().min(0).max(100),
   answer: z.string().max(50), // a number, a choice, tapped keys ("a,c", "a:1,b:2") or one spelled word
   timeTakenMs: z.number().min(0).max(86_400_000).optional(),
+  hintShown: z.boolean().optional(),
 });
 
 export async function answerAction(input: z.infer<typeof AnswerInput>): Promise<AnswerResult> {

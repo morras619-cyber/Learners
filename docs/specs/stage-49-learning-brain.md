@@ -1,10 +1,19 @@
 # Stage 49: The Learning Brain, proven on Grade 6 fractions
 
-Status: **final plan (version 3, 8 December 2026), waiting for the founder's approval.** The
-direction and the order of parts are approved (third review, section 15); **nothing more is
-built until this final plan is approved.**
+Status: **final plan (version 3), approved by the founder on 8 December 2026.** Work
+continues part by part (section 10), with a report and a stop after each.
 Part 49a (help, then try again) was built under the first approval and is waiting for review;
 section 17 lists what it still needs to meet the decisions below. Nothing else is built.
+
+## What we are actually building (founder, 8 December 2026, on approving this plan)
+
+> Learners remembers what a child struggles with, understands what they have already learned,
+> identifies what is missing, and knows what to teach next.
+
+That persistent understanding of each child's academic development is the real advantage,
+and what could make parents subscribe for years rather than months. 49a makes the learning
+experience better; 49b builds the intelligence behind it. **Get this foundation right before
+expanding.** Every part of Stage 49 is checked against this sentence.
 
 ## 0. The founder's direction (8 December 2026)
 

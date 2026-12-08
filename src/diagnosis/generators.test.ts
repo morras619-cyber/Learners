@@ -2,8 +2,15 @@ import { describe, expect, it } from "vitest";
 import { af } from "@/i18n/af";
 import { en } from "@/i18n/en";
 import { seededRng } from "@/practice/numbers";
-import { GENERATORS, generateDx, isGeneratorKey, markDx, type DxQuestion } from "./generators";
-import { formatFraction, parseFraction, improper } from "./fractions";
+import {
+  forTests,
+  GENERATORS,
+  generateDx,
+  isGeneratorKey,
+  markDx,
+  type DxQuestion,
+} from "./generators";
+import { formatFraction, parseFraction, improper, sameValue } from "./fractions";
 import { readDiagnosticFile } from "./import";
 
 const file = readDiagnosticFile("data/diagnostics/grade6_fractions.json");
@@ -143,5 +150,72 @@ describe("marking", () => {
         "b",
       ),
     ).toEqual({ ok: false, reason: "bad_choice" });
+  });
+});
+
+describe("an answer two mix-ups both predict proves neither (Stage 49, decision 1)", () => {
+  const { cleanWrong, cleanNumbers, mc } = forTests;
+  const f = (s: string) => parseFraction(s)!;
+
+  it("numbers: a clash gives no mix-up; agreeing entries and others are kept", () => {
+    const out = cleanNumbers(6, [
+      [8, "EQUIV_ADDS_SAME_NUMBER"],
+      [8, "WHOLE_NUMBER_THINKING"],
+      [9, "WHOLE_NUMBER_THINKING"],
+      [9, "WHOLE_NUMBER_THINKING"],
+    ]);
+    expect(out).toEqual({ 9: "WHOLE_NUMBER_THINKING" });
+  });
+
+  it("fractions: the same amount written two ways counts as the same answer", () => {
+    const out = cleanWrong(f("1/2"), [
+      [f("2/6"), "ADDS_TOPS_AND_BOTTOMS"],
+      [f("1/3"), "WHOLE_NUMBER_THINKING"],
+      [f("3/4"), "ADDS_TOPS_AND_BOTTOMS"],
+    ]);
+    expect(out).toEqual({ "3/4": "ADDS_TOPS_AND_BOTTOMS" });
+    // Marking 1/3 or 2/6 then finds no mix-up: the general hint, nothing stored.
+    const q = {
+      type: "fraction",
+      prompt: "p",
+      answer: "1/2",
+      allowWhole: false,
+      hint: "h",
+      workedStep: "w",
+      wrong: out,
+    } as unknown as DxQuestion;
+    for (const a of ["1/3", "2/6"]) {
+      const r = markDx(q, a);
+      expect(r.ok && r.misconception).toBeNull();
+    }
+    const r = markDx(q, "3/4");
+    expect(r.ok && r.misconception).toBe("ADDS_TOPS_AND_BOTTOMS");
+  });
+
+  it("multiple choice: a clashing option stays a choice, with no mix-up", () => {
+    const out = mc(seededRng(1), { key: "a", label: "1/2" }, [
+      { choice: { key: "b", label: "1/3" }, code: "ADDS_TOPS_AND_BOTTOMS" },
+      { choice: { key: "b", label: "1/3" }, code: "WHOLE_NUMBER_THINKING" },
+      { choice: { key: "c", label: "3/4" }, code: "ADDS_TOPS_AND_BOTTOMS" },
+    ]);
+    expect(out.choices.map((c) => c.key).sort()).toEqual(["a", "b", "c"]);
+    expect(out.wrong).toEqual({ c: "ADDS_TOPS_AND_BOTTOMS" });
+  });
+
+  it("no question made by any generator has two mix-ups for the same amount", () => {
+    for (const item of file.items) {
+      for (let seed = 1; seed <= 200; seed++) {
+        const q = generateDx(item.generator, item.params, seededRng(seed), en);
+        if (q.type !== "fraction") continue;
+        const entries = Object.entries(q.wrong).filter(([, c]) => c);
+        for (const [k1, c1] of entries) {
+          for (const [k2, c2] of entries) {
+            if (c1 === c2) continue;
+            const same = sameValue(parseFraction(k1)!, parseFraction(k2)!);
+            expect(same, `${q.prompt}: ${k1} (${c1}) and ${k2} (${c2})`).toBe(false);
+          }
+        }
+      }
+    }
   });
 });

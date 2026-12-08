@@ -120,25 +120,41 @@ const fractionList = z
 const parseList = (fs: string[]) => fs.map((f) => parseFraction(f)!);
 
 /** Keep wrong answers that are real, distinct and not the right amount. */
+/**
+ * The wrong answers each mix-up predicts. An answer that two DIFFERENT mix-ups both predict
+ * (for fractions: the same amount, so 2/6 and 1/3 clash) proves neither, so it is left out:
+ * the child then gets the general hint and no mix-up is recorded (Stage 49, founder decision
+ * 1: never an unsupported diagnosis).
+ */
 function cleanWrong(
   answer: Fraction,
   entries: [Fraction, Misconception][],
 ): Record<string, Misconception> {
-  const out: Record<string, Misconception> = {};
+  const kept: [Fraction, Misconception][] = [];
+  const clashing: Fraction[] = [];
   for (const [f, code] of entries) {
     if (!isPositive(f) || sameValue(f, answer)) continue;
-    const key = F(f);
-    if (!(key in out)) out[key] = code;
+    const same = kept.find(([g]) => sameValue(f, g));
+    if (!same) kept.push([f, code]);
+    else if (same[1] !== code) clashing.push(f);
+  }
+  const out: Record<string, Misconception> = {};
+  for (const [f, code] of kept) {
+    if (!clashing.some((c) => sameValue(c, f))) out[F(f)] = code;
   }
   return out;
 }
 
 function cleanNumbers(answer: number, entries: [number, Misconception][]) {
   const out: Record<string, Misconception> = {};
+  const clashing = new Set<string>();
   for (const [n, code] of entries) {
     if (!Number.isInteger(n) || n <= 0 || n === answer) continue;
-    if (!(String(n) in out)) out[String(n)] = code;
+    const key = String(n);
+    if (!(key in out)) out[key] = code;
+    else if (out[key] !== code) clashing.add(key);
   }
+  for (const key of clashing) delete out[key];
   return out;
 }
 
@@ -151,6 +167,13 @@ function mc(
 ): { choices: DxChoice[]; answer: string; wrong: Record<string, Misconception> } {
   const seen = new Set([answer.key]);
   const kept: { choice: DxChoice; code?: Misconception }[] = [];
+  // An option two different mix-ups both lead to proves neither (see cleanWrong).
+  const codes = new Map<string, Set<Misconception>>();
+  for (const w of wrong) {
+    if (!w.code) continue;
+    codes.set(w.choice.key, (codes.get(w.choice.key) ?? new Set()).add(w.code));
+  }
+  const clashing = (key: string) => (codes.get(key)?.size ?? 0) > 1;
   // Options that point to a misunderstanding first, then the others.
   const ordered = [
     ...wrong.filter((w) => w.code),
@@ -165,7 +188,7 @@ function mc(
     kept.push(w);
   }
   const map: Record<string, Misconception> = {};
-  for (const w of kept) if (w.code) map[w.choice.key] = w.code;
+  for (const w of kept) if (w.code && !clashing(w.choice.key)) map[w.choice.key] = w.code;
   return {
     choices: shuffle(rng, [answer, ...kept.map((k) => k.choice)]),
     answer: answer.key,
@@ -1779,3 +1802,6 @@ function gcdInt(a: number, b: number): number {
   while (b) [a, b] = [b, a % b];
   return a;
 }
+
+/** Only for tests: the helpers that decide which wrong answers point to a mix-up. */
+export const forTests = { cleanWrong, cleanNumbers, mc };

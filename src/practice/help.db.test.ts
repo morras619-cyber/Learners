@@ -465,3 +465,116 @@ describe("tap questions (every other subject)", () => {
     expect(h.explained.correctAnswer.length).toBeGreaterThan(0);
   });
 });
+
+describe("help BEFORE the first answer: supported, never punished (Stage 49a fix)", () => {
+  /** A Grade 4 maths round at level 3 whose first question has worked examples. */
+  async function roundAtLevel3(seed: number) {
+    const child = await makeChild();
+    const objectives = await db.objective.findMany({ where: { topicId: multiplicationId } });
+    for (const o of objectives) {
+      await db.mastery.create({
+        data: { learnerProfileId: child.id, objectiveId: o.id, difficultyLevel: 3 },
+      });
+    }
+    for (; ; seed += 100) {
+      const id = (await startPractice(db, { id: child.id, gradeNumber: 4 }, multiplicationId, {
+        ...DRAFTS,
+        rng: seededRng(seed),
+      }))!;
+      const first = (await storedPlan(id)).items[0];
+      if (first.level === 3 && first.variants) return { child, id };
+      await db.practiceSession.delete({ where: { id } });
+    }
+  }
+  const levelOf = async (id: string) =>
+    ((await storedPlan(id)) as unknown as { level: { level: number } }).level.level;
+
+  it("'Show me how' before answering: recorded, and a wrong answer does not lower the level", async () => {
+    const { child, id } = await roundAtLevel3(7);
+    const ex = await tutorExample(db, child.id, id, seededRng(1));
+    expect(ex).not.toBeNull();
+    expect(((await storedPlan(id)) as { exampleBefore?: number[] }).exampleBefore).toEqual([0]);
+    // Opening it twice records it once.
+    await tutorExample(db, child.id, id, seededRng(2));
+    expect(((await storedPlan(id)) as { exampleBefore?: number[] }).exampleBefore).toEqual([0]);
+
+    const wrong = await scriptedAnswer(db, id, 0, false);
+    const r = await submitAnswer(db, child.id, { sessionId: id, index: 0, answer: wrong });
+    expect(r.ok).toBe(true);
+    const a = await db.attempt.findFirstOrThrow({ where: { practiceSessionId: id } });
+    expect(a).toMatchObject({ exampleShown: true, hintShown: false, isCorrect: false });
+    // Supported: no drop for having asked for help.
+    expect(await levelOf(id)).toBe(3);
+  });
+
+  it("without help, the same wrong answer does lower the level (as before)", async () => {
+    const { child, id } = await roundAtLevel3(7);
+    const wrong = await scriptedAnswer(db, id, 0, false);
+    await submitAnswer(db, child.id, { sessionId: id, index: 0, answer: wrong });
+    const a = await db.attempt.findFirstOrThrow({ where: { practiceSessionId: id } });
+    expect(a).toMatchObject({ exampleShown: false, hintShown: false });
+    expect(await levelOf(id)).toBe(2);
+  });
+
+  it("a hint flag is only kept where there was a hint to open (maths has none)", async () => {
+    const { child, id } = await roundAtLevel3(7);
+    const right = await scriptedAnswer(db, id, 0, true);
+    await submitAnswer(db, child.id, { sessionId: id, index: 0, answer: right, hintShown: true });
+    const a = await db.attempt.findFirstOrThrow({ where: { practiceSessionId: id } });
+    expect(a.hintShown).toBe(false);
+  });
+
+  it("a tap question answered after opening its hint is recorded as supported", async () => {
+    const child = await makeChild(6);
+    const learner = { id: child.id, gradeNumber: 6 };
+    for (let seed = 1; seed < 200; seed++) {
+      const id = (await startPractice(db, learner, nstTopicIds[0], {
+        ...DRAFTS,
+        rng: seededRng(seed),
+      }))!;
+      const first = (await storedPlan(id)).items[0] as Item & { tap?: { hint?: string } };
+      if (!first.tap?.hint) {
+        await db.practiceSession.delete({ where: { id } });
+        continue;
+      }
+      const right = await scriptedAnswer(db, id, 0, true);
+      const r = await submitAnswer(db, child.id, {
+        sessionId: id,
+        index: 0,
+        answer: right,
+        hintShown: true,
+      });
+      expect(r.ok && r.correct).toBe(true);
+      const a = await db.attempt.findFirstOrThrow({ where: { practiceSessionId: id } });
+      expect(a).toMatchObject({ hintShown: true, isCorrect: true });
+      return;
+    }
+    throw new Error("no tap question with a hint came up");
+  });
+
+  it("rewards are the same with or without help: finishing a round earns the same XP", async () => {
+    const totals: number[] = [];
+    for (const useHelp of [false, true]) {
+      const { child, id } = await roundAtLevel3(7);
+      const n = (await storedPlan(id)).items.length;
+      for (let i = 0; i < n; i++) {
+        if (useHelp) await tutorExample(db, child.id, id, seededRng(i));
+        const answer = await scriptedAnswer(db, id, i, true);
+        const r = await submitAnswer(db, child.id, {
+          sessionId: id,
+          index: i,
+          answer,
+          hintShown: useHelp,
+        });
+        expect(r.ok).toBe(true);
+      }
+      const xp = await db.xpLedger.aggregate({
+        where: { learnerProfileId: child.id },
+        _sum: { amount: true },
+      });
+      totals.push(xp._sum.amount ?? 0);
+    }
+    expect(totals[1]).toBe(totals[0]);
+    expect(totals[0]).toBeGreaterThan(0);
+  });
+});
