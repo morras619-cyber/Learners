@@ -496,6 +496,18 @@ export const af: Messages = {
     rightWithHelp: (n: number) =>
       n === 1 ? "Met hulp het jy nog 1 reg gekry." : `Met hulp het jy nog ${n} reg gekry.`,
   },
+  /** Stage 49b: die "Nooit opgegee nie"-plakker (volharding, nooit foute nie). */
+  sticker: {
+    name: "Nooit opgegee nie",
+    earned: "Nuwe plakker!",
+    why: {
+      kept_going: "Jy het aangehou, en jy het dit reggekry!",
+      came_back: "Jy het teruggekom na 'n moeilike een. Dit vat moed.",
+      finished_hard_one: "Jy het 'n moeilike een self klaargemaak.",
+    },
+    count: (n: number) =>
+      n === 1 ? "Jy het 1 Nooit-opgegee-plakker." : `Jy het ${n} Nooit-opgegee-plakkers.`,
+  },
   tutorUi: {
     showMeHow: "Wys my hoe",
     smartWay: "Sien die slim manier",

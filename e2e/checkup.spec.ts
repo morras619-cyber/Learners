@@ -147,6 +147,24 @@ test("the demo parent sees Thabo's progress over time, and Thabo his next step",
   // The parent page never shows a percentage.
   await expect(page.getByRole("main")).not.toContainText("%");
 
+  // Stage 49b: what Learners knows, skill by skill, with activity, evidence and understanding
+  // kept apart (Grade 6 fractions only, an early version).
+  await page.getByRole("link", { name: /What Learners knows so far/ }).click();
+  await expect(page).toHaveURL(/\/learning$/);
+  await expect(visible(page, "Prototype - content not yet teacher-reviewed")).toBeVisible();
+  const first = page.getByTestId("brain-skill").first();
+  await expect(first.getByTestId("activity")).toContainText("1. What Thabo did");
+  await expect(first.getByTestId("evidence")).toContainText("2. What the answers show");
+  await expect(first.getByTestId("understanding")).toContainText("3. What we can say so far");
+  await expect(first.getByTestId("next")).toContainText("Next:");
+  await expect(page.getByRole("main")).not.toContainText("%");
+  await expect(page.getByRole("main")).not.toContainText(/mastered|proven|struggling/i);
+  await page.screenshot({
+    path: test.info().outputPath("stage49b-1-what-learners-knows.png"),
+    fullPage: true,
+  });
+  await page.goBack();
+
   // Thabo: a short, kind note and the next step.
   await page.goto("/account");
   await page.getByRole("button", { name: "Set up this device for my children" }).click();

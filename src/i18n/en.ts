@@ -517,6 +517,18 @@ export const en = {
     rightWithHelp: (n: number) =>
       n === 1 ? "You worked out 1 more with help." : `You worked out ${n} more with help.`,
   },
+  /** Stage 49b: the "Never gave up" sticker (persistence, never mistakes). */
+  sticker: {
+    name: "Never gave up",
+    earned: "New sticker!",
+    why: {
+      kept_going: "You kept going, and you did it!",
+      came_back: "You came back to a tricky one. That takes courage.",
+      finished_hard_one: "You finished a hard one on your own.",
+    },
+    count: (n: number) =>
+      n === 1 ? "You have 1 Never gave up sticker." : `You have ${n} Never gave up stickers.`,
+  },
   tutorUi: {
     showMeHow: "Show me how",
     smartWay: "See the smart way",

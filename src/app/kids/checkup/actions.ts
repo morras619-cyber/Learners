@@ -5,6 +5,7 @@ import { z } from "zod";
 import { getDb } from "@/db/client";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
+import { awardSticker } from "@/learning/stickers";
 import {
   completeLesson,
   startCheckup,
@@ -75,10 +76,13 @@ export async function dxAnswerAction(input: z.infer<typeof AnswerInput>): Promis
   const { learner } = await requireChild();
   const parsed = AnswerInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "not_found" };
+  const opts = { allowDraftContent: getConfig().allowDraftContent };
   // submitDx checks the session belongs to THIS child.
-  return submitDx(getDb(), learner.id, parsed.data, {
-    allowDraftContent: getConfig().allowDraftContent,
-  });
+  const r = await submitDx(getDb(), learner.id, parsed.data, opts);
+  // Stage 49b: a finished skill session may earn the "Never gave up" sticker (a cosmetic
+  // reward for persistence; the end screen shows it).
+  if (r.ok && r.finished) await awardSticker(getDb(), learner, parsed.data.sessionId, opts);
+  return r;
 }
 
 const HelpInput = z.object({

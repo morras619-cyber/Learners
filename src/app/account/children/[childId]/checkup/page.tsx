@@ -278,6 +278,14 @@ async function Checkup({ params }: { params: Promise<{ childId: string }> }) {
       ) : (
         topics.map((d) => <Topic key={d.topic.id} d={d} nickname={child.nickname} />)
       )}
+      {topics.length > 0 && child.gradeNumber === 6 && (
+        <Link
+          href={`/account/children/${child.id}/learning`}
+          className="min-h-12 text-blue-700 underline"
+        >
+          What Learners knows so far, skill by skill (early version)
+        </Link>
+      )}
       <details className="rounded-lg border border-zinc-300 p-3 text-base">
         <summary className="min-h-12 cursor-pointer py-3 font-semibold">How this works</summary>
         <ul className="flex list-disc flex-col gap-1 pl-6">

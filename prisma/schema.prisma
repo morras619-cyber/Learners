@@ -448,6 +448,7 @@ model DiagnosticSkill {
   lessons    SkillLesson[]
   sessions   PracticeSession[]
   attempts   Attempt[]
+  stickers   Sticker[]
 
   @@unique([curriculumVersionId, code])
   @@index([topicId])
@@ -727,6 +728,7 @@ model LearnerProfile {
   practiceSessions  PracticeSession[]
   attempts          Attempt[]
   helpTries         HelpTry[]
+  stickers          Sticker[]
   mastery           Mastery[]
   xpEntries         XpLedger[]
   learnerSessions   LearnerSession[]
@@ -908,6 +910,7 @@ model PracticeSession {
 
   attempts  Attempt[]
   xpEntries XpLedger[]
+  sticker   Sticker?
 
   @@index([learnerProfileId, startedAt])
   @@map("practice_sessions")
@@ -1227,6 +1230,36 @@ enum TestMarker {
   waiting // not marked yet: waiting for the parent
   parent // the parent, with the memo
 
+  @@schema("app")
+}
+
+/// Stage 49b: why a "Never gave up" sticker was earned. Persistence only: never for opening a
+/// hint, a wrong answer, or trying the same question again (src/learning/stickers.ts).
+enum StickerReason {
+  kept_going // passed "show what you learnt" after an earlier try at it was "not yet"
+  came_back // came back on a later day to a skill that had been hard, and finished
+  finished_hard_one // finished a no-hints challenge on a skill that was hard at the time
+
+  @@schema("app")
+}
+
+/// Stage 49b: the "Never gave up" sticker. A REWARD, cosmetic only: no XP, never read by the
+/// academic record (spec section 4.10), never shown to other children. At most one per reason
+/// per skill, one per session and one a day.
+model Sticker {
+  id                String          @id @default(uuid()) @db.Uuid
+  learnerProfileId  String          @db.Uuid
+  learnerProfile    LearnerProfile  @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  reason            StickerReason
+  skillId           String          @db.Uuid
+  skill             DiagnosticSkill @relation(fields: [skillId], references: [id], onDelete: Restrict)
+  practiceSessionId String          @unique @db.Uuid
+  practiceSession   PracticeSession @relation(fields: [practiceSessionId], references: [id], onDelete: Cascade)
+  earnedAt          DateTime        @default(now())
+
+  @@unique([learnerProfileId, skillId, reason])
+  @@index([learnerProfileId, earnedAt])
+  @@map("stickers")
   @@schema("app")
 }
 

@@ -16,6 +16,7 @@ import { ActivityHeader, BTN_PRIMARY, FinishCard } from "@/components/kids/ui";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { getConfig } from "@/lib/config";
 import { totalXp } from "@/practice/session";
+import { NeverGaveUpSticker } from "@/components/kids/NeverGaveUpSticker";
 
 export const metadata: Metadata = { title: "Check-up - Learners" };
 
@@ -70,6 +71,17 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
               : dx.retestAnotherWay;
   }
 
+  // Stage 49b: the "Never gave up" sticker this session earned, if any (THIS child's only).
+  const sticker = view.current
+    ? null
+    : await getDb().sticker.findFirst({
+        where: { practiceSessionId: view.sessionId, learnerProfileId: learner.id },
+        select: { reason: true },
+      });
+  const stickers = sticker
+    ? await getDb().sticker.count({ where: { learnerProfileId: learner.id } })
+    : 0;
+
   return (
     <div lang={htmlLang(learner.language)} className="contents">
       <ActivityHeader
@@ -108,6 +120,14 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
           xpEarned={view.xpEarned}
           buddy={<Buddy {...buddy} mood="happy" size="md" />}
         >
+          {sticker && (
+            <NeverGaveUpSticker
+              name={m.sticker.name}
+              earned={m.sticker.earned}
+              why={m.sticker.why[sticker.reason]}
+              count={m.sticker.count(stickers)}
+            />
+          )}
           <Link href={topicHref} className={BTN_PRIMARY}>
             {dx.nextSteps}
           </Link>
