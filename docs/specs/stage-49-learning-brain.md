@@ -681,8 +681,9 @@ and delete; a browser test of the parent page with a screenshot.
 
 ## 19. Proposal after the founder tested the help (8 December 2026): find the missing understanding, then teach the idea
 
-**Status: a proposal, waiting for the founder's decisions (section 19.8). Nothing in this
-section is built.**
+**Status: the founder approved the direction (8 December 2026) and made Reasoning Capture
+and teaching the idea part of 49b. The detailed plan is in
+[stage-49b-plan.md](stage-49b-plan.md), waiting for review. Nothing in this section is built.**
 
 ### 19.1 What the founder found
 
