@@ -1,0 +1,869 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "ENGHL",
+  "grade": 7,
+  "language": "en",
+  "note": "Stage 48: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "questions": [
+    {
+      "id": "ENGHL-G7-T1-02-01-W1",
+      "objective": "ENGHL-G7-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why did Sipho miss the last bus? What does this show about him?",
+        "model": "He stayed behind at the mall to show off his skateboard tricks to people he hardly knew. It shows he wanted attention and did not think ahead.",
+        "points": [
+          "He stayed at the mall showing off his skateboard tricks",
+          "A sensible character trait (wanted attention, careless, did not plan ahead)"
+        ]
+      },
+      "passage": "t1-story"
+    },
+    {
+      "id": "ENGHL-G7-T1-02-01-W2",
+      "objective": "ENGHL-G7-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "“Thank you, but my uncle is coming,” Sipho lied. Why did he lie, and do you think it was the right choice? Give a reason.",
+        "model": "He lied so that the stranger would drive away without an argument. Yes, it was right, because his mother taught him never to get into a stranger's car and he stayed safe.",
+        "points": [
+          "He did not want to get into a stranger's car / wanted the man to leave",
+          "An opinion with a sensible reason from the story"
+        ]
+      },
+      "reasonNeedsFirst": false,
+      "passage": "t1-story"
+    },
+    {
+      "id": "ENGHL-G7-T1-02-01-W3",
+      "objective": "ENGHL-G7-T1-02-01",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "How much battery did Sipho's phone have left?",
+        "model": "two per cent",
+        "points": ["Two per cent (2%)"],
+        "accept": ["two per cent", "two percent", "2 per cent", "2 percent", "two"]
+      },
+      "passage": "t1-story",
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T1-02-02-W1",
+      "objective": "ENGHL-G7-T1-02-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "“Thunder grumbles like an old man's chest.” Name the figure of speech and explain what it means.",
+        "model": "It is a simile. The thunder makes a low, deep rumbling sound, like the sound of an old man's chest when he coughs or breathes.",
+        "points": [
+          "Simile",
+          "The thunder sounds low and rumbling, like an old man's cough / breathing"
+        ]
+      },
+      "passage": "t1-poem"
+    },
+    {
+      "id": "ENGHL-G7-T1-02-02-W2",
+      "objective": "ENGHL-G7-T1-02-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "“The sky is a bruise of purple and grey.” Why does the poet compare the sky to a bruise?",
+        "model": "A bruise is purple and grey, like the dark storm clouds. It also suggests the sky looks hurt or angry before the storm.",
+        "points": [
+          "The colours are the same (purple and grey / dark clouds)",
+          "It suggests something painful, threatening or angry (metaphor)"
+        ]
+      },
+      "passage": "t1-poem"
+    },
+    {
+      "id": "ENGHL-G7-T1-02-02-W3",
+      "objective": "ENGHL-G7-T1-02-02",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Quote the two words that rhyme in the first two lines of the poem.",
+        "model": "grey, away",
+        "points": ["“grey” and “away”"],
+        "accept": [
+          "grey, away",
+          "grey and away",
+          "grey away",
+          "grey/away",
+          "away and grey",
+          "away, grey"
+        ]
+      },
+      "passage": "t1-poem",
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T1-02-03-W1",
+      "objective": "ENGHL-G7-T1-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why did nobody believe Ayanda? Give the reason Luthando gives.",
+        "model": "Luthando says boats don't come up the Mthatha River because it is too shallow.",
+        "points": ["Boats don't come up the Mthatha River", "The river is too shallow"]
+      },
+      "passage": "t1-novel"
+    },
+    {
+      "id": "ENGHL-G7-T1-02-03-W2",
+      "objective": "ENGHL-G7-T1-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How can the reader tell that Ayanda is determined? Give two clues from the extract.",
+        "model": "She could not sleep because she kept wondering about the boat, and she slipped out before sunrise to find it, even if she had to follow the river to the mountains.",
+        "points": [
+          "She slipped out before sunrise with a torch to find the boat",
+          "She would follow the river all the way to the mountains (or she lay awake thinking about it)"
+        ]
+      },
+      "passage": "t1-novel"
+    },
+    {
+      "id": "ENGHL-G7-T1-02-04-W1",
+      "objective": "ENGHL-G7-T1-02-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "“My vetkoek are the best in Limpopo.” Is this a fact or an opinion? Give a reason.",
+        "model": "It is an opinion, because it is what Mama Tshabalala believes and it cannot be proved.",
+        "points": ["Opinion", "It is what she thinks / it cannot be proved"]
+      },
+      "reasonNeedsFirst": true,
+      "passage": "t1-market"
+    },
+    {
+      "id": "ENGHL-G7-T1-02-04-W2",
+      "objective": "ENGHL-G7-T1-02-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How did the weather nearly spoil Mama Tshabalala's day, and what saved it?",
+        "model": "Rain clouds made customers hurry past, so by noon she had sold only half her vetkoek. Then a school bus with forty hungry learners stopped and they bought all the vetkoek.",
+        "points": [
+          "The rain clouds kept customers away (only half sold by noon)",
+          "A bus of forty hungry learners bought everything"
+        ]
+      },
+      "passage": "t1-market"
+    },
+    {
+      "id": "ENGHL-G7-T1-02-05-W1",
+      "objective": "ENGHL-G7-T1-02-05",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What are “eco-bricks”, according to the article?",
+        "model": "They are plastic bottles filled tightly with chip packets and sweet wrappers, used to build things such as a bench.",
+        "points": ["Plastic bottles", "Filled tightly with chip packets / sweet wrappers"]
+      },
+      "passage": "t1-article"
+    },
+    {
+      "id": "ENGHL-G7-T1-02-05-W2",
+      "objective": "ENGHL-G7-T1-02-05",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two ways in which the project helps the school or the community.",
+        "model": "The streets look cleaner, and the learners have somewhere to sit at break. It also keeps plastic out of rivers and the sea.",
+        "points": [
+          "One benefit (cleaner streets, a bench to sit on)",
+          "A second benefit (keeps plastic out of rivers / the sea, other schools learn from it)"
+        ]
+      },
+      "passage": "t1-article"
+    },
+    {
+      "id": "ENGHL-G7-T1-02-04-W9",
+      "objective": "ENGHL-G7-T1-02-04",
+      "format": "on_paper",
+      "marks": 10,
+      "en": {
+        "prompt": "On paper, write a summary of the article “Learners turn plastic into bricks” in 7 points. Use full sentences and your own words, about 70 words or fewer.",
+        "model": "1. Grade 7 learners at Umlazi Primary built a bench from plastic bottles. 2. They collected over 2 000 bottles in three months. 3. They stuffed the bottles with chip packets and wrappers to make eco-bricks. 4. The streets are cleaner now. 5. Learners have a place to sit at break. 6. The school will build a second bench next term. 7. The project keeps plastic out of rivers and the sea.",
+        "points": [
+          "Learners at Umlazi Primary built a bench from plastic bottles",
+          "Over 2 000 bottles collected in three months",
+          "Bottles stuffed with chip packets / wrappers (eco-bricks)",
+          "Streets are cleaner",
+          "Learners have a place to sit at break",
+          "A second bench is planned next term (other schools are interested)",
+          "It keeps plastic out of rivers and the sea (plastic takes hundreds of years to break down)",
+          "Written in full sentences",
+          "In own words (not copied from the text)",
+          "Numbered points, about 70 words or fewer"
+        ]
+      },
+      "passage": "t1-article",
+      "summary": true
+    },
+    {
+      "id": "ENGHL-G7-T1-04-01-W1",
+      "objective": "ENGHL-G7-T1-04-01",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Write the superlative form of “bad”.",
+        "model": "worst",
+        "points": ["worst"],
+        "accept": ["worst"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T1-04-01-W2",
+      "objective": "ENGHL-G7-T1-04-01",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Rewrite in the simple past tense: “Sipho walks to the taxi rank.”",
+        "model": "Sipho walked to the taxi rank.",
+        "points": ["Sipho walked to the taxi rank."],
+        "accept": ["Sipho walked to the taxi rank."]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T1-04-02-W1",
+      "objective": "ENGHL-G7-T1-04-02",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "What does the idiom “to have cold feet” mean?",
+        "model": "to be nervous",
+        "points": ["To be nervous or afraid to do something (planned)"],
+        "accept": [
+          "to be nervous",
+          "to be scared",
+          "to be afraid",
+          "nervous",
+          "scared",
+          "afraid",
+          "to be too scared to do something",
+          "to lose courage",
+          "to become nervous"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T1-04-03-W1",
+      "objective": "ENGHL-G7-T1-04-03",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Write the antonym (opposite) of “generous”.",
+        "model": "mean",
+        "points": ["mean / selfish / stingy"],
+        "accept": ["mean", "selfish", "stingy", "greedy", "ungenerous", "miserly"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T1-04-03-W2",
+      "objective": "ENGHL-G7-T1-04-03",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Correct the subject-verb agreement: “The learners has collected bottles.”",
+        "model": "The learners have collected bottles.",
+        "points": ["The learners have collected bottles."],
+        "accept": ["The learners have collected bottles.", "have"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T1-04-05-W1",
+      "objective": "ENGHL-G7-T1-04-05",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Write the abstract noun formed from “proud”.",
+        "model": "pride",
+        "points": ["pride"],
+        "accept": ["pride"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T2-02-01-W1",
+      "objective": "ENGHL-G7-T2-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name two techniques the SPARKLE advertisement uses to persuade people to buy the toothpaste.",
+        "model": "It uses a question to make readers feel bad about a dull smile (“Are you tired of a dull smile?”) and it gives a statistic: 9 out of 10 learners loved the taste. It also creates urgency: “grab yours before they're all gone!”",
+        "points": [
+          "One technique with an example (rhetorical question, statistic / numbers, urgency, catchy slogan, “NEW”)",
+          "A second, different technique"
+        ]
+      },
+      "passage": "t2-advert"
+    },
+    {
+      "id": "ENGHL-G7-T2-02-01-W2",
+      "objective": "ENGHL-G7-T2-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why is there a small star (*) after “whiter teeth in just 7 days”? What does this tell the reader?",
+        "model": "It points to the small print: “Results may differ from person to person.” This means the advert's promise may not be true for everyone.",
+        "points": [
+          "It refers to the note / small print",
+          "The promise is not guaranteed / results may differ"
+        ]
+      },
+      "passage": "t2-advert"
+    },
+    {
+      "id": "ENGHL-G7-T2-02-02-W1",
+      "objective": "ENGHL-G7-T2-02-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why must the oven be heated before the bread goes in, and how does the cook know the bread is ready?",
+        "model": "The oven must be hot so that the bread bakes evenly and rises. The bread is ready when a knife comes out clean.",
+        "points": [
+          "So it bakes properly (the oven must be at 180 °C)",
+          "When a knife comes out clean"
+        ]
+      },
+      "passage": "t2-recipe"
+    },
+    {
+      "id": "ENGHL-G7-T2-02-02-W2",
+      "objective": "ENGHL-G7-T2-02-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "“Her hands are maps of all her years.” Name the figure of speech and explain what it means.",
+        "model": "It is a metaphor. The lines and veins on Grandmother's hands show the long, hard life she has lived, just as a map shows roads and rivers.",
+        "points": [
+          "Metaphor",
+          "The lines / veins on her hands show her long life / experiences, like a map"
+        ]
+      },
+      "passage": "t2-poem"
+    },
+    {
+      "id": "ENGHL-G7-T2-02-03-W1",
+      "objective": "ENGHL-G7-T2-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How does Kabelo feel when he sees the empty seat in the third row? Quote words that show this.",
+        "model": "He feels disappointed and hurt. “He promised,” he whispers, and “His chest felt tight.”",
+        "points": [
+          "Disappointed / hurt / sad / anxious",
+          "A correct quotation (“He promised” / “His chest felt tight”)"
+        ]
+      },
+      "passage": "t2-novel"
+    },
+    {
+      "id": "ENGHL-G7-T2-02-03-W2",
+      "objective": "ENGHL-G7-T2-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Explain why the ending of the extract is a surprise and why it is important to Kabelo.",
+        "model": "Kabelo thought his father had not come, but his father was standing in the doorway, still in his overalls, clapping. He had kept his promise and came straight from work.",
+        "points": [
+          "His father arrives after all / was in the doorway",
+          "It shows his father kept his promise / supports him (came straight from work)"
+        ]
+      },
+      "passage": "t2-novel"
+    },
+    {
+      "id": "ENGHL-G7-T2-02-04-W1",
+      "objective": "ENGHL-G7-T2-02-04",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "According to the form, in what kind of letters must the form be completed?",
+        "model": "block letters",
+        "points": ["Block letters (capitals)"],
+        "accept": [
+          "block letters",
+          "in block letters",
+          "capital letters",
+          "capitals",
+          "block capitals"
+        ]
+      },
+      "passage": "t2-form",
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T2-02-04-W2",
+      "objective": "ENGHL-G7-T2-02-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why must a parent or guardian sign the library form?",
+        "model": "The child is under age, so the parent agrees to the rules and takes responsibility for returning the books on time and looking after them.",
+        "points": [
+          "The applicant is a child / junior",
+          "The parent agrees to the rules / is responsible for the books"
+        ]
+      },
+      "passage": "t2-form"
+    },
+    {
+      "id": "ENGHL-G7-T2-02-04-W9",
+      "objective": "ENGHL-G7-T2-02-04",
+      "format": "on_paper",
+      "marks": 10,
+      "en": {
+        "prompt": "On paper, summarise the method for making mealie bread in 7 points. Use full sentences and your own words, about 70 words or fewer.",
+        "model": "1. Heat the oven to 180 °C. 2. Grease a loaf tin. 3. Blend the mealies until mushy. 4. Beat the eggs and mix them with the mealies. 5. Sift in the flour, baking powder and salt and mix. 6. Pour the mixture into the tin. 7. Bake for an hour until a knife comes out clean.",
+        "points": [
+          "Heat the oven to 180 °C",
+          "Grease a loaf tin",
+          "Blend the mealies until mushy",
+          "Beat the eggs and add them",
+          "Sift in the flour, baking powder and salt and mix",
+          "Pour the mixture into the tin",
+          "Bake for an hour, until a knife comes out clean",
+          "Written in full sentences",
+          "In own words (not copied from the text)",
+          "Numbered points, about 70 words or fewer"
+        ]
+      },
+      "passage": "t2-recipe",
+      "summary": true
+    },
+    {
+      "id": "ENGHL-G7-T2-04-01-W1",
+      "objective": "ENGHL-G7-T2-04-01",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Change to indirect (reported) speech: Kabelo said, “I am nervous.”",
+        "model": "Kabelo said that he was nervous.",
+        "points": ["Kabelo said that he was nervous."],
+        "accept": ["Kabelo said that he was nervous.", "Kabelo said he was nervous."]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T2-04-02-W1",
+      "objective": "ENGHL-G7-T2-04-02",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Change to the passive voice: “Kabelo played the drums.”",
+        "model": "The drums were played by Kabelo.",
+        "points": ["The drums were played by Kabelo."],
+        "accept": ["The drums were played by Kabelo."]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T2-04-02-W2",
+      "objective": "ENGHL-G7-T2-04-02",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Add the apostrophe correctly: “the drummers sticks” (one drummer).",
+        "model": "the drummer's sticks",
+        "points": ["the drummer's sticks"],
+        "accept": ["the drummer's sticks", "drummer's sticks"]
+      },
+      "punctuationMatters": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T2-04-04-W1",
+      "objective": "ENGHL-G7-T2-04-04",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Write the collective noun: a ___ of musicians.",
+        "model": "band",
+        "points": ["band (orchestra)"],
+        "accept": ["band", "orchestra", "group", "ensemble"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T2-04-04-W2",
+      "objective": "ENGHL-G7-T2-04-04",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Join into one complex sentence using “who”: “Kabelo is a drummer. He practised on buckets.”",
+        "model": "Kabelo, who practised on buckets, is a drummer.",
+        "points": ["A correct sentence with the relative clause “who …”"],
+        "accept": [
+          "Kabelo, who practised on buckets, is a drummer.",
+          "Kabelo is a drummer who practised on buckets.",
+          "Kabelo who practised on buckets is a drummer.",
+          "Kabelo is the drummer who practised on buckets."
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T3-02-01-W1",
+      "objective": "ENGHL-G7-T3-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What are the words in brackets in the drama called, and why are they included?",
+        "model": "They are stage directions. They tell the actors how to speak or move, for example “(firmly)” or “(He takes the bags.)”.",
+        "points": ["Stage directions", "They tell actors how to act / speak / move"]
+      },
+      "passage": "t3-drama"
+    },
+    {
+      "id": "ENGHL-G7-T3-02-01-W2",
+      "objective": "ENGHL-G7-T3-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How does Tshepo change from the beginning to the end of the scene?",
+        "model": "At first he is lazy and only interested in his phone. At the end he feels sorry, apologises, helps his mother and thanks Naledi.",
+        "points": [
+          "Beginning: lazy / selfish / on his phone",
+          "End: sorry / helpful / thankful (he takes the bags and thanks Naledi)"
+        ]
+      },
+      "passage": "t3-drama"
+    },
+    {
+      "id": "ENGHL-G7-T3-02-01-W3",
+      "objective": "ENGHL-G7-T3-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "“Taxis hoot their hurried song.” Name the figure of speech and say what it tells us about the city.",
+        "model": "It is personification (the taxis sing a song). It shows the city is busy and noisy, with people in a hurry.",
+        "points": ["Personification (or metaphor)", "The city is busy / noisy / rushed"]
+      },
+      "passage": "t3-poem"
+    },
+    {
+      "id": "ENGHL-G7-T3-02-02-W1",
+      "objective": "ENGHL-G7-T3-02-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why did hunters call these animals the “Big Five”?",
+        "model": "Long ago they were the five hardest animals to hunt on foot.",
+        "points": ["They were the hardest animals to hunt", "On foot (long ago)"]
+      },
+      "passage": "t3-research"
+    },
+    {
+      "id": "ENGHL-G7-T3-02-02-W2",
+      "objective": "ENGHL-G7-T3-02-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Which sentence in the notes is an opinion, and why should it not be used as a fact in a research project?",
+        "model": "“The Big Five should be on every learner's bucket list!” It is the writer's own feeling and cannot be proved, so it is not reliable information.",
+        "points": ["The bucket-list sentence", "It is a personal view / cannot be proved"]
+      },
+      "passage": "t3-research"
+    },
+    {
+      "id": "ENGHL-G7-T3-02-03-W1",
+      "objective": "ENGHL-G7-T3-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How did Tortoise trick the birds?",
+        "model": "He said everyone takes a new name at a sky feast and called himself “All of You”. When the host said the food was for “all of you”, he ate everything.",
+        "points": ["He took the name “All of You”", "So he claimed all the food was for him"]
+      },
+      "passage": "t3-folk"
+    },
+    {
+      "id": "ENGHL-G7-T3-02-03-W2",
+      "objective": "ENGHL-G7-T3-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What does this folktale explain, and what lesson does it teach?",
+        "model": "It explains why the tortoise's shell is cracked into patches. It teaches that greed and cheating are punished.",
+        "points": [
+          "Why the tortoise's shell is cracked / patched",
+          "Greed / cheating is punished (do not be greedy)"
+        ]
+      },
+      "passage": "t3-folk"
+    },
+    {
+      "id": "ENGHL-G7-T3-02-04-W1",
+      "objective": "ENGHL-G7-T3-02-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why did the children think Mr Abrahams was mean, and how did Palesa find out he was kind?",
+        "model": "He never smiled. When she slipped and her books fell into a puddle, he helped her with an umbrella and dried her books.",
+        "points": ["He never smiled", "He helped her when her books fell in the puddle"]
+      },
+      "passage": "t3-story"
+    },
+    {
+      "id": "ENGHL-G7-T3-02-05-W1",
+      "objective": "ENGHL-G7-T3-02-05",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Lebo's post is written in informal language. Give two examples.",
+        "model": "“lol” and “like a year” (also “gonna” and no capital letters).",
+        "points": [
+          "One example (lol, gonna, like a year, no capital letters / punctuation)",
+          "A second, different example"
+        ]
+      },
+      "passage": "t3-tweets"
+    },
+    {
+      "id": "ENGHL-G7-T3-02-05-W2",
+      "objective": "ENGHL-G7-T3-02-05",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "According to the infographic, how many litres of water does a bath use?",
+        "model": "80 litres",
+        "points": ["80 litres"],
+        "accept": ["80 litres", "80", "eighty litres", "80 l", "80 liters", "eighty"]
+      },
+      "passage": "t3-tweets",
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T3-04-01-W1",
+      "objective": "ENGHL-G7-T3-04-01",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Punctuate as direct speech: Naledi said you took it to your room",
+        "model": "Naledi said, \"You took it to your room.\"",
+        "points": ["Naledi said, \"You took it to your room.\""],
+        "accept": [
+          "Naledi said, \"You took it to your room.\"",
+          "Naledi said: \"You took it to your room.\"",
+          "Naledi said, 'You took it to your room.'",
+          "Naledi said: 'You took it to your room.'"
+        ]
+      },
+      "punctuationMatters": true,
+      "caseMatters": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T3-04-04-W1",
+      "objective": "ENGHL-G7-T3-04-04",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Write one word for: a person who tells stories that have been passed down by word of mouth.",
+        "model": "storyteller",
+        "points": ["storyteller"],
+        "accept": ["storyteller", "story-teller", "griot", "narrator"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T3-04-05-W1",
+      "objective": "ENGHL-G7-T3-04-05",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Write the feminine form of “host”.",
+        "model": "hostess",
+        "points": ["hostess"],
+        "accept": ["hostess"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T4-02-01-W1",
+      "objective": "ENGHL-G7-T4-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Use the map description. In which direction is the school from the four-way stop, and what building is between them?",
+        "model": "The school is east of the four-way stop, and the library is between them.",
+        "points": ["East", "The library"]
+      },
+      "passage": "t4-map"
+    },
+    {
+      "id": "ENGHL-G7-T4-02-02-W1",
+      "objective": "ENGHL-G7-T4-02-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Who chaired the meeting, and what was decided about the recycling bins?",
+        "model": "L. Mokoena was the chairperson. It was agreed that the three new bins would go next to the tuck shop.",
+        "points": ["L. Mokoena", "The bins go next to the tuck shop"]
+      },
+      "passage": "t4-minutes"
+    },
+    {
+      "id": "ENGHL-G7-T4-02-02-W2",
+      "objective": "ENGHL-G7-T4-02-02",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "How long did the meeting last?",
+        "model": "35 minutes",
+        "points": ["35 minutes (13:30 to 14:05)"],
+        "accept": [
+          "35 minutes",
+          "35 min",
+          "35",
+          "thirty-five minutes",
+          "thirty five minutes",
+          "35 mins"
+        ]
+      },
+      "passage": "t4-minutes",
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T4-02-03-W1",
+      "objective": "ENGHL-G7-T4-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two reasons from the flyer why a family might enter the Fun Run.",
+        "model": "Everyone gets a medal and a free juice, and the money goes to the Greenside Animal Shelter. Children under 10 run free.",
+        "points": [
+          "One reason (medal, free juice, children under 10 free, anyone can join)",
+          "A second reason (money helps the animal shelter)"
+        ]
+      },
+      "passage": "t4-flyer"
+    },
+    {
+      "id": "ENGHL-G7-T4-02-03-W2",
+      "objective": "ENGHL-G7-T4-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "“My legs felt like jelly.” Name the figure of speech and explain what Nomsa means.",
+        "model": "It is a simile. Her legs were very tired and shaky after running 5 km.",
+        "points": ["Simile", "Her legs were tired / weak / shaky"]
+      },
+      "passage": "t4-diary"
+    },
+    {
+      "id": "ENGHL-G7-T4-02-04-W1",
+      "objective": "ENGHL-G7-T4-02-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Explain the message of the comic strip. Refer to the thought bubble in Frame 3.",
+        "model": "The boy played video games instead of studying, so he cannot answer the test. The “GAME OVER” bubble shows he is going to fail: wasting time has consequences.",
+        "points": [
+          "He played games instead of studying / stayed up late",
+          "“GAME OVER” means he will fail / he regrets it"
+        ]
+      },
+      "passage": "t4-cartoon"
+    },
+    {
+      "id": "ENGHL-G7-T4-02-04-W2",
+      "objective": "ENGHL-G7-T4-02-04",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "How many more learners chose soccer than netball?",
+        "model": "6",
+        "points": ["6"],
+        "accept": ["6", "six"]
+      },
+      "passage": "t4-graph",
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T4-02-04-W9",
+      "objective": "ENGHL-G7-T4-02-04",
+      "format": "on_paper",
+      "marks": 10,
+      "en": {
+        "prompt": "On paper, write a summary of the main points of the Eco Club minutes in 7 points. Use full sentences and your own words, about 70 words or fewer.",
+        "model": "1. The Eco Club met on 14 October in Room 7. 2. L. Mokoena chaired the meeting. 3. Nine members were present and T. Nkosi sent apologies. 4. Three new recycling bins have arrived. 5. They will be placed next to the tuck shop. 6. A clean-up day will be held on 31 October, and members must bring gloves. 7. The next meeting is on 28 October.",
+        "points": [
+          "The meeting was on 14 October in Room 7",
+          "L. Mokoena chaired it",
+          "Nine members were present (T. Nkosi sent apologies)",
+          "Three new recycling bins arrived",
+          "The bins will go next to the tuck shop",
+          "Clean-up day on 31 October; members bring gloves",
+          "Next meeting on 28 October",
+          "Written in full sentences",
+          "In own words (not copied from the text)",
+          "Numbered points, about 70 words or fewer"
+        ]
+      },
+      "passage": "t4-minutes",
+      "summary": true
+    },
+    {
+      "id": "ENGHL-G7-T4-04-02-W1",
+      "objective": "ENGHL-G7-T4-04-02",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Change to the active voice: “The race was won by Nomsa.”",
+        "model": "Nomsa won the race.",
+        "points": ["Nomsa won the race."],
+        "accept": ["Nomsa won the race."]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T4-04-03-W1",
+      "objective": "ENGHL-G7-T4-04-03",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Add a prefix to make the opposite of “responsible”.",
+        "model": "irresponsible",
+        "points": ["irresponsible"],
+        "accept": ["irresponsible"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGHL-G7-T4-04-04-W1",
+      "objective": "ENGHL-G7-T4-04-04",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Write in the negative: “Nomsa always runs fast.”",
+        "model": "Nomsa never runs fast.",
+        "points": ["Nomsa never runs fast. (or: does not always run fast)"],
+        "accept": [
+          "Nomsa never runs fast.",
+          "Nomsa does not always run fast.",
+          "Nomsa does not run fast."
+        ]
+      },
+      "spellingCounts": false
+    }
+  ]
+}

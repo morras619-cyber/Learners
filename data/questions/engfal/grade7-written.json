@@ -1,0 +1,699 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "ENGFAL",
+  "grade": 7,
+  "language": "en",
+  "note": "Stage 48: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "questions": [
+    {
+      "id": "ENGFAL-G7-T1-02-01-W1",
+      "objective": "ENGFAL-G7-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why did Precious sit alone at break during her first days?",
+        "model": "She was new at the school in Kimberley and did not know anyone.",
+        "points": ["She was new", "She did not know anyone"]
+      },
+      "passage": "t1-story"
+    },
+    {
+      "id": "ENGFAL-G7-T1-02-01-W2",
+      "objective": "ENGFAL-G7-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How did Precious feel when Ruth invited her, and why?",
+        "model": "She felt nervous, because she was worried that the girls would not like her.",
+        "points": ["Nervous / scared / worried", "She was afraid they would not like her"]
+      },
+      "passage": "t1-story"
+    },
+    {
+      "id": "ENGFAL-G7-T1-02-01-W3",
+      "objective": "ENGFAL-G7-T1-02-01",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "What did Precious and her friends win at the end of the term?",
+        "model": "first prize",
+        "points": ["First prize in the school dance competition"],
+        "accept": [
+          "first prize",
+          "the dance competition",
+          "first prize in the dance competition",
+          "the school dance competition",
+          "first place",
+          "1st prize"
+        ]
+      },
+      "passage": "t1-story",
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G7-T1-02-02-W1",
+      "objective": "ENGFAL-G7-T1-02-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "“The sun is a golden coin on the hill.” Name the figure of speech and explain it.",
+        "model": "It is a metaphor. The round, shining sun looks like a gold coin.",
+        "points": ["Metaphor", "The sun is round / bright / golden like a coin"]
+      },
+      "passage": "t1-poem"
+    },
+    {
+      "id": "ENGFAL-G7-T1-02-02-W2",
+      "objective": "ENGFAL-G7-T1-02-02",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Which animal wakes the day in the poem?",
+        "model": "rooster",
+        "points": ["the rooster"],
+        "accept": ["rooster", "the rooster", "cock", "cockerel"]
+      },
+      "passage": "t1-poem",
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G7-T1-02-03-W1",
+      "objective": "ENGFAL-G7-T1-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How big was the footprint, and how did the narrator feel when he saw it?",
+        "model": "It was as big as his hand. He was frightened: his heart started to race.",
+        "points": ["As big as his hand", "Scared / frightened (his heart raced)"]
+      },
+      "passage": "t1-novel"
+    },
+    {
+      "id": "ENGFAL-G7-T1-02-03-W2",
+      "objective": "ENGFAL-G7-T1-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why did the narrator walk backwards slowly instead of running?",
+        "model": "His father (Baba) always said, “Never run from a lion.” Running could make the lion chase him.",
+        "points": [
+          "Baba said never run from a lion",
+          "Running could make a lion attack / chase him"
+        ]
+      },
+      "passage": "t1-novel"
+    },
+    {
+      "id": "ENGFAL-G7-T1-02-04-W1",
+      "objective": "ENGFAL-G7-T1-02-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "“I am the best driver in Gauteng.” Is this a fact or an opinion? Give a reason.",
+        "model": "It is an opinion, because it is what Mr Dube thinks and it cannot be proved.",
+        "points": ["Opinion", "It is what he thinks / cannot be proved"]
+      },
+      "reasonNeedsFirst": true,
+      "passage": "t1-taxi"
+    },
+    {
+      "id": "ENGFAL-G7-T1-02-04-W2",
+      "objective": "ENGFAL-G7-T1-02-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why did Mr Dube drive more carefully than ever that morning?",
+        "model": "It was raining, and the old woman had a box of eggs for her granddaughter's birthday cake. She asked him to drive slowly.",
+        "points": [
+          "The woman had eggs (for a birthday cake) / she asked him to drive slowly",
+          "It was raining"
+        ]
+      },
+      "passage": "t1-taxi"
+    },
+    {
+      "id": "ENGFAL-G7-T1-02-05-W1",
+      "objective": "ENGFAL-G7-T1-02-05",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two problems that too much screen time can cause.",
+        "model": "Poor sleep and sore eyes (also headaches, and less time for sport, reading and friends).",
+        "points": [
+          "One problem (poor sleep, sore eyes, headaches)",
+          "A second, different problem (or less time for sport / reading / friends)"
+        ]
+      },
+      "passage": "t1-magazine"
+    },
+    {
+      "id": "ENGFAL-G7-T1-02-05-W2",
+      "objective": "ENGFAL-G7-T1-02-05",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "At what time does Lerato switch her phone off?",
+        "model": "nine",
+        "points": ["At nine o'clock"],
+        "accept": [
+          "nine",
+          "at nine",
+          "9",
+          "at 9",
+          "nine o'clock",
+          "at nine o'clock",
+          "9 pm",
+          "21:00",
+          "9 o'clock",
+          "at night at nine"
+        ]
+      },
+      "passage": "t1-magazine",
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G7-T1-02-04-W9",
+      "objective": "ENGFAL-G7-T1-02-04",
+      "format": "on_paper",
+      "marks": 10,
+      "en": {
+        "prompt": "On paper, write a summary of the article “Too much screen time?” in 7 points. Use full sentences and your own words, about 70 words or fewer.",
+        "model": "1. Many teenagers use their phones for more than five hours a day. 2. Doctors say this is too much. 3. It can cause poor sleep. 4. It can cause sore eyes and headaches. 5. Teens have less time for sport, reading and friends. 6. Lerato now switches her phone off at nine and sleeps better. 7. The writer thinks phones are useful but we must put them down.",
+        "points": [
+          "Many teenagers spend more than five hours a day on phones",
+          "Doctors say it is too much",
+          "It causes poor sleep",
+          "It causes sore eyes / headaches",
+          "Less time for sport, reading and friends",
+          "Lerato switches off at nine and sleeps better",
+          "Phones are useful but we must learn to put them down",
+          "Written in full sentences",
+          "In own words (not copied from the text)",
+          "Numbered points, about 70 words or fewer"
+        ]
+      },
+      "passage": "t1-magazine",
+      "summary": true
+    },
+    {
+      "id": "ENGFAL-G7-T1-04-01-W1",
+      "objective": "ENGFAL-G7-T1-04-01",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Write the plural of “child”.",
+        "model": "children",
+        "points": ["children"],
+        "accept": ["children"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G7-T1-04-01-W2",
+      "objective": "ENGFAL-G7-T1-04-01",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Rewrite in the simple past tense: “Precious dances at school.”",
+        "model": "Precious danced at school.",
+        "points": ["Precious danced at school."],
+        "accept": ["Precious danced at school."]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G7-T1-04-03-W1",
+      "objective": "ENGFAL-G7-T1-04-03",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Write the opposite (antonym) of “brave”.",
+        "model": "cowardly",
+        "points": ["cowardly / scared / afraid"],
+        "accept": ["cowardly", "scared", "afraid", "fearful", "timid", "coward"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G7-T1-04-05-W1",
+      "objective": "ENGFAL-G7-T1-04-05",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Fill in the correct form of the adjective: Ruth is ___ (tall) than Precious.",
+        "model": "taller",
+        "points": ["taller"],
+        "accept": ["taller"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G7-T2-02-01-W1",
+      "objective": "ENGFAL-G7-T2-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two things the poster says a learner should do if they are bullied.",
+        "model": "Tell a teacher or a parent, and stay with friends (and don't fight back).",
+        "points": [
+          "One action (tell a teacher or parent, stay with friends, don't fight back)",
+          "A second, different action"
+        ]
+      },
+      "passage": "t2-poster"
+    },
+    {
+      "id": "ENGFAL-G7-T2-02-01-W2",
+      "objective": "ENGFAL-G7-T2-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why does the poster give the Childline number, and why is it important that the call is free?",
+        "model": "So that children who are bullied can get help from someone. Because it is free, any child can call, even without airtime or money.",
+        "points": [
+          "To get help / someone to talk to",
+          "Free, so any child can call (no money needed)"
+        ]
+      },
+      "passage": "t2-poster"
+    },
+    {
+      "id": "ENGFAL-G7-T2-02-02-W1",
+      "objective": "ENGFAL-G7-T2-02-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why must the pap be stirred every 5 minutes, and why must the lid be on?",
+        "model": "Stirring stops the pap from burning or sticking and keeps it smooth. The lid keeps the heat and steam in so it cooks properly.",
+        "points": [
+          "Stirring stops it burning / sticking / forming lumps",
+          "The lid keeps the heat / steam in"
+        ]
+      },
+      "passage": "t2-recipe"
+    },
+    {
+      "id": "ENGFAL-G7-T2-02-02-W2",
+      "objective": "ENGFAL-G7-T2-02-02",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "How many people does the recipe serve?",
+        "model": "4",
+        "points": ["4 people"],
+        "accept": ["4", "four", "4 people", "four people"]
+      },
+      "passage": "t2-recipe",
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G7-T2-02-03-W1",
+      "objective": "ENGFAL-G7-T2-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What made Karabo decide to keep running after she fell?",
+        "model": "She saw her brother Kgosi cheering for her, and she thought of the hours they had trained together.",
+        "points": [
+          "She saw Kgosi cheering / shouting her name",
+          "She remembered their training together"
+        ]
+      },
+      "passage": "t2-novel"
+    },
+    {
+      "id": "ENGFAL-G7-T2-02-03-W2",
+      "objective": "ENGFAL-G7-T2-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Karabo came second, but she “felt like a champion”. Explain why.",
+        "model": "She did not give up even though she fell and hurt her knee, and her brother was proud of her and hugged her.",
+        "points": [
+          "She did not give up / did her best after falling",
+          "Her brother's hug / love / pride mattered more than winning"
+        ]
+      },
+      "passage": "t2-novel"
+    },
+    {
+      "id": "ENGFAL-G7-T2-02-04-W1",
+      "objective": "ENGFAL-G7-T2-02-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name two things on the sports form that must be filled in.",
+        "model": "The surname and the class (also first name, sport, parent's phone number and parent's signature).",
+        "points": [
+          "One compulsory field (surname, first name, class, sport, parent's phone number, signature)",
+          "A second, different compulsory field"
+        ]
+      },
+      "passage": "t2-form"
+    },
+    {
+      "id": "ENGFAL-G7-T2-02-04-W2",
+      "objective": "ENGFAL-G7-T2-02-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why does the form ask about medical problems such as asthma?",
+        "model": "So that the coaches know if a learner might get sick during sport and can help quickly in an emergency.",
+        "points": [
+          "The coach must know about health problems",
+          "To keep the learner safe / help in an emergency"
+        ]
+      },
+      "passage": "t2-form"
+    },
+    {
+      "id": "ENGFAL-G7-T2-02-04-W9",
+      "objective": "ENGFAL-G7-T2-02-04",
+      "format": "on_paper",
+      "marks": 10,
+      "en": {
+        "prompt": "On paper, write a summary of the recipe for pap and chakalaka in 7 points. Use full sentences and your own words, about 70 words or fewer.",
+        "model": "1. You need maize meal, water, chakalaka and salt. 2. Boil the water with salt in a big pot. 3. Add the maize meal slowly. 4. Stir it well. 5. Cook with the lid on for 20 minutes on low heat. 6. Stir every five minutes and heat the chakalaka. 7. Serve the pap with chakalaka on top.",
+        "points": [
+          "Names the ingredients (maize meal, water, chakalaka, salt)",
+          "Boil the water with salt",
+          "Add the maize meal slowly",
+          "Stir well",
+          "Cook with the lid on for 20 minutes on low heat",
+          "Stir every 5 minutes / heat the chakalaka",
+          "Serve the pap with chakalaka on top",
+          "Written in full sentences",
+          "In own words (not copied from the text)",
+          "Numbered points, about 70 words or fewer"
+        ]
+      },
+      "passage": "t2-recipe",
+      "summary": true
+    },
+    {
+      "id": "ENGFAL-G7-T2-04-01-W1",
+      "objective": "ENGFAL-G7-T2-04-01",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Change to indirect (reported) speech: Karabo said, “I am tired.”",
+        "model": "Karabo said that she was tired.",
+        "points": ["Karabo said that she was tired."],
+        "accept": ["Karabo said that she was tired.", "Karabo said she was tired."]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G7-T2-04-02-W1",
+      "objective": "ENGFAL-G7-T2-04-02",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Change to the passive voice: “Kgosi hugged Karabo.”",
+        "model": "Karabo was hugged by Kgosi.",
+        "points": ["Karabo was hugged by Kgosi."],
+        "accept": ["Karabo was hugged by Kgosi."]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G7-T2-04-02-W2",
+      "objective": "ENGFAL-G7-T2-04-02",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Write an adverb of manner from the word “slow”.",
+        "model": "slowly",
+        "points": ["slowly"],
+        "accept": ["slowly"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G7-T3-02-01-W1",
+      "objective": "ENGFAL-G7-T3-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How do the sound effects help listeners to follow a radio drama? Give one example.",
+        "model": "Listeners cannot see anything, so sounds show where the characters are and what is happening. For example, running water shows they have found the river.",
+        "points": [
+          "Listeners cannot see, so sounds set the scene / show what happens",
+          "A correct example (wind, footsteps, running water, car engine)"
+        ]
+      },
+      "passage": "t3-radio"
+    },
+    {
+      "id": "ENGFAL-G7-T3-02-01-W2",
+      "objective": "ENGFAL-G7-T3-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How did Nandi help Thabo when they were lost?",
+        "model": "She stayed calm and remembered Mr Botha's advice to follow the river downhill.",
+        "points": [
+          "She stayed calm / told him not to panic",
+          "She remembered to follow the river downhill"
+        ]
+      },
+      "passage": "t3-radio"
+    },
+    {
+      "id": "ENGFAL-G7-T3-02-02-W1",
+      "objective": "ENGFAL-G7-T3-02-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why has the number of African penguins dropped?",
+        "model": "Because of overfishing: there are fewer fish, such as sardines and anchovies, for them to eat.",
+        "points": ["Overfishing", "Fewer fish for them to eat"]
+      },
+      "passage": "t3-research"
+    },
+    {
+      "id": "ENGFAL-G7-T3-02-02-W2",
+      "objective": "ENGFAL-G7-T3-02-02",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "About how many penguins live at Boulders Beach?",
+        "model": "about 3 000",
+        "points": ["about 3 000"],
+        "accept": [
+          "about 3 000",
+          "3 000",
+          "3000",
+          "about 3000",
+          "three thousand",
+          "about three thousand"
+        ]
+      },
+      "passage": "t3-research",
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G7-T3-02-03-W1",
+      "objective": "ENGFAL-G7-T3-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why was the Rain Spirit angry with Hyena?",
+        "model": "Hyena became proud and said nobody else should sing, so the birds stopped singing and the forest became quiet.",
+        "points": [
+          "Hyena was proud / boastful",
+          "He wanted to be the only one to sing (the forest became quiet)"
+        ]
+      },
+      "passage": "t3-folk"
+    },
+    {
+      "id": "ENGFAL-G7-T3-02-03-W2",
+      "objective": "ENGFAL-G7-T3-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What does this folktale explain, and what lesson does it teach?",
+        "model": "It explains why the hyena laughs (giggles) at night. It teaches that pride and selfishness are punished.",
+        "points": ["Why the hyena laughs at night", "Do not be proud / selfish (pride is punished)"]
+      },
+      "passage": "t3-folk"
+    },
+    {
+      "id": "ENGFAL-G7-T3-02-04-W1",
+      "objective": "ENGFAL-G7-T3-02-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How did Musa feel about the old bicycle at first, and at the end?",
+        "model": "At first he was disappointed and did not want to ride it. At the end he was proud because he and his father built it together.",
+        "points": ["At first: disappointed / ashamed", "At the end: proud"]
+      },
+      "passage": "t3-story"
+    },
+    {
+      "id": "ENGFAL-G7-T3-02-05-W1",
+      "objective": "ENGFAL-G7-T3-02-05",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two tips from the infographic for saving electricity.",
+        "model": "Switch off lights when leaving a room, and unplug chargers that are not in use (also boil only the water needed, dry clothes in the sun).",
+        "points": ["One tip from the infographic", "A second, different tip"]
+      },
+      "passage": "t3-infographic"
+    },
+    {
+      "id": "ENGFAL-G7-T3-04-01-W1",
+      "objective": "ENGFAL-G7-T3-04-01",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Punctuate correctly: thabo said my phone has no signal",
+        "model": "Thabo said, \"My phone has no signal.\"",
+        "points": ["Thabo said, \"My phone has no signal.\""],
+        "accept": [
+          "Thabo said, \"My phone has no signal.\"",
+          "Thabo said: \"My phone has no signal.\"",
+          "Thabo said, 'My phone has no signal.'",
+          "Thabo said: 'My phone has no signal.'"
+        ]
+      },
+      "punctuationMatters": true,
+      "caseMatters": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G7-T3-04-04-W1",
+      "objective": "ENGFAL-G7-T3-04-04",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Write one word for: a place where old cars and metal are thrown away or sold.",
+        "model": "scrapyard",
+        "points": ["scrapyard"],
+        "accept": ["scrapyard", "scrap-yard", "junkyard", "dump", "scrapheap"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G7-T4-02-01-W1",
+      "objective": "ENGFAL-G7-T4-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Which buildings are east of the roundabout, and what is north of the roundabout?",
+        "model": "The bank and the bus station are east of the roundabout. The police station and the park are north of it.",
+        "points": ["East: the bank and the bus station", "North: the police station and the park"]
+      },
+      "passage": "t4-map"
+    },
+    {
+      "id": "ENGFAL-G7-T4-02-02-W1",
+      "objective": "ENGFAL-G7-T4-02-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "When and where will the Learner Council meet, and who is the secretary?",
+        "model": "On Thursday 5 November at 13:30 in the library. The secretary is R. Adams.",
+        "points": ["Thursday 5 November, 13:30, in the library", "R. Adams"]
+      },
+      "passage": "t4-agenda"
+    },
+    {
+      "id": "ENGFAL-G7-T4-02-03-W1",
+      "objective": "ENGFAL-G7-T4-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why does Ayesha say “We never get snow in Durban”? What is the weather like there now?",
+        "model": "She is comparing Durban with Germany, where Anna has snow. In Durban it is summer and 32 °C.",
+        "points": ["She is comparing with the snow in Germany", "It is summer / hot (32 °C)"]
+      },
+      "passage": "t4-email"
+    },
+    {
+      "id": "ENGFAL-G7-T4-02-04-W9",
+      "objective": "ENGFAL-G7-T4-02-04",
+      "format": "on_paper",
+      "marks": 10,
+      "en": {
+        "prompt": "On paper, write a summary of Ayesha's email to Anna in 7 points. Use full sentences and your own words, about 70 words or fewer.",
+        "model": "1. Ayesha thanks Anna for her email. 2. She enjoyed reading about the snow in Germany. 3. It never snows in Durban. 4. It is summer and 32 °C there. 5. Next week she goes on a school trip to the Drakensberg. 6. She will send Anna photos. 7. She asks Anna to write about her Christmas holidays.",
+        "points": [
+          "Ayesha thanks Anna for her email",
+          "The snow in Germany was interesting",
+          "There is never snow in Durban",
+          "It is summer and 32 °C",
+          "School trip to the Drakensberg next week",
+          "She will send photos",
+          "She asks Anna to write about her Christmas holidays",
+          "Written in full sentences",
+          "In own words (not copied from the text)",
+          "Numbered points, about 70 words or fewer"
+        ]
+      },
+      "passage": "t4-email",
+      "summary": true
+    },
+    {
+      "id": "ENGFAL-G7-T4-02-04-W1",
+      "objective": "ENGFAL-G7-T4-02-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Explain the message of the cartoon. What does the caption mean?",
+        "model": "The man has a “Save water” sign but wastes water washing his car, while the girl uses a bucket. He tells others what to do but does not do it himself.",
+        "points": [
+          "The man wastes water although he tells others to save it",
+          "He does not practise what he preaches (the girl does the right thing)"
+        ]
+      },
+      "passage": "t4-cartoon"
+    },
+    {
+      "id": "ENGFAL-G7-T4-02-04-W2",
+      "objective": "ENGFAL-G7-T4-02-04",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Which month had the least rain?",
+        "model": "July",
+        "points": ["July"],
+        "accept": ["July"]
+      },
+      "closed": true,
+      "passage": "t4-graph",
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G7-T4-04-02-W1",
+      "objective": "ENGFAL-G7-T4-04-02",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Change to the active voice: “The letter was written by Ayesha.”",
+        "model": "Ayesha wrote the letter.",
+        "points": ["Ayesha wrote the letter."],
+        "accept": ["Ayesha wrote the letter."]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "ENGFAL-G7-T4-04-04-W1",
+      "objective": "ENGFAL-G7-T4-04-04",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Change into a question: “Anna lives in Germany.”",
+        "model": "Does Anna live in Germany?",
+        "points": ["Does Anna live in Germany?"],
+        "accept": ["Does Anna live in Germany?", "Where does Anna live?"]
+      },
+      "spellingCounts": false
+    }
+  ]
+}
