@@ -762,8 +762,10 @@ that is already in the database.
     answer in every subject; one evidence record per child and skill with four levels (getting
     it, can do it alone, remembers it, can use it); hands-on fraction pieces and other ways of
     teaching; transfer questions; a weekly rhythm and a weekly parent report; a pilot plan. No
-    AI marking (founder decision) - plan approved 8 December 2026. **49a built** (help, then
-    try again, in all everyday practice and Grade 6 fractions practice; only the first try
-    counts; screenshots `docs/screenshots/stage49-*.png`), waiting for approval; 49b-49g next.
+    AI marking (founder decision). **49a built** (help, then try again, in all everyday
+    practice and Grade 6 fractions practice), waiting for review. **Plan revised after the
+    founder's second review** (skills, a learning history, independent vs supported evidence,
+    four defined levels, "not enough evidence", looking underneath at earlier skills, the
+    report on the dashboard) - **waiting for approval**; nothing more built until then.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

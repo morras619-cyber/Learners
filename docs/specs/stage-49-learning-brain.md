@@ -1,6 +1,8 @@
 # Stage 49: The Learning Brain, proven on Grade 6 fractions
 
-Status: **plan, waiting for the founder's approval.** Nothing is built yet.
+Status: **revised plan (version 2, 8 December 2026), waiting for the founder's approval.**
+Part 49a (help, then try again) was built under the first approval and is waiting for review;
+section 17 lists what it still needs to meet the decisions below. Nothing else is built.
 
 ## 0. The founder's direction (8 December 2026)
 
@@ -16,8 +18,13 @@ Status: **plan, waiting for the founder's approval.** Nothing is built yet.
   answer, we should help them and let them try again. They need to understand."
 - **Approved the same day:** Stage 48a (Grade 7 written answers) as built; substance abuse stays
   out of Life Orientation written questions; the 1836 / 1834 slavery date goes to the teacher.
-- **48b and 48c (written answers for Grades 4 and 5) are paused** while we go deep (my reading of
-  "most of what I suggested should be implemented"; please correct me if you want them first).
+- **48b and 48c (written answers for Grades 4 and 5) are paused** until the Grade 6 fractions
+  Learning Brain has been properly developed **and evaluated** (founder decision 4, section 15).
+- **The aim of Stage 49 (founder, second review):** lay the foundations of the complete
+  Learners Learning Brain: a system that progressively understands each child's abilities,
+  finds the underlying weaknesses, teaches effectively and **verifies that knowledge improves**.
+  Grade 6 fractions is the proof; the design must serve every subject, grade and kind of
+  assessment.
 
 ## 1. The promise, in one sentence
 
@@ -45,7 +52,7 @@ All of it with "how sure we are" and "after practice", never "because of Learner
 | Find the real reason            | 18 named fraction mix-ups; "go back a step" to an earlier skill                              | Mix-ups used **while the child is answering**, not only in the report                    |
 | Explain it                      | Fraction lessons; the step-by-step tutor for maths; a hint and a "why" on every tap question | **Help, then try again** after every wrong answer, in every subject (section 3)          |
 | Change the approach             | "Learn it another way" (a second lesson)                                                     | Hands-on fraction pieces and "show me" activities; choosing the approach that worked (5) |
-| Check they can do it alone      | "Practise on my own"; help is never counted as evidence                                      | Kept                                                                                     |
+| Check they can do it alone      | "Practise on my own"; in fractions, help is never counted as evidence                        | The same rule everywhere, plus "unfamiliar questions only" (section 4.5)                 |
 | Check they remember             | Re-check the next day and about a week later; memory challenges                              | Kept, and made one of the four levels (section 4)                                        |
 | Check they can use it elsewhere | Not yet                                                                                      | **Transfer** questions for fractions (section 6)                                         |
 | Plan the learning               | Study plans, daily missions, the calendar, "Ready for the test?"                             | A weekly rhythm in the missions: learn, practise, strengthen, remember, show (section 7) |
@@ -53,64 +60,186 @@ All of it with "how sure we are" and "after practice", never "because of Learner
 
 ## 3. Help, then try again (every subject, every practice)
 
-**Today:** after a wrong answer in practice the child sees the right answer, the "why", and for
-maths a "Show me how" button. Then the next question. The child never gets to try again.
+**Before Stage 49:** after a wrong answer in practice the child saw the right answer, the "why",
+and for maths a "Show me how" button. Then the next question. The child never got to try again.
 
-**New:** a wrong answer starts a short help ladder. The child always gets to finish with a
-right answer they worked out themselves.
+**Now (49a):** a wrong answer starts a short help ladder. The child can finish with a right
+answer they worked out themselves.
 
-| Step                   | Maths (questions made by code)                                                                                                                                                                                 | Other subjects (tap questions)                                                                                                                                     |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **1st wrong answer**   | "Not quite. Let's look again." A hint aimed at **the mistake made**: if the answer points to a named mix-up, its kind explanation and picture; otherwise the question's hint. **Try the same question again.** | The same: if the wrong choice is linked to a mix-up, its explanation; otherwise the question's hint. The wrong choice is greyed out. **Try again.**                |
-| **2nd wrong answer**   | The step-by-step tutor shows how to work it out, then a **twin question** (same kind, new numbers made by code) to try on their own.                                                                           | The "why" explanation (and for reading questions, the line of the passage that holds the answer), then a **twin question** on the same objective, if there is one. |
-| **Twin wrong as well** | The worked answer, kindly. "This one is tricky. We'll come back to it." The skill is put first for next time.                                                                                                  | The same.                                                                                                                                                          |
+| Step                   | What happens                                                                                                                                                                                  |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1st wrong answer**   | "Not quite. Have another look." A hint (see the rule below), the wrong choice greyed out, and **the same question again**. Maths made by code also offers "Show me how" on a similar example. |
+| **2nd wrong answer**   | "Here's how it works": the right answer and the worked step for that question. Then a **twin question** (a different question of the same kind) to try on their own.                          |
+| **Twin wrong as well** | The answer and its explanation, kindly: "This one is tricky. Let's keep practising it." The Learning Brain takes it from there (section 4).                                                   |
+
+**The hint rule (founder decision 1): mistake-specific only when we are confident.** A hint
+may speak to a particular mix-up only when **all** of these are true:
+
+1. the question was written (or made by code) so that this exact wrong answer is the known
+   result of that mix-up;
+2. **no other** named mix-up, and no simple slip we know of, gives the same answer for this
+   question;
+3. the mix-up and its child-facing words are in the content files, with a source, for a
+   teacher to review (as draft until approved).
+
+Otherwise the child gets the question's **general hint**. A hint explains the idea ("Change the
+top AND the bottom by the same number"); it never tells the child "you think X". One answer is
+never stored or reported as a diagnosis: a mix-up is only "likely" under the existing evidence
+rule (seen 2+ times, in 2+ kinds of question, on 2+ days).
 
 Rules:
 
-- **Only the first try counts as evidence** of what the child can do alone. Tries after help are
-  recorded as "got it with help", which tells the Learning Brain something different and useful:
-  the child is learning, but not independent yet.
+- **Only the first independent try counts** (decision 2). Tries after help, and first tries
+  made after opening a hint or "Show me how", are recorded as **supported** and never count
+  towards "Can do it alone", "Remembers it" or "Can use it" (section 4).
+- **A retry is never proof** (decision 9): the same question after its answer or explanation was
+  shown, and the twin straight after an explanation, are supported tries by definition.
 - **At most two extra tries per question**, so a child is never stuck in a loop. "Show me the
   answer" is always there for a child who has had enough.
-- **No help during "show what you know" moments:** practice tests, mastery challenges and
-  re-checks stay without help (that is what makes them honest). Instead, they end with
-  **"Let's look at the tricky ones"**: each wrong answer gets the help ladder afterwards.
-- **XP:** a right answer after help still earns the usual session XP (effort counts), within the
-  daily cap. No extra XP for retries, so there is no reason to guess on purpose.
-- **Grades 1-3:** the same ladder with fewer words: the picture and "Try again", read-aloud
-  later.
+- **When a retry would only be a guess** (true or false, one choice left), step 1 is skipped.
+- **No help during "show what you know" moments:** practice tests, mastery and memory
+  challenges, check-ups and re-checks stay without help (that is what makes them honest). They
+  end with **"Let's look at the tricky ones"** (part 49d).
+- **XP:** the usual session XP (effort counts), within the daily cap. No extra XP for retries.
+- **Grades 1-3:** the same ladder with the same short words; read-aloud later.
 - **Written answers** (typed, marked by the parent) are not part of the ladder: the app cannot
-  tell they are wrong. The parent's marking guide already shows the right points.
+  tell they are wrong. The parent's marking guide shows the right points.
 
-## 4. The Learning Brain: what the app knows about each child
+## 4. The Learning Brain: the foundations
 
-One record of **evidence** per child and skill, used by every part of the app (practice,
-missions, study plans, tests, reports). For fractions a "skill" is one of the 10 fraction
-skills; for every other topic it is the ATP objective (until a teacher-reviewed skill map exists
-for it).
+The Learning Brain is **one way of keeping and reading the evidence about each child**, the
+same for every subject, grade and kind of question. Fractions is the first subject that uses
+all of it; others plug in without changing the Brain itself.
 
-**What it stores (all facts, no labels):** each answer with the date, the kind of question,
-first try or after help, the help shown, the mix-up it points to, the explanation or teaching
-approach seen just before, and which step it came from (practice, re-check, test). Almost all of
-this is stored already; the new parts are the try number, the help shown and the approach.
+### 4.1 Skills, not subjects (decision 7)
 
-**The four levels, worked out from the evidence (words the parent sees):**
+- The Brain tracks **skills**: the smallest thing we teach and check (for example "find an
+  equivalent fraction"). Every skill belongs to an ATP objective, carries its source reference
+  and goes through draft -> in review -> approved -> retired like all curriculum content.
+- **Fractions:** the 10 existing Grade 6 skills and their earlier-grade skills.
+- **Every other topic, until it has a skill map:** each ATP objective counts as one skill. This
+  is honest (we only claim what the questions check) and invents nothing.
+- **Skill maps for other subjects** are written later, one subject at a time, with a teacher
+  (never invented by code or by me).
+- Each question, question template or fraction question form says **which skill it checks**.
+  The subject and topic views are worked out from the skills, never the other way round.
 
-| Level                  | Means                                                                      | Evidence needed (first guesses, in one rules file)                                    |
-| ---------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| 1. **Getting it**      | Understands the explanation; right with help                               | Right after help on at least 3 questions                                              |
-| 2. **Can do it alone** | Right on the first try, no hints, on kinds of questions not just practised | The existing "Strong" rule: 5+ first-try answers on 2+ days of 2+ kinds, 80% right    |
-| 3. **Remembers it**    | Still right about a week later without being retaught                      | The existing later re-check: 2 of 3 right, at least 6 days after level 2              |
-| 4. **Can use it**      | Uses the skill in a different kind of problem                              | 2 of 3 transfer questions right on the first try (fractions only at first, section 6) |
+### 4.2 "Needs first" links (prerequisites)
 
-- **Never from one session**, and "Not enough evidence yet" whenever the rules are not met (as
-  today).
-- **A level can go down** (a forgotten skill goes back to "Can do it alone" and gets a short
-  round). The child never sees it go down; they see "Let's keep this one strong".
-- **No "learning style" labels.** The app never calls a child "a visual learner". It only notes,
-  per skill, which explanation was followed by better first-try answers (section 5).
-- **Other subjects:** the same levels, with the questions they have (no mix-up detection where
-  the questions have no named mix-ups, and no level 4 until transfer questions exist).
+A skill can list the skills it **needs first** (often from an earlier grade): for example
+"compare fractions" needs "equivalent fractions". Fractions already has these links (draft,
+waiting for the teacher review). For other subjects there are **no links until a teacher has
+written them**: the CAPS order of topics can suggest candidates, but a person confirms each one,
+because a wrong link would send a child back for the wrong reason.
+
+### 4.3 The learning history (decision 10)
+
+Everything that happens in a child's learning is kept as an **event** on that child's history,
+linked to the skill:
+
+| Event                                                      | Already stored?                                            |
+| ---------------------------------------------------------- | ---------------------------------------------------------- |
+| A first try (answer, right or not, mix-up shown, how long) | Yes (`attempts`)                                           |
+| A try after help, "Show me the answer"                     | Yes (`help_tries`, 49a)                                    |
+| A hint opened before answering                             | Fractions only; **new** for everyday practice              |
+| "Show me how" (worked example) opened                      | Only when followed by a retry; **new** for the other cases |
+| A lesson read, and which explanation or approach           | Yes for fractions (lessons); approaches B-D new in 49e     |
+| A check-up, re-check, practice test, challenge             | Yes (sessions and attempts)                                |
+| A written answer marked by the parent                      | Yes (Stage 46)                                             |
+| A prerequisite check and what it found                     | **New** (section 4.6)                                      |
+| A level reached or lost, with the evidence behind it       | **New** (worked out, kept so a parent can see the history) |
+
+Every event says **how independent** it was (alone, after a hint, after an example, after an
+explanation, after the answer was shown) and **how familiar** the question was (section 4.5).
+The history is built from the existing tables where they already hold the facts; new tables
+only for what is not stored anywhere yet. Nothing in it is free text.
+
+### 4.4 Kinds of assessment plug in
+
+Each kind of question (code templates, written tap questions, fraction question forms, practice
+tests, written answers marked by a parent, and later new kinds) declares four things:
+
+1. **which skill** each question checks;
+2. **who marks it** (code, or the parent with a marking guide);
+3. **its form** (the "kind of question", so the Brain can tell a new form from a practised one);
+4. **whether a first try can be independent** (for example a parent-marked answer can be, a
+   question shown with its answer cannot).
+
+The Brain reads only these, so a new subject or a new kind of assessment needs content and this
+declaration, not changes to the Brain.
+
+### 4.5 What counts as independent evidence (decisions 2 and 9)
+
+An answer counts towards levels 2-4 **only if all** of these hold:
+
+- it is the **first try** at that question;
+- **no help before it**: no hint, no worked example, no explanation of that question;
+- the question is **unfamiliar**: the child has never been shown this exact question (same
+  words and numbers) or its answer before; and for "show what you learnt", the later re-check
+  and transfer questions, the **form** was not practised in the last 3 days (the existing
+  "fresh" rule);
+- it is not a twin or a retry.
+
+Everything else is **supported** evidence: kept in the history, used for level 1 and to choose
+what to teach, never to claim independence. With few written questions on an objective, a child
+can run out of unfamiliar questions; the honest result is then "not enough evidence yet".
+
+### 4.6 The four levels, with defined rules (decisions 6 and 11)
+
+Each level is worked out from the history by rules kept in **one rules file** (first guesses
+until real children and a teacher have looked, like every number here). Levels build on each
+other: a child is only at "Remembers it" if they are also at "Can do it alone".
+
+| Level                  | Means                                            | Evidence needed (first guesses)                                                                                                                                                                                       |
+| ---------------------- | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| (none)                 | **Not enough evidence yet**                      | Shown whenever no rule below is met. Always says what is missing ("needs answers on one more day").                                                                                                                   |
+| 1. **Getting it**      | Understands with support                         | Right on 3+ different questions, with or without help, on 2+ days, after the skill was taught.                                                                                                                        |
+| 2. **Can do it alone** | Right with no help, on questions not seen before | **Independent evidence only** (4.5): 10+ answers, on 3+ days, from 3+ kinds of question, and 80%+ of the last 12 right (the existing "Strong" rule, now with the stricter "independent" test). No likely mix-up left. |
+| 3. **Remembers it**    | Still right later, without being taught it again | At level 2, then a check 6+ days later (aim 7) with no teaching of the skill in between: 3 unfamiliar questions, 2+ right on the first try (the existing later re-check).                                             |
+| 4. **Can use it**      | Uses the skill in a different kind of problem    | At level 2, then 4+ independent transfer answers, from 2+ transfer kinds, on 2+ days, 75%+ right.                                                                                                                     |
+
+- **Never from one session, never from supported tries** (decision 11). A rule that is not met
+  gives "Not enough evidence yet", never a guess.
+- **How sure we are** stays on every word a parent sees (the existing "how sure" rule).
+- **A level can go down**: a failed later check takes "Remembers it" back to "Can do it alone"
+  and plans a short round. The child never sees a level drop; they see "Let's keep this one
+  strong".
+- **No "learning style" labels** and no comparison with other children. The Brain only notes,
+  per skill, which explanation came before better independent answers (section 5).
+- **Other subjects:** the same levels with the questions they have. No mix-up hints where no
+  mix-ups are written, no level 4 until transfer questions exist, and with few authored
+  questions "not enough evidence yet" will be common at first (honest, and a signal of where
+  more questions are needed).
+
+### 4.7 When a child keeps struggling: look underneath (decision 8)
+
+"Keeps struggling" (any one, never from one session):
+
+- under 50% of 6+ independent answers on the skill, over 2+ days; or
+- two rounds of practice without reaching "Can do it alone"; or
+- the twin wrong on 2+ days.
+
+Then the Brain **checks the "needs first" skills** instead of giving more of the same: a short
+check (3-4 unfamiliar questions per earlier skill, no help, no right/wrong shown, like a
+check-up). What it concludes:
+
+| Finding                                        | Next step                                                                   |
+| ---------------------------------------------- | --------------------------------------------------------------------------- |
+| An earlier skill under 50% (3+ answers)        | "The gap seems to be in [earlier skill]": teach that first, then come back  |
+| Every earlier skill 80%+ right                 | The gap is in this skill: teach it **another way** (section 5)              |
+| In between, or too few answers                 | "Not sure yet": one more short check on another day before deciding         |
+| No "needs first" links (most subjects for now) | Another approach where there is one; after 3 rounds, "a teacher could help" |
+
+Each check and finding goes on the history (4.3). Fractions already does part of this inside
+check-ups ("go back a step"); 49c makes it a general part of the Brain, run when a child keeps
+struggling, not only in check-ups.
+
+### 4.8 Verifying that knowledge improves
+
+The Brain only says a child improved when the evidence shows it: the existing "before and
+after" rule (6+ answers on each side, the "after" ones on 2+ days, and 20 points better),
+counted on **independent** answers only, and always "after practice", never "because of
+Learners".
 
 ## 5. Teaching in a different way (fractions first)
 
@@ -156,12 +285,16 @@ are never punished, and the parent's study days and minutes still decide how muc
 
 ## 8. Telling the parent what matters
 
-- **A weekly report** (a page, plus one free phone notification if the parent wants it):
-  "This week: what Lerato learnt, what she can now do alone, what she still remembers, one thing
-  to try together." Words first, numbers only with enough evidence, "how sure we are".
+- **A weekly report** (decision 5), **always on the parent's dashboard**: "This week: what Lerato
+  learnt, what she can now do alone, what she still remembers, one thing to try together."
+  Words first, numbers only with enough evidence, "how sure we are", "not enough evidence yet"
+  where that is the truth. Past weeks stay available.
+- **A Sunday-evening phone notification is optional:** the parent chooses it in the settings
+  (suggested: off until they switch it on; decision 2 in section 14). It only says the report is
+  ready; no child data in the notification text.
 - **"This needs you" notes**, only on clear evidence over time:
   - stuck on a skill after three rounds (exists: "a teacher could help find out why");
-  - a skill from an earlier grade seems to be the real gap;
+  - an earlier skill seems to be the real gap (section 4.7);
   - many "I'm not sure yet" answers or sessions stopped early, **over at least two weeks**, as a
     gentle "you might want to check in", never a label such as "struggling" or "losing
     confidence".
@@ -183,24 +316,32 @@ few weeks later, a comparison group, and a record of how much parents had to do.
 
 ## 10. Built in parts, with a report and a stop after each
 
-| Part    | What                                                                                                                      |
-| ------- | ------------------------------------------------------------------------------------------------------------------------- |
-| **49a** | Help, then try again: the ladder in all practice, every subject, English and Afrikaans; records try number and help shown |
-| **49b** | "Let's look at the tricky ones" after practice tests, mastery challenges and re-checks                                    |
-| **49c** | The Learning Brain: the four levels from the evidence, for every subject; data inventory, download, delete, family tests  |
-| **49d** | Fractions: hands-on pieces (B), interactive small steps (C) and "show me" (D); choosing the approach                      |
-| **49e** | Fractions: transfer questions and the "Can use it" level                                                                  |
-| **49f** | The weekly rhythm in the missions; the weekly parent report and "this needs you" notes                                    |
-| **49g** | Acceptance tests with made-up children (each tutor job above proven by a test), browser tests, the written pilot plan     |
+| Part    | What                                                                                                                                                                                                                                                                       |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **49a** | Help, then try again (built, waiting for review), plus the fixes in section 17 so it meets decisions 1, 2 and 9                                                                                                                                                            |
+| **49b** | **The Learning Brain foundations, every subject:** skills (4.1), the learning history (4.3), the assessment declaration (4.4), independent vs supported (4.5), the four levels and "not enough evidence" (4.6), "how sure"; data inventory, download, delete, family tests |
+| **49c** | Looking underneath: the prerequisite check when a child keeps struggling (4.7), fractions first, general for any skill with "needs first" links                                                                                                                            |
+| **49d** | "Let's look at the tricky ones" after practice tests, mastery and memory challenges, check-ups and re-checks                                                                                                                                                               |
+| **49e** | Fractions: hands-on pieces (B), interactive small steps (C) and "show me" (D); choosing the approach                                                                                                                                                                       |
+| **49f** | Fractions: transfer questions and the "Can use it" level                                                                                                                                                                                                                   |
+| **49g** | The weekly rhythm in the missions; the weekly report on the dashboard; the optional Sunday notification; "this needs you" notes                                                                                                                                            |
+| **49h** | **Evaluation:** acceptance tests with made-up children for every rule (each level, "not enough evidence", supported tries never inflating levels, prerequisite findings), browser tests, the written pilot plan                                                            |
 
 Each part: build, all checks (`npm run ci`), report, **stop for approval**.
+
+**What "evaluated" means (decision 4), so 48b and 48c can restart:** the 49h acceptance tests
+pass; a teacher has reviewed the fractions skills, mix-ups, hints and "needs first" links; and
+you have looked at the evidence and decided. A real-children pilot is the true evaluation, but
+it needs South African hosting, the lawyer and a teacher first (section 9), so it is your call
+whether 48b/48c wait for it.
 
 ## 11. Privacy (POPIA)
 
 - The Learning Brain is a profile of a child's learning. It holds **evidence**, not judgements
   about the child. Parents can see it (the report), download it and delete it, as with all
   child data today.
-- New stored fields (try number, help shown, approach seen) go in `docs/data-inventory.md`.
+- New stored fields (help tries, hints opened, approaches seen, prerequisite checks, levels
+  reached) go in `docs/data-inventory.md`.
 - No free text, no new personal details, nothing sent outside our server, no AI service.
 - **For the lawyer (new open question 84):** is a per-child learning profile "profiling" of a
   child under POPIA, and what must the privacy notice say? What consent does a pilot study need?
@@ -208,40 +349,79 @@ Each part: build, all checks (`npm run ci`), report, **stop for approval**.
 ## 12. Not in this stage
 
 AI marking or AI explanations; handwriting or drawing recognition; learning-style labels; any
-comparison with other children; other subjects' skill maps and mix-ups (they come after the
-fractions example is proven, one subject at a time, with a teacher); subscription and payments.
+comparison with other children; skill maps, mix-ups and "needs first" links for other subjects
+(they come after the fractions example is proven, one subject at a time, with a teacher; the
+foundations in 49b are built so they can be added as content); subscription and payments.
 
 ## 13. What is uncertain
 
 - **All rule numbers are first guesses** until real children use it (and a teacher looks).
-- **The twin question** in non-maths subjects depends on there being another question on the
-  same objective; some objectives have only two or three. Where there is none, the ladder ends
-  with the explanation.
-- **Retrying a tap question** can turn into guessing (with 4 choices, the third try is easy).
-  That is why the second try is a different (twin) question, and why only the first try counts.
+- **"Not enough evidence yet" will be common at first**, especially outside maths: written
+  questions run out, and only unfamiliar questions count. That is honest; it also shows where
+  more questions are needed.
+- **The twin question** outside maths depends on there being another question on the same
+  objective. Where there is none, the ladder ends with the explanation.
+- **The prerequisite check** is only as good as the "needs first" links; for fractions these
+  are drafts waiting for the teacher review.
 - **Whether it works** can only be shown by the pilot.
 
-## 14. Decisions for you
+## 14. Decisions for you (second review)
 
-1. **The help ladder** (section 3): hint and the same question again, then the explanation and a
-   twin question, then the answer and "we'll come back to it" (suggested)?
-2. **Only the first try counts** as "can do it alone"; tries after help count as "getting it"
+1. **Approve this revised plan** (sections 3, 4, 8, 10 and 17), including the new order of parts:
+   the Learning Brain foundations (49b) straight after the 49a fixes?
+2. **The Sunday notification:** off until the parent switches it on (suggested), or on by
+   default with an easy switch-off?
+3. **Retrying hints opened before the first answer:** in everyday practice the hint button
+   stays (it helps), but an answer after opening it becomes "supported" and no longer counts
+   towards stars and levels. A child may notice fewer stars when they use hints. Agree
    (suggested)?
-3. **The order of parts** (49a first, so every child in every subject gets help straight away)
-   (suggested)?
-4. **48b and 48c stay paused** until Stage 49 is done (suggested)?
-5. **The weekly report:** Sunday evening, as a phone notification the parent can switch off
-   (suggested)?
-6. **Cost:** none for building. The pilot will need hosting, the lawyer and a teacher (all
-   already on your list); I will cost them in the pilot plan.
+4. **The level rules in 4.6** as first guesses, to be tuned after the pilot and the teacher
+   review?
+5. **Cost:** none for building. The pilot needs hosting, the lawyer and a teacher (already on
+   your list); I will cost them in the pilot plan.
 
-## 15. Founder's answers (8 December 2026)
+**Flagged for the lawyer (open question 84, unchanged):** the Learning Brain is a profile of a
+child's learning. Is that "profiling" under POPIA, what must the notice say, and what consent
+does a pilot need?
 
-"Yes on all. Remember we need insane accuracy. This app should really help kids develop." So:
-the help ladder as in section 3, only the first try counts, 49a first, 48b and 48c paused, the
-weekly report on Sunday evening.
+## 15. Founder's answers
 
-## 16. As built: 49a, help then try again
+**First review (8 December 2026):** "Yes on all. Remember we need insane accuracy. This app
+should really help kids develop." Part 49a was built on this.
+
+**Second review (8 December 2026), decisions:**
+
+1. Approve "help, then retry". Hints must speak to the actual mistake only where the question
+   data supports it; when the misconception cannot be identified with confidence, a general
+   hint, never an unsupported diagnosis.
+2. Only the first independent attempt counts towards "Can do it alone". Supported attempts are
+   recorded separately and never inflate independent mastery.
+3. Build "help, then retry" first.
+4. Grades 4 and 5 written answers stay paused until the Grade 6 fractions Learning Brain has
+   been properly developed and evaluated.
+5. Approve the weekly parent report; the Sunday notification is optional and the report is
+   also on the parent dashboard.
+
+**Additional requirements:**
+
+6. Four distinct levels (Getting it, Can do it alone, Remembers it, Can use it), each with
+   clearly defined evidence and assessment rules.
+7. Track individual skills, not only subjects or topics.
+8. When a child repeatedly struggles, investigate prerequisite knowledge to find whether an
+   underlying skill is the cause, rather than only giving more questions.
+9. Independent assessments use unfamiliar questions; repeating a question after its answer was
+   shown never counts as proof.
+10. Every intervention, hint, explanation, attempt and later assessment is part of the child's
+    learning history.
+11. Acknowledge insufficient evidence; never claim mastery from too few questions or from
+    repeated assisted attempts.
+
+Most important: Stage 49 lays the foundations of the complete Learning Brain, proven on Grade 6
+fractions, designed for every subject, grade and kind of assessment. Where each decision lives
+in this plan: 1 -> section 3 (hint rule) and 17; 2, 9, 11 -> 3 and 4.5-4.6; 3 -> 10; 4 -> 0 and
+10; 5 -> 8; 6 -> 4.6; 7 -> 4.1; 8 -> 4.2 and 4.7; 10 -> 4.3.
+
+## 16. As built: 49a, help then try again (waiting for review)
 
 **Where it works:** everyday practice in every subject (maths made by code, and tap questions
 in every subject, English and Afrikaans), quick practice, puzzles, today's mission, and the
@@ -290,3 +470,24 @@ twins, "Show me the answer", the last question, another child, a second tap, a g
 choice, check-ups without help); the family security suite (another child can neither see nor
 try); the data download; browser tests for maths, tap questions and fractions practice, with
 screenshots `docs/screenshots/stage49-*.png`.
+
+## 17. What 49a still needs, checked against the second review
+
+Checked against the code, not from memory:
+
+1. **Clashing mix-ups (decision 1).** When two fraction mix-ups give the same wrong answer, the
+   question keeps only the first one listed, so the hint could name a mix-up the answer does
+   not prove. Fix: such an answer gets the general hint and is stored with no mix-up; a test for
+   it.
+2. **Hints opened before the first answer (decision 2).** Everyday practice does not record
+   that the child opened the hint or "Show me how" before answering, so that answer still counts
+   towards stars and levels as if it were independent (fractions practice already records it
+   and does not count "practise with hints" at all). Fix: record it, and treat the answer as
+   supported.
+3. **Tap questions:** today they always get the general hint after a wrong answer. That already
+   meets decision 1; mistake-specific hints for tap questions wait until their wrong options are
+   linked to written, reviewed mix-ups.
+4. **Retries and twins (decision 9):** never counted as evidence. Already true; kept.
+5. **The browser tests and full checks** for 49a were running when work paused (the first run
+   failed only because the test mail server had stopped; all 2,801 unit and database tests
+   passed). They will be re-run with the fixes.
