@@ -576,31 +576,30 @@ choice, check-ups without help); the family security suite (another child can ne
 try); the data download; browser tests for maths, tap questions and fractions practice, with
 screenshots `docs/screenshots/stage49-*.png`.
 
-## 17. What 49a still needs, checked against the second review
+## 17. The 49a fixes after the second and third reviews (built)
 
-Checked against the code, not from memory:
-
-1. **Clashing mix-ups (decision 1).** When two fraction mix-ups give the same wrong answer, the
-   question keeps only the first one listed, so the hint could name a mix-up the answer does
-   not prove. Fix: such an answer gets the general hint and is stored with no mix-up; a test for
-   it.
-2. **Hints opened before the first answer (decisions 2 and 6).** Everyday practice does not
-   record that the child opened the hint or "Show me how" before answering, so that answer is
-   treated as independent and can move the difficulty marker (fractions practice already
-   records it and does not count "practise with hints" at all). Fix: record it; the answer is
-   supported in the academic record and leaves the difficulty marker as it is; **rewards are
-   unchanged** (section 4.10). No child loses a star: the only star comes from mastery
-   challenges, which have no hints.
-3. **One place decides "independent or supported"** (section 4.10), used by everyday and
-   fractions practice, with the test that walks every path. 49b then moves the rest of the app
-   onto it.
-4. **Tap questions:** today they always get the general hint after a wrong answer. That already
-   meets decision 1; mistake-specific hints for tap questions wait until their wrong options are
-   linked to written, reviewed mix-ups.
-5. **Retries and twins (decision 9):** never counted as evidence. Already true; kept.
-6. **Checks (full run, 8 December 2026):** all 2,801 unit and database tests pass; 62 of 65
-   browser tests pass. **3 browser tests fail** because I did not update their scripts for
-   the help step: they tap a wrong answer and expect the answer card straight away, but now
-   "Not quite. Have another look." comes first (maths for Grades 1 and 7, spelling, and Grade 1
-   picture and letter-tile questions). The app behaves as designed; the scripts need the same
-   "finish the help" step the other tests already have. To fix with the 49a fixes.
+1. **Clashing mix-ups (decision 1), done.** An answer that two different fraction mix-ups both
+   predict (for fractions also the same amount written another way, such as 2/6 and 1/3) now
+   proves neither: the child gets the general hint and no mix-up is stored. The same in
+   multiple choice. Tests for each case, and a sweep over every fraction question kind (200
+   questions each) that no answer is claimed by two mix-ups.
+2. **One rule for "independent or supported" (decisions 2 and 6), done.** It lives in one
+   place, `src/learning/independence.ts`, and is tested path by path against the table in
+   section 4.10 (and against which fractions sessions count as evidence). 49b moves the rest of
+   the app onto it.
+3. **Help before the first answer is recorded (decision 2), done.** Everyday practice now
+   records a hint opened (`attempts.hintShown`, as fractions already did) and "Show me how"
+   watched (`attempts.exampleShown`, new) before the first answer. Such an answer is supported:
+   it leaves the difficulty marker where it was (no climb, and no drop for asking for help).
+   **Rewards are unchanged:** a test finishes the same round with and without help and gets
+   the same XP. In the parent's data download.
+4. **Not yet moved (on purpose, 49b):** the per-topic practice summary used today (the
+   `mastery` table: "needs practice", the small improvement XP bonus) still counts supported
+   first tries, as before. 49b moves it onto the one rule, keeping the improvement bonus
+   counting answers with or without help (section 4.10, rule 2).
+5. **Tap questions:** still the general hint after a wrong answer (meets decision 1).
+6. **Browser tests:** the three scripts that skipped the help step now finish it.
+7. **Known limit:** the "hint opened" flag is sent by the child's phone with the answer (as in
+   fractions since Stage 24d). Hiding a hint that was opened would need someone to tamper with
+   the app on purpose. Acceptable for now; noted for the security review. ("Show me how" is
+   recorded on the server, so it cannot be hidden.)

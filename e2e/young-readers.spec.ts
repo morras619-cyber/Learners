@@ -99,6 +99,7 @@ async function practiseUntil(page: Page, want: Shown) {
       if ((await emoji.count()) > 0) return;
     }
     await anyAnswer(page, format);
+    await finishHelp(page);
     await page.getByRole("button", { name: /^(Next|See my results)$/ }).click();
     await expect(page.locator("[data-result]")).toHaveCount(0);
   }

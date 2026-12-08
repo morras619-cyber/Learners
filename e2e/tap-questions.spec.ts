@@ -149,6 +149,7 @@ async function practiseUntil(page: Page, format: string, restart: () => Promise<
     const shown = (await card.getAttribute("data-format"))!;
     if (shown === format) return;
     await answer(page, shown);
+    await finishHelp(page);
     await page.getByRole("button", { name: /^(Next|See my results)$/ }).click();
     await expect(page.locator("[data-result]")).toHaveCount(0);
   }

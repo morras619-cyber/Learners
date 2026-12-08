@@ -4,7 +4,7 @@
  */
 import { expect, test, type Page } from "@playwright/test";
 import { bigTargets, check } from "./a11y";
-import { freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import { finishHelp, freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
 
 test.beforeEach(({ page }) => freshVisitor(page));
 
@@ -320,11 +320,12 @@ test("Grade 1 and Grade 7 children can practise maths (Stage 23)", async ({ page
     await expect(tutor).toBeVisible();
     await tutor.getByRole("button", { name: "Close" }).click();
 
-    // Level 1: the child taps one of the answers and is told right or wrong.
+    // Level 1: the child taps one of the answers and is told right or wrong (after help, if
+    // wrong: Stage 49a).
     await expect(visible(page, "Question 1 of 10")).toBeVisible();
     await expect(page.getByTestId("prompt").filter({ visible: true })).not.toBeEmpty();
     await page.getByTestId("choices").filter({ visible: true }).getByRole("button").first().click();
-    await expect(page.locator("[data-result]").filter({ visible: true })).toBeVisible();
+    await finishHelp(page);
 
     await page.goto("/kids/home");
     await page.getByRole("button", { name: "Log out" }).click();
