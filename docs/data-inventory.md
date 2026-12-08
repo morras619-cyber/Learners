@@ -112,8 +112,9 @@ only, Grades 4-7; see below).
 
 Notes:
 
-- **Help, then try again (Stage 49a).** After a wrong first answer in practice (not in memory
-  or mastery challenges, practice tests or check-ups), the session's `plan` briefly holds the
+- **Help, then try again (Stage 49a).** After a wrong first answer in practice, including
+  Grade 6 fractions practice (not in memory or mastery challenges, practice tests, check-ups or
+  "show what you learnt"), the session's `plan` briefly holds the
   open help step (which question, which choices are greyed out, and the twin question with its
   answer, on the server only) until the child finishes it. Each try after help is one
   `help_tries` row (at most one per step for each answer), in the data download with the

@@ -234,3 +234,59 @@ fractions example is proven, one subject at a time, with a teacher); subscriptio
    (suggested)?
 6. **Cost:** none for building. The pilot will need hosting, the lawyer and a teacher (all
    already on your list); I will cost them in the pilot plan.
+
+## 15. Founder's answers (8 December 2026)
+
+"Yes on all. Remember we need insane accuracy. This app should really help kids develop." So:
+the help ladder as in section 3, only the first try counts, 49a first, 48b and 48c paused, the
+weekly report on Sunday evening.
+
+## 16. As built: 49a, help then try again
+
+**Where it works:** everyday practice in every subject (maths made by code, and tap questions
+in every subject, English and Afrikaans), quick practice, puzzles, today's mission, and the
+Grade 6 fractions "practise with hints" and "practise on my own". **No help** in memory and
+mastery challenges, practice tests, check-ups and "show what you learnt" (they find out; 49b
+adds "Let's look at the tricky ones" after them).
+
+**What the child sees after a wrong first answer:**
+
+1. **"Not quite. Have another look."** What they said ("You said 3/8."), then help aimed at the
+   mistake: in fractions, the mix-up explanation when the answer shows one (for example "adds
+   the tops and the bottoms"), otherwise the question's hint; in tap questions, the hint; in
+   maths, "Show me how" (a worked example of a _similar_ question, never this one). A wrong
+   one-tap choice is greyed out and crossed through. **The same question again.**
+2. Wrong again: **"Here's how it works."** The right answer and the worked step for the first
+   question, then **"Now try this one on your own."** A **twin**: the same kind of question with
+   new numbers (made by code), or another question on the same objective. A twin is never the
+   same question; the app first looks for one with a different answer that is not one of the
+   first question's choices, and only relaxes this when none turns up. In fractions a twin is
+   never a re-check question (those are kept to see what stuck).
+3. Twin right: "Well done! You did that one on your own." Twin wrong: the answer and its
+   explanation, kindly: "This one is tricky. Let's keep practising it."
+
+- **"Show me the answer"** is always there during help; it ends the help at once.
+- **When a retry would only be a guess** (true or false, one choice left, two things to order
+  or match), the app skips step 1 and goes straight to the explanation and a twin.
+- **"I'm not sure yet"** in fractions practice also opens help (with nothing greyed out).
+- **The answer never reaches the phone while a try is open.** It is kept on the server.
+- **Only the first try is evidence.** Mastery, levels, scores, the parent report, stars and XP
+  use the first try exactly as before. Tries after help are stored apart (`help_tries`), one
+  per step, in the parent's data download, deleted with the child.
+- The results screen adds "You worked out 2 more with help." when the child did.
+
+**Different from the plan (section 3), on purpose or for later:**
+
+- "We'll come back to it. The skill is put first for next time" became "Let's keep practising
+  it": putting a skill first belongs to the Learning Brain (49c).
+- For reading questions, showing _the line of the passage that holds the answer_ is not built:
+  the questions do not yet record which line that is. Suggested for 49c or a content pass.
+- Grades 1-3 use the same short words as everyone; read-aloud of the help is later (as planned).
+- "Got it with help" is recorded but not yet used anywhere (49c uses it).
+
+**Tests:** help rules and safety in `src/practice/help.db.test.ts` (13 tests) and
+`src/diagnosis/checkup-help.db.test.ts` (11 tests: no answer leaked, evidence unchanged, fair
+twins, "Show me the answer", the last question, another child, a second tap, a greyed-out
+choice, check-ups without help); the family security suite (another child can neither see nor
+try); the data download; browser tests for maths, tap questions and fractions practice, with
+screenshots `docs/screenshots/stage49-*.png`.

@@ -5,7 +5,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { expect, test, type Page } from "@playwright/test";
-import { freshVisitor, logIn, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import { finishHelp, freshVisitor, logIn, signUpConfirmedParent, uniqueEmail } from "./helpers";
 
 test.beforeEach(({ page }) => freshVisitor(page));
 
@@ -206,13 +206,26 @@ test("acceptance 1, the screens: a child works through one round of steps in ord
   await expect(page).toHaveURL(topicUrl);
 
   // 2 and 3. Practise with hints (open a hint), then on my own.
-  async function finishSession() {
+  async function finishSession(firstShot?: string) {
     const finished = page.getByRole("link", { name: "My next steps" });
     for (let i = 0; i < 20; i++) {
       const notSure = page.getByRole("button", { name: "I'm not sure yet" });
       await expect(notSure.or(finished)).toBeVisible();
       if (await finished.isVisible()) break;
       await notSure.click();
+      // Stage 49a: "not sure" in practice opens help: a hint and the same question again.
+      const again = page.getByTestId("help-again").filter({ visible: true });
+      await expect(again).toBeVisible();
+      await expect(again).toContainText("Not quite. Have another look.");
+      await expect(again.getByTestId("hint")).not.toBeEmpty();
+      // The answer is not given away, and "not sure" is not offered twice.
+      await expect(page.getByTestId("right-answer")).toHaveCount(0);
+      await expect(page.getByRole("button", { name: "I'm not sure yet" })).toHaveCount(0);
+      if (i === 0 && firstShot) {
+        await page.screenshot({ path: test.info().outputPath(firstShot) });
+      }
+      await finishHelp(page);
+      await expect(page.getByTestId("right-answer").filter({ visible: true })).toBeVisible();
       await page.getByRole("button", { name: /^(Next|See my results)$/ }).click();
     }
     await expect(finished).toBeVisible();
@@ -222,7 +235,7 @@ test("acceptance 1, the screens: a child works through one round of steps in ord
   await expect(page).toHaveURL(/\/kids\/checkup\//);
   await page.getByRole("button", { name: "Hint" }).click();
   await expect(page.getByTestId("hint").filter({ visible: true })).toBeVisible();
-  await finishSession();
+  await finishSession("stage49-3-fractions-help.png");
   await page.getByRole("button", { name: /Practise on my own/ }).click();
   await expect(page.getByRole("button", { name: "Hint" })).toHaveCount(0);
   await finishSession();
