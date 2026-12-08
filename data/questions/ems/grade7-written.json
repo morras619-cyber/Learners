@@ -1,0 +1,950 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "EMS",
+  "grade": 7,
+  "note": "Stage 48: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "questions": [
+    {
+      "id": "EMS-G7-T1-01-01-W1",
+      "objective": "EMS-G7-T1-01-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two problems people would have in a world without money.",
+        "model": "It would be hard to find someone who has what you want and wants what you have, and it would be hard to agree on how much things are worth. You also cannot save goods like milk for later.",
+        "points": [
+          "Finding someone who wants what you have (double coincidence of wants)",
+          "Agreeing on value / goods cannot be divided or stored"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee probleme wat mense sou hê in 'n wêreld sonder geld.",
+        "model": "Dit sou moeilik wees om iemand te vind wat het wat jy wil hê en wil hê wat jy het, en dit sou moeilik wees om saam te stem oor hoeveel dinge werd is. Jy kan ook nie goedere soos melk vir later spaar nie.",
+        "points": [
+          "Om iemand te vind wat wil hê wat jy het (dubbele samevalling van behoeftes)",
+          "Om oor waarde saam te stem / goedere kan nie verdeel of gestoor word nie"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T1-02-01-W1",
+      "objective": "EMS-G7-T1-02-01",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "What do we call swapping goods for other goods without using money?",
+        "model": "bartering",
+        "points": ["Writes “bartering” (barter)"],
+        "accept": ["bartering", "barter"]
+      },
+      "af": {
+        "prompt": "Wat noem ons dit om goedere vir ander goedere te ruil sonder om geld te gebruik?",
+        "model": "ruilhandel",
+        "points": ["Skryf “ruilhandel”"],
+        "accept": ["ruilhandel", "ruil"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "EMS-G7-T1-02-01-W2",
+      "objective": "EMS-G7-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Compare how people got food in a traditional society with how they get it in a modern society.",
+        "model": "In a traditional society people grew their own food, kept animals and hunted, and swapped what they had extra. In a modern society most people work for money and buy food in shops.",
+        "points": [
+          "Traditional: grew / hunted their own food and bartered",
+          "Modern: earn money and buy food from shops"
+        ]
+      },
+      "af": {
+        "prompt": "Vergelyk hoe mense in 'n tradisionele samelewing kos gekry het met hoe hulle dit in 'n moderne samelewing kry.",
+        "model": "In 'n tradisionele samelewing het mense hul eie kos verbou, diere aangehou en gejag, en geruil wat hulle oorgehad het. In 'n moderne samelewing werk die meeste mense vir geld en koop kos in winkels.",
+        "points": [
+          "Tradisioneel: het eie kos verbou / gejag en geruil",
+          "Modern: verdien geld en koop kos in winkels"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T1-02-02-W1",
+      "objective": "EMS-G7-T1-02-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two advantages of electronic banking (paying with a card or a phone).",
+        "model": "You do not need to carry cash, so it is safer, and you can pay or send money quickly at any time.",
+        "points": ["Safer / no need to carry cash", "Fast / convenient / any time / keeps a record"]
+      },
+      "af": {
+        "prompt": "Gee twee voordele van elektroniese bankdienste (betaal met 'n kaart of 'n foon).",
+        "model": "Jy hoef nie kontant te dra nie, dus is dit veiliger, en jy kan enige tyd vinnig betaal of geld stuur.",
+        "points": [
+          "Veiliger / hoef nie kontant te dra nie",
+          "Vinnig / gerieflik / enige tyd / hou 'n rekord"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T1-02-02-W2",
+      "objective": "EMS-G7-T1-02-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name two functions (roles) of money.",
+        "model": "Money is a means of exchange (we use it to buy and sell) and a store of value (we can save it). It is also a measure of value (it shows what things are worth).",
+        "points": [
+          "One function (means / medium of exchange, store of value, measure of value / unit of account)",
+          "A second, different function"
+        ]
+      },
+      "af": {
+        "prompt": "Noem twee funksies (rolle) van geld.",
+        "model": "Geld is 'n ruilmiddel (ons gebruik dit om te koop en te verkoop) en 'n bewaarder van waarde (ons kan dit spaar). Dit is ook 'n maatstaf van waarde (dit wys wat dinge werd is).",
+        "points": [
+          "Een funksie (ruilmiddel, bewaarder van waarde, maatstaf van waarde / rekeneenheid)",
+          "'n Tweede, ander funksie"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T1-03-01-W1",
+      "objective": "EMS-G7-T1-03-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is the difference between a need and a want? Give one example of each.",
+        "model": "A need is something you must have to survive, such as food. A want is something you would like to have but can live without, such as a cell phone game.",
+        "points": [
+          "Need: something necessary to survive, with an example (food, water, shelter, clothing)",
+          "Want: something nice to have but not necessary, with an example"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is die verskil tussen 'n behoefte en 'n begeerte? Gee een voorbeeld van elk.",
+        "model": "'n Behoefte is iets wat jy moet hê om te oorleef, soos kos. 'n Begeerte is iets wat jy graag wil hê maar sonder kan klaarkom, soos 'n selfoonspeletjie.",
+        "points": [
+          "Behoefte: iets wat nodig is om te oorleef, met 'n voorbeeld (kos, water, skuiling, klere)",
+          "Begeerte: iets wat lekker is om te hê maar nie nodig nie, met 'n voorbeeld"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T1-03-01-W2",
+      "objective": "EMS-G7-T1-03-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two needs of a community (not of one person).",
+        "model": "Clean water and a clinic (also schools, roads, electricity and safety).",
+        "points": [
+          "One community need (water, sanitation, clinics, schools, roads, electricity, police / safety)",
+          "A second, different community need"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee behoeftes van 'n gemeenskap (nie van een persoon nie).",
+        "model": "Skoon water en 'n kliniek (ook skole, paaie, elektrisiteit en veiligheid).",
+        "points": [
+          "Een gemeenskapsbehoefte (water, sanitasie, klinieke, skole, paaie, elektrisiteit, polisie / veiligheid)",
+          "'n Tweede, ander gemeenskapsbehoefte"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T1-03-02-W1",
+      "objective": "EMS-G7-T1-03-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Explain the basic economic problem: wants are unlimited but resources are limited.",
+        "model": "People always want more things, but there is not enough money, land, time or materials to satisfy all wants. So people must make choices.",
+        "points": [
+          "Wants never end / are unlimited",
+          "Resources (money, materials) are limited, so we must choose"
+        ]
+      },
+      "af": {
+        "prompt": "Verduidelik die basiese ekonomiese probleem: begeertes is onbeperk, maar hulpbronne is beperk.",
+        "model": "Mense wil altyd meer dinge hê, maar daar is nie genoeg geld, grond, tyd of materiale om alle begeertes te bevredig nie. Daarom moet mense keuses maak.",
+        "points": [
+          "Begeertes eindig nooit / is onbeperk",
+          "Hulpbronne (geld, materiale) is beperk, dus moet ons kies"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T1-03-02-W2",
+      "objective": "EMS-G7-T1-03-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What are primary needs and secondary needs? Give an example of each.",
+        "model": "Primary needs are basic needs for survival, such as food and shelter. Secondary needs make life more comfortable, such as transport or a radio.",
+        "points": [
+          "Primary: basic needs for survival (food, water, shelter, clothing)",
+          "Secondary: needs that improve life / comfort (transport, education, entertainment)"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is primêre behoeftes en sekondêre behoeftes? Gee 'n voorbeeld van elk.",
+        "model": "Primêre behoeftes is basiese behoeftes om te oorleef, soos kos en skuiling. Sekondêre behoeftes maak die lewe gemakliker, soos vervoer of 'n radio.",
+        "points": [
+          "Primêr: basiese behoeftes om te oorleef (kos, water, skuiling, klere)",
+          "Sekondêr: behoeftes wat die lewe verbeter / gemak (vervoer, onderwys, vermaak)"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T1-04-01-W1",
+      "objective": "EMS-G7-T1-04-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is the difference between goods and services? Give an example of each.",
+        "model": "Goods are things you can touch, such as bread. Services are things people do for you, such as a haircut or a taxi ride.",
+        "points": [
+          "Goods: things you can touch (tangible), with an example",
+          "Services: work done for someone (intangible), with an example"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is die verskil tussen goedere en dienste? Gee 'n voorbeeld van elk.",
+        "model": "Goedere is dinge wat jy kan aanraak, soos brood. Dienste is dinge wat mense vir jou doen, soos 'n haarsny of 'n taxirit.",
+        "points": [
+          "Goedere: dinge wat jy kan aanraak (tasbaar), met 'n voorbeeld",
+          "Dienste: werk wat vir iemand gedoen word (ontasbaar), met 'n voorbeeld"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T1-04-01-W2",
+      "objective": "EMS-G7-T1-04-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Explain the difference between a producer and a consumer.",
+        "model": "A producer makes goods or provides services. A consumer buys and uses goods and services.",
+        "points": [
+          "Producer: makes goods / provides services",
+          "Consumer: buys / uses goods and services"
+        ]
+      },
+      "af": {
+        "prompt": "Verduidelik die verskil tussen 'n produsent en 'n verbruiker.",
+        "model": "'n Produsent maak goedere of lewer dienste. 'n Verbruiker koop en gebruik goedere en dienste.",
+        "points": [
+          "Produsent: maak goedere / lewer dienste",
+          "Verbruiker: koop / gebruik goedere en dienste"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T1-04-02-W1",
+      "objective": "EMS-G7-T1-04-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two ways a household can reuse or recycle goods to save money.",
+        "model": "Use glass jars again to store food, and take cans and paper to a recycling centre (some pay for them). Old clothes can be passed on or made into something else.",
+        "points": [
+          "One way to reuse (jars, containers, clothes, bags)",
+          "One way to recycle (cans, paper, plastic, glass to a recycling centre)"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee maniere waarop 'n huishouding goedere kan hergebruik of herwin om geld te spaar.",
+        "model": "Gebruik glasflesse weer om kos te bêre, en neem blikkies en papier na 'n herwinningsentrum (sommige betaal daarvoor). Ou klere kan aangegee of in iets anders verander word.",
+        "points": [
+          "Een manier om te hergebruik (flesse, houers, klere, sakke)",
+          "Een manier om te herwin (blikkies, papier, plastiek, glas na 'n herwinningsentrum)"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T1-05-01-W1",
+      "objective": "EMS-G7-T1-05-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two causes of inequality in South Africa.",
+        "model": "Past laws (apartheid) kept many people from good education and land, and many people today have few skills and cannot find work.",
+        "points": [
+          "The past / apartheid laws / unequal opportunities",
+          "Poor education / lack of skills / unemployment"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee oorsake van ongelykheid in Suid-Afrika.",
+        "model": "Wette uit die verlede (apartheid) het baie mense van goeie onderwys en grond weerhou, en baie mense het vandag min vaardighede en kan nie werk kry nie.",
+        "points": [
+          "Die verlede / apartheidswette / ongelyke geleenthede",
+          "Swak onderwys / gebrek aan vaardighede / werkloosheid"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T1-05-01-W2",
+      "objective": "EMS-G7-T1-05-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How can education help to fight poverty?",
+        "model": "Education gives people knowledge and skills, so they can get better jobs or start businesses and earn more money.",
+        "points": [
+          "Gives knowledge / skills",
+          "Leads to better jobs / own business / higher income"
+        ]
+      },
+      "af": {
+        "prompt": "Hoe kan onderwys help om armoede te beveg?",
+        "model": "Onderwys gee mense kennis en vaardighede, sodat hulle beter werk kan kry of besighede kan begin en meer geld kan verdien.",
+        "points": ["Gee kennis / vaardighede", "Lei tot beter werk / eie besigheid / hoër inkomste"]
+      }
+    },
+    {
+      "id": "EMS-G7-T1-05-02-W1",
+      "objective": "EMS-G7-T1-05-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give one challenge of living in a rural area and one challenge of living in an urban area.",
+        "model": "Rural: few jobs, and clinics and shops are far away. Urban: overcrowding and informal settlements, and crime or pollution.",
+        "points": [
+          "Rural: few jobs / services far away / poor roads / little water or electricity",
+          "Urban: overcrowding / informal settlements / crime / pollution / high cost of living"
+        ]
+      },
+      "af": {
+        "prompt": "Gee een uitdaging van die lewe in 'n landelike gebied en een uitdaging van die lewe in 'n stedelike gebied.",
+        "model": "Landelik: min werk, en klinieke en winkels is ver. Stedelik: oorbevolking en informele nedersettings, en misdaad of besoedeling.",
+        "points": [
+          "Landelik: min werk / dienste ver / swak paaie / min water of elektrisiteit",
+          "Stedelik: oorbevolking / informele nedersettings / misdaad / besoedeling / hoë lewenskoste"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T2-02-01-W1",
+      "objective": "EMS-G7-T2-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Explain the difference between an asset and a liability. Give one example of each.",
+        "model": "An asset is something of value that you own, such as a car or equipment. A liability is money that you owe, such as a loan.",
+        "points": [
+          "Asset: something of value you own, with an example",
+          "Liability: a debt / money you owe, with an example"
+        ]
+      },
+      "af": {
+        "prompt": "Verduidelik die verskil tussen 'n bate en 'n las. Gee een voorbeeld van elk.",
+        "model": "'n Bate is iets van waarde wat jy besit, soos 'n motor of toerusting. 'n Las is geld wat jy skuld, soos 'n lening.",
+        "points": [
+          "Bate: iets van waarde wat jy besit, met 'n voorbeeld",
+          "Las: 'n skuld / geld wat jy skuld, met 'n voorbeeld"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T2-02-01-W2",
+      "objective": "EMS-G7-T2-02-01",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "What do we call the money or goods that the owner puts into a business to start it?",
+        "model": "capital",
+        "points": ["Writes “capital”"],
+        "accept": ["capital"]
+      },
+      "af": {
+        "prompt": "Wat noem ons die geld of goedere wat die eienaar in 'n besigheid insit om dit te begin?",
+        "model": "kapitaal",
+        "points": ["Skryf “kapitaal”"],
+        "accept": ["kapitaal"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "EMS-G7-T2-02-01-W3",
+      "objective": "EMS-G7-T2-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "When does a business make a profit, and when does it make a loss?",
+        "model": "It makes a profit when its income is more than its expenses. It makes a loss when its expenses are more than its income.",
+        "points": ["Profit: income more than expenses", "Loss: expenses more than income"]
+      },
+      "af": {
+        "prompt": "Wanneer maak 'n besigheid 'n wins, en wanneer maak dit 'n verlies?",
+        "model": "Dit maak 'n wins wanneer sy inkomste meer is as sy uitgawes. Dit maak 'n verlies wanneer sy uitgawes meer is as sy inkomste.",
+        "points": ["Wins: inkomste meer as uitgawes", "Verlies: uitgawes meer as inkomste"]
+      }
+    },
+    {
+      "id": "EMS-G7-T2-02-02-W1",
+      "objective": "EMS-G7-T2-02-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two reasons why a business should keep financial records.",
+        "model": "To know whether it is making a profit or a loss, and to plan and control its spending. Records also show the bank or SARS what happened.",
+        "points": [
+          "To know if there is a profit or loss / how the business is doing",
+          "To plan / control spending / budget, or as proof for the bank, owners or SARS"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee redes waarom 'n besigheid finansiële rekords moet hou.",
+        "model": "Om te weet of dit 'n wins of 'n verlies maak, en om sy besteding te beplan en te beheer. Rekords wys ook vir die bank of SAID wat gebeur het.",
+        "points": [
+          "Om te weet of daar 'n wins of verlies is / hoe die besigheid vaar",
+          "Om besteding te beplan / beheer / te begroot, of as bewys vir die bank, eienaars of SAID"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T2-02-02-W2",
+      "objective": "EMS-G7-T2-02-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is a transaction? Give one example.",
+        "model": "A transaction is any exchange of money, goods or services between people or businesses, for example buying stock for cash.",
+        "points": [
+          "An exchange / an event involving money, goods or services",
+          "A correct example (buying, selling, paying wages, paying rent)"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is 'n transaksie? Gee een voorbeeld.",
+        "model": "'n Transaksie is enige uitruil van geld, goedere of dienste tussen mense of besighede, byvoorbeeld om voorraad kontant te koop.",
+        "points": [
+          "'n Uitruil / gebeurtenis met geld, goedere of dienste",
+          "'n Korrekte voorbeeld (koop, verkoop, lone betaal, huur betaal)"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T2-03-01-W1",
+      "objective": "EMS-G7-T2-03-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What does a personal statement of net worth show, and how is net worth worked out?",
+        "model": "It shows what a person owns and what they owe. Net worth is the total assets minus the total liabilities.",
+        "points": [
+          "What a person owns (assets) and owes (liabilities)",
+          "Net worth = assets minus liabilities"
+        ]
+      },
+      "af": {
+        "prompt": "Wat wys 'n persoonlike staat van netto waarde, en hoe word netto waarde bereken?",
+        "model": "Dit wys wat 'n persoon besit en wat hy of sy skuld. Netto waarde is die totale bates min die totale laste.",
+        "points": [
+          "Wat 'n persoon besit (bates) en skuld (laste)",
+          "Netto waarde = bates min laste"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T2-03-02-W1",
+      "objective": "EMS-G7-T2-03-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name one source of income and two expenses of a small business such as a made-up spaza shop.",
+        "model": "Income: sales of goods. Expenses: buying stock, rent, electricity, wages and transport.",
+        "points": [
+          "Income: sales (or services rendered / rent received)",
+          "Two expenses (stock / purchases, rent, electricity, wages, transport, telephone)"
+        ]
+      },
+      "af": {
+        "prompt": "Noem een bron van inkomste en twee uitgawes van 'n klein besigheid soos 'n opgemaakte spazawinkel.",
+        "model": "Inkomste: verkope van goedere. Uitgawes: aankoop van voorraad, huur, elektrisiteit, lone en vervoer.",
+        "points": [
+          "Inkomste: verkope (of dienste gelewer / huur ontvang)",
+          "Twee uitgawes (voorraad / aankope, huur, elektrisiteit, lone, vervoer, telefoon)"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T2-03-03-W1",
+      "objective": "EMS-G7-T2-03-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is the difference between saving and investing?",
+        "model": "Saving is putting money aside, usually in a safe place such as a savings account, to use later. Investing is using money to try to make more money over time, for example buying shares or property.",
+        "points": [
+          "Saving: putting money aside safely for later",
+          "Investing: using money to earn more money over time (interest, shares, property)"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is die verskil tussen spaar en belê?",
+        "model": "Spaar is om geld eenkant te sit, gewoonlik op 'n veilige plek soos 'n spaarrekening, om later te gebruik. Belê is om geld te gebruik om oor tyd meer geld te probeer maak, byvoorbeeld deur aandele of eiendom te koop.",
+        "points": [
+          "Spaar: geld veilig eenkant sit vir later",
+          "Belê: geld gebruik om oor tyd meer geld te verdien (rente, aandele, eiendom)"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T2-04-01-W1",
+      "objective": "EMS-G7-T2-04-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is a budget, and why is it useful for a household?",
+        "model": "A budget is a plan of expected income and expenses for a period. It helps a household to spend wisely, avoid debt and save.",
+        "points": [
+          "A plan of income and expenses (for a period)",
+          "Helps to control spending / avoid debt / save / meet needs first"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is 'n begroting, en waarom is dit nuttig vir 'n huishouding?",
+        "model": "'n Begroting is 'n plan van verwagte inkomste en uitgawes vir 'n tydperk. Dit help 'n huishouding om verstandig te spandeer, skuld te vermy en te spaar.",
+        "points": [
+          "'n Plan van inkomste en uitgawes (vir 'n tydperk)",
+          "Help om besteding te beheer / skuld te vermy / te spaar / behoeftes eerste te bevredig"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T2-04-02-W1",
+      "objective": "EMS-G7-T2-04-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How is a business budget different from a personal budget?",
+        "model": "A business budget plans the income from sales and the costs of running the business, to make a profit. A personal budget plans a person's income (such as a salary) and living expenses.",
+        "points": [
+          "Business: plans sales income and business costs / aims at a profit",
+          "Personal: plans a person's income (salary) and living expenses"
+        ]
+      },
+      "af": {
+        "prompt": "Hoe verskil 'n besigheidsbegroting van 'n persoonlike begroting?",
+        "model": "'n Besigheidsbegroting beplan die inkomste uit verkope en die koste om die besigheid te bedryf, om 'n wins te maak. 'n Persoonlike begroting beplan 'n persoon se inkomste (soos 'n salaris) en lewenskoste.",
+        "points": [
+          "Besigheid: beplan verkoopsinkomste en besigheidskoste / mik na 'n wins",
+          "Persoonlik: beplan 'n persoon se inkomste (salaris) en lewenskoste"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T3-01-01-W1",
+      "objective": "EMS-G7-T3-01-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is an entrepreneur?",
+        "model": "An entrepreneur is a person who sees an opportunity, takes a risk and starts a business to make a profit.",
+        "points": [
+          "A person who starts a business / sees an opportunity",
+          "Takes a risk to make a profit"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is 'n entrepreneur?",
+        "model": "'n Entrepreneur is 'n persoon wat 'n geleentheid raaksien, 'n risiko neem en 'n besigheid begin om 'n wins te maak.",
+        "points": [
+          "'n Persoon wat 'n besigheid begin / 'n geleentheid raaksien",
+          "Neem 'n risiko om 'n wins te maak"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T3-01-02-W1",
+      "objective": "EMS-G7-T3-01-02",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "Give three characteristics of a successful entrepreneur.",
+        "model": "Hardworking, creative and willing to take risks (also confident, honest and a good planner).",
+        "points": [
+          "One characteristic (hardworking, creative, risk-taker, confident, honest)",
+          "A second characteristic (determined, good planner, good with people, leader)",
+          "A third, different characteristic"
+        ]
+      },
+      "af": {
+        "prompt": "Gee drie eienskappe van 'n suksesvolle entrepreneur.",
+        "model": "Hardwerkend, kreatief en bereid om risiko's te neem (ook selfversekerd, eerlik en 'n goeie beplanner).",
+        "points": [
+          "Een eienskap (hardwerkend, kreatief, risikonemer, selfversekerd, eerlik)",
+          "'n Tweede eienskap (vasberade, goeie beplanner, kan met mense werk, leier)",
+          "'n Derde, ander eienskap"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T3-01-03-W1",
+      "objective": "EMS-G7-T3-01-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Lerato buys sweets in bulk and sells them at school. Explain how she makes a profit.",
+        "model": "She buys the sweets at a low price (cost price) and sells them at a higher price (selling price). The difference is her profit.",
+        "points": [
+          "Buys at a lower (cost / wholesale) price",
+          "Sells at a higher (selling) price; the difference is profit"
+        ]
+      },
+      "af": {
+        "prompt": "Lerato koop lekkers in grootmaat en verkoop dit by die skool. Verduidelik hoe sy 'n wins maak.",
+        "model": "Sy koop die lekkers teen 'n lae prys (kosprys) en verkoop dit teen 'n hoër prys (verkoopprys). Die verskil is haar wins.",
+        "points": [
+          "Koop teen 'n laer (kos- / groothandel)prys",
+          "Verkoop teen 'n hoër (verkoop)prys; die verskil is wins"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T3-01-04-W1",
+      "objective": "EMS-G7-T3-01-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is the difference between making profit through trading and through manufacturing?",
+        "model": "In trading you buy finished goods and sell them for more. In manufacturing you make a new product from raw materials and sell it for more than it cost to make.",
+        "points": [
+          "Trading: buy and resell goods",
+          "Manufacturing: make a product from raw materials and sell it"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is die verskil tussen wins maak deur handel en deur vervaardiging?",
+        "model": "By handel koop jy klaar goedere en verkoop dit vir meer. By vervaardiging maak jy 'n nuwe produk van grondstowwe en verkoop dit vir meer as wat dit gekos het om te maak.",
+        "points": [
+          "Handel: koop en herverkoop goedere",
+          "Vervaardiging: maak 'n produk van grondstowwe en verkoop dit"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T3-02-01-W1",
+      "objective": "EMS-G7-T3-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two differences between a formal and an informal business.",
+        "model": "A formal business is registered and pays tax, and usually has a fixed building. An informal business, such as a street vendor, is not registered and often does not pay tax.",
+        "points": [
+          "Registered / pays tax (formal) vs not registered / no tax (informal)",
+          "Fixed premises, regular hours, employees with contracts (formal) vs small, on the street / at home (informal)"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee verskille tussen 'n formele en 'n informele besigheid.",
+        "model": "'n Formele besigheid is geregistreer en betaal belasting, en het gewoonlik 'n vaste gebou. 'n Informele besigheid, soos 'n straatsmous, is nie geregistreer nie en betaal dikwels nie belasting nie.",
+        "points": [
+          "Geregistreer / betaal belasting (formeel) teenoor nie geregistreer nie / geen belasting (informeel)",
+          "Vaste perseel, gereelde ure, werknemers met kontrakte (formeel) teenoor klein, op straat / by die huis (informeel)"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T3-02-02-W1",
+      "objective": "EMS-G7-T3-02-02",
+      "format": "written",
+      "marks": 4,
+      "en": {
+        "prompt": "What do the four letters in a SWOT analysis stand for?",
+        "model": "Strengths, Weaknesses, Opportunities and Threats.",
+        "points": ["Strengths", "Weaknesses", "Opportunities", "Threats"]
+      },
+      "af": {
+        "prompt": "Waarvoor staan die vier letters in 'n SWOT-ontleding? (Gee die Afrikaanse woorde.)",
+        "model": "Sterkpunte, Swakpunte, Geleenthede en Bedreigings.",
+        "points": ["Sterkpunte", "Swakpunte", "Geleenthede", "Bedreigings"]
+      }
+    },
+    {
+      "id": "EMS-G7-T3-02-02-W2",
+      "objective": "EMS-G7-T3-02-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "In a SWOT analysis, what is the difference between a weakness and a threat?",
+        "model": "A weakness is a problem inside the business (for example little money). A threat is a danger from outside the business (for example a new competitor).",
+        "points": [
+          "Weakness: inside the business (internal)",
+          "Threat: outside the business (external)"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is die verskil tussen 'n swakpunt en 'n bedreiging in 'n SWOT-ontleding?",
+        "model": "'n Swakpunt is 'n probleem binne die besigheid (byvoorbeeld min geld). 'n Bedreiging is 'n gevaar van buite die besigheid (byvoorbeeld 'n nuwe mededinger).",
+        "points": [
+          "Swakpunt: binne die besigheid (intern)",
+          "Bedreiging: buite die besigheid (ekstern)"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T3-02-03-W1",
+      "objective": "EMS-G7-T3-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why should an entrepreneur set goals? Give one example of a business goal.",
+        "model": "Goals give direction and help to measure progress. For example: “to sell 50 muffins on Entrepreneur's Day.”",
+        "points": [
+          "Goals give direction / focus / measure progress",
+          "A clear (measurable) example of a goal"
+        ]
+      },
+      "af": {
+        "prompt": "Waarom moet 'n entrepreneur doelwitte stel? Gee een voorbeeld van 'n besigheidsdoelwit.",
+        "model": "Doelwitte gee rigting en help om vordering te meet. Byvoorbeeld: “om 50 muffins op Entrepreneursdag te verkoop.”",
+        "points": [
+          "Doelwitte gee rigting / fokus / meet vordering",
+          "'n Duidelike (meetbare) voorbeeld van 'n doelwit"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T3-02-04-W1",
+      "objective": "EMS-G7-T3-02-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why do businesses advertise? Name one type of media used for advertising.",
+        "model": "To tell people about their product and to persuade them to buy it. Media: radio, television, newspapers, posters or social media.",
+        "points": [
+          "To inform / persuade customers / increase sales",
+          "One medium (radio, TV, newspapers, magazines, posters, flyers, internet / social media)"
+        ]
+      },
+      "af": {
+        "prompt": "Waarom adverteer besighede? Noem een soort media wat vir advertensies gebruik word.",
+        "model": "Om mense van hul produk te vertel en hulle te oorreed om dit te koop. Media: radio, televisie, koerante, plakkate of sosiale media.",
+        "points": [
+          "Om kliënte in te lig / te oorreed / verkope te verhoog",
+          "Een medium (radio, TV, koerante, tydskrifte, plakkate, pamflette, internet / sosiale media)"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T3-02-05-W1",
+      "objective": "EMS-G7-T3-02-05",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name two principles of a good advertisement (AIDA).",
+        "model": "It must catch the customer's Attention and create Interest (then Desire, so that the customer takes Action and buys).",
+        "points": [
+          "One principle (Attention, Interest, Desire, Action)",
+          "A second, different principle (or: honest, clear, simple)"
+        ]
+      },
+      "af": {
+        "prompt": "Noem twee beginsels van 'n goeie advertensie (AIDA).",
+        "model": "Dit moet die kliënt se Aandag trek en Belangstelling wek (dan Begeerte, sodat die kliënt tot Aksie oorgaan en koop).",
+        "points": [
+          "Een beginsel (Aandag, Belangstelling, Begeerte, Aksie)",
+          "'n Tweede, ander beginsel (of: eerlik, duidelik, eenvoudig)"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T3-02-06-W1",
+      "objective": "EMS-G7-T3-02-06",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Explain the difference between a fixed cost and a variable cost. Give one example of each.",
+        "model": "A fixed cost stays the same no matter how much you make, such as the rent for a stall. A variable cost changes with how much you make, such as the flour for muffins.",
+        "points": [
+          "Fixed: stays the same whatever the amount made, with an example (rent, stall fee)",
+          "Variable: changes with the amount made, with an example (ingredients, packaging)"
+        ]
+      },
+      "af": {
+        "prompt": "Verduidelik die verskil tussen 'n vaste koste en 'n veranderlike koste. Gee een voorbeeld van elk.",
+        "model": "'n Vaste koste bly dieselfde, maak nie saak hoeveel jy maak nie, soos die huur vir 'n stalletjie. 'n Veranderlike koste verander met hoeveel jy maak, soos die meel vir muffins.",
+        "points": [
+          "Vas: bly dieselfde ongeag die hoeveelheid gemaak, met 'n voorbeeld (huur, stalletjiefooi)",
+          "Veranderlik: verander met die hoeveelheid gemaak, met 'n voorbeeld (bestanddele, verpakking)"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T4-01-01-W1",
+      "objective": "EMS-G7-T4-01-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Explain inputs and outputs in the production process, using a made-up bakery as an example.",
+        "model": "Inputs are the resources used to make a product, such as flour, ovens and the bakers' labour. Outputs are the finished goods, such as bread.",
+        "points": [
+          "Inputs: resources used (raw materials, labour, equipment, money)",
+          "Outputs: the finished goods / services (bread)"
+        ]
+      },
+      "af": {
+        "prompt": "Verduidelik insette en uitsette in die produksieproses, met 'n opgemaakte bakkery as voorbeeld.",
+        "model": "Insette is die hulpbronne wat gebruik word om 'n produk te maak, soos meel, oonde en die bakkers se arbeid. Uitsette is die klaar goedere, soos brood.",
+        "points": [
+          "Insette: hulpbronne gebruik (grondstowwe, arbeid, toerusting, geld)",
+          "Uitsette: die klaar goedere / dienste (brood)"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T4-01-02-W1",
+      "objective": "EMS-G7-T4-01-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is productivity, and how can a factory improve it?",
+        "model": "Productivity is how much is produced with the inputs used. A factory can improve it by training workers or using better machines.",
+        "points": [
+          "How much output is produced from the inputs (efficiency)",
+          "A way to improve it (training, better machines / technology, better organisation)"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is produktiwiteit, en hoe kan 'n fabriek dit verbeter?",
+        "model": "Produktiwiteit is hoeveel geproduseer word met die insette wat gebruik word. 'n Fabriek kan dit verbeter deur werkers op te lei of beter masjiene te gebruik.",
+        "points": [
+          "Hoeveel uitset met die insette geproduseer word (doeltreffendheid)",
+          "'n Manier om dit te verbeter (opleiding, beter masjiene / tegnologie, beter organisasie)"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T4-01-02-W2",
+      "objective": "EMS-G7-T4-01-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why should businesses use natural resources in a sustainable way?",
+        "model": "So that the resources do not run out and are still there for future generations, and so that the environment is not damaged.",
+        "points": [
+          "Resources should not run out / remain for the future",
+          "Protect the environment"
+        ]
+      },
+      "af": {
+        "prompt": "Waarom moet besighede natuurlike hulpbronne op 'n volhoubare manier gebruik?",
+        "model": "Sodat die hulpbronne nie opraak nie en nog daar is vir toekomstige geslagte, en sodat die omgewing nie beskadig word nie.",
+        "points": [
+          "Hulpbronne moenie opraak nie / moet vir die toekoms bly",
+          "Beskerm die omgewing"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T4-01-03-W1",
+      "objective": "EMS-G7-T4-01-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give one advantage and one disadvantage of using machines (technology) in production.",
+        "model": "Advantage: goods can be made faster and more cheaply. Disadvantage: some workers may lose their jobs.",
+        "points": [
+          "Advantage (faster, cheaper, more accurate, more goods)",
+          "Disadvantage (job losses, expensive to buy / repair, needs electricity / skills)"
+        ]
+      },
+      "af": {
+        "prompt": "Gee een voordeel en een nadeel van die gebruik van masjiene (tegnologie) in produksie.",
+        "model": "Voordeel: goedere kan vinniger en goedkoper gemaak word. Nadeel: sommige werkers kan hul werk verloor.",
+        "points": [
+          "Voordeel (vinniger, goedkoper, akkurater, meer goedere)",
+          "Nadeel (werksverlies, duur om te koop / herstel, het elektrisiteit / vaardighede nodig)"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T4-02-01-W1",
+      "objective": "EMS-G7-T4-02-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two reasons why people save money.",
+        "model": "To pay for something big later, such as school fees, and to have money for emergencies.",
+        "points": [
+          "One reason (future purchase, education, emergencies, retirement, earn interest)",
+          "A second, different reason"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee redes waarom mense geld spaar.",
+        "model": "Om later vir iets groots te betaal, soos skoolgeld, en om geld vir noodgevalle te hê.",
+        "points": [
+          "Een rede (toekomstige aankoop, onderwys, noodgevalle, aftrede, rente verdien)",
+          "'n Tweede, ander rede"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T4-02-02-W1",
+      "objective": "EMS-G7-T4-02-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name two services that banks offer.",
+        "model": "Savings accounts and loans (also cheque or current accounts, electronic banking and safe keeping of money).",
+        "points": [
+          "One service (savings accounts, loans, current / cheque accounts, cards, electronic banking, foreign exchange)",
+          "A second, different service"
+        ]
+      },
+      "af": {
+        "prompt": "Noem twee dienste wat banke aanbied.",
+        "model": "Spaarrekeninge en lenings (ook tjek- of lopende rekeninge, elektroniese bankdienste en die veilige bewaring van geld).",
+        "points": [
+          "Een diens (spaarrekeninge, lenings, lopende / tjekrekeninge, kaarte, elektroniese bankdienste, buitelandse valuta)",
+          "'n Tweede, ander diens"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T4-02-03-W1",
+      "objective": "EMS-G7-T4-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is a stokvel, and how does it help its members?",
+        "model": "A stokvel is a community savings club. Members pay in a fixed amount regularly, and each member gets the money in turn or at the end of the year.",
+        "points": [
+          "A community savings club / group",
+          "Members contribute regularly and receive a lump sum in turn (helps them save / buy big items)"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is 'n stokvel, en hoe help dit sy lede?",
+        "model": "'n Stokvel is 'n gemeenskapspaarklub. Lede betaal gereeld 'n vaste bedrag in, en elke lid kry die geld om die beurt of aan die einde van die jaar.",
+        "points": [
+          "'n Gemeenskapspaarklub / -groep",
+          "Lede dra gereeld by en kry om die beurt 'n groot bedrag (help hulle spaar / groot items koop)"
+        ]
+      }
+    },
+    {
+      "id": "EMS-G7-T4-02-03-W2",
+      "objective": "EMS-G7-T4-02-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name two documents a person needs to open a savings account at a bank.",
+        "model": "An ID document and proof of address (also a first deposit in some banks).",
+        "points": ["Identity document (ID)", "Proof of address / residence (or first deposit)"]
+      },
+      "af": {
+        "prompt": "Noem twee dokumente wat 'n persoon nodig het om 'n spaarrekening by 'n bank oop te maak.",
+        "model": "'n Identiteitsdokument en bewys van adres (by sommige banke ook 'n eerste deposito).",
+        "points": ["Identiteitsdokument (ID)", "Bewys van adres / woonplek (of eerste deposito)"]
+      }
+    }
+  ]
+}

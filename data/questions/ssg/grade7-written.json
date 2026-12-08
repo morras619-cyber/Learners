@@ -1,0 +1,817 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "SSG",
+  "grade": 7,
+  "note": "Stage 48: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "questions": [
+    {
+      "id": "SSG-G7-T1-01-02-W1",
+      "objective": "SSG-G7-T1-01-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is the difference between lines of latitude and lines of longitude?",
+        "model": "Lines of latitude run east to west and measure how far north or south of the equator a place is. Lines of longitude run from pole to pole and measure how far east or west of the Greenwich Meridian a place is.",
+        "points": [
+          "Latitude: north or south of the equator (lines run east–west)",
+          "Longitude: east or west of the Greenwich (Prime) Meridian (lines run pole to pole)"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is die verskil tussen breedtelyne en lengtelyne?",
+        "model": "Breedtelyne loop van oos na wes en meet hoe ver noord of suid van die ewenaar 'n plek is. Lengtelyne loop van pool tot pool en meet hoe ver oos of wes van die Greenwich-meridiaan 'n plek is.",
+        "points": [
+          "Breedtegraad: noord of suid van die ewenaar (lyne loop oos–wes)",
+          "Lengtegraad: oos of wes van die Greenwich- (Nul-)meridiaan (lyne loop van pool tot pool)"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T1-01-02-W2",
+      "objective": "SSG-G7-T1-01-02",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Which line of latitude is at 0°?",
+        "model": "equator",
+        "points": ["Writes “equator”"],
+        "accept": ["equator"]
+      },
+      "af": {
+        "prompt": "Watter breedtelyn is by 0°?",
+        "model": "ewenaar",
+        "points": ["Skryf “ewenaar”"],
+        "accept": ["ewenaar"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "SSG-G7-T1-01-03-W1",
+      "objective": "SSG-G7-T1-01-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How do you use the index of a street guide to find a street?",
+        "model": "Look up the street name in the alphabetical index, note the page number and the grid reference, then turn to that page and look in that grid square.",
+        "points": [
+          "Find the street in the (alphabetical) index for the page and grid reference",
+          "Turn to the page and find the grid square"
+        ]
+      },
+      "af": {
+        "prompt": "Hoe gebruik jy die indeks van 'n straatgids om 'n straat te vind?",
+        "model": "Soek die straatnaam in die alfabetiese indeks, skryf die bladsynommer en die ruitverwysing neer, blaai dan na daardie bladsy en kyk in daardie ruit.",
+        "points": [
+          "Vind die straat in die (alfabetiese) indeks vir die bladsy en ruitverwysing",
+          "Blaai na die bladsy en vind die ruit"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T1-01-04-W1",
+      "objective": "SSG-G7-T1-01-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Thandi gives a visitor directions from the taxi rank to the library. Name two things she should include so that the visitor does not get lost.",
+        "model": "Landmarks to look out for (such as a church or garage) and the directions to turn left or right (also street names and roughly how far to walk).",
+        "points": [
+          "Landmarks / things to look out for",
+          "Directions (left / right, compass directions) or street names or distances"
+        ]
+      },
+      "af": {
+        "prompt": "Thandi gee vir 'n besoeker aanwysings van die taxistaanplek na die biblioteek. Noem twee dinge wat sy moet insluit sodat die besoeker nie verdwaal nie.",
+        "model": "Bakens om na te kyk (soos 'n kerk of garage) en wanneer om links of regs te draai (ook straatname en ongeveer hoe ver om te loop).",
+        "points": [
+          "Bakens / dinge om na uit te kyk",
+          "Rigtings (links / regs, kompasrigtings) of straatname of afstande"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T1-01-05-W1",
+      "objective": "SSG-G7-T1-01-05",
+      "format": "on_paper",
+      "marks": 4,
+      "en": {
+        "prompt": "On paper, draw a sketch map of a made-up neighbourhood with a school, a shop, a river and a road.",
+        "model": "A neat sketch map with a title, a north arrow, a key with symbols for the school, shop, river and road, and a simple scale.",
+        "points": ["A title", "A north arrow", "A key with symbols", "A scale"]
+      },
+      "af": {
+        "prompt": "Teken op papier 'n sketskaart van 'n opgemaakte woonbuurt met 'n skool, 'n winkel, 'n rivier en 'n pad.",
+        "model": "'n Netjiese sketskaart met 'n titel, 'n noordpyl, 'n sleutel met simbole vir die skool, winkel, rivier en pad, en 'n eenvoudige skaal.",
+        "points": ["'n Titel", "'n Noordpyl", "'n Sleutel met simbole", "'n Skaal"]
+      }
+    },
+    {
+      "id": "SSG-G7-T1-01-05-W2",
+      "objective": "SSG-G7-T1-01-05",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why does a map need a key?",
+        "model": "A map uses symbols and colours to show features. The key explains what each symbol or colour means so that we can read the map.",
+        "points": ["Maps use symbols / colours", "The key explains what the symbols mean"]
+      },
+      "af": {
+        "prompt": "Waarom het 'n kaart 'n sleutel nodig?",
+        "model": "'n Kaart gebruik simbole en kleure om kenmerke te wys. Die sleutel verduidelik wat elke simbool of kleur beteken sodat ons die kaart kan lees.",
+        "points": [
+          "Kaarte gebruik simbole / kleure",
+          "Die sleutel verduidelik wat die simbole beteken"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T1-01-06-W1",
+      "objective": "SSG-G7-T1-01-06",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Explain the difference between a large-scale map and a small-scale map.",
+        "model": "A large-scale map shows a small area in a lot of detail (like a street map). A small-scale map shows a large area with little detail (like a map of the world).",
+        "points": [
+          "Large scale: small area, lots of detail",
+          "Small scale: large area, little detail"
+        ]
+      },
+      "af": {
+        "prompt": "Verduidelik die verskil tussen 'n grootskaalse kaart en 'n kleinskaalse kaart.",
+        "model": "'n Grootskaalse kaart wys 'n klein gebied met baie besonderhede (soos 'n straatkaart). 'n Kleinskaalse kaart wys 'n groot gebied met min besonderhede (soos 'n wêreldkaart).",
+        "points": [
+          "Grootskaals: klein gebied, baie besonderhede",
+          "Kleinskaals: groot gebied, min besonderhede"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T1-01-06-W2",
+      "objective": "SSG-G7-T1-01-06",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Change the word scale “1 cm represents 5 km” into a line scale. Describe what your line scale would look like.",
+        "model": "A straight line divided into 1 cm parts, marked 0, 5, 10, 15 km and so on, with “km” written at the end.",
+        "points": ["A line divided into equal 1 cm parts", "Marked 0, 5, 10, 15 … km"]
+      },
+      "af": {
+        "prompt": "Verander die woordskaal “1 cm stel 5 km voor” in 'n lynskaal. Beskryf hoe jou lynskaal sal lyk.",
+        "model": "'n Reguit lyn verdeel in dele van 1 cm, gemerk 0, 5, 10, 15 km ensovoorts, met “km” aan die einde geskryf.",
+        "points": ["'n Lyn verdeel in gelyke dele van 1 cm", "Gemerk 0, 5, 10, 15 … km"]
+      }
+    },
+    {
+      "id": "SSG-G7-T1-01-08-W1",
+      "objective": "SSG-G7-T1-01-08",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How would you measure the distance along a winding road on a map?",
+        "model": "Lay a piece of string along the road, following every bend, mark the end, then straighten the string and measure it against the line scale.",
+        "points": [
+          "Use string (or the edge of paper) to follow the bends of the road",
+          "Straighten it and measure it against the (line) scale"
+        ]
+      },
+      "af": {
+        "prompt": "Hoe sal jy die afstand langs 'n kronkelende pad op 'n kaart meet?",
+        "model": "Lê 'n stuk tou langs die pad en volg elke draai, merk die einde, maak dan die tou reguit en meet dit teen die lynskaal.",
+        "points": [
+          "Gebruik tou (of die rand van papier) om die draaie van die pad te volg",
+          "Maak dit reguit en meet dit teen die (lyn)skaal"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T1-01-07-W1",
+      "objective": "SSG-G7-T1-01-07",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why is the distance “as the crow flies” between two towns usually shorter than the distance by road?",
+        "model": "“As the crow flies” is a straight line (direct route). Roads bend around mountains, rivers and buildings, so the road (indirect route) is longer.",
+        "points": [
+          "“As the crow flies” is a straight / direct line",
+          "Roads bend and go around obstacles (indirect route)"
+        ]
+      },
+      "af": {
+        "prompt": "Waarom is die afstand “soos die kraai vlieg” tussen twee dorpe gewoonlik korter as die afstand per pad?",
+        "model": "“Soos die kraai vlieg” is 'n reguit lyn (direkte roete). Paaie draai om berge, riviere en geboue, dus is die pad ('n indirekte roete) langer.",
+        "points": [
+          "“Soos die kraai vlieg” is 'n reguit / direkte lyn",
+          "Paaie draai en gaan om hindernisse (indirekte roete)"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T2-01-01-W1",
+      "objective": "SSG-G7-T2-01-01",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "Name the three layers of the Earth, from the outside to the centre.",
+        "model": "The crust, the mantle and the core.",
+        "points": ["Crust (outside)", "Mantle", "Core (centre)"]
+      },
+      "af": {
+        "prompt": "Noem die drie lae van die Aarde, van buite na die middel.",
+        "model": "Die kors, die mantel en die kern.",
+        "points": ["Kors (buite)", "Mantel", "Kern (middel)"]
+      }
+    },
+    {
+      "id": "SSG-G7-T2-01-01-W2",
+      "objective": "SSG-G7-T2-01-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What are tectonic plates, and why do they move?",
+        "model": "They are large pieces of the Earth's crust. They move slowly because of currents in the hot, soft mantle underneath them.",
+        "points": [
+          "Large pieces / sections of the Earth's crust",
+          "They move because of (convection) currents in the mantle"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is tektoniese plate, en waarom beweeg hulle?",
+        "model": "Hulle is groot stukke van die Aarde se kors. Hulle beweeg stadig as gevolg van strome in die warm, sagte mantel onder hulle.",
+        "points": [
+          "Groot stukke / dele van die Aarde se kors",
+          "Hulle beweeg as gevolg van (konveksie)strome in die mantel"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T2-01-02-W1",
+      "objective": "SSG-G7-T2-01-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why are many volcanoes found around the edge of the Pacific Ocean?",
+        "model": "That is where tectonic plates meet. Magma rises through cracks where plates move apart or where one plate sinks under another (the “Ring of Fire”).",
+        "points": [
+          "Plates meet there / plate boundaries (“Ring of Fire”)",
+          "Magma rises through the cracks / weak places where plates move"
+        ]
+      },
+      "af": {
+        "prompt": "Waarom word baie vulkane rondom die rand van die Stille Oseaan gevind?",
+        "model": "Dit is waar tektoniese plate bymekaarkom. Magma styg deur krake op waar plate uitmekaar beweeg of waar een plaat onder 'n ander insak (die “Ring van Vuur”).",
+        "points": [
+          "Plate kom daar bymekaar / plaatgrense (“Ring van Vuur”)",
+          "Magma styg deur die krake / swak plekke waar plate beweeg"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T2-01-02-W2",
+      "objective": "SSG-G7-T2-01-02",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "What is melted rock called when it comes out of a volcano onto the surface?",
+        "model": "lava",
+        "points": ["Writes “lava”"],
+        "accept": ["lava"]
+      },
+      "af": {
+        "prompt": "Wat word gesmelte rots genoem wanneer dit uit 'n vulkaan op die oppervlak kom?",
+        "model": "lawa",
+        "points": ["Skryf “lawa”"],
+        "accept": ["lawa", "lava"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "SSG-G7-T2-01-03-W1",
+      "objective": "SSG-G7-T2-01-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What causes an earthquake?",
+        "model": "Tectonic plates push against each other or slide past each other. Pressure builds up until the rocks suddenly move, which shakes the ground.",
+        "points": [
+          "Plates move / push / slide past each other",
+          "Pressure is suddenly released, making the ground shake"
+        ]
+      },
+      "af": {
+        "prompt": "Wat veroorsaak 'n aardbewing?",
+        "model": "Tektoniese plate druk teen mekaar of gly by mekaar verby. Druk bou op totdat die rotse skielik beweeg, wat die grond laat skud.",
+        "points": [
+          "Plate beweeg / druk / gly by mekaar verby",
+          "Druk word skielik vrygestel, wat die grond laat skud"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T2-01-04-W1",
+      "objective": "SSG-G7-T2-01-04",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "Give three effects of a strong earthquake on a city.",
+        "model": "Buildings and roads collapse, people are injured or killed, and people lose their homes. Fires can break out and diseases spread when water pipes break.",
+        "points": [
+          "One effect (injury / loss of life, damaged buildings / roads, homeless people)",
+          "A second effect (fires, disease, no water / electricity, tsunami)",
+          "A third, different effect"
+        ]
+      },
+      "af": {
+        "prompt": "Gee drie gevolge van 'n sterk aardbewing op 'n stad.",
+        "model": "Geboue en paaie stort in, mense word beseer of dood, en mense verloor hul huise. Brande kan uitbreek en siektes versprei wanneer waterpype breek.",
+        "points": [
+          "Een gevolg (beserings / lewensverlies, beskadigde geboue / paaie, haweloses)",
+          "'n Tweede gevolg (brande, siekte, geen water / elektrisiteit, tsoenami)",
+          "'n Derde, ander gevolg"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T2-01-04-W2",
+      "objective": "SSG-G7-T2-01-04",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "What do we call a huge sea wave caused by an earthquake under the sea?",
+        "model": "tsunami",
+        "points": ["Writes “tsunami”"],
+        "accept": ["tsunami", "tsunamis"]
+      },
+      "af": {
+        "prompt": "Wat noem ons 'n reusagtige seegolf wat deur 'n aardbewing onder die see veroorsaak word?",
+        "model": "tsoenami",
+        "points": ["Skryf “tsoenami”"],
+        "accept": ["tsoenami", "tsunami"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "SSG-G7-T2-01-05-W1",
+      "objective": "SSG-G7-T2-01-05",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two ways in which people in an earthquake area can prepare for an earthquake.",
+        "model": "Build buildings that can bend without falling, and practise earthquake drills (“drop, cover and hold on”). Keep an emergency kit with water, food and a torch.",
+        "points": [
+          "One way (earthquake-proof buildings, drills, emergency kit, warning systems)",
+          "A second, different way"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee maniere waarop mense in 'n aardbewinggebied vir 'n aardbewing kan voorberei.",
+        "model": "Bou geboue wat kan buig sonder om om te val, en oefen aardbewingdrills (“val, skuil en hou vas”). Hou 'n noodpakkie met water, kos en 'n flits.",
+        "points": [
+          "Een manier (aardbewingbestande geboue, drills, noodpakkie, waarskuwingstelsels)",
+          "'n Tweede, ander manier"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T2-01-06-W1",
+      "objective": "SSG-G7-T2-01-06",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Explain how cutting down trees and removing plants can make floods worse.",
+        "model": "Without plants, rain is not slowed down or soaked up, so the water runs off quickly into rivers. Soil also washes into the rivers and makes them shallower.",
+        "points": [
+          "Less water is soaked up / water runs off faster",
+          "Rivers fill quickly (soil washes in) so they overflow"
+        ]
+      },
+      "af": {
+        "prompt": "Verduidelik hoe die afkap van bome en verwydering van plante vloede erger kan maak.",
+        "model": "Sonder plante word reën nie vertraag of opgesuig nie, dus loop die water vinnig na riviere af. Grond spoel ook in die riviere in en maak hulle vlakker.",
+        "points": [
+          "Minder water word opgesuig / water loop vinniger af",
+          "Riviere vul vinnig (grond spoel in) sodat hulle oorloop"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T2-01-07-W1",
+      "objective": "SSG-G7-T2-01-07",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "Give three effects of a flood on people living near a river.",
+        "model": "People can drown or be injured, homes and fields are washed away, and diseases spread from dirty water. Roads and bridges are damaged.",
+        "points": [
+          "One effect (injury / loss of life, people lose homes / displaced)",
+          "A second effect (disease, damaged crops / fields, soil erosion)",
+          "A third effect (damaged roads, bridges, buildings, infrastructure)"
+        ]
+      },
+      "af": {
+        "prompt": "Gee drie gevolge van 'n vloed op mense wat naby 'n rivier woon.",
+        "model": "Mense kan verdrink of beseer word, huise en landerye word weggespoel, en siektes versprei uit vuil water. Paaie en brûe word beskadig.",
+        "points": [
+          "Een gevolg (beserings / lewensverlies, mense verloor huise / ontheemd)",
+          "'n Tweede gevolg (siekte, beskadigde oeste / landerye, gronderosie)",
+          "'n Derde gevolg (beskadigde paaie, brûe, geboue, infrastruktuur)"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T2-01-08-W1",
+      "objective": "SSG-G7-T2-01-08",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two ways in which a town can reduce the damage caused by floods.",
+        "model": "Do not allow houses to be built on the flood plain, and build walls or dams to control the river. Warning systems can tell people to leave in time.",
+        "points": [
+          "One way (no building on flood plains, dams / walls / levees, planting vegetation, clearing drains)",
+          "A second way (early warning systems, evacuation plans)"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee maniere waarop 'n dorp die skade van vloede kan verminder.",
+        "model": "Moenie toelaat dat huise op die vloedvlakte gebou word nie, en bou mure of damme om die rivier te beheer. Waarskuwingstelsels kan mense betyds laat weggaan.",
+        "points": [
+          "Een manier (geen bouwerk op vloedvlaktes, damme / mure / walle, plante plant, dreine skoonmaak)",
+          "'n Tweede manier (vroeë waarskuwingstelsels, ontruimingsplanne)"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T3-01-01-W1",
+      "objective": "SSG-G7-T3-01-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is the birth rate, and what is the death rate?",
+        "model": "The birth rate is the number of babies born per 1 000 people in a year. The death rate is the number of people who die per 1 000 people in a year.",
+        "points": [
+          "Birth rate: births per 1 000 people per year",
+          "Death rate: deaths per 1 000 people per year"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is die geboortesyfer, en wat is die sterftesyfer?",
+        "model": "Die geboortesyfer is die aantal babas wat per 1 000 mense in 'n jaar gebore word. Die sterftesyfer is die aantal mense wat per 1 000 mense in 'n jaar sterf.",
+        "points": [
+          "Geboortesyfer: geboortes per 1 000 mense per jaar",
+          "Sterftesyfer: sterftes per 1 000 mense per jaar"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T3-01-01-W2",
+      "objective": "SSG-G7-T3-01-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "A country has a birth rate of 30 and a death rate of 10 per 1 000. Will its population grow or shrink? Explain.",
+        "model": "It will grow, because more people are born than die (20 more per 1 000 people each year).",
+        "points": ["It grows", "Births are more than deaths (natural increase of 20 per 1 000)"]
+      },
+      "af": {
+        "prompt": "'n Land het 'n geboortesyfer van 30 en 'n sterftesyfer van 10 per 1 000. Sal sy bevolking groei of krimp? Verduidelik.",
+        "model": "Dit sal groei, omdat meer mense gebore word as wat sterf (20 meer per 1 000 mense elke jaar).",
+        "points": [
+          "Dit groei",
+          "Geboortes is meer as sterftes (natuurlike aanwas van 20 per 1 000)"
+        ]
+      },
+      "reasonNeedsFirst": true
+    },
+    {
+      "id": "SSG-G7-T3-01-02-W1",
+      "objective": "SSG-G7-T3-01-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is life expectancy? Give one reason why it is higher in some countries than in others.",
+        "model": "Life expectancy is the average number of years a person can expect to live. It is higher where people have good healthcare, clean water and enough food.",
+        "points": [
+          "The average number of years people are expected to live",
+          "A reason (better healthcare, clean water / sanitation, enough food, wealth)"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is lewensverwagting? Gee een rede waarom dit in sommige lande hoër is as in ander.",
+        "model": "Lewensverwagting is die gemiddelde aantal jare wat 'n persoon kan verwag om te lewe. Dit is hoër waar mense goeie gesondheidsorg, skoon water en genoeg kos het.",
+        "points": [
+          "Die gemiddelde aantal jare wat mense verwag word om te lewe",
+          "'n Rede (beter gesondheidsorg, skoon water / sanitasie, genoeg kos, rykdom)"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T3-01-03-W1",
+      "objective": "SSG-G7-T3-01-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Describe the pattern of world population growth from 1 AD to today.",
+        "model": "For a very long time the population grew slowly. From about 1800 it began to grow very quickly, so the line on the graph shoots up steeply.",
+        "points": [
+          "Slow growth for a long time (until about 1800 / the Industrial Revolution)",
+          "Very fast growth in the last 200 years (steep curve)"
+        ]
+      },
+      "af": {
+        "prompt": "Beskryf die patroon van wêreldbevolkingsgroei van 1 n.C. tot vandag.",
+        "model": "Vir 'n baie lang tyd het die bevolking stadig gegroei. Vanaf ongeveer 1800 het dit baie vinnig begin groei, sodat die lyn op die grafiek steil opskiet.",
+        "points": [
+          "Stadige groei vir 'n lang tyd (tot ongeveer 1800 / die Industriële Rewolusie)",
+          "Baie vinnige groei in die laaste 200 jaar (steil kurwe)"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T3-01-04-W1",
+      "objective": "SSG-G7-T3-01-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Name two illnesses that affect many people in Africa, and one way to prevent one of them.",
+        "model": "Malaria and tuberculosis (TB). Malaria can be prevented by sleeping under a mosquito net.",
+        "points": [
+          "Two illnesses (HIV and AIDS, TB, malaria, diarrhoea)",
+          "A correct way to prevent one of them (nets, clean water, vaccination, washing hands)"
+        ]
+      },
+      "af": {
+        "prompt": "Noem twee siektes wat baie mense in Afrika raak, en een manier om een van hulle te voorkom.",
+        "model": "Malaria en tuberkulose (TB). Malaria kan voorkom word deur onder 'n muskietnet te slaap.",
+        "points": [
+          "Twee siektes (MIV en vigs, TB, malaria, diarree)",
+          "'n Korrekte manier om een van hulle te voorkom (nette, skoon water, inenting, hande was)"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T3-01-05-W1",
+      "objective": "SSG-G7-T3-01-05",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is a pandemic? Give one example from the past.",
+        "model": "A pandemic is a disease that spreads across many countries or the whole world. An example is the Spanish flu of 1918.",
+        "points": [
+          "A disease that spreads across many countries / the world",
+          "An example: the Spanish flu (1918)"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is 'n pandemie? Gee een voorbeeld uit die verlede.",
+        "model": "'n Pandemie is 'n siekte wat oor baie lande of die hele wêreld versprei. 'n Voorbeeld is die Spaanse griep van 1918.",
+        "points": [
+          "'n Siekte wat oor baie lande / die wêreld versprei",
+          "'n Voorbeeld: die Spaanse griep (1918)"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T3-01-06-W1",
+      "objective": "SSG-G7-T3-01-06",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Explain how a war can affect the population of a country.",
+        "model": "People are killed, so the death rate goes up. Many people flee and become refugees in other countries, so the population gets smaller.",
+        "points": [
+          "More deaths / higher death rate",
+          "People flee / become refugees (migration), so the population decreases"
+        ]
+      },
+      "af": {
+        "prompt": "Verduidelik hoe 'n oorlog die bevolking van 'n land kan raak.",
+        "model": "Mense word doodgemaak, dus styg die sterftesyfer. Baie mense vlug en word vlugtelinge in ander lande, dus word die bevolking kleiner.",
+        "points": [
+          "Meer sterftes / hoër sterftesyfer",
+          "Mense vlug / word vlugtelinge (migrasie), dus neem die bevolking af"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T3-01-07-W1",
+      "objective": "SSG-G7-T3-01-07",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two scientific developments that helped people to live longer.",
+        "model": "Vaccines and medicines such as antibiotics, and better sanitation (clean water and sewage systems). Refrigeration also kept food safe.",
+        "points": [
+          "One development (vaccines, antibiotics / medicines, understanding germs)",
+          "A second, different development (sanitation, clean water, canned food, refrigeration)"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee wetenskaplike ontwikkelings wat mense gehelp het om langer te lewe.",
+        "model": "Entstof en medisyne soos antibiotika, en beter sanitasie (skoon water en rioolstelsels). Verkoeling het ook kos veilig gehou.",
+        "points": [
+          "Een ontwikkeling (entstof, antibiotika / medisyne, kennis van kieme)",
+          "'n Tweede, ander ontwikkeling (sanitasie, skoon water, ingemaakte kos, verkoeling)"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T3-01-08-W1",
+      "objective": "SSG-G7-T3-01-08",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How does better healthcare lower the infant mortality rate?",
+        "model": "Mothers and babies get check-ups, vaccinations and help at birth, so fewer babies die before their first birthday.",
+        "points": [
+          "Clinics / check-ups / vaccinations / trained help at birth",
+          "So fewer babies die (before age one)"
+        ]
+      },
+      "af": {
+        "prompt": "Hoe verlaag beter gesondheidsorg die kindersterftesyfer?",
+        "model": "Moeders en babas kry ondersoeke, inentings en hulp by geboorte, dus sterf minder babas voor hul eerste verjaardag.",
+        "points": [
+          "Klinieke / ondersoeke / inentings / opgeleide hulp by geboorte",
+          "Dus sterf minder babas (voor hulle een jaar oud is)"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T4-01-01-W1",
+      "objective": "SSG-G7-T4-01-01",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give one way in which people misuse (abuse) each of these natural resources: water and soil.",
+        "model": "Water: polluting rivers with factory waste or wasting water. Soil: overgrazing or poor farming that causes soil erosion.",
+        "points": [
+          "Water: pollution / wasting water",
+          "Soil: overgrazing / erosion / chemicals / poor farming"
+        ]
+      },
+      "af": {
+        "prompt": "Gee een manier waarop mense elk van hierdie natuurlike hulpbronne misbruik: water en grond.",
+        "model": "Water: riviere met fabrieksafval besoedel of water mors. Grond: oorbeweiding of swak boerdery wat gronderosie veroorsaak.",
+        "points": [
+          "Water: besoedeling / water mors",
+          "Grond: oorbeweiding / erosie / chemikalieë / swak boerdery"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T4-01-02-W1",
+      "objective": "SSG-G7-T4-01-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is conservation, and why is it important?",
+        "model": "Conservation means protecting and wisely using natural resources, plants and animals. It is important so that they are still there for future generations.",
+        "points": [
+          "Protecting / caring for / wise use of natural resources",
+          "So they last for the future / plants and animals do not die out"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is bewaring, en waarom is dit belangrik?",
+        "model": "Bewaring beteken om natuurlike hulpbronne, plante en diere te beskerm en verstandig te gebruik. Dit is belangrik sodat hulle nog daar sal wees vir toekomstige geslagte.",
+        "points": [
+          "Beskerm / versorg / verstandige gebruik van natuurlike hulpbronne",
+          "Sodat hulle vir die toekoms bly / plante en diere nie uitsterf nie"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T4-01-03-W1",
+      "objective": "SSG-G7-T4-01-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why does South Africa have marine reserves?",
+        "model": "To protect sea life such as fish and coral from overfishing and pollution, so that fish numbers can recover.",
+        "points": [
+          "To protect sea plants / animals / habitats",
+          "From overfishing / pollution, so numbers can recover"
+        ]
+      },
+      "af": {
+        "prompt": "Waarom het Suid-Afrika mariene reservate?",
+        "model": "Om seelewe soos vis en koraal teen oorbevissing en besoedeling te beskerm, sodat visgetalle kan herstel.",
+        "points": [
+          "Om seeplante / -diere / habitatte te beskerm",
+          "Teen oorbevissing / besoedeling, sodat getalle kan herstel"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T4-01-04-W1",
+      "objective": "SSG-G7-T4-01-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is eco-tourism, and how can it help a local community?",
+        "model": "Eco-tourism is travel to natural areas that cares for the environment. It brings jobs and money to local people, for example as guides or by selling crafts.",
+        "points": [
+          "Tourism to natural areas that protects / respects the environment",
+          "It creates jobs / income for local people"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is ekotoerisme, en hoe kan dit 'n plaaslike gemeenskap help?",
+        "model": "Ekotoerisme is reise na natuurgebiede wat vir die omgewing omgee. Dit bring werk en geld vir plaaslike mense, byvoorbeeld as gidse of deur handwerk te verkoop.",
+        "points": [
+          "Toerisme na natuurgebiede wat die omgewing beskerm / respekteer",
+          "Dit skep werk / inkomste vir plaaslike mense"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T4-01-05-W1",
+      "objective": "SSG-G7-T4-01-05",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "A pie chart shows who uses South Africa's water. Which user takes the biggest share, and why does it need so much?",
+        "model": "Agriculture (irrigation of crops) uses the biggest share, because crops need a lot of water to grow, especially in a dry country.",
+        "points": [
+          "Agriculture / farming / irrigation",
+          "Crops need a lot of water to grow (dry country, little rain)"
+        ]
+      },
+      "af": {
+        "prompt": "'n Sirkeldiagram wys wie Suid-Afrika se water gebruik. Watter gebruiker neem die grootste deel, en waarom het dit soveel nodig?",
+        "model": "Landbou (besproeiing van gewasse) gebruik die grootste deel, omdat gewasse baie water nodig het om te groei, veral in 'n droë land.",
+        "points": [
+          "Landbou / boerdery / besproeiing",
+          "Gewasse het baie water nodig om te groei (droë land, min reën)"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T4-01-06-W1",
+      "objective": "SSG-G7-T4-01-06",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why is South Africa called a water-scarce country?",
+        "model": "It gets less rain than the world average, and the rain is uneven: the west is very dry. Much water evaporates in the heat, while the demand for water keeps growing.",
+        "points": [
+          "Low / uneven rainfall (less than the world average)",
+          "High evaporation or growing demand from more people"
+        ]
+      },
+      "af": {
+        "prompt": "Waarom word Suid-Afrika 'n waterskaars land genoem?",
+        "model": "Dit kry minder reën as die wêreldgemiddeld, en die reën is ongelyk versprei: die weste is baie droog. Baie water verdamp in die hitte, terwyl die vraag na water aanhou groei.",
+        "points": [
+          "Lae / ongelyke reënval (minder as die wêreldgemiddeld)",
+          "Hoë verdamping of groeiende vraag van meer mense"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T4-01-07-W1",
+      "objective": "SSG-G7-T4-01-07",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two ways to keep a river healthy.",
+        "model": "Do not throw rubbish or chemicals into the river, and remove alien plants that use a lot of water. Keep plants growing along the banks to stop erosion.",
+        "points": [
+          "One way (no dumping / pollution, clean-ups)",
+          "A second way (remove alien plants, protect the catchment / riverbanks, prevent erosion)"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee maniere om 'n rivier gesond te hou.",
+        "model": "Moenie rommel of chemikalieë in die rivier gooi nie, en verwyder uitheemse plante wat baie water gebruik. Hou plante langs die walle om erosie te keer.",
+        "points": [
+          "Een manier (geen storting / besoedeling, skoonmaakaksies)",
+          "'n Tweede manier (verwyder uitheemse plante, beskerm die opvanggebied / rivierwalle, voorkom erosie)"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G7-T4-01-07-W2",
+      "objective": "SSG-G7-T4-01-07",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "What do we call the area of land from which rain water drains into a river?",
+        "model": "catchment",
+        "points": ["Writes “catchment” (area)"],
+        "accept": ["catchment", "watershed"]
+      },
+      "af": {
+        "prompt": "Wat noem ons die gebied waarvandaan reënwater in 'n rivier afloop?",
+        "model": "opvanggebied",
+        "points": ["Skryf “opvanggebied”"],
+        "accept": ["opvanggebied", "opvangsgebied", "waterskeiding"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    }
+  ]
+}
