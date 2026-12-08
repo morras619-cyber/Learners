@@ -111,7 +111,7 @@ export function EventCard({
         </form>
       )}
       {check && <CheckButton eventId={event.id} check={check} m={m} />}
-      {canTest && !check && (
+      {canTest && (
         <form action={startTestAction.bind(null, event.id)}>
           <button
             type="submit"
