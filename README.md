@@ -755,7 +755,13 @@ that is already in the database.
     year-end language tests. Life Orientation questions never speak to the child about
     themselves and never cover puberty or abuse (a test checks every file). Review sheets,
     Word documents, browser test with two phones, screenshots
-    (`docs/screenshots/stage48-*.png`) - **48a built, waiting for approval**; 48b (Grade 4)
-    and 48c (Grade 5) to follow.
+    (`docs/screenshots/stage48-*.png`) - **48a done** (approved 8 December 2026); 48b (Grade 4)
+    and 48c (Grade 5) **paused** while Stage 49 goes deep.
+45. The Learning Brain, proven on Grade 6 fractions
+    ([plan](docs/specs/stage-49-learning-brain.md)): help, then try again after every wrong
+    answer in every subject; one evidence record per child and skill with four levels (getting
+    it, can do it alone, remembers it, can use it); hands-on fraction pieces and other ways of
+    teaching; transfer questions; a weekly rhythm and a weekly parent report; a pilot plan. No
+    AI marking (founder decision) - **plan written, waiting for approval**.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

@@ -1,6 +1,6 @@
 # Stage 48: Written answers for Grades 7, 4 and 5
 
-Status: **approved by the founder with all suggestions (8 December 2026); 48a (Grade 7) built (section 9), waiting for approval.**
+Status: **approved by the founder with all suggestions (8 December 2026); 48a (Grade 7) built (section 9) and approved 8 December 2026; 48b and 48c paused while Stage 49 (the Learning Brain) is built.**
 
 Founder decision (8 December 2026): after Stage 47, add written answers to practice tests for
 Grades 7, 4 and 5, in that order, as Stage 46 did for Grade 6. Grades 1-3 get none (they are
@@ -170,3 +170,12 @@ current code leaves them out. Any other change I will tell you about first.
   `docs/screenshots/stage48-*.png`.
 - **Flagged:** the History plan says slavery was abolished in 1836; history books give 1834
   (with "apprenticeship" until 1838). No question asks for the year.
+
+## 10. The founder's answers on 48a (8 December 2026)
+
+- 48a approved as built.
+- Substance abuse stays out of Life Orientation written questions.
+- The 1836 / 1834 date for the abolition of slavery goes to the History teacher reviewer (no
+  question asks for the year).
+- 48b (Grade 4) and 48c (Grade 5) are paused: the founder's new direction (the Learning Brain,
+  `stage-49-learning-brain.md`) comes first.
