@@ -199,7 +199,8 @@ describe("practising tap questions", () => {
       const answer = await scriptedAnswer(db, id, i, right);
       const r = await submitAnswer(db, child.id, { sessionId: id, index: i, answer });
       expect(r.ok && r.correct, `${list[i].authoredKey} ${answer}`).toBe(right);
-      if (r.ok) expect(r.correctAnswer).toBe(list[i].answer);
+      // A wrong answer opens help (Stage 49a), and then the answer stays secret.
+      if (r.ok) expect(r.correctAnswer).toBe(r.help ? "" : list[i].answer);
     }
     const attempts = await db.attempt.findMany({
       where: { practiceSessionId: id },

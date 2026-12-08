@@ -3,6 +3,7 @@
  * results with XP at the end. Another child cannot open that practice session.
  */
 import { expect, test, type Page } from "@playwright/test";
+import { bigTargets, check } from "./a11y";
 import { freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
 
 test.beforeEach(({ page }) => freshVisitor(page));
@@ -146,14 +147,41 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
       await buttons.filter({ hasText: new RegExp(`^${pick}$`) }).click();
     }
     const result = page.locator("[data-result]").filter({ visible: true });
-    await expect(result).toHaveAttribute("data-result", i === 0 ? "wrong" : "right");
     if (i === 0) {
-      await expect(result).toContainText("The answer is");
-      // After a mistake the teacher walks through the child's own question.
-      await expect(tutor).toBeVisible();
+      // Stage 49a: not quite. No answer yet: help, and the same question again.
+      const again = page.getByTestId("help-again").filter({ visible: true });
+      await expect(again).toContainText("Not quite. Have another look.");
+      await expect(result).toHaveCount(0);
+      await expect(visible(page, /The answer is|The right answer/)).toHaveCount(0);
+      await expect(page.getByTestId("show-answer").filter({ visible: true })).toBeVisible();
+      await check(page, "help after a wrong answer");
+      await bigTargets(page, "help after a wrong answer");
+      await page.screenshot({ path: test.info().outputPath("stage49-1-not-quite.png") });
+      const box = page.getByLabel("Your answer");
+      if (await box.count()) {
+        await expect(again).toContainText("You said 1 234 567.");
+        await box.fill(solve(prompt, []));
+        await page.getByRole("button", { name: "Check" }).click();
+      } else {
+        const buttons = page.getByTestId("choices").filter({ visible: true }).getByRole("button");
+        // The wrong choice is greyed out and cannot be tapped again.
+        await expect(buttons.and(page.locator("[data-tried]"))).toHaveCount(1);
+        await expect(buttons.and(page.locator("[data-tried]"))).toBeDisabled();
+        const choices = (await buttons.allInnerTexts()).map((t) => t.trim());
+        const solved = solve(prompt, choices);
+        const right = choices.find((c) => num(c) === num(solved))!;
+        await buttons.filter({ hasText: new RegExp(`^${right}$`) }).click();
+      }
+      // Right on the second try: praised for trying again, and the smart way is offered.
+      await expect(result).toHaveAttribute("data-result", "right");
+      await expect(result).toContainText("You got it! Well done for trying again.");
+      await page.screenshot({ path: test.info().outputPath("stage49-2-got-it.png") });
+      await page.getByRole("button", { name: "See the smart way" }).click();
       await expect(tutor).toContainText(`Your question: ${prompt}`);
       await page.keyboard.press("Escape");
       await expect(tutor).toBeHidden();
+    } else {
+      await expect(result).toHaveAttribute("data-result", "right");
     }
     if (i === 1) {
       await page.getByRole("button", { name: "See the smart way" }).click();
@@ -168,7 +196,9 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
 
   // Right answers in a row climbed to bigger numbers, typed on the number pad.
   expect(typedAnswers).toBeGreaterThan(0);
+  // Only first tries count; the question put right after help is mentioned apart.
   await expect(page.getByRole("heading", { name: "You got 9 out of 10!" })).toBeVisible();
+  await expect(visible(page, "You worked out 1 more with help.")).toBeVisible();
   await expect(visible(page, /^\+\d+ XP$/)).toBeVisible();
 
   await expect(visible(page, "10 more XP to unlock the cap.")).toBeVisible();
@@ -248,11 +278,16 @@ test("a child who learns in Afrikaans sees Afrikaans screens, questions and tuto
   expect(prompt).toMatch(/= □$|Watter getal|Hoeveel/); // sums, multiples and stories, in Afrikaans
   await page.getByTestId("choices").filter({ visible: true }).getByRole("button").first().click();
   const result = page.locator("[data-result]").filter({ visible: true });
-  await expect(result).toBeVisible();
-  if ((await result.getAttribute("data-result")) === "wrong") {
-    await expect(result).toContainText("Die antwoord is");
-    await expect(tutor).toContainText("Jou vraag:");
-    await tutor.getByRole("button", { name: "Maak toe" }).click();
+  const showAnswer = page.getByRole("button", { name: "Wys my die antwoord" });
+  await expect(result.or(showAnswer).first()).toBeVisible();
+  if (await showAnswer.isVisible()) {
+    // Help in Afrikaans (Stage 49a), then "Show me the answer".
+    await expect(
+      page.getByTestId("help-again").or(page.getByTestId("help-explained")).first(),
+    ).toContainText(/Nie heeltemal nie\. Kyk weer\.|Só werk dit\./);
+    await showAnswer.click();
+    await expect(result).toContainText("Hier is die antwoord. Kom ons hou aan oefen.");
+    await expect(result).toContainText("Die regte antwoord:");
   }
   await expect(page.getByRole("button", { name: "Volgende", exact: true })).toBeVisible();
 });

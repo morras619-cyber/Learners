@@ -8,7 +8,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
-import { freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import { freshVisitor, signUpConfirmedParent, uniqueEmail, finishHelp } from "./helpers";
 
 test.beforeEach(({ page }) => freshVisitor(page));
 
@@ -48,7 +48,7 @@ async function answer(page: Page) {
   } else {
     await page.getByTestId("choices").getByRole("button").first().click();
   }
-  await expect(page.getByRole("status")).toBeVisible();
+  await finishHelp(page);
 }
 
 const shot = (page: Page, info: TestInfo, name: string) =>

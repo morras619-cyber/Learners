@@ -7,10 +7,10 @@ import { Buddy, StarBurst, type BuddyMood } from "@/components/kids/Buddy";
 import { playLevelUp, playRight, playTryAgain } from "@/components/kids/sounds";
 import { Tutor } from "@/components/kids/Tutor";
 import { messagesFor } from "@/i18n";
-import type { AnswerResult } from "@/practice/session";
+import type { AnswerResult, Explained, HelpResult, HelpView } from "@/practice/session";
 import type { Step } from "@/practice/tutor";
 import type { Visual as VisualData } from "@/practice/visuals";
-import { answerAction, tutorExampleAction } from "../actions";
+import { answerAction, helpAction, tutorExampleAction } from "../actions";
 import { Visual } from "@/components/kids/Visual";
 import type { TapView } from "@/questions/formats";
 import { TapAnswer } from "./TapAnswer";
@@ -45,6 +45,25 @@ type Props = {
   /** Memory and mastery challenges (Stage 34): no Hint or "Show me how" before answering. */
   noHints?: boolean;
   grade: number;
+  /** Stage 49a: help still open on this question (after a reload). */
+  help?: HelpView | null;
+};
+
+/** The question on screen: the round's own, or a twin during help. */
+type Shown = {
+  type: "numeric" | "multiple_choice" | "tap";
+  prompt: string;
+  tap: TapView | null;
+  choices?: string[];
+  visual: VisualData | null;
+  level: number | null;
+};
+
+/** How the help ended (Stage 49a). */
+type Done = {
+  outcome: Extract<HelpResult, { ok: true }>["outcome"];
+  explained: Explained;
+  finished: boolean;
 };
 
 type Lesson = { heading: string; prompt: string; steps: Step[] };
@@ -80,10 +99,24 @@ export function NumberPad({
 }
 
 export function QuestionCard(props: Props) {
-  const { sessionId, index, total, type, prompt, choices, visual, level, buddy, startWithTutor } =
-    props;
+  const { sessionId, index, total, buddy, startWithTutor } = props;
   const m = messagesFor(props.language);
   const t = m.kids;
+  const own: Shown = {
+    type: props.type,
+    prompt: props.prompt,
+    tap: props.tap,
+    choices: props.choices,
+    visual: props.visual,
+    level: props.level,
+  };
+  // Stage 49a: the open help step, the question on screen, and how the help ended.
+  const [help, setHelp] = useState<HelpView | null>(props.help ?? null);
+  const [q, setQ] = useState<Shown>(props.help?.step === "twin" ? props.help.twin : own);
+  const [done, setDone] = useState<Done | null>(null);
+  // A new key starts the answer area afresh for each try.
+  const [tryKey, setTryKey] = useState(0);
+  const { type, prompt, choices, visual, level } = q;
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [hintOpen, setHintOpen] = useState(false);
   const [loadingLesson, startLoadingLesson] = useTransition();
@@ -114,30 +147,72 @@ export function QuestionCard(props: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only once, when the question appears
   }, [startWithTutor]);
 
-  /** After answering: the tutor works through THIS question. */
-  function showOwn(f: Feedback) {
-    if (f.tutor) setLesson({ heading: m.tutorUi.yourQuestion, prompt, steps: f.tutor });
+  /** After answering: the tutor works through THIS question (or the first one, before a twin). */
+  function showOwn(f: { tutor: Step[] | null }, forPrompt = prompt) {
+    if (f.tutor) setLesson({ heading: m.tutorUi.yourQuestion, prompt: forPrompt, steps: f.tutor });
   }
 
-  const mood: BuddyMood = !feedback
-    ? "idle"
-    : feedback.levelUp
-      ? "cheering"
-      : feedback.correct
-        ? "happy"
-        : "thinking";
+  const doneRight = done?.outcome === "got_it" || done?.outcome === "twin_right";
+  const mood: BuddyMood = done
+    ? doneRight
+      ? "happy"
+      : "thinking"
+    : help
+      ? "thinking"
+      : !feedback
+        ? "idle"
+        : feedback.levelUp
+          ? "cheering"
+          : feedback.correct
+            ? "happy"
+            : "thinking";
+
+  /** Stage 49a: show the next help step (a fresh try). */
+  function openHelp(h: HelpView) {
+    setHelp(h);
+    setTyped("");
+    setHintOpen(false);
+    setTryKey((k) => k + 1);
+    if (h.step === "twin") setQ(h.twin);
+  }
+
+  function handleHelp(r: HelpResult) {
+    if (!r.ok) {
+      if (r.reason === "not_a_number") setMessage(t.typeANumber);
+      else if (r.reason === "cannot_mark") setMessage(t.finishFirst);
+      else router.refresh();
+      return;
+    }
+    if (r.outcome === "twin" && r.help) {
+      playTryAgain();
+      openHelp(r.help);
+      return;
+    }
+    setHelp(null);
+    setDone({ outcome: r.outcome, explained: r.explained, finished: r.finished });
+    if (r.outcome === "got_it" || r.outcome === "twin_right") playRight();
+    else if (r.outcome !== "shown") playTryAgain();
+  }
 
   function send(answer: string) {
-    if (pending || feedback) return;
+    if (pending || feedback || done) return;
     setMessage(null);
     startTransition(async () => {
+      if (help) {
+        handleHelp(await helpAction({ sessionId, index, step: help.step, answer }));
+        return;
+      }
       const r = await answerAction({
         sessionId,
         index,
         answer,
         timeTakenMs: shownAt.current === null ? undefined : performance.now() - shownAt.current,
       });
-      if (r.ok) {
+      if (r.ok && r.help) {
+        // Not quite: help, then another try (Stage 49a). The answer stays a secret for now.
+        playTryAgain();
+        openHelp(r.help);
+      } else if (r.ok) {
         setFeedback(r);
         if (r.levelUp) playLevelUp();
         else if (r.correct) playRight();
@@ -150,16 +225,28 @@ export function QuestionCard(props: Props) {
     });
   }
 
+  /** "Show me the answer": the help ends at once. */
+  function giveUp() {
+    if (pending || !help) return;
+    startTransition(async () => {
+      handleHelp(await helpAction({ sessionId, index, step: help.step, gaveUp: true }));
+    });
+  }
+
+  const answering = !feedback && !done;
+  const ruledOut = help?.step === "again" ? help.ruledOut : [];
+  const h = m.help;
+
   function pressKey(key: string) {
     setMessage(null);
     setTyped((t) => (key === "delete" ? t.slice(0, -1) : t.length < 7 ? t + key : t));
   }
 
   return (
-    <div className="flex w-full flex-col items-center gap-3" data-format={props.tap?.format}>
+    <div className="flex w-full flex-col items-center gap-3" data-format={q.tap?.format}>
       <StatusRow
         grade={t.grade(props.grade)}
-        done={index + (feedback ? 1 : 0)}
+        done={index + (feedback || done ? 1 : 0)}
         total={total}
         text={t.questionOf(index + 1, total)}
         label={t.progress}
@@ -177,16 +264,42 @@ export function QuestionCard(props: Props) {
         }
       />
 
-      {props.tap?.passage && (
+      {/* Stage 49a: before a twin, the first question explained. */}
+      {help?.step === "twin" && answering && (
+        <div
+          data-testid="help-explained"
+          className={`w-full rounded-[24px] bg-white p-4 text-left text-xl text-zinc-900 ring-2 ring-[#8b80e8]/60 ${SOFT_SHADOW}`}
+        >
+          <p className="text-2xl font-extrabold text-[#2d2670]">{h.hereIsHow}</p>
+          <p className="mt-2 font-bold" data-testid="right-answer">
+            {t.rightAnswerWas} <FractionText text={help.first.correctAnswer} />
+          </p>
+          <p className="mt-2">{help.first.workedStep}</p>
+          {help.first.tutor && (
+            <button
+              type="button"
+              onClick={() => showOwn(help.first, props.prompt)}
+              className="mt-3 flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] px-4 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95"
+            >
+              <BulbIcon className="h-7 w-7" /> {m.tutorUi.showAgain}
+            </button>
+          )}
+          <p className="mt-4 text-2xl font-extrabold text-[#16756e]" data-testid="now-you">
+            {h.nowYou}
+          </p>
+        </div>
+      )}
+
+      {q.tap?.passage && (
         <article
           data-testid="passage"
           aria-labelledby="passage-title"
           className="w-full rounded-[20px] bg-white p-4 text-left text-xl leading-relaxed text-[#1b2540] ring-1 ring-[#d9d4ec]"
         >
           <h2 id="passage-title" className="mb-2 text-2xl font-extrabold">
-            {props.tap.passage.title}
+            {q.tap.passage.title}
           </h2>
-          {props.tap.passage.text.split(/\n\s*\n/).map((para, i) => (
+          {q.tap.passage.text.split(/\n\s*\n/).map((para, i) => (
             <p key={i} className="mb-3 whitespace-pre-line last:mb-0">
               {para}
             </p>
@@ -200,42 +313,69 @@ export function QuestionCard(props: Props) {
         character={
           <div className="relative">
             <Buddy {...buddy} mood={mood} size="sm" />
-            {feedback?.correct && <StarBurst />}
+            {(feedback?.correct || doneRight) && <StarBurst />}
           </div>
         }
       >
         {type === "tap" ? <span>{prompt}</span> : <FractionText text={prompt} />}
       </HelperBubble>
 
-      {props.tap && (
+      {q.tap && (
         <ReadToMe
           text={prompt}
-          language={props.tap.language ?? (props.language === "af" ? "af" : "en")}
+          language={q.tap.language ?? (props.language === "af" ? "af" : "en")}
           label={t.readToMe}
         />
       )}
 
-      {props.tap?.picture && (
+      {q.tap?.picture && (
         <p
           data-testid="picture"
           className="flex flex-col items-center rounded-[24px] bg-white px-6 py-3 ring-1 ring-[#d9d4ec]"
         >
           <span aria-hidden className="text-8xl leading-none">
-            {props.tap.picture.emoji}
+            {q.tap.picture.emoji}
           </span>
-          <span className={props.tap.showWords === false ? "sr-only" : "text-2xl font-extrabold"}>
-            {props.tap.picture.word}
+          <span className={q.tap.showWords === false ? "sr-only" : "text-2xl font-extrabold"}>
+            {q.tap.picture.word}
           </span>
         </p>
       )}
 
       {visual && <Visual visual={visual} language={props.language} />}
 
-      {!feedback && props.noHints && (
+      {/* Stage 49a: not quite. A hint (or "Show me how"), then the same question again. */}
+      {help?.step === "again" && answering && (
+        <div
+          role="status"
+          data-testid="help-again"
+          className="w-full rounded-[22px] bg-[#fff8e1] p-4 text-center text-xl font-semibold text-[#5c4300] ring-2 ring-[#ffc83d]"
+        >
+          <p className="text-2xl font-extrabold">{h.notQuite}</p>
+          {help.given && <p className="mt-1">{h.youSaid(help.given)}</p>}
+          {help.hint && (
+            <p data-testid="hint" className="mt-2 flex items-center justify-center gap-2">
+              <BulbIcon className="h-8 w-8 shrink-0" /> {help.hint}
+            </p>
+          )}
+          {help.canShowExample && !props.noHints && (
+            <button
+              type="button"
+              onClick={showExample}
+              disabled={loadingLesson}
+              className="mx-auto mt-3 flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] px-4 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95 disabled:opacity-60"
+            >
+              <BulbIcon className="h-8 w-8" /> {m.tutorUi.showMeHow}
+            </button>
+          )}
+        </div>
+      )}
+
+      {answering && !help && props.noHints && (
         <p className="text-lg font-semibold text-zinc-600">{m.activity.noHints}</p>
       )}
 
-      {!feedback && props.tap && !props.noHints && (
+      {answering && q.tap && !props.noHints && help?.step !== "again" && (
         <div className="flex w-full flex-col items-center gap-2">
           <button
             type="button"
@@ -250,17 +390,25 @@ export function QuestionCard(props: Props) {
               data-testid="hint"
               className="w-full rounded-[20px] bg-[#fff8e1] p-3 text-center text-xl font-semibold text-[#5c4300] ring-1 ring-[#ffc83d]"
             >
-              {props.tap.hint}
+              {q.tap.hint}
             </p>
           )}
         </div>
       )}
 
-      {!feedback && props.tap && (
-        <TapAnswer tap={props.tap} pending={pending} onSend={send} t={t} />
+      {answering && q.tap && (
+        <TapAnswer
+          key={tryKey}
+          tap={q.tap}
+          pending={pending}
+          onSend={send}
+          t={t}
+          ruledOut={ruledOut}
+          triedLabel={h.alreadyTried}
+        />
       )}
 
-      {!feedback && !props.tap && !props.noHints && (
+      {answering && !q.tap && !props.noHints && !help && (
         <button
           type="button"
           onClick={showExample}
@@ -271,8 +419,9 @@ export function QuestionCard(props: Props) {
         </button>
       )}
 
-      {!feedback && type === "numeric" && (
+      {answering && type === "numeric" && (
         <form
+          key={tryKey}
           className="flex w-full flex-col gap-3"
           onSubmit={(e) => {
             e.preventDefault();
@@ -303,29 +452,103 @@ export function QuestionCard(props: Props) {
         </form>
       )}
 
-      {!feedback && type === "multiple_choice" && (
+      {answering && type === "multiple_choice" && (
         <div
+          key={tryKey}
           className={`grid w-full gap-3 ${choices?.length === 3 ? "grid-cols-1" : "grid-cols-2"}`}
           data-testid="choices"
         >
-          {choices?.map((c, i) => (
-            <button
-              key={c}
-              type="button"
-              disabled={pending}
-              onClick={() => send(String(i))}
-              className={`${CHOICE} text-3xl`}
-            >
-              <FractionText text={c} />
-            </button>
-          ))}
+          {choices?.map((c, i) => {
+            const tried = ruledOut.includes(String(i));
+            return (
+              <button
+                key={c}
+                type="button"
+                disabled={pending || tried}
+                data-tried={tried || undefined}
+                onClick={() => send(String(i))}
+                className={`${CHOICE} text-3xl ${tried ? "line-through opacity-40" : ""}`}
+              >
+                <FractionText text={c} />
+                {tried && <span className="sr-only"> ({h.alreadyTried})</span>}
+              </button>
+            );
+          })}
         </div>
+      )}
+
+      {help && answering && (
+        <button
+          type="button"
+          onClick={giveUp}
+          disabled={pending}
+          data-testid="show-answer"
+          className="min-h-12 rounded-full px-4 text-lg font-bold text-[#2d2670] underline underline-offset-4 disabled:opacity-60"
+        >
+          {h.showAnswer}
+        </button>
       )}
 
       {message && (
         <p role="alert" className="text-xl font-semibold text-red-800">
           {message}
         </p>
+      )}
+
+      {done && (
+        <div className="flex w-full flex-col gap-4" role="status">
+          <div
+            data-result={doneRight ? "right" : "wrong"}
+            data-outcome={done.outcome}
+            className={`rounded-[24px] bg-white p-4 text-left text-xl text-zinc-900 ring-2 ${SOFT_SHADOW} ${
+              doneRight ? "ring-green-500" : "ring-brand-coral"
+            }`}
+          >
+            <p className="flex items-center gap-2 text-2xl font-extrabold">
+              <span
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white ${
+                  doneRight ? "bg-green-500" : "bg-brand-coral"
+                }`}
+                aria-hidden
+              >
+                {doneRight ? <Check className="h-6 w-6" /> : "!"}
+              </span>
+              <span>
+                {done.outcome === "got_it"
+                  ? h.gotIt
+                  : done.outcome === "twin_right"
+                    ? h.twinRight
+                    : done.outcome === "shown"
+                      ? h.shown
+                      : h.twinWrong}
+              </span>
+            </p>
+            {!doneRight && (
+              <p className="mt-2 font-bold" data-testid="right-answer">
+                {t.rightAnswerWas} <FractionText text={done.explained.correctAnswer} />
+              </p>
+            )}
+            <p className="mt-2">{done.explained.workedStep}</p>
+          </div>
+          {done.explained.tutor && (
+            <button
+              type="button"
+              onClick={() => showOwn(done.explained)}
+              className={`flex min-h-14 items-center justify-center gap-2 rounded-[22px] bg-white text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/50 ${SOFT_SHADOW}`}
+            >
+              <BulbIcon className="h-7 w-7" />{" "}
+              {doneRight ? m.tutorUi.smartWay : m.tutorUi.showAgain}
+            </button>
+          )}
+          <button
+            type="button"
+            autoFocus={!lesson}
+            onClick={() => router.refresh()}
+            className={BTN_PRIMARY}
+          >
+            {done.finished ? t.seeResults : t.next}
+          </button>
+        </div>
       )}
 
       {feedback && (

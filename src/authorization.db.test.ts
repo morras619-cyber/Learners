@@ -66,7 +66,14 @@ import {
 import { verifyPin } from "@/lib/pin";
 import { createLinkCode } from "@/lib/phone-link";
 import { seededRng } from "@/practice/numbers";
-import { practiceView, startPractice, submitAnswer, totalXp } from "@/practice/session";
+import {
+  practiceView,
+  startPractice,
+  submitAnswer,
+  submitHelp,
+  totalXp,
+  tutorExample,
+} from "@/practice/session";
 
 const db = testDb();
 
@@ -217,6 +224,22 @@ describe("another CHILD cannot see or answer the owner's child's practice", () =
       answer: "1",
     });
     expect(r).toEqual({ ok: false, reason: "not_found" });
+    expect(await snapshot()).toEqual(before);
+  });
+  it("help after a wrong answer (Stage 49a): no try, no 'Show me how', nothing stored", async () => {
+    const before = await snapshot();
+    for (const step of ["again", "twin"] as const) {
+      expect(
+        await submitHelp(db, nosy.childId, {
+          sessionId: owner.sessionId,
+          index: 0,
+          step,
+          gaveUp: true,
+        }),
+      ).toEqual({ ok: false, reason: "not_found" });
+    }
+    expect(await tutorExample(db, nosy.childId, owner.sessionId)).toBeNull();
+    expect(await db.helpTry.count()).toBe(0);
     expect(await snapshot()).toEqual(before);
   });
   it("XP is counted per child only", async () => {

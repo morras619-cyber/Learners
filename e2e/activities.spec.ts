@@ -7,7 +7,7 @@
 import { execFileSync } from "node:child_process";
 import { expect, test, type Page } from "@playwright/test";
 import { bigTargets, check } from "./a11y";
-import { freshVisitor, logIn, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import { freshVisitor, logIn, signUpConfirmedParent, uniqueEmail, finishHelp } from "./helpers";
 
 test.use({ actionTimeout: 15_000 });
 test.beforeEach(({ page }) => freshVisitor(page));
@@ -31,7 +31,7 @@ async function answerOne(page: Page) {
   } else {
     await page.getByTestId("choices").filter({ visible: true }).getByRole("button").first().click();
   }
-  await expect(page.locator("[data-result]").filter({ visible: true })).toBeVisible();
+  await finishHelp(page); // Stage 49a: help after a wrong answer
   // After a mistake the tutor walks through the question: close it.
   await page.waitForTimeout(400);
   if (await tutor.isVisible()) {

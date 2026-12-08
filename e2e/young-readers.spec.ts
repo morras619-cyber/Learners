@@ -6,7 +6,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import { freshVisitor, signUpConfirmedParent, uniqueEmail, finishHelp } from "./helpers";
 
 test.beforeEach(({ page }) => freshVisitor(page));
 
@@ -133,7 +133,7 @@ test("a Grade 1 child answers picture and letter-tile questions", async ({ page 
   // The emoji is hidden from screen readers; the word is read out (shown or not).
   await expect(first.locator("[aria-hidden]")).toHaveCount(1);
   await first.click();
-  await expect(page.getByRole("status")).toBeVisible();
+  await finishHelp(page);
   await page.getByRole("button", { name: /^(Next|See my results)$/ }).click();
   await expect(page.locator("[data-result]")).toHaveCount(0);
 
@@ -166,6 +166,8 @@ test("a Grade 1 child answers picture and letter-tile questions", async ({ page 
   const right = (await page.getByTestId("picture").locator(".sr-only").textContent())!.trim();
   await page.getByTestId("tiles").getByRole("button").first().click();
   await page.getByRole("button", { name: "Check answer" }).click();
+  // Stage 49a: help first; "Show me the answer" ends it with the right answer.
+  await finishHelp(page);
   await expect(page.locator("[data-result]")).toHaveAttribute("data-result", "wrong");
   await expect(page.getByTestId("right-answer")).toContainText(right);
   // No "Read to me" until real recordings exist.

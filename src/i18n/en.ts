@@ -502,6 +502,21 @@ export const en = {
     sameBottom: (d: S) => `The bottom number stays ${d}: the parts are the same size.`,
   },
 
+  /** Stage 49a: help, then try again, after a wrong answer in practice. */
+  help: {
+    notQuite: "Not quite. Have another look.",
+    youSaid: (a: string) => `You said ${a}.`,
+    showAnswer: "Show me the answer",
+    alreadyTried: "already tried",
+    gotIt: "You got it! Well done for trying again.",
+    hereIsHow: "Here's how it works.",
+    nowYou: "Now try this one on your own.",
+    twinRight: "Well done! You did that one on your own.",
+    twinWrong: "This one is tricky. Let's keep practising it.",
+    shown: "Here's the answer. Let's keep practising it.",
+    rightWithHelp: (n: number) =>
+      n === 1 ? "You worked out 1 more with help." : `You worked out ${n} more with help.`,
+  },
   tutorUi: {
     showMeHow: "Show me how",
     smartWay: "See the smart way",

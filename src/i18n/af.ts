@@ -482,6 +482,20 @@ export const af: Messages = {
     sameBottom: (d: S) => `Die onderste getal bly ${d}: die dele is ewe groot.`,
   },
 
+  help: {
+    notQuite: "Nie heeltemal nie. Kyk weer.",
+    youSaid: (a: string) => `Jy het ${a} gesê.`,
+    showAnswer: "Wys my die antwoord",
+    alreadyTried: "reeds probeer",
+    gotIt: "Jy het dit! Mooi so dat jy weer probeer het.",
+    hereIsHow: "Só werk dit.",
+    nowYou: "Probeer nou hierdie een self.",
+    twinRight: "Mooi so! Jy het dit self gedoen.",
+    twinWrong: "Hierdie een is moeilik. Kom ons hou aan oefen.",
+    shown: "Hier is die antwoord. Kom ons hou aan oefen.",
+    rightWithHelp: (n: number) =>
+      n === 1 ? "Met hulp het jy nog 1 reg gekry." : `Met hulp het jy nog ${n} reg gekry.`,
+  },
   tutorUi: {
     showMeHow: "Wys my hoe",
     smartWay: "Sien die slim manier",

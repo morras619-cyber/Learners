@@ -382,7 +382,8 @@ model Question {
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
 
-  attempts Attempt[]
+  attempts  Attempt[]
+  helpTries HelpTry[]
 
   @@index([objectiveId, status])
   @@map("questions")
@@ -725,6 +726,7 @@ model LearnerProfile {
   consentRecords    ConsentRecord[]
   practiceSessions  PracticeSession[]
   attempts          Attempt[]
+  helpTries         HelpTry[]
   mastery           Mastery[]
   xpEntries         XpLedger[]
   learnerSessions   LearnerSession[]
@@ -947,12 +949,62 @@ model Attempt {
   /// "Practise with hints" only: the child opened the hint before answering (Stage 24d). Shows
   /// the parent and teacher how much help was used; it never changes what counts.
   hintShown         Boolean             @default(false)
+  /// Stage 49a: the tries after help that followed this (wrong) first try.
+  helpTries         HelpTry[]
 
   @@unique([practiceSessionId, questionIndex])
   @@index([learnerProfileId, answeredAt])
   @@index([learnerProfileId, objectiveId])
   @@index([learnerProfileId, skillId])
   @@map("attempts")
+  @@schema("app")
+}
+
+/// The step of "help, then try again" (Stage 49a).
+enum HelpStep {
+  again // the same question again, after a hint (or a similar example in maths)
+  twin // a twin question (same kind, new numbers, or another question on the same objective)
+
+  @@schema("app")
+}
+
+/// The help a child had just before a try after help (Stage 49a).
+enum HelpKind {
+  none // no help text (a typed maths answer, "Have another look")
+  hint // the question's hint
+  example // "Show me how": a similar example worked out step by step
+  explanation // the first question explained, with its answer, before the twin
+
+  @@schema("app")
+}
+
+/// A try after help (Stage 49a). Never evidence of what the child can do alone: mastery,
+/// levels, reports and XP use the first try (attempts) only.
+model HelpTry {
+  id                String         @id @default(uuid()) @db.Uuid
+  attemptId         String         @db.Uuid
+  attempt           Attempt        @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  learnerProfileId  String         @db.Uuid
+  learnerProfile    LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  step              HelpStep
+  help              HelpKind
+  /// The twin question (step "twin"); null for step "again" (the attempt's own question).
+  questionId        String?        @db.Uuid
+  question          Question?      @relation(fields: [questionId], references: [id], onDelete: SetNull)
+  /// Step "twin": the twin as shown (prompt, choices, right answer, worked step).
+  shown             Json?
+  /// As in attempts: numbers or choice keys, at most 50 characters (CHECK); "" when the child
+  /// tapped "Show me the answer" instead of trying.
+  answerGiven       String
+  isCorrect         Boolean
+  /// The child tapped "Show me the answer" instead of trying.
+  gaveUp            Boolean        @default(false)
+  misconceptionCode String?
+  answeredAt        DateTime       @default(now())
+
+  @@unique([attemptId, step])
+  @@index([learnerProfileId, answeredAt])
+  @@map("help_tries")
   @@schema("app")
 }
 

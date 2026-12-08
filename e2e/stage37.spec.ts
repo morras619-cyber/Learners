@@ -6,7 +6,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
-import { freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import { freshVisitor, signUpConfirmedParent, uniqueEmail, finishHelp } from "./helpers";
 
 test.beforeEach(({ page }) => freshVisitor(page));
 
@@ -74,7 +74,7 @@ test("the buddy is our own drawing, and its face follows what happens", async ({
     format === "best_explanation"
   ) {
     await page.getByTestId("choices").getByRole("button").first().click();
-    await expect(page.getByRole("status")).toBeVisible();
+    await finishHelp(page);
     await expect(buddy).toHaveAttribute("data-mood", /^(happy|thinking|cheering)$/);
     await shot(page, info, "3-answered");
   }

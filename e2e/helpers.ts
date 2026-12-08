@@ -61,3 +61,16 @@ export async function logInAsDemoAdmin(page: Page) {
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page).toHaveURL(/\/account$/);
 }
+
+/**
+ * Stage 49a: after a wrong answer in practice the child gets help and tries again. Tests that
+ * answer at random finish the help the quickest way a child can: "Show me the answer" (English
+ * or Afrikaans). Waits until the answer is marked; does nothing after a right answer.
+ */
+export async function finishHelp(page: Page) {
+  const result = page.locator("[data-result]").filter({ visible: true });
+  const showAnswer = page.getByTestId("show-answer").filter({ visible: true });
+  await expect(result.or(showAnswer).first()).toBeVisible();
+  if (await showAnswer.isVisible()) await showAnswer.click();
+  await expect(result).toBeVisible();
+}

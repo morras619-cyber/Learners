@@ -10,7 +10,13 @@
  */
 import type { Db } from "@/db/client";
 import { seededRng } from "@/practice/numbers";
-import { scriptedAnswer, startPractice, submitAnswer } from "@/practice/session";
+import {
+  scriptedAnswer,
+  scriptedHelpAnswer,
+  startPractice,
+  submitAnswer,
+  submitHelp,
+} from "@/practice/session";
 import { startMastery } from "@/practice/activities";
 
 const HOUR = 3600_000;
@@ -47,6 +53,7 @@ export async function seedDemoPractice(
   }
   const version = await db.curriculumVersion.findFirstOrThrow({ where: { isActive: true } });
   const rng = seededRng(2026);
+  const helpRng = seededRng(4902);
   let created = 0;
   for (const [code, daysAgo, rightShare, answered] of HISTORY) {
     const topic = await db.topic.findUnique({
@@ -63,7 +70,22 @@ export async function seedDemoPractice(
       const answer = await scriptedAnswer(db, id, i, right);
       const timeTakenMs = 8_000 + Math.floor(rng() * 35_000);
       at = new Date(at.getTime() + timeTakenMs);
-      await submitAnswer(db, lindi.id, { sessionId: id, index: i, answer, timeTakenMs }, at);
+      const r = await submitAnswer(
+        db,
+        lindi.id,
+        { sessionId: id, index: i, answer, timeTakenMs },
+        at,
+        helpRng,
+      );
+      // Stage 49a: after a wrong answer Lindi tries again with help (its own made-up dice, so
+      // the first tries above stay exactly as before).
+      for (let step = 0; r.ok && r.help && step < 2; step++) {
+        const help = await scriptedHelpAnswer(db, id, helpRng() < 0.6);
+        if (!help) break;
+        at = new Date(at.getTime() + 15_000);
+        const h = await submitHelp(db, lindi.id, { sessionId: id, ...help }, at, helpRng);
+        if (!h.ok || h.outcome !== "twin") break;
+      }
     }
     created++;
   }

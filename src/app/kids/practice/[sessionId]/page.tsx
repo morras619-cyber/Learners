@@ -106,12 +106,17 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           startWithTutor={view.startWithTutor}
           noHints={view.noHints}
           grade={learner.gradeNumber}
+          help={view.help}
         />
       ) : (
         <FinishCard
           title={finishTitle}
           heading={t.youGot(view.correctCount, view.total)}
-          lines={view.xpEarned > 0 ? [] : [t.dailyCapReached(XP_DAILY_CAP)]}
+          lines={[
+            // Stage 49a: answers put right after help, apart from the first-try score.
+            ...(view.rightWithHelp > 0 ? [m.help.rightWithHelp(view.rightWithHelp)] : []),
+            ...(view.xpEarned > 0 ? [] : [t.dailyCapReached(XP_DAILY_CAP)]),
+          ]}
           earnedLabel={t.youEarned}
           xpEarned={view.xpEarned}
           buddy={<Buddy {...buddy} mood="happy" size="md" />}

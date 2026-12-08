@@ -5,7 +5,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { seededRng } from "@/practice/numbers";
-import { startPractice, submitAnswer } from "@/practice/session";
+import { practiceView, startPractice, submitAnswer, submitHelp } from "@/practice/session";
 import { ConfirmationMismatchError, deleteChild, exportChildData } from "./child-data";
 import { giveAccountConsent } from "./consent";
 import { childLogin, createFamilyDevice } from "./family-device";
@@ -39,6 +39,11 @@ async function withHistory(email: string, nickname: string) {
   for (let i = 0; i < 10; i++) {
     await submitAnswer(db, f.childId, { sessionId: id, index: i, answer: "0", timeTakenMs: 9000 });
   }
+  // Stage 49a: the last answer was wrong; the child asks to see the answer (a help try).
+  const help = (await practiceView(db, f.childId, id))!.help;
+  if (help) {
+    await submitHelp(db, f.childId, { sessionId: id, index: 9, step: help.step, gaveUp: true });
+  }
   return f;
 }
 
@@ -46,6 +51,7 @@ const childRows = async (childId: string) => ({
   profile: await db.learnerProfile.count({ where: { id: childId } }),
   sessions: await db.practiceSession.count({ where: { learnerProfileId: childId } }),
   attempts: await db.attempt.count({ where: { learnerProfileId: childId } }),
+  helpTries: await db.helpTry.count({ where: { learnerProfileId: childId } }),
   mastery: await db.mastery.count({ where: { learnerProfileId: childId } }),
   xp: await db.xpLedger.count({ where: { learnerProfileId: childId } }),
   logins: await db.learnerSession.count({ where: { learnerProfileId: childId } }),
@@ -72,6 +78,9 @@ describe("downloading a child's data", () => {
     expect(data.consents).toHaveLength(1);
     expect(data.practiceSessions).toHaveLength(1);
     expect(data.practiceSessions[0].attempts).toHaveLength(10);
+    // Tries after help (Stage 49a) come with the answer they followed.
+    const tries = data.practiceSessions[0].attempts.flatMap((a) => a.helpTries);
+    expect(tries).toEqual([expect.objectContaining({ gaveUp: true, answerGiven: "" })]);
     expect(data.progress.length).toBeGreaterThan(0);
     expect(data.xp.length).toBeGreaterThan(0);
     expect(data.logIns).toHaveLength(1);
@@ -117,6 +126,7 @@ describe("deleting a child", () => {
       profile: 0,
       sessions: 0,
       attempts: 0,
+      helpTries: 0,
       mastery: 0,
       xp: 0,
       logins: 0,

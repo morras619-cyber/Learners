@@ -7,7 +7,8 @@
  *   level, which goes up after 2 right in a row and down after a mistake (see levels.ts). The
  *   session starts at the lowest level the child has reached on the topic's objectives, and
  *   each objective remembers the level it was last answered at.
- * - Each question can be answered once, in order.
+ * - Each question can be answered once, in order. After a wrong first answer the child gets
+ *   help and tries again (Stage 49a, src/practice/help.ts); only the first try is evidence.
  * - Every answer is stored, mastery is updated, and XP is given when the session is finished.
  * - Every function checks that the session belongs to the signed-in child.
  */
@@ -27,6 +28,16 @@ import { explain, type Step } from "./tutor";
 import { messagesFor } from "@/i18n";
 import { toLanguage, type Language } from "@/i18n/languages";
 import { awardXp, XP_QUICK_CHALLENGE, XP_SESSION_COMPLETED, XP_WEAK_TOPIC_IMPROVED } from "./xp";
+import {
+  firstHelpStep,
+  helpAllowed,
+  helpBefore,
+  isFairTwin,
+  ruledOutKey,
+  twinStrictness,
+  type HelpStep,
+  type PendingHelp,
+} from "./help";
 
 /** Mastery challenge (Stage 34): passed with at most this many wrong (7 of 8). */
 export const MASTERY_MAX_WRONG = 1;
@@ -106,6 +117,10 @@ type Plan = {
   fixedLevel?: Level;
   /** The topics the questions come from (a quick or memory challenge may mix several). */
   topicIds?: string[];
+  /** Draft content was allowed when the round started (twin questions follow the same rule). */
+  allowDraft?: boolean;
+  /** Stage 49a: help after a wrong first answer that is still open (server only). */
+  pending?: PendingHelp;
 };
 
 /** The question the child gets for this slot. */
@@ -212,6 +227,7 @@ export async function createSession(
     inOrder?: boolean;
     noHints?: boolean;
     fixedLevel?: Level;
+    allowDraftContent?: boolean;
   },
 ) {
   const rng = opts.rng ?? Math.random;
@@ -279,6 +295,7 @@ export async function createSession(
     ...(opts.noHints && { noHints: true }),
     ...(opts.fixedLevel && { fixedLevel: opts.fixedLevel }),
     topicIds: [...new Set(questions.map((q) => q.objective.topicId))],
+    allowDraft: !!opts.allowDraftContent,
   };
   const session = await db.practiceSession.create({
     data: {
@@ -387,14 +404,96 @@ async function ownSession(db: Db, learnerId: string, sessionId: string) {
   });
 }
 
+/** A question as the child's screen shows it: never its answer. */
+export type QuestionView = {
+  type: Variant["type"];
+  prompt: string;
+  choices?: string[];
+  visual: Visual | null;
+  level: number | null;
+  tap: TapView | null;
+};
+
+const questionView = (item: Variant, level: number | null, noHints = false): QuestionView => ({
+  type: item.type,
+  prompt: item.prompt,
+  choices: item.choices,
+  visual: item.visual ?? null,
+  level,
+  tap: item.tap ? (noHints ? { ...item.tap, hint: "" } : item.tap) : null,
+});
+
+/** A question explained once the child has finished trying it: the answer and how it works. */
+export type Explained = { correctAnswer: string; workedStep: string; tutor: Step[] | null };
+
+const explained = (item: Variant, language: Language | undefined): Explained => ({
+  correctAnswer: shownAnswer(item),
+  workedStep: item.workedStep,
+  tutor: item.facts ? explain(item.facts, messagesFor(language)).steps : null,
+});
+
+/** What the screen needs for the open help step (Stage 49a). No answer while a try is open. */
+export type HelpView =
+  | {
+      step: "again";
+      /** Choices to grey out (an option key, or a maths choice's position). */
+      ruledOut: string[];
+      /** The question's hint (tap questions), shown straight away. */
+      hint: string | null;
+      /** Maths: "Show me how" can work out a similar example. */
+      canShowExample: boolean;
+      /** A typed number: what the child answered, to look at again. */
+      given: string | null;
+    }
+  | {
+      step: "twin";
+      /** The first question, explained (its answer is no secret any more). */
+      first: Explained;
+      /** The twin, to try alone. */
+      twin: QuestionView;
+    };
+
+function helpView(plan: Plan, slot: PlanItem, given: string | null): HelpView | null {
+  const p = plan.pending;
+  if (!p) return null;
+  const item = served(slot);
+  if (p.step === "again") {
+    return {
+      step: "again",
+      ruledOut: p.ruledOut,
+      hint: item.tap?.hint || null,
+      canShowExample: !!slot.variants && !!item.facts,
+      given: item.type === "numeric" ? given : null,
+    };
+  }
+  return {
+    step: "twin",
+    first: explained(item, plan.language),
+    twin: questionView(p.twin!, slot.variants ? (slot.level ?? 1) : null),
+  };
+}
+
 /** What the practice screen shows. Never includes the answer to the current question. */
 export async function practiceView(db: Db, learnerId: string, sessionId: string) {
   const s = await ownSession(db, learnerId, sessionId);
   if (!s) return null;
   const plan = readPlan(s.plan);
-  const index = s._count.attempts;
-  const slot = s.completedAt ? undefined : plan.items[index];
+  // Help still open (Stage 49a) comes first, even after the last question.
+  const helpSlot = plan.pending ? plan.items[plan.pending.index] : undefined;
+  const index = plan.pending ? plan.pending.index : s._count.attempts;
+  const slot = helpSlot ?? (s.completedAt ? undefined : plan.items[index]);
   const item = slot && served(slot);
+  let given: string | null = null;
+  if (helpSlot && item?.type === "numeric") {
+    const a = await db.attempt.findUnique({
+      where: { practiceSessionId_questionIndex: { practiceSessionId: s.id, questionIndex: index } },
+      select: { answerGiven: true },
+    });
+    given = a ? formatNumber(Number(a.answerGiven)) : null;
+  }
+  const rightWithHelp = await db.helpTry.count({
+    where: { attempt: { practiceSessionId: s.id }, isCorrect: true },
+  });
   return {
     sessionId: s.id,
     topic: s.topic,
@@ -408,19 +507,20 @@ export async function practiceView(db: Db, learnerId: string, sessionId: string)
     index,
     completed: !!s.completedAt,
     correctCount: s.correctCount,
+    /** Questions put right after help (Stage 49a): never part of the "x out of y". */
+    rightWithHelp,
     xpEarned: s.xpEntries.reduce((n, x) => n + x.amount, 0),
     /** Open the tutor's example straight away (first question on a new topic). */
-    startWithTutor: index === 0 && !!plan.firstTime && !!item?.facts && !plan.noHints,
-    current: item
-      ? {
-          type: item.type,
-          prompt: item.prompt,
-          choices: item.choices,
-          visual: item.visual ?? null,
-          level: slot?.variants ? (slot.level ?? 1) : null,
-          tap: item.tap ? (plan.noHints ? { ...item.tap, hint: "" } : item.tap) : null,
-        }
-      : null,
+    startWithTutor:
+      index === 0 && !plan.pending && !!plan.firstTime && !!item?.facts && !plan.noHints,
+    current:
+      item && slot
+        ? questionView(item, slot.variants ? (slot.level ?? 1) : null, plan.noHints)
+        : null,
+    /** The open help step, or null (Stage 49a). */
+    help: helpSlot ? helpView(plan, helpSlot, given) : null,
+    /** The last question's help is still open: the round is over once it is done. */
+    lastQuestion: index === plan.items.length - 1,
   };
 }
 
@@ -456,6 +556,190 @@ export function markVariant(
 export const shownAnswer = (item: Variant) =>
   item.type === "numeric" ? formatNumber(Number(item.answer)) : item.answer;
 
+/** A typed number as the child sees it again ("1 250"). */
+const shownAnswerOf = (given: string) => formatNumber(Number(given));
+
+/** How many questions made by code to try before giving up on a twin. */
+const TWIN_TRIES = 40;
+
+/**
+ * A twin for the question in `slot` (Stage 49a): the same kind of question, never the same
+ * one. Made by code: new numbers at the same level. Hand-written: another question on the same
+ * objective that this round does not ask (so no later answer is given away), that the child
+ * may see (approved, or draft where drafts are allowed). Null when there is none.
+ */
+async function findTwin(
+  db: Db,
+  plan: Plan,
+  slot: PlanItem,
+  rng: Rng,
+): Promise<PendingHelp["twin"] | null> {
+  const original = served(slot);
+  if (slot.templateKey) {
+    const q = await db.question.findUnique({
+      where: { id: slot.questionId },
+      select: { templateKey: true, params: true },
+    });
+    if (!q?.templateKey) return null;
+    const level: Level = slot.variants ? (slot.level ?? 1) : TOP_LEVEL;
+    const m = messagesFor(plan.language);
+    for (let n = 0; n < TWIN_TRIES; n++) {
+      const v = templateVariant(q.templateKey, q.params, level, rng, m);
+      if (isFairTwin(original, v, twinStrictness(n, TWIN_TRIES))) {
+        return { questionId: slot.questionId, templateKey: q.templateKey, ...v };
+      }
+    }
+    return null;
+  }
+  if (!slot.authoredKey) return null;
+  const inRound = [...new Set(plan.items.map((i) => i.questionId))];
+  const statuses = visibleStatuses(!!plan.allowDraft);
+  const candidates = await db.question.findMany({
+    where: {
+      objectiveId: slot.objectiveId,
+      source: "authored",
+      authoredKey: { not: null },
+      type: { notIn: WRITTEN_DB_TYPES },
+      status: { in: statuses },
+      id: { notIn: inRound },
+    },
+    orderBy: { authoredKey: "asc" },
+    select: { id: true, authoredKey: true, content: true },
+  });
+  if (candidates.length === 0) return null;
+  const pick = candidates[Math.floor(rng() * candidates.length)];
+  const v = tapVariant(pick.authoredKey!, pick.content, plan.language ?? "en", rng);
+  return { questionId: pick.id, authoredKey: pick.authoredKey!, ...v };
+}
+
+/** What happened after a try with help (Stage 49a). */
+export type HelpResult =
+  | {
+      ok: true;
+      /**
+       * - got_it: the same question, right after help;
+       * - twin: wrong again; the first question is explained and a twin follows;
+       * - explained: wrong again and there is no twin: the question is explained;
+       * - twin_right / twin_wrong: how the twin went (explained either way);
+       * - shown: the child tapped "Show me the answer".
+       */
+      outcome: "got_it" | "twin" | "explained" | "twin_right" | "twin_wrong" | "shown";
+      /** The question just finished, explained (the twin's, after a twin). */
+      explained: Explained;
+      /** The open help step (only after "twin"). */
+      help: HelpView | null;
+      /** The round is over once this help is done (it was the last question). */
+      finished: boolean;
+    }
+  | {
+      ok: false;
+      reason: "not_found" | "already_answered" | "not_a_number" | "bad_choice" | "cannot_mark";
+    };
+
+/**
+ * A try after help, or "Show me the answer" (`gaveUp`). Checks the session is this child's
+ * and that this help step is the one open. Stored in help_tries only: mastery, levels, the
+ * round's score and XP never change.
+ */
+export async function submitHelp(
+  db: Db,
+  learnerId: string,
+  input: { sessionId: string; index: number; step: HelpStep; answer?: string; gaveUp?: boolean },
+  now = new Date(),
+  rng: Rng = Math.random,
+): Promise<HelpResult> {
+  const s = await ownSession(db, learnerId, input.sessionId);
+  if (!s) return { ok: false, reason: "not_found" };
+  const plan = readPlan(s.plan);
+  const p = plan.pending;
+  if (!p || p.index !== input.index || p.step !== input.step) {
+    return { ok: false, reason: "already_answered" };
+  }
+  const slot = plan.items[p.index];
+  const first = served(slot);
+  const question = p.step === "twin" ? p.twin! : first;
+  const attempt = await db.attempt.findUnique({
+    where: { practiceSessionId_questionIndex: { practiceSessionId: s.id, questionIndex: p.index } },
+    select: { id: true },
+  });
+  if (!attempt) return { ok: false, reason: "not_found" };
+
+  let answerGiven = "";
+  let correct = false;
+  let mixUp: string | null = null;
+  if (!input.gaveUp) {
+    const marked = markVariant(question, input.answer ?? "");
+    if (!marked.ok) return marked;
+    ({ answerGiven, correct, mixUp } = marked);
+  }
+
+  // What comes next.
+  let outcome: Extract<HelpResult, { ok: true }>["outcome"];
+  let next: PendingHelp | undefined;
+  if (input.gaveUp) outcome = "shown";
+  else if (p.step === "twin") outcome = correct ? "twin_right" : "twin_wrong";
+  else if (correct) outcome = "got_it";
+  else {
+    const twin = await findTwin(db, plan, slot, rng);
+    outcome = twin ? "twin" : "explained";
+    if (twin) next = { index: p.index, step: "twin", ruledOut: [], twin };
+  }
+  const helpKind = helpBefore(question, p);
+  plan.pending = next;
+
+  try {
+    await db.$transaction(async (tx) => {
+      await tx.helpTry.create({
+        data: {
+          attemptId: attempt.id,
+          learnerProfileId: learnerId,
+          step: p.step,
+          help: helpKind,
+          ...(p.step === "twin" && {
+            questionId: p.twin!.questionId,
+            shown: {
+              prompt: question.prompt,
+              choices: question.choices ?? null,
+              correctAnswer: question.answer,
+              workedStep: question.workedStep,
+              templateKey: p.twin!.templateKey ?? null,
+              ...(question.tap && {
+                authoredKey: p.twin!.authoredKey,
+                format: question.tap.format,
+                options: question.tap.options,
+                targets: question.tap.targets ?? null,
+              }),
+            },
+          }),
+          answerGiven,
+          isCorrect: correct,
+          gaveUp: !!input.gaveUp,
+          misconceptionCode: mixUp,
+          answeredAt: now,
+        },
+      });
+      await tx.practiceSession.update({
+        where: { id: s.id },
+        data: { plan: plan as unknown as Prisma.InputJsonValue },
+      });
+    });
+  } catch (e) {
+    // Two taps at once: one try per step.
+    if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") {
+      return { ok: false, reason: "already_answered" };
+    }
+    throw e;
+  }
+  return {
+    ok: true,
+    outcome,
+    // After "twin" the first question is explained inside `help`; otherwise the one just tried.
+    explained: explained(question, plan.language),
+    help: next ? helpView(plan, slot, null) : null,
+    finished: !next && p.index === plan.items.length - 1,
+  };
+}
+
 export type AnswerResult =
   | {
       ok: true;
@@ -468,6 +752,11 @@ export type AnswerResult =
       /** The child moved up a level on this objective (time to celebrate). */
       levelUp: boolean;
       xp?: { earned: number; reachedDailyCap: boolean };
+      /**
+       * Stage 49a: a wrong first answer opens help, and then correctAnswer, workedStep and
+       * tutor are left empty (the child has not finished with this question yet).
+       */
+      help: HelpView | null;
     }
   | {
       ok: false;
@@ -480,6 +769,7 @@ export async function submitAnswer(
   learnerId: string,
   input: { sessionId: string; index: number; answer: string; timeTakenMs?: number },
   now = new Date(),
+  rng: Rng = Math.random,
 ): Promise<AnswerResult> {
   const s = await ownSession(db, learnerId, input.sessionId);
   if (!s || s.completedAt) return { ok: false, reason: "not_found" };
@@ -487,6 +777,9 @@ export async function submitAnswer(
   if (input.index !== s._count.attempts || input.index >= plan.items.length) {
     return { ok: false, reason: "already_answered" };
   }
+  // Moving on to the next question closes any help still open (the screen always finishes it
+  // first; only a script could skip it). Nothing more is recorded for the skipped help.
+  plan.pending = undefined;
   const slot = plan.items[input.index];
   const item = served(slot);
 
@@ -494,6 +787,17 @@ export async function submitAnswer(
   if (!marked.ok) return marked;
   const { answerGiven, correct, mixUp } = marked;
   const finished = input.index === plan.items.length - 1;
+
+  // Stage 49a: a wrong first answer opens help, then another try. The answer stays secret.
+  if (!correct && helpAllowed(plan)) {
+    const key = ruledOutKey(item, item.type === "tap" ? answerGiven : input.answer);
+    const ruledOut = key === null ? [] : [key];
+    const step = firstHelpStep(item, ruledOut);
+    const twin = step === "twin" ? await findTwin(db, plan, slot, rng) : null;
+    if (step === "again") plan.pending = { index: input.index, step, ruledOut };
+    else if (twin) plan.pending = { index: input.index, step, ruledOut: [], twin };
+    // A guess-only question with no twin: no help step, the answer is explained as before.
+  }
 
   // Move the level up or down, and set the level of the next question.
   const answeredAt: Level = slot.variants ? (slot.level ?? 1) : TOP_LEVEL;
@@ -621,15 +925,27 @@ export async function submitAnswer(
       return awardXp(tx, learnerId, s.id, awards, now);
     });
 
+    if (plan.pending) {
+      return {
+        ok: true,
+        correct,
+        correctAnswer: "",
+        workedStep: "",
+        tutor: null,
+        finished,
+        levelUp,
+        xp,
+        help: helpView(plan, slot, item.type === "numeric" ? shownAnswerOf(answerGiven) : null),
+      };
+    }
     return {
       ok: true,
       correct,
-      correctAnswer: shownAnswer(item),
-      workedStep: item.workedStep,
-      tutor: item.facts ? explain(item.facts, messagesFor(plan.language)).steps : null,
+      ...explained(item, plan.language),
       finished,
       levelUp,
       xp,
+      help: null,
     };
   } catch (e) {
     // Two taps on "Check" at once: the database allows only one answer per question.
@@ -646,11 +962,34 @@ export async function submitAnswer(
  */
 export async function scriptedAnswer(db: Db, sessionId: string, index: number, right: boolean) {
   const s = await db.practiceSession.findUniqueOrThrow({ where: { id: sessionId } });
-  const item = served(readPlan(s.plan).items[index]);
-  if (item.type === "tap") return right ? rightAnswer(item.mark!) : wrongAnswer(item.mark!);
+  return scripted(served(readPlan(s.plan).items[index]), right);
+}
+
+function scripted(item: Variant, right: boolean, ruledOut: string[] = []) {
+  if (item.type === "tap") {
+    if (right) return rightAnswer(item.mark!);
+    // A wrong key not already greyed out, where there is one.
+    const other = item.mark!.keys.find((k) => k !== item.mark!.answer && !ruledOut.includes(k));
+    return ruledOut.length > 0 && other ? other : wrongAnswer(item.mark!);
+  }
   if (item.type === "numeric") return right ? item.answer : String(Number(item.answer) + 1);
   const k = item.choices!.indexOf(item.answer);
-  return String(right ? k : (k + 1) % item.choices!.length);
+  if (right) return String(k);
+  const wrong = item.choices!.map((_, i) => String(i)).filter((i) => i !== String(k));
+  return wrong.find((i) => !ruledOut.includes(i)) ?? wrong[0];
+}
+
+/**
+ * The same, for the open help step (Stage 49a): the twin's answer at step "twin". For the
+ * made-up demo history and tests only.
+ */
+export async function scriptedHelpAnswer(db: Db, sessionId: string, right: boolean) {
+  const s = await db.practiceSession.findUniqueOrThrow({ where: { id: sessionId } });
+  const plan = readPlan(s.plan);
+  const p = plan.pending;
+  if (!p) return null;
+  const item = p.step === "twin" ? p.twin! : served(plan.items[p.index]);
+  return { index: p.index, step: p.step, answer: scripted(item, right, p.ruledOut) };
 }
 
 /**
@@ -664,11 +1003,23 @@ export async function tutorExample(
   rng: Rng = Math.random,
 ): Promise<{ prompt: string; steps: Step[] } | null> {
   const s = await ownSession(db, learnerId, sessionId);
-  if (!s || s.completedAt) return null;
+  if (!s) return null;
   const plan = readPlan(s.plan);
   if (plan.noHints) return null;
-  const slot = plan.items[s._count.attempts];
+  // During help (Stage 49a): the question being tried again. Otherwise the current question.
+  const helping = plan.pending?.step === "again";
+  // The twin step already explained the question; nothing to show before the twin.
+  if (plan.pending && !helping) return null;
+  if (s.completedAt && !helping) return null;
+  const slot = plan.items[helping ? plan.pending!.index : s._count.attempts];
   if (!slot?.variants) return null;
+  if (helping && !plan.pending!.exampleShown) {
+    plan.pending!.exampleShown = true;
+    await db.practiceSession.update({
+      where: { id: s.id },
+      data: { plan: plan as unknown as Prisma.InputJsonValue },
+    });
+  }
   const m = messagesFor(plan.language);
   const question = await db.question.findUnique({
     where: { id: slot.questionId },

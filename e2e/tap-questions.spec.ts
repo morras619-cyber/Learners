@@ -6,7 +6,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import { freshVisitor, signUpConfirmedParent, uniqueEmail, finishHelp } from "./helpers";
 
 test.beforeEach(({ page }) => freshVisitor(page));
 
@@ -127,7 +127,7 @@ test("a Grade 6 child meets every tap format and finishes each session", async (
       await page.getByRole("button", { name: "Hint" }).click();
       await expect(page.getByTestId("hint")).toBeVisible();
       await answer(page, format);
-      await expect(page.getByRole("status")).toBeVisible();
+      await finishHelp(page);
       await page.getByRole("button", { name: /^(Next|See my results)$/ }).click();
       // Wait for the next question (or the finish card) to replace this one.
       await expect(page.locator("[data-result]")).toHaveCount(0);
@@ -174,6 +174,8 @@ test("spelling: one word on the letter keyboard, right and not yet", async ({ pa
   await type("happyness");
   await expect(page.getByTestId("spelled")).toHaveText("happyness");
   await page.getByRole("button", { name: "Check answer" }).click();
+  // Stage 49a: help first; "Show me the answer" ends it with the right answer.
+  await finishHelp(page);
   await expect(page.locator("[data-result]")).toHaveAttribute("data-result", "wrong");
   await expect(page.getByTestId("right-answer")).toContainText("happiness");
   await page.getByRole("button", { name: /^(Next|See my results)$/ }).click();
@@ -199,6 +201,6 @@ test("reading: the passage is shown above the question, and stays after answerin
   await accessible(page, "reading passage");
   const format = (await page.locator("[data-format]").getAttribute("data-format"))!;
   await answer(page, format);
-  await expect(page.getByRole("status")).toBeVisible();
+  await finishHelp(page);
   await expect(passage).toBeVisible();
 });

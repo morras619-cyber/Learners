@@ -27,6 +27,10 @@ type Props = {
   pending: boolean;
   onSend: (answer: string) => void;
   t: Messages["kids"];
+  /** Stage 49a: one-tap choices already tried (greyed out, cannot be tapped). */
+  ruledOut?: string[];
+  /** Read out for a greyed-out choice ("already tried"). */
+  triedLabel?: string;
 };
 
 /** One colour (and number) per matched pair, so a child sees which two belong together. */
@@ -62,13 +66,21 @@ function without(pairs: Record<string, string>, left: string) {
 
 const NOTE = "text-center text-lg font-semibold text-zinc-700";
 
-export function TapAnswer({ tap, pending, onSend, t }: Props) {
+export function TapAnswer({ tap, pending, onSend, t, ruledOut, triedLabel }: Props) {
   switch (tap.format) {
     case "choose_one":
     case "best_explanation":
     case "word_bank":
     case "true_false":
-      return <ChooseOne tap={tap} pending={pending} onSend={onSend} />;
+      return (
+        <ChooseOne
+          tap={tap}
+          pending={pending}
+          onSend={onSend}
+          ruledOut={ruledOut}
+          triedLabel={triedLabel}
+        />
+      );
     case "choose_all":
       return <ChooseAll tap={tap} pending={pending} onSend={onSend} t={t} />;
     case "order":
@@ -99,23 +111,28 @@ function Face({ o, showWords }: { o: TapView["options"][number]; showWords?: boo
 }
 
 /** One tap answers: choose one, best explanation, word bank, true or false. */
-function ChooseOne({ tap, pending, onSend }: Omit<Props, "t">) {
+function ChooseOne({ tap, pending, onSend, ruledOut = [], triedLabel = "" }: Omit<Props, "t">) {
   const twoShort = tap.format === "true_false";
   const pictures = tap.options.some((o) => o.emoji);
   const cols = twoShort ? "grid-cols-2" : pictures ? "grid-cols-3" : "grid-cols-1";
   return (
     <div className={`grid w-full gap-3 ${cols}`} data-testid="choices">
-      {tap.options.map((o) => (
-        <button
-          key={o.key}
-          type="button"
-          disabled={pending}
-          onClick={() => onSend(o.key)}
-          className={`${CHOICE} px-4 ${twoShort ? "text-3xl" : pictures ? "py-3 text-2xl" : "text-xl"}`}
-        >
-          <Face o={o} showWords={tap.showWords} />
-        </button>
-      ))}
+      {tap.options.map((o) => {
+        const tried = ruledOut.includes(o.key);
+        return (
+          <button
+            key={o.key}
+            type="button"
+            disabled={pending || tried}
+            data-tried={tried || undefined}
+            onClick={() => onSend(o.key)}
+            className={`${CHOICE} px-4 ${twoShort ? "text-3xl" : pictures ? "py-3 text-2xl" : "text-xl"} ${tried ? "line-through opacity-40" : ""}`}
+          >
+            <Face o={o} showWords={tap.showWords} />
+            {tried && <span className="sr-only"> ({triedLabel})</span>}
+          </button>
+        );
+      })}
     </div>
   );
 }

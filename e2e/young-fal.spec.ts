@@ -7,7 +7,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import { freshVisitor, signUpConfirmedParent, uniqueEmail, finishHelp } from "./helpers";
 
 test.beforeEach(({ page }) => freshVisitor(page));
 
@@ -85,5 +85,5 @@ test("a Grade 1 English FAL child practises, and the parent is asked to read alo
   } else {
     await page.getByTestId("choices").getByRole("button").first().click();
   }
-  await expect(page.getByRole("status")).toBeVisible();
+  await finishHelp(page);
 });

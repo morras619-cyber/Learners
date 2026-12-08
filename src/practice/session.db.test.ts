@@ -11,6 +11,7 @@ import {
   SHORT_SESSION_LENGTH,
   startPractice,
   submitAnswer,
+  submitHelp,
   totalXp,
   tutorExample,
 } from "./session";
@@ -245,7 +246,14 @@ describe("answering", () => {
     expect(attempts.map((a) => a.isCorrect)).toEqual([true, false]);
     expect(attempts[0].timeTakenMs).toBe(4200);
     expect(attempts[0].shown).toMatchObject({ correctAnswer: first.answer });
-    expect((await practiceView(db, child.id, id))!.index).toBe(2);
+    // Stage 49a: after the wrong answer the screen stays on question 2 for help.
+    const view = (await practiceView(db, child.id, id))!;
+    expect(view.index).toBe(1);
+    expect(view.help).not.toBeNull();
+    // Moving on to question 3 closes the help (a script could; the screen finishes it first).
+    const third = (await plan(id))[2];
+    await submitAnswer(db, child.id, { sessionId: id, index: 2, answer: answerFor(third, true) });
+    expect((await practiceView(db, child.id, id))!).toMatchObject({ index: 3, help: null });
   });
 
   it("a question can only be answered once, and in order", async () => {
@@ -356,7 +364,9 @@ describe("difficulty levels: start small, climb", () => {
     expect(await answer(1, true)).toMatchObject({ levelUp: true });
     expect((await practiceView(db, child.id, id))!.current!.level).toBe(2);
     await answer(2, false);
-    expect((await practiceView(db, child.id, id))!.current!.level).toBe(1);
+    // Help stays on the question just missed (level 2); the next question is set to level 1.
+    expect((await practiceView(db, child.id, id))!.current!.level).toBe(2);
+    expect((await storedItems(id))[3].level).toBe(1);
   });
 
   it("the level is remembered for the next session", async () => {
@@ -413,7 +423,15 @@ describe("the tutor", () => {
       index: 0,
       answer: answerFor((await plan(id))[0], false),
     });
-    expect(r.ok && r.tutor && r.tutor.length).toBeGreaterThan(0);
+    // Stage 49a: first help and another try; the explanation comes when the child is done.
+    expect(r).toMatchObject({ ok: true, correct: false, tutor: null, correctAnswer: "" });
+    const h = await submitHelp(db, child.id, {
+      sessionId: id,
+      index: 0,
+      step: "again",
+      gaveUp: true,
+    });
+    expect(h.ok && h.explained.tutor && h.explained.tutor.length).toBeGreaterThan(0);
   });
 
   it("'Show me how' explains a different question at the same level", async () => {
@@ -470,12 +488,20 @@ describe("practising in Afrikaans", () => {
       answer: answerFor((await plan(id))[0], false),
     });
     if (!r.ok) throw new Error("answer failed");
-    expect(r.tutor!.map((s) => s.say).join(" ")).toMatch(
+    // "Show me how" during help (Stage 49a) speaks Afrikaans too.
+    const ex = (await tutorExample(db, child.id, id))!;
+    const h = await submitHelp(db, child.id, {
+      sessionId: id,
+      index: 0,
+      step: "again",
+      gaveUp: true,
+    });
+    if (!h.ok) throw new Error("help failed");
+    expect(h.explained.tutor!.map((s) => s.say).join(" ")).toMatch(
       /Kontroleer|beteken|Slim truuk|Breek|Veelvoude|Kan |Tel in|Skryf dit|Een kos|dus maal|dus deel/,
     );
-    expect(r.workedStep).not.toMatch(/\b(Check|Break|Add)\b/);
+    expect(h.explained.workedStep).not.toMatch(/\b(Check|Break|Add)\b/);
 
-    const ex = (await tutorExample(db, child.id, id))!;
     expect(ex.steps.map((s) => s.say).join(" ")).not.toMatch(/\b(Check|Break|Smart trick)\b/);
   });
 });
@@ -485,7 +511,18 @@ describe("finishing, mastery and XP", () => {
     const child = await makeChild();
     const { id, last } = await playSession(child.id, multiplicationId, (i) => i % 2 === 0);
     expect(last).toMatchObject({ ok: true, finished: true, xp: { earned: XP_SESSION_COMPLETED } });
-    const view = await practiceView(db, child.id, id);
+    // The last answer was wrong: its help comes before the results (Stage 49a).
+    let view = await practiceView(db, child.id, id);
+    expect(view).toMatchObject({ completed: true, correctCount: 5, xpEarned: 10, index: 9 });
+    expect(view!.help).not.toBeNull();
+    const h = await submitHelp(db, child.id, {
+      sessionId: id,
+      index: 9,
+      step: view!.help!.step,
+      gaveUp: true,
+    });
+    expect(h).toMatchObject({ ok: true, outcome: "shown", finished: true });
+    view = await practiceView(db, child.id, id);
     expect(view).toMatchObject({ completed: true, correctCount: 5, xpEarned: 10, current: null });
     expect(await totalXp(db, child.id)).toBe(10);
   });
