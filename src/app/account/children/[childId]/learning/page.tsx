@@ -24,7 +24,7 @@ export const metadata: Metadata = { title: "What Learners knows - Learners" };
 /** The provisional levels (spec 4.6): early rules being checked with teachers. */
 const LEVEL: Record<Level, { label: string; style: string }> = {
   not_enough_evidence: { label: "Not enough evidence yet", style: "bg-zinc-100 text-zinc-900" },
-  getting_it: { label: "Getting it (with help)", style: "bg-sky-100 text-sky-950" },
+  getting_it: { label: "Getting it", style: "bg-sky-100 text-sky-950" },
   can_do_alone: { label: "Can do it alone", style: "bg-green-100 text-green-950" },
   remembers_it: { label: "Remembers it", style: "bg-green-200 text-green-950" },
 };
@@ -249,8 +249,8 @@ async function Learning({ params }: { params: Promise<{ childId: string }> }) {
             days and {BRAIN_RULES.pattern.kinds} kinds of question.
           </li>
           <li>
-            These are early rules, not proven standards: we are checking them with teachers and will
-            adjust them. This is a guide for parents, not a diagnosis.
+            These are early rules, not settled standards: we are checking them with teachers and
+            will adjust them. This is a guide for parents, not a diagnosis.
           </li>
         </ul>
       </details>
