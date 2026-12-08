@@ -15,6 +15,12 @@ const paths: [string, AnswerFacts, boolean][] = [
   ["twin after the explanation", { attempt: "after_help" }, false],
   ["'Show me the answer'", { attempt: "after_help", gaveUp: true }, false],
   ["fractions 'practise with hints'", { attempt: "first", supportedActivity: true }, false],
+  ["idea check after the idea was taught (49b)", { attempt: "first", afterTeaching: true }, false],
+  [
+    "a reason the child chose (49b): a clue, never evidence",
+    { attempt: "first", said: true },
+    false,
+  ],
   [
     "everything at once is still just supported",
     { attempt: "after_help", hintBefore: true, exampleBefore: true, familiar: true },

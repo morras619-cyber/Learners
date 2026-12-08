@@ -150,6 +150,8 @@ numbers that separate each pair of mix-ups. We will ask:
 
 ## F. What Learners concludes, and how cautiously
 
+(These rules are written in `src/learning/why.ts`; every number can be changed after your review.)
+
 Only from answers a child gave **on their own** (first try, no hint, a question new to them),
 over **several questions and days**, never from one answer or one check. A reason the child
 chose never confirms anything.

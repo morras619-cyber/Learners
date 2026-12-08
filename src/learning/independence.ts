@@ -25,7 +25,11 @@ export type Support =
   /** The activity itself gives help as you go (fractions "practise with hints"). */
   | "supported_activity"
   /** The child had already seen this exact question or its answer (worked out from Stage 49b). */
-  | "familiar";
+  | "familiar"
+  /** An answer given after this idea was taught in the same session (Stage 49b-2). */
+  | "after_teaching"
+  /** Something the child SAID ("How did you work it out?"): a clue, never evidence (49b-2). */
+  | "said";
 
 export type AnswerFacts = {
   /** The first try at this question, or a try after help (help_tries). */
@@ -35,6 +39,9 @@ export type AnswerFacts = {
   exampleBefore?: boolean;
   supportedActivity?: boolean;
   familiar?: boolean;
+  afterTeaching?: boolean;
+  /** A reason the child chose, not an answer: never independent, whatever else holds. */
+  said?: boolean;
 };
 
 export type Independence = { independent: boolean; support: Support[] };
@@ -47,5 +54,7 @@ export function independence(f: AnswerFacts): Independence {
   if (f.exampleBefore) support.push("example");
   if (f.supportedActivity) support.push("supported_activity");
   if (f.familiar) support.push("familiar");
+  if (f.afterTeaching) support.push("after_teaching");
+  if (f.said) support.push("said");
   return { independent: support.length === 0, support };
 }

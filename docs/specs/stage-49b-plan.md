@@ -1,7 +1,7 @@
 # Stage 49b: understanding WHY a child gets fractions wrong, and teaching the idea
 
-Status: **detailed plan, version 2 (8 December 2026), waiting for the founder's final review.
-Nothing in this plan is built.** Version 1 was reviewed the same day: the direction and scope
+Status: **version 2 confirmed by the founder (8 December 2026). Part 49b-2 (the evidence rules)
+is built and waiting for review (section 13); nothing new reaches children or parents.** Version 1 was reviewed the same day: the direction and scope
 were approved, with the decisions and corrections now written in (section 0).
 
 Scope: **Grade 6 fractions only.** No other grades or subjects. Other subjects keep today's
@@ -408,3 +408,34 @@ things to know:
   the review, but children see nothing new until it is done. The costed teacher plan
   (`docs/review/teacher-review-plan.md`) can be reused for this smaller review.
 - **The lawyer question** (profiling, 8.2) should go to the lawyer with the next batch.
+
+## 13. As built: part 49b-2, the evidence rules (8 December 2026)
+
+Rules and tests only. No screens, no database changes, nothing shown to a child or a parent.
+
+| File                              | What it holds                                                                                                                                                                             |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/learning/fractions-ideas.ts` | The 8 ideas (draft), the main / also-possible link for all 18 mix-ups, reason codes and the ideas they point to, `possibleIdeas`                                                          |
+| `src/learning/independence.ts`    | The one rule gains "said" (a reason chosen) and "after teaching": neither is ever independent                                                                                             |
+| `src/learning/why.ts`             | The four cases and the overlap rule (`whyHard`), what one idea check means, when a suspected idea is set aside, honest separation, when to ask "How did you work it out?", session limits |
+| `src/learning/teaching-record.ts` | The five-moment teaching record and "improved after teaching"                                                                                                                             |
+
+Every number is in `WHY_RULES` or `TEACHING_RULES` with the date it was set. Tests use the made-up
+children of 10.1 (Lindi, Lerato, Sipho, Ayanda, Naledi, Musa, Tumi, Thandi, Kea, Palesa, Bongi,
+Zola, Kgosi) and cover acceptance criteria 1-6, 8 and 9 at the level of rules; the rest need the
+screens (49b-4 to 49b-6).
+
+**Every combination of four children** (one per case) was run through the overlap rule. The
+results, kept in a test so any change shows up:
+
+| Evidence from                    | Shown                       | Why                                                                     |
+| -------------------------------- | --------------------------- | ----------------------------------------------------------------------- |
+| one child alone                  | that child's case           |                                                                         |
+| slips + meaning                  | meaning                     | a likely mix-up rules out "slips"                                       |
+| slips + steps                    | not enough evidence         | the right and wrong idea answers mix to about half: neither rule is met |
+| meaning + steps                  | meaning                     | the wrong sums mean the steps are no longer mostly right                |
+| steps + unsure                   | unsure                      | "not sure" answers count as not right, so the steps rule is not met     |
+| slips + unsure, meaning + unsure | not enough evidence (mixed) | two rules met: neither shown                                            |
+
+Two behaviours for the teacher to judge: an "I'm not sure yet" answer counts as a not-right answer
+in the other rules; and with no speed input at all, a very fast child is never called a guesser.

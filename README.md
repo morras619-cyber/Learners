@@ -768,7 +768,9 @@ that is already in the database.
     help, unfamiliar questions only) and what we can say (provisional level, what is missing,
     slips vs a pattern, a later check, the next step), on a new parent page "What Learners
     knows"; and the cosmetic "Never gave up" sticker for persistence. **Next (plan version 2
-    waiting for final review):** find the missing idea and teach it (`docs/specs/stage-49b-plan.md`),
-    released only after a Grade 6 teacher's review (`docs/review/stage-49b-teacher-review.md`).
+    confirmed):** find the missing idea and teach it (`docs/specs/stage-49b-plan.md`), released
+    only after a Grade 6 teacher's review (`docs/review/stage-49b-teacher-review.md`). **49b-2
+    built, waiting for review:** the evidence rules (ideas, the four cases, overlaps, the teaching
+    record), with tests; nothing shown to children or parents.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
