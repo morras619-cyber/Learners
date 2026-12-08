@@ -71,12 +71,18 @@ const topicsOf = (subject: string, grade: number, term = 1) =>
     orderBy: { sortOrder: "asc" },
   });
 
-async function addTest(parentId: string, childId: string, topicIds: string[], subjectCode: string) {
+async function addTest(
+  parentId: string,
+  childId: string,
+  topicIds: string[],
+  subjectCode: string,
+  kind: "test" | "exam" = "test",
+) {
   await createEvent(
     db,
     parentId,
     childId,
-    { kind: "test", title: "Test", date: "2027-03-12", subjectCode, topicIds },
+    { kind, title: "Test", date: "2027-03-12", subjectCode, topicIds },
     opts,
   );
   return db.calendarEvent.findFirstOrThrow({
@@ -333,6 +339,48 @@ describe("typing an answer", () => {
     expect(JSON.stringify(data)).toContain(`"markedBy"`);
     await deleteChild(db, parentId, child.id, child.nickname);
     expect(await db.practiceTestAnswer.count({ where: { practiceTestId: id } })).toBe(0);
+  });
+});
+
+describe("Grade 7 written answers (Stage 48a)", () => {
+  const SUBJECTS = ["NS", "TECH", "SSH", "SSG", "EMS", "LO", "ENGHL"];
+  const G7_FILES = SUBJECTS.concat(["ENGFAL", "AFRHL", "AFRFAL"]).map(
+    (s) => `data/questions/${s.toLowerCase()}/grade7-written.json`,
+  );
+
+  it("every Grade 7 written question is in the database, as a draft", async () => {
+    const inFiles = G7_FILES.flatMap((p) => readWrittenFile(p).file.questions.map((q) => q.id));
+    expect(inFiles.length).toBeGreaterThan(400);
+    const rows = await db.question.findMany({
+      where: { authoredKey: { in: inFiles } },
+      select: { status: true },
+    });
+    expect(rows.length).toBe(inFiles.length);
+    expect(rows.every((r) => r.status === "draft")).toBe(true);
+  });
+
+  it("a June exam in each Grade 7 subject mixes in written questions, within the limits", async () => {
+    const { parentId, child } = await family("g7@example.com", 7);
+    for (const subject of SUBJECTS) {
+      const topics = await topicsOf(subject, 7, 2);
+      expect(topics.length, subject).toBeGreaterThan(0);
+      const event = await addTest(
+        parentId,
+        child.id,
+        topics.map((t) => t.id),
+        subject,
+        "exam",
+      );
+      const id = (await startPracticeTest(db, child, event.id, opts))!;
+      expect(id, subject).toBeTruthy();
+      const formats = (await planItems(id))
+        .filter((i) => i.written)
+        .map((i) => i.written!.key.format);
+      expect(formats.length, subject).toBeGreaterThan(0);
+      const parentChecks = formats.filter((f) => f === "written" || f === "on_paper").length;
+      expect(parentChecks, subject).toBeLessThanOrEqual(8);
+      expect(formats.filter((f) => f === "on_paper").length, subject).toBeLessThanOrEqual(1);
+    }
   });
 });
 

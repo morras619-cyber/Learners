@@ -1,6 +1,6 @@
 # Stage 48: Written answers for Grades 7, 4 and 5
 
-Status: **approved by the founder with all suggestions (8 December 2026); being built, Grade 7 first.**
+Status: **approved by the founder with all suggestions (8 December 2026); 48a (Grade 7) built (section 9), waiting for approval.**
 
 Founder decision (8 December 2026): after Stage 47, add written answers to practice tests for
 Grades 7, 4 and 5, in that order, as Stage 46 did for Grade 6. Grades 1-3 get none (they are
@@ -131,3 +131,42 @@ current code leaves them out. Any other change I will tell you about first.
 3. The Life Orientation and Life Skills safety rule (section 4), and it goes on the lawyer's
    list with question 82.
 4. Creative Arts left out.
+
+## 9. As built: 48a, Grade 7 (8 December 2026)
+
+- **Questions:** 434 drafts with marking guides, all four terms, in
+  `data/questions/<subject>/grade7-written.json`:
+
+  | Subject          | Questions | Marks | Notes                                                          |
+  | ---------------- | --------- | ----- | -------------------------------------------------------------- |
+  | Natural Sciences | 51        | 99    | Leaves out the human reproduction and puberty objectives       |
+  | Technology       | 35        | 72    | Two drawings on paper (oblique box, circuit diagram)           |
+  | History          | 41        | 79    | One short essay on paper (slavery at the Cape)                 |
+  | Geography        | 38        | 77    | One sketch map on paper                                        |
+  | EMS              | 44        | 89    | Words and reasons only; money sums stay with the templates     |
+  | Life Orientation | 31        | 69    | Made-up people only; two scenario answers on paper             |
+  | English HL       | 57        | 115   | Three summaries on paper (Terms 1, 2 and 4)                    |
+  | English FAL      | 46        | 99    | Three summaries on paper                                       |
+  | Afrikaans HL     | 48        | 102   | Three summaries; marking points also in English for the parent |
+  | Afrikaans FAL    | 43        | 97    | Three summaries; marking points also in English                |
+
+- **Summaries:** 10 marks each, as in the Grade 7 tests: 7 content points plus 3 for language
+  (full sentences, own words, numbered and about 70 words). The Grade 7 English and Afrikaans
+  plans agree this year: both have a summary in Term 1 (short story week), Term 2 (information
+  text) and Term 4 (revision). A summary is only offered in the June and year-end tests, which
+  have a summary section.
+- **Life Orientation safety rule:** no question says "you" or "jy" to the child or asks about
+  feelings; no written question on puberty, abuse or substance abuse (substance abuse left out
+  to be safe: please confirm). A unit test checks every Life Orientation and Life Skills file,
+  and the browser test checks the questions on screen.
+- **No code changes** were needed: the practice-test builder already treats every subject the
+  same. EMS and Life Orientation sections use written questions as they are.
+- **Review:** `docs/review/questions/*-grade7-written.md` and the Word documents in
+  `docs/review/word/`.
+- **Tests:** unit (`src/questions/written.test.ts`: every file, the safety rule), database
+  (`src/exams/written-answers.db.test.ts`: all 434 questions imported as drafts; a June exam
+  in seven Grade 7 subjects mixes in written questions within the limits), browser
+  (`e2e/stage48.spec.ts`: a Grade 7 Life Orientation test on two phones), screenshots
+  `docs/screenshots/stage48-*.png`.
+- **Flagged:** the History plan says slavery was abolished in 1836; history books give 1834
+  (with "apprenticeship" until 1838). No question asks for the year.

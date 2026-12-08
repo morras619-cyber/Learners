@@ -748,5 +748,14 @@ that is already in the database.
     (web push, no email or SMS) that the parent chooses, plus one friendly daily reminder on a
     child's phone when the parent switches it on. Browser test with separate parent and child
     phones, screenshots (`docs/screenshots/stage47-*.png`) - **done**.
+44. Written answers for Grades 7, 4 and 5 ([plan](docs/specs/stage-48-written-answers-grades-7-4-5.md)),
+    one grade at a time. **48a, Grade 7:** 434 draft questions with marking guides in ten
+    subjects (Natural Sciences, Technology, History, Geography, EMS, Life Orientation, English
+    HL and FAL, Afrikaans HL and FAL), with 10-mark summaries on paper for the June and
+    year-end language tests. Life Orientation questions never speak to the child about
+    themselves and never cover puberty or abuse (a test checks every file). Review sheets,
+    Word documents, browser test with two phones, screenshots
+    (`docs/screenshots/stage48-*.png`) - **48a built, waiting for approval**; 48b (Grade 4)
+    and 48c (Grade 5) to follow.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).
