@@ -6,6 +6,14 @@ CAPS-aligned learning app for South African learners, Grades 1-7. Parents pay an
 monitor; children practise. Solo founder, not a developer: explain decisions in plain
 language, keep code simple and conventional, never leave the app half-working.
 
+## Core principle (founder, 8 December 2026)
+
+Read `docs/learners-philosophy.md` before planning any stage. Learners works alongside teachers,
+never replaces them: it gives each child patient, adaptive, individual teaching, keeps trying a
+genuinely different way until the child understands independently, says "we don't know yet" when
+the evidence is thin, and calls in a parent or teacher when it cannot help enough. The benchmark
+is measurable learning, not how sophisticated the app looks.
+
 ## How we work
 
 - Build in **stages** (see README "Build stages"). Finish a stage, run all checks, report,
