@@ -1,0 +1,743 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "AFRFAL",
+  "grade": 7,
+  "language": "af",
+  "note": "Stage 48: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "questions": [
+    {
+      "id": "AFRFAL-G7-T1-02-01-W1",
+      "objective": "AFRFAL-G7-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-verhaal",
+      "af": {
+        "prompt": "Waarom was Themba woedend toe hy Kevin op die fiets sien?",
+        "model": "Dit was sy fiets wat hy self gebou het, en hy het gedink Kevin het dit gesteel.",
+        "points": ["Dit was sy (selfgeboude) fiets", "Hy het gedink Kevin het dit gesteel"]
+      },
+      "pointsEn": ["It was his (self-built) bicycle", "He thought Kevin had stolen it"]
+    },
+    {
+      "id": "AFRFAL-G7-T1-02-01-W2",
+      "objective": "AFRFAL-G7-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-verhaal",
+      "af": {
+        "prompt": "Hoe het Themba geweet dat Kevin nie lieg nie?",
+        "model": "Hy het in Kevin se oë gesien dat hy die waarheid praat. Kevin het ook aangebied om die fiets terug te gee.",
+        "points": [
+          "Hy het Kevin se oë gesien",
+          "Kevin het aangebied om die fiets terug te gee / het rooi geword"
+        ]
+      },
+      "pointsEn": ["He saw Kevin's eyes", "Kevin offered to give the bicycle back / blushed"]
+    },
+    {
+      "id": "AFRFAL-G7-T1-02-01-W3",
+      "objective": "AFRFAL-G7-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-verhaal",
+      "af": {
+        "prompt": "Watter twee dinge het Themba daardie somer gekry? Verduidelik.",
+        "model": "Hy het sy fiets teruggekry (en saam met Kevin 'n tweede een gebou), en hy het 'n vriend gekry.",
+        "points": ["Twee fietse / sy fiets terug", "'n Vriend (Kevin)"]
+      },
+      "pointsEn": ["Two bicycles / his bicycle back", "A friend (Kevin)"]
+    },
+    {
+      "id": "AFRFAL-G7-T1-02-02-W1",
+      "objective": "AFRFAL-G7-T1-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-gedig",
+      "af": {
+        "prompt": "“Haar hande is twee besige voëls.” Benoem die beeldspraak en verduidelik dit.",
+        "model": "Dit is 'n metafoor. Ma se hande beweeg vinnig en heen en weer, soos voëls wat vlieg.",
+        "points": ["Metafoor", "Haar hande beweeg vinnig / is altyd besig, soos voëls"]
+      },
+      "pointsEn": ["Metaphor", "Her hands move quickly / are always busy, like birds"]
+    },
+    {
+      "id": "AFRFAL-G7-T1-02-02-W2",
+      "objective": "AFRFAL-G7-T1-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-strokie",
+      "af": {
+        "prompt": "Wat is die boodskap van die strokiesprent “Die selfie”?",
+        "model": "Nadia was so besig met die perfekte selfie dat sy die regte reënboog gemis het. Ons moet die oomblik geniet en nie net op ons fone fokus nie.",
+        "points": [
+          "Nadia mis die reënboog omdat sy net op haar foon fokus",
+          "Geniet die oomblik / moenie te veel op jou foon wees nie"
+        ]
+      },
+      "pointsEn": [
+        "Nadia misses the rainbow because she only focuses on her phone",
+        "Enjoy the moment / don't focus too much on the phone"
+      ]
+    },
+    {
+      "id": "AFRFAL-G7-T1-02-03-W1",
+      "objective": "AFRFAL-G7-T1-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-roman",
+      "af": {
+        "prompt": "Waarom het Jaco gedink die span gaan “pak kry”?",
+        "model": "Rivierkant is die beste span in die provinsie: hulle het verlede jaar die beker gewen en het nuwe toerusting en 'n grasveld.",
+        "points": [
+          "Rivierkant is die beste span / het die beker gewen",
+          "Hulle het beter toerusting / 'n grasveld"
+        ]
+      },
+      "pointsEn": [
+        "Rivierkant is the best team / won the cup",
+        "They have better equipment / a grass field"
+      ]
+    },
+    {
+      "id": "AFRFAL-G7-T1-02-03-W2",
+      "objective": "AFRFAL-G7-T1-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-roman",
+      "af": {
+        "prompt": "Wat wys die einde van die uittreksel, waar elke hand bo-op die afrigter se hand kom?",
+        "model": "Die span staan saam en glo in mekaar. Hulle is gereed om te veg, al is die ander span sterker.",
+        "points": ["Spangees / hulle staan saam", "Hulle het moed / glo hulle kan wen"]
+      },
+      "pointsEn": ["Team spirit / they stand together", "They have courage / believe they can win"]
+    },
+    {
+      "id": "AFRFAL-G7-T1-02-04-W1",
+      "objective": "AFRFAL-G7-T1-02-04",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-verhaal2",
+      "af": {
+        "prompt": "Waarom kon Lerato nie Ouma se resep volg nie?",
+        "model": "Ouma het die resep nooit neergeskryf nie. Sy het gesê dit is “in my hande”.",
+        "points": [
+          "Die resep was nooit neergeskryf nie",
+          "Ouma het dit uit ervaring / met haar hande gedoen"
+        ]
+      },
+      "pointsEn": [
+        "The recipe was never written down",
+        "Grandma did it from experience / with her hands"
+      ]
+    },
+    {
+      "id": "AFRFAL-G7-T1-02-04-W2",
+      "objective": "AFRFAL-G7-T1-02-04",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t1-verhaal2",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Hoe moet die stroop wees, volgens Ouma?",
+        "model": "yskoud",
+        "points": ["yskoud"],
+        "accept": ["yskoud", "baie koud", "koud"]
+      },
+      "pointsEn": ["ice-cold"]
+    },
+    {
+      "id": "AFRFAL-G7-T1-02-05-W1",
+      "objective": "AFRFAL-G7-T1-02-05",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-artikel",
+      "af": {
+        "prompt": "Gee twee goeie maniere waarop leerders skerms gebruik, volgens die artikel.",
+        "model": "Hulle doen huiswerk en leer nuwe dinge (en praat met familie ver weg).",
+        "points": [
+          "Een manier (huiswerk, nuwe dinge leer, met familie praat)",
+          "'n Tweede, ander manier"
+        ]
+      },
+      "pointsEn": [
+        "One way (homework, learning new things, talking to family)",
+        "A second, different way"
+      ]
+    },
+    {
+      "id": "AFRFAL-G7-T1-02-05-W2",
+      "objective": "AFRFAL-G7-T1-02-05",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-artikel",
+      "reasonNeedsFirst": true,
+      "af": {
+        "prompt": "“Ek glo die probleem is nie die skerm nie, maar hoe ons dit gebruik.” Is dit 'n feit of 'n mening? Gee 'n rede.",
+        "model": "Dit is 'n mening, want dit is wat die skrywer glo (“Ek glo”) en dit kan nie bewys word nie.",
+        "points": ["Mening", "Dit is die skrywer se siening (“Ek glo”) / kan nie bewys word nie"]
+      },
+      "pointsEn": ["Opinion", "It is the writer's view (“I believe”) / cannot be proved"]
+    },
+    {
+      "id": "AFRFAL-G7-T1-02-04-W9",
+      "objective": "AFRFAL-G7-T1-02-04",
+      "format": "on_paper",
+      "marks": 10,
+      "passage": "t1-artikel",
+      "summary": true,
+      "af": {
+        "prompt": "Skryf op papier 'n opsomming van die artikel “Skermtyd: is dit regtig so sleg?” in 7 punte. Gebruik volsinne en jou eie woorde, omtrent 70 woorde of minder.",
+        "model": "1. Graad 7's spandeer omtrent vyf uur per dag voor 'n skerm. 2. Dit sluit fone, rekenaars en TV in. 3. Baie ouers is bekommerd. 4. Te veel skermtyd kan slaap versteur. 5. Skerms help ook met huiswerk, leer en kontak met familie. 6. Die skrywer sê die probleem is hoe ons skerms gebruik. 7. Sit jou foon 'n uur voor slaaptyd weg.",
+        "points": [
+          "Graad 7's: omtrent vyf uur per dag voor skerms",
+          "Fone, rekenaars en TV",
+          "Ouers is bekommerd",
+          "Te veel skermtyd versteur slaap",
+          "Skerms help met huiswerk, leer, familie",
+          "Die probleem is hoe ons dit gebruik",
+          "Sit die foon 'n uur voor slaaptyd weg",
+          "In volsinne geskryf",
+          "In eie woorde (nie uit die teks oorgeskryf nie)",
+          "Genommerde punte, omtrent 70 woorde of minder"
+        ]
+      },
+      "pointsEn": [
+        "Grade 7s: about five hours a day on screens",
+        "Phones, computers and TV",
+        "Parents are worried",
+        "Too much screen time disturbs sleep",
+        "Screens help with homework, learning, family",
+        "The problem is how we use them",
+        "Put the phone away an hour before bedtime",
+        "Written in full sentences",
+        "In own words (not copied from the text)",
+        "Numbered points, about 70 words or fewer"
+      ]
+    },
+    {
+      "id": "AFRFAL-G7-T1-04-01-W1",
+      "objective": "AFRFAL-G7-T1-04-01",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Gee die meervoud van “kind”.",
+        "model": "kinders",
+        "points": ["kinders"],
+        "accept": ["kinders"]
+      },
+      "pointsEn": ["kinders (children)"]
+    },
+    {
+      "id": "AFRFAL-G7-T1-04-01-W2",
+      "objective": "AFRFAL-G7-T1-04-01",
+      "format": "type_short",
+      "marks": 1,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Skryf in die verlede tyd: “Lerato maak koeksisters.”",
+        "model": "Lerato het koeksisters gemaak.",
+        "points": ["Lerato het koeksisters gemaak."],
+        "accept": ["Lerato het koeksisters gemaak."]
+      },
+      "pointsEn": ["Lerato het koeksisters gemaak. (Lerato made koeksisters.)"]
+    },
+    {
+      "id": "AFRFAL-G7-T1-04-04-W1",
+      "objective": "AFRFAL-G7-T1-04-04",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Gee die vergrotende trap van “klein”.",
+        "model": "kleiner",
+        "points": ["kleiner"],
+        "accept": ["kleiner"]
+      },
+      "pointsEn": ["kleiner (smaller)"]
+    },
+    {
+      "id": "AFRFAL-G7-T1-04-03-W1",
+      "objective": "AFRFAL-G7-T1-04-03",
+      "format": "type_word",
+      "marks": 1,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Gee die teenoorgestelde (antoniem) van “warm”.",
+        "model": "koud",
+        "points": ["koud"],
+        "accept": ["koud", "yskoud", "koel"]
+      },
+      "pointsEn": ["koud (cold)"]
+    },
+    {
+      "id": "AFRFAL-G7-T2-02-01-W1",
+      "objective": "AFRFAL-G7-T2-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-plakkaat",
+      "af": {
+        "prompt": "Noem twee maniere waarop die Supersap-advertensie lesers probeer oorreed.",
+        "model": "Dit gebruik 'n bekende sokkerspeler en sê “Al die regte kampioene drink Supersap.” Dit bied ook 'n tweede bottel teen halfprys.",
+        "points": [
+          "Een tegniek (bekende persoon, kampioen-slagspreuk, afslag / halfprys, helder kleure, “Moenie agterbly nie”)",
+          "'n Tweede, ander tegniek"
+        ]
+      },
+      "pointsEn": [
+        "One technique (famous person, champion slogan, discount / half price, bright colours, “Don't be left behind”)",
+        "A second, different technique"
+      ]
+    },
+    {
+      "id": "AFRFAL-G7-T2-02-01-W2",
+      "objective": "AFRFAL-G7-T2-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-plakkaat",
+      "af": {
+        "prompt": "Waarom staan “Bevat suiker” in baie klein letters onderaan?",
+        "model": "Die maatskappy wil nie hê lesers moet dit maklik raaksien nie, want dit wys die sap is nie so gesond soos die advertensie voorgee nie.",
+        "points": [
+          "Sodat mense dit nie maklik raaksien nie",
+          "Dit wys die sap is nie so gesond nie (die advertensie oordryf)"
+        ]
+      },
+      "pointsEn": [
+        "So that people do not easily notice it",
+        "It shows the juice is not as healthy (the advert exaggerates)"
+      ]
+    },
+    {
+      "id": "AFRFAL-G7-T2-02-02-W1",
+      "objective": "AFRFAL-G7-T2-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-instruksie",
+      "af": {
+        "prompt": "Waarom moet daar gaatjies in die bodem van die bak wees, en waarom kom daar klippies onder in?",
+        "model": "Sodat oortollige water kan uitloop en die grond nie papnat word nie. Die klippies help dat die water goed dreineer.",
+        "points": [
+          "Oortollige water kan uitloop",
+          "Die klippies help met dreinering (die wortels vrot nie)"
+        ]
+      },
+      "pointsEn": ["Extra water can drain out", "The stones help drainage (roots do not rot)"]
+    },
+    {
+      "id": "AFRFAL-G7-T2-02-02-W2",
+      "objective": "AFRFAL-G7-T2-02-02",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t2-instruksie",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Hoeveel uur son per dag het die plante ten minste nodig?",
+        "model": "ses",
+        "points": ["ses (uur)"],
+        "accept": ["ses", "6", "ses uur", "6 uur"]
+      },
+      "pointsEn": ["six (hours)"]
+    },
+    {
+      "id": "AFRFAL-G7-T2-02-02-W3",
+      "objective": "AFRFAL-G7-T2-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-gedig",
+      "af": {
+        "prompt": "“Die toeter blaas: kom-kom-kom!” Benoem die klankfiguur en sê wat dit wys.",
+        "model": "Dit is klanknabootsing (onomatopee). Dit laat ons die taxi se toeter hoor, wat mense nooi om in te klim.",
+        "points": [
+          "Klanknabootsing / onomatopee",
+          "Ons hoor die toeter / dit nooi mense om in te klim"
+        ]
+      },
+      "pointsEn": ["Onomatopoeia", "We hear the hooter / it invites people to get in"]
+    },
+    {
+      "id": "AFRFAL-G7-T2-02-03-W1",
+      "objective": "AFRFAL-G7-T2-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-roman",
+      "af": {
+        "prompt": "“Die wind het sy oë laat traan, het hy vir homself gesê.” Wat was die eintlike rede vir Sipho se trane?",
+        "model": "Hy het gehuil omdat hy bang en hartseer was oor sy pa wat nie teruggekom het nie, maar hy wou dit nie erken nie.",
+        "points": ["Hy was bang / hartseer oor sy pa", "Hy wou nie erken dat hy huil nie"]
+      },
+      "pointsEn": ["He was scared / sad about his father", "He did not want to admit he was crying"]
+    },
+    {
+      "id": "AFRFAL-G7-T2-02-03-W2",
+      "objective": "AFRFAL-G7-T2-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-roman",
+      "af": {
+        "prompt": "“Ma ... so regop soos 'n mas.” Benoem die beeldspraak en verduidelik wat dit oor Ma sê.",
+        "model": "Dit is 'n vergelyking. Ma het sterk en kalm gebly, al was sy bekommerd.",
+        "points": ["Vergelyking", "Sy was sterk / dapper / het haar emosies beheer"]
+      },
+      "pointsEn": ["Simile", "She was strong / brave / controlled her feelings"]
+    },
+    {
+      "id": "AFRFAL-G7-T2-02-04-W1",
+      "objective": "AFRFAL-G7-T2-02-04",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-vorm",
+      "af": {
+        "prompt": "Wanneer is koor-oefeninge, en wat gebeur met vorms wat laat ingehandig word?",
+        "model": "Elke Dinsdag en Donderdag van 14:00 tot 15:00. Laat vorms word nie oorweeg nie.",
+        "points": ["Dinsdae en Donderdae, 14:00 tot 15:00", "Laat vorms word nie oorweeg nie"]
+      },
+      "pointsEn": ["Tuesdays and Thursdays, 14:00 to 15:00", "Late forms are not considered"]
+    },
+    {
+      "id": "AFRFAL-G7-T2-02-04-W2",
+      "objective": "AFRFAL-G7-T2-02-04",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t2-vorm",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "By wie moet die vorm ingehandig word?",
+        "model": "mev. Snyman",
+        "points": ["mev. Snyman (in 7B)"],
+        "accept": [
+          "mev. Snyman",
+          "mev Snyman",
+          "Snyman",
+          "mevrou Snyman",
+          "mev. Snyman in klas 7B",
+          "by mev. Snyman"
+        ]
+      },
+      "pointsEn": ["Mrs Snyman (in 7B)"]
+    },
+    {
+      "id": "AFRFAL-G7-T2-02-04-W9",
+      "objective": "AFRFAL-G7-T2-02-04",
+      "format": "on_paper",
+      "marks": 10,
+      "passage": "t2-instruksie",
+      "summary": true,
+      "af": {
+        "prompt": "Skryf op papier 'n opsomming van hoe om 'n groentetuin in 'n bak te plant, in 7 punte. Gebruik volsinne en jou eie woorde, omtrent 70 woorde of minder.",
+        "model": "1. Kry 'n bak met gaatjies in die bodem. 2. Sit klippies onder in. 3. Vul die bak met potgrond. 4. Plant die saad omtrent 1 cm diep. 5. Gee dadelik water, maar nie te veel nie. 6. Sit die bak waar dit ses uur son kry. 7. Gee water as die grond droog voel.",
+        "points": [
+          "'n Bak met gaatjies in die bodem",
+          "Klippies onder in",
+          "Vul met potgrond",
+          "Plant saad 1 cm diep (of saailinge)",
+          "Gee water, maar nie papnat nie",
+          "Ten minste ses uur son per dag",
+          "Water gee as die grond droog voel",
+          "In volsinne geskryf",
+          "In eie woorde (nie uit die teks oorgeskryf nie)",
+          "Genommerde punte, omtrent 70 woorde of minder"
+        ]
+      },
+      "pointsEn": [
+        "A container with holes in the bottom",
+        "Stones at the bottom",
+        "Fill with potting soil",
+        "Plant seeds 1 cm deep (or seedlings)",
+        "Water, but not soaking wet",
+        "At least six hours of sun a day",
+        "Water when the soil feels dry",
+        "Written in full sentences",
+        "In own words (not copied from the text)",
+        "Numbered points, about 70 words or fewer"
+      ]
+    },
+    {
+      "id": "AFRFAL-G7-T2-04-01-W1",
+      "objective": "AFRFAL-G7-T2-04-01",
+      "format": "type_short",
+      "marks": 1,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Skryf in die indirekte rede: Ma sê: “Ek is moeg.”",
+        "model": "Ma sê dat sy moeg is.",
+        "points": ["Ma sê dat sy moeg is."],
+        "accept": ["Ma sê dat sy moeg is.", "Ma sê sy is moeg."]
+      },
+      "pointsEn": ["Ma sê dat sy moeg is. (Mother says that she is tired.)"]
+    },
+    {
+      "id": "AFRFAL-G7-T2-04-02-W1",
+      "objective": "AFRFAL-G7-T2-04-02",
+      "format": "type_short",
+      "marks": 1,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Skryf in die lydende vorm: “Sipho sien die lig.”",
+        "model": "Die lig word deur Sipho gesien.",
+        "points": ["Die lig word deur Sipho gesien."],
+        "accept": ["Die lig word deur Sipho gesien.", "Die lig word gesien deur Sipho."]
+      },
+      "pointsEn": ["The light is seen by Sipho."]
+    },
+    {
+      "id": "AFRFAL-G7-T3-02-01-W1",
+      "objective": "AFRFAL-G7-T3-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-radio",
+      "af": {
+        "prompt": "Watter klankeffek wys dat dit net die kat was, en hoe het Ruan gevoel?",
+        "model": "'n Kat wat miaau. Ruan was verlig en het gelag.",
+        "points": ["'n Kat wat miaau", "Verlig (hy het gelag)"]
+      },
+      "pointsEn": ["A cat meowing", "Relieved (he laughed)"]
+    },
+    {
+      "id": "AFRFAL-G7-T3-02-01-W2",
+      "objective": "AFRFAL-G7-T3-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-radio",
+      "af": {
+        "prompt": "Vergelyk Anele en Ruan se karakters in die radiodrama.",
+        "model": "Anele is dapper en nuuskierig: sy wil gaan kyk. Ruan is bang en wil in sy bed bly.",
+        "points": ["Anele: dapper / nuuskierig", "Ruan: bang / versigtig"]
+      },
+      "pointsEn": ["Anele: brave / curious", "Ruan: scared / careful"]
+    },
+    {
+      "id": "AFRFAL-G7-T3-02-02-W1",
+      "objective": "AFRFAL-G7-T3-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-volksverhaal",
+      "af": {
+        "prompt": "Hoe het Jakkals die vis gekry, en waarom het Wolf se plan misluk?",
+        "model": "Jakkals het gemaak asof hy dood is, en op die wa het hy die vis afgegooi. Die boer het Wolf herken as die wolf wat sy skape vang en hom weggejaag.",
+        "points": [
+          "Jakkals het gemaak of hy dood is en die vis van die wa afgegooi",
+          "Die boer het Wolf herken (skape) en hom weggejaag"
+        ]
+      },
+      "pointsEn": [
+        "Jackal pretended to be dead and threw the fish off the wagon",
+        "The farmer recognised Wolf (sheep) and chased him away"
+      ]
+    },
+    {
+      "id": "AFRFAL-G7-T3-02-03-W1",
+      "objective": "AFRFAL-G7-T3-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-toneel",
+      "af": {
+        "prompt": "Waarom sê Ouma Mavis die kalbas is “nie stukkend nie … Dit is vol: vol stories”?",
+        "model": "Die kalbas is vir haar kosbaar omdat dit die familie se geskiedenis dra: haar ouma se ouma het daarmee water gedra sodat haar kinders kon skool toe gaan.",
+        "points": [
+          "Dit dra die familie se geskiedenis / herinneringe",
+          "Die verhaal van die ouma wat elke dag water gedra het"
+        ]
+      },
+      "pointsEn": [
+        "It carries the family's history / memories",
+        "The story of the great-great-grandmother who carried water every day"
+      ]
+    },
+    {
+      "id": "AFRFAL-G7-T3-02-03-W2",
+      "objective": "AFRFAL-G7-T3-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-toneel",
+      "af": {
+        "prompt": "Wat is die woorde tussen hakies in die toneel, en waarom is hulle daar?",
+        "model": "Dit is toneelaanwysings. Hulle sê vir die akteurs wat om te doen of hoe om te praat, byvoorbeeld (stil).",
+        "points": [
+          "Toneelaanwysings / verhoogaanwysings",
+          "Hulle sê vir akteurs hoe om op te tree of te praat"
+        ]
+      },
+      "pointsEn": ["Stage directions", "They tell actors how to act or speak"]
+    },
+    {
+      "id": "AFRFAL-G7-T3-02-05-W1",
+      "objective": "AFRFAL-G7-T3-02-05",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-infografika",
+      "af": {
+        "prompt": "Volgens die infografika, wie gebruik die meeste water in Suid-Afrika, en watter wenk word gegee?",
+        "model": "Landbou gebruik die meeste (6 uit elke 10 liter). Wenk: draai die kraan toe as jy tande borsel.",
+        "points": [
+          "Landbou (6 uit 10 liter)",
+          "Draai die kraan toe as jy tande borsel (of maak druppende krane reg)"
+        ]
+      },
+      "pointsEn": [
+        "Agriculture (6 out of 10 litres)",
+        "Turn off the tap while brushing teeth (or fix dripping taps)"
+      ]
+    },
+    {
+      "id": "AFRFAL-G7-T3-04-01-W1",
+      "objective": "AFRFAL-G7-T3-04-01",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Voeg 'n voorvoegsel by om die teenoorgestelde van “gelukkig” te vorm.",
+        "model": "ongelukkig",
+        "points": ["ongelukkig"],
+        "accept": ["ongelukkig"]
+      },
+      "pointsEn": ["ongelukkig (unhappy)"]
+    },
+    {
+      "id": "AFRFAL-G7-T4-02-01-W1",
+      "objective": "AFRFAL-G7-T4-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-kaart",
+      "af": {
+        "prompt": "Waar is die noodhulpstasie, en watter reël geld vir die rivier?",
+        "model": "Die noodhulpstasie is oos van die eetsaal, langs die swembad. Leerders mag nie sonder 'n onderwyser na die rivier gaan nie.",
+        "points": [
+          "Oos van die eetsaal / langs die swembad",
+          "Nie sonder 'n onderwyser na die rivier nie"
+        ]
+      },
+      "pointsEn": [
+        "East of the dining hall / next to the pool",
+        "Not to the river without a teacher"
+      ]
+    },
+    {
+      "id": "AFRFAL-G7-T4-02-02-W1",
+      "objective": "AFRFAL-G7-T4-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-notule",
+      "af": {
+        "prompt": "Watter twee sake is by die vergadering bespreek, en wie sal die saal versier?",
+        "model": "Gesonder kos by die snoepiewinkel en die afskeid vir die Graad 7's. Pieter en Sizwe sal die saal versier.",
+        "points": ["Snoepiewinkel / gesonder kos en die Graad 7-afskeid", "Pieter en Sizwe"]
+      },
+      "pointsEn": ["Tuck shop / healthier food and the Grade 7 farewell", "Pieter and Sizwe"]
+    },
+    {
+      "id": "AFRFAL-G7-T4-02-03-W1",
+      "objective": "AFRFAL-G7-T4-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-epos",
+      "af": {
+        "prompt": "Waarom vra Lerato ekstra tyd, en watter bewys stuur sy saam?",
+        "model": "Sy was drie dae siek met griep. Sy het 'n doktersbrief aangeheg.",
+        "points": ["Sy was siek (griep, drie dae)", "'n Doktersbrief (aanhegsel)"]
+      },
+      "pointsEn": ["She was ill (flu, three days)", "A doctor's note (attachment)"]
+    },
+    {
+      "id": "AFRFAL-G7-T4-02-03-W2",
+      "objective": "AFRFAL-G7-T4-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-epos",
+      "reasonNeedsFirst": true,
+      "af": {
+        "prompt": "Is Lerato se e-pos formeel of informeel? Gee twee bewyse uit die e-pos.",
+        "model": "Formeel. Sy skryf “Goeie middag, meneer Van Wyk” en gebruik “u” (ook “Vriendelike groete” en 'n duidelike onderwerp).",
+        "points": [
+          "Formeel",
+          "Bewys (formele aanhef, “u”, “Vriendelike groete”, duidelike onderwerp)"
+        ]
+      },
+      "pointsEn": [
+        "Formal",
+        "Evidence (formal greeting, “u”, “Vriendelike groete”, clear subject line)"
+      ]
+    },
+    {
+      "id": "AFRFAL-G7-T4-02-02-W9",
+      "objective": "AFRFAL-G7-T4-02-02",
+      "format": "on_paper",
+      "marks": 10,
+      "passage": "t4-notule",
+      "summary": true,
+      "af": {
+        "prompt": "Skryf op papier 'n opsomming van die belangrikste punte in die notule van die leerderraad in 7 punte. Gebruik volsinne en jou eie woorde, omtrent 70 woorde of minder.",
+        "model": "1. Die leerderraad het op 5 November in klas 7A vergader. 2. Thando was die voorsitter en Megan die sekretaris. 3. Liam was afwesig met verskoning. 4. Leerders wil gesonder kos by die snoepiewinkel hê. 5. Ayesha sal met die hoof praat. 6. Die Graad 7-afskeid is op 28 November, en Pieter en Sizwe versier die saal. 7. Die volgende vergadering is op 19 November.",
+        "points": [
+          "Vergadering op 5 November in klas 7A",
+          "Thando voorsitter, Megan sekretaris",
+          "Liam afwesig met verskoning",
+          "Leerders wil gesonder kos by die snoepiewinkel",
+          "Ayesha praat met die hoof",
+          "Afskeid op 28 November; Pieter en Sizwe versier",
+          "Volgende vergadering 19 November",
+          "In volsinne geskryf",
+          "In eie woorde (nie uit die teks oorgeskryf nie)",
+          "Genommerde punte, omtrent 70 woorde of minder"
+        ]
+      },
+      "pointsEn": [
+        "Meeting on 5 November in class 7A",
+        "Thando chairperson, Megan secretary",
+        "Liam absent with apology",
+        "Learners want healthier food at the tuck shop",
+        "Ayesha will speak to the principal",
+        "Farewell on 28 November; Pieter and Sizwe decorate",
+        "Next meeting 19 November",
+        "Written in full sentences",
+        "In own words (not copied from the text)",
+        "Numbered points, about 70 words or fewer"
+      ]
+    },
+    {
+      "id": "AFRFAL-G7-T4-04-02-W1",
+      "objective": "AFRFAL-G7-T4-04-02",
+      "format": "type_short",
+      "marks": 1,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Skryf in die bedrywende vorm: “Die vorm word deur Lerato ingevul.”",
+        "model": "Lerato vul die vorm in.",
+        "points": ["Lerato vul die vorm in."],
+        "accept": ["Lerato vul die vorm in."]
+      },
+      "pointsEn": ["Lerato fills in the form."]
+    },
+    {
+      "id": "AFRFAL-G7-T4-04-04-W1",
+      "objective": "AFRFAL-G7-T4-04-04",
+      "format": "type_short",
+      "marks": 1,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Skryf in die ontkennende vorm: “Ruan is bang.”",
+        "model": "Ruan is nie bang nie.",
+        "points": ["Ruan is nie bang nie."],
+        "accept": ["Ruan is nie bang nie."]
+      },
+      "pointsEn": ["Ruan is not scared."]
+    },
+    {
+      "id": "AFRFAL-G7-T4-04-04-W2",
+      "objective": "AFRFAL-G7-T4-04-04",
+      "format": "type_short",
+      "marks": 1,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Maak 'n vraag van die sin: “Anele neem die flitslig.”",
+        "model": "Neem Anele die flitslig?",
+        "points": ["Neem Anele die flitslig?"],
+        "accept": ["Neem Anele die flitslig?", "Wat neem Anele?", "Wie neem die flitslig?"]
+      },
+      "pointsEn": ["Does Anele take the torch?"]
+    }
+  ]
+}

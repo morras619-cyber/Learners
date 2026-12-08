@@ -1,0 +1,858 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "AFRHL",
+  "grade": 7,
+  "language": "af",
+  "note": "Stage 48: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "questions": [
+    {
+      "id": "AFRHL-G7-T1-02-01-W1",
+      "objective": "AFRHL-G7-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-kortverhaal",
+      "af": {
+        "prompt": "Waarom het Karabo geaarsel voordat sy die ou man gehelp het?",
+        "model": "Sy was laat vir die wiskundetoets. As sy dadelik begin stap, kon sy die skool betyds haal.",
+        "points": ["Sy was laat vir die (wiskunde)toets", "As sy gestap het, kon sy betyds wees"]
+      },
+      "pointsEn": ["She was late for the (maths) test", "If she walked now, she could be on time"]
+    },
+    {
+      "id": "AFRHL-G7-T1-02-01-W2",
+      "objective": "AFRHL-G7-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-kortverhaal",
+      "af": {
+        "prompt": "“Karabo se hart het in haar skoene gesink.” Verduidelik wat hierdie uitdrukking beteken en waarom sy so gevoel het.",
+        "model": "Sy het baie bang of bekommerd geword. Sy het gedink sy is in die moeilikheid omdat sy die toets gemis het.",
+        "points": [
+          "Sy was baie bang / bekommerd / moedeloos",
+          "Sy het gedink sy is in die moeilikheid (oor die gemiste toets)"
+        ]
+      },
+      "pointsEn": [
+        "She became very scared / worried / discouraged",
+        "She thought she was in trouble (for missing the test)"
+      ]
+    },
+    {
+      "id": "AFRHL-G7-T1-02-01-W3",
+      "objective": "AFRHL-G7-T1-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-kortverhaal",
+      "af": {
+        "prompt": "Watter les leer hierdie verhaal? Verwys na die einde van die verhaal.",
+        "model": "Goedhartigheid word beloon. Karabo het die ou man gehelp al het dit haar iets gekos, en daarom mag sy die toets Vrydag skryf.",
+        "points": [
+          "Om goed te doen / ander te help word beloon",
+          "Sy mag die toets later skryf omdat sy gehelp het"
+        ]
+      },
+      "pointsEn": [
+        "Kindness / helping others is rewarded",
+        "She may write the test later because she helped"
+      ]
+    },
+    {
+      "id": "AFRHL-G7-T1-02-02-W1",
+      "objective": "AFRHL-G7-T1-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-gedig",
+      "af": {
+        "prompt": "“Saans is Ma se stem 'n kers.” Benoem die beeldspraak en verduidelik wat dit beteken.",
+        "model": "Dit is 'n metafoor. Ma se stem gee troos en hoop in die donker, soos 'n kers lig gee.",
+        "points": ["Metafoor", "Ma se stem gee troos / hoop / veiligheid in die donker, soos lig"]
+      },
+      "pointsEn": [
+        "Metaphor",
+        "Mother's voice gives comfort / hope / safety in the dark, like light"
+      ]
+    },
+    {
+      "id": "AFRHL-G7-T1-02-02-W2",
+      "objective": "AFRHL-G7-T1-02-02",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t1-gedig",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Watter reël word in elke strofe (amper) herhaal?",
+        "model": "Opstaan, opstaan, die son is op!",
+        "points": ["“Opstaan, opstaan, die son is op!”"],
+        "accept": [
+          "Opstaan, opstaan, die son is op!",
+          "opstaan opstaan die son is op",
+          "Opstaan, opstaan",
+          "opstaan opstaan die son kom op"
+        ]
+      },
+      "pointsEn": ["“Get up, get up, the sun is up!”"]
+    },
+    {
+      "id": "AFRHL-G7-T1-02-02-W3",
+      "objective": "AFRHL-G7-T1-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-strokie",
+      "af": {
+        "prompt": "Verduidelik die humor in die spotprent oor die nuwe speelgrond.",
+        "model": "Die speelgrond is slegs vir kinders, maar die grootmense speel daar terwyl die kinders buite staan. Die kind stel voor om 'n bord vir grootmense te maak.",
+        "points": [
+          "Grootmense gebruik die speelgrond wat vir kinders bedoel is",
+          "Die kinders staan buite / die kind se opmerking draai die situasie om"
+        ]
+      },
+      "pointsEn": [
+        "Adults are using the playground meant for children",
+        "The children stand outside / the child's remark turns the situation around"
+      ]
+    },
+    {
+      "id": "AFRHL-G7-T1-02-03-W1",
+      "objective": "AFRHL-G7-T1-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-roman",
+      "af": {
+        "prompt": "“Die droogte het ons plaas soos 'n hongerige dier opgevreet.” Benoem die beeldspraak en verduidelik dit.",
+        "model": "Dit is 'n vergelyking. Die droogte het alles op die plaas vernietig, net soos 'n hongerige dier alles opeet.",
+        "points": [
+          "Vergelyking",
+          "Die droogte het alles vernietig / weggeneem, soos 'n dier wat alles opeet"
+        ]
+      },
+      "pointsEn": [
+        "Simile",
+        "The drought destroyed / took everything, like an animal eating everything"
+      ]
+    },
+    {
+      "id": "AFRHL-G7-T1-02-03-W2",
+      "objective": "AFRHL-G7-T1-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-roman",
+      "af": {
+        "prompt": "Waarom moes Ma die laaste koei na buurman Dlamini se plaas bring, en hoe het sy gevoel?",
+        "model": "Daar was nog water in Dlamini se boorgat. Sy was hartseer: haar oë was rooi toe sy terugkom.",
+        "points": [
+          "Daar was nog water in sy boorgat (geen water op hul plaas nie)",
+          "Sy was hartseer (rooi oë)"
+        ]
+      },
+      "pointsEn": [
+        "There was still water in his borehole (none on their farm)",
+        "She was sad (red eyes)"
+      ]
+    },
+    {
+      "id": "AFRHL-G7-T1-02-04-W1",
+      "objective": "AFRHL-G7-T1-02-04",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-pikkewyne",
+      "af": {
+        "prompt": "Gee twee redes waarom die getal Afrikaanse pikkewyne gedaal het.",
+        "model": "Daar is minder sardyne en ansjovis omdat mense te veel vis vang. Olie in die see en warmer water maak dit ook moeiliker.",
+        "points": ["Minder vis (oorbevissing)", "Olie in die see of warmer water"]
+      },
+      "pointsEn": ["Less fish (overfishing)", "Oil in the sea or warmer water"]
+    },
+    {
+      "id": "AFRHL-G7-T1-02-04-W2",
+      "objective": "AFRHL-G7-T1-02-04",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-pikkewyne",
+      "af": {
+        "prompt": "Hoe word die pikkewyne by Boulders beskerm?",
+        "model": "Besoekers moet op houtloopplanke bly sodat die neste nie vertrap word nie, en hulle betaal 'n bedrag wat help om die gebied te bewaar.",
+        "points": [
+          "Besoekers bly op loopplanke (neste word nie vertrap nie)",
+          "Toegangsgeld help om die gebied te bewaar"
+        ]
+      },
+      "pointsEn": [
+        "Visitors stay on boardwalks (nests are not trampled)",
+        "Entrance fees help to conserve the area"
+      ]
+    },
+    {
+      "id": "AFRHL-G7-T1-02-04-W3",
+      "objective": "AFRHL-G7-T1-02-04",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t1-pikkewyne",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Hoeveel broeipare het in 1982 by Boulders gebly?",
+        "model": "twee",
+        "points": ["twee"],
+        "accept": ["twee", "2", "twee broeipare", "2 broeipare", "twee pare"]
+      },
+      "pointsEn": ["two"]
+    },
+    {
+      "id": "AFRHL-G7-T1-02-04-W9",
+      "objective": "AFRHL-G7-T1-02-04",
+      "format": "on_paper",
+      "marks": 10,
+      "passage": "t1-pikkewyne",
+      "summary": true,
+      "af": {
+        "prompt": "Skryf op papier 'n opsomming van die teks oor die pikkewyne van Boulders in 7 punte. Gebruik volsinne en jou eie woorde, omtrent 70 woorde of minder.",
+        "model": "1. By Boulders naby Simonstad woon 'n kolonie Afrikaanse pikkewyne. 2. In 1982 was daar net twee broeipare, nou duisende. 3. Die pikkewyn is in gevaar, want hul getalle het met meer as 90% gedaal. 4. Daar is te min vis omdat mense te veel vang. 5. Olie en warmer water maak dit moeiliker. 6. Besoekers moet op loopplanke bly en betaal om in te gaan. 7. Toeriste hou van die pikkewyne se stap en gebalk.",
+        "points": [
+          "Kolonie Afrikaanse pikkewyne by Boulders naby Simonstad",
+          "Twee broeipare in 1982, nou duisende",
+          "Getalle het met meer as 90% gedaal (in gevaar)",
+          "Minder vis omdat mense te veel vang",
+          "Olie en warmer water",
+          "Besoekers bly op loopplanke en betaal toegang",
+          "Gewild by toeriste (stap soos kelners, balk soos 'n donkie)",
+          "In volsinne geskryf",
+          "In eie woorde (nie uit die teks oorgeskryf nie)",
+          "Genommerde punte, omtrent 70 woorde of minder"
+        ]
+      },
+      "pointsEn": [
+        "A colony of African penguins at Boulders near Simon's Town",
+        "Two breeding pairs in 1982, now thousands",
+        "Numbers fell by more than 90% (endangered)",
+        "Less fish because people catch too much",
+        "Oil and warmer water",
+        "Visitors stay on boardwalks and pay an entrance fee",
+        "Popular with tourists (walk like waiters, bray like a donkey)",
+        "Written in full sentences",
+        "In own words (not copied from the text)",
+        "Numbered points, about 70 words or fewer"
+      ]
+    },
+    {
+      "id": "AFRHL-G7-T1-02-05-W1",
+      "objective": "AFRHL-G7-T1-02-05",
+      "format": "written",
+      "marks": 2,
+      "passage": "t1-toespraak",
+      "af": {
+        "prompt": "Noem twee oorredingstegnieke wat die hoofleier in die toespraak gebruik.",
+        "model": "Sy gebruik 'n retoriese vraag (“wat is moeiliker …?”) en 'n feit met 'n getal (4 000 bottels). Sy beloof ook 'n piekniek vir die wenklas.",
+        "points": [
+          "Een tegniek met 'n voorbeeld (retoriese vraag, feite / syfers, beloning, direkte aanspreek)",
+          "'n Tweede, ander tegniek"
+        ]
+      },
+      "pointsEn": [
+        "One technique with an example (rhetorical question, facts / numbers, a reward, direct address)",
+        "A second, different technique"
+      ]
+    },
+    {
+      "id": "AFRHL-G7-T1-04-01-W1",
+      "objective": "AFRHL-G7-T1-04-01",
+      "format": "type_short",
+      "marks": 1,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Gee die oortreffende trap van “goed”.",
+        "model": "beste",
+        "points": ["beste"],
+        "accept": ["beste", "die beste"]
+      },
+      "pointsEn": ["beste (best)"]
+    },
+    {
+      "id": "AFRHL-G7-T1-04-01-W2",
+      "objective": "AFRHL-G7-T1-04-01",
+      "format": "type_short",
+      "marks": 1,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Skryf in die verlede tyd: “Karabo help die ou man.”",
+        "model": "Karabo het die ou man gehelp.",
+        "points": ["Karabo het die ou man gehelp."],
+        "accept": ["Karabo het die ou man gehelp."]
+      },
+      "pointsEn": ["Karabo het die ou man gehelp. (Karabo helped the old man.)"]
+    },
+    {
+      "id": "AFRHL-G7-T1-04-02-W1",
+      "objective": "AFRHL-G7-T1-04-02",
+      "format": "type_short",
+      "marks": 1,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Wat beteken die idioom “iemand 'n rat voor die oë draai”?",
+        "model": "iemand flous",
+        "points": ["iemand flous / bedrieg"],
+        "accept": [
+          "iemand flous",
+          "iemand bedrieg",
+          "om iemand te flous",
+          "om iemand te bedrieg",
+          "flous",
+          "bedrieg",
+          "iemand kul",
+          "om iemand te kul",
+          "kul"
+        ]
+      },
+      "pointsEn": ["To fool / deceive someone"]
+    },
+    {
+      "id": "AFRHL-G7-T1-04-03-W1",
+      "objective": "AFRHL-G7-T1-04-03",
+      "format": "type_word",
+      "marks": 1,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Gee die teenoorgestelde (antoniem) van “vriendelik”.",
+        "model": "onvriendelik",
+        "points": ["onvriendelik"],
+        "accept": ["onvriendelik", "ongeskik", "nors", "kwaai"]
+      },
+      "pointsEn": ["onvriendelik (unfriendly)"]
+    },
+    {
+      "id": "AFRHL-G7-T1-04-05-W1",
+      "objective": "AFRHL-G7-T1-04-05",
+      "format": "type_word",
+      "marks": 1,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Vorm 'n abstrakte selfstandige naamwoord van “trots”.",
+        "model": "trotsheid",
+        "points": ["trotsheid / trots"],
+        "accept": ["trotsheid", "trots"]
+      },
+      "pointsEn": ["trotsheid / trots (pride)"]
+    },
+    {
+      "id": "AFRHL-G7-T2-02-01-W1",
+      "objective": "AFRHL-G7-T2-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-plakkaat",
+      "af": {
+        "prompt": "Noem twee maniere waarop die plakkaat lesers probeer oorreed om by die klub aan te sluit.",
+        "model": "Dit gebruik 'n getuienis (“Snelvoet het my lewe verander!” - Liam) en skep dringendheid (“Slegs 20 plekke”). Dit bied ook 'n gratis T-hemp en afslag.",
+        "points": [
+          "Een tegniek (getuienis, dringendheid, gratis T-hemp, afslag, retoriese vraag, hoofletters)",
+          "'n Tweede, ander tegniek"
+        ]
+      },
+      "pointsEn": [
+        "One technique (testimonial, urgency, free T-shirt, discount, rhetorical question, capital letters)",
+        "A second, different technique"
+      ]
+    },
+    {
+      "id": "AFRHL-G7-T2-02-01-W2",
+      "objective": "AFRHL-G7-T2-02-01",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t2-plakkaat",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Hoeveel kos dit per maand om by die klub aan te sluit?",
+        "model": "R50",
+        "points": ["R50"],
+        "accept": ["R50", "R50 per maand", "50", "R 50", "vyftig rand"]
+      },
+      "pointsEn": ["R50"]
+    },
+    {
+      "id": "AFRHL-G7-T2-02-02-W1",
+      "objective": "AFRHL-G7-T2-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-resep",
+      "af": {
+        "prompt": "Waarom mag mens NOOIT die water uit hierdie filter drink nie?",
+        "model": "Die filter maak die water net helderder. Dit maak nie kieme dood nie, so die water kan jou siek maak.",
+        "points": [
+          "Dit maak water net helderder",
+          "Dit maak nie kieme dood nie (die water kan mens siek maak)"
+        ]
+      },
+      "pointsEn": [
+        "It only makes the water clearer",
+        "It does not kill germs (the water can make you ill)"
+      ]
+    },
+    {
+      "id": "AFRHL-G7-T2-02-02-W2",
+      "objective": "AFRHL-G7-T2-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-gedig",
+      "af": {
+        "prompt": "“Ek loop die pad, die pad loop my.” Watter stylfiguur is dit, en wat sê dit oor die spreker se roete?",
+        "model": "Dit is 'n chiasme / woordspeling (die woorde word omgeruil, en die pad “loop” soos 'n mens: personifikasie). Die spreker loop die pad so dikwels dat dit deel van hom geword het.",
+        "points": [
+          "Chiasme, woordspeling of personifikasie",
+          "Hy loop die pad elke dag / die pad het deel van sy lewe geword"
+        ]
+      },
+      "pointsEn": [
+        "Chiasmus, play on words or personification",
+        "He walks the road every day / it has become part of his life"
+      ]
+    },
+    {
+      "id": "AFRHL-G7-T2-02-03-W1",
+      "objective": "AFRHL-G7-T2-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-roman",
+      "af": {
+        "prompt": "Watter bewys het Lindi dat iemand pas in die kelder was?",
+        "model": "Die metaalkissie het nie 'n stoffie op gehad nie, terwyl alles anders stowwerig was.",
+        "points": ["Die kissie het geen stof op gehad nie", "Alles anders was stowwerig"]
+      },
+      "pointsEn": ["The little box had no dust on it", "Everything else was dusty"]
+    },
+    {
+      "id": "AFRHL-G7-T2-02-03-W2",
+      "objective": "AFRHL-G7-T2-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-roman",
+      "af": {
+        "prompt": "“Die skarniere het gekerm soos 'n ou hond.” Benoem die stylfiguur en sê watter stemming dit skep.",
+        "model": "Dit is 'n vergelyking (en personifikasie). Dit skep 'n spannende, grillerige stemming.",
+        "points": ["Vergelyking (of personifikasie)", "Spanning / grillerig / onheilspellend"]
+      },
+      "pointsEn": ["Simile (or personification)", "Tense / creepy / ominous mood"]
+    },
+    {
+      "id": "AFRHL-G7-T2-02-04-W1",
+      "objective": "AFRHL-G7-T2-02-04",
+      "format": "written",
+      "marks": 2,
+      "passage": "t2-vorm",
+      "af": {
+        "prompt": "Waarom moet 'n mens in drukletters skryf, en waarom moet die vorm geteken word?",
+        "model": "Drukletters maak die skrif vir almal leesbaar. Met die handtekening bevestig jy dat alles waar is; sonder dit is die vorm nie geldig nie.",
+        "points": [
+          "Sodat almal dit kan lees",
+          "Die handtekening bevestig dat alles waar is (anders nie geldig nie)"
+        ]
+      },
+      "pointsEn": [
+        "So that everyone can read it",
+        "The signature confirms everything is true (otherwise not valid)"
+      ]
+    },
+    {
+      "id": "AFRHL-G7-T2-02-04-W2",
+      "objective": "AFRHL-G7-T2-02-04",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t2-vorm",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Wat skryf 'n mens as 'n vraag nie op jou van toepassing is nie?",
+        "model": "n.v.t.",
+        "points": ["“n.v.t.” (nie van toepassing nie)"],
+        "accept": ["n.v.t.", "nvt", "nie van toepassing nie", "n v t"]
+      },
+      "pointsEn": ["“n.v.t.” (not applicable)"]
+    },
+    {
+      "id": "AFRHL-G7-T2-02-04-W9",
+      "objective": "AFRHL-G7-T2-02-04",
+      "format": "on_paper",
+      "marks": 10,
+      "passage": "t2-resep",
+      "summary": true,
+      "af": {
+        "prompt": "Skryf op papier 'n opsomming van hoe om die waterfilter te maak, in 7 punte. Gebruik volsinne en jou eie woorde, omtrent 70 woorde of minder.",
+        "model": "1. Jy het 'n 2-liter-bottel, 'n skêr, lap, sand, klippies en houtskool nodig. 2. 'n Grootmens sny die onderkant van die bottel af. 3. Draai die bottel om en bind die lap oor die nek. 4. Gooi eers houtskool, dan fyn sand in. 5. Gooi daarna growwe sand en klippies in. 6. Gooi modderige water stadig bo-in en vang dit onder op. 7. Moenie die water drink nie, want kieme word nie doodgemaak nie.",
+        "points": [
+          "Benodigdhede: bottel, skêr, lap, sand, klippies, houtskool",
+          "'n Grootmens sny die onderkant af",
+          "Draai om, lap oor die nek",
+          "Eers houtskool, dan fyn sand",
+          "Dan growwe sand en klippies",
+          "Gooi modderige water bo-in en vang dit onder op",
+          "Moenie dit drink nie: dit maak nie kieme dood nie",
+          "In volsinne geskryf",
+          "In eie woorde (nie uit die teks oorgeskryf nie)",
+          "Genommerde punte, omtrent 70 woorde of minder"
+        ]
+      },
+      "pointsEn": [
+        "Materials: bottle, scissors, cloth, sand, stones, charcoal",
+        "An adult cuts off the bottom",
+        "Turn it over, cloth over the neck",
+        "First charcoal, then fine sand",
+        "Then coarse sand and stones",
+        "Pour muddy water in at the top and catch it below",
+        "Do not drink it: it does not kill germs",
+        "Written in full sentences",
+        "In own words (not copied from the text)",
+        "Numbered points, about 70 words or fewer"
+      ]
+    },
+    {
+      "id": "AFRHL-G7-T2-04-01-W1",
+      "objective": "AFRHL-G7-T2-04-01",
+      "format": "type_short",
+      "marks": 1,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Skryf in die indirekte rede: Thabo sê: “Ek is bang.”",
+        "model": "Thabo sê dat hy bang is.",
+        "points": ["Thabo sê dat hy bang is."],
+        "accept": ["Thabo sê dat hy bang is.", "Thabo sê hy is bang."]
+      },
+      "pointsEn": ["Thabo says that he is scared."]
+    },
+    {
+      "id": "AFRHL-G7-T2-04-02-W1",
+      "objective": "AFRHL-G7-T2-04-02",
+      "format": "type_short",
+      "marks": 1,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Skryf in die lydende vorm: “Lindi maak die deur oop.”",
+        "model": "Die deur word deur Lindi oopgemaak.",
+        "points": ["Die deur word deur Lindi oopgemaak."],
+        "accept": ["Die deur word deur Lindi oopgemaak.", "Die deur word oopgemaak deur Lindi."]
+      },
+      "pointsEn": ["The door is opened by Lindi."]
+    },
+    {
+      "id": "AFRHL-G7-T2-04-04-W1",
+      "objective": "AFRHL-G7-T2-04-04",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Gee die versamelnaam: 'n ___ skape.",
+        "model": "trop",
+        "points": ["trop"],
+        "accept": ["trop", "kudde"]
+      },
+      "pointsEn": ["trop (flock)"]
+    },
+    {
+      "id": "AFRHL-G7-T3-02-01-W1",
+      "objective": "AFRHL-G7-T3-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-radiodrama",
+      "af": {
+        "prompt": "Hoe help die klankeffekte die luisteraar om te weet waar en wanneer die drama afspeel? Gee een voorbeeld.",
+        "model": "Die luisteraar kan niks sien nie, so klanke skep die toneel. Die huilende wind en klappende deur wys dit is 'n stormnag.",
+        "points": [
+          "Die luisteraar kan nie sien nie; klanke skep die toneel",
+          "'n Korrekte voorbeeld (wind, deur, radio wat kraak, voetstappe, musiek)"
+        ]
+      },
+      "pointsEn": [
+        "The listener cannot see; sounds create the scene",
+        "A correct example (wind, door, crackling radio, footsteps, music)"
+      ]
+    },
+    {
+      "id": "AFRHL-G7-T3-02-01-W2",
+      "objective": "AFRHL-G7-T3-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-radiodrama",
+      "af": {
+        "prompt": "“Oupa is nie meer hier nie. Maar ons is.” Wat wys dit oor Ouma Ria se karakter?",
+        "model": "Sy is dapper en verantwoordelik: al is sy hartseer oor Oupa, neem sy self die verantwoordelikheid om die vissers te help.",
+        "points": [
+          "Dapper / sterk / vasberade",
+          "Sy neem verantwoordelikheid / sal die vissers help"
+        ]
+      },
+      "pointsEn": [
+        "Brave / strong / determined",
+        "She takes responsibility / will help the fishermen"
+      ]
+    },
+    {
+      "id": "AFRHL-G7-T3-02-02-W1",
+      "objective": "AFRHL-G7-T3-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-volksverhaal",
+      "af": {
+        "prompt": "Waarom het die diere Skilpad gejaag, en wat het met hom gebeur?",
+        "model": "Hy het al die kos by Leeu se fees opgeëet voordat die ander daar was. Hy het in 'n gat gestruikel en 'n plat klip het aan sy rug vasgesit.",
+        "points": ["Hy het al die kos opgeëet", "'n Klip het aan sy rug vasgesit (sy dop)"]
+      },
+      "pointsEn": ["He ate all the food", "A stone stuck to his back (his shell)"]
+    },
+    {
+      "id": "AFRHL-G7-T3-02-03-W1",
+      "objective": "AFRHL-G7-T3-02-03",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-navorsing",
+      "af": {
+        "prompt": "Volgens die breinkaart, hoe word die spreker se naam en die aanwysings vir die akteur in 'n radiodrama geskryf?",
+        "model": "Die spreker se naam word in hoofletters geskryf, gevolg deur 'n dubbelpunt. Aanwysings vir die akteur staan tussen hakies.",
+        "points": ["Naam in hoofletters met 'n dubbelpunt", "Aanwysings tussen hakies"]
+      },
+      "pointsEn": ["Name in capitals followed by a colon", "Directions in brackets"]
+    },
+    {
+      "id": "AFRHL-G7-T3-02-04-W1",
+      "objective": "AFRHL-G7-T3-02-04",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-kortverhaal",
+      "af": {
+        "prompt": "Waarom het Jabu sy spaargeld vir Pule gegee, en wat wys dit van hom?",
+        "model": "Pule se ma was siek en hulle het nie geld vir die dokter gehad nie. Dit wys Jabu is onselfsugtig en 'n goeie vriend.",
+        "points": [
+          "Pule se ma was siek / geen geld vir die dokter nie",
+          "Onselfsugtig / gulhartig / 'n goeie vriend"
+        ]
+      },
+      "pointsEn": [
+        "Pule's mother was ill / no money for the doctor",
+        "Unselfish / generous / a good friend"
+      ]
+    },
+    {
+      "id": "AFRHL-G7-T3-02-04-W2",
+      "objective": "AFRHL-G7-T3-02-04",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-kortverhaal",
+      "af": {
+        "prompt": "Waarom het Jabu gedink die ou blou fiets is die mooiste fiets wat hy nog gesien het?",
+        "model": "Dit was 'n geskenk uit dankbaarheid: Pule het elke aand daaraan gewerk. Die liefde en moeite was vir Jabu meer werd as 'n nuwe fiets.",
+        "points": [
+          "Pule het self daaraan gewerk / dit was 'n geskenk",
+          "Dit wys dankbaarheid / vriendskap, wat meer werd is as geld"
+        ]
+      },
+      "pointsEn": [
+        "Pule worked on it himself / it was a gift",
+        "It shows gratitude / friendship, worth more than money"
+      ]
+    },
+    {
+      "id": "AFRHL-G7-T3-02-05-W1",
+      "objective": "AFRHL-G7-T3-02-05",
+      "format": "written",
+      "marks": 2,
+      "passage": "t3-twiets",
+      "af": {
+        "prompt": "Lerato se twiet is informeel en emosioneel. Gee twee voorbeelde uit die twiet wat dit wys.",
+        "model": "Sy gebruik “Wéér?!” met uitroeptekens en die hutsmerk #GatvolInNoordwyk.",
+        "points": [
+          "Een voorbeeld (Wéér?!, uitroeptekens, #GatvolInNoordwyk)",
+          "'n Tweede, ander voorbeeld"
+        ]
+      },
+      "pointsEn": [
+        "One example (Wéér?!, exclamation marks, #GatvolInNoordwyk)",
+        "A second, different example"
+      ]
+    },
+    {
+      "id": "AFRHL-G7-T3-02-05-W2",
+      "objective": "AFRHL-G7-T3-02-05",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t3-twiets",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Teen hoe laat sal die water weer beskikbaar wees?",
+        "model": "17:00",
+        "points": ["17:00"],
+        "accept": ["17:00", "17h00", "5 uur", "vyfuur", "vyf uur", "teen 17:00", "5 nm"]
+      },
+      "pointsEn": ["17:00"]
+    },
+    {
+      "id": "AFRHL-G7-T3-04-01-W1",
+      "objective": "AFRHL-G7-T3-04-01",
+      "format": "type_word",
+      "marks": 1,
+      "closed": true,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Voeg 'n voorvoegsel by om die teenoorgestelde van “eerlik” te vorm.",
+        "model": "oneerlik",
+        "points": ["oneerlik"],
+        "accept": ["oneerlik"]
+      },
+      "pointsEn": ["oneerlik (dishonest)"]
+    },
+    {
+      "id": "AFRHL-G7-T3-04-04-W1",
+      "objective": "AFRHL-G7-T3-04-04",
+      "format": "type_word",
+      "marks": 1,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Gee een woord vir: iemand wat 'n vuurtoring oppas.",
+        "model": "vuurtoringwagter",
+        "points": ["vuurtoringwagter"],
+        "accept": ["vuurtoringwagter", "vuurtoringwag", "ligwagter"]
+      },
+      "pointsEn": ["vuurtoringwagter (lighthouse keeper)"]
+    },
+    {
+      "id": "AFRHL-G7-T4-02-01-W1",
+      "objective": "AFRHL-G7-T4-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-kaart",
+      "af": {
+        "prompt": "Watter roete is geskik vir rolstoele, en hoe lank is dit?",
+        "model": "Die Groen Roete, 'n sirkel van 800 m om die dam.",
+        "points": ["Die Groen Roete", "800 m"]
+      },
+      "pointsEn": ["The Green Route", "800 m"]
+    },
+    {
+      "id": "AFRHL-G7-T4-02-01-W2",
+      "objective": "AFRHL-G7-T4-02-01",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-kaart",
+      "af": {
+        "prompt": "Waarom is die Blou Roete van Junie tot Augustus gesluit, en wat is by die waterval?",
+        "model": "Dit is gesluit weens oorstromings. By die waterval is 'n piekniekplek met toilette.",
+        "points": ["Weens oorstromings", "'n Piekniekplek met toilette"]
+      },
+      "pointsEn": ["Because of flooding", "A picnic spot with toilets"]
+    },
+    {
+      "id": "AFRHL-G7-T4-02-02-W1",
+      "objective": "AFRHL-G7-T4-02-02",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-notule",
+      "af": {
+        "prompt": "Watter twee besluite is by die vergadering geneem?",
+        "model": "Die klub sal op 20 Mei spinasie en uie plant, en die skoonmaakdag by die rivier word na Junie geskuif.",
+        "points": ["Spinasie en uie plant op 20 Mei", "Skoonmaakdag na Junie geskuif"]
+      },
+      "pointsEn": ["Plant spinach and onions on 20 May", "Clean-up day moved to June"]
+    },
+    {
+      "id": "AFRHL-G7-T4-02-03-W1",
+      "objective": "AFRHL-G7-T4-02-03",
+      "format": "type_short",
+      "marks": 1,
+      "passage": "t4-strooibiljet",
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Waarheen gaan die geld van die boekemark?",
+        "model": "die nuwe skoolbiblioteek",
+        "points": ["die nuwe skoolbiblioteek"],
+        "accept": [
+          "die nuwe skoolbiblioteek",
+          "na die nuwe skoolbiblioteek",
+          "nuwe skoolbiblioteek",
+          "die skoolbiblioteek",
+          "skoolbiblioteek",
+          "die nuwe biblioteek"
+        ]
+      },
+      "pointsEn": ["the new school library"]
+    },
+    {
+      "id": "AFRHL-G7-T4-02-04-W1",
+      "objective": "AFRHL-G7-T4-02-04",
+      "format": "written",
+      "marks": 2,
+      "passage": "t4-grafiek",
+      "af": {
+        "prompt": "Verduidelik die opskrif “Ons lees elke dag, net nie altyd boeke nie!” met behulp van die grafiek.",
+        "model": "Die meeste leerders (14 van 32) lees boodskappe en sosiale media, en net 8 lees storieboeke. Hulle lees dus daagliks, maar meestal nie boeke nie.",
+        "points": [
+          "Die meeste (14) lees boodskappe / sosiale media",
+          "Net 8 lees storieboeke (min lees boeke)"
+        ]
+      },
+      "pointsEn": [
+        "Most (14) read messages / social media",
+        "Only 8 read storybooks (few read books)"
+      ]
+    },
+    {
+      "id": "AFRHL-G7-T4-02-04-W9",
+      "objective": "AFRHL-G7-T4-02-04",
+      "format": "on_paper",
+      "marks": 10,
+      "passage": "t4-notule",
+      "summary": true,
+      "af": {
+        "prompt": "Skryf op papier 'n opsomming van die belangrikste punte in die notule van die Ekoklub in 7 punte. Gebruik volsinne en jou eie woorde, omtrent 70 woorde of minder.",
+        "model": "1. Die Ekoklub het op 12 Mei in Klaskamer 7 vergader. 2. Zola was die voorsitter en Pieter die sekretaris. 3. Nege lede was daar, en Ayesha was siek. 4. Die vorige notule is goedgekeur. 5. Die klub sal op 20 Mei spinasie en uie plant, en Pieter koop die saad. 6. Die skoonmaakdag is na Junie geskuif. 7. Die volgende vergadering is op 26 Mei om 14:00.",
+        "points": [
+          "Vergadering op 12 Mei in Klaskamer 7",
+          "Zola voorsitter, Pieter sekretaris",
+          "Nege lede teenwoordig; Ayesha siek",
+          "Vorige notule goedgekeur",
+          "Spinasie en uie op 20 Mei; Pieter koop saad",
+          "Skoonmaakdag na Junie geskuif",
+          "Volgende vergadering 26 Mei om 14:00",
+          "In volsinne geskryf",
+          "In eie woorde (nie uit die teks oorgeskryf nie)",
+          "Genommerde punte, omtrent 70 woorde of minder"
+        ]
+      },
+      "pointsEn": [
+        "Meeting on 12 May in Classroom 7",
+        "Zola chairperson, Pieter secretary",
+        "Nine members present; Ayesha ill",
+        "Previous minutes approved",
+        "Spinach and onions on 20 May; Pieter buys seed",
+        "Clean-up day moved to June",
+        "Next meeting 26 May at 14:00",
+        "Written in full sentences",
+        "In own words (not copied from the text)",
+        "Numbered points, about 70 words or fewer"
+      ]
+    },
+    {
+      "id": "AFRHL-G7-T4-04-02-W1",
+      "objective": "AFRHL-G7-T4-04-02",
+      "format": "type_short",
+      "marks": 1,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Skryf in die bedrywende vorm: “Die saad word deur Pieter gekoop.”",
+        "model": "Pieter koop die saad.",
+        "points": ["Pieter koop die saad."],
+        "accept": ["Pieter koop die saad."]
+      },
+      "pointsEn": ["Pieter buys the seed."]
+    },
+    {
+      "id": "AFRHL-G7-T4-04-04-W1",
+      "objective": "AFRHL-G7-T4-04-04",
+      "format": "type_short",
+      "marks": 1,
+      "spellingCounts": false,
+      "af": {
+        "prompt": "Skryf in die ontkennende vorm: “Zola het die vergadering geopen.”",
+        "model": "Zola het nie die vergadering geopen nie.",
+        "points": ["Zola het nie die vergadering geopen nie."],
+        "accept": [
+          "Zola het nie die vergadering geopen nie.",
+          "Zola het die vergadering nie geopen nie."
+        ]
+      },
+      "pointsEn": ["Zola did not open the meeting."]
+    }
+  ]
+}
