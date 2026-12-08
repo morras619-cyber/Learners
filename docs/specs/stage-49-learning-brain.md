@@ -678,3 +678,148 @@ and delete; a browser test of the parent page with a screenshot.
   a child right on several questions in check-ups without a lesson clearly is getting it. For
   the founder to confirm.
 - The Afrikaans sticker words need a first-language check.
+
+## 19. Proposal after the founder tested the help (8 December 2026): find the missing understanding, then teach the idea
+
+**Status: a proposal, waiting for the founder's decisions (section 19.8). Nothing in this
+section is built.**
+
+### 19.1 What the founder found
+
+The founder (an adult) tried fractions help and still could not work out what to do. The help
+built in 49a gives **the next step of a method**, not **the idea behind it**: for 1/2 + 1/4 =
+2/6 it says "The pieces are different sizes, so they can't be counted together yet. First make
+the bottom numbers the same." It does not show what "different sizes" means, why making the
+bottom numbers the same works, or how. For a word problem, "Read the story again" gives the
+child nothing new to do. A child could memorise "make the bottoms the same" and still not
+understand adding fractions, and a child who keeps tapping until something is right has not
+learnt it.
+
+**The new central rule (founder):** when a learner struggles, Learners must find the
+**missing understanding**, not repeat the procedure. If the child does not understand the
+explanation, Learners teaches the idea **differently**, checks the **idea** has been
+understood, and only then goes back to the original question. _Never repeat an instruction
+when the child needs an explanation._
+
+### 19.2 Four things the Learning Brain understands about a child
+
+| Layer                          | What it holds                                                            | Built?                              |
+| ------------------------------ | ------------------------------------------------------------------------ | ----------------------------------- |
+| **What the child does**        | answers, tries, help asked for, lessons and sessions finished (activity) | yes (49b)                           |
+| **How the child thinks**       | the reasons they gave ("why did you choose that?") and repeated patterns | **new: Reasoning Capture**          |
+| **What the child understands** | independent evidence, kept apart from the conclusion drawn from it       | yes (49b: evidence + understanding) |
+| **What the child needs next**  | the next explanation, check or practice, chosen from the evidence        | partly (49b next step); 49c/49d     |
+
+A reason the child gives is **evidence, never proof**. It is kept apart from right/wrong
+answers and never counts towards "can do it alone".
+
+### 19.3 Reasoning Capture ("Help me understand how you worked that out")
+
+After some wrong answers in practice, before any explanation, Learners asks in a friendly way:
+
+> **Help me understand how you worked that out.** Why did you choose 2/6? It's fine if it was
+> wrong; this helps me explain it better.
+>
+> - I added the top numbers and the bottom numbers.
+> - I kept the bottom number the same.
+> - I counted the pieces I could see.
+> - I guessed because I wasn't sure.
+> - I worked it out another way.
+
+- **Tap choices only, read aloud on request.** Each choice is written for one fraction
+  question kind and linked to one of the 18 named mix-ups, or to "guessed" or "another way".
+  **No typing and no voice recording for children:** CLAUDE.md allows no free-text fields for
+  children, and recording a child's voice is new personal information that needs the lawyer
+  first (question for the lawyer, not decided here).
+- **Asked sparingly** (founder point 3), only when it adds something:
+  1. the wrong answer fits **two different mix-ups** (Learners cannot tell which one);
+  2. it fits **no known mix-up** (an unexpected answer);
+  3. the **same mix-up a second time** on this skill;
+  4. the answer looks like **a guess** (for example a tap much faster than the child's usual);
+  5. a mix-up the child has **not been asked about** on this skill in the last 2 weeks.
+
+  **Never:** more than 2 times in one session, twice in a row, after "I'm not sure yet"
+  (they have already said so), in check-ups or "show what you learnt" (those find out without
+  teaching), or for a child who answered the same "why" in the last few days.
+
+- **What happens next depends on the reason** (founder point 2):
+
+| The child's reason              | What Learners checks next (one short question, no help before it)  |
+| ------------------------------- | ------------------------------------------------------------------ |
+| Added the tops and the bottoms  | What the top and bottom numbers mean (a picture: which shows 1/4?) |
+| Kept the bottom number the same | Equivalent fractions (is 1/2 the same amount as 2/4?)              |
+| Counted the pieces I could see  | Equal parts (are these pieces the same size?)                      |
+| Guessed                         | A simpler starting question (the "needs first" skill)              |
+| Another way                     | A second, similar question: does the same answer come up again?    |
+
+The check question is chosen so that the suspected mix-up gives its **own, different
+answer**. Only if the check agrees does the Brain count it as a sighting. The existing rule
+for "likely" (2+ times, 2+ kinds, 2+ days) still decides what a parent is told.
+
+### 19.4 Teaching the idea: the sequence for every struggling moment
+
+Replaces today's fractions help ladder ("have another look" with a hint, then the explanation
+and a twin):
+
+1. **Find the missing understanding**: the answer, the child's reason (19.3) and the history.
+2. **Explain the idea differently**: a picture or a number line for that idea, in short steps
+   (for 1/2 + 1/4: two halves; cut each half into two equal pieces; now there are quarters;
+   one half is the same amount as two quarters; 2/4 + 1/4 = 3/4. "We didn't change how much we
+   had: we cut it into smaller equal pieces so we could count them together").
+3. **Check the idea**: a question about the idea, not the sum (which picture shows 2/4?).
+4. **Apply it**: back to the original question.
+5. **Verify on their own later**: a new question in a later session (the 49b rules).
+
+If the first explanation does not work, the second one is **different**, not the same words
+again. Word problems get their own idea step: what is happening in the story, what each number
+stands for, and whether the amount gets more or less (tap choices), instead of "Read the story
+again".
+
+### 19.5 What every fractions skill needs (content, for teacher review)
+
+For each of the 10 Grade 6 fraction skills:
+
+1. the idea the child needs to understand, in one or two child-friendly sentences;
+2. its common mix-ups (already written: 18) and **how to tell them apart** (the reasons and
+   the check question);
+3. a picture or number-line explanation for each mix-up;
+4. a simpler "needs first" question (the earlier skills exist; the questions are to write);
+5. a second, different explanation (lessons have two; per mix-up is new);
+6. an "idea check" question;
+7. the original kind of question to apply it.
+
+I can draft all of this for fractions, marked **draft** (the prototype banner shows), with a
+review sheet. **A teacher must review the explanations before real children use them.** No
+CAPS requirement is invented: this is how we explain, not what is taught.
+
+### 19.6 For parents
+
+With "how sure we are", and only once a pattern is likely, never from one answer:
+
+> "Thabo often adds the top numbers and the bottom numbers. We're checking whether he
+> understands what the top and bottom numbers mean, and practising that first."
+
+We say "we think" or "often", never "we have identified".
+
+### 19.7 Where it fits (proposed new order)
+
+| Part    | What                                                                                                                         |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| 49b     | Built: the foundations (activity, evidence, understanding, next step), Grade 6 fractions                                     |
+| **49c** | **Find the missing understanding:** Reasoning Capture, the check question, and the "needs first" check (was 4.7) as one step |
+| **49d** | **Teach the idea:** the five-step sequence replacing today's fractions help; the content in 19.5 drafted for review          |
+| 49e     | "Let's look at the tricky ones" (was 49d)                                                                                    |
+| 49f     | Transfer and "Can use it" (hands-on pieces folded into 49d where they explain an idea)                                       |
+| 49g-h   | Weekly rhythm and report; evaluation (unchanged)                                                                             |
+
+Everyday practice in other subjects keeps today's help until fractions shows this works.
+
+### 19.8 Decisions for the founder
+
+1. Approve Reasoning Capture **with tap choices only** (no typing or voice for children for
+   now: CLAUDE.md rule; voice needs the lawyer).
+2. Approve the new order: 49c find the missing understanding, then 49d teach the idea.
+3. Reasoning questions in **practice only** at first, not check-ups (asking "why?" only after
+   wrong answers would tell the child the answer was wrong, which check-ups avoid).
+4. I draft the fractions teaching content (19.5) as **draft for teacher review**. Who is the
+   reviewing teacher, and by when? Real children should not see it before that review.
