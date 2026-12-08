@@ -762,12 +762,11 @@ that is already in the database.
     answer in every subject; one evidence record per child and skill with four levels (getting
     it, can do it alone, remembers it, can use it); hands-on fraction pieces and other ways of
     teaching; transfer questions; a weekly rhythm and a weekly parent report; a pilot plan. No
-    AI marking (founder decision). **49a built** (help, then try again, in all everyday
-    practice and Grade 6 fractions practice), waiting for review. **Plan revised after the
-    founder's second review** (skills, a learning history, independent vs supported evidence,
-    four provisional levels, "not enough evidence", slips told apart from real weaknesses,
-    looking underneath at earlier skills, rewards kept apart from the academic record, the
-    report on the dashboard with notifications off until a parent switches them on) - final
-    plan **waiting for approval**; nothing more built until then.
+    AI marking (founder decision). Plan approved 8 December 2026. **49a done** (help, then try
+    again; approved). **49b built, waiting for review:** the Learning Brain for Grade 6
+    fractions only - per skill, what the child did, what the answers show (on their own vs with
+    help, unfamiliar questions only) and what we can say (provisional level, what is missing,
+    slips vs a pattern, a later check, the next step), on a new parent page "What Learners
+    knows"; and the cosmetic "Never gave up" sticker for persistence.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

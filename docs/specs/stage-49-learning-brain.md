@@ -2,8 +2,8 @@
 
 Status: **final plan (version 3), approved by the founder on 8 December 2026.** Work
 continues part by part (section 10), with a report and a stop after each.
-Part 49a (help, then try again) was built under the first approval and is waiting for review;
-section 17 lists what it still needs to meet the decisions below. Nothing else is built.
+Part 49a (help, then try again) is built and approved. **Part 49b is built and waiting for
+review (section 18), scoped to Grade 6 fractions only.**
 
 ## What we are actually building (founder, 8 December 2026, on approving this plan)
 
@@ -406,16 +406,16 @@ few weeks later, a comparison group, and a record of how much parents had to do.
 
 ## 10. Built in parts, with a report and a stop after each
 
-| Part    | What                                                                                                                                                                                                                                                                       |
-| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **49a** | Help, then try again (built, waiting for review), plus the fixes in section 17 so it meets decisions 1, 2 and 9                                                                                                                                                            |
-| **49b** | **The Learning Brain foundations, every subject:** skills (4.1), the learning history (4.3), the assessment declaration (4.4), independent vs supported (4.5), the four levels and "not enough evidence" (4.6), "how sure"; data inventory, download, delete, family tests |
-| **49c** | Looking underneath: the prerequisite check when a child keeps struggling (4.7), fractions first, general for any skill with "needs first" links                                                                                                                            |
-| **49d** | "Let's look at the tricky ones" after practice tests, mastery and memory challenges, check-ups and re-checks                                                                                                                                                               |
-| **49e** | Fractions: hands-on pieces (B), interactive small steps (C) and "show me" (D); choosing the approach                                                                                                                                                                       |
-| **49f** | Fractions: transfer questions and the "Can use it" level                                                                                                                                                                                                                   |
-| **49g** | The weekly rhythm in the missions; the weekly report on the dashboard; the optional Sunday notification; "this needs you" notes                                                                                                                                            |
-| **49h** | **Evaluation:** acceptance tests with made-up children for every rule (each level, "not enough evidence", supported tries never inflating levels, prerequisite findings), browser tests, the written pilot plan                                                            |
+| Part    | What                                                                                                                                                                                                                                                                                                                                                              |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **49a** | Help, then try again (built, waiting for review), plus the fixes in section 17 so it meets decisions 1, 2 and 9                                                                                                                                                                                                                                                   |
+| **49b** | **The Learning Brain foundations, Grade 6 fractions only (founder, 8 December 2026; built so others can plug in later, none connected):** skills (4.1), the learning history (4.3), the assessment declaration (4.4), independent vs supported (4.5), the four levels and "not enough evidence" (4.6), "how sure"; data inventory, download, delete, family tests |
+| **49c** | Looking underneath: the prerequisite check when a child keeps struggling (4.7), fractions first, general for any skill with "needs first" links                                                                                                                                                                                                                   |
+| **49d** | "Let's look at the tricky ones" after practice tests, mastery and memory challenges, check-ups and re-checks                                                                                                                                                                                                                                                      |
+| **49e** | Fractions: hands-on pieces (B), interactive small steps (C) and "show me" (D); choosing the approach                                                                                                                                                                                                                                                              |
+| **49f** | Fractions: transfer questions and the "Can use it" level                                                                                                                                                                                                                                                                                                          |
+| **49g** | The weekly rhythm in the missions; the weekly report on the dashboard; the optional Sunday notification; "this needs you" notes                                                                                                                                                                                                                                   |
+| **49h** | **Evaluation:** acceptance tests with made-up children for every rule (each level, "not enough evidence", supported tries never inflating levels, prerequisite findings), browser tests, the written pilot plan                                                                                                                                                   |
 
 Each part: build, all checks (`npm run ci`), report, **stop for approval**.
 
@@ -603,3 +603,78 @@ screenshots `docs/screenshots/stage49-*.png`.
    fractions since Stage 24d). Hiding a hint that was opened would need someone to tamper with
    the app on purpose. Acceptable for now; noted for the security review. ("Show me how" is
    recorded on the server, so it cannot be hidden.)
+
+## 18. As built: 49b, the Learning Brain foundations (Grade 6 fractions only, waiting for review)
+
+**The founder's instruction on approving 49a (8 December 2026):** prove the Learning Brain on
+Grade 6 fractions only; no other grades or subjects until it is validated. Learners should
+**remember** past struggles, **understand** what a child can do alone, with help, or has not
+yet shown, **identify** what is missing (only with enough evidence), **decide** what next, and
+**verify** improvement after a delay and on unfamiliar questions. One wrong answer never labels
+a child. And keep three things apart: **activity** (what the child did), **evidence** (what
+the answers show) and **understanding** (what we can conclude): "20 questions completed is not
+understanding".
+
+**What was built**
+
+- `src/learning/brain.ts`: the Brain's rules, with no database and nothing about fractions in
+  it (a skill is a code, a question a key). For one skill it returns:
+  1. **Activity:** questions answered, tries after help, answers shown, hints opened, examples
+     watched, lessons read, sessions finished, days.
+  2. **Evidence:** independent answers (first try, no hint, no example, not "practise with
+     hints", and a question the child had **never seen** as a question or with its answer)
+     apart from supported ones, each with why it was supported; likely mix-ups from
+     independent answers only. Uses the one rule (`independence.ts`).
+  3. **Understanding:** the provisional level (not enough evidence / getting it / can do it
+     alone / remembers it; "can use it" waits for transfer questions in 49f), **what is still
+     missing** for the next level, how sure, **slips apart from a pattern**, the level history
+     (it can go down), and the last later check.
+  4. **Next step:** find out, teach, practise alone, look underneath (a pattern; the
+     prerequisite check itself is 49c), check later (with the date), keep it strong.
+- Rules in one place (`BRAIN_RULES`, dated): getting it = right on 3 different questions on 2
+  days (with or without help); can do it alone = the existing "strong" rule (10 answers, 3
+  days, 3 kinds, 8 in 10 of the last 12 right, no likely mix-up) on **independent answers
+  only**; remembers it = 2 of the first 3 independent answers right 6+ days after reaching
+  "can do it alone", with **no lesson, hints practice or help in between** (teaching restarts
+  the wait); a pattern = under half right of 6+ recent independent answers over 2 days and 2
+  kinds, or a likely mix-up. A later check that goes badly takes the level down.
+- `src/learning/fractions-brain.ts`: reads one child's records (answers, tries after help,
+  lessons, sessions) and asks the Brain, per Grade 6 fractions skill. Grade 6 only
+  (`BRAIN_GRADES`). The parent view checks the child is in the parent's family.
+- **Nothing new is stored about learning:** the Brain is worked out from the records each time,
+  so it is always in the data download (as those records) and goes when the child is deleted.
+- **Parent page** "What Learners knows" (`/account/children/[id]/learning`, linked from the
+  check-up report): per skill, three boxes (what they did, what the answers show, what we can
+  say so far), then the next step; "How we decide"; the prototype banner; no percentages, never
+  "mastered", "proven" or "struggling".
+- **The "Never gave up" sticker** (`src/learning/stickers.ts`, table `stickers`): for
+  persistence only: passing "show what you learnt" after an earlier "not yet"; coming back **on
+  a later day** to a skill that had been hard (a pattern, or an unpassed re-check) and
+  finishing; finishing a no-hints challenge on a skill that was hard at the time. Every reason
+  needs **real effort** (at least half the questions really tried, at most half "show me the
+  answer"). Never for a hint, a wrong answer, or trying again straight away. Each reason once
+  per skill, at most one a day and one per session. Cosmetic: no XP, never read by the Brain or
+  the parent report, shown only on the child's end screen (English and Afrikaans), in the data
+  download labelled as a reward, deleted with the child.
+
+**Tests:** the rules with made-up children (`brain.test.ts`, `stickers.test.ts`), including
+"20 questions with hints is activity, not independence", "one wrong answer is not a weakness",
+"a bad day is not a pattern", "a familiar question does not count", each level, a lesson
+restarting the wait, a level going down; on real records (`fractions-brain.db.test.ts`):
+through the real practice code, "remembers it" a week later, hints practice in between, the
+sticker earned for coming back and never for hints practice, another family cannot read the
+Brain or earn a sticker from another child's session, Grade 5 not connected, the data download
+and delete; a browser test of the parent page with a screenshot.
+
+**Not done in 49b (on purpose, said plainly):**
+
+- The child's next steps (Stage 24 plan) still come from the existing loop; the Brain's
+  "next step" is shown to the parent. Joining them is part of 49c/49g, after review.
+- The everyday-practice summary (`mastery`) is not moved onto the one rule: it is not
+  fractions, and the founder limited 49b to Grade 6 fractions.
+- The existing check-up report still uses its own words (Stage 24e). The new page sits next to
+  it; choosing one set of words for parents is for 49g.
+- "Getting it" does not require a lesson first (section 4.6 said "after the skill was taught"):
+  a child right on several questions in check-ups without a lesson clearly is getting it. For
+  the founder to confirm.
+- The Afrikaans sticker words need a first-language check.
