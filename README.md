@@ -770,7 +770,9 @@ that is already in the database.
     knows"; and the cosmetic "Never gave up" sticker for persistence. **Next (plan version 2
     confirmed):** find the missing idea and teach it (`docs/specs/stage-49b-plan.md`), released
     only after a Grade 6 teacher's review (`docs/review/stage-49b-teacher-review.md`). **49b-2
-    built, waiting for review:** the evidence rules (ideas, the four cases, overlaps, the teaching
-    record), with tests; nothing shown to children or parents.
+    approved:** the evidence rules (ideas, the four cases, overlaps, the teaching record). **49b-3
+    built, waiting for review:** the draft teaching content (8 ideas, explanations A and B with
+    pictures, 17 idea checks, reason choices, EN/AF), the separation sweep, and the teacher review
+    in Word (`docs/review/word/13-grade6-fractions-ideas.docx`); nothing shown to children.
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

@@ -261,10 +261,14 @@ describe("telling ideas apart honestly (correction D)", () => {
     ],
   });
 
-  it("separates only when every candidate gives a different, wrong answer", () => {
+  it("separates only when every candidate gives a different answer", () => {
     expect(separates(inst("3/4", "2/6", "2/4"), ["I1", "I3"])).toBe(true);
     expect(separates(inst("3/4", "2/4", "2/4"), ["I1", "I3"])).toBe(false);
-    expect(separates(inst("3/4", "3/4", "2/4"), ["I1", "I3"])).toBe(false);
+    // One candidate may predict the right answer: a wrong answer still says which idea.
+    expect(separates(inst("3/4", "3/4", "2/4"), ["I1", "I3"])).toBe(true);
+    // ...but not both, and a lone candidate must predict a wrong answer.
+    expect(separates(inst("3/4", "3/4", "3/4"), ["I1", "I3"])).toBe(false);
+    expect(separates(inst("3/4", "3/4", "2/4"), ["I1"])).toBe(false);
     expect(separates(inst("3/4", "2/6", "2/4"), ["I1", "I5"])).toBe(false);
   });
 

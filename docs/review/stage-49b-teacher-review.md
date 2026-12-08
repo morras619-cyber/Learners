@@ -28,8 +28,11 @@ We need your professional judgement on six things. Please mark each item **Agree
 | 5   | Is the Afrikaans mathematically and linguistically right?       | all      |
 | 6   | Are the conclusions shown to parents justified by the evidence? | F, G     |
 
-Sections D and E are filled in as the content is drafted (part 49b-3). The final version is
-given to you as a Word document, with every screen in English and Afrikaans and every picture.
+The drafted content (part 49b-3) follows this frame in the same Word document: every idea in
+child language, explanations A and B screen by screen with every picture, every idea check with
+examples, the sweep of how well the checks tell ideas apart, the reason choices and the
+messages, in English and Afrikaans (`stage-49b-content.md`). Section I lists the decisions we
+need from you.
 
 What we do **not** ask you: whether the content matches CAPS and the ATP. That was a separate
 review (`teacher-checklist.md`); flag anything you notice, though.
@@ -38,18 +41,19 @@ review (`teacher-checklist.md`); flag anything you notice, though.
 
 ## A. The 8 ideas
 
-Each idea is the understanding underneath one or more skills. Child wording is draft.
+Each idea is the understanding underneath one or more skills. The child wording, in English and
+Afrikaans, is in the content, section 1; the names are:
 
-| Idea | Name                                             | Child wording (draft)                                                                              | Your verdict |
-| ---- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------- | ------------ |
-| I1   | What the top and bottom numbers mean             | The bottom number says how many equal pieces the whole is cut into. The top says how many we have. |              |
-| I2   | Same amount, different pieces (equivalence)      | You can cut the same amount into more, smaller pieces. It is still the same amount.                |              |
-| I3   | Only same-size pieces can be added or taken away | We can only add pieces that are the same size. First make the pieces the same size.                |              |
-| I4   | A mixed number is wholes and parts               | 2 1/4 means 2 whole ones and 1 quarter more.                                                       |              |
-| I5   | A fraction of an amount                          | 3/4 of 12 means: share 12 into 4 equal groups, then take 3 of the groups.                          |              |
-| I6   | Per cent means out of 100                        | 25% means 25 out of every 100.                                                                     |              |
-| I7   | A part of the whole, not part to part            | A fraction compares a part with the whole, not with the other part.                                |              |
-| I8   | What the story asks (word problems)              | First work out what happens in the story and what it asks. Then choose the sum.                    |              |
+| Idea | Name                                             | Your verdict |
+| ---- | ------------------------------------------------ | ------------ |
+| I1   | What the top and bottom numbers mean             |              |
+| I2   | Same amount, different pieces (equivalence)      |              |
+| I3   | Only same-size pieces can be added or taken away |              |
+| I4   | A mixed number is wholes and parts               |              |
+| I5   | A fraction of an amount                          |              |
+| I6   | Per cent means out of 100                        |              |
+| I7   | A part of the whole, not part to part            |              |
+| I8   | What the story asks (word problems)              |              |
 
 **Questions for you:**
 
@@ -96,23 +100,17 @@ Asked only in practice, after some wrong answers, at most twice per session, alw
 **Skip**. Learners never reacts to the choice. The reason is a **clue**: it only decides which
 idea to check; it never counts as evidence of understanding.
 
-Screen (draft): _"How did you work it out? Every way of thinking helps me explain things
-better."_ then 3-5 tap choices for the kind of question, for example:
-
-| For                            | Choices (draft, English)                                                                                                                                                    |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Adding / taking away fractions | I added the top numbers and the bottom numbers. / I made the bottom numbers the same first. / I counted the pieces I could see. / I guessed. / I worked it out another way. |
-| Comparing fractions            | I looked at which number is bigger. / I thought about the size of the pieces. / I guessed. / I worked it out another way.                                                   |
-| A fraction of an amount        | I divided by the bottom number. / I multiplied by the bottom number. / I guessed. / I worked it out another way.                                                            |
+Every screen, and the 3-5 choices for each kind of question, in English and Afrikaans, are in
+the content, section 5.
 
 **Questions for you:** Would a Grade 6 learner understand and answer these honestly? Does any
-choice feel like a trick or a judgement? Afrikaans follows.
+choice feel like a trick or a judgement?
 
-## D. The explanations (filled in at part 49b-3)
+## D. The explanations (content, section 2)
 
 Each idea has two explanations, 3-5 screens each, one short sentence and one picture per
 screen. **Explanation B must be a genuinely different way of seeing the idea**, not the same
-lesson with new pictures. Our plan:
+lesson with new pictures. The approaches:
 
 | Idea | Explanation A                                              | Explanation B (a different way in)                        |
 | ---- | ---------------------------------------------------------- | --------------------------------------------------------- |
@@ -125,7 +123,7 @@ lesson with new pictures. Our plan:
 | I7   | A group of objects, the part circled                       | The same group as a bar: the part out of all the parts    |
 | I8   | Acting out the story with pictures                         | A story frame: start, what happens, what is asked         |
 
-For each explanation you will see every screen and picture, and we will ask:
+In the content, each explanation is shown screen by screen with its picture. Please judge:
 
 - Is it mathematically correct?
 - Would a Grade 6 learner follow it, without an adult?
@@ -133,16 +131,17 @@ For each explanation you will see every screen and picture, and we will ask:
 - Is B really a different way of thinking about the idea?
 - Is the Afrikaans right (mathematical terms and natural language)?
 
-## E. Idea checks (filled in at part 49b-3)
+## E. Idea checks (content, sections 3 and 4)
 
 An idea check is a short question that tests one idea, usually with a picture. The computer
 makes the numbers and works out the right answer and what each mix-up would answer. It is
-only used to choose between two ideas when, for those numbers, each mix-up gives a
-**different** answer. Where two mix-ups always give the same answer, we say so and do not
+only used to choose between two ideas when, for those numbers, they lead to **different**
+answers (one of them may be the right answer: a child missing only that idea would get the check
+right). Where two mix-ups always give the same answer, we say so and do not
 pretend the check can tell them apart.
 
-For each check kind you will see examples, and a table of how often the computer could find
-numbers that separate each pair of mix-ups. We will ask:
+The content shows three examples of each of the 17 kinds of check, and the sweep: how often, over
+200 sets of numbers, each check could tell each pair of ideas apart. Please judge:
 
 - Does it test the idea it claims to?
 - Could a child who understands get it wrong for another reason (or guess it right easily)?
@@ -205,3 +204,40 @@ parent unnecessarily, or promise too much?
 | Idea checks (E)                         |                                    |            |
 | Conclusions and parent wording (F, G)   |                                    |            |
 | Afrikaans                               |                                    |            |
+
+## I. Decisions we need from you
+
+Things the developer could not decide, and should not. Please answer each (a short note is
+enough).
+
+1. **Words for the numbers.** The child wording says "the bottom number (the denominator)" and
+   "the top number (the numerator)". Should Grade 6 learners see the terms first, as CAPS uses
+   them, or the everyday words first?
+2. **I1 and improper fractions.** "The top number tells how many of those parts we have": does
+   this mislead for 5/4? Should I1 say more?
+3. **Are the 8 ideas complete?** Is anything missing, or should I7 (part of the whole) be part
+   of I1?
+4. **Is each B really different?** We are least sure about I5 (groups of sweets, then a bar of
+   money) and I8 (acting out a story, then a story frame).
+5. **Analogy.** I3 B compares fractions to apples and oranges ("give them the same name").
+   Helpful, or does it suggest fractions are things rather than numbers?
+6. **Showing a wrong method.** Some screens show what does not work (I2 A: "1/2 is not 2/3";
+   I3 A: "the answer is not 2/6"). Helpful contrast, or does it plant the wrong method?
+7. **The predicted answers.** Each check assumes what a child missing an idea would tap. The
+   least certain: in `I3_which_change`, that a child missing only equivalence (I2) still knows
+   the pieces must match and chooses "change". Please check every "Missing ..." row.
+8. **Two pairs no check can tell apart yet:** I3 and I7 (both can lead to adding tops and
+   bottoms), and I1 and I6 (both can lead to a per cent made from the digits). For now Learners
+   says it could not tell and teaches the more basic idea (I1). Is that right, or can you
+   suggest a question that separates them?
+9. **I1 and I5** are told apart in only about 6 of every 10 sets of numbers (only when the
+   swapped answer is a whole number). Acceptable?
+10. **Answers not in simplest form.** Checks show the answer the way a child would get it
+    (1/5 + 2/5 = 3/5, but also 2/6 + 1/6 = 3/6). Should a check ever expect the simplest form?
+11. **Story steps.** The plan mentions story steps for each of the 15 kinds of word problem. We
+    drafted one general way (I8, with a story frame) instead. Is that enough for Grade 6?
+12. **Thresholds** in section F (for example "3 in 4 right", "2 days") are first guesses.
+13. **"I'm not sure yet"** answers count as not right in the other rules (for example, they can
+    stop "can do the steps, not yet why" being shown). Agree?
+14. **Afrikaans terms** for the first-language reviewer: heles, agstes, breukstroke, persent
+    (or persentasie?), onegte breuk, albasters, "Slaan oor".

@@ -73,6 +73,9 @@ export const REASON_IDEAS = {
   divided_by_bottom: ["I5"],
   multiplied_by_bottom: ["I5"],
   made_bottoms_same: [],
+  wrote_the_digits_as_percent: ["I6", "I1"],
+  worked_with_fraction_part: ["I4"],
+  used_first_numbers_i_saw: ["I8"],
   guessed: [],
   another_way: [],
 } as const satisfies Record<string, readonly Idea[]>;

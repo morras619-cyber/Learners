@@ -686,7 +686,7 @@ and teaching the idea part of 49b. The detailed plan is in
 [stage-49b-plan.md](stage-49b-plan.md): version 2 (with the founder's decisions and
 corrections A-E, and the evidence that teaching is working) is waiting for final review. The
 teacher review document is [stage-49b-teacher-review.md](../review/stage-49b-teacher-review.md).
-Nothing in this section is built; it goes to children only after the teacher's approval.**
+Parts 49b-2 (rules) and 49b-3 (draft content) are built; nothing goes to children before the teacher's approval.**
 
 ### 19.1 What the founder found
 

@@ -27,6 +27,7 @@
     "review:sheet": "tsx scripts/review/fractions-review-sheet.ts",
     "review:questions": "tsx scripts/review/question-sheets.ts",
     "review:word": "tsx scripts/review/word-documents.ts",
+    "review:ideas": "tsx scripts/review/ideas-review.ts",
     "admin:grant": "tsx scripts/admin/set-role.ts grant",
     "admin:revoke": "tsx scripts/admin/set-role.ts revoke",
     "notify": "tsx scripts/notifications/notify.ts",

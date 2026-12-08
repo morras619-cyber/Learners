@@ -1,7 +1,8 @@
 # Stage 49b: understanding WHY a child gets fractions wrong, and teaching the idea
 
 Status: **version 2 confirmed by the founder (8 December 2026). Part 49b-2 (the evidence rules)
-is built and waiting for review (section 13); nothing new reaches children or parents.** Version 1 was reviewed the same day: the direction and scope
+approved. Part 49b-3 (the draft teaching content) is built and waiting for the founder's review
+(section 14); nothing new reaches children or parents.** Version 1 was reviewed the same day: the direction and scope
 were approved, with the decisions and corrections now written in (section 0).
 
 Scope: **Grade 6 fractions only.** No other grades or subjects. Other subjects keep today's
@@ -198,8 +199,9 @@ idea twice in 3 days.
 ### 5.3 Telling mix-ups apart honestly (decision D)
 
 - Before a check is shown, the code works out what **each** candidate idea's mix-up would
-  answer, for these exact numbers. The check is used only if every candidate gives a
-  **different** answer from each other and from the right answer.
+  answer, for these exact numbers. The check is used only if the candidates give **different**
+  answers. One of them may be the right answer (49b-3): a child missing only that idea would get
+  the check right, so a wrong answer still says which idea and a right one rules the other out.
 - If two candidates give the same answer: try new numbers (up to 40 times), then **another
   kind of check or another representation** (a picture instead of numbers, a number line
   instead of strips).
@@ -439,3 +441,34 @@ results, kept in a test so any change shows up:
 
 Two behaviours for the teacher to judge: an "I'm not sure yet" answer counts as a not-right answer
 in the other rules; and with no speed input at all, a very fast child is never called a guesser.
+
+## 14. As built: part 49b-3, the draft teaching content (8 December 2026)
+
+Content and review documents only. No child screens, no database changes, nothing released: the
+content file's status is `draft`, and `releasable()` says no until it is `approved`.
+
+| What                                                                                                                                   | Where                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| The 8 ideas in child language; explanations A and B (35 screens); idea-check wording; reason choices; messages, EN and AF              | `data/diagnostics/grade6_fractions_ideas.json` (checked by `src/learning/idea-content.ts`) |
+| Pictures (strips, number lines, pizzas, groups, marbles, bar models, hundred grid, story frames), drawn as plain SVG on our own server | `src/learning/idea-pictures.ts`                                                            |
+| 17 kinds of idea check: code makes the numbers, the right answer, and each mix-up's answer                                             | `src/learning/idea-checks.ts`                                                              |
+| The separation sweep (200 sets of numbers per check)                                                                                   | `separationSweep` in `idea-checks.ts`; results in the content review sheet, section 4      |
+| Content review sheet with every picture (generated)                                                                                    | `docs/review/stage-49b-content.md`, `docs/review/stage-49b-pictures/`                      |
+| Teacher review document in Word (frame, decisions, content)                                                                            | `docs/review/word/13-grade6-fractions-ideas.docx` (`npm run review:ideas`)                 |
+
+Changes to 49b-2 made here: a check may separate two ideas when one of them predicts the right
+answer (5.3); three reason codes were added for mixed numbers, per cent and word problems.
+
+**What the tests check:** both languages everywhere; B never uses the same kind of picture as A;
+every fraction label matches its picture; every check's right answer is worked out a second,
+separate way over 200 sets of numbers; no wrong choice equals the right answer; every check can
+show its own idea's gap in at least 8 of 10 sets; the honest limits below; no reason or message
+judges the child; the review sheet is up to date.
+
+**Honest limits found by the sweep:** no check yet tells I3 from I7, or I1 from I6; I1 and I5 are
+told apart in about 6 of 10 sets of numbers; in the left-over word problem, the story mix-up and
+the "fraction of" mix-up give the same answer in about a third of the sets. In those cases
+Learners says it could not tell which idea and teaches the more basic one.
+
+**Not drafted:** separate story steps for each of the 15 word-problem kinds (section 9): one
+general way (I8) is drafted instead, and the teacher is asked whether that is enough.

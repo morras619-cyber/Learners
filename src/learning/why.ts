@@ -281,14 +281,18 @@ export type CheckInstance<T = unknown> = {
 };
 
 /**
- * Does this check tell these ideas apart? Every candidate must have a predicted answer, all
- * different from each other and from the right answer. (Answers are compared as the generator
- * writes them, in simplest form.)
+ * Does this check tell these ideas apart? Every candidate must have a predicted answer, and the
+ * predicted answers must all be different. One of them may be the RIGHT answer: a child missing
+ * only that idea would get this check right (for example 1/4 + 2/4 tests "what the numbers mean"
+ * but not "same-size pieces"), so a wrong answer still says which idea, and a right one rules
+ * the other out. With one candidate, its predicted answer must be wrong. (Answers are compared
+ * as the generator writes them.) Added in 49b-3; see plan section 5.3.
  */
 export function separates(c: CheckInstance, ideas: readonly Idea[]): boolean {
   const answers = ideas.map((i) => c.predicted.find((p) => p.idea === i)?.answer);
   if (answers.some((a) => a === undefined)) return false;
-  return new Set([c.correct, ...answers]).size === ideas.length + 1;
+  if (new Set(answers).size !== ideas.length) return false;
+  return answers.some((a) => a !== c.correct);
 }
 
 export const SEPARATE_TRIES = 40;
