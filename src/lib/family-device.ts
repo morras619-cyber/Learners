@@ -280,7 +280,12 @@ export async function findLearnerSession(db: Db, sessionToken: string | undefine
   if (!session || session.revokedAt || session.familyDevice.revokedAt) return null;
   // The clock is read only after the database lookup (Next.js prefetching requires this).
   if (session.expiresAt <= (now ?? new Date())) return null;
-  return { sessionId: session.id, expiresAt: session.expiresAt, learner: session.learnerProfile };
+  return {
+    sessionId: session.id,
+    deviceId: session.familyDeviceId,
+    expiresAt: session.expiresAt,
+    learner: session.learnerProfile,
+  };
 }
 
 export async function endLearnerSession(db: Db, sessionToken: string | undefined) {

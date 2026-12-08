@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { getDb } from "@/db/client";
-import { getDeviceToken } from "@/lib/child-session";
+import { getDeviceToken, requireChild } from "@/lib/child-session";
 import { findDevice } from "@/lib/family-device";
 import {
   addDevicePhone,
@@ -68,9 +68,13 @@ export async function setDeviceNotifyAction(deviceId: string, form: FormData) {
   redirect("/account/notifications?notice=saved");
 }
 
-/** On a child's phone: allow the reminder the parent switched on for this phone. */
+/**
+ * On a child's phone: allow the reminder the parent switched on for this phone. Only with a
+ * child logged in on this same phone.
+ */
 export async function addDevicePhoneAction(subscription: unknown) {
+  const session = await requireChild();
   const device = await findDevice(getDb(), await getDeviceToken());
-  if (!device) return false;
+  if (!device || device.id !== session.deviceId) return false;
   return addDevicePhone(getDb(), device.id, subscription);
 }
