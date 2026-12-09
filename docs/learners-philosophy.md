@@ -120,7 +120,38 @@ shows it.
 
 **The benchmark is measurable learning outcomes, not how sophisticated the app looks.**
 
-## 7. What to build towards (in order)
+## 7. Three capabilities Learners is measured against
+
+Set by the founder on 9 December 2026. This section describes what Learners is **intended to
+achieve**, not what is built today. Do not read it as a list of finished features: what is built
+is in the README stage list and in each stage's report.
+
+1. **Diagnostic intelligence:** establish accurately what the child understands and what they
+   do not.
+2. **Teaching effectiveness:** explain difficult concepts in genuinely different ways until the
+   child understands.
+3. **Long-term learning:** establish whether the child retains knowledge, applies it to
+   unfamiliar questions, and improves over time.
+
+A system that accurately identifies a child's weaknesses is not necessarily a system that can
+teach that child effectively. The real advantage comes from combining accurate diagnosis with
+excellent teaching, engaging learning experiences and measurable improvement.
+
+### Standing rules
+
+- **Diagnostic confidence must be based on sufficient evidence.** When the evidence is thin,
+  Learners says "we don't know yet" rather than guessing.
+- **Teaching must adapt when a child does not understand.** Repeating the same explanation is
+  not adapting.
+- **Learning is assessed through independent application and retention**, never through
+  activity alone or through answers given with help.
+- **Synthetic testing is not a substitute for real-child validation.** Simulated learners can
+  show the rules behave as intended; only real children, with consent and teacher oversight,
+  can show that children learn.
+- **No feature may claim educational effectiveness without appropriate evidence**, and the kind
+  of evidence (code-verified, simulated, teacher-reviewed, real-child) is always named.
+
+## 8. What to build towards (in order)
 
 1. Finish the Grade 6 fractions teaching and evidence system properly.
 2. Prove that it can identify genuine misunderstandings and teach children to overcome them.
