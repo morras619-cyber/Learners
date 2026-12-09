@@ -14,6 +14,21 @@ genuinely different way until the child understands independently, says "we don'
 the evidence is thin, and calls in a parent or teacher when it cannot help enough. The benchmark
 is measurable learning, not how sophisticated the app looks.
 
+## Specialist agents
+
+Sixteen development-time agents live in `.claude/agents/` (founder, 9 December 2026). They share
+`docs/standards/educational-standards.md`, which every agent reads first. Rules:
+
+- Use only the agents a task needs (usually 1 to 3). The main session coordinates, runs
+  `npm run ci`, reports and stops.
+- Writers never review their own work. Reviewer agents may not change files: check
+  `git status` after each reviewer run, and discard the run if files changed.
+- Every finding ends as a fix, a test, or a teacher-review or open-question line. Otherwise drop it.
+- A reviewer is trusted only after its canary run (`docs/review/agent-canaries/`). The key file
+  stays out of agents' sight. Merge agents whose canary results overlap.
+- No agent approves content, changes statuses or the schema, merges, deploys or adds paid services.
+- Agents are internal quality tools, never shown to parents or children.
+
 ## How we work
 
 - Build in **stages** (see README "Build stages"). Finish a stage, run all checks, report,
