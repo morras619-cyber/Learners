@@ -8,7 +8,15 @@ import { z } from "zod";
 import { formatNumber as f, pick, randomInt, shuffle } from "../numbers";
 import { choicesWith, define, range } from "../template-kit";
 import { THINGS } from "../visuals";
-import { firstPart, numberList, smaller, smallerRange, step, twoDifferent } from "./kit";
+import {
+  firstPart,
+  notSameValue,
+  numberList,
+  smaller,
+  smallerRange,
+  step,
+  twoDifferent,
+} from "./kit";
 
 const max = z.number().int().positive();
 
@@ -533,6 +541,7 @@ export const NUMBER_TEMPLATES = {
           `${f(a)} × ${f(tens)} + ${f(u)}`,
           `${f(a)} + ${f(tens)} × ${f(u)}`,
           `${f(a)} × ${f(tens)} × ${f(u)}`,
+          `${f(a)} × ${f(tens)} + ${f(a)} + ${f(u)}`,
         ];
       } else if (law === "zero") {
         const a = n();
@@ -548,7 +557,9 @@ export const NUMBER_TEMPLATES = {
       return {
         type: "multiple_choice",
         prompt: m.mq.sameAnswer(given),
-        choices: choicesWith(rng, right, wrong),
+        // "Same answer" questions: a wrong choice that happens to give the same answer is a second
+        // right answer (4 × 16: "4 + 10 × 6" is also 64), so it is dropped (accuracy guard).
+        choices: choicesWith(rng, right, notSameValue(right, wrong)),
         answer: right,
         workedStep: m.mq.law(law, given, right),
         facts: { kind: "steps", steps: [step(m.mq.law(law, given, right), `${given} = ${right}`)] },

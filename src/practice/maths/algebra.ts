@@ -5,7 +5,7 @@
 import { z } from "zod";
 import { formatNumber as f, pick, randomInt, shuffle } from "../numbers";
 import { choicesWith, define } from "../template-kit";
-import { power, signed, smaller, step } from "./kit";
+import { notSameValue, power, signed, smaller, step } from "./kit";
 
 export const ALGEBRA_TEMPLATES = {
   integers: define({
@@ -144,12 +144,18 @@ export const ALGEBRA_TEMPLATES = {
         return {
           type: "multiple_choice",
           prompt: m.mq.exponentForm(product),
-          choices: choicesWith(rng, answer, [
-            power(f(e), b),
-            f(b * e),
-            `${f(b)} × ${f(e)}`,
-            power(f(b), e + 1),
-          ]),
+          // 2 × 2 × 2 × 2: drop a wrong choice with the same value (4² beside 2⁴), so the
+          // child is never marked wrong for an equal amount (accuracy guard).
+          choices: choicesWith(
+            rng,
+            answer,
+            notSameValue(answer, [
+              power(f(e), b),
+              f(b * e),
+              `${f(b)} × ${f(e)}`,
+              power(f(b), e + 1),
+            ]),
+          ),
           answer,
           workedStep: m.mq.exponentStep(f(b), f(e)),
           facts: {

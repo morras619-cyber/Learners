@@ -15,7 +15,8 @@
  * Grades 4-7 have no such test: their documents give only minimums ("at least 9-digit numbers",
  * CAPS IP p19/14), so there is no official ceiling to check against yet (founder decision).
  *
- * Every number in the prompt, the answer and every choice is checked, at every level.
+ * Every number the child sees is checked, at every level: prompt, answer, choices, worked step
+ * and explanation steps.
  */
 import { describe, expect, it } from "vitest";
 import { en } from "@/i18n/en";
@@ -37,11 +38,14 @@ const DRAWS = 40;
 
 /** Every whole number in a text, reading "1 000" as one number. */
 const numbersIn = (text: string) =>
-  (text.replace(/(\d)[  ](\d{3})(?!\d)/g, "$1$2").match(/\d+/g) ?? []).map(Number);
+  (text.match(/\d{1,3}(?:[ \u00a0]\d{3})+(?!\d)|\d+/g) ?? []).map((n) =>
+    Number(n.replace(/[ \u00a0]/g, "")),
+  );
 
 describe("numbersIn", () => {
   it("reads numbers written with spaces", () => {
     expect(numbersIn("Count from 1 000 to 1 010, then 7.")).toEqual([1000, 1010, 7]);
+    expect(numbersIn("Is 1 000 000 bigger?")).toEqual([1000000]);
   });
 });
 
@@ -58,7 +62,9 @@ describe.each([1, 2, 3])("Grade %i maths stays in the grade's number range", (gr
         for (let i = 0; i < DRAWS; i++) {
           const q = generateQuestion(key, p, rng, en);
           const answer = q.type === "numeric" ? String(q.answer) : q.answer;
-          const parts = [q.prompt, answer];
+          // Everything the child sees: the question, the answer, the worked step and the
+          // explanation steps.
+          const parts = [q.prompt, answer, q.workedStep ?? "", JSON.stringify(q.facts)];
           if (
             q.type === "multiple_choice" &&
             !WRONG_CHOICES_ABOVE_RANGE_FOR_TEACHER_REVIEW.includes(key)

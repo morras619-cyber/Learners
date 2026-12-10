@@ -75,3 +75,72 @@ export function smallerRange(
   if (top <= min) top = Math.min(max, min + Math.max(1, Math.ceil(((max - min) * level) / 3)));
   return { min, max: Math.max(top, min + 1) };
 }
+
+/**
+ * The value of a calculation as the child sees it ("4 + 10 × 6", "(3 + 2) × 4", "2⁴", "−5",
+ * "1 000 − 3,5"), using the order of operations (brackets, powers, × ÷, then + −). Null when the
+ * text is not a calculation (a word, a unit, a fraction). Used to drop a "wrong" choice that
+ * has the same answer as the right one.
+ */
+export function valueOf(text: string): number | null {
+  const sup = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  const t = text
+    .replace(/[  ](?=\d{3}(?!\d))/g, "") // thousands spaces: "1 000" -> "1000"
+    .replace(/\s+/g, "")
+    .replace(/−/g, "-")
+    .replace(/,/g, ".");
+  if (!/^[\d.+\-×÷()⁰-⁹¹²³]+$/.test(t)) return null;
+  let i = 0;
+  const peek = () => t[i];
+  const num = (): number | null => {
+    const m = /^\d+(?:\.\d+)?/.exec(t.slice(i));
+    if (!m) return null;
+    i += m[0].length;
+    return Number(m[0]);
+  };
+  const atom = (): number | null => {
+    let v: number | null;
+    if (peek() === "(") {
+      i++;
+      v = sum();
+      if (peek() !== ")") return null;
+      i++;
+    } else if (peek() === "-") {
+      i++;
+      const a = atom();
+      return a === null ? null : -a;
+    } else v = num();
+    if (v === null) return null;
+    let exp = "";
+    while (i < t.length && sup.includes(t[i])) exp += String(sup.indexOf(t[i++]));
+    return exp ? v ** Number(exp) : v;
+  };
+  const product = (): number | null => {
+    let v = atom();
+    while (v !== null && (peek() === "×" || peek() === "÷")) {
+      const op = t[i++];
+      const r = atom();
+      if (r === null) return null;
+      v = op === "×" ? v * r : v / r;
+    }
+    return v;
+  };
+  const sum = (): number | null => {
+    let v = product();
+    while (v !== null && (peek() === "+" || peek() === "-")) {
+      const op = t[i++];
+      const r = product();
+      if (r === null) return null;
+      v = op === "+" ? v + r : v - r;
+    }
+    return v;
+  };
+  const v = sum();
+  return v !== null && i === t.length && Number.isFinite(v) ? v : null;
+}
+
+/** The wrong choices without any that have the same value as `right` (a second right answer). */
+export function notSameValue(right: string, wrong: string[]): string[] {
+  const r = valueOf(right);
+  return r === null ? wrong : wrong.filter((w) => valueOf(w) !== r);
+}

@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import { questionFiles } from "@/db/seed";
 import { readQuestionFile } from "./import";
 import { readWrittenFile, writtenFiles } from "./import-written";
+import { tidy } from "./written";
 
 type Term = { en: string; kabv: string; notUsed: string[]; allowed?: string[]; source: string };
 const list = JSON.parse(readFileSync("data/questions/kabv-word-list.json", "utf8")) as {
@@ -45,6 +46,37 @@ function writtenAfrikaansText(path: string): string[] {
   return out;
 }
 
+/** A whole word or phrase inside a tidied answer. */
+const hasWord = (text: string, word: string) =>
+  new RegExp(`(^|[^\\p{L}-])${word}(?![\\p{L}])`, "u").test(text);
+
+/**
+ * Accuracy guard (curriculum audit P0 #6): a typed answer in the KABV word is never marked
+ * wrong. Answers are compared the way the app marks them (tidy: one Unicode form, straight
+ * quotes, single spaces, lower case, no final full stop).
+ *  - Where English accepts the term ("crank", "the crank"), Afrikaans accepts the KABV word.
+ *  - Where Afrikaans accepts an older word the KABV does not use ("slinger"), it accepts the
+ *    KABV word ("kruk") too.
+ */
+function kabvAcceptProblems(
+  q: { id: string; en?: { accept?: string[] }; af?: { accept?: string[] } },
+  terms: Term[],
+): string[] {
+  const en = (q.en?.accept ?? []).map((a) => tidy(a, { en: true }));
+  const af = (q.af?.accept ?? []).map((a) => tidy(a));
+  const p: string[] = [];
+  for (const term of terms) {
+    const kabv = tidy(term.kabv);
+    const afHasKabv = af.some((a) => hasWord(a, kabv));
+    if (en.some((a) => hasWord(a, tidy(term.en, { en: true }))) && !afHasKabv) {
+      p.push(`${q.id}: accepts "${term.en}" but not "${term.kabv}"`);
+    }
+    const old = term.notUsed.find((w) => af.some((a) => hasWord(a, tidy(w))));
+    if (old && !afHasKabv) p.push(`${q.id}: accepts "${old}" but not "${term.kabv}"`);
+  }
+  return p;
+}
+
 const inScience = (f: string) => list.subjects.some((s) => f.includes(`/${s.toLowerCase()}/`));
 const files = questionFiles().filter(inScience);
 const written = writtenFiles().filter(inScience);
@@ -66,7 +98,10 @@ describe("science and technology questions use the KABV words", () => {
       {
         for (const [path, text] of texts) {
           let t = text;
-          for (const a of term.allowed ?? []) t = t.split(a).join("");
+          // Allowed phrases are removed in any case ("Kos baie minder" starts a sentence).
+          for (const a of term.allowed ?? []) {
+            t = t.replace(new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "giu"), "");
+          }
           for (const word of term.notUsed) {
             if (new RegExp(`(^|[^\\p{L}-])${word}(?![\\p{L}])`, "iu").test(t)) {
               found.push(`${path}: ${text}`);
@@ -82,21 +117,23 @@ describe("science and technology questions use the KABV words", () => {
     expect(written.length).toBeGreaterThanOrEqual(3);
   });
 
-  // Accuracy guard (curriculum audit P0 #6): a typed answer in the KABV word is never marked
-  // wrong. Where English accepts the term, Afrikaans accepts the KABV word.
   it("written answers accept the KABV word wherever English accepts the term", () => {
-    const missing: string[] = [];
-    for (const path of written) {
-      for (const q of readWrittenFile(path).file.questions) {
-        const enAccept = (q.en?.accept ?? []).map((a) => a.toLocaleLowerCase("en"));
-        const afAccept = (q.af?.accept ?? []).map((a) => a.toLocaleLowerCase("af"));
-        for (const term of list.terms) {
-          if (enAccept.includes(term.en) && !afAccept.includes(term.kabv)) {
-            missing.push(`${q.id}: accepts "${term.en}" but not "${term.kabv}"`);
-          }
-        }
-      }
-    }
+    const missing = written.flatMap((path) =>
+      readWrittenFile(path).file.questions.flatMap((q) => kabvAcceptProblems(q, list.terms)),
+    );
     expect(missing).toEqual([]);
+  });
+
+  it("the accept rule really fails when the KABV word is missing", () => {
+    const q = (en: string[], af: string[]) => ({
+      id: "X-W1",
+      en: { accept: en },
+      af: { accept: af },
+    });
+    const crank = list.terms.filter((t) => t.en === "crank");
+    expect(kabvAcceptProblems(q(["Crank."], ["slinger"]), crank)).toHaveLength(2);
+    expect(kabvAcceptProblems(q(["the crank"], ["handvatsel"]), crank)).toHaveLength(1);
+    expect(kabvAcceptProblems(q(["crank"], ["Kruk."]), crank)).toEqual([]);
+    expect(kabvAcceptProblems(q(["pulley"], ["katrol"]), crank)).toEqual([]);
   });
 });
