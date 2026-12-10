@@ -9,7 +9,7 @@
 import { execFileSync } from "node:child_process";
 import { expect, test, type Page } from "@playwright/test";
 import { bigTargets, check } from "./a11y";
-import { finishHelp, freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import { finishHelp, freshVisitor, logIn, signUpConfirmedParent, uniqueEmail } from "./helpers";
 
 test.beforeEach(({ page }) => freshVisitor(page));
 
@@ -37,6 +37,11 @@ test("a teaching sitting: the lesson, questions on my own without marks, then co
   await signUpConfirmedParent(page, email);
   await addChild(page, "Ayanda", "2468");
   execFileSync("npx", ["tsx", "e2e/seed-journey.ts", email, "Ayanda"], { stdio: "inherit" });
+  await page.goto("/account");
+  const childHref = await page
+    .getByRole("link", { name: /Ayanda/ })
+    .first()
+    .getAttribute("href");
 
   await page.getByRole("button", { name: "Set up this device for my children" }).click();
   await expect(page).toHaveURL(/\/kids$/);
@@ -136,4 +141,27 @@ test("a teaching sitting: the lesson, questions on my own without marks, then co
   await expect(home.getByRole("button", { name: "Practise more" })).toBeVisible();
   await page.screenshot({ path: test.info().outputPath("journey-home.png"), fullPage: true });
   await check(page, "home with a journey");
+
+  // I4: the parent sees the journey on "What Learners knows", in plain words, with nothing to
+  // do yet; and (outside production only) the labelled Test view of the new diagnosis engine.
+  await logIn(page, email);
+  await expect(page).toHaveURL(/\/account$/);
+  await page.goto(`${childHref}/learning`);
+  const journey = page.getByTestId("journey").filter({ visible: true }).first();
+  await expect(journey).toBeVisible();
+  await expect(journey.getByTestId("journey-status")).toBeVisible();
+  await expect(journey.getByTestId("journey-nothing-to-do")).toHaveText(
+    "Nothing for you to do now.",
+  );
+  await expect(journey.getByText(/Worked on this on 1 day since/)).toBeVisible();
+  await expect(page.getByText("%")).toHaveCount(0);
+  await expect(page.getByText(/struggl|master|forgot|fail/i)).toHaveCount(0);
+  const testView = page.getByTestId("engine-test-view").first();
+  await expect(testView).toBeVisible();
+  await testView.locator("summary").click();
+  await expect(testView.getByTestId("engine-differences")).toBeVisible();
+  await journey.screenshot({ path: test.info().outputPath("parent-journey-box.png") });
+  await testView.screenshot({ path: test.info().outputPath("parent-engine-test-view.png") });
+  await page.screenshot({ path: test.info().outputPath("parent-journey.png"), fullPage: true });
+  await check(page, "parent learning page with a journey");
 });

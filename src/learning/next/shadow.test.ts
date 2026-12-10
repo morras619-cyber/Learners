@@ -88,7 +88,11 @@ describe("capabilities that must stay off", () => {
   });
 });
 
-describe("nothing in the live app calls the next engine", () => {
+// Founder, 10 December 2026: the engine is switched on (outside production) for testing in the
+// app. Exactly one app file may call it: the labelled Test view on the parent learning page.
+const TEST_VIEW = "app/account/children/[childId]/learning/EngineTestView.tsx";
+
+describe("only the Test view calls the next engine", () => {
   const ROOT = join(__dirname, "..", "..");
   const files = (dir: string): string[] =>
     readdirSync(dir).flatMap((f) => {
@@ -97,16 +101,25 @@ describe("nothing in the live app calls the next engine", () => {
       return /\.(ts|tsx)$/.test(f) && !/\.test\.tsx?$/.test(f) ? [p] : [];
     });
 
-  it("is imported only by itself and the simulation", () => {
+  it("is imported only by itself, the simulation and the Test view", () => {
     const callers = files(ROOT).filter((p) => {
       const rel = p.slice(ROOT.length + 1).replaceAll("\\", "/");
       if (rel.startsWith("learning/next/") || rel.split("/")[0] === "simulation") return false;
       if (rel === "diagnosis/quality.ts") return false;
+      if (rel === TEST_VIEW) return false;
       const text = readFileSync(p, "utf8");
       return /(?:from|import)\s*\(?\s*["'][^"']*(?:learning\/next|diagnosis\/quality|\.\/quality|\.\/next)/.test(
         text,
       );
     });
     expect(callers).toEqual([]);
+  });
+
+  it("the Test view uses only runShadow, which is off in production", () => {
+    const text = readFileSync(join(ROOT, TEST_VIEW), "utf8");
+    const imports = [
+      ...text.matchAll(/import\s*\{([^}]*)\}\s*from\s*"@\/learning\/next\/([^"]+)"/g),
+    ];
+    expect(imports.map((m) => [m[2], m[1].trim()])).toEqual([["shadow", "runShadow"]]);
   });
 });

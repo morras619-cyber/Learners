@@ -47,7 +47,7 @@ made-up learners.
 | Improvement tracker (improvement, independent, retention as separate conclusions) | `src/learning/next/outcomes.ts`                             | Approved to keep, **experimental**; locked; tracks only mix-ups already established as likely                    |
 | Error-pattern reader                                                              | `src/learning/next/patterns.ts`                             | Inactive                                                                                                         |
 | Capability switches                                                               | `src/learning/next/capabilities.ts`                         | Unvalidated capabilities "off, no switch"                                                                        |
-| Shadow comparison (next engine vs live Brain)                                     | `src/learning/next/shadow.ts`, setting `NEXT_ENGINE_SHADOW` | Off by default; **the app refuses to start with it on in production**                                            |
+| Shadow comparison (next engine vs live Brain)                                     | `src/learning/next/shadow.ts`, setting `NEXT_ENGINE_SHADOW` | On outside production since 10 Dec 2026 (Test view only); **refused in production**                              |
 
 A guard test (`src/learning/next/shadow.test.ts`) fails if any app file outside
 `src/learning/next` or the simulation imports these.
@@ -145,6 +145,31 @@ engine and the six blocked mix-ups keep the existing experience. Home, "Today's 
 missions are unchanged. Parents see nothing new yet (I4). Code: `src/learning/engine/sitting.ts`
 and `sitting-rules.ts`, `src/app/kids/journey/`. Tests: `sitting.db.test.ts`,
 `sitting-rules.test.ts`, `e2e/teaching-journey.spec.ts`. Report: `docs/review/integration/i3-report.md`.
+
+## Founder decisions of 10 December 2026 (evening): diagnosis engine on for testing, I4 built
+
+"Switch the diagnosis engine on because I need to test it on the app. The app is not yet
+released. And yes also do I4."
+
+- **Next diagnosis engine: on in development, test and preview** (`NEXT_ENGINE_SHADOW` now
+  defaults to on outside production; the app still refuses to start with it on in production).
+  It runs on the same answers as the Learning Brain and shows its results only in a labelled
+  **"Test view: new diagnosis engine (not in the real app)"** box under each skill on the parent's
+  "What Learners knows" page. It changes no conclusion, no child screen and nothing stored. Only
+  that one file may call it (guard: `src/learning/next/shadow.test.ts`). The follow-up questions
+  (dx3) stay simulation-only: they need teacher-reviewed questions and a schema change.
+- **I4 built (draft wording, needs the founder's approval of every sentence).** Each teaching
+  journey appears on "What Learners knows" under its skill: what is being taught, where it is
+  (Learning, Practising, Checking, Waiting, Going over it, Finished), what happens next, practice
+  history, the dated conclusions with their evidence, and "Please help with this" only when the
+  engine suggested a parent or teacher. Wording: `src/learning/engine/parent-words.ts`; honesty
+  tests: `parent-words.test.ts`; browser test: `e2e/teaching-journey.spec.ts` (parent part).
+  The Brain's levels stay as they are next to the journey (the engine replacing them for journey
+  skills is a later decision).
+- **Bug fixed:** between midnight and 02:00 in South Africa a journey refused the child's answers
+  with a server error (the start date was compared in UTC). Fixed with `saDayStart`; test in
+  `store.db.test.ts`. The missions browser test now chooses every study day, so it no longer
+  depends on the weekday.
 
 ## Waiting for the founder
 

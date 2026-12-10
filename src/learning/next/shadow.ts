@@ -8,9 +8,10 @@
  * their decisions differ, in words. It is pure: no database, no logging, nothing stored or sent.
  *
  * `runShadow` is the only entry point for the app: it returns null unless NEXT_ENGINE_SHADOW is
- * on (off by default, refused in production). Nothing in the app calls it yet; today it is used
- * by the tests and by scripts/review/q3-shadow.ts on made-up learners. Its result is never shown
- * to a child or a parent.
+ * on (on in development, test and preview; refused in production). The founder switched it on
+ * for testing in the app (10 December 2026): its only app caller is the labelled Test view on
+ * the parent learning page (EngineTestView.tsx). Its result is never stored, never shown to a
+ * child, and changes no conclusion.
  */
 import { getConfig, type AppConfig } from "@/lib/config";
 import { answerIndependence, understandSkill, type SkillHistory } from "../brain";

@@ -697,6 +697,24 @@ describe("one owner per answer, one journey per sitting (decision 2, I3-0b)", ()
     await appendEvents(db, childId, j1.id, 0, opening(C1, C1, now.id), NOW);
   });
 
+  it("just after midnight in South Africa (still the day before in UTC), today's answer is accepted", async () => {
+    const { childId } = await makeFamily("o8@example.com", "Oma");
+    // 00:30 in South Africa on 2 March is 22:30 UTC on 1 March.
+    const night = new Date("2027-03-01T22:30:00Z");
+    await checkup(childId, "FR6-ADDSUB", C1, [-3, -3, -2]);
+    const j = await startJourney(db, childId, "FR6-ADDSUB", C1, night);
+    expect(j.startedOn.toISOString().slice(0, 10)).toBe("2027-03-02");
+    const a = await answerRow(childId, C1, new Date(night.getTime() + 60_000));
+    await appendEvents(db, childId, j.id, 0, opening(C1, C1, a.id), night);
+    expect((await db.attempt.findUniqueOrThrow({ where: { id: a.id } })).skillJourneyId).toBe(j.id);
+    // An answer from before midnight in South Africa is still from the day before: refused.
+    const before = await answerRow(childId, C1, new Date("2027-03-01T21:50:00Z"));
+    const count = (await childJourney(db, childId, j.id))!.eventCount;
+    await expect(
+      appendEvents(db, childId, j.id, count, opening(C1, C1, before.id).slice(-1), night),
+    ).rejects.toBeInstanceOf(AnswerOwnershipError);
+  });
+
   it("the app's rules: answers need their record, the stored form must match, and a refused save leaves nothing", async () => {
     const { childId } = await makeFamily("o9@example.com", "Oni");
     const j1 = await startLikely(childId, C1);

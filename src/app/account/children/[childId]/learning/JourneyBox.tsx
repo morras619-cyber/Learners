@@ -1,0 +1,81 @@
+/**
+ * I4: a teaching journey on the parent's "What Learners knows" page. The words come from
+ * src/learning/engine/parent-words.ts (draft wording, for the founder's approval).
+ */
+import type { ParentJourneyView } from "@/learning/engine/parent-words";
+
+const LABEL_STYLE: Record<ParentJourneyView["label"], string> = {
+  Learning: "bg-sky-100 text-sky-950",
+  Practising: "bg-sky-100 text-sky-950",
+  Checking: "bg-amber-100 text-amber-950",
+  Waiting: "bg-zinc-100 text-zinc-900",
+  "Going over it": "bg-amber-100 text-amber-950",
+  Finished: "bg-green-100 text-green-950",
+};
+
+export type JourneyBoxProps = {
+  mixUpText: string;
+  doTogether: string;
+  episode: number;
+  view: ParentJourneyView;
+};
+
+export function JourneyBox({ mixUpText, doTogether, episode, view }: JourneyBoxProps) {
+  return (
+    <div className="rounded-lg border-2 border-sky-600 p-3" data-testid="journey">
+      <h4 className="font-bold">
+        {episode > 1 ? `Teaching again (time ${episode})` : "Teaching"}: {mixUpText}
+      </h4>
+      <p className="mt-2 flex flex-wrap items-center gap-2">
+        <span
+          className={`rounded-full px-3 py-1 font-semibold ${LABEL_STYLE[view.label]}`}
+          data-testid="journey-label"
+        >
+          {view.label}
+        </span>
+      </p>
+      <p className="mt-2" data-testid="journey-status">
+        {view.status}
+      </p>
+      <p className="mt-1">
+        <strong>Next:</strong> {view.next}
+      </p>
+      <p className="mt-1 text-sm text-zinc-700">{view.practice}</p>
+      {view.parentAsked ? (
+        <div className="mt-2 rounded-lg bg-amber-50 p-3" data-testid="journey-parent-asked">
+          <p className="font-bold">Please help with this</p>
+          <p>{view.parentAsked}</p>
+          <p className="mt-1">
+            <strong>Try together:</strong> {doTogether}
+          </p>
+          <p className="mt-1 text-sm">If it keeps being hard, a chat with the teacher can help.</p>
+        </div>
+      ) : (
+        <p className="mt-2 text-sm" data-testid="journey-nothing-to-do">
+          Nothing for you to do now.
+        </p>
+      )}
+      {view.timeline.length > 0 && (
+        <details className="mt-2">
+          <summary className="min-h-12 cursor-pointer py-3 font-semibold">
+            What has happened so far
+          </summary>
+          <ol className="flex list-decimal flex-col gap-1 pl-6" data-testid="journey-timeline">
+            {view.timeline.map((t, i) => (
+              <li key={i}>
+                <span className="font-semibold">{t.on}:</span> {t.text}
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
+      {view.seenElsewhere.length > 0 && (
+        <ul className="mt-2 list-disc pl-6 text-sm text-zinc-700">
+          {view.seenElsewhere.map((s, i) => (
+            <li key={i}>{s}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

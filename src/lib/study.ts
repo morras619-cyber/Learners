@@ -11,7 +11,15 @@ import { z } from "zod";
 import type { Db } from "@/db/client";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { hasPracticeQuestions } from "@/practice/session";
-import { REPEAT_KINDS, addDays, childCalendar, dateToDay, dayToDate, todayInSA } from "./calendar";
+import {
+  REPEAT_KINDS,
+  addDays,
+  childCalendar,
+  dateToDay,
+  dayToDate,
+  saDayStart,
+  todayInSA,
+} from "./calendar";
 import { getChild } from "./learners";
 import {
   DEFAULT_AVAILABILITY,
@@ -286,7 +294,6 @@ async function evidenceFor(db: Db, learnerId: string, topicIds: string[]) {
 }
 
 /** Start of a South African day as a moment in time (South Africa has no summer time). */
-const saDayStart = (day: string) => new Date(`${day}T00:00:00+02:00`);
 
 /** Today's session for a child: what to do, and how much is done. */
 export async function todaysSession(

@@ -14,10 +14,15 @@ import {
   type NextStep,
   type Pattern,
 } from "@/learning/brain";
+import { journeyForParent } from "@/learning/engine/parent-words";
+import { parentJourneys } from "@/learning/engine/store";
 import { parentFractionsBrain, type FractionsSkillBrain } from "@/learning/fractions-brain";
+import { todayInSA } from "@/lib/calendar";
 import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
 import { requireParent } from "@/lib/session";
+import { EngineTestView } from "./EngineTestView";
+import { JourneyBox, type JourneyBoxProps } from "./JourneyBox";
 
 export const metadata: Metadata = { title: "What Learners knows - Learners" };
 
@@ -95,7 +100,15 @@ function nextText(n: NextStep, nickname: string): string {
   }
 }
 
-function Skill({ s, nickname }: { s: FractionsSkillBrain; nickname: string }) {
+function Skill({
+  s,
+  nickname,
+  journeys,
+}: {
+  s: FractionsSkillBrain;
+  nickname: string;
+  journeys: JourneyBoxProps[];
+}) {
   const a = s.activity;
   const i = s.evidence.independent;
   const sup = s.evidence.supported;
@@ -107,6 +120,9 @@ function Skill({ s, nickname }: { s: FractionsSkillBrain; nickname: string }) {
       data-testid="brain-skill"
     >
       <h3 className="text-lg font-bold">{s.name}</h3>
+      {journeys.map((j, i) => (
+        <JourneyBox key={i} {...j} />
+      ))}
 
       <div className="rounded-lg bg-zinc-50 p-3" data-testid="activity">
         <h4 className="font-bold">1. What {nickname} did</h4>
@@ -176,6 +192,7 @@ function Skill({ s, nickname }: { s: FractionsSkillBrain; nickname: string }) {
       <p className="rounded-lg border-2 border-teal-600 p-3" data-testid="next">
         <strong>Next:</strong> {nextText(s.next, nickname)}
       </p>
+      <EngineTestView s={s} />
     </li>
   );
 }
@@ -184,12 +201,36 @@ async function Learning({ params }: { params: Promise<{ childId: string }> }) {
   const parent = await requireParent();
   const { childId } = await params;
   // Only this parent's own children; anything else is "not found".
-  const { child, topics } = await parentFractionsBrain(getDb(), parent.userId, childId, {
-    allowDraftContent: getConfig().allowDraftContent,
+  const db = getDb();
+  const config = getConfig();
+  const { child, topics } = await parentFractionsBrain(db, parent.userId, childId, {
+    allowDraftContent: config.allowDraftContent,
   }).catch((e) => {
     if (e instanceof ChildNotFoundError) notFound();
     throw e;
   });
+  // I4: the teaching journeys (only where the teaching engine runs: never in production).
+  const rows = config.teachingEngine ? await parentJourneys(db, parent.userId, childId) : [];
+  const mixUps = await db.misconception.findMany({
+    where: { code: { in: rows.map((r) => r.mixUp) } },
+    select: { code: true, parentText: true, doTogether: true },
+  });
+  const today = todayInSA();
+  const journeysOf = (code: string): JourneyBoxProps[] =>
+    rows
+      .filter((r) => r.skillCode === code)
+      .map((r) => {
+        const m = mixUps.find((x) => x.code === r.mixUp);
+        return {
+          mixUpText: m?.parentText ?? r.mixUp,
+          doTogether:
+            m?.doTogether ?? "Work through a few examples together, away from the screen.",
+          episode: r.episode,
+          view: journeyForParent(r, child.nickname, today),
+        };
+      })
+      // Open journeys first, then the finished ones (newest first).
+      .sort((a, b) => Number(a.view.label === "Finished") - Number(b.view.label === "Finished"));
   return (
     <>
       {topics.some((t) => t.showsDraft) && <PrototypeBanner />}
@@ -213,7 +254,12 @@ async function Learning({ params }: { params: Promise<{ childId: string }> }) {
             </h2>
             <ul className="flex flex-col gap-3">
               {t.skills.map((s) => (
-                <Skill key={s.skillId} s={s} nickname={child.nickname} />
+                <Skill
+                  key={s.skillId}
+                  s={s}
+                  nickname={child.nickname}
+                  journeys={journeysOf(s.code)}
+                />
               ))}
             </ul>
           </section>

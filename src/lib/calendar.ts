@@ -71,6 +71,9 @@ const SA_DAY = new Intl.DateTimeFormat("en-CA", {
 export const todayInSA = (now = new Date()) => SA_DAY.format(now);
 export const dayToDate = (day: string) => new Date(`${day}T00:00:00.000Z`);
 export const dateToDay = (d: Date) => d.toISOString().slice(0, 10);
+/** The moment a South African day starts (midnight SAST, UTC+2, no daylight saving). Use this,
+ * not dayToDate, when comparing a day with a moment such as answeredAt. */
+export const saDayStart = (day: string) => new Date(`${day}T00:00:00+02:00`);
 export const addDays = (day: string, n: number) =>
   dateToDay(new Date(dayToDate(day).getTime() + n * 86_400_000));
 export const daysBetween = (from: string, to: string) =>

@@ -39,9 +39,10 @@ export type AppConfig = {
   push: { publicKey: string; privateKey: string; subject: string } | null;
   /**
    * The next diagnostic engine (src/learning/next) in SHADOW mode: it may run alongside the
-   * Learning Brain on the same answers, for comparison only. It never changes what a child or
-   * a parent sees. Off unless set; refused in production (founder, 10 December 2026: not
-   * switched on in production yet).
+   * Learning Brain on the same answers, for comparison only. It never changes a conclusion, a
+   * child's screen or what is stored; its results show only in the labelled "Test view" on the
+   * parent learning page. Founder, 10 December 2026: on in development, test and preview for
+   * testing in the app; off and refused in production.
    */
   nextEngineShadow: boolean;
   /**
@@ -198,7 +199,7 @@ export function parseConfig(env: Env): AppConfig {
               : "mailto:no-reply@localhost",
           }
         : null,
-    nextEngineShadow: e.NEXT_ENGINE_SHADOW ?? false,
+    nextEngineShadow: e.NEXT_ENGINE_SHADOW ?? !isProduction,
     teachingEngine: e.TEACHING_ENGINE ?? !isProduction,
   };
 }

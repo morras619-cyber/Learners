@@ -1,0 +1,163 @@
+/**
+ * I4 honesty tests for the parent journey wording (parent-words.ts): every conclusion the engine
+ * can store, in every phase, in plain words, with no percentages and none of the words the
+ * founder ruled out; the parent is asked to help only when the engine suggested it.
+ */
+import { describe, expect, it } from "vitest";
+import { LearningDecisionKind } from "@/generated/prisma/enums";
+import { decisionWords, journeyForParent, type ParentJourneyInput } from "./parent-words";
+
+const BANNED =
+  /\b(forgot|forgotten|forgets|forgetting|struggl\w*|master\w*|fail\w*|proven|proof|diagnos\w*|weak\w*|lazy|behind)\b|%|\d+\s*per\s*cent/i;
+
+const KINDS = Object.values(LearningDecisionKind);
+const PHASES: ParentJourneyInput["phase"][] = [
+  "starting",
+  "explaining",
+  "practising",
+  "checking",
+  "waiting_for_later_check",
+  "revising",
+  "finished",
+];
+/** The reasons policy.ts gives when it suggests a parent or teacher (refer). */
+const REFERRAL_NOTES = [
+  "can follow a worked example but not yet do a new question alone",
+  "cannot yet manage even with hints, after many sessions",
+  "no progress in the checks alone after many sessions",
+  "no clear progress in the teaching window",
+  "forgotten twice: needs regular revision with a parent or teacher",
+  "not shown alone at two later checks: needs regular revision with a parent or teacher",
+  "still forgets after revision and support: regular revision with a parent helps",
+  "still not shown alone after revision and support: regular revision with a parent helps",
+];
+
+const answers = [
+  { day: 0, correct: true, helped: false },
+  { day: 1, correct: true, helped: false },
+  { day: 2, correct: false, helped: false },
+  { day: 3, correct: true, helped: false },
+];
+const decision = (kind: LearningDecisionKind, note = "x", laterCheck: number | null = null) => ({
+  kind,
+  decidedOn: new Date("2027-03-04T00:00:00Z"),
+  evidence: [0, 1, 2, 3],
+  note,
+  laterCheck,
+  mixUpShown: true,
+  practiceSessions: 2,
+});
+const journey = (over: Partial<ParentJourneyInput> = {}): ParentJourneyInput => ({
+  mixUp: "ADDS_TOPS_AND_BOTTOMS",
+  episode: 1,
+  phase: "practising",
+  startedOn: new Date("2027-03-01T00:00:00Z"),
+  nextDueOn: null,
+  finished: false,
+  decisions: [],
+  answers,
+  observations: [],
+  ...over,
+});
+const allText = (v: ReturnType<typeof journeyForParent>) =>
+  [v.status, v.next, v.practice, v.parentAsked ?? "", ...v.timeline.map((t) => t.text)].join(" ");
+
+describe("parent journey words (I4)", () => {
+  it("every stored conclusion has plain words with no banned word or percentage", () => {
+    for (const kind of KINDS)
+      for (const check of [null, 1, 2]) {
+        const text = decisionWords(decision(kind, "x", check), "Thabo", answers);
+        expect(text.length, kind).toBeGreaterThan(20);
+        expect(text, kind).not.toMatch(BANNED);
+      }
+  });
+
+  it("every referral reason has its own plain words", () => {
+    const seen = new Set<string>();
+    for (const note of REFERRAL_NOTES) {
+      const text = decisionWords(decision("parent_suggested", note), "Thabo", answers);
+      expect(text).not.toMatch(BANNED);
+      expect(text).not.toMatch(/can't help Thabo enough with this on its own yet/);
+      seen.add(text);
+    }
+    expect(seen.size).toBeGreaterThanOrEqual(4);
+  });
+
+  it("every phase, finished or not, reads plainly", () => {
+    for (const phase of PHASES)
+      for (const last of [...KINDS, null]) {
+        const v = journeyForParent(
+          journey({
+            phase,
+            finished: phase === "finished",
+            nextDueOn: new Date("2027-03-12T00:00:00Z"),
+            decisions: last ? [decision(last, REFERRAL_NOTES[0], 1)] : [],
+          }),
+          "Thabo",
+          "2027-03-05",
+        );
+        expect(allText(v), `${phase} ${last}`).not.toMatch(BANNED);
+      }
+  });
+
+  it("asks the parent to help only when the engine suggested it", () => {
+    for (const kind of KINDS) {
+      const v = journeyForParent(
+        journey({ decisions: [decision(kind, REFERRAL_NOTES[1])] }),
+        "Thabo",
+        "2027-03-05",
+      );
+      expect(v.parentAsked !== null, kind).toBe(kind === "parent_suggested");
+    }
+  });
+
+  it("counts the evidence from the answers the conclusion rests on", () => {
+    const text = decisionWords(decision("independent_confirmed"), "Thabo", answers);
+    expect(text).toBe(
+      "Thabo did this without help: 3 of 4 new questions right, on 4 days, including a story question.",
+    );
+  });
+
+  it("says 'we don't know yet' when the evidence is thin", () => {
+    for (const kind of ["insufficient_recent_evidence", "not_yet_confirmed"] as const)
+      expect(decisionWords(decision(kind), "Thabo", answers)).toMatch(/don't know yet/);
+  });
+
+  it("a check under way while practising never calls it forgetting, and says what happens next", () => {
+    const text = decisionWords(decision("not_shown_while_practising", "x", 1), "Thabo", answers);
+    expect(text).toMatch(/one-week check/);
+    expect(text).toMatch(/check again in a day or two, without help/);
+  });
+
+  it("shows the next check date, and the practice history in South African dates", () => {
+    const v = journeyForParent(
+      journey({
+        phase: "waiting_for_later_check",
+        nextDueOn: new Date("2027-03-12T00:00:00Z"),
+      }),
+      "Thabo",
+      "2027-03-05",
+    );
+    expect(v.next).toBe("A short check from 12 Mar, with no lesson or hints in between.");
+    expect(v.practice).toBe("Worked on this on 4 days since 1 Mar; last on 4 Mar.");
+    const due = journeyForParent(
+      journey({ phase: "waiting_for_later_check", nextDueOn: new Date("2027-03-05T00:00:00Z") }),
+      "Thabo",
+      "2027-03-05",
+    );
+    expect(due.next).toMatch(/due now/);
+  });
+
+  it("a sighting in another journey is history, never this journey's evidence", () => {
+    const v = journeyForParent(
+      // 00:30 in South Africa on 3 March (22:30 UTC on 2 March).
+      journey({ observations: [{ seenOn: new Date("2027-03-02T22:30:00Z") }] }),
+      "Thabo",
+      "2027-03-05",
+    );
+    expect(v.seenElsewhere).toEqual([
+      "3 Mar: this mix-up also showed while Thabo was working on another mix-up. Noted, but it doesn't change anything here.",
+    ]);
+    expect(v.timeline).toEqual([]);
+  });
+});

@@ -130,17 +130,20 @@ describe("parseConfig: hosted preview links (Vercel)", () => {
   });
 });
 
-describe("parseConfig: NEXT_ENGINE_SHADOW (founder, 10 December 2026)", () => {
-  it("is off unless set, in every environment", () => {
-    expect(parseConfig({ ...base, APP_ENV: "development" }).nextEngineShadow).toBe(false);
-    expect(parseConfig({ ...base, APP_ENV: "test" }).nextEngineShadow).toBe(false);
+describe("parseConfig: NEXT_ENGINE_SHADOW (founder, 10 December 2026: on for testing outside production)", () => {
+  it("is on in development, test and preview, and off in production", () => {
+    expect(parseConfig({ ...base, APP_ENV: "development" }).nextEngineShadow).toBe(true);
+    expect(parseConfig({ ...base, APP_ENV: "test" }).nextEngineShadow).toBe(true);
+    const preview = { ...base, APP_URL: "https://learners-git-branch.vercel.app" };
+    expect(parseConfig({ ...preview, VERCEL_ENV: "preview" }).nextEngineShadow).toBe(true);
     expect(parseConfig(prod).nextEngineShadow).toBe(false);
   });
 
-  it("can be switched on outside production", () => {
+  it("can be switched off outside production", () => {
     expect(
-      parseConfig({ ...base, APP_ENV: "development", NEXT_ENGINE_SHADOW: "true" }).nextEngineShadow,
-    ).toBe(true);
+      parseConfig({ ...base, APP_ENV: "development", NEXT_ENGINE_SHADOW: "false" })
+        .nextEngineShadow,
+    ).toBe(false);
   });
 
   it("refuses to start in production with it on (no override)", () => {

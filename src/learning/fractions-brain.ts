@@ -21,6 +21,7 @@ import {
   type HistoryHelpTry,
   type HistorySession,
   type SkillBrain,
+  type SkillHistory,
 } from "./brain";
 
 /** The only grade connected to the Brain for now. */
@@ -52,6 +53,9 @@ export type FractionsSkillBrain = SkillBrain & {
   name: string;
   childName: string;
   childNameAf: string;
+  /** The exact history and "seen before" flags the Brain read, so the Test view can give the
+   * same answers to the next diagnosis engine (founder, 10 December 2026). Never shown. */
+  input: { history: SkillHistory; familiar: boolean[]; now: Date };
 };
 
 export type FractionsBrain = {
@@ -170,15 +174,13 @@ export async function fractionsBrain(
           completedAt:
             opts.before && x.completedAt && x.completedAt >= opts.before ? null : x.completedAt,
         }));
-      const brain = understandSkill(
-        {
-          answers: mine.map((x) => x.a),
-          helpTries: tries.filter((t) => t.skillId === s.id),
-          sessions: mySessions,
-        },
-        mine.map((x) => x.familiar),
-        now,
-      );
+      const history: SkillHistory = {
+        answers: mine.map((x) => x.a),
+        helpTries: tries.filter((t) => t.skillId === s.id),
+        sessions: mySessions,
+      };
+      const familiarOwn = mine.map((x) => x.familiar);
+      const brain = understandSkill(history, familiarOwn, now);
       return {
         skillId: s.id,
         code: s.code,
@@ -186,6 +188,7 @@ export async function fractionsBrain(
         childName: s.childName,
         childNameAf: s.childNameAf,
         ...brain,
+        input: { history, familiar: familiarOwn, now },
       };
     }),
   };

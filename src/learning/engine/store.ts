@@ -26,7 +26,7 @@ import type { Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
 import { getConfig } from "@/lib/config";
 import { getChild } from "@/lib/learners";
-import { addDays, daysBetween, dateToDay, dayToDate, todayInSA } from "@/lib/calendar";
+import { addDays, daysBetween, dateToDay, dayToDate, saDayStart, todayInSA } from "@/lib/calendar";
 import { packByKey, packFor } from "@/learning/packs";
 import { checkupMixUps } from "@/diagnosis/report";
 import type { SubjectPack } from "./pack";
@@ -376,7 +376,9 @@ async function claimAnswers(
       id: { in: ids },
       learnerProfileId: row.learnerProfileId,
       skillJourneyId: null,
-      answeredAt: { gte: dayToDate(dateToDay(row.startedOn)) },
+      // From midnight in South Africa: between 00:00 and 02:00 SAST the date is already the
+      // journey's first day while UTC is still the day before (found 11 December 2026).
+      answeredAt: { gte: saDayStart(dateToDay(row.startedOn)) },
       practiceSession: { topicId },
     },
     select: {
@@ -580,6 +582,7 @@ export async function parentJourneys(db: Db, parentId: string, childId: string) 
       episode: r.episode,
       previousJourneyId: r.previousJourneyId,
       startMethod: r.startMethod,
+      startedOn: r.startedOn,
       phase: r.phase,
       nextDueOn: r.nextDueOn,
       finished: pos.outcome !== null,

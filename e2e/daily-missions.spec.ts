@@ -76,6 +76,15 @@ test("a child follows Today's adventure; the parent turns missions off", async (
   await page.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
   await page.getByRole("button", { name: "Add child" }).click();
   await expect(page).toHaveURL(/notice=child_added/);
+  // Study every day, so the test does not depend on today's weekday in South Africa (the
+  // default is Monday to Thursday; on other days a new child correctly has a rest day).
+  await page.goto("/account/calendar");
+  await page.getByRole("link", { name: "Study plan for Ama" }).click();
+  for (const d of ["Friday", "Saturday", "Sunday"]) {
+    await page.getByRole("checkbox", { name: d, exact: true }).check();
+  }
+  await page.getByRole("button", { name: "Save study times" }).click();
+  await expect(page.getByText(/Study times saved/)).toBeVisible();
   await page.goto("/account");
   const childHref = await page.getByRole("link", { name: /Ama/ }).first().getAttribute("href");
 

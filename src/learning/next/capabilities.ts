@@ -6,8 +6,10 @@
  * only by a founder decision recorded here. This list is the one place that says so; a test
  * checks that nothing is switched on.
  *
- *   - "shadow only": in the app, runs only in the shadow comparison (NEXT_ENGINE_SHADOW, off by
- *     default, refused in production). Its results are never shown and never stored.
+ *   - "shadow only": in the app, runs only in the shadow comparison (NEXT_ENGINE_SHADOW: on in
+ *     development, test and preview since the founder's decision of 10 December 2026, refused in
+ *     production). Its results are never stored and change no conclusion; they appear only in the
+ *     labelled "Test view" on the parent learning page, for testing with made-up data.
  *   - "simulation only": built and tested in the simulation; not moved into the app yet.
  *   - "off, no switch": must stay inactive; there is deliberately no setting that turns it on.
  */
