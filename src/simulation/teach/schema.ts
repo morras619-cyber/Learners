@@ -43,7 +43,7 @@ export const teachLearnerSchema = z
 
 export const teachSetSchema = z
   .object({
-    set: z.literal("teach-1"),
+    set: z.enum(["teach-1", "teach-2"]),
     author: z.string().min(3),
     writtenOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     seeds: z.array(z.number().int().min(1).max(1_000_000)).min(1).max(5),

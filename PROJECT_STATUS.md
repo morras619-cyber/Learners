@@ -80,8 +80,12 @@ A guard test (`src/learning/next/shadow.test.ts`) fails if any app file outside
   handled much better; wrong "can do it alone" 3 of 92. **Weakness:** refers too readily (30 of
   78 referrals while the learner could do it alone); worse than daily practice for learners who
   need a lot of guided practice (63% vs 96%).
-- **Hidden sets:** set-1 (diagnosis) and teach-1 (teaching) have each been **run once and are
-  now used**. Judging any changed engine needs a **new** independently written hidden set. Do
+- **Teaching engine version 2 (more patient), one run on sealed hidden set teach-2**
+  (`t2-hidden-teach-2-results.md`): unneeded referrals down (30%), but wrong "can do it alone"
+  **up to 10 of 66 (15%)**, three times the 1-in-20 target, mostly slow learners. **Version 2 is
+  not acceptable as it stands**; see open question 105.
+- **Hidden sets:** set-1 (diagnosis), teach-1 and teach-2 (teaching) have each been **run once and
+  are now used**. Judging any changed engine needs a **new** independently written hidden set. Do
   not reread a used set to tune against it.
 
 ## Decisions approved by the founder (10 December 2026)
@@ -98,7 +102,8 @@ database or parent reporting.
 
 See `docs/open-questions.md`, especially:
 
-- 99: make the teaching engine more patient before referring (needs a new hidden set to test);
+- 105: version 2 (more patient) raised wrong 'can do it alone' to 15%: make repeated checks
+  stricter and test on a new hidden set teach-3, or return to version 1 (99 was tried: see 105);
 - 100: keep or change the tracker's "latest 3 answers on 2 different days" rule;
 - 101: better check questions for six mix-ups;
 - 102: the T3 teacher review (`docs/review/t3-teacher-brief.md`), to be commissioned;
@@ -109,7 +114,8 @@ See `docs/open-questions.md`, especially:
 
 1. T3: a qualified Grade 6 teacher reviews the 16 explanations (correctness, CAPS, mix-up,
    Grade 6 fit, whether B really teaches differently).
-2. Make the engine's referral rule more patient; test on a new, independently written hidden set.
+2. Make repeated checks need more evidence (so patience does not become 'test until lucky');
+   keep slow learners practising daily; test once on a new hidden set teach-3.
 3. Better check questions for the six weakly checked mix-ups (draft, teacher-reviewed).
 4. Only after that, and with approval: shadow mode, then a small consented pilot on South
    African hosting (T4).

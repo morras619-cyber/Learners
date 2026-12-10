@@ -102,3 +102,52 @@ would mean reading the sealed set again). Only the totals above are used.
 
 No app code, database, Learning Brain rule, threshold, parent wording or child screen changed.
 The quality check and the improvement tracker are unchanged and under behaviour-lock tests.
+
+## Version 2: a more patient engine (founder, 10 December 2026: "Make the engine more patient")
+
+Changes (tuned on the development learners only; `ENGINE_RULES.changes` in `engine.ts`):
+
+- practice continues while the learner is still improving (a session with a new best score
+  resets the "stuck" count; 4 sessions without progress, not 3, end it);
+- stuck with little help: step back once to more help before giving up;
+- failed verification leads to more practice and another check within the three-week window
+  (up to 4 checks), not straight to a referral;
+- forgotten work is taught again and practised before referring;
+- an unclear week-later check (at least 2 of 3 right, mix-up not clearly seen) is repeated once
+  on another day before concluding "forgotten".
+
+One more change was tried and dropped: needing 3 of 3 right without help before verifying made
+wrong "understood" conclusions worse on the development learners.
+
+**New hidden set teach-2:** written independently (56 learners x 2 seeds), sealed
+(`edf68d62...`) before any version 2 tuning, run **once** with version 2. Full tables:
+`t2-hidden-teach-2-results.md`.
+
+| What (hidden set)                             | Version 1 on teach-1 | Version 2 on teach-2 | Baseline on teach-2 |
+| --------------------------------------------- | -------------------- | -------------------- | ------------------- |
+| Referrals while the learner could do it alone | 30 of 78 (38%)       | **16 of 53 (30%)**   | never refers        |
+| Wrong "can do it alone"                       | 3 of 92 (3%)         | **10 of 66 (15%)**   | 3 of 66 (5%)        |
+| Truly understands a week after teaching       | 68%                  | 62%                  | 47%                 |
+| Needs guided practice: a week later           | 63%                  | 61%                  | 94%                 |
+| Agreement with the independent author         | 72-87%               | 74-87%               | -                   |
+
+The two hidden sets are different learners, so version 1 and version 2 are compared only
+roughly.
+
+**What this shows:**
+
+1. **Patience reduced unneeded referrals, but at a real cost.** Wrong "can do it alone"
+   conclusions rose to 15%, three times the 1-in-20 target, almost all for slow learners (needs
+   guided practice: 6 of 13; improves gradually: 4 of 16). Checking again more often gives a
+   learner who is "nearly there" more chances to pass by a lucky streak. **Version 2 is not
+   acceptable as it stands**, and is worse on this point than version 1.
+2. **Slow learners are still better served by plain daily practice** (94% vs 61% a week later).
+   The engine's three-week window and its stop-and-check rhythm do not suit them.
+3. What held up across both hidden sets: switching to explanation B when A did not land, finding
+   forgetting a week later, and calling in help for learners who never improve (all 14 of 14).
+
+**The likely fix, not yet made:** each repeated check should need _more_ evidence than the one
+before (for example more answers alone, over more days), so that patience does not become
+"keep testing until lucky"; and slow-but-improving learners should keep practising daily rather
+than stopping for checks. Testing that would need hidden set teach-3. Both hidden sets have now
+been used.

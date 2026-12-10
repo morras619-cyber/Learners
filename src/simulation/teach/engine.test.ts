@@ -75,6 +75,13 @@ describe("teaching engine (T2, simulation only)", () => {
     expect(l.understandsAlone(r.referred!.day)).toBe(false);
   });
 
+  it("is patient with a slow learner who keeps improving (version 2)", () => {
+    const { r, l } = run(P("guided-practice", { stepsNeeded: 6 }));
+    expect(r.referred).toBeNull();
+    expect(r.verifiedDay).not.toBeNull();
+    expect(l.understandsAlone(r.verifiedDay!)).toBe(true);
+  });
+
   it("later checks start at least 7 days after the last teaching", () => {
     for (const resp of ["immediate", "gradual", "forgets"] as const) {
       const { r } = run(P(resp));
@@ -105,9 +112,12 @@ describe("teaching engine (T2, simulation only)", () => {
 });
 
 describe("teaching hidden set (sealed)", () => {
-  it("matches its seal (never reformatted or edited)", async () => {
-    const { fingerprint } = await import("@/simulation/frozen/manifest");
-    const seal = JSON.parse(readFileSync("data/simulation/hidden/teach-1.seal.json", "utf8"));
-    expect(fingerprint("data/simulation/hidden/teach-1.json")).toBe(seal.sha256);
-  });
+  it.each(["teach-1", "teach-2"])(
+    "%s matches its seal (never reformatted or edited)",
+    async (n) => {
+      const { fingerprint } = await import("@/simulation/frozen/manifest");
+      const seal = JSON.parse(readFileSync(`data/simulation/hidden/${n}.seal.json`, "utf8"));
+      expect(fingerprint(`data/simulation/hidden/${n}.json`)).toBe(seal.sha256);
+    },
+  );
 });

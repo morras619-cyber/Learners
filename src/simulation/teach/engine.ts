@@ -50,15 +50,19 @@ import {
 import { allKinds, checkPool, skillPool, type CheckKind, type CheckPool } from "./questions";
 
 export const ENGINE_RULES = {
-  changes: ["2026-12-10: first version (T2, founder approval 10 December 2026)"],
+  changes: [
+    "2026-12-10: first version (T2, founder approval 10 December 2026)",
+    "2026-12-10: version 2, more patient (founder: 'Make the engine more patient'): practice continues while the learner improves; steps back to more help before giving up; failed verification leads to more practice within the teaching window, not a referral; forgotten work is re-taught and practised before referring; an unclear week-later check is repeated once before concluding 'forgotten'. Tuned on the development set only; judged once on hidden set teach-2.",
+  ],
   /** Questions answered at the check-up that identified the mix-up. */
   checkup: 3,
   /** After an explanation: alone answers per day, for 2 days; "worked" = at least `rightOf` right
    * and the mix-up not seen. */
   afterExplain: { perDay: 2, days: 2, right: 3 },
-  /** Practice ladder: questions per session; move down a rung after `pass` right; stop after
-   * `stuck` sessions on one rung. */
-  ladder: { perSession: 3, pass: 2, stuck: 3 },
+  /** Practice ladder: questions per session; move down a rung after `pass` right. A session
+   * that beats the learner's best on that rung counts as progress; `stuck` sessions in a row
+   * without progress end the ladder. Stuck below the top rung: step back once to more help. */
+  ladder: { perSession: 3, pass: 2, stuck: 4, stepBack: true },
   /** Verifying: alone, per day for 2 days: new questions and one unfamiliar story. At most 2
    * answers alone on the last day: the locked tracker needs its latest 3 answers on 2 days. */
   verify: {
@@ -66,12 +70,20 @@ export const ENGINE_RULES = {
     days: 2,
     maxDays: 5,
     applicationRight: 1,
-    attempts: 2,
+    /** Verification attempts; between attempts, more practice (within the teaching window). */
+    attempts: 4,
     /** A clear failure: the mix-up seen this many times, or fewer than half right. */
     clearMixUp: 2,
   },
   /** Later check: at least this many days after the last teaching (the app's week-later rule). */
-  laterCheck: { afterDays: 7, questions: 3 },
+  laterCheck: {
+    afterDays: 7,
+    questions: 3,
+    /** Failed, but this many right and the mix-up not clearly seen: check once more. */
+    unclearFrom: 2,
+    /** The second look passes with this many right of `questions` and no mix-up. */
+    passRight: 2,
+  },
   /** No more teaching after this day; refer if not verified by then. */
   lastTeachingDay: 21,
   /** Baseline: questions per daily practice. */
@@ -280,6 +292,8 @@ export function teach(id: string, code: string, learner: Taught): TeachResult {
   const ladder = (start: number): boolean => {
     let rung = start;
     let stuck = 0;
+    let best = -1;
+    const steppedBack = new Set<number>();
     while (day < R.lastTeachingDay) {
       day++;
       const support = SUPPORTS[rung];
@@ -287,6 +301,7 @@ export function teach(id: string, code: string, learner: Taught): TeachResult {
       r.session(support === "none" ? "independent" : "guided", day);
       learner.practise(support, day);
       let pass = false;
+      let score = 0;
       if (support === "example") {
         // The example's twin and a new question with the example in view, then a new question
         // with the example hidden. Right with the example but wrong without it: a sign of copying.
@@ -302,6 +317,7 @@ export function teach(id: string, code: string, learner: Taught): TeachResult {
           exampleHidden: true,
         }).rec;
         pass = twin.correct && shown.correct;
+        score = [twin, shown, hidden].filter((a) => a.correct).length;
         if (twin.correct && shown.correct && !hidden.correct) {
           copySign = true;
           r.log(
@@ -321,14 +337,27 @@ export function teach(id: string, code: string, learner: Taught): TeachResult {
           } else if (r.ask(day, { activity: "independent" }).rec.correct) right++;
         }
         pass = right >= R.ladder.pass;
+        score = right;
       }
       r.log(day, `practice with ${support}: ${pass ? "passed" : "not yet"}`);
       if (pass) {
         if (rung === SUPPORTS.length - 1) return true;
         rung++;
         stuck = 0;
+        best = -1;
+      } else if (score > best) {
+        best = score; // still improving: keep going
+        stuck = 0;
       } else if (++stuck >= R.ladder.stuck) {
-        r.log(day, `stuck at ${support} for ${stuck} sessions`);
+        if (R.ladder.stepBack && rung > 0 && !steppedBack.has(rung)) {
+          steppedBack.add(rung);
+          r.log(day, `no progress with ${support}: stepping back to more help`);
+          rung--;
+          stuck = 0;
+          best = -1;
+          continue;
+        }
+        r.log(day, `no progress at ${support} for ${stuck} sessions`);
         return false;
       }
     }
@@ -399,7 +428,7 @@ export function teach(id: string, code: string, learner: Taught): TeachResult {
   if (reachedAlone) {
     for (let attempt = 1; attempt <= R.verify.attempts && verifiedDay === null; attempt++) {
       if (verify()) verifiedDay = day;
-      else if (attempt < R.verify.attempts && !ladder(2)) break;
+      else if (attempt < R.verify.attempts && (day >= R.lastTeachingDay || !ladder(2))) break;
     }
     if (verifiedDay === null) refer("understanding alone could not be verified");
   } else if (copySign) {
@@ -413,11 +442,30 @@ export function teach(id: string, code: string, learner: Taught): TeachResult {
   if (verifiedDay !== null) {
     const later = () => {
       day = Math.max(day + 1, lastTeaching(r) + R.laterCheck.afterDays);
-      for (let i = 0; i < R.laterCheck.questions; i++) r.ask(day, { activity: "retest" });
+      const got: HistoryAnswer[] = [];
+      for (let i = 0; i < R.laterCheck.questions; i++)
+        got.push(r.ask(day, { activity: "retest" }).rec);
       const t = r.track(day);
-      const shown = t.retention.status === "shown";
-      laterChecks.push({ day, shown });
+      let shown = t.retention.status === "shown";
       r.log(day, `later check: retention=${t.retention.status} (${t.retention.why})`);
+      const right = got.filter((a) => a.correct).length;
+      const seen = got.filter((a) => a.misconception === code).length;
+      if (!shown && seen < R.verify.clearMixUp && right >= R.laterCheck.unclearFrom) {
+        // Not clearly forgotten: one more look on another day, judged on those answers alone.
+        day++;
+        const more: HistoryAnswer[] = [];
+        for (let i = 0; i < R.laterCheck.questions; i++)
+          more.push(r.ask(day, { activity: "retest" }).rec);
+        const ok =
+          more.filter((a) => a.correct).length >= R.laterCheck.passRight &&
+          !more.some((a) => a.misconception === code);
+        r.log(
+          day,
+          `second later check (not sure after the first): ${ok ? "remembered" : "forgotten"}`,
+        );
+        shown = ok;
+      }
+      laterChecks.push({ day, shown });
       return shown;
     };
     if (!later()) {
@@ -427,7 +475,9 @@ export function teach(id: string, code: string, learner: Taught): TeachResult {
       learner.explain(worked === "A" || worked === "B" ? worked : "B", day);
       r.log(day, "forgotten: taught again");
       if (worked === "practice") ladder(2);
-      if (!verify()) refer("forgotten, and not verified after teaching again");
+      let again = verify();
+      if (!again && ladder(2)) again = verify();
+      if (!again) refer("forgotten, and not verified after teaching again and more practice");
       else if (!later()) refer("forgotten twice: needs regular revision with a parent or teacher");
     }
   }
