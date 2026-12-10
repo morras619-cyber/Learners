@@ -27,6 +27,10 @@ import {
   readDiagnosticFile,
 } from "./import";
 import { parentDiagnosis, topicDiagnosis } from "./report";
+import type { Prisma } from "@/generated/prisma/client";
+import { importQuestionTemplates, readTemplateFile } from "@/practice/import-templates";
+
+const TEMPLATE_FILE = "data/curriculum/grade6_maths_question_templates.json";
 import { en } from "@/i18n/en";
 import { GENERATORS, isGeneratorKey } from "./generators";
 import { isRetiredForm } from "./retired-forms";
@@ -133,7 +137,7 @@ describe("check-up content", () => {
     });
     expect(equiv.objectives.map((o) => o.objective.code)).toEqual(["G6-T2-05-07"]);
     const file = readDiagnosticFile(DIAGNOSTIC_FILES[0]);
-    expect(await importDiagnostics(db, file)).toEqual({ created: 0 });
+    expect(await importDiagnostics(db, file)).toEqual({ created: 0, updated: [] });
   });
 
   it("refuses an import that would change stored content", async () => {
@@ -141,6 +145,82 @@ describe("check-up content", () => {
     const changed = structuredClone(file);
     changed.items[0].params = { denominators: [2, 3], sameTopUpTo: 1 };
     await expect(importDiagnostics(db, changed)).rejects.toThrow(/Import refused/);
+  });
+
+  // Founder, 10 December 2026: development and preview databases take in changed drafts.
+  it("outside production (updateDrafts), changed draft rows update in place and are listed", async () => {
+    const file = readDiagnosticFile(DIAGNOSTIC_FILES[0]);
+    const changed = structuredClone(file);
+    changed.items[0].params = { denominators: [2, 3], sameTopUpTo: 1 };
+    changed.lessons[0].steps = [{ text: "A changed draft step." }, ...changed.lessons[0].steps];
+    changed.misconceptions[0].doTogether = "A changed draft idea to try together.";
+    try {
+      const r = await importDiagnostics(db, changed, { updateDrafts: true });
+      expect(r.created).toBe(0);
+      expect(r.updated).toHaveLength(3);
+      const l = changed.lessons[0];
+      const lesson = await db.skillLesson.findFirstOrThrow({
+        where: { skillId: skillIds[l.skill], language: l.language, explanation: l.explanation },
+      });
+      expect((lesson.steps as { text: string }[])[0].text).toBe("A changed draft step.");
+      expect(lesson.status).toBe("draft");
+      // Loading the same file again changes nothing more.
+      expect((await importDiagnostics(db, changed, { updateDrafts: true })).updated).toEqual([]);
+    } finally {
+      // Put the real content back for the other tests.
+      await importDiagnostics(db, file, { updateDrafts: true });
+    }
+    expect(await importDiagnostics(db, file)).toEqual({ created: 0, updated: [] });
+  });
+
+  it("even with updateDrafts, reviewed (non-draft) content is never changed by an import", async () => {
+    const file = readDiagnosticFile(DIAGNOSTIC_FILES[0]);
+    const l = file.lessons[0];
+    const where = { skillId: skillIds[l.skill], language: l.language, explanation: l.explanation };
+    const lesson = await db.skillLesson.findFirstOrThrow({ where });
+    await db.skillLesson.update({ where: { id: lesson.id }, data: { status: "approved" } });
+    try {
+      const changed = structuredClone(file);
+      changed.lessons[0].steps = [{ text: "Not allowed." }, ...changed.lessons[0].steps];
+      await expect(importDiagnostics(db, changed, { updateDrafts: true })).rejects.toThrow(
+        /Import refused: lesson/,
+      );
+      expect((await db.skillLesson.findFirstOrThrow({ where })).steps).toEqual(lesson.steps);
+    } finally {
+      await db.skillLesson.update({ where: { id: lesson.id }, data: { status: "draft" } });
+    }
+  });
+
+  it("maths settings: a changed draft updates outside production, refused otherwise or once reviewed", async () => {
+    const file = readTemplateFile(TEMPLATE_FILE);
+    const changed = structuredClone(file);
+    const q = changed.questions[0];
+    const before = await db.question.findFirstOrThrow({
+      where: {
+        source: "template",
+        templateKey: q.templateKey,
+        objective: { code: q.objectiveCode },
+      },
+    });
+    changed.questions[0] = { ...q, basis: `${q.basis} (changed in a test)` };
+    await expect(importQuestionTemplates(db, changed)).rejects.toThrow(/Import refused/);
+    try {
+      const r = await importQuestionTemplates(db, changed, { updateDrafts: true });
+      expect(r).toEqual({ created: 0, updated: [`${q.objectiveCode} ${q.templateKey}`] });
+      const after = await db.question.findUniqueOrThrow({ where: { id: before.id } });
+      expect((after.params as { basis: string }).basis).toMatch(/changed in a test/);
+      expect(after.status).toBe("draft");
+      await db.question.update({ where: { id: before.id }, data: { status: "approved" } });
+      await expect(importQuestionTemplates(db, file, { updateDrafts: true })).rejects.toThrow(
+        /Import refused/,
+      );
+    } finally {
+      await db.question.update({
+        where: { id: before.id },
+        data: { status: before.status, params: before.params as Prisma.InputJsonValue },
+      });
+    }
+    expect(await importQuestionTemplates(db, file)).toEqual({ created: 0, updated: [] });
   });
 
   it("refuses files with unknown generators, bad settings or undescribed misconceptions", () => {

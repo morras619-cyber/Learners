@@ -5,6 +5,9 @@
  *  - rows that already exist keep their status;
  *  - if an existing row's content differs from the file, the whole import is refused (changes
  *    go through review, never silently over the top).
+ *  - Exception (founder, 10 December 2026): on a development or preview database the seed passes
+ *    `updateDrafts`, and a changed row that is still a draft is updated in place (and listed in
+ *    the result) instead of refused. Production never passes it; reviewed rows never change.
  *
  * Checked before anything is written: every skill points at real ATP objectives, the learning
  * order ("learn after") has no circles, every
@@ -15,7 +18,7 @@ import { readFileSync } from "node:fs";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
-import { sameJson } from "@/practice/import-templates";
+import { type ImportOptions, sameJson } from "@/practice/import-templates";
 import type { Visual as PictureData } from "@/practice/visuals";
 import { checkGeneratorParams, GENERATORS, isGeneratorKey, MISCONCEPTIONS } from "./generators";
 
@@ -235,7 +238,7 @@ export function checkDiagnosticFile(json: unknown): DiagnosticFile {
   return file;
 }
 
-export async function importDiagnostics(db: Db, file: DiagnosticFile) {
+export async function importDiagnostics(db: Db, file: DiagnosticFile, opts: ImportOptions = {}) {
   return db.$transaction(
     async (tx) => {
       const version = await tx.curriculumVersion.findUnique({
@@ -260,7 +263,10 @@ export async function importDiagnostics(db: Db, file: DiagnosticFile) {
       };
 
       const conflicts: string[] = [];
+      const updated: string[] = [];
       let created = 0;
+      /** A draft row may be updated in place when the seed allows it (never in production). */
+      const mayUpdate = (row: { status: string }) => !!opts.updateDrafts && row.status === "draft";
 
       for (const m of file.misconceptions) {
         const existing = await tx.misconception.findUnique({ where: { code: m.code } });
@@ -268,8 +274,12 @@ export async function importDiagnostics(db: Db, file: DiagnosticFile) {
         if (!existing) {
           await tx.misconception.create({ data: { code: m.code, ...data } });
           created++;
-        } else if (!sameJson(pickKeys(existing, data), data))
-          conflicts.push(`misconception ${m.code}`);
+        } else if (!sameJson(pickKeys(existing, data), data)) {
+          if (mayUpdate(existing)) {
+            await tx.misconception.update({ where: { id: existing.id }, data });
+            updated.push(`misconception ${m.code}`);
+          } else conflicts.push(`misconception ${m.code}`);
+        }
       }
 
       const skillIds = new Map<string, string>();
@@ -321,7 +331,17 @@ export async function importDiagnostics(db: Db, file: DiagnosticFile) {
               existing.objectives.map((o) => o.objectiveId).sort(),
               [...objectiveIds].sort(),
             );
-          if (!same) conflicts.push(`skill ${s.code}`);
+          if (!same && mayUpdate(existing)) {
+            await tx.diagnosticSkillObjective.deleteMany({ where: { skillId: existing.id } });
+            await tx.diagnosticSkill.update({
+              where: { id: existing.id },
+              data: {
+                ...data,
+                objectives: { create: objectiveIds.map((id) => ({ objectiveId: id })) },
+              },
+            });
+            updated.push(`skill ${s.code}`);
+          } else if (!same) conflicts.push(`skill ${s.code}`);
         }
       }
       for (const s of file.skills) {
@@ -376,7 +396,18 @@ export async function importDiagnostics(db: Db, file: DiagnosticFile) {
           existing.objectiveId !== objId ||
           existing.use !== item.use
         ) {
-          conflicts.push(`question ${item.skill} ${item.category} ${item.generator}`);
+          const label = `question ${item.skill} ${item.category} ${item.generator}`;
+          if (mayUpdate(existing)) {
+            await tx.diagnosticItem.update({
+              where: { id: existing.id },
+              data: {
+                objectiveId: objId,
+                params: item.params as Prisma.InputJsonValue,
+                use: item.use,
+              },
+            });
+            updated.push(label);
+          } else conflicts.push(label);
         }
       }
 
@@ -392,7 +423,14 @@ export async function importDiagnostics(db: Db, file: DiagnosticFile) {
           });
           created++;
         } else if (!sameJson(existing.steps, l.steps)) {
-          conflicts.push(`lesson ${l.skill} ${l.language} ${l.explanation}`);
+          const label = `lesson ${l.skill} ${l.language} ${l.explanation}`;
+          if (mayUpdate(existing)) {
+            await tx.skillLesson.update({
+              where: { id: existing.id },
+              data: { steps: l.steps as Prisma.InputJsonValue },
+            });
+            updated.push(label);
+          } else conflicts.push(label);
         }
       }
 
@@ -401,7 +439,7 @@ export async function importDiagnostics(db: Db, file: DiagnosticFile) {
           `Import refused: ${conflicts.join(", ")} differ from what is stored. Change them through review.`,
         );
       }
-      return { created };
+      return { created, updated };
     },
     { timeout: 60_000 },
   );

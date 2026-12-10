@@ -4,6 +4,11 @@
  *  - new questions start as "draft";
  *  - existing ones keep their status;
  *  - if the settings of an existing question differ, the whole import is refused.
+ *
+ * Exception (founder, 10 December 2026): on a development or preview database the seed passes
+ * `updateDrafts`, and a changed question that is still a draft is updated in place (and listed in
+ * the result) instead of refused. Production never passes it, and reviewed content is never
+ * changed this way.
  */
 import { readFileSync } from "node:fs";
 import { z } from "zod";
@@ -37,6 +42,9 @@ const FileSchema = z.object({
 });
 
 export class TemplateImportError extends Error {}
+
+/** Outside production only: update changed draft rows instead of refusing the import. */
+export type ImportOptions = { updateDrafts?: boolean };
 
 export function readTemplateFile(path: string) {
   const parsed = FileSchema.parse(JSON.parse(readFileSync(path, "utf8")));
@@ -93,7 +101,11 @@ export function sameJson(a: unknown, b: unknown): boolean {
   return a === b;
 }
 
-export async function importQuestionTemplates(db: Db, file: ReturnType<typeof readTemplateFile>) {
+export async function importQuestionTemplates(
+  db: Db,
+  file: ReturnType<typeof readTemplateFile>,
+  opts: ImportOptions = {},
+) {
   return db.$transaction(async (tx) => {
     const version = await tx.curriculumVersion.findUnique({
       where: { name: file.curriculumVersion },
@@ -101,6 +113,7 @@ export async function importQuestionTemplates(db: Db, file: ReturnType<typeof re
     if (!version)
       throw new TemplateImportError(`Curriculum version ${file.curriculumVersion} not loaded.`);
     let created = 0;
+    const updated: string[] = [];
     const conflicts: string[] = [];
     for (const q of file.questions) {
       const objective = await tx.objective.findUnique({
@@ -114,7 +127,11 @@ export async function importQuestionTemplates(db: Db, file: ReturnType<typeof re
       });
       const params = { ...q.params, basis: q.basis } as Prisma.InputJsonValue;
       if (existing) {
-        if (!sameJson(existing.params, params)) {
+        if (sameJson(existing.params, params) && existing.type === q.type) continue;
+        if (opts.updateDrafts && existing.status === "draft") {
+          await tx.question.update({ where: { id: existing.id }, data: { params, type: q.type } });
+          updated.push(`${q.objectiveCode} ${q.templateKey}`);
+        } else if (!sameJson(existing.params, params)) {
           conflicts.push(`${q.objectiveCode} ${q.templateKey}`);
         }
         continue;
@@ -145,6 +162,6 @@ export async function importQuestionTemplates(db: Db, file: ReturnType<typeof re
         `Import refused: settings differ for ${conflicts.join(", ")}. Change them through review.`,
       );
     }
-    return { created };
+    return { created, updated };
   });
 }

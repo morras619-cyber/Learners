@@ -18,8 +18,13 @@ async function main() {
   const cfg = parseConfig(process.env);
   const db = createDb(cfg.databaseUrl);
   try {
-    await seedCurriculum(db);
+    // Outside production, changed draft content updates in place (founder, 10 December 2026).
+    const { updated } = await seedCurriculum(db, { updateDrafts: !cfg.isProduction });
     console.log("Curriculum seeded.");
+    if (updated.length) {
+      console.log(`Draft content updated (${updated.length}):`);
+      for (const u of updated) console.log(`  - ${u}`);
+    }
     if (cfg.isProduction) {
       console.log("Production: demo family NOT created.");
     } else {

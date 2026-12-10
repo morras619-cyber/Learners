@@ -142,7 +142,13 @@ export const DEMO_CHILDREN = [
 ] as const;
 export const DEMO_DOCUMENT_VERSION = "demo-placeholder-not-a-real-notice";
 
-export async function seedCurriculum(db: Db) {
+/**
+ * Loads all curriculum content. `updateDrafts` (development and preview databases only, never
+ * production) lets changed draft maths settings and check-up content update in place; the
+ * returned list names every row that changed, so the build log shows it.
+ */
+export async function seedCurriculum(db: Db, opts: { updateDrafts?: boolean } = {}) {
+  const updated: string[] = [];
   for (let n = 1; n <= 7; n++) {
     await db.grade.upsert({
       where: { number: n },
@@ -157,10 +163,10 @@ export async function seedCurriculum(db: Db) {
     await importNames(db, await readNamesFile(file));
   }
   for (const file of QUESTION_TEMPLATE_FILES) {
-    await importQuestionTemplates(db, readTemplateFile(file));
+    updated.push(...(await importQuestionTemplates(db, readTemplateFile(file), opts)).updated);
   }
   for (const file of DIAGNOSTIC_FILES) {
-    await importDiagnostics(db, readDiagnosticFile(file));
+    updated.push(...(await importDiagnostics(db, readDiagnosticFile(file), opts)).updated);
   }
   for (const file of questionFiles()) {
     await importQuestionFile(db, readQuestionFile(file));
@@ -176,6 +182,7 @@ export async function seedCurriculum(db: Db) {
       data: { isActive: true },
     });
   }
+  return { updated };
 }
 
 export async function seedDemoFamily(db: Db, { isProduction }: { isProduction: boolean }) {

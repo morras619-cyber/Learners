@@ -170,6 +170,14 @@ released. And yes also do I4."
   with a server error (the start date was compared in UTC). Fixed with `saDayStart`; test in
   `store.db.test.ts`. The missions browser test now chooses every study day, so it no longer
   depends on the weekday.
+- **Preview builds take in changed draft content (founder, 10 December 2026).** Every Vercel
+  preview build since 17:19 failed: the seed refused 39 changed draft maths settings and fraction
+  lessons already in the preview database. Now, outside production only, the seed passes
+  `updateDrafts` and the maths-settings and check-up importers update a changed row **that is
+  still draft** in place, listing each one in the build log. Production keeps the refusal, and
+  reviewed (non-draft) content is never changed by an import anywhere. Tested on a copy of the
+  stuck preview database (exactly the 39 rows updated; a second run changes nothing) and in
+  `src/diagnosis/checkup.db.test.ts`.
 
 ## Waiting for the founder
 
