@@ -1532,20 +1532,20 @@ The gap is shown as `___`.
 
 ### AFRHL-G7-T2-04-04-Q1: Match
 
-|                       | Afrikaans                                                     |
-| --------------------- | ------------------------------------------------------------- |
-| Question              | Pas elke groep by sy versamelnaam.                            |
-| Option a              | beeste                                                        |
-| Option b              | bye                                                           |
-| Option c              | skape                                                         |
-| Option d              | visse                                                         |
-| Partner 1             | swerm                                                         |
-| Partner 2             | kudde                                                         |
-| Partner 3             | skool                                                         |
-| Partner 4             | trop                                                          |
-| Answer                | beeste – trop; bye – swerm; skape – kudde; visse – skool      |
-| Hint                  | Watter woord gebruik ons vir 'n groep van hierdie diere?      |
-| Why (after answering) | 'n trop beeste, 'n swerm bye, 'n kudde skape, 'n skool visse. |
+|                       | Afrikaans                                                         |
+| --------------------- | ----------------------------------------------------------------- |
+| Question              | Pas elke groep by sy versamelnaam.                                |
+| Option a              | bobbejane                                                         |
+| Option b              | bye                                                               |
+| Option c              | skape                                                             |
+| Option d              | visse                                                             |
+| Partner 1             | swerm                                                             |
+| Partner 2             | kudde                                                             |
+| Partner 3             | skool                                                             |
+| Partner 4             | troep                                                             |
+| Answer                | bobbejane – troep; bye – swerm; skape – kudde; visse – skool      |
+| Hint                  | Watter woord gebruik ons vir 'n groep van hierdie diere?          |
+| Why (after answering) | 'n troep bobbejane, 'n swerm bye, 'n kudde skape, 'n skool visse. |
 
 ### AFRHL-G7-T2-04-04-Q2: Match
 

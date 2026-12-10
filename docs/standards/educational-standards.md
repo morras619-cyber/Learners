@@ -11,6 +11,28 @@ parents or children.
 
 ---
 
+## 0. Accuracy and trust come first (founder, 10 December 2026)
+
+Parents must be able to trust Learners. Every agent and session applies these rules before any other work:
+
+1. **Correct topics per grade and subject.** Each grade and subject shows only the topics, depth, number ranges,
+   notation and terms its official documents set for that grade and term. Never teach later-grade work early (for
+   example Grade 7 topics to a Grade 3 child). When unsure, check the official page; do not guess.
+2. **Correct marking.** Every answer key is independently recomputed or checked against the source, every correct
+   alternative is accepted (English and Afrikaans, official KABV terms), and nothing wrong is accepted. A question that
+   can mark a right answer wrong is a P0 error and is fixed before any new content.
+3. **Original content only.** Never copy questions, passages, explanations or pictures from any online source,
+   textbook, workbook, past paper or portal. Outside resources may be used only to understand what is taught and as
+   inspiration; Learners writes its own.
+4. **Complete coverage.** Every grade and subject needs accurate questions for what can be practised in an app. Where
+   content is missing, work out from the official documents exactly what is taught and create original content through
+   the agent pipeline (`docs/review/curriculum-audit/13-content-development-plan.md`). A lack of outside resources is
+   never a reason to leave a grade or subject incomplete. Work an app cannot assess (speaking, reading aloud, PE,
+   practicals) gets home activity guidance and an honest note to parents.
+5. **Independent checks, human approval.** Writers never check their own work; automated tests guard grade level and
+   marking; a qualified teacher reviews and only the founder approves. Report problems honestly; never claim content is
+   accurate because tests pass.
+
 ## 1. The three founder emphases (9 December 2026)
 
 ### 1.1 Developmental stage

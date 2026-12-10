@@ -1708,14 +1708,14 @@ The gap is shown as `___`.
 | --------------------- | -------------------------------------------------------- |
 | Question              | Pas elke groep by sy versamelnaam.                       |
 | Option a              | bye                                                      |
-| Option b              | beeste                                                   |
+| Option b              | bobbejane                                                |
 | Option c              | skape                                                    |
 | Partner 1             | kudde                                                    |
 | Partner 2             | swerm                                                    |
-| Partner 3             | trop                                                     |
-| Answer                | bye – swerm; beeste – trop; skape – kudde                |
+| Partner 3             | troep                                                    |
+| Answer                | bye – swerm; bobbejane – troep; skape – kudde            |
 | Hint                  | Watter woord gebruik ons vir 'n groep van hierdie diere? |
-| Why (after answering) | 'n swerm bye, 'n trop beeste, 'n kudde skape.            |
+| Why (after answering) | 'n swerm bye, 'n troep bobbejane, 'n kudde skape.        |
 
 ### AFRFAL-G4-T3-04-04-Q2: Choose one
 

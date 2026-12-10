@@ -231,7 +231,7 @@ Rules: spelling slips go to the parent.
 | Question               | Which body in our national government makes the laws? | Watter liggaam in ons nasionale regering maak die wette? |
 | Model answer           | Parliament                                            | Parlement                                                |
 | Marking points         | 1. Writes “Parliament”                                | 1. Skryf “Parlement”                                     |
-| Accepted typed answers | Parliament                                            | Parlement                                                |
+| Accepted typed answers | Parliament; legislature                               | Parlement; wetgewer                                      |
 
 Rules: spelling slips go to the parent; a different single word is marked wrong.
 

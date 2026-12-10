@@ -137,7 +137,7 @@
         "prompt": "Wat noem ons diere wat 'n ruggraat het?",
         "model": "gewerweldes",
         "points": ["Skryf “gewerweldes”"],
-        "accept": ["gewerweldes", "gewerwelde"]
+        "accept": ["gewerweldes", "gewerwelde", "werweldiere", "werweldier"]
       },
       "closed": true,
       "spellingCounts": false

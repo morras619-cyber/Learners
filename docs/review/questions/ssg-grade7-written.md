@@ -384,6 +384,6 @@ Rules: the later marks count only if the first point is right.
 | Question               | What do we call the area of land from which rain water drains into a river? | Wat noem ons die gebied waarvandaan reënwater in 'n rivier afloop? |
 | Model answer           | catchment                                                                   | opvanggebied                                                       |
 | Marking points         | 1. Writes “catchment” (area)                                                | 1. Skryf “opvanggebied”                                            |
-| Accepted typed answers | catchment; watershed                                                        | opvanggebied; opvangsgebied; waterskeiding                         |
+| Accepted typed answers | catchment; catchments                                                       | opvanggebied; opvangsgebied                                        |
 
 Rules: spelling slips go to the parent; a different single word is marked wrong.

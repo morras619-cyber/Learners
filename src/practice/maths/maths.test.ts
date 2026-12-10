@@ -477,6 +477,26 @@ describe("specific answers", () => {
     expect(file(7).some((q) => q.templateKey === "simplify-fraction")).toBe(true);
   });
 
+  it("a percent or decimal written as a fraction never offers a second right answer (audit P0 #3)", () => {
+    // "Write 20% as a fraction" once offered 4/20 beside the key 1/5: a right answer marked wrong.
+    const p = SAMPLES["fraction-decimal-percent"][1];
+    let toFraction = 0;
+    for (const lang of [en, af])
+      for (let i = 1; i <= 4000; i++) {
+        const q = generateQuestion("fraction-decimal-percent", p, seededRng(i), lang);
+        if (q.type !== "multiple_choice") throw new Error("multiple choice expected");
+        const key = parseFraction(q.answer);
+        if (!key || !q.answer.includes("/")) continue;
+        toFraction++;
+        const sameAmount = q.choices.filter((c) => {
+          const v = parseFraction(c);
+          return v !== null && sameValue(v, key);
+        });
+        expect(sameAmount, q.prompt).toEqual([q.answer]);
+      }
+    expect(toFraction).toBeGreaterThan(500);
+  });
+
   it("times tables: product or quotient is right", () => {
     for (const q of all("times-table", { tables: [7], upTo: 12, divide: true })) {
       const [a, op, b] = q.prompt.split(" ");

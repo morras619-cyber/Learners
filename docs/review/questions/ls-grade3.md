@@ -1564,11 +1564,11 @@ The gap is shown as `___`.
 |                       | English                    | Afrikaans                      |
 | --------------------- | -------------------------- | ------------------------------ |
 | Question              | Bricks are made from...    | Bakstene word gemaak van...    |
-| Option a ✔            | 🧱 brick                   | 🧱 baksteen                    |
-| Option b              | 🌳 tree                    | 🌳 boom                        |
-| Option c              | 🥛 milk                    | 🥛 melk                        |
-| Option d              | 🍃 leaf                    | 🍃 blaar                       |
-| Answer                | brick                      | baksteen                       |
+| Option a ✔            | clay                       | klei                           |
+| Option b              | tree                       | boom                           |
+| Option c              | milk                       | melk                           |
+| Option d              | leaf                       | blaar                          |
+| Answer                | clay                       | klei                           |
 | Hint                  | Clay, baked hard.          | Klei, hard gebak.              |
 | Why (after answering) | Bricks are made from clay. | Bakstene word van klei gemaak. |
 

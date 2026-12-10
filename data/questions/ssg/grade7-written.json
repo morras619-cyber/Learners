@@ -802,13 +802,13 @@
         "prompt": "What do we call the area of land from which rain water drains into a river?",
         "model": "catchment",
         "points": ["Writes “catchment” (area)"],
-        "accept": ["catchment", "watershed"]
+        "accept": ["catchment", "catchments"]
       },
       "af": {
         "prompt": "Wat noem ons die gebied waarvandaan reënwater in 'n rivier afloop?",
         "model": "opvanggebied",
         "points": ["Skryf “opvanggebied”"],
-        "accept": ["opvanggebied", "opvangsgebied", "waterskeiding"]
+        "accept": ["opvanggebied", "opvangsgebied"]
       },
       "closed": true,
       "spellingCounts": false

@@ -171,7 +171,7 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 | Question               | What do we call strengthening a frame by adding diagonal pieces to make triangles? | Wat noem ons dit wanneer 'n raam versterk word deur skuins stukke by te sit om driehoeke te maak? |
 | Model answer           | triangulation                                                                      | triangulasie                                                                                      |
 | Marking points         | 1. Writes “triangulation”                                                          | 1. Skryf “triangulasie”                                                                           |
-| Accepted typed answers | triangulation                                                                      | triangulasie; driehoeksverspanning                                                                |
+| Accepted typed answers | triangulation                                                                      | triangulasie; triangulering; driehoeksverspanning                                                 |
 
 Rules: spelling slips go to the parent; a different single word is marked wrong.
 

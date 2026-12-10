@@ -76,12 +76,12 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 
 ### NS-G7-T1-02-07-W1: Typed word (marked by the app), 1 mark
 
-|                        | English                                       | Afrikaans                               |
-| ---------------------- | --------------------------------------------- | --------------------------------------- |
-| Question               | What do we call animals that have a backbone? | Wat noem ons diere wat 'n ruggraat het? |
-| Model answer           | vertebrates                                   | gewerweldes                             |
-| Marking points         | 1. Writes “vertebrates”                       | 1. Skryf “gewerweldes”                  |
-| Accepted typed answers | vertebrates; vertebrate                       | gewerweldes; gewerwelde                 |
+|                        | English                                       | Afrikaans                                        |
+| ---------------------- | --------------------------------------------- | ------------------------------------------------ |
+| Question               | What do we call animals that have a backbone? | Wat noem ons diere wat 'n ruggraat het?          |
+| Model answer           | vertebrates                                   | gewerweldes                                      |
+| Marking points         | 1. Writes “vertebrates”                       | 1. Skryf “gewerweldes”                           |
+| Accepted typed answers | vertebrates; vertebrate                       | gewerweldes; gewerwelde; werweldiere; werweldier |
 
 Rules: spelling slips go to the parent; a different single word is marked wrong.
 

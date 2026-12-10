@@ -451,9 +451,21 @@ export const FRACTION_TEMPLATES = {
         Math.round(hundredths / 10),
         n,
       ].filter((h) => h !== hundredths && h > 0);
+      // Wrong fractions are written as the child would see them ("4/20", not "1/5"), but one
+      // that is the same amount as the answer is dropped: "20% as a fraction" must never offer
+      // 4/20 beside the key 1/5 and mark it wrong (curriculum audit P0 #3).
       const wrong =
         to === "f"
-          ? [`${d}/${n}`, `${n}/${f(hundredths)}`, `${s.n}/${s.d * 10}`, `${s.n + 1}/${s.d}`]
+          ? (
+              [
+                [d, n],
+                [n, hundredths],
+                [s.n, s.d * 10],
+                [s.n + 1, s.d],
+              ] as const
+            )
+              .filter(([a, b]) => b > 0 && !sameValue(frac(a, b), s))
+              .map(([a, b]) => `${a}/${f(b)}`)
           : wrongH.map((h) => (to === "d" ? forms.d(h) : forms.p(h)));
       return {
         type: "multiple_choice",

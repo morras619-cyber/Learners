@@ -277,16 +277,16 @@ The gap is shown as `___`.
 
 ### CAMUSIC-G7-T3-01-03-Q3: Choose all that apply
 
-|                       | English                                                                       | Afrikaans                                                                  |
-| --------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Question              | Which describe a polyrhythm?                                                  | Watter beskryf 'n poliritme?                                               |
-| Option a              | Everyone claps exactly the same                                               | Almal klap presies dieselfde                                               |
-| Option b ✔            | Layers of rhythm                                                              | Lae ritme                                                                  |
-| Option c ✔            | Different patterns at once                                                    | Verskillende patrone gelyktydig                                            |
-| Option d ✔            | Players must keep a steady beat                                               | Spelers moet 'n vaste slag hou                                             |
-| Answer                | Layers of rhythm, Different patterns at once, Players must keep a steady beat | Lae ritme, Verskillende patrone gelyktydig, Spelers moet 'n vaste slag hou |
-| Hint                  | Many rhythms together, kept in time.                                          | Baie ritmes saam, in tyd gehou.                                            |
-| Why (after answering) | Polyrhythms layer different patterns over a steady beat.                      | Poliritmes lê verskillende patrone oor 'n vaste slag.                      |
+|                       | English                                                                       | Afrikaans                                                                        |
+| --------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Question              | Which describe a polyrhythm?                                                  | Watter beskryf 'n poliritme?                                                     |
+| Option a              | Everyone claps exactly the same                                               | Almal klap presies dieselfde                                                     |
+| Option b ✔            | Layers of rhythm                                                              | Gelaagde ritmes                                                                  |
+| Option c ✔            | Different patterns at once                                                    | Verskillende patrone gelyktydig                                                  |
+| Option d ✔            | Players must keep a steady beat                                               | Spelers moet 'n vaste slag hou                                                   |
+| Answer                | Layers of rhythm, Different patterns at once, Players must keep a steady beat | Gelaagde ritmes, Verskillende patrone gelyktydig, Spelers moet 'n vaste slag hou |
+| Hint                  | Many rhythms together, kept in time.                                          | Baie ritmes saam, in tyd gehou.                                                  |
+| Why (after answering) | Polyrhythms layer different patterns over a steady beat.                      | Poliritmes lê verskillende patrone oor 'n vaste slag.                            |
 
 ## CAMUSIC-G7-T3-01-04
 

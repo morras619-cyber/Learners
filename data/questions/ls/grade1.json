@@ -369,7 +369,7 @@
       "objective": "LS-G1-T1-03-05",
       "format": "choose_one",
       "en": {
-        "prompt": "What do we brush daily?",
+        "prompt": "Which one do we brush daily?",
         "options": {
           "a": "tooth",
           "b": "book",
@@ -379,7 +379,7 @@
         "why": "We brush our teeth every day."
       },
       "af": {
-        "prompt": "Wat borsel ons elke dag?",
+        "prompt": "Watter een borsel ons elke dag?",
         "options": {
           "a": "tand",
           "b": "boek",

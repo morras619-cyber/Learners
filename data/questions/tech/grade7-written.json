@@ -349,7 +349,7 @@
         "prompt": "Wat noem ons dit wanneer 'n raam versterk word deur skuins stukke by te sit om driehoeke te maak?",
         "model": "triangulasie",
         "points": ["Skryf “triangulasie”"],
-        "accept": ["triangulasie", "driehoeksverspanning"]
+        "accept": ["triangulasie", "triangulering", "driehoeksverspanning"]
       },
       "closed": true,
       "spellingCounts": false

@@ -3209,7 +3209,7 @@
       "en": {
         "prompt": "Bricks are made from...",
         "options": {
-          "a": "brick",
+          "a": "clay",
           "b": "tree",
           "c": "milk",
           "d": "leaf"
@@ -3220,7 +3220,7 @@
       "af": {
         "prompt": "Bakstene word gemaak van...",
         "options": {
-          "a": "baksteen",
+          "a": "klei",
           "b": "boom",
           "c": "melk",
           "d": "blaar"
@@ -3228,13 +3228,7 @@
         "hint": "Klei, hard gebak.",
         "why": "Bakstene word van klei gemaak."
       },
-      "answer": "a",
-      "pictures": {
-        "a": "brick",
-        "b": "tree",
-        "c": "milk",
-        "d": "leaf"
-      }
+      "answer": "a"
     },
     {
       "id": "LS-G3-T4-02-01-Q1",

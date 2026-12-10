@@ -489,13 +489,13 @@
         "prompt": "Which body in our national government makes the laws?",
         "model": "Parliament",
         "points": ["Writes “Parliament”"],
-        "accept": ["Parliament"]
+        "accept": ["Parliament", "legislature"]
       },
       "af": {
         "prompt": "Watter liggaam in ons nasionale regering maak die wette?",
         "model": "Parlement",
         "points": ["Skryf “Parlement”"],
-        "accept": ["Parlement"]
+        "accept": ["Parlement", "wetgewer"]
       },
       "closed": true,
       "spellingCounts": false

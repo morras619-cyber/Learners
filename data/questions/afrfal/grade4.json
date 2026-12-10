@@ -2043,16 +2043,16 @@
         "prompt": "Pas elke groep by sy versamelnaam.",
         "options": {
           "a": "bye",
-          "b": "beeste",
+          "b": "bobbejane",
           "c": "skape"
         },
         "targets": {
           "1": "kudde",
           "2": "swerm",
-          "3": "trop"
+          "3": "troep"
         },
         "hint": "Watter woord gebruik ons vir 'n groep van hierdie diere?",
-        "why": "'n swerm bye, 'n trop beeste, 'n kudde skape."
+        "why": "'n swerm bye, 'n troep bobbejane, 'n kudde skape."
       },
       "answer": {
         "a": "2",

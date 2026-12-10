@@ -187,15 +187,15 @@ Note: Stage 39b draft: Life Skills Grade 1 from the CAPS (2011), Beginning Knowl
 
 ### LS-G1-T1-03-05-Q1: Choose one
 
-|                       | English                       | Afrikaans                      |
-| --------------------- | ----------------------------- | ------------------------------ |
-| Question              | What do we brush daily?       | Wat borsel ons elke dag?       |
-| Option a ✔            | 🦷 tooth                      | 🦷 tand                        |
-| Option b              | 📖 book                       | 📖 boek                        |
-| Option c              | ⚽ ball                       | ⚽ bal                         |
-| Answer                | tooth                         | tand                           |
-| Hint                  | We use a toothbrush.          | Ons gebruik 'n tandeborsel.    |
-| Why (after answering) | We brush our teeth every day. | Ons borsel ons tande elke dag. |
+|                       | English                       | Afrikaans                       |
+| --------------------- | ----------------------------- | ------------------------------- |
+| Question              | Which one do we brush daily?  | Watter een borsel ons elke dag? |
+| Option a ✔            | 🦷 tooth                      | 🦷 tand                         |
+| Option b              | 📖 book                       | 📖 boek                         |
+| Option c              | ⚽ ball                       | ⚽ bal                          |
+| Answer                | tooth                         | tand                            |
+| Hint                  | We use a toothbrush.          | Ons gebruik 'n tandeborsel.     |
+| Why (after answering) | We brush our teeth every day. | Ons borsel ons tande elke dag.  |
 
 ### LS-G1-T1-03-05-Q2: True or false
 
