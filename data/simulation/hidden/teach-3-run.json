@@ -1,0 +1,14 @@
+{
+  "set": "teach-3",
+  "engineVersion": 3,
+  "sha256": "493b6849667c4cba4077cf9596ac2d84df65c86577ce66bf79482d90c7bf1593",
+  "engineFiles": {
+    "engine.ts": "0d3834a01b72893d5b484f7621eeba6255877474ff8cf8851cd50539a9f1fdac",
+    "engine-v3.ts": "1a94052ae2011bc610e948ca787e275007751a18019c5e2a88f4d6cbf116c19e",
+    "learner.ts": "6597f9c35d1cabb768fc08b88eb74afb3ae4c20fd161a9e5aea28beba9fff642",
+    "questions.ts": "d29b4f7ef724ee696ed2a1fc0844289c39d6f7a9d9d26b73ed395f3355400308",
+    "evaluate.ts": "1fb6671809c5191f258213ebb87432dd53242fe5689952868c237057e2d4501b"
+  },
+  "ranOn": "2026-12-10",
+  "runs": 165
+}

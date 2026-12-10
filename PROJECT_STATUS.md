@@ -84,7 +84,14 @@ A guard test (`src/learning/next/shadow.test.ts`) fails if any app file outside
   (`t2-hidden-teach-2-results.md`): unneeded referrals down (30%), but wrong "can do it alone"
   **up to 10 of 66 (15%)**, three times the 1-in-20 target, mostly slow learners. **Version 2 is
   not acceptable as it stands**; see open question 105.
-- **Hidden sets:** set-1 (diagnosis), teach-1 and teach-2 (teaching) have each been **run once and
+- **Teaching engine version 3 (practise first, check separately, "not yet confirmed"),
+  investigation only, one run on sealed hidden set teach-3** (`t2-teaching.md` section 'Version 3',
+  `t2-hidden-teach-3-results.md`; code `src/simulation/teach/engine-v3.ts`, **not active**): wrong
+  "can do it alone" 1 of 78 (1%); guided-practice learners 96% a week later (version 2: 67%); no
+  gradual improver referred early; all 18 never-improving runs referred, all fitting. **Weak
+  points:** forgetting found for only 11 of 27 forgetters; a third of learners end "not yet
+  confirmed" at three weeks, most of whom could in fact do it alone. See open question 106.
+- **Hidden sets:** set-1 (diagnosis), teach-1, teach-2 and teach-3 (teaching) have each been **run once and
   are now used**. Judging any changed engine needs a **new** independently written hidden set. Do
   not reread a used set to tune against it.
 
@@ -102,8 +109,9 @@ database or parent reporting.
 
 See `docs/open-questions.md`, especially:
 
-- 105: version 2 (more patient) raised wrong 'can do it alone' to 15%: make repeated checks
-  stricter and test on a new hidden set teach-3, or return to version 1 (99 was tried: see 105);
+- 106: version 3 (investigation): accept 'not yet confirmed' for a third of learners at three
+  weeks, allow longer, or work on forgetting next (needs a new hidden set teach-4); 105 answered
+  by the founder on 10 December 2026 (Option 1 with safeguards);
 - 100: keep or change the tracker's "latest 3 answers on 2 different days" rule;
 - 101: better check questions for six mix-ups;
 - 102: the T3 teacher review (`docs/review/t3-teacher-brief.md`), to be commissioned;
@@ -114,8 +122,9 @@ See `docs/open-questions.md`, especially:
 
 1. T3: a qualified Grade 6 teacher reviews the 16 explanations (correctness, CAPS, mix-up,
    Grade 6 fit, whether B really teaches differently).
-2. Make repeated checks need more evidence (so patience does not become 'test until lucky');
-   keep slow learners practising daily; test once on a new hidden set teach-3.
+2. Teaching engine version 3 (done as an investigation, 10 December 2026): next, depending on
+   question 106, better forgetting checks and fewer needless 'not yet' results, tested once on a
+   new hidden set teach-4.
 3. Better check questions for the six weakly checked mix-ups (draft, teacher-reviewed).
 4. Only after that, and with approval: shadow mode, then a small consented pilot on South
    African hosting (T4).

@@ -151,3 +151,79 @@ before (for example more answers alone, over more days), so that patience does n
 "keep testing until lucky"; and slow-but-improving learners should keep practising daily rather
 than stopping for checks. Testing that would need hidden set teach-3. Both hidden sets have now
 been used.
+
+## Version 3: practise first, check separately, say "not yet" (10 December 2026)
+
+Founder decision (10 December 2026): "Option 1 with safeguards", as an investigation only. The
+revised rules are **not** activated or integrated anywhere in the app; the live Learning Brain
+stays authoritative. Code: `src/simulation/teach/engine-v3.ts` (version 2 is kept unchanged for
+comparison). Tests: `engine-v3.test.ts`.
+
+**What changed from version 2.**
+
+- **Teaching and checking are separate.** After explanations A and B, the child practises every
+  day with help (an example, a hint on request, or a hint after a wrong answer). Help fades step
+  by step but practice never becomes the evidence.
+- **Checks are short and separate.** Once help is at its lightest, the child answers two
+  questions alone each day, with an unfamiliar story question every second day.
+- **Repeated checks need more, and fresh, evidence.** Independence is confirmed only by a block of
+  new answers, all right, with no mix-up and at least one unfamiliar story: 5 answers the first
+  time, then 6, then 7. Answers already used in an earlier block never count again. The improvement
+  tracker must also say "independent".
+- **Slow progress is not a reason to refer.** A parent or teacher is called in (from day 12) only
+  when the child cannot manage even with hints, or gets a quarter or fewer of recent checks right.
+- **"Understanding is not yet confirmed."** When the three weeks run out and the child is still
+  improving (or gets at least half the recent checks right), the engine says so instead of
+  confirming or referring.
+- A week-later check, re-teaching after forgetting, and a referral if a learner forgets twice, as
+  before.
+
+**Development results** (126 made-up learners x 3 seeds, `t2-v3-results.md`): wrong "can do it
+alone" 1 of 234; guided-practice learners 98% a week later (version 2: 89%); no slow learner
+referred early; every learner who never improves referred.
+
+**The one run on sealed hidden set teach-3.** teach-3 was written and sealed by the
+assessment-specialist agent (brief `docs/review/simulation/hidden-test/brief-teach-3.md`) before
+version 3 was tuned. Version 3 was frozen (file fingerprints in
+`data/simulation/hidden/teach-3-run.json`) and run once, with version 2, a six-week window and the
+baseline in the same run. Full results: `t2-hidden-teach-3-results.md`. 55 made-up learners x 3
+seeds = 165 runs.
+
+| Founder's measure (target)                                  | Version 3, three weeks                | Version 3, six weeks | Version 2 (same set)  | Baseline |
+| ----------------------------------------------------------- | ------------------------------------- | -------------------- | --------------------- | -------- |
+| 1. Wrong "can do it alone" (below 5%)                       | **1 of 78 (1%)**                      | 1 of 99 (1%)         | 7 of 107 (7%)         | 2 of 99  |
+| 2. Guided-practice learners a week later (better than v2)   | **96%**, none referred                | 96%                  | 67%, 8 of 27 referred | 96%      |
+| 3. Gradual improvers referred too early (none)              | **0 of 30**; 19 confirmed, 11 not yet | 0; 24 confirmed      | 5 of 30               | -        |
+| 4. Never improve: referred, and fittingly (all)             | **18 of 18, all fitting**             | 18 of 18             | 18 of 18              | -        |
+| 5. Explanation B found to work for "after another" learners | 13 of 18 (72%)                        | same                 | same                  | -        |
+| 6. Forgetters: forgetting found and taught again            | **11 of 27 (41%)**                    | 12 of 27             | 14 of 27              | -        |
+| 7. Questions per learner                                    | 74                                    | 102                  | 44                    | 80       |
+| 8. Time ran out: "not yet confirmed"                        | 54 of 165 (6 truly not yet able)      | 31 (5)               | never says "not yet"  | -        |
+| 8b. Confirmed in the last three days: wrong                 | 0 of 13                               | 0 of 1               | 0 of 10               | -        |
+
+**What this shows, measure by measure:**
+
+1. **Met.** False independence fell to 1% (version 2 on the same learners: 7%). Fresh, growing
+   check blocks stopped "keep testing until lucky".
+2. **Met.** Guided-practice learners keep the benefit of daily practice (96%, equal to the
+   baseline, version 2: 67%), and none was referred.
+3. **Met.** No gradual improver was referred. A third of them were still "not yet confirmed" at
+   three weeks; given six weeks, most of those were confirmed (19 to 24).
+4. **Met.** Every learner who never improves was referred, and every referral fitted.
+5. **Unchanged from version 2.** B works where it should (72%), but the engine also credits B for
+   16 runs of other learner types who were simply improving anyway. A teacher should not read
+   "B worked" as proof that B is the better explanation for that child.
+6. **Not met: the weak point.** Only 11 of 27 forgetters were found and re-taught; 4 week-later
+   checks said "remembers" when the learner had forgotten; a week later only 52% of forgetters
+   could do it alone. Fewer forgetters reach a confirmed result (so fewer get a week-later check),
+   and one 3-question check sometimes catches a lucky day.
+7. **Probably reasonable, a judgement call.** About 74 questions over three weeks (3 to 4 a day),
+   fewer than the baseline (80), but 30 more than version 2.
+8. **Met for honesty, costly for speed.** Time running out never became a success (0 wrong among
+   late confirmations). But a third of all learners (54 of 165) ended "not yet confirmed", and 48 of
+   those could in fact do it alone a week later. Version 3 is cautious: it rarely says "can do it
+   alone" wrongly, but it often says "not yet" when the child is already there.
+
+**Uncertain.** These are made-up learners with made-up response types; the numbers test the
+engine's decisions, not whether any explanation teaches a real child. teach-3 has now been used;
+any further change (for example to forgetting or to "not yet") needs a new hidden set teach-4.

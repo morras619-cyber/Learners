@@ -115,12 +115,15 @@ export type TeachResult = {
   tracker: ImprovementCheck;
   /** Check questions were weak (no good kind exists for this mix-up). */
   weakChecks: boolean;
+  /** Version 3: the teaching window ended with the learner still improving: "not yet
+   * confirmed, keep practising" (neither a success nor a referral). */
+  notYetConfirmed?: boolean;
 };
 
-const at = (day: number, n: number) => new Date(Date.UTC(2027, 2, 1 + day, 6, n));
+export const at = (day: number, n: number) => new Date(Date.UTC(2027, 2, 1 + day, 6, n));
 
 /** Records a learner's history in the app's own shapes, so the locked tracker can read it. */
-class Run {
+export class Run {
   answers: HistoryAnswer[] = [];
   helpTries: HistoryHelpTry[] = [];
   sessions: HistorySession[] = [];
@@ -237,7 +240,7 @@ class Run {
   }
 }
 
-function lastTeaching(r: Run): number {
+export function lastTeaching(r: Run): number {
   const days = [
     ...r.sessions.filter((s) => s.kind === "lesson" || s.kind === "guided").map((s) => s.startedAt),
     ...r.helpTries.map((t) => t.at),

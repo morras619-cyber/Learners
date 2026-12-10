@@ -5,6 +5,9 @@
  */
 import { TeachLearner, type Response, type TeachProfile } from "./learner";
 import { baseline, teach, type BaselineResult, type TeachResult } from "./engine";
+import { teachV3 } from "./engine-v3";
+
+export type EngineChoice = { version: 2 | 3; window?: number };
 
 export type Outcome = {
   id: string;
@@ -28,9 +31,16 @@ export type Outcome = {
   };
 };
 
-export function runOne(p: TeachProfile, seed: number): Outcome {
+export function runOne(
+  p: TeachProfile,
+  seed: number,
+  choice: EngineChoice = { version: 2 },
+): Outcome {
   const le = new TeachLearner(p, seed);
-  const engine = teach(p.id, p.code, le);
+  const engine =
+    choice.version === 3
+      ? teachV3(p.id, p.code, le, { window: choice.window })
+      : teach(p.id, p.code, le);
   const lb = new TeachLearner(p, seed);
   const base = baseline(p.id, p.code, lb);
   return {
@@ -70,6 +80,10 @@ export type Tally = {
   /** Not referred, yet not understanding alone a week after teaching ended. */
   missedReferral: number;
   copyingNoticed: number;
+  /** Version 3: window over, still improving, not yet confirmed. */
+  notYetConfirmed: number;
+  /** Not yet confirmed, and truly could not do it alone (a fair "not yet"). */
+  notYetTrue: number;
   workedA: number;
   workedB: number;
   workedPractice: number;
@@ -95,6 +109,8 @@ export function tally(xs: readonly Outcome[]): Tally {
     referredFitting: 0,
     missedReferral: 0,
     copyingNoticed: 0,
+    notYetConfirmed: 0,
+    notYetTrue: 0,
     workedA: 0,
     workedB: 0,
     workedPractice: 0,
@@ -120,8 +136,12 @@ export function tally(xs: readonly Outcome[]): Tally {
     if (e.referred) {
       t.referred++;
       if (o.truth.referredWhileNotUnderstanding) t.referredFitting++;
-    } else if (!o.truth.engineWeekAfter) t.missedReferral++;
+    } else if (!o.truth.engineWeekAfter && !e.notYetConfirmed) t.missedReferral++;
     if (e.copyingNoticed) t.copyingNoticed++;
+    if (e.notYetConfirmed) {
+      t.notYetConfirmed++;
+      if (!o.truth.engineWeekAfter) t.notYetTrue++;
+    }
     if (e.worked === "A") t.workedA++;
     if (e.worked === "B") t.workedB++;
     if (e.worked === "practice") t.workedPractice++;
