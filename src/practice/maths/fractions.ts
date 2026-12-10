@@ -72,7 +72,17 @@ export const FRACTION_TEMPLATES = {
         workedStep: m.mq.nameFractionStep(f(d), f(n), answer),
         facts: {
           kind: "steps",
-          steps: [step(m.mq.countParts(f(d))), step(m.mq.nameFractionStep(f(d), f(n), answer))],
+          // The worked example shows the same shaded strip as the question.
+          steps: [
+            {
+              ...step(m.mq.countParts(f(d))),
+              visual: { kind: "fractionStrips", strips: [{ n, d }] },
+            },
+            {
+              ...step(m.mq.nameFractionStep(f(d), f(n), answer)),
+              visual: { kind: "fractionStrips", strips: [{ n, d }] },
+            },
+          ],
         },
       };
     },

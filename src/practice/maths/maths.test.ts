@@ -429,6 +429,20 @@ describe("specific answers", () => {
   const all = (key: Key, p: unknown, n = 300) =>
     Array.from({ length: n }, (_, i) => generateQuestion(key, p, seededRng(i + 1), en));
 
+  it("what fraction is shaded: the worked example shows the same strip, and says 'is' for one part", () => {
+    for (const q of all("name-fraction", { denominators: [2, 3, 4, 5], words: true })) {
+      if (q.type !== "multiple_choice" || q.visual?.kind !== "fractionStrips")
+        throw new Error("shape");
+      const steps = explain(q.facts, en).steps;
+      expect(steps.length).toBeGreaterThan(0);
+      for (const st of steps) {
+        expect(st.scene).toEqual({ kind: "visual", visual: q.visual });
+      }
+      const { n } = q.visual.strips[0];
+      expect(q.workedStep).toContain(n === 1 ? " is shaded" : " are shaded");
+    }
+  });
+
   it("equivalent fractions: the moving picture shows the code's answer", () => {
     for (const q of all("equivalent-fraction", SAMPLES["equivalent-fraction"][1])) {
       const steps = explain(q.facts, en).steps;

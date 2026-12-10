@@ -250,7 +250,8 @@ export const mathsEn = {
   fractionPartName: (d: number) => englishFractionName(1, d).replace(/^one /, ""),
   fractionPlural: (d: number) => englishFractionName(2, d).replace(/^two /, ""),
   countParts: (d: S) => `The whole is cut into ${d} equal parts.`,
-  nameFractionStep: (d: S, n: S, ans: S) => `${n} of the ${d} equal parts are shaded: ${ans}.`,
+  nameFractionStep: (d: S, n: S, ans: S) =>
+    `${n} of the ${d} equal parts ${n === "1" ? "is" : "are"} shaded: ${ans}.`,
   biggerFraction: "Which fraction is bigger?",
   compareStrips: "Look at the strips: which shaded part is longer?",
   sameBottomStep: (big: S) =>
