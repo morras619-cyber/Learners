@@ -64,6 +64,24 @@ export function englishNumberName(n: number): string {
       : `${head} ${englishNumberName(rest)}`;
 }
 
+/** Fraction parts in words, as Grades 1-3 write them (CAPS FP: no fraction symbols). */
+const PARTS: Record<number, [string, string]> = {
+  2: ["half", "halves"],
+  3: ["third", "thirds"],
+  4: ["quarter", "quarters"],
+  5: ["fifth", "fifths"],
+  6: ["sixth", "sixths"],
+  8: ["eighth", "eighths"],
+  10: ["tenth", "tenths"],
+};
+
+/** 2, 3 -> "two thirds". Only for the parts in PARTS; anything else is a mistake in the settings. */
+export function englishFractionName(n: number, d: number): string {
+  const part = PARTS[d];
+  if (!part) throw new Error(`No fraction word for ${d} parts`);
+  return `${englishNumberName(n)} ${n === 1 ? part[0] : part[1]}`;
+}
+
 function englishOrdinal(n: number): string {
   const tail =
     n % 100 >= 11 && n % 100 <= 13
@@ -225,6 +243,12 @@ export const mathsEn = {
 
   // Fractions
   whatFractionShaded: "What fraction is shaded?",
+  fractionName: englishFractionName,
+  /** Grade 3 (words, no symbols): how many smaller parts make the same amount. */
+  equivalentWordsIdea: "Cut every part into the same number of smaller equal parts.",
+  equivalentWordsStep: (k: S, part: S, eq: S) => `Cut each ${part} into ${k} equal parts: ${eq}.`,
+  fractionPartName: (d: number) => englishFractionName(1, d).replace(/^one /, ""),
+  fractionPlural: (d: number) => englishFractionName(2, d).replace(/^two /, ""),
   countParts: (d: S) => `The whole is cut into ${d} equal parts.`,
   nameFractionStep: (d: S, n: S, ans: S) => `${n} of the ${d} equal parts are shaded: ${ans}.`,
   biggerFraction: "Which fraction is bigger?",

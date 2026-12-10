@@ -21,6 +21,12 @@ import { decimal, firstPart, numberList, shortDecimal, smaller, step } from "./k
 
 const ft = formatFraction;
 const denominators = numberList;
+/**
+ * Grades 1-3: fractions in words and pictures, never symbols ("one half", not "1/2").
+ * CAPS FP p9: "learners are not expected to read or write fraction symbols"; founder, 10 Dec 2026.
+ */
+const words = z.boolean().optional();
+const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
 /** Wrong options that are not secretly the same amount as the answer. */
 const notEqual = (answer: Fraction, wrong: Fraction[]) =>
@@ -29,26 +35,38 @@ const notEqual = (answer: Fraction, wrong: Fraction[]) =>
 export const FRACTION_TEMPLATES = {
   "name-fraction": define({
     type: "multiple_choice",
-    description: "What fraction of the strip is shaded?",
-    params: z.object({ denominators }),
-    easier: (p, level) => ({ denominators: firstPart(p.denominators, level) }),
-    generate: ({ denominators }, rng, m) => {
+    description: "What fraction of the strip is shaded? words: fraction names, no symbols.",
+    params: z.object({ denominators, words }),
+    easier: (p, level) => ({ ...p, denominators: firstPart(p.denominators, level) }),
+    generate: ({ denominators, words }, rng, m) => {
       const d = pick(
         rng,
         denominators.filter((x) => x >= 2).length ? denominators.filter((x) => x >= 2) : [2],
       );
       const n = randomInt(rng, 1, d - 1);
-      const answer = `${n}/${d}`;
+      const say = (top: number, bottom: number) =>
+        words ? m.mq.fractionName(top, bottom) : `${top}/${bottom}`;
+      const answer = say(n, d);
+      const wrong: [number, number][] = [
+        [d, n],
+        [n, d + 1],
+        [d - n, d],
+        [n, d - n],
+        [n + 1, d],
+      ];
+      // In words only proper parts of a whole the child knows ("two fifths", never "five twos").
+      const known = denominators.filter((x) => x >= 2);
+      const usable = words
+        ? wrong.filter(([t, b]) => t >= 1 && t <= b && known.includes(b))
+        : wrong;
       return {
         type: "multiple_choice",
         prompt: m.mq.whatFractionShaded,
-        choices: choicesWith(rng, answer, [
-          `${d}/${n}`,
-          `${n}/${d + 1}`,
-          `${d - n}/${d}`,
-          `${n}/${d - n}`,
-          `${n + 1}/${d}`,
-        ]),
+        choices: choicesWith(
+          rng,
+          answer,
+          usable.map(([t, b]) => say(t, b)),
+        ),
         answer,
         visual: { kind: "fractionStrips", strips: [{ n, d }] },
         workedStep: m.mq.nameFractionStep(f(d), f(n), answer),
@@ -117,16 +135,39 @@ export const FRACTION_TEMPLATES = {
 
   "equivalent-fraction": define({
     type: "numeric",
-    description: "Fill in the missing top or bottom number of an equivalent fraction (2/3 = □/12).",
-    params: z.object({ denominators, maxFactor: z.number().int().min(2).max(12) }),
+    description:
+      "Fill in the missing top or bottom number of an equivalent fraction (2/3 = □/12). words: one half = □ quarters.",
+    params: z.object({ denominators, maxFactor: z.number().int().min(2).max(12), words }),
     easier: (p, level) => ({
+      ...p,
       denominators: firstPart(p.denominators, level),
       maxFactor: Math.min(p.maxFactor, level === 1 ? 2 : 5),
     }),
-    generate: ({ denominators, maxFactor }, rng, m) => {
+    generate: ({ denominators, maxFactor, words }, rng, m) => {
       const d = Math.max(2, pick(rng, denominators));
       const n = randomInt(rng, 1, d - 1);
       const k = randomInt(rng, 2, maxFactor);
+      if (words) {
+        // "One half = □ quarters": how many of the smaller parts make the same amount.
+        const same = `${m.mq.fractionName(n, d)} = ${m.mq.fractionName(n * k, d * k)}`;
+        const say = m.mq.equivalentWordsStep(f(k), m.mq.fractionPartName(d), same);
+        return {
+          type: "numeric",
+          prompt: m.mq.fillBox(
+            `${capital(m.mq.fractionName(n, d))} = □ ${m.mq.fractionPlural(d * k)}`,
+          ),
+          answer: n * k,
+          visual: {
+            kind: "fractionStrips",
+            strips: [
+              { n, d },
+              { n: n * k, d: d * k },
+            ],
+          },
+          workedStep: say,
+          facts: { kind: "steps", steps: [step(m.mq.equivalentWordsIdea), step(say)] },
+        };
+      }
       const top = rng() < 0.5;
       const sentence = top ? `${n}/${d} = □/${d * k}` : `${n}/${d} = ${n * k}/□`;
       const answer = top ? n * k : d * k;
@@ -281,12 +322,13 @@ export const FRACTION_TEMPLATES = {
   "fraction-of": define({
     type: "numeric",
     description: "A fraction of a whole number (3/4 of 20).",
-    params: z.object({ denominators, max: z.number().int().min(4) }),
+    params: z.object({ denominators, max: z.number().int().min(4), words }),
     easier: (p, level) => ({
+      ...p,
       denominators: firstPart(p.denominators, level),
       max: smaller(p.max, level, 12),
     }),
-    generate: ({ denominators, max }, rng, m) => {
+    generate: ({ denominators, max, words }, rng, m) => {
       const fit = denominators.filter((d) => d >= 2 && d <= max);
       const d = pick(rng, fit.length ? fit : [2]);
       const n = randomInt(rng, 1, d - 1);
@@ -294,7 +336,7 @@ export const FRACTION_TEMPLATES = {
       const one = whole / d;
       return {
         type: "numeric",
-        prompt: m.mq.fractionOfNumber(`${n}/${d}`, f(whole)),
+        prompt: m.mq.fractionOfNumber(words ? m.mq.fractionName(n, d) : `${n}/${d}`, f(whole)),
         answer: one * n,
         workedStep: m.mq.fractionOfStep(f(whole), f(d), f(one), f(n), f(one * n)),
         facts: {

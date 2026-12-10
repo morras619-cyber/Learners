@@ -183,14 +183,17 @@ export const NUMBER_TEMPLATES = {
     easier: (p, level) => ({ ...p, ...smallerRange(p, level, 10) }),
     generate: ({ min, max, direction }, rng, m) => {
       const n = randomInt(rng, min, max);
+      // Wrong options stay inside the range taught (founder, 10 Dec 2026: never 110 for
+      // "eleven" in Grade 1). Close numbers first, then a few more if the range is small.
+      const inRange = (x: number) => x >= min && x <= max && x !== n;
       const near = [
-        n + 1,
-        n - 1,
-        n + 10,
-        n - 10,
-        Number([...String(n)].reverse().join("")),
-        n * 10,
-      ].filter((x) => x >= 0 && x !== n);
+        ...new Set([
+          ...[n + 1, n - 1, n + 10, n - 10, Number([...String(n)].reverse().join(""))].filter(
+            inRange,
+          ),
+          ...[n + 2, n - 2, n + 11, n - 11, n + 3, n - 3].filter(inRange),
+        ]),
+      ].slice(0, 5);
       const toWords = pick(rng, direction) === "toWords";
       const say = (x: number) => (toWords ? m.mq.numberName(x) : f(x));
       return {

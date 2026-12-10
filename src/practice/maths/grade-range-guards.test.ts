@@ -19,6 +19,7 @@
  * and explanation steps.
  */
 import { describe, expect, it } from "vitest";
+import { af } from "@/i18n/af";
 import { en } from "@/i18n/en";
 import { readTemplateFile } from "../import-templates";
 import { LEVELS, paramsForLevel } from "../levels";
@@ -26,13 +27,6 @@ import { seededRng } from "../numbers";
 import { checkTemplateParams, generateQuestion, type TemplateKey } from "../templates";
 
 const LIMIT: Record<number, number> = { 1: 100, 2: 200, 3: 1000 };
-
-/**
- * Known and waiting for a Foundation Phase teacher (not hidden): "Which number is 'eleven'?"
- * offers the number times ten (110) as a wrong choice, which can be above the grade's range
- * (270 for "twenty-seven" in Grade 1). The prompt and the answer are always inside the range.
- */
-const WRONG_CHOICES_ABOVE_RANGE_FOR_TEACHER_REVIEW: readonly string[] = ["number-names"];
 
 const DRAWS = 40;
 
@@ -65,12 +59,7 @@ describe.each([1, 2, 3])("Grade %i maths stays in the grade's number range", (gr
           // Everything the child sees: the question, the answer, the worked step and the
           // explanation steps.
           const parts = [q.prompt, answer, q.workedStep ?? "", JSON.stringify(q.facts)];
-          if (
-            q.type === "multiple_choice" &&
-            !WRONG_CHOICES_ABOVE_RANGE_FOR_TEACHER_REVIEW.includes(key)
-          ) {
-            parts.push(...q.choices);
-          }
+          if (q.type === "multiple_choice") parts.push(...q.choices);
           const biggest = Math.max(0, ...numbersIn(parts.join(" | ")));
           if (biggest > LIMIT[grade] && problems.length < 10) {
             problems.push(
@@ -82,4 +71,59 @@ describe.each([1, 2, 3])("Grade %i maths stays in the grade's number range", (gr
     }
     expect(problems).toEqual([]);
   }, 120_000);
+});
+
+/**
+ * Founder decisions, 10 December 2026. (1) Grades 1-3 never show fraction symbols: words and
+ * pictures only (CAPS FP p9: "learners are not expected to read or write fraction symbols").
+ * (2) Number-names wrong options stay inside the range the link teaches (never 110 for
+ * "eleven" in Grade 1). Checked in English and Afrikaans.
+ */
+describe.each([1, 2, 3])("Grade %i maths follows the Foundation Phase decisions", (grade) => {
+  it.each([
+    ["en", en],
+    ["af", af],
+  ] as const)(
+    "in %s",
+    (_lang, messages) => {
+      const file = readTemplateFile(`data/curriculum/grade${grade}_maths_question_templates.json`);
+      const rng = seededRng(grade * 71);
+      const problems: string[] = [];
+      for (const link of file.questions) {
+        const key = link.templateKey as TemplateKey;
+        for (const level of LEVELS) {
+          const p = paramsForLevel(key, link.params, level);
+          if (!checkTemplateParams(key, p).ok) continue;
+          for (let i = 0; i < DRAWS; i++) {
+            const q = generateQuestion(key, p, rng, messages);
+            const answer = q.type === "numeric" ? String(q.answer) : q.answer;
+            const choices = q.type === "multiple_choice" ? q.choices : [];
+            const seen = [
+              q.prompt,
+              answer,
+              ...choices,
+              q.workedStep ?? "",
+              JSON.stringify(q.facts),
+            ];
+            if (seen.some((t) => /\d\s*\/\s*\d/.test(t)) && problems.length < 10) {
+              problems.push(
+                `${link.objectiveCode} ${key}: fraction symbol in "${seen.join(" | ")}"`,
+              );
+            }
+            if (key === "number-names") {
+              const { min, max } = p as { min: number; max: number };
+              const toNumber = (c: string) => (/^\d/.test(c) ? Number(c.replace(/\s/g, "")) : NaN);
+              for (const c of choices.map(toNumber).filter((x) => !Number.isNaN(x))) {
+                if ((c < min || c > max) && problems.length < 10) {
+                  problems.push(`${link.objectiveCode} level ${level}: ${c} outside ${min}-${max}`);
+                }
+              }
+            }
+          }
+        }
+      }
+      expect(problems).toEqual([]);
+    },
+    120_000,
+  );
 });

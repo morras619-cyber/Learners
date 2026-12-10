@@ -65,6 +65,23 @@ function below1000(n: number): string {
   return join(`${h === 1 ? "een" : ONES[h]}honderd`, n % 100, below100(n % 100));
 }
 
+/** Breukdele in woorde, soos die KABV GF dit skryf ("een helfte", "twee kwarte", "drie derdes"). */
+const DELE: Record<number, [string, string]> = {
+  2: ["helfte", "helftes"],
+  3: ["derde", "derdes"],
+  4: ["kwart", "kwarte"],
+  5: ["vyfde", "vyfdes"],
+  6: ["sesde", "sesdes"],
+  8: ["agtste", "agtstes"],
+  10: ["tiende", "tiendes"],
+};
+
+export function afrikaansFractionName(n: number, d: number): string {
+  const deel = DELE[d];
+  if (!deel) throw new Error(`No fraction word for ${d} parts`);
+  return `${afrikaansNumberName(n)} ${n === 1 ? deel[0] : deel[1]}`;
+}
+
 export function afrikaansNumberName(n: number): string {
   if (n < 1000) return below1000(n);
   if (n < 1_000_000) {
@@ -225,6 +242,11 @@ export const mathsAf: MathsMessages = {
     })[p],
 
   whatFractionShaded: "Watter breuk is ingekleur?",
+  fractionName: afrikaansFractionName,
+  equivalentWordsIdea: "Sny elke deel in dieselfde aantal kleiner gelyke dele.",
+  equivalentWordsStep: (k: S, part: S, eq: S) => `Sny elke ${part} in ${k} gelyke dele: ${eq}.`,
+  fractionPartName: (d: number) => afrikaansFractionName(1, d).replace(/^een /, ""),
+  fractionPlural: (d: number) => afrikaansFractionName(2, d).replace(/^twee /, ""),
   countParts: (d: S) => `Die geheel is in ${d} gelyke dele gesny.`,
   nameFractionStep: (d: S, n: S, ans: S) => `${n} van die ${d} gelyke dele is ingekleur: ${ans}.`,
   biggerFraction: "Watter breuk is groter?",
