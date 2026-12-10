@@ -17,12 +17,7 @@ import { join } from "node:path";
 import { RUN_SEEDS } from "@/simulation/run";
 import { s1Members, scenarioMembers, stressMembers } from "@/simulation/dx/population";
 import { diagnose, runCalendar } from "@/simulation/dx/run";
-import {
-  changedSince,
-  fingerprint,
-  MANIFEST_PATH,
-  type Manifest,
-} from "@/simulation/frozen/manifest";
+import { changedSince, fingerprint, MANIFESTS, type Manifest } from "@/simulation/frozen/manifest";
 import { hiddenSetSchema, type HiddenSet } from "@/simulation/hidden/schema";
 import {
   burden,
@@ -48,7 +43,8 @@ const dry = process.argv.includes("--dry-run");
 const seal = JSON.parse(readFileSync(SEAL, "utf8")) as { file: string; sha256: string };
 
 // ---- integrity checks
-const manifest = JSON.parse(readFileSync(MANIFEST_PATH, "utf8")) as Manifest;
+// Hidden set 1 belongs to v2: it runs only on exactly that version (see V2_COMMIT).
+const manifest = JSON.parse(readFileSync(MANIFESTS.v2, "utf8")) as Manifest;
 const changed = changedSince(manifest);
 if (changed.length) {
   console.error(`Frozen system has changed; not running:\n  ${changed.join("\n  ")}`);
@@ -479,7 +475,7 @@ const full = {
   set: set.set,
   ranOn: startedAt,
   dryRun: dry,
-  frozenManifest: MANIFEST_PATH,
+  frozenManifest: MANIFESTS.v2,
   sealSha256: dry ? null : seal.sha256,
   seeds: set.seeds,
   runs: runs.map(({ learner, run }) => ({

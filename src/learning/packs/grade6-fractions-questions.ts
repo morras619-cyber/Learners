@@ -9,7 +9,7 @@
  * before the decision rule has its evidence). All conclusions stay in the engine's rules.
  *
  * Rules:
- *   1. Kinds come from the pack's versioned pool (g6-pool-2): the mix-up's check kinds, or its
+ *   1. Kinds come from the pack's versioned pool (g6-pool-3): the mix-up's check kinds, or its
  *      story ("application") kinds when the engine asks for a story. A "same as the example"
  *      question uses the example's own kind.
  *   2. Kinds are taken in turn (the least used so far first), so check blocks span several kinds

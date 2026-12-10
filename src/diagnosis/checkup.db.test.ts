@@ -28,6 +28,8 @@ import {
 } from "./import";
 import { parentDiagnosis, topicDiagnosis } from "./report";
 import { en } from "@/i18n/en";
+import { GENERATORS, isGeneratorKey } from "./generators";
+import { isRetiredForm } from "./retired-forms";
 
 const db = testDb();
 const DRAFTS = { allowDraftContent: true };
@@ -276,7 +278,22 @@ async function digDeeper(seed: number) {
   expect(after).toHaveLength(list.length + 1);
   const added = after[after.length - 1];
   expect(added.followUp).toBe(true);
-  expect(Object.values(added.q.wrong)).toContain(code);
+  // Another live (not retired) practice question that can show this mix-up?
+  const others = (
+    await db.diagnosticItem.findMany({
+      where: { use: "practice", id: { not: list[i].itemId } },
+      select: { generatorKey: true },
+    })
+  ).filter(
+    (x) =>
+      isGeneratorKey(x.generatorKey) &&
+      !isRetiredForm(x.generatorKey) &&
+      (GENERATORS[x.generatorKey].reveals as readonly string[]).includes(code),
+  );
+  if (others.length > 0) expect(Object.values(added.q.wrong)).toContain(code);
+  // None (e.g. ANSWERS_A_DIFFERENT_QUESTION since the Grade 7 discount story was retired):
+  // the check-up looks for the gap in the earlier grade's skill instead.
+  else expect(added.skillCode, code).toMatch(/^FR5-/);
   const stored = await db.attempt.findFirstOrThrow({
     where: { questionIndex: i, learnerProfileId: child.id },
   });
@@ -374,9 +391,12 @@ describe("re-checks: their own question forms, and a re-check a week later (Stag
       (
         await db.diagnosticItem.findMany({
           where: { skillId: skillIds[code], use: "recheck" },
-          select: { id: true },
+          select: { id: true, generatorKey: true },
         })
-      ).map((i) => i.id),
+      )
+        // Retired (Grade 7) forms are never asked (curriculum corrections, CAPS p.227).
+        .filter((i) => !isRetiredForm(i.generatorKey))
+        .map((i) => i.id),
     );
   const allRecheck = async () =>
     new Set(

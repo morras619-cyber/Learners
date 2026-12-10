@@ -232,7 +232,7 @@ describe("saving and resuming a journey", () => {
     expect(j.previousJourneyId).toBeNull();
     expect(j.startMethod).toBeNull();
     expect(j.open).toBe(true);
-    expect(j.poolVersion).toBe("g6-pool-2");
+    expect(j.poolVersion).toBe("g6-pool-3");
     expect(j.mixUp).toBe("ADDS_TOPS_AND_BOTTOMS");
   });
 

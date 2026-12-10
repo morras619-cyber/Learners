@@ -10,6 +10,14 @@
  * and follow every import (code and JSON) inside the project. Outside packages are pinned
  * through package-lock.json.
  *
+ * VERSIONS. Never re-record an existing manifest. A new frozen version needs a founder decision
+ * and its own file; the old one stays as history.
+ *   v2   frozen 10 December 2026, before the first hidden test (hidden set 1 ran on it). Its
+ *        files are reproducible at commit V2_COMMIT.
+ *   v2.1 "curriculum corrections" (founder approval, 10 December 2026; CAPS review in
+ *        docs/review/integration/i3-teacher-review.md): corrected worked-step wording, Afrikaans
+ *        KABV terms and the coin explanation. The recorded results are unchanged.
+ *
  * Internal development and testing only. Reads files; changes nothing.
  */
 import { createHash } from "node:crypto";
@@ -18,6 +26,12 @@ import { dirname, join, normalize } from "node:path";
 
 export type Manifest = {
   label: string;
+  /** Absent in v2 (the first freeze). */
+  version?: FrozenVersion;
+  /** The version this one replaces, the founder decision behind it, and where that version is. */
+  supersedes?: FrozenVersion;
+  decision?: string;
+  v2Commit?: string;
   frozenOn: string;
   note: string;
   entries: string[];
@@ -55,7 +69,20 @@ export const DX_V2_RESULTS = [
   "docs/review/simulation/fractions-report.md",
 ];
 
-export const MANIFEST_PATH = "data/simulation/frozen/dx-v2-manifest.json";
+/** Every frozen version, oldest first. Each has its own manifest file, recorded once. */
+export const MANIFESTS = {
+  v2: "data/simulation/frozen/dx-v2-manifest.json",
+  "v2.1": "data/simulation/frozen/dx-v2.1-manifest.json",
+} as const;
+export type FrozenVersion = keyof typeof MANIFESTS;
+export const CURRENT: FrozenVersion = "v2.1";
+/** The current frozen version's manifest. */
+export const MANIFEST_PATH = MANIFESTS[CURRENT];
+
+/** The v2 manifest file's own fingerprint and the commit where v2's files are as recorded. */
+export const V2_MANIFEST_SHA256 =
+  "1a2d71ef7ffadaf34c55ef16a3188c4f7829ba40b838cc286c3a89e37760aeb7";
+export const V2_COMMIT = "14d4e11481a957e7b08257abb7e5248ff42f3c3d";
 
 const IMPORT = /(?:import|export)\s[^;]*?from\s+"([^"]+)"|import\s+"([^"]+)"/g;
 
@@ -95,14 +122,30 @@ function hashAll(paths: string[]): Record<string, string> {
   return Object.fromEntries([...new Set(paths)].sort().map((p) => [p, fingerprint(p)]));
 }
 
-export function buildManifest(frozenOn: string): Manifest {
+export function buildManifest(frozenOn: string, version: FrozenVersion = CURRENT): Manifest {
+  const files = hashAll([...closure(DX_V2_ENTRIES), ...DX_V2_EXTRA]);
+  const results = hashAll(DX_V2_RESULTS);
+  if (version === "v2")
+    return {
+      label: "DX v2 (diagnostic accuracy investigation, proposed rules)",
+      frozenOn,
+      note: "Frozen before the first hidden test (Grade 6 fractions milestone, phase 1). Improvements are built in a separate folder; these files stay as they are.",
+      entries: DX_V2_ENTRIES,
+      files,
+      results,
+    };
   return {
-    label: "DX v2 (diagnostic accuracy investigation, proposed rules)",
+    label: "DX v2.1 (curriculum corrections)",
+    version,
+    supersedes: "v2",
+    decision:
+      "Founder, 10 December 2026: fix the CAPS review errors and record a new frozen version, keeping v2 as history.",
+    v2Commit: V2_COMMIT,
     frozenOn,
-    note: "Frozen before the first hidden test (Grade 6 fractions milestone, phase 1). Improvements are built in a separate folder; these files stay as they are.",
+    note: "The same diagnostic rules as v2 with corrected wording (worked steps, Afrikaans KABV terms, the coin explanation). The recorded results are unchanged. Hidden set 1 ran on v2, not on this version.",
     entries: DX_V2_ENTRIES,
-    files: hashAll([...closure(DX_V2_ENTRIES), ...DX_V2_EXTRA]),
-    results: hashAll(DX_V2_RESULTS),
+    files,
+    results,
   };
 }
 

@@ -1,19 +1,64 @@
 /**
- * Guard for the frozen diagnostic system (DX v2), founder 10 December 2026.
+ * Guard for the frozen diagnostic system, founder 10 December 2026.
  *
- * The hidden tests must run on exactly the version that was frozen. If this test fails, a frozen
- * file has changed: undo the change, or build the change in the new (separate) folder instead.
- * Never re-record the manifest to make this pass.
+ * The current frozen version (CURRENT in ./manifest) must stay exactly as recorded. If this test
+ * fails, a frozen file has changed: undo the change, or build it in a separate folder instead.
+ * Never re-record an existing manifest to make this pass. A new frozen version needs a founder
+ * decision and its own manifest file; the older ones stay as history.
  */
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { changedSince, closure, DX_V2_ENTRIES, MANIFEST_PATH, type Manifest } from "./manifest";
+import {
+  changedSince,
+  closure,
+  CURRENT,
+  DX_V2_ENTRIES,
+  MANIFESTS,
+  MANIFEST_PATH,
+  V2_COMMIT,
+  V2_MANIFEST_SHA256,
+  type Manifest,
+} from "./manifest";
 
-const manifest = JSON.parse(readFileSync(MANIFEST_PATH, "utf8")) as Manifest;
+const read = (p: string) => JSON.parse(readFileSync(p, "utf8")) as Manifest;
+const manifest = read(MANIFEST_PATH);
+const v2 = read(MANIFESTS.v2);
 
-describe("frozen DX v2", () => {
-  it("every frozen file still matches its recorded fingerprint", () => {
+/**
+ * v2.1 (curriculum corrections, founder approval 10 December 2026): the ONLY frozen files that
+ * differ from v2. Anything else differing fails this test.
+ */
+const V2_1_CHANGED = [
+  "data/diagnostics/grade6_fractions.json", // worked-step and Afrikaans wording, two lessons
+  "src/diagnosis/generators.ts", // worked step keeps the question's order (review A1)
+  "src/i18n/dx-af.ts", // Afrikaans KABV terms, singular forms
+  "src/i18n/dx-en.ts", // worked-step wording, singular forms
+];
+
+describe("frozen diagnostic system", () => {
+  it("the current version is v2.1 and every frozen file matches its fingerprint", () => {
+    expect(CURRENT).toBe("v2.1");
+    expect(manifest.version).toBe("v2.1");
     expect(changedSince(manifest)).toEqual([]);
+  });
+
+  it("keeps v2 as history: its manifest is never re-recorded", () => {
+    const sha = createHash("sha256").update(readFileSync(MANIFESTS.v2)).digest("hex");
+    expect(sha).toBe(V2_MANIFEST_SHA256);
+    expect(manifest).toMatchObject({ supersedes: "v2", v2Commit: V2_COMMIT });
+    expect(manifest.decision).toMatch(/Founder, 10 December 2026/);
+  });
+
+  it("v2.1 differs from v2 only in the listed files, with the same entries and results", () => {
+    expect(manifest.entries).toEqual(v2.entries);
+    expect(Object.keys(manifest.files).sort()).toEqual(Object.keys(v2.files).sort());
+    const differ = Object.keys(v2.files)
+      .filter((p) => manifest.files[p] !== v2.files[p])
+      .sort();
+    expect(differ).toEqual([...V2_1_CHANGED].sort());
+    // Wording only: the recorded S1 and DX results are exactly v2's.
+    expect(manifest.results).toEqual(v2.results);
   });
 
   it("freezes the rules, the questions, the learner model and the real app code they use", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MISCONCEPTIONS } from "@/diagnosis/generators";
+import { GENERATORS, MISCONCEPTIONS } from "@/diagnosis/generators";
 import { checkPool } from "@/simulation/teach/questions";
 import { ENGINE_RULES } from "@/learning/engine/rules";
 import {
@@ -23,8 +23,10 @@ describe("Grade 6 fractions pack", () => {
     }
   });
 
-  // Decision A (founder, 10 December 2026): the corrected pool is versioned and every
-  // difference from version 4 is listed here. Nothing else may differ.
+  // Every difference from version 4 is listed here; nothing else may differ.
+  // g6-pool-2 (founder decision A, 10 December 2026): the discount and find-the-whole percentage
+  // kinds left out. g6-pool-3 (curriculum corrections, 10 December 2026): every retired form in
+  // src/diagnosis/retired-forms.ts left out, and a story kind kept only if it can show the mix-up.
   const CHANGED: Record<string, { kinds: string[]; application: string[]; blocked: boolean }> = {
     PERCENT_FROM_DIGITS: {
       kinds: ["percent-equiv", "percent-to-fraction"],
@@ -32,6 +34,27 @@ describe("Grade 6 fractions pack", () => {
       blocked: true,
     },
     PERCENT_AS_PLAIN_NUMBER: { kinds: ["percent-compare"], application: [], blocked: true },
+    // simplify is Grade 7 (CAPS p.227).
+    EQUIV_ADDS_SAME_NUMBER: {
+      kinds: ["equiv-choose", "equiv-missing", "equiv-story"],
+      application: ["equiv-story"],
+      blocked: false,
+    },
+    // simplify left out; equiv-same-amount cannot show this mix-up. Still too few questions.
+    EQUIV_CHANGES_ONE_PART: {
+      kinds: ["equiv-choose"],
+      application: ["equiv-story"],
+      blocked: true,
+    },
+    // compare-story's wrong answers cannot show these mix-ups (review A7).
+    PART_TO_PART: { kinds: ["name-shaded"], application: [], blocked: true },
+    FRACTION_UPSIDE_DOWN: { kinds: ["name-shaded"], application: [], blocked: true },
+    // Converting between mixed numbers and fractions is Grade 7 (CAPS p.227).
+    MIXED_CONVERSION: { kinds: [], application: [], blocked: true },
+    // of-missing-whole (find the whole) is in no Grade 6 document.
+    OF_DIVIDES_ONLY: { kinds: ["of-concept"], application: ["of-story"], blocked: false },
+    OF_MULTIPLIES_BY_BOTTOM: { kinds: ["of-concept"], application: ["of-story"], blocked: false },
+    OF_SWAPS_NUMBERS: { kinds: ["of-concept"], application: ["of-story"], blocked: false },
     // Blocked since the I3-0d review: one question form only, so "can do it alone" (2 forms)
     // could never be shown.
     STOPS_AFTER_FIRST_STEP: { kinds: ["of-story"], application: ["of-story"], blocked: true },
@@ -42,10 +65,17 @@ describe("Grade 6 fractions pack", () => {
     },
   };
 
-  it("uses pool g6-pool-2: version 4's pool minus the two beyond-Grade-6 kinds, nothing else", () => {
-    expect(POOL_VERSION).toBe("g6-pool-2");
-    expect(grade6Fractions.poolVersion).toBe("g6-pool-2");
-    expect(Object.keys(LEFT_OUT).sort()).toEqual(["percent-missing-whole", "percent-story"]);
+  it("uses pool g6-pool-3: version 4's pool minus the retired kinds, nothing else", () => {
+    expect(POOL_VERSION).toBe("g6-pool-3");
+    expect(grade6Fractions.poolVersion).toBe("g6-pool-3");
+    expect(Object.keys(LEFT_OUT).sort()).toEqual([
+      "improper-to-mixed",
+      "mixed-to-improper",
+      "of-missing-whole",
+      "percent-missing-whole",
+      "percent-story",
+      "simplify",
+    ]);
     const changed: string[] = [];
     for (const code of MISCONCEPTIONS) {
       const v4 = v4MixUpKinds(code);
@@ -67,6 +97,15 @@ describe("Grade 6 fractions pack", () => {
         expect(LEFT_OUT).not.toHaveProperty(k.form);
     }
     expect(changed.sort()).toEqual(Object.keys(CHANGED).sort());
+  });
+
+  it("never uses a story question whose wrong answers cannot show the mix-up (review A7)", () => {
+    for (const code of MISCONCEPTIONS)
+      for (const k of mixUpKinds(code).application)
+        expect(
+          GENERATORS[k.form as keyof typeof GENERATORS].reveals,
+          `${code} ${k.form}`,
+        ).toContain(code);
   });
 
   it("blocks the two percentage mix-ups (no Grade 6 story question yet) and unknown codes", () => {

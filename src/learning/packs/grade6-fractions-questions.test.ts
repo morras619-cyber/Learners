@@ -79,8 +79,11 @@ describe("question selection (I3-0c)", () => {
   it("blocks a mix-up that could never reach 'can do it alone' or would run out of questions", () => {
     for (const code of ["STOPS_AFTER_FIRST_STEP", "ANSWERS_A_DIFFERENT_QUESTION"])
       expect(mixUpBlocked(code)).toMatch(/question form/);
+    // Every mix-up with too few questions is blocked; when it also lacks a check or story
+    // question (g6-pool-3), that reason is given first.
     for (const code of Object.keys(TOO_FEW_QUESTIONS))
-      expect(mixUpBlocked(code)).toMatch(/different questions/);
+      expect(mixUpBlocked(code)).toMatch(/different questions|No Grade 6/);
+    expect(mixUpBlocked("EQUIV_CHANGES_ONE_PART")).toMatch(/Only 36 different questions/);
     for (const code of open) {
       const k = mixUpKinds(code);
       expect(

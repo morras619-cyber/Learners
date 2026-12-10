@@ -11,24 +11,25 @@
  * at least half of 24 sample number choices. The app only reads the file; it never runs the
  * quality check. grade6-fractions.test.ts fails if the file is out of date.
  *
- * QUESTION POOL VERSIONS (founder decision A, 10 December 2026). The data file is version 4's
- * pool, kept exactly as it was ("v4-pool"). The pack applies a stated, tested correction on top:
+ * QUESTION POOL VERSIONS. The data file is version 4's pool, kept exactly as it was ("v4-pool").
+ * The pack applies stated, tested corrections on top:
  *
- *   "g6-pool-2": two question kinds are left out because they are beyond Grade 6
- *   (phase 3 priority 1 percentage review, p1-percentages.md, section 2):
- *     - percent-story: a DISCOUNT story ("The shop takes 25% off"). Discount is Grade 7
- *       (2023-24 ATP Grade 7, Term 1, p.1: "profit, loss and discount").
- *     - percent-missing-whole: finding the whole from a part ("20% of a number is 16"). Not
- *       found in any Grade 6 document.
- *   Grade 6 asks to "Find percentages of whole numbers" (2023-24 ATP Grade 6, Term 2, p.2;
- *   CAPS p.267).
+ *   "g6-pool-2" (founder decision A, 10 December 2026): percent-story (a discount story, Grade 7)
+ *   and percent-missing-whole (finding the whole, in no Grade 6 document) are left out.
  *
- * Because of this, the two percentage mix-ups have no Grade 6 story question to check with, so
- * the pack BLOCKS them: no teaching journey starts for them until a reviewed Grade 6 percentage
- * story question exists (a draft is in docs/review/integration/g6-percentage-story-draft.md, not
- * in the app). The other mix-ups that used percent-story keep their of-story questions. Nothing
- * claims the corrected pool behaves exactly like version 4: grade6-fractions.test.ts lists every
- * difference.
+ *   "g6-pool-3" (curriculum corrections, founder approval 10 December 2026; CAPS review in
+ *   docs/review/integration/i3-teacher-review.md):
+ *     - Every question kind in src/diagnosis/retired-forms.ts is left out, each with its CAPS or
+ *       ATP reason: the two above, plus simplify, mixed-to-improper, improper-to-mixed and
+ *       of-missing-whole. Simplifying and converting are Grade 7 (CAPS p.227); Grade 6 is taught
+ *       them only as recognising equal forms, not assessed as separate methods.
+ *     - A story question counts as "can do it alone" for a mix-up only if its own wrong answers
+ *       can show that mix-up (review A7). Version 4 sometimes borrowed an unrelated story.
+ *
+ * Because of this, some mix-ups have no Grade 6 check or story question that can show them, so
+ * the pack BLOCKS them: no teaching journey starts for them until reviewed Grade 6 questions
+ * exist. Nothing claims the corrected pool behaves exactly like version 4:
+ * grade6-fractions.test.ts lists every difference.
  */
 import { RETIRED_FORMS } from "@/diagnosis/retired-forms";
 import diagnostics from "../../../data/diagnostics/grade6_fractions.json";
@@ -59,7 +60,7 @@ export function v4MixUpKinds(code: string): CheckKinds {
   return MIX_UPS[code] ?? { kinds: [], weakOnly: true, application: [] };
 }
 
-/** The kinds this pack uses for a mix-up ("g6-pool-2"): version 4's, minus the kinds left out. */
+/** The kinds this pack uses for a mix-up ("g6-pool-3"): version 4's, minus the kinds left out. */
 export function mixUpKinds(code: string): CheckKinds {
   const v4 = v4MixUpKinds(code);
   return {
@@ -90,16 +91,16 @@ export const QUESTIONS_NEEDED = 200;
 export const TOO_FEW_QUESTIONS: Readonly<Record<string, number>> = {
   PART_TO_PART: 21,
   FRACTION_UPSIDE_DOWN: 21,
-  EQUIV_CHANGES_ONE_PART: 81,
-  MIXED_CONVERSION: 144,
+  // g6-pool-3: 36 check questions (equiv-choose only; simplify is Grade 7). It was 81.
+  EQUIV_CHANGES_ONE_PART: 36,
+  // MIXED_CONVERSION (144 in g6-pool-2) has no check question left in g6-pool-3.
 };
 
 export function mixUpBlocked(code: string): string | null {
   if (!(code in MIX_UPS)) return `Unknown mix-up ${code}.`;
   const k = mixUpKinds(code);
   if (!k.kinds.length) return `No Grade 6 check question for ${code} yet.`;
-  if (!k.application.length)
-    return `No Grade 6 story question for ${code} yet (the story kinds were beyond Grade 6).`;
+  if (!k.application.length) return `No Grade 6 story question that can show ${code} yet.`;
   // "Can do it alone" needs answers in at least minForms different forms; with fewer, a child
   // could never show it however well they do.
   const forms = new Set([...k.kinds, ...k.application].map((x) => x.form)).size;

@@ -11,7 +11,7 @@ The content was checked against these documents (in `docs/sources/`). Where they
 | Document                                         | Version | Pages                        | What it says                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Used for                       |
 | ------------------------------------------------ | ------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
 | CAPS Mathematics, Intermediate Phase, Grades 4-6 | 2011    | 226-227                      | Grade 6 common fractions: add and subtract fractions in which one denominator is a multiple of another; add and subtract mixed numbers (example 2 3/5 + 3 4/5 = 5 7/5 = 6 2/5); 'It is not expected that learners know rules for simplifying fractions or for converting between mixed numbers and fraction forms. Learners should know when a fraction is equal to or greater than 1.'; fractions of whole numbers: 'the answer can be a whole number, a fraction or a mixed number e.g. What is 1/4 of 18?' | I1, I3, I4, I5                 |
-| CAPS Mathematics, Intermediate Phase, Grades 4-6 | 2011    | 266                          | Grade 6 percentages: convert tenths and hundredths, and fractions whose denominators are factors of 10 or 100 (2, 4, 5, 20, 25, 50), to hundredths; 'Learners are not expected to be able to convert any common fraction into its percentage form.'                                                                                                                                                                                                                                                           | I6                             |
+| CAPS Mathematics, Intermediate Phase, Grades 4-6 | 2011    | 267                          | Grade 6 percentages: convert tenths and hundredths, and fractions whose denominators are factors of 10 or 100 (2, 4, 5, 20, 25, 50), to hundredths; 'Learners are not expected to be able to convert any common fraction into its percentage form.'                                                                                                                                                                                                                                                           | I6                             |
 | Annual Teaching Plan, Mathematics, Grade 6       | 2023/24 | 2 (Term 2, common fractions) | Compare and order common fractions; addition and subtraction of common fractions in which one denominator is a multiple of another; addition and subtraction of mixed numbers; fractions of whole numbers; solve problems including grouping and sharing; percentages of whole numbers; equivalent forms. The 2026 Grade 6 ATP has NOT been checked: it is not in the project.                                                                                                                                | I1, I2, I3, I4, I5, I6, I7, I8 |
 
 ## 1. The eight ideas in child language
@@ -19,7 +19,7 @@ The content was checked against these documents (in `docs/sources/`). Where they
 | Idea                                                        | English                                                                                                                                                                                                                                                                      | Afrikaans                                                                                                                                                                                                                                                          |
 | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **I1** What the top and bottom numbers mean                 | The bottom number (the denominator) tells how many equal parts the whole is cut into. The top number (the numerator) tells how many of those parts we have. The top number can be bigger than the bottom number: 5/4 is 5 quarters, which is one whole and one quarter more. | Die onderste getal (die noemer) sê in hoeveel gelyke dele die geheel verdeel is. Die boonste getal (die teller) sê hoeveel van daardie dele ons het. Die boonste getal kan groter as die onderste getal wees: 5/4 is 5 kwarte, dit is een geheel en nog een kwart. |
-| **I2** Same amount, different pieces (equivalent fractions) | You can cut the same amount into more, smaller pieces. The amount stays the same, so the fractions are equivalent.                                                                                                                                                           | Jy kan dieselfde hoeveelheid in meer, kleiner stukke sny. Die hoeveelheid bly dieselfde, dus is die breuke gelykwaardig.                                                                                                                                           |
+| **I2** Same amount, different pieces (equivalent fractions) | You can cut the same amount into more, smaller pieces. The amount stays the same, so the fractions are equivalent.                                                                                                                                                           | Jy kan dieselfde hoeveelheid in meer, kleiner stukke sny. Die hoeveelheid bly dieselfde, dus is die breuke ekwivalent.                                                                                                                                             |
 | **I3** Only same-size pieces can be added or taken away     | We can only add or take away pieces of the same size. If the pieces are different sizes, first cut them into pieces of the same size.                                                                                                                                        | Ons kan net stukke van dieselfde grootte bymekaartel of aftrek. As die stukke verskillende groottes het, sny hulle eers in stukke van dieselfde grootte.                                                                                                           |
 | **I4** A mixed number is wholes and parts                   | A mixed number is whole ones and a part: 2 1/4 means 2 wholes and 1 quarter more. To add or take away, work with the wholes and the parts. 4 quarters can be swapped for 1 whole, and 1 whole for 4 quarters.                                                                | 'n Gemengde getal is hele ene en 'n deel: 2 1/4 beteken 2 hele en nog 1 kwart. Om bymekaar te tel of af te trek, werk met die hele en die dele. 4 kwarte kan vir 1 heel geruil word, en 1 heel vir 4 kwarte.                                                       |
 | **I5** A fraction of an amount                              | 3/4 of 12 means: share 12 equally into 4 groups, then take 3 of the groups. The answer can be a whole number (3/4 of 12 = 9), a mixed number (1/4 of 18 = 4 1/2) or a fraction (1/4 of 2 = 2/4).                                                                             | 3/4 van 12 beteken: deel 12 gelyk in 4 groepe, en neem dan 3 van die groepe. Die antwoord kan 'n heelgetal wees (3/4 van 12 = 9), 'n gemengde getal (1/4 van 18 = 4 1/2) of 'n breuk (1/4 van 2 = 2/4).                                                            |
@@ -109,7 +109,7 @@ _Die onderste getal sê hoeveel gelyke dele daar is. Die boonste getal sê hoeve
 
 **Screen 5.** 5 friends each get a quarter of a pizza. 4 quarters use up one whole pizza, so we need 1 more quarter from a second pizza. 5 quarters = 5/4 = 1 1/4 pizzas.
 
-_5 maats kry elkeen 'n kwart van 'n pizza. 4 kwarte gebruik een hele pizza op, dus het ons nog 1 kwart van 'n tweede pizza nodig. 5 kwarte = 5/4 = 1 1/4 pizzas._
+_5 maats kry elkeen 'n kwart van 'n pizza. 4 kwarte gebruik een hele pizza op, dus het ons nog 1 kwart van 'n tweede pizza nodig. 5 kwarte = 5/4 = 1 1/4 pizza._
 
 ![I1 B screen 5](stage-49b-pictures/I1-B5.svg)
 
@@ -117,11 +117,11 @@ Please judge: Is it mathematically correct? Could a Grade 6 learner follow it al
 
 **Teacher's mark:** ☐ Agree ☐ Change ☐ Unsure. Notes: ______________________________
 
-### I2. Same amount, different pieces (equivalent fractions) (Dieselfde hoeveelheid, ander stukke (gelykwaardige breuke))
+### I2. Same amount, different pieces (equivalent fractions) (Dieselfde hoeveelheid, ander stukke (ekwivalente breuke))
 
 The idea, for the child: You can cut the same amount into more, smaller pieces. The amount stays the same, so the fractions are equivalent.
 
-_Jy kan dieselfde hoeveelheid in meer, kleiner stukke sny. Die hoeveelheid bly dieselfde, dus is die breuke gelykwaardig._
+_Jy kan dieselfde hoeveelheid in meer, kleiner stukke sny. Die hoeveelheid bly dieselfde, dus is die breuke ekwivalent._
 
 #### Explanation A: Fraction strips: cutting each piece into smaller equal pieces
 
@@ -163,13 +163,13 @@ Please judge: Is it mathematically correct? Could a Grade 6 learner follow it al
 
 #### Explanation B: A number line: equivalent fractions are the same point
 
-_'n Getallelyn: gelykwaardige breuke is dieselfde punt_
+_'n Getallelyn: ekwivalente breuke is by dieselfde punt_
 
 **How B differs from A:** a different picture and a different way of thinking. Different picture (a number line, not strips) and a different way of thinking: equivalent fractions are the same point, the same distance from 0, rather than pieces cut into smaller pieces.
 
 **Screen 1.** Here is a number line from 0 to 1, cut into halves. 1/2 is exactly in the middle.
 
-_Hier is 'n getallelyn van 0 tot 1, in helftes verdeel. 1/2 is presies in die middel._
+_Hier is 'n getallelyn van 0 tot 1, in halwes verdeel. 1/2 is presies in die middel._
 
 ![I2 B screen 1](stage-49b-pictures/I2-B1.svg)
 
@@ -187,7 +187,7 @@ _2/4 is op dieselfde punt as 1/2. Dieselfde punt beteken dieselfde getal: 1/2 = 
 
 **Screen 4.** Mark eighths too: 4/8 is on the same point. 1/2 = 2/4 = 4/8. Different names, one number.
 
-_Merk ook agstes: 4/8 is op dieselfde punt. 1/2 = 2/4 = 4/8. Verskillende name, een getal._
+_Merk ook agtstes: 4/8 is op dieselfde punt. 1/2 = 2/4 = 4/8. Verskillende name, een getal._
 
 ![I2 B screen 4](stage-49b-pictures/I2-B4.svg)
 
@@ -241,19 +241,19 @@ Please judge: Is it mathematically correct? Could a Grade 6 learner follow it al
 
 #### Explanation B: Unit fractions on a number line: 3/8 counts 3 jumps of one eighth; only jumps of the same size can be counted together
 
-_Eenheidsbreuke op 'n getallelyn: 3/8 tel 3 spronge van een agste; net spronge van dieselfde grootte kan saam getel word_
+_Eenheidsbreuke op 'n getallelyn: 3/8 tel 3 spronge van een agtste; net spronge van dieselfde grootte kan saamgetel word_
 
 **How B differs from A:** a different picture and a different way of thinking. Different picture (jumps on a number line, not strips) and a different way of thinking: a fraction counts units of one size (3/8 is three 1/8 units), and only units of the same size can be counted together. A cuts the half into quarters; B measures the half-jump in quarter-jumps. Replaces the apples analogy (founder review).
 
 **Screen 1.** 1/8 is one jump of an eighth. 3/8 is 3 of those jumps: 1/8 + 1/8 + 1/8.
 
-_1/8 is een sprong van 'n agste. 3/8 is 3 van daardie spronge: 1/8 + 1/8 + 1/8._
+_1/8 is een sprong van 'n agtste. 3/8 is 3 van daardie spronge: 1/8 + 1/8 + 1/8._
 
 ![I3 B screen 1](stage-49b-pictures/I3-B1.svg)
 
 **Screen 2.** 3/8 + 2/8: 3 eighth-jumps and then 2 more eighth-jumps make 5 eighth-jumps. 3/8 + 2/8 = 5/8. The jumps are still eighths, so the bottom number stays 8.
 
-_3/8 + 2/8: 3 agste-spronge en dan nog 2 agste-spronge maak 5 agste-spronge. 3/8 + 2/8 = 5/8. Die spronge is steeds agstes, dus bly die onderste getal 8._
+_3/8 + 2/8: 3 agtste-spronge en dan nog 2 agtste-spronge maak 5 agtste-spronge. 3/8 + 2/8 = 5/8. Die spronge is steeds agtstes, dus bly die onderste getal 8._
 
 ![I3 B screen 2](stage-49b-pictures/I3-B2.svg)
 
@@ -319,7 +319,7 @@ Please judge: Is it mathematically correct? Could a Grade 6 learner follow it al
 
 #### Explanation B: Jumping along a number line: whole jumps and quarter jumps, passing a whole number on the way
 
-_Spring op 'n getallelyn: heel spronge en kwartspronge, verby 'n heelgetal op pad_
+_Spring op 'n getallelyn: hele spronge en kwartspronge, verby 'n heelgetal op pad_
 
 **How B differs from A:** a different picture and a different way of thinking. Different picture (a number line, not bars) and a different action: jumping a whole, then quarter-jumps that pass a whole number, instead of swapping 4 quarters for a whole bar. Neither explanation uses a rule for changing a mixed number into an improper fraction (CAPS Grade 6 p. 227).
 
@@ -387,7 +387,7 @@ _Dus is 3/4 van 12 = 9. Kontroleer: 9 is minder as 12, want 3/4 is minder as een
 
 **Screen 5.** 1/4 of 18: share 18 sweets into 4 equal groups. Each group gets 4, and 2 are left over. Cut the 2 into halves: 4 halves, one more for each group. Each group gets 4 1/2, so 1/4 of 18 = 4 1/2.
 
-_1/4 van 18: deel 18 lekkers in 4 gelyke groepe. Elke groep kry 4, en 2 bly oor. Sny die 2 in helftes: 4 helftes, een ekstra vir elke groep. Elke groep kry 4 1/2, dus 1/4 van 18 = 4 1/2._
+_1/4 van 18: deel 18 lekkers in 4 gelyke groepe. Elke groep kry 4, en 2 bly oor. Sny die 2 in halwes: 4 halwes, een ekstra vir elke groep. Elke groep kry 4 1/2, dus 1/4 van 18 = 4 1/2._
 
 ![I5 A screen 5](stage-49b-pictures/I5-A5.svg)
 
@@ -467,13 +467,13 @@ _25 blokkies is 'n kwart van die rooster: 4 sulke blokke vul dit. Dus 1/4 = 25/1
 
 **Screen 4.** 3/5 as a per cent: 5 × 20 = 100, so 3/5 = 60/100 = 60%. Not 35%!
 
-_3/5 as 'n persent: 5 × 20 = 100, dus 3/5 = 60/100 = 60%. Nie 35% nie!_
+_3/5 as 'n persentasie: 5 × 20 = 100, dus 3/5 = 60/100 = 60%. Nie 35% nie!_
 
 ![I6 A screen 4](stage-49b-pictures/I6-A4.svg)
 
 **Screen 5.** This shortcut only works when the bottom number can be multiplied to make 100, like 2, 4, 5, 10, 20, 25 or 50. It does not work for 1/3, because no whole number times 3 makes 100. 1/3 can still be written as a per cent, just not with this shortcut.
 
-_Hierdie kortpad werk net as die onderste getal vermenigvuldig kan word om 100 te maak, soos 2, 4, 5, 10, 20, 25 of 50. Dit werk nie vir 1/3 nie, want geen heelgetal maal 3 maak 100 nie. 1/3 kan steeds as 'n persent geskryf word, net nie met hierdie kortpad nie._
+_Hierdie kortpad werk net as die onderste getal vermenigvuldig kan word om 100 te maak, soos 2, 4, 5, 10, 20, 25 of 50. Dit werk nie vir 1/3 nie, want geen heelgetal maal 3 maak 100 nie. 1/3 kan steeds as 'n persentasie geskryf word, net nie met hierdie kortpad nie._
 
 ![I6 A screen 5](stage-49b-pictures/I6-A5.svg)
 
@@ -501,9 +501,9 @@ _25c is 25 van die 100 sent: dit is 25% van R1._
 
 ![I6 B screen 2](stage-49b-pictures/I6-B2.svg)
 
-**Screen 3.** Four 25c coins make R1. So 25c is 1/4 of R1, and 1/4 = 25%.
+**Screen 3.** R1 is 100c. Share it into 4 equal parts and each part is 25c. So 25c is 1/4 of R1, and 1/4 = 25%.
 
-_Vier 25c-muntstukke maak R1. Dus is 25c 1/4 van R1, en 1/4 = 25%._
+_R1 is 100c. Deel dit in 4 gelyke dele, dan is elke deel 25c. Dus is 25c 1/4 van R1, en 1/4 = 25%._
 
 ![I6 B screen 3](stage-49b-pictures/I6-B3.svg)
 
@@ -956,7 +956,7 @@ Example 1.
 
 |                                                                    | English                                                                                                                           | Afrikaans                                                                                                                                                      |
 | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                                                           | To work out 2/3 + 5/9, what should you do first?                                                                                  | Om 2/3 + 5/9 uit te werk, wat moet jy eerste doen?                                                                                                             |
+| Question                                                           | To work out 2/3 + 5/9, what should you do first?                                                                                  | Om 2/3 + 5/9 uit te werk, wat moet jy eers doen?                                                                                                               |
 | Choices                                                            | Change 2/3 into 6/9, so both have 9 equal parts · Nothing: just add the top numbers · Add the bottom numbers too, to get 12 parts | Verander 2/3 na 6/9, sodat albei 9 gelyke dele het · Niks nie: tel net die boonste getalle bymekaar · Tel ook die onderste getalle bymekaar, om 12 dele te kry |
 | Right answer                                                       | Change 2/3 into 6/9, so both have 9 equal parts                                                                                   | Verander 2/3 na 6/9, sodat albei 9 gelyke dele het                                                                                                             |
 | Missing I3 (Adds without first making the bottom numbers the same) | Nothing: just add the top numbers                                                                                                 | Niks nie: tel net die boonste getalle bymekaar                                                                                                                 |
@@ -966,7 +966,7 @@ Example 2.
 
 |                                                                    | English                                                                                                                          | Afrikaans                                                                                                                                                     |
 | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                                                           | To work out 1/2 + 4/6, what should you do first?                                                                                 | Om 1/2 + 4/6 uit te werk, wat moet jy eerste doen?                                                                                                            |
+| Question                                                           | To work out 1/2 + 4/6, what should you do first?                                                                                 | Om 1/2 + 4/6 uit te werk, wat moet jy eers doen?                                                                                                              |
 | Choices                                                            | Add the bottom numbers too, to get 8 parts · Nothing: just add the top numbers · Change 1/2 into 3/6, so both have 6 equal parts | Tel ook die onderste getalle bymekaar, om 8 dele te kry · Niks nie: tel net die boonste getalle bymekaar · Verander 1/2 na 3/6, sodat albei 6 gelyke dele het |
 | Right answer                                                       | Change 1/2 into 3/6, so both have 6 equal parts                                                                                  | Verander 1/2 na 3/6, sodat albei 6 gelyke dele het                                                                                                            |
 | Missing I3 (Adds without first making the bottom numbers the same) | Nothing: just add the top numbers                                                                                                | Niks nie: tel net die boonste getalle bymekaar                                                                                                                |
@@ -976,7 +976,7 @@ Example 3.
 
 |                                                                    | English                                                                                                                           | Afrikaans                                                                                                                                                      |
 | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                                                           | To work out 1/3 + 4/9, what should you do first?                                                                                  | Om 1/3 + 4/9 uit te werk, wat moet jy eerste doen?                                                                                                             |
+| Question                                                           | To work out 1/3 + 4/9, what should you do first?                                                                                  | Om 1/3 + 4/9 uit te werk, wat moet jy eers doen?                                                                                                               |
 | Choices                                                            | Change 1/3 into 3/9, so both have 9 equal parts · Add the bottom numbers too, to get 12 parts · Nothing: just add the top numbers | Verander 1/3 na 3/9, sodat albei 9 gelyke dele het · Tel ook die onderste getalle bymekaar, om 12 dele te kry · Niks nie: tel net die boonste getalle bymekaar |
 | Right answer                                                       | Change 1/3 into 3/9, so both have 9 equal parts                                                                                   | Verander 1/3 na 3/9, sodat albei 9 gelyke dele het                                                                                                             |
 | Missing I3 (Adds without first making the bottom numbers the same) | Nothing: just add the top numbers                                                                                                 | Niks nie: tel net die boonste getalle bymekaar                                                                                                                 |
@@ -1240,30 +1240,30 @@ What it tests: Writing a fraction as a per cent (out of 100).
 
 Example 1.
 
-|                                                                 | English                  | Afrikaans                |
-| --------------------------------------------------------------- | ------------------------ | ------------------------ |
-| Question                                                        | Write 1/4 as a per cent. | Skryf 1/4 as 'n persent. |
-| Choices                                                         | 14% · 1% · 4% · 25%      | 14% · 1% · 4% · 25%      |
-| Right answer                                                    | 25%                      | 25%                      |
-| Missing I6 (Makes a percentage from the digits of the fraction) | 14%                      | 14%                      |
+|                                                                 | English                  | Afrikaans                    |
+| --------------------------------------------------------------- | ------------------------ | ---------------------------- |
+| Question                                                        | Write 1/4 as a per cent. | Skryf 1/4 as 'n persentasie. |
+| Choices                                                         | 14% · 1% · 4% · 25%      | 14% · 1% · 4% · 25%          |
+| Right answer                                                    | 25%                      | 25%                          |
+| Missing I6 (Makes a percentage from the digits of the fraction) | 14%                      | 14%                          |
 
 Example 2.
 
-|                                                                 | English                   | Afrikaans                 |
-| --------------------------------------------------------------- | ------------------------- | ------------------------- |
-| Question                                                        | Write 9/20 as a per cent. | Skryf 9/20 as 'n persent. |
-| Choices                                                         | 920% · 20% · 45% · 9%     | 920% · 20% · 45% · 9%     |
-| Right answer                                                    | 45%                       | 45%                       |
-| Missing I6 (Makes a percentage from the digits of the fraction) | 920%                      | 920%                      |
+|                                                                 | English                   | Afrikaans                     |
+| --------------------------------------------------------------- | ------------------------- | ----------------------------- |
+| Question                                                        | Write 9/20 as a per cent. | Skryf 9/20 as 'n persentasie. |
+| Choices                                                         | 920% · 20% · 45% · 9%     | 920% · 20% · 45% · 9%         |
+| Right answer                                                    | 45%                       | 45%                           |
+| Missing I6 (Makes a percentage from the digits of the fraction) | 920%                      | 920%                          |
 
 Example 3.
 
-|                                                                 | English                    | Afrikaans                  |
-| --------------------------------------------------------------- | -------------------------- | -------------------------- |
-| Question                                                        | Write 21/50 as a per cent. | Skryf 21/50 as 'n persent. |
-| Choices                                                         | 42% · 50% · 2150% · 21%    | 42% · 50% · 2150% · 21%    |
-| Right answer                                                    | 42%                        | 42%                        |
-| Missing I6 (Makes a percentage from the digits of the fraction) | 2150%                      | 2150%                      |
+|                                                                 | English                    | Afrikaans                      |
+| --------------------------------------------------------------- | -------------------------- | ------------------------------ |
+| Question                                                        | Write 21/50 as a per cent. | Skryf 21/50 as 'n persentasie. |
+| Choices                                                         | 42% · 50% · 2150% · 21%    | 42% · 50% · 2150% · 21%        |
+| Right answer                                                    | 42%                        | 42%                            |
+| Missing I6 (Makes a percentage from the digits of the fraction) | 2150%                      | 2150%                          |
 
 Please judge: Does it test the idea it claims to? Could a child who understands get it wrong for another reason, or guess it right too easily?
 
@@ -1577,12 +1577,12 @@ The choices shown for each kind of question:
 
 **percent**
 
-| English                                             | Afrikaans                                               |
-| --------------------------------------------------- | ------------------------------------------------------- |
-| I used the numbers in the fraction as the per cent. | Ek het die getalle in die breuk as die persent gebruik. |
-| I counted the pieces I could see.                   | Ek het die stukke getel wat ek kon sien.                |
-| I guessed.                                          | Ek het geraai.                                          |
-| I worked it out another way.                        | Ek het dit op 'n ander manier uitgewerk.                |
+| English                                             | Afrikaans                                                   |
+| --------------------------------------------------- | ----------------------------------------------------------- |
+| I used the numbers in the fraction as the per cent. | Ek het die getalle in die breuk as die persentasie gebruik. |
+| I counted the pieces I could see.                   | Ek het die stukke getel wat ek kon sien.                    |
+| I guessed.                                          | Ek het geraai.                                              |
+| I worked it out another way.                        | Ek het dit op 'n ander manier uitgewerk.                    |
 
 **word problem**
 

@@ -101,6 +101,15 @@ describe("the content file", () => {
     // I8 B works from the whole and its parts, not from words like "away".
     expect(words("I8", "B")).not.toMatch(/taken away|weggeneem/i);
     expect(words("I8", "B")).toMatch(/what is the whole, what are the parts/);
+    // Curriculum corrections (CAPS review A6): no coin is "1/4 of the coins"; 25c is 1/4 of R1
+    // because R1 shared into 4 equal parts is 25c each.
+    expect(words("I6", "B")).toContain("R1 is 100c. Share it into 4 equal parts");
+    expect(words("I6", "B")).toContain("Deel dit in 4 gelyke dele");
+    // Afrikaans uses the KABV terms: ekwivalent (not gelykwaardig), agtstes (not agstes).
+    const allAf = content.ideas
+      .flatMap((i) => [...i.A.screens, ...i.B.screens].map((s) => s.text.af))
+      .join(" ");
+    expect(allAf).not.toMatch(/gelykwaardig|\bagste/i);
     // Every idea is covered by a curriculum source with pages.
     for (const i of content.ideas)
       expect(
