@@ -30,11 +30,12 @@
  * claims the corrected pool behaves exactly like version 4: grade6-fractions.test.ts lists every
  * difference.
  */
+import { RETIRED_FORMS } from "@/diagnosis/retired-forms";
 import diagnostics from "../../../data/diagnostics/grade6_fractions.json";
 import checkKindsFile from "../../../data/engine/grade6-fractions-check-kinds.json";
 import type { CheckKinds, PackQuestionKind, SubjectPack } from "@/learning/engine/pack";
 import { ENGINE_RULES } from "@/learning/engine/rules";
-import { isGeneratorKey } from "@/diagnosis/generators";
+import { GENERATORS, isGeneratorKey } from "@/diagnosis/generators";
 import { messagesFor } from "@/i18n";
 import {
   chooseQuestion,
@@ -47,14 +48,10 @@ const isG6 = (skill: string) => skill.startsWith("FR6");
 const MIX_UPS = checkKindsFile.mixUps as Record<string, CheckKinds>;
 
 /** The question pool this pack uses (stored with every journey; see the header). */
-export const POOL_VERSION = "g6-pool-2";
+export const POOL_VERSION = "g6-pool-3";
 
 /** Question kinds left out of the pool, with the reason (see the header). */
-export const LEFT_OUT: Readonly<Record<string, string>> = {
-  "percent-story":
-    "Discount story: Grade 7 (2023-24 ATP Grade 7, Term 1, p.1: profit, loss and discount).",
-  "percent-missing-whole": "Finding the whole from a part: not in any Grade 6 document.",
-};
+export const LEFT_OUT: Readonly<Record<string, string>> = RETIRED_FORMS;
 const keep = (k: PackQuestionKind) => !(k.form in LEFT_OUT);
 
 /** Version 4's own kinds for a mix-up, unchanged ("v4-pool"). Unknown codes have none. */
@@ -65,7 +62,17 @@ export function v4MixUpKinds(code: string): CheckKinds {
 /** The kinds this pack uses for a mix-up ("g6-pool-2"): version 4's, minus the kinds left out. */
 export function mixUpKinds(code: string): CheckKinds {
   const v4 = v4MixUpKinds(code);
-  return { ...v4, kinds: v4.kinds.filter(keep), application: v4.application.filter(keep) };
+  return {
+    ...v4,
+    kinds: v4.kinds.filter(keep),
+    // g6-pool-3: a story question confirms "can do it alone" only if its own wrong answers can
+    // show this mix-up (CAPS review A7). Version 4 sometimes borrowed a story from the skill.
+    application: v4.application.filter((k) => keep(k) && storyCanShow(k.form, code)),
+  };
+}
+
+function storyCanShow(form: string, code: string): boolean {
+  return isGeneratorKey(form) && (GENERATORS[form].reveals as readonly string[]).includes(code);
 }
 
 /**

@@ -93,8 +93,8 @@ export const dxAf: DxMessages = {
       `Maal die boonste EN die onderste getal met dieselfde getal: ${a} = ${b} (albei × ${k}).`,
     timesBothHint: "Met watter getal is die onderste getal gemaal? Doen dieselfde met die boonste.",
     sameAmount: (a: S, b: S) => `${a} en ${b} is ewe veel: ${b} is ${a} in kleiner stukke gesny.`,
-    addSameBottom: (a: S, op: S, b: S, a2: S, ans: S) =>
-      `Maak eers die onderste getalle dieselfde: ${a} = ${a2}. Dan is ${a2} ${op} ${b} = ${ans}. Die onderste getal bly dieselfde.`,
+    addSameBottom: (a: S, a2: S, left: S, op: S, right: S, ans: S) =>
+      `Maak eers die onderste getalle dieselfde: ${a} = ${a2}. Dan is ${left} ${op} ${right} = ${ans}. Die onderste getal bly dieselfde.`,
     addSameBottomHint:
       "Tel net die boonste getalle bymekaar (of trek hulle af) wanneer die onderste getalle dieselfde is.",
     sameBottomAlready: (a: S, op: S, b: S, ans: S) =>
@@ -105,17 +105,20 @@ export const dxAf: DxMessages = {
       `Die breukdeel is te klein om van af te trek, so ruil een heel vir dele: ${a} = ${a2}. Die antwoord is ${ans}.`,
     mixedTakeHint: "Kan jy die breuk aftrek? Indien nie, breek een heel in dele.",
     countParts: (w: S, d: S, wd: S, n: S, total: S) =>
-      `Elke heel het ${d} dele: ${w} × ${d} = ${wd}. Tel die ${n} ekstra dele by: ${total}.`,
+      `Elke heel het ${d} dele: ${w} × ${d} = ${wd}. Tel die ${n} ekstra ${n === "1" ? "deel" : "dele"} by: ${total}.`,
     countPartsHint: "Hoeveel dele is in EEN heel? Tel dan al die hele.",
     ofWhole: (n: S, d: S, each: S, k: S, ans: S) =>
-      `${n} ÷ ${d} = ${each} in elke deel. ${k} dele: ${k} × ${each} = ${ans}.`,
+      k === "1"
+        ? `${n} ÷ ${d} = ${each} in elke deel. Een deel is ${ans}.`
+        : `${n} ÷ ${d} = ${each} in elke deel. ${k} dele: ${k} × ${each} = ${ans}.`,
     ofWholeHint:
       "Deel in gelyke dele met die onderste getal, en neem dan soveel dele as die boonste getal.",
     percent: (a: S, b: S, p: S) => `Persent beteken "uit 100": ${a} = ${b}, dit is ${p}%.`,
     percentHint: "Maak die onderste getal 100.",
     percentOf: (p: S, n: S, ans: S) => `${p}% van ${n} = ${p}/100 van ${n} = ${ans}.`,
-    percentOfHint: "Kry eers 1% of 10%, en bou dan op.",
-    secondStep: (first: S, ans: S) => `Eers ${first}, dan die antwoord: ${ans}.`,
+    percentOfHint:
+      "Skryf die persentasie eers as 'n breuk (25% = 1/4), en kry dan daardie breuk van die getal.",
+    secondStep: (first: S, ans: S) => `Eers ${first.replace(/\.$/, "")}, dan die antwoord: ${ans}.`,
     shaded: (n: S, d: S) => `${n} van die ${d} gelyke dele is ingekleur: ${n}/${d}.`,
     shadedHint: "Die onderste getal is AL die dele. Die boonste getal is die ingekleurde dele.",
     claimHint: "Dink aan 'n prentjie, of probeer dit met regte goed, voor jy besluit.",
@@ -126,7 +129,7 @@ export const dxAf: DxMessages = {
     biggestCommon: (list: S, big: S) =>
       `Maak al die onderste getalle dieselfde: ${list}. Vergelyk nou die boonste getalle: ${big} is die grootste.`,
     simplest: (a: S, k: S, b: S) =>
-      `Deel die boonste EN die onderste getal deur ${k}: ${a} = ${b}. Geen ander getal deel albei nie, so ${b} is die eenvoudigste vorm.`,
+      `Deel die boonste EN die onderste getal deur ${k}: ${a} = ${b}. Nou deel net 1 die boonste en die onderste getal van ${b}, so ${b} is die eenvoudigste vorm.`,
     simplestHint: "Soek 'n getal wat die boonste en die onderste getal presies deel.",
     cakePieces: (a: S, k: S, b: S) =>
       `Die stukke is ${k} keer kleiner, so eet ${k} keer soveel: ${a} = ${b}.`,
@@ -138,7 +141,7 @@ export const dxAf: DxMessages = {
     toImproper: (a: S, d: S, wd: S, total: S, ans: S) =>
       `Elke heel het ${d} dele, so die hele gee ${wd} dele. Met die ekstra dele is dit ${total}: ${a} = ${ans}.`,
     toMixed: (a: S, q: S, r: S, ans: S) =>
-      `Hoeveel hele pas in? ${q}, met ${r} dele oor. So ${a} = ${ans}.`,
+      `Hoeveel hele pas in? ${q}, met ${r} ${r === "1" ? "deel" : "dele"} oor. So ${a} = ${ans}.`,
     toMixedHint: "Hoeveel keer pas die onderste getal in die boonste getal?",
     compareMixed: (a: S, a2: S, verdict: S) => `${a} = ${a2}. ${verdict}`,
     ofWhatNumber: (a: S, x: S, d: S, one: S, n: S) =>
@@ -161,7 +164,7 @@ export const dxAf: DxMessages = {
     ADDS_TOPS_AND_BOTTOMS:
       "Moenie die onderste getalle bymekaartel nie: hulle sê hoe groot die stukke is. Maak die stukke ewe groot, en tel dan net die boonste getalle bymekaar.",
     NO_COMMON_DENOMINATOR:
-      "Die stukke is nie ewe groot nie, so hulle kan nog nie saam getel word nie. Maak eers die onderste getalle dieselfde.",
+      "Die stukke is nie ewe groot nie, so hulle kan nog nie bymekaargetel word nie. Maak eers die onderste getalle dieselfde.",
     MIXED_DROPS_WHOLE:
       "Moenie die heelgetalle vergeet nie! Werk die heles en die breuke uit, en sit hulle dan saam.",
     MIXED_SUBTRACTS_BACKWARDS:

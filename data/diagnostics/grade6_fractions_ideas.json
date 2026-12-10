@@ -190,7 +190,7 @@
           {
             "text": {
               "en": "5 friends each get a quarter of a pizza. 4 quarters use up one whole pizza, so we need 1 more quarter from a second pizza. 5 quarters = 5/4 = 1 1/4 pizzas.",
-              "af": "5 maats kry elkeen 'n kwart van 'n pizza. 4 kwarte gebruik een hele pizza op, dus het ons nog 1 kwart van 'n tweede pizza nodig. 5 kwarte = 5/4 = 1 1/4 pizzas."
+              "af": "5 maats kry elkeen 'n kwart van 'n pizza. 4 kwarte gebruik een hele pizza op, dus het ons nog 1 kwart van 'n tweede pizza nodig. 5 kwarte = 5/4 = 1 1/4 pizza."
             },
             "picture": {
               "kind": "pizzas",
@@ -219,11 +219,11 @@
       "code": "I2",
       "name": {
         "en": "Same amount, different pieces (equivalent fractions)",
-        "af": "Dieselfde hoeveelheid, ander stukke (gelykwaardige breuke)"
+        "af": "Dieselfde hoeveelheid, ander stukke (ekwivalente breuke)"
       },
       "child": {
         "en": "You can cut the same amount into more, smaller pieces. The amount stays the same, so the fractions are equivalent.",
-        "af": "Jy kan dieselfde hoeveelheid in meer, kleiner stukke sny. Die hoeveelheid bly dieselfde, dus is die breuke gelykwaardig."
+        "af": "Jy kan dieselfde hoeveelheid in meer, kleiner stukke sny. Die hoeveelheid bly dieselfde, dus is die breuke ekwivalent."
       },
       "A": {
         "approach": {
@@ -341,13 +341,13 @@
       "B": {
         "approach": {
           "en": "A number line: equivalent fractions are the same point",
-          "af": "'n Getallelyn: gelykwaardige breuke is dieselfde punt"
+          "af": "'n Getallelyn: ekwivalente breuke is by dieselfde punt"
         },
         "screens": [
           {
             "text": {
               "en": "Here is a number line from 0 to 1, cut into halves. 1/2 is exactly in the middle.",
-              "af": "Hier is 'n getallelyn van 0 tot 1, in helftes verdeel. 1/2 is presies in die middel."
+              "af": "Hier is 'n getallelyn van 0 tot 1, in halwes verdeel. 1/2 is presies in die middel."
             },
             "picture": {
               "kind": "numberLine",
@@ -398,7 +398,7 @@
           {
             "text": {
               "en": "Mark eighths too: 4/8 is on the same point. 1/2 = 2/4 = 4/8. Different names, one number.",
-              "af": "Merk ook agstes: 4/8 is op dieselfde punt. 1/2 = 2/4 = 4/8. Verskillende name, een getal."
+              "af": "Merk ook agtstes: 4/8 is op dieselfde punt. 1/2 = 2/4 = 4/8. Verskillende name, een getal."
             },
             "picture": {
               "kind": "numberLine",
@@ -540,13 +540,13 @@
       "B": {
         "approach": {
           "en": "Unit fractions on a number line: 3/8 counts 3 jumps of one eighth; only jumps of the same size can be counted together",
-          "af": "Eenheidsbreuke op 'n getallelyn: 3/8 tel 3 spronge van een agste; net spronge van dieselfde grootte kan saam getel word"
+          "af": "Eenheidsbreuke op 'n getallelyn: 3/8 tel 3 spronge van een agtste; net spronge van dieselfde grootte kan saamgetel word"
         },
         "screens": [
           {
             "text": {
               "en": "1/8 is one jump of an eighth. 3/8 is 3 of those jumps: 1/8 + 1/8 + 1/8.",
-              "af": "1/8 is een sprong van 'n agste. 3/8 is 3 van daardie spronge: 1/8 + 1/8 + 1/8."
+              "af": "1/8 is een sprong van 'n agtste. 3/8 is 3 van daardie spronge: 1/8 + 1/8 + 1/8."
             },
             "picture": {
               "kind": "numberLine",
@@ -577,7 +577,7 @@
           {
             "text": {
               "en": "3/8 + 2/8: 3 eighth-jumps and then 2 more eighth-jumps make 5 eighth-jumps. 3/8 + 2/8 = 5/8. The jumps are still eighths, so the bottom number stays 8.",
-              "af": "3/8 + 2/8: 3 agste-spronge en dan nog 2 agste-spronge maak 5 agste-spronge. 3/8 + 2/8 = 5/8. Die spronge is steeds agstes, dus bly die onderste getal 8."
+              "af": "3/8 + 2/8: 3 agtste-spronge en dan nog 2 agtste-spronge maak 5 agtste-spronge. 3/8 + 2/8 = 5/8. Die spronge is steeds agtstes, dus bly die onderste getal 8."
             },
             "picture": {
               "kind": "numberLine",
@@ -827,7 +827,7 @@
       "B": {
         "approach": {
           "en": "Jumping along a number line: whole jumps and quarter jumps, passing a whole number on the way",
-          "af": "Spring op 'n getallelyn: heel spronge en kwartspronge, verby 'n heelgetal op pad"
+          "af": "Spring op 'n getallelyn: hele spronge en kwartspronge, verby 'n heelgetal op pad"
         },
         "screens": [
           {
@@ -1019,7 +1019,7 @@
           {
             "text": {
               "en": "1/4 of 18: share 18 sweets into 4 equal groups. Each group gets 4, and 2 are left over. Cut the 2 into halves: 4 halves, one more for each group. Each group gets 4 1/2, so 1/4 of 18 = 4 1/2.",
-              "af": "1/4 van 18: deel 18 lekkers in 4 gelyke groepe. Elke groep kry 4, en 2 bly oor. Sny die 2 in helftes: 4 helftes, een ekstra vir elke groep. Elke groep kry 4 1/2, dus 1/4 van 18 = 4 1/2."
+              "af": "1/4 van 18: deel 18 lekkers in 4 gelyke groepe. Elke groep kry 4, en 2 bly oor. Sny die 2 in halwes: 4 halwes, een ekstra vir elke groep. Elke groep kry 4 1/2, dus 1/4 van 18 = 4 1/2."
             },
             "picture": {
               "kind": "groups",
@@ -1210,7 +1210,7 @@
           {
             "text": {
               "en": "3/5 as a per cent: 5 × 20 = 100, so 3/5 = 60/100 = 60%. Not 35%!",
-              "af": "3/5 as 'n persent: 5 × 20 = 100, dus 3/5 = 60/100 = 60%. Nie 35% nie!"
+              "af": "3/5 as 'n persentasie: 5 × 20 = 100, dus 3/5 = 60/100 = 60%. Nie 35% nie!"
             },
             "picture": {
               "kind": "hundredGrid",
@@ -1220,7 +1220,7 @@
           {
             "text": {
               "en": "This shortcut only works when the bottom number can be multiplied to make 100, like 2, 4, 5, 10, 20, 25 or 50. It does not work for 1/3, because no whole number times 3 makes 100. 1/3 can still be written as a per cent, just not with this shortcut.",
-              "af": "Hierdie kortpad werk net as die onderste getal vermenigvuldig kan word om 100 te maak, soos 2, 4, 5, 10, 20, 25 of 50. Dit werk nie vir 1/3 nie, want geen heelgetal maal 3 maak 100 nie. 1/3 kan steeds as 'n persent geskryf word, net nie met hierdie kortpad nie."
+              "af": "Hierdie kortpad werk net as die onderste getal vermenigvuldig kan word om 100 te maak, soos 2, 4, 5, 10, 20, 25 of 50. Dit werk nie vir 1/3 nie, want geen heelgetal maal 3 maak 100 nie. 1/3 kan steeds as 'n persentasie geskryf word, net nie met hierdie kortpad nie."
             },
             "picture": {
               "kind": "frame",
@@ -1292,8 +1292,8 @@
           },
           {
             "text": {
-              "en": "Four 25c coins make R1. So 25c is 1/4 of R1, and 1/4 = 25%.",
-              "af": "Vier 25c-muntstukke maak R1. Dus is 25c 1/4 van R1, en 1/4 = 25%."
+              "en": "R1 is 100c. Share it into 4 equal parts and each part is 25c. So 25c is 1/4 of R1, and 1/4 = 25%.",
+              "af": "R1 is 100c. Deel dit in 4 gelyke dele, dan is elke deel 25c. Dus is 25c 1/4 van R1, en 1/4 = 25%."
             },
             "picture": {
               "kind": "bar",
@@ -1921,7 +1921,7 @@
       "tests": "Knowing that pieces must be the same size before adding, without doing the sum.",
       "prompt": {
         "en": "To work out {a}/{b} + {c}/{kb}, what should you do first?",
-        "af": "Om {a}/{b} + {c}/{kb} uit te werk, wat moet jy eerste doen?"
+        "af": "Om {a}/{b} + {c}/{kb} uit te werk, wat moet jy eers doen?"
       },
       "words": {
         "change": {
@@ -1998,7 +1998,7 @@
       "tests": "Writing a fraction as a per cent (out of 100).",
       "prompt": {
         "en": "Write {n}/{d} as a per cent.",
-        "af": "Skryf {n}/{d} as 'n persent."
+        "af": "Skryf {n}/{d} as 'n persentasie."
       }
     },
     {
@@ -2095,7 +2095,7 @@
       },
       "wrote_the_digits_as_percent": {
         "en": "I used the numbers in the fraction as the per cent.",
-        "af": "Ek het die getalle in die breuk as die persent gebruik."
+        "af": "Ek het die getalle in die breuk as die persentasie gebruik."
       },
       "worked_with_fraction_part": {
         "en": "I worked with the fraction part only.",
@@ -2164,7 +2164,7 @@
     {
       "document": "CAPS Mathematics, Intermediate Phase, Grades 4-6",
       "version": "2011",
-      "pages": "266",
+      "pages": "267",
       "says": "Grade 6 percentages: convert tenths and hundredths, and fractions whose denominators are factors of 10 or 100 (2, 4, 5, 20, 25, 50), to hundredths; 'Learners are not expected to be able to convert any common fraction into its percentage form.'",
       "usedFor": ["I6"]
     },

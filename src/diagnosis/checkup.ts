@@ -17,6 +17,7 @@
  * the child's screen never receives an answer before the child has answered. Every function
  * checks that the session belongs to the signed-in child.
  */
+import { isRetiredForm } from "./retired-forms";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { topicFilter } from "@/curriculum/browse";
@@ -162,7 +163,13 @@ export async function topicContent(db: Db, learner: Learner, topicId: string, al
     },
   });
   const usable = skills
-    .map((s) => ({ ...s, items: s.items.filter((i) => isGeneratorKey(i.generatorKey)) }))
+    // Retired forms (Grade 7 work, see retired-forms.ts) are never served.
+    .map((s) => ({
+      ...s,
+      items: s.items.filter(
+        (i) => isGeneratorKey(i.generatorKey) && !isRetiredForm(i.generatorKey),
+      ),
+    }))
     .filter((s) => s.items.length > 0);
   if (!usable.some((s) => s.kind === "target")) return null;
   const showsDraft =

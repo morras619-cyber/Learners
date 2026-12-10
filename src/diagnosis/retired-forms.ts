@@ -1,0 +1,27 @@
+/**
+ * Question forms that are no longer asked in the Grade 6 fractions check-up, practice or
+ * teaching journeys, with the curriculum reason (founder decision, 10 December 2026, after the
+ * CAPS review in docs/review/integration/i3-teacher-review.md, findings A2 and A3).
+ *
+ * The items stay in data/diagnostics/grade6_fractions.json because the frozen simulations and
+ * their recorded results are built from that file; they are simply never served. The admin
+ * status screen has no control for diagnostic items, so the retirement lives here.
+ */
+const CAPS_P227 =
+  'CAPS Intermediate Phase Mathematics (2011), Grade 6, p.227: "It is not expected that learners know rules for simplifying fractions or for converting between mixed numbers and fraction forms."';
+
+export const RETIRED_FORMS: Readonly<Record<string, string>> = {
+  simplify: `Simplest form is Grade 7 work. ${CAPS_P227} 2023-24 ATP Grade 7, Term 1, p.1: "Use knowledge of multiples and factors to write fractions in the simplest form".`,
+  "mixed-to-improper": `Converting mixed numbers to fractions is Grade 7 work. ${CAPS_P227} 2023-24 ATP Grade 7, Term 1, p.1: "Convert mixed numbers to common fractions in order to perform calculations with them".`,
+  "improper-to-mixed": `Converting fractions to mixed numbers is Grade 7 work. ${CAPS_P227}`,
+  "percent-story":
+    'Discount story: Grade 7 work (2023-24 ATP Grade 7, Term 1, p.1: "Profit, loss and discount"; "discount" appears nowhere in CAPS Grades 4-6).',
+  "percent-missing-whole":
+    "Finding the whole from a percentage: not in any Grade 4-6 document (CAPS pp.226-227, 267; 2023-24 ATP Grade 6, p.2).",
+  "of-missing-whole":
+    'Finding the whole from a fraction of it ("3/4 of a number is 15"): not in any Grade 4-6 document (CAPS pp.226-227, 292; 2023-24 ATP Grade 6, p.2; 2026 ATP Grade 5, p.3).',
+};
+
+export function isRetiredForm(form: string): boolean {
+  return form in RETIRED_FORMS;
+}

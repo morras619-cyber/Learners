@@ -912,7 +912,7 @@
       "explanation": 1,
       "steps": [
         {
-          "text": "Om 3/4 en 5/8 te vergelyk, moet die stukke eers ewe groot wees. Kwarte is groter as agstes.",
+          "text": "Om 3/4 en 5/8 te vergelyk, moet die stukke eers ewe groot wees. Kwarte is groter as agtstes.",
           "visual": {
             "kind": "fractionStrips",
             "strips": [
@@ -922,7 +922,7 @@
           }
         },
         {
-          "text": "Sny elke kwart in 2: 3/4 = 6/8. Nou is albei breuke in agstes.",
+          "text": "Sny elke kwart in 2: 3/4 = 6/8. Nou is albei breuke in agtstes.",
           "visual": {
             "kind": "fractionStrips",
             "strips": [
@@ -1234,7 +1234,7 @@
       "explanation": 2,
       "steps": [
         {
-          "text": "Gelykwaardige breuke volg 'n patroon. Maal die boonste en die onderste getal met dieselfde getal: 3/4 = 6/8 = 9/12.",
+          "text": "Ekwivalente breuke volg 'n patroon. Maal die boonste en die onderste getal met dieselfde getal: 3/4 = 6/8 = 9/12.",
           "visual": {
             "kind": "fractionStrips",
             "strips": [
@@ -1328,7 +1328,7 @@
       "explanation": 1,
       "steps": [
         {
-          "text": "1/2 + 1/4: die stukke is nie ewe groot nie, so ons kan hulle nog nie saam tel nie.",
+          "text": "1/2 + 1/4: die stukke is nie ewe groot nie, so ons kan hulle nog nie bymekaartel nie.",
           "visual": {
             "kind": "fractionStrips",
             "strips": [
@@ -1575,7 +1575,7 @@
           }
         },
         {
-          "text": "Nou 2 5/4 − 1 3/4: heles 2 − 1 = 1, kwarte 5/4 − 3/4 = 2/4. Antwoord: 1 2/4. Moenie omruil na 3/4 − 1/4 omdat dit makliker is nie."
+          "text": "Nou 2 5/4 − 1 3/4: heles 2 − 1 = 1, kwarte 5/4 − 3/4 = 2/4. Antwoord: 1 2/4. Moenie die breuke omruil na 3/4 − 1/4 net omdat dit makliker is nie."
         },
         {
           "text": "Probeer dit: 4 1/5 + 2 3/5. Dink daaroor en tik dan Volgende."
@@ -1620,7 +1620,7 @@
           }
         },
         {
-          "text": "Now 2 5/4 − 1 3/4: wholes 2 − 1 = 1, quarters 5/4 − 3/4 = 2/4. Answer: 1 2/4. Do not swap to 3/4 − 1/4 because it is easier."
+          "text": "Now 2 5/4 − 1 3/4: wholes 2 − 1 = 1, quarters 5/4 − 3/4 = 2/4. Answer: 1 2/4. Do not swap them round to 3/4 − 1/4 just because that is easier."
         },
         {
           "text": "Try it: 4 1/5 + 2 3/5. Think about it, then tap Next."
@@ -1729,7 +1729,7 @@
           "text": "En moenie die getalle omruil nie: deel deur die onderste getal (hoeveel dele), maal met die boonste getal (hoeveel ons neem)."
         },
         {
-          "text": "Kontroleer: 3/4 is minder as een heel, dus moet die antwoord minder as 20 wees. 15 is."
+          "text": "Kontroleer: 3/4 is minder as een heel, dus moet die antwoord minder as 20 wees. 15 is minder as 20."
         },
         {
           "text": "Probeer dit: 2/3 van 18. Dink daaroor en tik dan Volgende."
@@ -1759,7 +1759,7 @@
           "text": "And do not swap the numbers: divide by the bottom (how many parts), multiply by the top (how many we take)."
         },
         {
-          "text": "Check: 3/4 is less than one whole, so the answer must be less than 20. 15 is."
+          "text": "Check: 3/4 is less than one whole, so the answer must be less than 20. 15 is less than 20."
         },
         {
           "text": "Try it: 2/3 of 18. Think about it, then tap Next."
@@ -2160,7 +2160,7 @@
           }
         },
         {
-          "text": "1 helfte bedek ewe veel as 2 kwarte. Dus 1/2 = 2/4. Hulle is gelykwaardig: dieselfde hoeveelheid met 'n ander naam."
+          "text": "1 helfte bedek net soveel as 2 kwarte. Dus 1/2 = 2/4. Hulle is ekwivalent: dieselfde hoeveelheid met 'n ander naam."
         },
         {
           "text": "Derdes en sesdes ook: 1/3 = 2/6, en 2/3 = 4/6.",
@@ -2386,7 +2386,7 @@
           }
         },
         {
-          "text": "Aftrek werk net so: 7/8 − 3/8 = 4/8. Neem 3 agstes weg van 7 agstes.",
+          "text": "Aftrek werk net so: 7/8 − 3/8 = 4/8. Neem 3 agtstes weg van 7 agtstes.",
           "visual": {
             "kind": "fractionStrips",
             "strips": [
@@ -2497,10 +2497,10 @@
           }
         },
         {
-          "text": "Probeer dit: 3 agstes + 4 agstes. Dink daaroor en tik dan Volgende."
+          "text": "Probeer dit: 3 agtstes + 4 agtstes. Dink daaroor en tik dan Volgende."
         },
         {
-          "text": "7 agstes, geskryf 7/8.",
+          "text": "7 agtstes, geskryf 7/8.",
           "visual": { "kind": "fractionStrips", "strips": [{ "n": 7, "d": 8, "label": "7/8" }] }
         }
       ]
@@ -2606,11 +2606,11 @@
       "explanation": 2,
       "steps": [
         {
-          "text": "Dink aan geld deel. R15 gelykop gedeel deur 3 vriende: elkeen kry R5. Dit is 1/3 van R15.",
+          "text": "Dink daaraan om geld te deel. R15 gelykop gedeel deur 3 vriende: elkeen kry R5. Dit is 1/3 van R15.",
           "visual": { "kind": "dots", "rows": 3, "cols": 5 }
         },
         {
-          "text": "'Van' beteken: vind eers hoe groot een deel is. Die onderste getal sê hoeveel dele daar is."
+          "text": "'Van' beteken: vind eers uit hoe groot een deel is. Die onderste getal sê hoeveel dele daar is."
         },
         {
           "text": "1/4 van 16: 4 dele. 16 ÷ 4 = 4.",

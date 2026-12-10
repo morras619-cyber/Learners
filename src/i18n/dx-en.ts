@@ -93,8 +93,8 @@ export const dxEn = {
     timesBothHint: "What did the bottom number get multiplied by? Do the same to the top.",
     sameAmount: (a: S, b: S) =>
       `${a} and ${b} are the same amount: ${b} is ${a} cut into smaller pieces.`,
-    addSameBottom: (a: S, op: S, b: S, a2: S, ans: S) =>
-      `First make the bottom numbers the same: ${a} = ${a2}. Then ${a2} ${op} ${b} = ${ans}. The bottom number stays the same.`,
+    addSameBottom: (a: S, a2: S, left: S, op: S, right: S, ans: S) =>
+      `First make the bottom numbers the same: ${a} = ${a2}. Then ${left} ${op} ${right} = ${ans}. The bottom number stays the same.`,
     addSameBottomHint:
       "Only add or take away the top numbers, once the bottom numbers are the same.",
     sameBottomAlready: (a: S, op: S, b: S, ans: S) =>
@@ -105,17 +105,20 @@ export const dxEn = {
       `The fraction part is too small to take away from, so swap one whole for parts: ${a} = ${a2}. The answer is ${ans}.`,
     mixedTakeHint: "Can you take the fraction away? If not, break one whole into parts.",
     countParts: (w: S, d: S, wd: S, n: S, total: S) =>
-      `Each whole has ${d} parts: ${w} × ${d} = ${wd}. Add the ${n} extra parts: ${total}.`,
+      `Each whole has ${d} parts: ${w} × ${d} = ${wd}. Add the ${n} extra ${n === "1" ? "part" : "parts"}: ${total}.`,
     countPartsHint: "How many parts are in ONE whole? Then count all the wholes.",
     ofWhole: (n: S, d: S, each: S, k: S, ans: S) =>
-      `${n} ÷ ${d} = ${each} in each part. ${k} parts: ${k} × ${each} = ${ans}.`,
+      k === "1"
+        ? `${n} ÷ ${d} = ${each} in each part. One part is ${ans}.`
+        : `${n} ÷ ${d} = ${each} in each part. ${k} parts: ${k} × ${each} = ${ans}.`,
     ofWholeHint:
       "Share into equal parts using the bottom number, then take as many parts as the top number.",
     percent: (a: S, b: S, p: S) => `Percent means "out of 100": ${a} = ${b}, which is ${p}%.`,
     percentHint: "Make the bottom number 100.",
     percentOf: (p: S, n: S, ans: S) => `${p}% of ${n} = ${p}/100 of ${n} = ${ans}.`,
-    percentOfHint: "Find 1% or 10% first, then build up.",
-    secondStep: (first: S, ans: S) => `First ${first}, then the answer: ${ans}.`,
+    percentOfHint:
+      "Write the per cent as a fraction first (25% = 1/4), then find that fraction of the number.",
+    secondStep: (first: S, ans: S) => `First ${first.replace(/\.$/, "")}, then the answer: ${ans}.`,
     shaded: (n: S, d: S) => `${n} of the ${d} equal parts are coloured: ${n}/${d}.`,
     shadedHint: "The bottom number is ALL the parts. The top number is the coloured parts.",
     claimHint: "Picture it, or try it with real things, before you decide.",
@@ -126,7 +129,7 @@ export const dxEn = {
     biggestCommon: (list: S, big: S) =>
       `Make all the bottom numbers the same: ${list}. Now compare the top numbers: ${big} is the biggest.`,
     simplest: (a: S, k: S, b: S) =>
-      `Divide the top AND the bottom by ${k}: ${a} = ${b}. No other number divides both, so ${b} is the simplest form.`,
+      `Divide the top AND the bottom by ${k}: ${a} = ${b}. Now only 1 divides both the top and the bottom of ${b}, so ${b} is the simplest form.`,
     simplestHint: "Find a number that divides the top and the bottom exactly.",
     cakePieces: (a: S, k: S, b: S) =>
       `The pieces are ${k} times smaller, so eat ${k} times as many: ${a} = ${b}.`,
@@ -138,7 +141,7 @@ export const dxEn = {
     toImproper: (a: S, d: S, wd: S, total: S, ans: S) =>
       `Each whole has ${d} parts, so the wholes give ${wd} parts. With the extra parts that is ${total}: ${a} = ${ans}.`,
     toMixed: (a: S, q: S, r: S, ans: S) =>
-      `How many wholes fit? ${q}, with ${r} parts left over. So ${a} = ${ans}.`,
+      `How many wholes fit? ${q}, with ${r} ${r === "1" ? "part" : "parts"} left over. So ${a} = ${ans}.`,
     toMixedHint: "How many times does the bottom number fit into the top number?",
     compareMixed: (a: S, a2: S, verdict: S) => `${a} = ${a2}. ${verdict}`,
     ofWhatNumber: (a: S, x: S, d: S, one: S, n: S) =>

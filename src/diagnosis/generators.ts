@@ -612,13 +612,7 @@ export const GENERATORS = {
         prompt: m.dx.q.sameSum(F(X), sym(op), F(Y)),
         ...r,
         hint: m.dx.step.addSameBottomHint,
-        workedStep: m.dx.step.addSameBottom(
-          F(X.d === d2 ? Y : X),
-          sym(op),
-          F(X.d === d2 ? X : Y),
-          F(up(X.d === d2 ? Y : X)),
-          F(right),
-        ),
+        workedStep: sumStep(m, X, Y, op, d1, d2, right),
       };
     },
   }),
@@ -1691,10 +1685,19 @@ function sumStep(
   answer: Fraction,
 ) {
   if (d1 === d2) return m.dx.step.sameBottomAlready(F(X), sym(op), F(Y), F(answer));
+  // Change the fraction with the smaller bottom number, and keep the question's order:
+  // 5/6 − 1/3 becomes 5/6 − 2/6, never 2/6 − 5/6.
   const k = d2 / d1;
-  const small = X.d === d1 ? X : Y;
-  const other = small === X ? Y : X;
-  return m.dx.step.addSameBottom(F(small), sym(op), F(other), F(frac(small.n * k, d2)), F(answer));
+  const up = (f: Fraction) => (f.d === d1 ? frac(f.n * k, d2) : f);
+  const changed = X.d === d1 ? X : Y;
+  return m.dx.step.addSameBottom(
+    F(changed),
+    F(up(changed)),
+    F(up(X)),
+    sym(op),
+    F(up(Y)),
+    F(answer),
+  );
 }
 
 function mixedQuestion(
