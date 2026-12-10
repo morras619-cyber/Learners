@@ -49,6 +49,8 @@ next-env.d.ts
 
 # Official Afrikaans CAPS (KABV) PDFs: kept locally for transcription, never committed (Stage 27).
 docs/sources/KABV_*.pdf
+# Official English CAPS PDFs: same rule, kept locally for the profile quote check (10 December 2026).
+docs/sources/CAPS_*.pdf
 
 # Official DBE past papers, memos and diagnostic reports: kept locally for analysis only,
 # never committed (copyright stays with the DBE; Stage 31). docs/sources/past-papers.md lists them.

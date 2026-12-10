@@ -36,6 +36,8 @@ data. Every topic and objective in the database cites one of these (document, ve
 | `KABV_SF_Ekonomiese_en_Bestuurswetenskappe_Gr7-9_2011.pdf` | KABV Ekonomiese en bestuurswetenskappe, Senior fase, Graad 7-9 (Afrikaans CAPS)                                                                                   | © 2011 DBE                  | 40             |
 | `KABV_SF_Skeppende_Kunste_Gr7-9_2011.pdf`                  | KABV Skeppende Kunste, Senior fase, Graad 7-9 (Afrikaans CAPS; printed page = PDF page - 5)                                                                       | © 2011 DBE                  | 94             |
 | `KABV_GF_Wiskunde_Gr1-3_2011.pdf`                          | KABV Wiskunde, Grondslagfase, Graad 1-3 (Afrikaans CAPS; printed page = PDF page - 5)                                                                             | © 2011 DBE                  | 522            |
+| `CAPS_FP_Mathematics_Gr1-3_2011.pdf`                       | CAPS Mathematics (English), Foundation Phase, Grades 1-3 (printed page = PDF page - 5)                                                                            | © 2011 DBE                  | 518            |
+| `CAPS_SP_Mathematics_Gr7-9_2011.pdf`                       | CAPS Mathematics, Senior Phase, Grades 7-9 (printed page = PDF page - 4)                                                                                          | © 2011 DBE                  | 164            |
 | `KABV_GF_Lewensvaardigheid_GrR-3_2011.pdf`                 | KABV Lewensvaardigheid, Grondslagfase, Graad R-3 (Afrikaans CAPS; printed page = PDF page - 5)                                                                    | © 2011 DBE                  | 78             |
 | `2023-24_ATP_English_HL_Grade_4.pdf`                       | 2023/24 Annual Teaching Plan: English Home Language: Grade 4 (no 2026 plan published)                                                                             | 2023/24 ATP                 | 22 (Terms 1-4) |
 | `2023-24_ATP_English_HL_Grade_5.pdf`                       | 2023/24 Annual Teaching Plan: English Home Language: Grade 5 (no 2026 plan published)                                                                             | 2023/24 ATP                 | 22 (Terms 1-4) |
@@ -117,6 +119,15 @@ https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAP
 
 English and Afrikaans (Home Language and First Additional Language) Grades 4-7 were downloaded in
 December 2026 from the same Intermediate and Senior Phase pages (the files are the 2023/24 plans).
+
+The English Mathematics CAPS for the Foundation Phase (Grades 1-3) and the Senior Phase (Grades
+7-9) were downloaded on 10 December 2026 from the DBE CAPS pages (the founder supplied the links):
+https://www.education.gov.za/LinkClick.aspx?fileticket=HdHiU122n1w%3D&mid=1562&portalid=0&tabid=571
+(Foundation Phase; SHA-256 e3b5bc415912b6f0eb13ca8d18a57d7c951d23b399e20f38315fc13f2feed011) and
+https://www.education.gov.za/LinkClick.aspx?fileticket=uCNqOwfGbmc%3D&mid=1629&portalid=0&tabid=573
+(Senior Phase; SHA-256 64dcd19ee1d67109ff4172d9b098259954a2e77a55aeae0d11ee7ec033b0d8f8). They are
+the English versions of `KABV_GF_Wiskunde_Gr1-3_2011.pdf` and `KABV_SF_Wiskunde_Gr7-9_2011.pdf`.
+Source collection only: no topic map or question was changed when they were added.
 
 English and Afrikaans Grades 1-3 were downloaded in December 2026 from the Foundation Phase page
 above (listed per term, e.g. "English HL (Term 1)"; the files are the 2021 revised plans). Two

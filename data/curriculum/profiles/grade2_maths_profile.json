@@ -1,0 +1,1243 @@
+{
+  "grade": 2,
+  "subject": "MATHS",
+  "status": "draft",
+  "sources": [
+    "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+    "2023-24_ATP_Mathematics_Grade_2.pdf",
+    "KABV_GF_Wiskunde_Gr1-3_2011.pdf"
+  ],
+  "year": {
+    "count": {
+      "max": 200,
+      "min": null,
+      "cites": [
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 23,
+          "quote": "1s from any number between 0 and 200"
+        }
+      ]
+    },
+    "countObjects": {
+      "max": null,
+      "min": 200,
+      "cites": [
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 23,
+          "quote": "Estimate and count to at least 200 everyday objects reliably."
+        }
+      ],
+      "note": "CAPS says 'at least 200': a minimum, no ceiling stated."
+    },
+    "readSymbols": {
+      "max": 200,
+      "min": null,
+      "cites": [
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 24,
+          "quote": "Recognise, identify and read number symbols 0 to 200"
+        }
+      ]
+    },
+    "writeSymbols": {
+      "max": 200,
+      "min": null,
+      "cites": [
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 24,
+          "quote": "Write number symbols 0 to 200"
+        }
+      ]
+    },
+    "writeNames": {
+      "max": 100,
+      "min": null,
+      "cites": [
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 24,
+          "quote": "Write number names 0 to 100"
+        }
+      ]
+    },
+    "order": {
+      "max": 99,
+      "min": null,
+      "cites": [
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 25,
+          "quote": "Describe, compare and order numbers to 99"
+        }
+      ]
+    },
+    "addSubtract": {
+      "max": 99,
+      "min": null,
+      "cites": [
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 27,
+          "quote": "Add to 99"
+        },
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 27,
+          "quote": "Subtract from 99"
+        },
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 26,
+          "quote": "involving addition and subtraction with answers up to 99."
+        }
+      ]
+    },
+    "multiply": {
+      "max": 50,
+      "min": null,
+      "cites": [
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 27,
+          "quote": "Multiply numbers 1 to 10 by 2, 5, 3, and 4 to a total of 50"
+        },
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 26,
+          "quote": "using repeated addition and multiplication with answers up to 50."
+        }
+      ]
+    },
+    "divide": {
+      "max": 50,
+      "min": null,
+      "cites": [
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 26,
+          "quote": "practical problems that involve equal sharing and grouping up to 50 with answers that may include remainders."
+        }
+      ],
+      "note": "CAPS sets no context-free division for Grade 2 (1.15 Division is Grade 3 only, PDF p27); this is the grouping and sharing range."
+    },
+    "mentalMaths": {
+      "max": 99,
+      "min": null,
+      "cites": [
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 27,
+          "quote": "Number concept: Range 99"
+        }
+      ]
+    }
+  },
+  "terms": [
+    {
+      "term": 1,
+      "numbers": {
+        "count": {
+          "max": 100,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 1,
+              "quote": "Count forwards and backwards in 1s from any number to 100"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 61,
+              "quote": "1s from any number between 0 and 100"
+            }
+          ],
+          "note": "ATP builds up by week: 60 (weeks 1-2), 80 (weeks 3-6), 100 (weeks 7-10)."
+        },
+        "countObjects": {
+          "max": 100,
+          "min": 100,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 1,
+              "quote": "Count concrete objects reliably to 100"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 61,
+              "quote": "Count to at least 100 everyday objects reliably"
+            }
+          ],
+          "note": "max from the ATP (weeks 9-10; 60, 70, 80, 90 earlier); min from the CAPS 'at least 100'."
+        },
+        "readSymbols": {
+          "max": 100,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 1,
+              "quote": "Recognise, identify, read number symbols from 1-100"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 62,
+              "quote": "Identify, recognise and read number symbols 0 to 100"
+            }
+          ]
+        },
+        "writeSymbols": {
+          "max": 25,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 1,
+              "quote": "Write number symbols and number names to 25"
+            }
+          ],
+          "note": "ATP value kept. CAPS Term 1 says 0 to 100: see conflicts."
+        },
+        "writeNames": {
+          "max": 25,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 1,
+              "quote": "Write number symbols and number names to 25"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 62,
+              "quote": "Write number names 0 to 25"
+            }
+          ]
+        },
+        "order": {
+          "max": 25,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 1,
+              "quote": "Describe, compare and order numbers to 25"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 62,
+              "quote": "Describe, compare and order numbers to 25"
+            }
+          ]
+        },
+        "addSubtract": {
+          "max": 20,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 2,
+              "quote": "Addition and subtraction to 20"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 64,
+              "quote": "Add to 20"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 64,
+              "quote": "Subtract from 20"
+            }
+          ],
+          "note": "ATP: to 15 in weeks 1-4, to 20 in weeks 5-10."
+        },
+        "multiply": {
+          "max": 20,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 2,
+              "quote": "Add the same number repeatedly to 20"
+            },
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 2,
+              "quote": "Multiply number 1 to 10 by 2"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 63,
+              "quote": "multiplication with answers up to 20."
+            }
+          ],
+          "note": "Tables this term: by 2 only (ATP p2; CAPS p64 'Multiply numbers 1 to 10 by 2')."
+        },
+        "divide": {
+          "max": 20,
+          "min": null,
+          "cites": [
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 63,
+              "quote": "involve equal sharing and grouping up to 20 with answers that may include remainders."
+            }
+          ],
+          "note": "ATP Term 1 lists grouping and sharing without a range; CAPS term value used."
+        },
+        "mentalMaths": {
+          "max": 25,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 1,
+              "quote": "Mental maths: Number range 25."
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 65,
+              "quote": "Number Concept: Range 25"
+            }
+          ]
+        }
+      },
+      "fractions": {
+        "taught": false,
+        "parts": [],
+        "symbols": "not used",
+        "cites": [
+          {
+            "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+            "page": 14,
+            "quote": "In this phase, learners are not expected to read or write fraction symbols."
+          }
+        ]
+      }
+    },
+    {
+      "term": 2,
+      "numbers": {
+        "count": {
+          "max": 150,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 4,
+              "quote": "Count forwards and backwards in 1s from any number between 0 to 150"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 61,
+              "quote": "1s from any number between 0 and 150"
+            }
+          ],
+          "note": "ATP builds up by week: 110, 120, 140, 140, 150."
+        },
+        "countObjects": {
+          "max": 150,
+          "min": 150,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 4,
+              "quote": "Count concrete objects reliably to 150"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 61,
+              "quote": "Count to at least 150 everyday objects reliably"
+            }
+          ],
+          "note": "max from the ATP; min from the CAPS 'at least 150'."
+        },
+        "readSymbols": {
+          "max": 150,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 4,
+              "quote": "Recognise, identify, read number symbols from 1-150"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 62,
+              "quote": "Identify, recognise and read number symbols 0 to 150"
+            }
+          ]
+        },
+        "writeSymbols": {
+          "max": 50,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 4,
+              "quote": "Write number symbols and number names to 50"
+            }
+          ],
+          "note": "ATP value kept. CAPS Term 2 says 0 to 150: see conflicts."
+        },
+        "writeNames": {
+          "max": 50,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 4,
+              "quote": "Write number symbols and number names to 50"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 62,
+              "quote": "Write number names 0 to 50"
+            }
+          ]
+        },
+        "order": {
+          "max": 50,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 4,
+              "quote": "Describe, compare, and order numbers to 50"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 62,
+              "quote": "Describe, compare and order numbers to 50"
+            }
+          ]
+        },
+        "addSubtract": {
+          "max": 50,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 5,
+              "quote": "Addition and subtraction to 50"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 64,
+              "quote": "Add to 50"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 64,
+              "quote": "Subtract from 50"
+            }
+          ],
+          "note": "ATP: 30, 40, 40, 50, 50 by week pair."
+        },
+        "multiply": {
+          "max": 50,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 5,
+              "quote": "Add the same number repeatedly to 50"
+            },
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 5,
+              "quote": "Multiply numbers 1 to 10 by 2 and 5 to 40"
+            }
+          ],
+          "note": "ATP value kept. CAPS Term 2 word problems: answers up to 30 (see conflicts). Tables: by 2 and 5."
+        },
+        "divide": {
+          "max": 30,
+          "min": null,
+          "cites": [
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 63,
+              "quote": "involve equal sharing and grouping up to 30 with answers that may include remainders."
+            }
+          ],
+          "note": "CAPS term value used: the ATP gives no separate grouping/sharing range, only the block heading 'Solve problems in context to 50' (see conflicts)."
+        },
+        "mentalMaths": {
+          "max": 50,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 4,
+              "quote": "Mental maths: Number range 50."
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 65,
+              "quote": "Number Concept: Range 50"
+            }
+          ]
+        }
+      },
+      "fractions": {
+        "taught": true,
+        "parts": ["halves", "thirds", "fifths"],
+        "symbols": "not used",
+        "cites": [
+          {
+            "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+            "page": 5,
+            "quote": "Thirds, fifths"
+          },
+          {
+            "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+            "page": 5,
+            "quote": "Recognise fractions in diagrammatic form"
+          },
+          {
+            "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+            "page": 5,
+            "quote": "Write fractions as 1 half, 2 thirds"
+          },
+          {
+            "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+            "page": 14,
+            "quote": "In this phase, learners are not expected to read or write fraction symbols."
+          },
+          {
+            "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+            "page": 262,
+            "quote": "The fraction symbol is not introduced, as the expression 1 over 2 is meaningless and it is best to leave this symbolism to later grades."
+          }
+        ]
+      }
+    },
+    {
+      "term": 3,
+      "numbers": {
+        "count": {
+          "max": 180,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 7,
+              "quote": "Count forwards and backwards in 1s from any number between 0 to 180"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 61,
+              "quote": "1s from any number between 0 and 180"
+            }
+          ],
+          "note": "ATP builds up by week: 150, 160, 170, 180, 180."
+        },
+        "countObjects": {
+          "max": 180,
+          "min": 180,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 7,
+              "quote": "Count concrete objects reliably to 180"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 61,
+              "quote": "Count to at least 180 everyday objects reliably"
+            }
+          ],
+          "note": "max from the ATP; min from the CAPS 'at least 180'."
+        },
+        "readSymbols": {
+          "max": 180,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 7,
+              "quote": "Recognise, identify, read number symbols from 1-180"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 62,
+              "quote": "Identify, recognise and read number symbols 0 to 180"
+            }
+          ]
+        },
+        "writeSymbols": {
+          "max": 75,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 7,
+              "quote": "Write number symbols and number names to 75"
+            }
+          ],
+          "note": "ATP value kept. CAPS Term 3 says 0 to 180: see conflicts."
+        },
+        "writeNames": {
+          "max": 75,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 7,
+              "quote": "Write number symbols and number names to 75"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 62,
+              "quote": "Write number names 0 to 75"
+            }
+          ]
+        },
+        "order": {
+          "max": 75,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 7,
+              "quote": "Describe, compare and order numbers to 75"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 62,
+              "quote": "Describe, compare and order numbers to 75"
+            }
+          ]
+        },
+        "addSubtract": {
+          "max": 75,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 8,
+              "quote": "Addition and subtraction to 75"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 64,
+              "quote": "Add to 75"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 64,
+              "quote": "Subtract from 75"
+            }
+          ],
+          "note": "ATP: 50, 60, 70, 75, 75 by week pair."
+        },
+        "multiply": {
+          "max": 50,
+          "min": null,
+          "cites": [
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 63,
+              "quote": "multiplication with answers up to 40."
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 64,
+              "quote": "Multiply numbers 1 to 10 by 2, 5 and 4"
+            },
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 8,
+              "quote": "Multiply 1 to 10 by 2, 5 and 4"
+            }
+          ],
+          "note": "max 50 is not printed; it follows from the tables taught (5 x 10 = 50, already allowed in Term 2). CAPS 1.8 gives 'answers up to 40' for word problems in this term; that lower figure applies to problems in context, not to the tables."
+        },
+        "divide": {
+          "max": 40,
+          "min": null,
+          "cites": [
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 63,
+              "quote": "involve equal sharing and grouping up to 40 with answers that may include remainders."
+            }
+          ],
+          "note": "CAPS term value used; see conflicts for the ATP heading 'Solve problems in context to 75'."
+        },
+        "mentalMaths": {
+          "max": 75,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 7,
+              "quote": "Mental maths: Number range 75."
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 65,
+              "quote": "Number Concept: Range 75"
+            }
+          ]
+        }
+      },
+      "fractions": {
+        "taught": true,
+        "parts": ["halves", "quarters", "thirds", "fifths"],
+        "symbols": "not used",
+        "cites": [
+          {
+            "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+            "page": 65,
+            "quote": "Use and name fractions including halves, quarters, thirds and fifths"
+          },
+          {
+            "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+            "page": 65,
+            "quote": "Write fractions as 1 half, 2 thirds"
+          },
+          {
+            "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+            "page": 14,
+            "quote": "In this phase, learners are not expected to read or write fraction symbols."
+          },
+          {
+            "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+            "page": 299,
+            "quote": "We do not introduce learners to writing the symbol of fractions."
+          }
+        ]
+      }
+    },
+    {
+      "term": 4,
+      "numbers": {
+        "count": {
+          "max": 200,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 10,
+              "quote": "number between 0 to 200"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 61,
+              "quote": "1s, from any number between 0 and 200"
+            }
+          ],
+          "note": "ATP: 180 in weeks 1-4, 200 in weeks 5-10."
+        },
+        "countObjects": {
+          "max": 200,
+          "min": 200,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 10,
+              "quote": "Count concrete objects reliably to 200"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 61,
+              "quote": "Count to at least 200 everyday objects reliably"
+            }
+          ],
+          "note": "max from the ATP; min from the CAPS 'at least 200'."
+        },
+        "readSymbols": {
+          "max": 200,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 10,
+              "quote": "Recognise, identify, read number symbols from 1-200"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 62,
+              "quote": "Identify, recognise and read number symbols 0 to 200"
+            }
+          ]
+        },
+        "writeSymbols": {
+          "max": 100,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 10,
+              "quote": "Write number symbols and number names to 100"
+            }
+          ],
+          "note": "ATP value kept. CAPS Term 4 and year end say 0 to 200: see conflicts."
+        },
+        "writeNames": {
+          "max": 100,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 10,
+              "quote": "Write number symbols and number names to 100"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 62,
+              "quote": "Write number names 0 to 100"
+            }
+          ]
+        },
+        "order": {
+          "max": 99,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 10,
+              "quote": "Describe, compare and order numbers to 99"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 62,
+              "quote": "Describe, compare and order numbers to 99"
+            }
+          ]
+        },
+        "addSubtract": {
+          "max": 99,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 11,
+              "quote": "Addition and subtraction to 99"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 64,
+              "quote": "Add to 99"
+            },
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 64,
+              "quote": "Subtract from 99"
+            }
+          ],
+          "note": "ATP: 75, 80, 99, 99, 99 by week pair."
+        },
+        "multiply": {
+          "max": 50,
+          "min": null,
+          "cites": [
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 63,
+              "quote": "multiplication with answers up to 50."
+            }
+          ],
+          "note": "The ATP Term 4 context-free rows give tables (by 2, 5, 4, 3) but no range; CAPS term value used. ATP block heading says 'Solve problems in context to 99' (see conflicts)."
+        },
+        "divide": {
+          "max": 50,
+          "min": null,
+          "cites": [
+            {
+              "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+              "page": 63,
+              "quote": "involve equal sharing and grouping up to 50 with answers that can include remainders."
+            },
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 11,
+              "quote": "Grouping and sharing to 50"
+            }
+          ],
+          "note": "CAPS term value; the ATP 'Previous knowledge' row (weeks 7-8) agrees. See conflicts for the ATP heading 'Solve problems in context to 99'."
+        },
+        "mentalMaths": {
+          "max": 100,
+          "min": null,
+          "cites": [
+            {
+              "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+              "page": 10,
+              "quote": "Mental maths: Number range 100."
+            }
+          ],
+          "note": "ATP value kept. CAPS Term 4 says Range 99: see conflicts."
+        }
+      },
+      "fractions": {
+        "taught": true,
+        "parts": ["halves", "quarters", "thirds", "fifths"],
+        "symbols": "not used",
+        "cites": [
+          {
+            "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+            "page": 65,
+            "quote": "Use and name fractions including halves, quarters, thirds and fifths"
+          },
+          {
+            "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+            "page": 65,
+            "quote": "Write fractions as 1 half, 2 thirds"
+          },
+          {
+            "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+            "page": 14,
+            "quote": "In this phase, learners are not expected to read or write fraction symbols."
+          },
+          {
+            "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+            "page": 333,
+            "quote": "Fraction parts identified are written as 1 half, 1 third, 1 quarter."
+          }
+        ]
+      }
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "writeSymbols: write number symbols range",
+      "term": 1,
+      "sides": [
+        {
+          "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+          "page": 1,
+          "quote": "Write number symbols and number names to 25"
+        },
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 62,
+          "quote": "Write number symbols 0 to100"
+        },
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 219,
+          "quote": "read and write number symbols to 100; and"
+        }
+      ],
+      "note": "ATP Term 1 writes symbols to 25; CAPS Term 1 to 100. ATP value kept in terms. Founder to decide whether the ATP line means symbols to 25 or only names to 25."
+    },
+    {
+      "topic": "writeSymbols: write number symbols range",
+      "term": 2,
+      "sides": [
+        {
+          "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+          "page": 4,
+          "quote": "Write number symbols and number names to 50"
+        },
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 62,
+          "quote": "Write number symbols 0 to150"
+        },
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 256,
+          "quote": "Learners will be recognising, reading and writing symbols beyond one hundred and write number names to 50."
+        }
+      ],
+      "note": "ATP 50 vs CAPS 150. ATP value kept in terms."
+    },
+    {
+      "topic": "writeSymbols: write number symbols range",
+      "term": 3,
+      "sides": [
+        {
+          "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+          "page": 7,
+          "quote": "Write number symbols and number names to 75"
+        },
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 62,
+          "quote": "Write number symbols 0 to 180"
+        }
+      ],
+      "note": "ATP 75 vs CAPS 180. ATP value kept in terms."
+    },
+    {
+      "topic": "writeSymbols: write number symbols range",
+      "term": 4,
+      "sides": [
+        {
+          "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+          "page": 10,
+          "quote": "Write number symbols and number names to 100"
+        },
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 62,
+          "quote": "Write number symbols 0 to 200"
+        },
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 315,
+          "quote": "During this term learners now recognise, read and write number symbols to 200."
+        }
+      ],
+      "note": "ATP 100 vs CAPS 200 (also the CAPS year-end value, PDF p24). ATP value kept in terms; year keeps CAPS 200."
+    },
+    {
+      "topic": "mentalMaths: number range",
+      "term": 4,
+      "sides": [
+        {
+          "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+          "page": 10,
+          "quote": "Mental maths: Number range 100."
+        },
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 65,
+          "quote": "Number Concept: Range 99"
+        }
+      ],
+      "note": "ATP 100 vs CAPS 99 (small, but a ceiling difference). ATP value kept in terms."
+    },
+    {
+      "topic": "multiply: repeated addition / multiplication range",
+      "term": 2,
+      "sides": [
+        {
+          "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+          "page": 5,
+          "quote": "Add the same number repeatedly to 50"
+        },
+        {
+          "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+          "page": 5,
+          "quote": "Multiply numbers 1 to 10 by 2 and 5 to 40"
+        },
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 63,
+          "quote": "multiplication with answers up to 30."
+        }
+      ],
+      "note": "ATP Term 2 goes to 50 (repeated addition) and 40 (multiplication); CAPS Term 2 word problems to 30 (CAPS gives no context-free range for Term 2). ATP 50 kept in terms. Note also 'by 2 and 5 to 40' cannot reach 5 x 10 = 50."
+    },
+    {
+      "topic": "divide: grouping and sharing range",
+      "term": 2,
+      "sides": [
+        {
+          "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+          "page": 5,
+          "quote": "Solve problems in context to 50"
+        },
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 63,
+          "quote": "involve equal sharing and grouping up to 30 with answers that may include remainders."
+        }
+      ],
+      "note": "The ATP heading for all Term 2 problems in context says 'to 50'; CAPS grouping and sharing says up to 30. It is unclear whether the ATP heading sets the division range, so the CAPS value is in terms. Founder to decide."
+    },
+    {
+      "topic": "multiply and divide: problems in context range",
+      "term": 3,
+      "sides": [
+        {
+          "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+          "page": 8,
+          "quote": "Solve problems in context to 75"
+        },
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 63,
+          "quote": "multiplication with answers up to 40."
+        },
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 63,
+          "quote": "involve equal sharing and grouping up to 40 with answers that may include remainders."
+        }
+      ],
+      "note": "The ATP Term 3 heading covers repeated addition and grouping/sharing problems 'to 75'; CAPS sets 40 for both. CAPS values in terms because the ATP heading is not clearly a multiplication/division range. Founder to decide."
+    },
+    {
+      "topic": "multiply and divide: problems in context range",
+      "term": 4,
+      "sides": [
+        {
+          "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+          "page": 11,
+          "quote": "Solve problems in context to 99"
+        },
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 63,
+          "quote": "multiplication with answers up to 50."
+        },
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 63,
+          "quote": "involve equal sharing and grouping up to 50 with answers that can include remainders."
+        }
+      ],
+      "note": "The ATP Term 4 heading says 'to 99' for all problem types; CAPS sets 50 for multiplication and grouping/sharing (also the CAPS year-end value). CAPS values in terms. Founder to decide."
+    },
+    {
+      "topic": "fractions: which parts are taught in Term 2",
+      "term": 2,
+      "sides": [
+        {
+          "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+          "page": 5,
+          "quote": "Thirds, fifths"
+        },
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 65,
+          "quote": "Use and name fractions including halves, quarters, thirds and fifths"
+        },
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 292,
+          "quote": "During this term learners name thirds and fifths."
+        },
+        {
+          "source": "2023-24_ATP_Mathematics_Grade_2.pdf",
+          "page": 8,
+          "quote": "Fractions: halves and quarters"
+        }
+      ],
+      "note": "ATP Term 2 names thirds and fifths (and '1 half' in the writing row) but not quarters; CAPS Term 2 overview lists halves, quarters, thirds and fifths, while the CAPS Term 3 notes say thirds and fifths are named in Term 3. The ATP Term 3 'Previous knowledge' row lists halves and quarters. ATP Term 2 parts kept in terms. Founder to decide whether quarters belong in Term 2."
+    },
+    {
+      "topic": "fractions: sixths in Grade 2 Term 4 (CAPS internal)",
+      "term": 4,
+      "sides": [
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 65,
+          "quote": "Use and name fractions including halves, quarters, thirds and fifths"
+        },
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 322,
+          "quote": "six equal parts, each part is called a sixth."
+        }
+      ],
+      "note": "The CAPS Term 4 overview lists halves, quarters, thirds and fifths; the CAPS Term 4 clarification notes add sixths 'by the end of the term'. Sixths not added to parts. Founder to decide."
+    },
+    {
+      "topic": "KABV cross-check: write number symbols Term 1",
+      "term": 1,
+      "sides": [
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 62,
+          "quote": "Write number symbols 0 to100"
+        },
+        {
+          "source": "KABV_GF_Wiskunde_Gr1-3_2011.pdf",
+          "page": 62,
+          "quote": "Skryf getalsimbole 0 -1000"
+        }
+      ],
+      "note": "Afrikaans KABV reads 0-1000, almost certainly a typo for 0-100 (Term 2-4 run 150, 180, 200). English CAPS is the main source."
+    },
+    {
+      "topic": "KABV cross-check: year-end read and write number symbols",
+      "term": null,
+      "sides": [
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 24,
+          "quote": "Write number symbols 0 to 200"
+        },
+        {
+          "source": "KABV_GF_Wiskunde_Gr1-3_2011.pdf",
+          "page": 24,
+          "quote": "Skryf getalsimbole 0 tot 20"
+        },
+        {
+          "source": "KABV_GF_Wiskunde_Gr1-3_2011.pdf",
+          "page": 24,
+          "quote": "getalsimbole 1 tot 20 0"
+        }
+      ],
+      "note": "KABV year-end Grade 2 cell prints 'Skryf getalsimbole 0 tot 20' and 'lees getalsimbole 1 tot 20 0' (checked on the page image); English CAPS says 0 to 200 for both. Likely a KABV typesetting error. Year keeps the English CAPS value."
+    },
+    {
+      "topic": "KABV cross-check: year-end multiplication tables",
+      "term": null,
+      "sides": [
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 27,
+          "quote": "Multiply numbers 1 to 10 by 2, 5, 3, and 4 to a total of 50"
+        },
+        {
+          "source": "KABV_GF_Wiskunde_Gr1-3_2011.pdf",
+          "page": 27,
+          "quote": "Vermenigvuldig getalle 1 tot 10 met 2, 3, en 4 tot ‘n totaal van 50"
+        }
+      ],
+      "note": "KABV year-end omits 5; English CAPS includes 5, and the KABV Term 2-4 overview (PDF p64) includes 'met 2 en 5'. The range (50) agrees."
+    },
+    {
+      "topic": "KABV cross-check: grouping and sharing range by term",
+      "term": null,
+      "sides": [
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 63,
+          "quote": "involve equal sharing and grouping up to 30 with answers that may include remainders."
+        },
+        {
+          "source": "KABV_GF_Wiskunde_Gr1-3_2011.pdf",
+          "page": 63,
+          "quote": "en groepering insluit tot 50 met"
+        },
+        {
+          "source": "KABV_GF_Wiskunde_Gr1-3_2011.pdf",
+          "page": 63,
+          "quote": "groepering insluit tot 100 met"
+        }
+      ],
+      "note": "English CAPS Terms 1-4: 20, 30, 40, 50. KABV Terms 1-4: 20, 50, 75, 100. The KABV Term 4 value (100) also exceeds both year-end tables (English 'up to 50', KABV 'tot ten minste 50', PDF p26). English CAPS values used."
+    },
+    {
+      "topic": "KABV cross-check: counting in 3s and 4s, Term 2",
+      "term": 2,
+      "sides": [
+        {
+          "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+          "page": 61,
+          "quote": "3s from any multiple of 3 between 0 and 99"
+        },
+        {
+          "source": "KABV_GF_Wiskunde_Gr1-3_2011.pdf",
+          "page": 61,
+          "quote": "3s vanaf enige veelvoud van 3 tussen 0 en 150"
+        }
+      ],
+      "note": "English CAPS Term 2: 3s to 99 and 4s to 100; KABV Term 2: both to 150. Does not change the 1s count limit (150), but matters for skip-counting questions."
+    }
+  ],
+  "unresolved": [
+    "The ATP lines 'Write number symbols and number names to 25/50/75/100' may be meant only for number names; the CAPS writes symbols to 100/150/180/200. Until the founder decides, write-symbol questions above the ATP value should not be generated for a term.",
+    "countObjects: the ATP gives 'to N' and the CAPS 'at least N' per term; both are recorded (max from the ATP, min from the CAPS). Whether the ATP value should act as a ceiling is a founder decision.",
+    "The CAPS itself prints fraction symbols in teacher-facing text (1.10 examples on PDF p63, the problem 'Kiki makes juice with 1/3 of the oranges' on PDF p66, '2 ½' on PDF p261), while PDF p14 says learners are not expected to read or write fraction symbols. Child-facing content should use words ('1 half', '2 thirds'); confirm with a teacher.",
+    "Term 3 and Term 4: the ATP has no Fractions content row (only workbook suggestions such as 'Fractions – halves', 'Fractions: Quarters', 'A fraction of a collection of objects'), so the CAPS term overview parts are used.",
+    "Term 1 fractions: neither the CAPS Term 1 overview (1.10 and 1.17 cells empty, PDF p63 and p65, checked on the page image) nor the ATP Term 1 lists fractions; recorded as not taught, but the 'doubling and halving' technique appears in Term 1.",
+    "Context-free multiplication ranges by term are not stated in the CAPS (only tables: by 2; 2 and 5; 2, 5 and 4; 2, 5, 3 and 4, PDF p64); the term multiply values use the CAPS word-problem ranges (PDF p63) or the ATP repeated-addition range.",
+    "CAPS layout quirks that affect citations: the Grade 2 Term 2 clarification pages (PDF p254-286) carry the column heading 'FOCUS FOR TERM 1', and the Term 3 fractions page (PDF p299) says 'What is different in Term 2?'. Pages were assigned to terms by the 'GRADE 2 TERM n' section headings.",
+    "Only the 2023/24 Grade 2 Mathematics ATP is in the project; no newer Grade 2 Mathematics ATP (for example 2026) is in docs/sources/."
+  ]
+}
