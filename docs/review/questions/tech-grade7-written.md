@@ -269,11 +269,11 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 
 ### TECH-G7-T3-04-01-W1: Written answer, typed (the parent marks it with the memo), 2 marks
 
-|                | English                                                                                                                                               | Afrikaans                                                                                                                                                       |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question       | A crane lifts loads with a crank and a pulley. What does each one do?                                                                                 | 'n Hyskraan lig vragte met 'n slinger en 'n katrol. Wat doen elkeen?                                                                                            |
-| Model answer   | The crank is a handle that turns the axle to wind the cable; the pulley is a wheel with a groove that changes the direction of the pull on the cable. | Die slinger is 'n handvatsel wat die as draai om die kabel op te draai; die katrol is 'n wiel met 'n groef wat die rigting van die trek aan die kabel verander. |
-| Marking points | 1. Crank: a handle that turns an axle / winds the cable; 2. Pulley: a grooved wheel that changes the direction of the force                           | 1. Slinger: 'n handvatsel wat 'n as draai / die kabel opdraai; 2. Katrol: 'n gegroefde wiel wat die rigting van die krag verander                               |
+|                | English                                                                                                                                               | Afrikaans                                                                                                                                                    |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Question       | A crane lifts loads with a crank and a pulley. What does each one do?                                                                                 | 'n Hyskraan lig vragte met 'n kruk en 'n katrol. Wat doen elkeen?                                                                                            |
+| Model answer   | The crank is a handle that turns the axle to wind the cable; the pulley is a wheel with a groove that changes the direction of the pull on the cable. | Die kruk is 'n handvatsel wat die as draai om die kabel op te draai; die katrol is 'n wiel met 'n groef wat die rigting van die trek aan die kabel verander. |
+| Marking points | 1. Crank: a handle that turns an axle / winds the cable; 2. Pulley: a grooved wheel that changes the direction of the force                           | 1. Kruk: 'n handvatsel wat 'n as draai / die kabel opdraai; 2. Katrol: 'n gegroefde wiel wat die rigting van die krag verander                               |
 
 ### TECH-G7-T3-04-01-W2: Typed word (marked by the app), 1 mark
 
@@ -310,11 +310,11 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 
 ### TECH-G7-T4-03-01-W1: Written answer, typed (the parent marks it with the memo), 2 marks
 
-|                | English                                                                                                                               | Afrikaans                                                                                                                                 |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Question       | Give two hygiene rules to follow when you prepare food.                                                                               | Gee twee higiëne-reëls om te volg wanneer jy kos voorberei.                                                                               |
-| Model answer   | Wash your hands before you start, and keep the surfaces and utensils clean (also cover your hair and keep raw meat apart).            | Was jou hande voordat jy begin, en hou die oppervlakke en gereedskap skoon (bedek ook jou hare en hou rou vleis apart).                   |
-| Marking points | 1. One rule (wash hands, clean surfaces / utensils, cover hair, keep raw meat apart, cook food properly); 2. A second, different rule | 1. Een reël (was hande, skoon oppervlakke / gereedskap, bedek hare, hou rou vleis apart, maak kos deeglik gaar); 2. 'n Tweede, ander reël |
+|                | English                                                                                                                               | Afrikaans                                                                                                                                     |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question       | Give two hygiene rules to follow when you prepare food.                                                                               | Gee twee higiëne-reëls om te volg wanneer jy voedsel voorberei.                                                                               |
+| Model answer   | Wash your hands before you start, and keep the surfaces and utensils clean (also cover your hair and keep raw meat apart).            | Was jou hande voordat jy begin, en hou die oppervlakke en gereedskap skoon (bedek ook jou hare en hou rou vleis apart).                       |
+| Marking points | 1. One rule (wash hands, clean surfaces / utensils, cover hair, keep raw meat apart, cook food properly); 2. A second, different rule | 1. Een reël (was hande, skoon oppervlakke / gereedskap, bedek hare, hou rou vleis apart, maak voedsel deeglik gaar); 2. 'n Tweede, ander reël |
 
 ## TECH-G7-T4-04-01
 

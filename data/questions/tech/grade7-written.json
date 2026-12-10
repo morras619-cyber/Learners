@@ -580,10 +580,10 @@
         ]
       },
       "af": {
-        "prompt": "'n Hyskraan lig vragte met 'n slinger en 'n katrol. Wat doen elkeen?",
-        "model": "Die slinger is 'n handvatsel wat die as draai om die kabel op te draai; die katrol is 'n wiel met 'n groef wat die rigting van die trek aan die kabel verander.",
+        "prompt": "'n Hyskraan lig vragte met 'n kruk en 'n katrol. Wat doen elkeen?",
+        "model": "Die kruk is 'n handvatsel wat die as draai om die kabel op te draai; die katrol is 'n wiel met 'n groef wat die rigting van die trek aan die kabel verander.",
         "points": [
-          "Slinger: 'n handvatsel wat 'n as draai / die kabel opdraai",
+          "Kruk: 'n handvatsel wat 'n as draai / die kabel opdraai",
           "Katrol: 'n gegroefde wiel wat die rigting van die krag verander"
         ]
       }
@@ -666,10 +666,10 @@
         ]
       },
       "af": {
-        "prompt": "Gee twee higiëne-reëls om te volg wanneer jy kos voorberei.",
+        "prompt": "Gee twee higiëne-reëls om te volg wanneer jy voedsel voorberei.",
         "model": "Was jou hande voordat jy begin, en hou die oppervlakke en gereedskap skoon (bedek ook jou hare en hou rou vleis apart).",
         "points": [
-          "Een reël (was hande, skoon oppervlakke / gereedskap, bedek hare, hou rou vleis apart, maak kos deeglik gaar)",
+          "Een reël (was hande, skoon oppervlakke / gereedskap, bedek hare, hou rou vleis apart, maak voedsel deeglik gaar)",
           "'n Tweede, ander reël"
         ]
       }

@@ -195,7 +195,7 @@
       },
       "af": {
         "prompt": "Noem een siekte wat met dieet verband kan hou en sê watter soort eetgewoonte dit kan veroorsaak.",
-        "model": "Tandbederf kan veroorsaak word deur te veel suiker te eet. (Ook reg: vetsug van te veel vetterige of soet kos; kwashiorkor van te min proteïen; skeurbuik van te min vitamien C; hoë bloeddruk van te veel sout.)",
+        "model": "Tandbederf kan veroorsaak word deur te veel suiker te eet. (Ook reg: vetsug van te veel vetterige of soet voedsel; kwashiorkor van te min proteïen; skeurbuik van te min vitamien C; hoë bloeddruk van te veel sout.)",
         "points": [
           "Noem 'n siekte wat met dieet verband hou (bv. tandbederf, vetsug, kwashiorkor, skeurbuik, diabetes, hoë bloeddruk)",
           "Gee 'n ooreenstemmende oorsaak in die dieet"
