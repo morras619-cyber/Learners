@@ -195,4 +195,9 @@ elkeen of dit reg is.", "Goed geoefen. Mooi so!", "Jy het vandag N vraag/vrae be
 `e2e/teaching-journey.spec.ts`; screenshots `journey-extra.png` and `journey-home.png`; this report,
 `PROJECT_STATUS.md` and `docs/data-inventory.md`.
 
-**Checks (I3-6):** CHECKS_PLACEHOLDER
+**Checks (I3-6):** full `npm run ci` on 10 December 2026. Format, lint, type
+check and build pass. Unit and database tests: 3,301 passed in 103 files. Browser tests: 63
+passed and 3 failed. The 3 failures are the known, older locator failures
+(`e2e/accessibility.spec.ts:26`, `e2e/dashboard.spec.ts:21` and `:57`), which are not related to
+this work and are left unfixed as instructed. The new journey test (lesson, questions alone,
+extra practice, home card, accessibility checks) passes.
