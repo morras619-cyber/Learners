@@ -520,6 +520,11 @@ approved. It is `true` on your computer and `false` by default in production. If
 it to `true` in production, the app **refuses to start** (unless the override
 `ALLOW_DRAFT_CONTENT_IN_PRODUCTION_I_UNDERSTAND=yes` is also set).
 
+`NEXT_ENGINE_SHADOW` lets the next diagnostic engine (`src/learning/next`) run alongside the
+Learning Brain on the same answers, for comparison only. Children and parents see nothing from
+it. It is off unless set, and the app **refuses to start** with it on in production (not
+approved yet; there is no override).
+
 ## Demo family (made-up, local and preview links only)
 
 Parent `demo.parent@example.com`, password `demo-password-123`, with four children: **Lindi**
@@ -775,5 +780,11 @@ that is already in the database.
     for review; 49b-4 not authorised:** the draft teaching content (8 ideas, explanations A and B with
     pictures, 17 idea checks, reason choices, EN/AF), the separation sweep, and the teacher review
     in Word (`docs/review/word/13-grade6-fractions-ideas.docx`); nothing shown to children.
+46. S1, synthetic learner simulation (internal testing only;
+    [spec](docs/specs/stage-s1-simulation.md)): made-up learners built from ten developmental
+    dimensions and behaviours, answering the real Grade 6 fraction questions and judged by the
+    real Learning Brain, then checked by an independent rule-based evaluator. No AI, no real
+    learners, no database. Report: `docs/review/simulation/fractions-report.md`
+    (`npm run sim:report`). **Built, waiting for review; not committed.**
 
 Project rules for contributors (and for Claude Code) are in [CLAUDE.md](CLAUDE.md).

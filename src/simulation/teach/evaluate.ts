@@ -1,0 +1,134 @@
+/**
+ * T2 evaluation: the teaching engine against the baseline, per response type, judged against
+ * each made-up learner's hidden TRUTH (learner.ts), which neither engine sees.
+ * Internal development and testing only.
+ */
+import { TeachLearner, type Response, type TeachProfile } from "./learner";
+import { baseline, teach, type BaselineResult, type TeachResult } from "./engine";
+
+export type Outcome = {
+  id: string;
+  seed: number;
+  response: Response;
+  code: string;
+  engine: TeachResult;
+  base: BaselineResult;
+  truth: {
+    /** Engine: really understood alone on the day it was verified. */
+    engineVerifiedTrue: boolean | null;
+    /** Baseline: same. */
+    baseVerifiedTrue: boolean | null;
+    /** Understands alone a week after the engine's last teaching (no more teaching). */
+    engineWeekAfter: boolean;
+    baseWeekAfter: boolean;
+    /** Engine later checks: was each "shown" true at that day? */
+    engineLaterTrue: boolean[];
+    /** At referral, could the learner do it alone? (A referral is fitting when it could not.) */
+    referredWhileNotUnderstanding: boolean | null;
+  };
+};
+
+export function runOne(p: TeachProfile, seed: number): Outcome {
+  const le = new TeachLearner(p, seed);
+  const engine = teach(p.id, p.code, le);
+  const lb = new TeachLearner(p, seed);
+  const base = baseline(p.id, p.code, lb);
+  return {
+    id: p.id,
+    seed,
+    response: p.response,
+    code: p.code,
+    engine,
+    base,
+    truth: {
+      engineVerifiedTrue:
+        engine.verifiedDay === null ? null : le.understandsAlone(engine.verifiedDay),
+      baseVerifiedTrue: base.verifiedDay === null ? null : lb.understandsAlone(base.verifiedDay),
+      engineWeekAfter: le.wouldRemember(engine.lastTeachingDay, 7),
+      baseWeekAfter: lb.wouldRemember(base.lastTeachingDay, 7),
+      engineLaterTrue: engine.laterChecks.map((c) => le.understandsAlone(c.day)),
+      referredWhileNotUnderstanding: engine.referred
+        ? !le.understandsAlone(engine.referred.day)
+        : null,
+    },
+  };
+}
+
+export type Tally = {
+  n: number;
+  engineVerified: number;
+  baseVerified: number;
+  engineWrongUnderstood: number;
+  baseWrongUnderstood: number;
+  engineWeekAfter: number;
+  baseWeekAfter: number;
+  engineRetainedShown: number;
+  engineWrongRetained: number;
+  engineRetaught: number;
+  referred: number;
+  referredFitting: number;
+  /** Not referred, yet not understanding alone a week after teaching ended. */
+  missedReferral: number;
+  copyingNoticed: number;
+  workedA: number;
+  workedB: number;
+  workedPractice: number;
+  engineQuestions: number;
+  baseQuestions: number;
+  engineDays: number;
+  baseDays: number;
+};
+
+export function tally(xs: readonly Outcome[]): Tally {
+  const t: Tally = {
+    n: xs.length,
+    engineVerified: 0,
+    baseVerified: 0,
+    engineWrongUnderstood: 0,
+    baseWrongUnderstood: 0,
+    engineWeekAfter: 0,
+    baseWeekAfter: 0,
+    engineRetainedShown: 0,
+    engineWrongRetained: 0,
+    engineRetaught: 0,
+    referred: 0,
+    referredFitting: 0,
+    missedReferral: 0,
+    copyingNoticed: 0,
+    workedA: 0,
+    workedB: 0,
+    workedPractice: 0,
+    engineQuestions: 0,
+    baseQuestions: 0,
+    engineDays: 0,
+    baseDays: 0,
+  };
+  for (const o of xs) {
+    const e = o.engine;
+    if (e.verifiedDay !== null) t.engineVerified++;
+    if (o.base.verifiedDay !== null) t.baseVerified++;
+    if (o.truth.engineVerifiedTrue === false) t.engineWrongUnderstood++;
+    if (o.truth.baseVerifiedTrue === false) t.baseWrongUnderstood++;
+    if (o.truth.engineWeekAfter) t.engineWeekAfter++;
+    if (o.truth.baseWeekAfter) t.baseWeekAfter++;
+    const lastShown = e.laterChecks.findLastIndex((c) => c.shown);
+    if (lastShown >= 0) {
+      t.engineRetainedShown++;
+      if (!o.truth.engineLaterTrue[lastShown]) t.engineWrongRetained++;
+    }
+    if (e.retaught) t.engineRetaught++;
+    if (e.referred) {
+      t.referred++;
+      if (o.truth.referredWhileNotUnderstanding) t.referredFitting++;
+    } else if (!o.truth.engineWeekAfter) t.missedReferral++;
+    if (e.copyingNoticed) t.copyingNoticed++;
+    if (e.worked === "A") t.workedA++;
+    if (e.worked === "B") t.workedB++;
+    if (e.worked === "practice") t.workedPractice++;
+    t.engineQuestions += e.questions;
+    t.baseQuestions += o.base.questions;
+    t.engineDays += e.lastTeachingDay;
+    t.baseDays += o.base.lastTeachingDay;
+  }
+  return t;
+}

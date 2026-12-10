@@ -129,3 +129,28 @@ describe("parseConfig: hosted preview links (Vercel)", () => {
     expect(parseConfig({ ...vercelPreview, APP_ENV: "production" }).isProduction).toBe(true);
   });
 });
+
+describe("parseConfig: NEXT_ENGINE_SHADOW (founder, 10 December 2026)", () => {
+  it("is off unless set, in every environment", () => {
+    expect(parseConfig({ ...base, APP_ENV: "development" }).nextEngineShadow).toBe(false);
+    expect(parseConfig({ ...base, APP_ENV: "test" }).nextEngineShadow).toBe(false);
+    expect(parseConfig(prod).nextEngineShadow).toBe(false);
+  });
+
+  it("can be switched on outside production", () => {
+    expect(
+      parseConfig({ ...base, APP_ENV: "development", NEXT_ENGINE_SHADOW: "true" }).nextEngineShadow,
+    ).toBe(true);
+  });
+
+  it("refuses to start in production with it on (no override)", () => {
+    expect(() => parseConfig({ ...prod, NEXT_ENGINE_SHADOW: "true" })).toThrow(/not approved/);
+    expect(() =>
+      parseConfig({
+        ...prod,
+        NEXT_ENGINE_SHADOW: "true",
+        [DRAFT_OVERRIDE_VAR]: "yes",
+      }),
+    ).toThrow(ConfigError);
+  });
+});

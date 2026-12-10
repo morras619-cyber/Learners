@@ -37,6 +37,13 @@ export type AppConfig = {
    * `npm run push:keys`; null when not set (the app then offers no notifications).
    */
   push: { publicKey: string; privateKey: string; subject: string } | null;
+  /**
+   * The next diagnostic engine (src/learning/next) in SHADOW mode: it may run alongside the
+   * Learning Brain on the same answers, for comparison only. It never changes what a child or
+   * a parent sees. Off unless set; refused in production (founder, 10 December 2026: not
+   * switched on in production yet).
+   */
+  nextEngineShadow: boolean;
 };
 
 export class ConfigError extends Error {
@@ -71,6 +78,7 @@ const envSchema = z.object({
   SMTP_SECURE: booleanString.optional(),
   MAIL_TRANSPORT: z.enum(["smtp", "memory"]).optional(),
   ALLOW_DRAFT_CONTENT: booleanString.optional(),
+  NEXT_ENGINE_SHADOW: booleanString.optional(),
   [DRAFT_OVERRIDE_VAR]: z.string().optional(),
   // Stage 47: web push keys (base64url). Both or neither.
   VAPID_PUBLIC_KEY: z
@@ -135,6 +143,12 @@ export function parseConfig(env: Env): AppConfig {
       );
     }
   }
+  if (isProduction && e.NEXT_ENGINE_SHADOW) {
+    problems.push(
+      "NEXT_ENGINE_SHADOW is true in production. The next diagnostic engine is not approved for " +
+        "production yet; it may only run in development, test and preview with made-up data.",
+    );
+  }
   if (isProduction && e.MAIL_TRANSPORT === "memory") {
     problems.push("MAIL_TRANSPORT=memory is only for tests; production must send real email.");
   }
@@ -170,6 +184,7 @@ export function parseConfig(env: Env): AppConfig {
               : "mailto:no-reply@localhost",
           }
         : null,
+    nextEngineShadow: e.NEXT_ENGINE_SHADOW ?? false,
   };
 }
 

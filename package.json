@@ -28,6 +28,8 @@
     "review:questions": "tsx scripts/review/question-sheets.ts",
     "review:word": "tsx scripts/review/word-documents.ts",
     "review:ideas": "tsx scripts/review/ideas-review.ts",
+    "sim:report": "tsx scripts/review/simulation-report.ts",
+    "sim:dx": "tsx scripts/review/dx-report.ts",
     "admin:grant": "tsx scripts/admin/set-role.ts grant",
     "admin:revoke": "tsx scripts/admin/set-role.ts revoke",
     "notify": "tsx scripts/notifications/notify.ts",

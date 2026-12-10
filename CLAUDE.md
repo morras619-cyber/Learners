@@ -14,6 +14,11 @@ genuinely different way until the child understands independently, says "we don'
 the evidence is thin, and calls in a parent or teacher when it cannot help enough. The benchmark
 is measurable learning, not how sophisticated the app looks.
 
+## Project status
+
+Read `PROJECT_STATUS.md` at the start of every session: what is authoritative, what is
+experimental (never activate it without approval), protected baselines, and open decisions.
+
 ## Specialist agents
 
 Sixteen development-time agents live in `.claude/agents/` (founder, 9 December 2026). They share

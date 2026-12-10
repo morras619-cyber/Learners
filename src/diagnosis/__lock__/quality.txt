@@ -1,0 +1,1568 @@
+FR6-COMPARE compare-unit #0
+practice=fit for practice
+evidence=practice only
+hidden=-
+  1/10 WHOLE_NUMBER_THINKING: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE compare-unit #1
+practice=fit for practice
+evidence=practice only
+hidden=-
+  1/4 WHOLE_NUMBER_THINKING: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE compare-unit #2
+practice=fit for practice
+evidence=practice only
+hidden=-
+  3/8 WHOLE_NUMBER_THINKING: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE compare-unit #3
+practice=fit for practice
+evidence=practice only
+hidden=-
+  1/5 WHOLE_NUMBER_THINKING: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE compare-unit #4
+practice=fit for practice
+evidence=practice only
+hidden=-
+  2/5 WHOLE_NUMBER_THINKING: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE compare-related #0
+practice=fit for practice
+evidence=practice only
+hidden=-
+  3/6 WHOLE_NUMBER_THINKING: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip yes (a slip on the right answer (2/3) gives it: bottom number one off); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | numbers where the mix-up's answer is far from the right answer | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE compare-related #1
+practice=fit for practice
+evidence=practice only
+hidden=-
+  16/100 WHOLE_NUMBER_THINKING: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE compare-related #2
+practice=fit for practice
+evidence=practice only
+hidden=-
+  4/8 WHOLE_NUMBER_THINKING: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip yes (a slip on the right answer (3/4) gives it: top number one off); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | numbers where the mix-up's answer is far from the right answer | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE compare-related #3
+practice=fit for practice
+evidence=practice only
+hidden=-
+  3/6 WHOLE_NUMBER_THINKING: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip yes (a slip on the right answer (2/3) gives it: bottom number one off); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | numbers where the mix-up's answer is far from the right answer | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE compare-related #4
+practice=fit for practice
+evidence=practice only
+hidden=-
+  63/100 WHOLE_NUMBER_THINKING: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE order-fractions #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1/2, 1/3, 1/10 WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE order-fractions #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1/2, 1/4, 1/5 WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE order-fractions #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1/2, 1/5, 1/8 WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE order-fractions #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1/2, 1/5, 1/8 WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE order-fractions #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1/2, 1/3, 1/5 WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE claim #0
+practice=fit for practice
+evidence=practice only
+hidden=EQUIV_ADDS_SAME_NUMBER,ADDS_TOPS_AND_BOTTOMS,MIXED_SUBTRACTS_BACKWARDS,PERCENT_FROM_DIGITS
+  Yes, that's right WHOLE_NUMBER_THINKING: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE claim #1
+practice=fit for practice
+evidence=practice only
+hidden=EQUIV_ADDS_SAME_NUMBER,ADDS_TOPS_AND_BOTTOMS,MIXED_SUBTRACTS_BACKWARDS,PERCENT_FROM_DIGITS
+  Yes, that's right WHOLE_NUMBER_THINKING: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE claim #2
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,EQUIV_ADDS_SAME_NUMBER,ADDS_TOPS_AND_BOTTOMS,MIXED_SUBTRACTS_BACKWARDS,PERCENT_FROM_DIGITS
+FR6-COMPARE claim #3
+practice=fit for practice
+evidence=practice only
+hidden=EQUIV_ADDS_SAME_NUMBER,ADDS_TOPS_AND_BOTTOMS,MIXED_SUBTRACTS_BACKWARDS,PERCENT_FROM_DIGITS
+  Yes, that's right WHOLE_NUMBER_THINKING: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE claim #4
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,EQUIV_ADDS_SAME_NUMBER,ADDS_TOPS_AND_BOTTOMS,MIXED_SUBTRACTS_BACKWARDS,PERCENT_FROM_DIGITS
+FR6-EQUIV equiv-choose #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  6/7 EQUIV_ADDS_SAME_NUMBER: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  11/12 EQUIV_ADDS_SAME_NUMBER: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  8/3 EQUIV_CHANGES_ONE_PART: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV equiv-choose #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  7/8 EQUIV_ADDS_SAME_NUMBER: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  11/12 EQUIV_ADDS_SAME_NUMBER: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip yes (a slip on the right answer (10/12) gives it: top number one off); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | numbers where the mix-up's answer is far from the right answer | work out what the other mix-ups would answer (a teacher question)
+  10/6 EQUIV_CHANGES_ONE_PART: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV equiv-choose #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  6/9 EQUIV_ADDS_SAME_NUMBER: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  17/20 EQUIV_ADDS_SAME_NUMBER: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  5/4 EQUIV_CHANGES_ONE_PART: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV equiv-choose #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  6/7 EQUIV_ADDS_SAME_NUMBER: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  11/12 EQUIV_ADDS_SAME_NUMBER: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  8/3 EQUIV_CHANGES_ONE_PART: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV equiv-choose #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  8/15 EQUIV_ADDS_SAME_NUMBER: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  43/50 EQUIV_ADDS_SAME_NUMBER: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  15/10 EQUIV_CHANGES_ONE_PART: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV equiv-missing #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  14 EQUIV_ADDS_SAME_NUMBER: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV equiv-missing #1
+practice=fit for practice
+evidence=practice only
+hidden=-
+  11 EQUIV_ADDS_SAME_NUMBER: weak; guess yes 0.5 (a simple guess gives it: adding 5 and 6); copy no; slip yes (a slip on the right answer (12) gives it: one too few); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | numbers where the mix-up's answer is far from the right answer | work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV equiv-missing #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  21 EQUIV_ADDS_SAME_NUMBER: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV equiv-missing #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  11 EQUIV_ADDS_SAME_NUMBER: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV equiv-missing #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  25 EQUIV_ADDS_SAME_NUMBER: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV equiv-same-amount #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Naledi WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV equiv-same-amount #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Mpho WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV equiv-same-amount #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Mpho WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV equiv-same-amount #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Pieter WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV equiv-same-amount #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Refilwe WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV claim #0
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,ADDS_TOPS_AND_BOTTOMS,MIXED_SUBTRACTS_BACKWARDS,PERCENT_FROM_DIGITS
+  Yes, that's right EQUIV_ADDS_SAME_NUMBER: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV claim #1
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,ADDS_TOPS_AND_BOTTOMS,MIXED_SUBTRACTS_BACKWARDS,PERCENT_FROM_DIGITS
+  Yes, that's right EQUIV_ADDS_SAME_NUMBER: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV claim #2
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,EQUIV_ADDS_SAME_NUMBER,ADDS_TOPS_AND_BOTTOMS,MIXED_SUBTRACTS_BACKWARDS,PERCENT_FROM_DIGITS
+FR6-EQUIV claim #3
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,ADDS_TOPS_AND_BOTTOMS,MIXED_SUBTRACTS_BACKWARDS,PERCENT_FROM_DIGITS
+  Yes, that's right EQUIV_ADDS_SAME_NUMBER: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV claim #4
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,EQUIV_ADDS_SAME_NUMBER,ADDS_TOPS_AND_BOTTOMS,MIXED_SUBTRACTS_BACKWARDS,PERCENT_FROM_DIGITS
+FR6-ADDSUB add-concept #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  2/12 + 11/12 NO_COMMON_DENOMINATOR: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-concept #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  5/6 − 1/6 NO_COMMON_DENOMINATOR: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-concept #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  5/12 + 5/12 NO_COMMON_DENOMINATOR: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-concept #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  5/12 + 1/12 NO_COMMON_DENOMINATOR: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-concept #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  4/12 − 1/12 NO_COMMON_DENOMINATOR: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-sub #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  13/15 ADDS_TOPS_AND_BOTTOMS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  13/12 NO_COMMON_DENOMINATOR: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  13/3 NO_COMMON_DENOMINATOR: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-sub #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  4/4 ADDS_TOPS_AND_BOTTOMS: weak; guess yes 0.5 (a simple guess gives it: taking 5 from 6); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  4/6 NO_COMMON_DENOMINATOR: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  4/2 NO_COMMON_DENOMINATOR: weak; guess yes 0.5 (a simple guess gives it: multiplying 1 by 2); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-sub #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  10/18 ADDS_TOPS_AND_BOTTOMS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  10/12 NO_COMMON_DENOMINATOR: weak; guess yes 0.5 (a simple guess gives it: putting 5 over 6); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  10/6 NO_COMMON_DENOMINATOR: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-sub #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  6/15 ADDS_TOPS_AND_BOTTOMS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  6/12 NO_COMMON_DENOMINATOR: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  6/3 NO_COMMON_DENOMINATOR: weak; guess yes 0.5 (a simple guess gives it: taking 3 from 5); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-sub #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  3/8 ADDS_TOPS_AND_BOTTOMS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  3/12 NO_COMMON_DENOMINATOR: weak; guess yes 0.5 (a simple guess gives it: putting 1 over 4); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  3/4 NO_COMMON_DENOMINATOR: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-story #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  8/10 ADDS_TOPS_AND_BOTTOMS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  8/8 NO_COMMON_DENOMINATOR: weak; guess yes 0.5 (a simple guess gives it: taking 1 from 2); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  8/2 NO_COMMON_DENOMINATOR: weak; guess yes 0.5 (a simple guess gives it: putting 8 over 2); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  3/8 WRONG_OPERATION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-story #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=ADDS_TOPS_AND_BOTTOMS
+  2/4 NO_COMMON_DENOMINATOR: weak; guess yes 0.5 (a simple guess gives it: putting 1 over 2); copy no; slip yes (a slip on the right answer (1/4) gives it: top number one off); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | numbers where the mix-up's answer is far from the right answer | work out what the other mix-ups would answer (a teacher question)
+  1 1/4 WRONG_OPERATION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-story #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  8/15 ADDS_TOPS_AND_BOTTOMS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  8/10 NO_COMMON_DENOMINATOR: weak; guess yes 0.5 (a simple guess gives it: putting 4 over 5); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  8/5 NO_COMMON_DENOMINATOR: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  4/10 WRONG_OPERATION: weak; guess yes 0.5 (a simple guess gives it: putting 4 over 10); copy yes; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where the mix-up's answer is not a number shown in the question | work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-story #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=WRONG_OPERATION
+  5/10 ADDS_TOPS_AND_BOTTOMS: weak; guess yes 0.5 (a simple guess gives it: putting 4 over 8); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  5/8 NO_COMMON_DENOMINATOR: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  5/2 NO_COMMON_DENOMINATOR: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-story #4
+practice=fit for practice
+evidence=practice only
+hidden=ADDS_TOPS_AND_BOTTOMS
+  2/10 NO_COMMON_DENOMINATOR: weak; guess yes 0.5 (a simple guess gives it: putting 1 over 5); copy no; slip yes (a slip on the right answer (1/10) gives it: top number one off); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | numbers where the mix-up's answer is far from the right answer | work out what the other mix-ups would answer (a teacher question)
+  5/10 WRONG_OPERATION: weak; guess yes 0.5 (a simple guess gives it: putting 5 over 10); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB claim #0
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,EQUIV_ADDS_SAME_NUMBER,MIXED_SUBTRACTS_BACKWARDS,PERCENT_FROM_DIGITS
+  Yes, that's right ADDS_TOPS_AND_BOTTOMS: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB claim #1
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,EQUIV_ADDS_SAME_NUMBER,MIXED_SUBTRACTS_BACKWARDS,PERCENT_FROM_DIGITS
+  Yes, that's right ADDS_TOPS_AND_BOTTOMS: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB claim #2
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,EQUIV_ADDS_SAME_NUMBER,ADDS_TOPS_AND_BOTTOMS,MIXED_SUBTRACTS_BACKWARDS,PERCENT_FROM_DIGITS
+FR6-ADDSUB claim #3
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,EQUIV_ADDS_SAME_NUMBER,MIXED_SUBTRACTS_BACKWARDS,PERCENT_FROM_DIGITS
+  Yes, that's right ADDS_TOPS_AND_BOTTOMS: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB claim #4
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,EQUIV_ADDS_SAME_NUMBER,ADDS_TOPS_AND_BOTTOMS,MIXED_SUBTRACTS_BACKWARDS,PERCENT_FROM_DIGITS
+FR6-MIXED mixed-concept #0
+practice=fit for practice
+evidence=practice only
+hidden=-
+  4 MIXED_CONVERSION: weak; guess yes 0.5 (a simple guess gives it: multiplying 4 by 1); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  5 MIXED_CONVERSION: weak; guess yes 0.5 (a simple guess gives it: adding 4 and 1); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  12 MIXED_CONVERSION: weak; guess yes 0.5 (a simple guess gives it: multiplying 4 by 3); copy no; slip yes (a slip on the right answer (13) gives it: one too few); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | numbers where the mix-up's answer is far from the right answer | work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED mixed-concept #1
+practice=fit for practice
+evidence=practice only
+hidden=-
+  6 MIXED_CONVERSION: weak; guess yes 0.5 (a simple guess gives it: multiplying 1 by 6); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  7 MIXED_CONVERSION: weak; guess yes 0.5 (a simple guess gives it: adding 1 and 6); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  8 MIXED_CONVERSION: weak; guess yes 0.5 (a simple guess gives it: multiplying 1 by 8); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED mixed-concept #2
+practice=fit for practice
+evidence=practice only
+hidden=-
+  7 MIXED_CONVERSION: weak; guess yes 0.5 (a simple guess gives it: adding 5 and 2); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  10 MIXED_CONVERSION: weak; guess yes 0.5 (a simple guess gives it: multiplying 5 by 2); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  20 MIXED_CONVERSION: weak; guess yes 0.5 (a simple guess gives it: multiplying 5 by 4); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED mixed-concept #3
+practice=fit for practice
+evidence=practice only
+hidden=-
+  6 MIXED_CONVERSION: weak; guess yes 0.5 (a simple guess gives it: adding 4 and 2); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  8 MIXED_CONVERSION: weak; guess yes 0.5 (a simple guess gives it: multiplying 4 by 2); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  12 MIXED_CONVERSION: weak; guess yes 0.5 (a simple guess gives it: multiplying 4 by 3); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED mixed-concept #4
+practice=fit for practice
+evidence=practice only
+hidden=-
+  11 MIXED_CONVERSION: weak; guess yes 0.5 (a simple guess gives it: adding 5 and 6); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  30 MIXED_CONVERSION: weak; guess yes 0.5 (a simple guess gives it: multiplying 5 by 6); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  40 MIXED_CONVERSION: weak; guess yes 0.5 (a simple guess gives it: multiplying 5 by 8); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED mixed-add-sub #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=MIXED_SUBTRACTS_BACKWARDS
+  8/8 MIXED_DROPS_WHOLE: weak; guess yes 0.5 (a simple guess gives it: taking 1 from 2); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  7 8/16 ADDS_TOPS_AND_BOTTOMS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED mixed-add-sub #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=MIXED_DROPS_WHOLE,ADDS_TOPS_AND_BOTTOMS
+  2 1/4 MIXED_SUBTRACTS_BACKWARDS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED mixed-add-sub #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=MIXED_SUBTRACTS_BACKWARDS
+  10/10 MIXED_DROPS_WHOLE: weak; guess yes 0.5 (a simple guess gives it: taking 1 from 2); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  5 10/20 ADDS_TOPS_AND_BOTTOMS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED mixed-add-sub #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=MIXED_SUBTRACTS_BACKWARDS
+  11/8 MIXED_DROPS_WHOLE: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  6 11/16 ADDS_TOPS_AND_BOTTOMS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED mixed-add-sub #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=MIXED_DROPS_WHOLE,ADDS_TOPS_AND_BOTTOMS
+  3 1/10 MIXED_SUBTRACTS_BACKWARDS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED mixed-story #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=MIXED_SUBTRACTS_BACKWARDS,WRONG_OPERATION
+  8/8 MIXED_DROPS_WHOLE: weak; guess yes 0.5 (a simple guess gives it: taking 1 from 2); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  7 8/16 ADDS_TOPS_AND_BOTTOMS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED mixed-story #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=MIXED_DROPS_WHOLE,ADDS_TOPS_AND_BOTTOMS
+  7 WRONG_OPERATION: weak; guess yes 0.5 (a simple guess gives it: adding 4 and 3); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  2 1/3 MIXED_SUBTRACTS_BACKWARDS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED mixed-story #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=MIXED_SUBTRACTS_BACKWARDS,WRONG_OPERATION
+  10/10 MIXED_DROPS_WHOLE: weak; guess yes 0.5 (a simple guess gives it: taking 1 from 2); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  5 10/20 ADDS_TOPS_AND_BOTTOMS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED mixed-story #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=MIXED_SUBTRACTS_BACKWARDS
+  11/8 MIXED_DROPS_WHOLE: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  6 11/16 ADDS_TOPS_AND_BOTTOMS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  1 5/8 WRONG_OPERATION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED mixed-story #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=MIXED_DROPS_WHOLE,ADDS_TOPS_AND_BOTTOMS
+  3 1/10 MIXED_SUBTRACTS_BACKWARDS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  6 5/10 WRONG_OPERATION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED claim #0
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,EQUIV_ADDS_SAME_NUMBER,ADDS_TOPS_AND_BOTTOMS,PERCENT_FROM_DIGITS
+  Yes, that's right MIXED_SUBTRACTS_BACKWARDS: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED claim #1
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,EQUIV_ADDS_SAME_NUMBER,ADDS_TOPS_AND_BOTTOMS,PERCENT_FROM_DIGITS
+  Yes, that's right MIXED_SUBTRACTS_BACKWARDS: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED claim #2
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,EQUIV_ADDS_SAME_NUMBER,ADDS_TOPS_AND_BOTTOMS,MIXED_SUBTRACTS_BACKWARDS,PERCENT_FROM_DIGITS
+FR6-MIXED claim #3
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,EQUIV_ADDS_SAME_NUMBER,ADDS_TOPS_AND_BOTTOMS,PERCENT_FROM_DIGITS
+  Yes, that's right MIXED_SUBTRACTS_BACKWARDS: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED claim #4
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,EQUIV_ADDS_SAME_NUMBER,ADDS_TOPS_AND_BOTTOMS,MIXED_SUBTRACTS_BACKWARDS,PERCENT_FROM_DIGITS
+FR6-OF of-concept #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  (48 ÷ 3) × 4 OF_SWAPS_NUMBERS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  48 ÷ 4 OF_DIVIDES_ONLY: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  48 × 4 OF_MULTIPLIES_BY_BOTTOM: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-concept #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  (100 ÷ 3) × 10 OF_SWAPS_NUMBERS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  100 ÷ 10 OF_DIVIDES_ONLY: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  100 × 10 OF_MULTIPLIES_BY_BOTTOM: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-concept #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  (55 ÷ 4) × 5 OF_SWAPS_NUMBERS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  55 ÷ 5 OF_DIVIDES_ONLY: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  55 × 5 OF_MULTIPLIES_BY_BOTTOM: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-concept #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  (88 ÷ 3) × 4 OF_SWAPS_NUMBERS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  88 ÷ 4 OF_DIVIDES_ONLY: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  88 × 4 OF_MULTIPLIES_BY_BOTTOM: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-concept #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  (100 ÷ 8) × 10 OF_SWAPS_NUMBERS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  100 ÷ 10 OF_DIVIDES_ONLY: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  100 × 10 OF_MULTIPLIES_BY_BOTTOM: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-whole #0
+practice=fit for practice
+evidence=practice only
+hidden=OF_SWAPS_NUMBERS
+  19 OF_DIVIDES_ONLY: weak; guess yes 0.5 (a simple guess gives it: putting 76 over 4); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  304 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 4 by 76); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-whole #1
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY,OF_SWAPS_NUMBERS
+  1600 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 10 by 160); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-whole #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  21 OF_DIVIDES_ONLY: weak; guess yes 0.5 (a simple guess gives it: putting 84 over 4); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  112 OF_SWAPS_NUMBERS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  336 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 4 by 84); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-whole #3
+practice=fit for practice
+evidence=practice only
+hidden=OF_SWAPS_NUMBERS
+  47 OF_DIVIDES_ONLY: weak; guess yes 0.5 (a simple guess gives it: putting 141 over 3); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  423 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 3 by 141); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-whole #4
+practice=fit for practice
+evidence=practice only
+hidden=OF_SWAPS_NUMBERS
+  13 OF_DIVIDES_ONLY: weak; guess yes 0.5 (a simple guess gives it: putting 156 over 12); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  1872 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 12 by 156); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-story #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=OF_SWAPS_NUMBERS,ANSWERS_A_DIFFERENT_QUESTION
+  37 OF_DIVIDES_ONLY: weak; guess yes 0.5 (a simple guess gives it: putting 185 over 5); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  111 STOPS_AFTER_FIRST_STEP: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  925 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 185 by 5); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-story #1
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY,OF_SWAPS_NUMBERS,STOPS_AFTER_FIRST_STEP,ANSWERS_A_DIFFERENT_QUESTION
+  896 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 224 by 4); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-story #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=OF_DIVIDES_ONLY,OF_SWAPS_NUMBERS,STOPS_AFTER_FIRST_STEP
+  126 ANSWERS_A_DIFFERENT_QUESTION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  567 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 189 by 3); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-story #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=OF_DIVIDES_ONLY,OF_SWAPS_NUMBERS,STOPS_AFTER_FIRST_STEP
+  243 ANSWERS_A_DIFFERENT_QUESTION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  2700 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 270 by 10); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-story #4
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY,OF_SWAPS_NUMBERS,STOPS_AFTER_FIRST_STEP,ANSWERS_A_DIFFERENT_QUESTION
+  584 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 292 by 2); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-equiv #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1% PERCENT_FROM_DIGITS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  5% PERCENT_FROM_DIGITS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  15% PERCENT_FROM_DIGITS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-equiv #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1% PERCENT_FROM_DIGITS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  25% PERCENT_FROM_DIGITS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  125% PERCENT_FROM_DIGITS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-equiv #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  2% PERCENT_FROM_DIGITS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  5% PERCENT_FROM_DIGITS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  25% PERCENT_FROM_DIGITS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-equiv #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1% PERCENT_FROM_DIGITS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  5% PERCENT_FROM_DIGITS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  15% PERCENT_FROM_DIGITS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-equiv #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1% PERCENT_FROM_DIGITS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip yes (a slip on the right answer (2%) gives it: one too few); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | numbers where the mix-up's answer is far from the right answer | work out what the other mix-ups would answer (a teacher question)
+  50% PERCENT_FROM_DIGITS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  150% PERCENT_FROM_DIGITS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-of #0
+practice=fit for practice
+evidence=practice only
+hidden=-
+  10 PERCENT_AS_PLAIN_NUMBER: weak; guess no 0.05 (no simple guess from the numbers gives it); copy yes; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where the mix-up's answer is not a number shown in the question | work out what the other mix-ups would answer (a teacher question)
+  580 PERCENT_AS_PLAIN_NUMBER: weak; guess yes 0.5 (a simple guess gives it: taking 10 from 590); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-of #1
+practice=fit for practice
+evidence=practice only
+hidden=-
+  73 PERCENT_AS_PLAIN_NUMBER: weak; guess yes 0.5 (a simple guess gives it: taking 75 from 148); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  75 PERCENT_AS_PLAIN_NUMBER: weak; guess no 0.05 (no simple guess from the numbers gives it); copy yes; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where the mix-up's answer is not a number shown in the question | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-of #2
+practice=fit for practice
+evidence=practice only
+hidden=-
+  20 PERCENT_AS_PLAIN_NUMBER: weak; guess no 0.05 (no simple guess from the numbers gives it); copy yes; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where the mix-up's answer is not a number shown in the question | work out what the other mix-ups would answer (a teacher question)
+  755 PERCENT_AS_PLAIN_NUMBER: weak; guess yes 0.5 (a simple guess gives it: taking 20 from 775); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-of #3
+practice=fit for practice
+evidence=practice only
+hidden=-
+  10 PERCENT_AS_PLAIN_NUMBER: weak; guess no 0.05 (no simple guess from the numbers gives it); copy yes; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where the mix-up's answer is not a number shown in the question | work out what the other mix-ups would answer (a teacher question)
+  560 PERCENT_AS_PLAIN_NUMBER: weak; guess yes 0.5 (a simple guess gives it: taking 10 from 570); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-of #4
+practice=fit for practice
+evidence=practice only
+hidden=-
+  75 PERCENT_AS_PLAIN_NUMBER: weak; guess no 0.05 (no simple guess from the numbers gives it); copy yes; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where the mix-up's answer is not a number shown in the question | work out what the other mix-ups would answer (a teacher question)
+  601 PERCENT_AS_PLAIN_NUMBER: weak; guess yes 0.5 (a simple guess gives it: taking 75 from 676); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-story #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=ANSWERS_A_DIFFERENT_QUESTION
+  73 STOPS_AFTER_FIRST_STEP: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  345 PERCENT_AS_PLAIN_NUMBER: weak; guess yes 0.5 (a simple guess gives it: taking 20 from 365); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-story #1
+practice=fit for practice
+evidence=practice only
+hidden=STOPS_AFTER_FIRST_STEP,ANSWERS_A_DIFFERENT_QUESTION
+  50 PERCENT_AS_PLAIN_NUMBER: weak; guess no 0.05 (no simple guess from the numbers gives it); copy yes; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where the mix-up's answer is not a number shown in the question | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-story #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=ANSWERS_A_DIFFERENT_QUESTION
+  97 STOPS_AFTER_FIRST_STEP: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  465 PERCENT_AS_PLAIN_NUMBER: weak; guess yes 0.5 (a simple guess gives it: taking 20 from 485); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-story #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=STOPS_AFTER_FIRST_STEP
+  10 PERCENT_AS_PLAIN_NUMBER: weak; guess no 0.05 (no simple guess from the numbers gives it); copy yes; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where the mix-up's answer is not a number shown in the question | work out what the other mix-ups would answer (a teacher question)
+  324 ANSWERS_A_DIFFERENT_QUESTION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-story #4
+practice=fit for practice
+evidence=practice only
+hidden=STOPS_AFTER_FIRST_STEP,ANSWERS_A_DIFFERENT_QUESTION
+  50 PERCENT_AS_PLAIN_NUMBER: weak; guess no 0.05 (no simple guess from the numbers gives it); copy yes; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where the mix-up's answer is not a number shown in the question | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT claim #0
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,EQUIV_ADDS_SAME_NUMBER,ADDS_TOPS_AND_BOTTOMS,MIXED_SUBTRACTS_BACKWARDS
+  Yes, that's right PERCENT_FROM_DIGITS: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT claim #1
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,EQUIV_ADDS_SAME_NUMBER,ADDS_TOPS_AND_BOTTOMS,MIXED_SUBTRACTS_BACKWARDS
+  Yes, that's right PERCENT_FROM_DIGITS: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT claim #2
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,EQUIV_ADDS_SAME_NUMBER,ADDS_TOPS_AND_BOTTOMS,MIXED_SUBTRACTS_BACKWARDS,PERCENT_FROM_DIGITS
+FR6-PERCENT claim #3
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,EQUIV_ADDS_SAME_NUMBER,ADDS_TOPS_AND_BOTTOMS,MIXED_SUBTRACTS_BACKWARDS
+  Yes, that's right PERCENT_FROM_DIGITS: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT claim #4
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING,EQUIV_ADDS_SAME_NUMBER,ADDS_TOPS_AND_BOTTOMS,MIXED_SUBTRACTS_BACKWARDS,PERCENT_FROM_DIGITS
+FR5-COMPARE name-shaded #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  3/1 PART_TO_PART: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  4/3 FRACTION_UPSIDE_DOWN: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR5-COMPARE name-shaded #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  2/6 PART_TO_PART: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  8/2 FRACTION_UPSIDE_DOWN: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR5-COMPARE name-shaded #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  3/1 PART_TO_PART: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  4/3 FRACTION_UPSIDE_DOWN: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR5-COMPARE name-shaded #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  3/1 PART_TO_PART: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  4/3 FRACTION_UPSIDE_DOWN: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR5-COMPARE name-shaded #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  6/2 PART_TO_PART: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  8/6 FRACTION_UPSIDE_DOWN: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR5-COMPARE compare-same-d #0
+practice=fit for practice
+evidence=practice only
+hidden=-
+FR5-COMPARE compare-same-d #1
+practice=fit for practice
+evidence=practice only
+hidden=-
+FR5-COMPARE compare-same-d #2
+practice=fit for practice
+evidence=practice only
+hidden=-
+FR5-COMPARE compare-same-d #3
+practice=fit for practice
+evidence=practice only
+hidden=-
+FR5-COMPARE compare-same-d #4
+practice=fit for practice
+evidence=practice only
+hidden=-
+FR5-COMPARE compare-unit #0
+practice=fit for practice
+evidence=practice only
+hidden=-
+  1/6 WHOLE_NUMBER_THINKING: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-COMPARE compare-unit #1
+practice=fit for practice
+evidence=practice only
+hidden=-
+  1/6 WHOLE_NUMBER_THINKING: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-COMPARE compare-unit #2
+practice=fit for practice
+evidence=practice only
+hidden=-
+  1/5 WHOLE_NUMBER_THINKING: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-COMPARE compare-unit #3
+practice=fit for practice
+evidence=practice only
+hidden=-
+  1/6 WHOLE_NUMBER_THINKING: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-COMPARE compare-unit #4
+practice=fit for practice
+evidence=practice only
+hidden=-
+  1/4 WHOLE_NUMBER_THINKING: weak; guess yes 0.5 (a tap at random lands on it 1 time in 2); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-EQUIV equiv-choose #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  5/6 EQUIV_ADDS_SAME_NUMBER: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  7/8 EQUIV_ADDS_SAME_NUMBER: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  4/2 EQUIV_CHANGES_ONE_PART: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR5-EQUIV equiv-choose #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  3/6 EQUIV_ADDS_SAME_NUMBER: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  5/8 EQUIV_ADDS_SAME_NUMBER: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  2/4 EQUIV_CHANGES_ONE_PART: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR5-EQUIV equiv-choose #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  5/7 EQUIV_ADDS_SAME_NUMBER: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  10/12 EQUIV_ADDS_SAME_NUMBER: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  4/3 EQUIV_CHANGES_ONE_PART: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR5-EQUIV equiv-choose #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  5/6 EQUIV_ADDS_SAME_NUMBER: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  7/8 EQUIV_ADDS_SAME_NUMBER: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  4/2 EQUIV_CHANGES_ONE_PART: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR5-EQUIV equiv-choose #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  5/8 EQUIV_ADDS_SAME_NUMBER: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  13/16 EQUIV_ADDS_SAME_NUMBER: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+  4/4 EQUIV_CHANGES_ONE_PART: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR5-EQUIV equiv-missing #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  10 EQUIV_ADDS_SAME_NUMBER: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR5-EQUIV equiv-missing #1
+practice=fit for practice
+evidence=practice only
+hidden=-
+  6 EQUIV_ADDS_SAME_NUMBER: weak; guess yes 0.5 (a simple guess gives it: adding 1 and 5); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR5-EQUIV equiv-missing #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  10 EQUIV_ADDS_SAME_NUMBER: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR5-EQUIV equiv-missing #3
+practice=fit for practice
+evidence=practice only
+hidden=-
+  5 EQUIV_ADDS_SAME_NUMBER: weak; guess yes 0.5 (a simple guess gives it: adding 1 and 4); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR5-EQUIV equiv-missing #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  8 EQUIV_ADDS_SAME_NUMBER: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR5-ADDSUB add-sub #0
+practice=fit for practice
+evidence=practice only
+hidden=NO_COMMON_DENOMINATOR
+  14/16 ADDS_TOPS_AND_BOTTOMS: weak; guess yes 0.5 (a simple guess gives it: putting 7 over 8); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR5-ADDSUB add-sub #1
+practice=fit for practice
+evidence=practice only
+hidden=ADDS_TOPS_AND_BOTTOMS,NO_COMMON_DENOMINATOR
+FR5-ADDSUB add-sub #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=NO_COMMON_DENOMINATOR
+  13/20 ADDS_TOPS_AND_BOTTOMS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR5-ADDSUB add-sub #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=NO_COMMON_DENOMINATOR
+  6/16 ADDS_TOPS_AND_BOTTOMS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR5-ADDSUB add-sub #4
+practice=fit for practice
+evidence=practice only
+hidden=ADDS_TOPS_AND_BOTTOMS,NO_COMMON_DENOMINATOR
+FR5-OF of-whole #0
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY,OF_SWAPS_NUMBERS
+  90 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 3 by 30); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR5-OF of-whole #1
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY,OF_SWAPS_NUMBERS
+  75 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 5 by 15); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR5-OF of-whole #2
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY,OF_SWAPS_NUMBERS
+  117 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 3 by 39); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR5-OF of-whole #3
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY,OF_SWAPS_NUMBERS
+  60 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 2 by 30); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR5-OF of-whole #4
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY,OF_SWAPS_NUMBERS
+  175 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 5 by 35); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE compare-symbol #0
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING
+FR6-COMPARE compare-symbol #1
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING
+FR6-COMPARE compare-symbol #2
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING
+FR6-COMPARE compare-symbol #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  > WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE compare-symbol #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  < WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE biggest-of-three #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1/8 WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE biggest-of-three #1
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING
+FR6-COMPARE biggest-of-three #2
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING
+FR6-COMPARE biggest-of-three #3
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING
+FR6-COMPARE biggest-of-three #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1/4 WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-COMPARE compare-story #0
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING
+FR6-COMPARE compare-story #1
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING
+FR6-COMPARE compare-story #2
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING
+FR6-COMPARE compare-story #3
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING
+FR6-COMPARE compare-story #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Annelie WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV equiv-odd-one-out #0
+practice=fit for practice
+evidence=practice only
+hidden=-
+FR6-EQUIV equiv-odd-one-out #1
+practice=fit for practice
+evidence=practice only
+hidden=-
+FR6-EQUIV equiv-odd-one-out #2
+practice=fit for practice
+evidence=practice only
+hidden=-
+FR6-EQUIV equiv-odd-one-out #3
+practice=fit for practice
+evidence=practice only
+hidden=-
+FR6-EQUIV equiv-odd-one-out #4
+practice=fit for practice
+evidence=practice only
+hidden=-
+FR6-EQUIV simplify #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  2/15 EQUIV_CHANGES_ONE_PART: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  10/3 EQUIV_CHANGES_ONE_PART: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  2/7 EQUIV_ADDS_SAME_NUMBER: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV simplify #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  5/12 EQUIV_CHANGES_ONE_PART: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  10/6 EQUIV_CHANGES_ONE_PART: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  5/7 EQUIV_ADDS_SAME_NUMBER: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip yes (a slip on the right answer (5/6) gives it: bottom number one off); other not checked; format true; better: numbers where the mix-up's answer is far from the right answer | work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV simplify #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1/24 EQUIV_CHANGES_ONE_PART: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  6/4 EQUIV_CHANGES_ONE_PART: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  1/19 EQUIV_ADDS_SAME_NUMBER: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV simplify #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  2/15 EQUIV_CHANGES_ONE_PART: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  10/3 EQUIV_CHANGES_ONE_PART: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  2/7 EQUIV_ADDS_SAME_NUMBER: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV simplify #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  3/60 EQUIV_CHANGES_ONE_PART: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  18/10 EQUIV_CHANGES_ONE_PART: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  3/45 EQUIV_ADDS_SAME_NUMBER: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV equiv-story #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1 EQUIV_CHANGES_ONE_PART: weak; guess no 0.05 (no simple guess from the numbers gives it); copy yes; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where the mix-up's answer is not a number shown in the question | work out what the other mix-ups would answer (a teacher question)
+  10 EQUIV_ADDS_SAME_NUMBER: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV equiv-story #1
+practice=fit for practice
+evidence=practice only
+hidden=-
+  2 EQUIV_CHANGES_ONE_PART: weak; guess yes 0.5 (a simple guess gives it: putting 10 over 5); copy yes; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where the mix-up's answer is not a number shown in the question | work out what the other mix-ups would answer (a teacher question)
+  7 EQUIV_ADDS_SAME_NUMBER: weak; guess yes 0.5 (a simple guess gives it: adding 5 and 2); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV equiv-story #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  2 EQUIV_CHANGES_ONE_PART: weak; guess no 0.05 (no simple guess from the numbers gives it); copy yes; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where the mix-up's answer is not a number shown in the question | work out what the other mix-ups would answer (a teacher question)
+  11 EQUIV_ADDS_SAME_NUMBER: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV equiv-story #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1 EQUIV_CHANGES_ONE_PART: weak; guess no 0.05 (no simple guess from the numbers gives it); copy yes; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where the mix-up's answer is not a number shown in the question | work out what the other mix-ups would answer (a teacher question)
+  10 EQUIV_ADDS_SAME_NUMBER: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-EQUIV equiv-story #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  2 EQUIV_CHANGES_ONE_PART: weak; guess no 0.05 (no simple guess from the numbers gives it); copy yes; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where the mix-up's answer is not a number shown in the question | work out what the other mix-ups would answer (a teacher question)
+  17 EQUIV_ADDS_SAME_NUMBER: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-estimate #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Less than 1 ADDS_TOPS_AND_BOTTOMS: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-estimate #1
+practice=fit for practice
+evidence=practice only
+hidden=ADDS_TOPS_AND_BOTTOMS
+FR6-ADDSUB add-estimate #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Less than 1 ADDS_TOPS_AND_BOTTOMS: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-estimate #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Less than 1 ADDS_TOPS_AND_BOTTOMS: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-estimate #4
+practice=fit for practice
+evidence=practice only
+hidden=ADDS_TOPS_AND_BOTTOMS
+FR6-ADDSUB add-missing #0
+practice=fit for practice
+evidence=practice only
+hidden=-
+  3/6 NO_COMMON_DENOMINATOR: weak; guess yes 0.5 (a simple guess gives it: putting 3 over 6); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  3/3 ADDS_TOPS_AND_BOTTOMS: weak; guess yes 0.5 (a simple guess gives it: taking 2 from 3); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-missing #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  9/12 NO_COMMON_DENOMINATOR: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  9/8 ADDS_TOPS_AND_BOTTOMS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-missing #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  5/8 NO_COMMON_DENOMINATOR: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  5/6 ADDS_TOPS_AND_BOTTOMS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-missing #3
+practice=fit for practice
+evidence=practice only
+hidden=-
+  3/6 NO_COMMON_DENOMINATOR: weak; guess yes 0.5 (a simple guess gives it: putting 3 over 6); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  3/3 ADDS_TOPS_AND_BOTTOMS: weak; guess yes 0.5 (a simple guess gives it: taking 2 from 3); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB add-missing #4
+practice=fit for practice
+evidence=practice only
+hidden=-
+  6/12 NO_COMMON_DENOMINATOR: weak; guess yes 0.5 (a simple guess gives it: putting 6 over 12); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  6/6 ADDS_TOPS_AND_BOTTOMS: weak; guess yes 0.5 (a simple guess gives it: taking 5 from 6); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB difference-story #0
+practice=fit for practice
+evidence=practice only
+hidden=ADDS_TOPS_AND_BOTTOMS,NO_COMMON_DENOMINATOR
+  3/6 WRONG_OPERATION: weak; guess yes 0.5 (a simple guess gives it: putting 3 over 6); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB difference-story #1
+practice=fit for practice
+evidence=practice only
+hidden=ADDS_TOPS_AND_BOTTOMS
+  2/10 NO_COMMON_DENOMINATOR: weak; guess yes 0.5 (a simple guess gives it: putting 1 over 5); copy no; slip yes (a slip on the right answer (1/10) gives it: top number one off); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | numbers where the mix-up's answer is far from the right answer | work out what the other mix-ups would answer (a teacher question)
+  5/10 WRONG_OPERATION: weak; guess yes 0.5 (a simple guess gives it: putting 5 over 10); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB difference-story #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=ADDS_TOPS_AND_BOTTOMS
+  2/6 NO_COMMON_DENOMINATOR: weak; guess yes 0.5 (a simple guess gives it: putting 1 over 3); copy no; slip yes (a slip on the right answer (1/6) gives it: top number one off); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | numbers where the mix-up's answer is far from the right answer | work out what the other mix-ups would answer (a teacher question)
+  5/6 WRONG_OPERATION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB difference-story #3
+practice=fit for practice
+evidence=practice only
+hidden=ADDS_TOPS_AND_BOTTOMS,WRONG_OPERATION
+  3/6 NO_COMMON_DENOMINATOR: weak; guess yes 0.5 (a simple guess gives it: putting 3 over 6); copy no; slip yes (a slip on the right answer (2/6) gives it: top number one off); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | numbers where the mix-up's answer is far from the right answer | work out what the other mix-ups would answer (a teacher question)
+FR6-ADDSUB difference-story #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=ADDS_TOPS_AND_BOTTOMS
+  5/10 NO_COMMON_DENOMINATOR: weak; guess yes 0.5 (a simple guess gives it: putting 5 over 10); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  1 1/10 WRONG_OPERATION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED mixed-compare #0
+practice=fit for practice
+evidence=practice only
+hidden=MIXED_CONVERSION
+FR6-MIXED mixed-compare #1
+practice=fit for practice
+evidence=practice only
+hidden=MIXED_CONVERSION
+FR6-MIXED mixed-compare #2
+practice=fit for practice
+evidence=practice only
+hidden=MIXED_CONVERSION
+FR6-MIXED mixed-compare #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  14/4 MIXED_CONVERSION: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip yes (a slip on the right answer (3 3/4) gives it: top number one off); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | numbers where the mix-up's answer is far from the right answer | work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED mixed-compare #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  38/8 MIXED_CONVERSION: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip yes (a slip on the right answer (4 7/8) gives it: top number one off); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | numbers where the mix-up's answer is far from the right answer | work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED mixed-to-improper #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  7/3 MIXED_CONVERSION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  5/3 MIXED_CONVERSION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  41/3 MIXED_CONVERSION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED mixed-to-improper #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  8/8 MIXED_CONVERSION: weak; guess yes 0.5 (a simple guess gives it: taking 7 from 8); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  17/8 MIXED_CONVERSION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED mixed-to-improper #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  9/4 MIXED_CONVERSION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  6/4 MIXED_CONVERSION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  51/4 MIXED_CONVERSION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED mixed-to-improper #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  11/3 MIXED_CONVERSION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  6/3 MIXED_CONVERSION: weak; guess yes 0.5 (a simple guess gives it: taking 2 from 4); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  42/3 MIXED_CONVERSION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED mixed-to-improper #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  43/8 MIXED_CONVERSION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  12/8 MIXED_CONVERSION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  57/8 MIXED_CONVERSION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED improper-to-mixed #0
+practice=fit for practice
+evidence=practice only
+hidden=MIXED_CONVERSION
+FR6-MIXED improper-to-mixed #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  9 2/10 MIXED_CONVERSION: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-MIXED improper-to-mixed #2
+practice=fit for practice
+evidence=practice only
+hidden=MIXED_CONVERSION
+FR6-MIXED improper-to-mixed #3
+practice=fit for practice
+evidence=practice only
+hidden=MIXED_CONVERSION
+FR6-MIXED improper-to-mixed #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  9 6/10 MIXED_CONVERSION: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-compare #0
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY
+FR6-OF of-compare #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1/10 of 100 OF_DIVIDES_ONLY: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-compare #2
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY
+FR6-OF of-compare #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  They are the same OF_DIVIDES_ONLY: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-compare #4
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY
+FR6-OF of-dots #0
+practice=fit for practice
+evidence=practice only
+hidden=OF_SWAPS_NUMBERS
+  5 OF_DIVIDES_ONLY: weak; guess yes 0.5 (a simple guess gives it: putting 15 over 3); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  45 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 15 by 3); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-dots #1
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY,OF_SWAPS_NUMBERS
+  180 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 30 by 6); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-dots #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  6 OF_DIVIDES_ONLY: weak; guess yes 0.5 (a simple guess gives it: putting 18 over 3); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  27 OF_SWAPS_NUMBERS: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+  54 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 18 by 3); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-dots #3
+practice=fit for practice
+evidence=practice only
+hidden=OF_SWAPS_NUMBERS
+  9 OF_DIVIDES_ONLY: weak; guess yes 0.5 (a simple guess gives it: putting 27 over 3); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  81 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 27 by 3); copy no; slip yes (a slip on the right answer (18) gives it: digits swapped); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | numbers where the mix-up's answer is far from the right answer | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-dots #4
+practice=fit for practice
+evidence=practice only
+hidden=-
+  5 OF_DIVIDES_ONLY: weak; guess yes 0.5 (a simple guess gives it: putting 30 over 6); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  36 OF_SWAPS_NUMBERS: weak; guess yes 0.5 (a simple guess gives it: adding 30 and 6); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+  180 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 30 by 6); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-missing-whole #0
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY
+FR6-OF of-missing-whole #1
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY
+FR6-OF of-missing-whole #2
+practice=fit for practice
+evidence=practice only
+hidden=-
+  18 OF_DIVIDES_ONLY: weak; guess yes 0.5 (a simple guess gives it: putting 54 over 3); copy no; slip yes (a slip on the right answer (81) gives it: digits swapped); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | numbers where the mix-up's answer is far from the right answer | work out what the other mix-ups would answer (a teacher question)
+FR6-OF of-missing-whole #3
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY
+FR6-OF of-missing-whole #4
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY
+FR6-PERCENT percent-to-fraction #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1/20 PERCENT_FROM_DIGITS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-to-fraction #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1/4 PERCENT_FROM_DIGITS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-to-fraction #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1/40 PERCENT_FROM_DIGITS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-to-fraction #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1/20 PERCENT_FROM_DIGITS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-to-fraction #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1/2 PERCENT_FROM_DIGITS: supporting; guess yes 0.25 (a tap at random lands on it 1 time in 4); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-compare #0
+practice=fit for practice
+evidence=practice only
+hidden=PERCENT_AS_PLAIN_NUMBER
+FR6-PERCENT percent-compare #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  75% of 76 PERCENT_AS_PLAIN_NUMBER: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-compare #2
+practice=fit for practice
+evidence=practice only
+hidden=PERCENT_AS_PLAIN_NUMBER
+FR6-PERCENT percent-compare #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1/5 of 280 PERCENT_AS_PLAIN_NUMBER: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-compare #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1/5 of 1 270 PERCENT_AS_PLAIN_NUMBER: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-missing-whole #0
+practice=fit for practice
+evidence=practice only
+hidden=-
+  93 PERCENT_AS_PLAIN_NUMBER: weak; guess yes 0.5 (a simple guess gives it: adding 20 and 73); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-missing-whole #1
+practice=fit for practice
+evidence=practice only
+hidden=-
+  96 PERCENT_AS_PLAIN_NUMBER: weak; guess yes 0.5 (a simple guess gives it: adding 50 and 46); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-missing-whole #2
+practice=fit for practice
+evidence=practice only
+hidden=-
+  117 PERCENT_AS_PLAIN_NUMBER: weak; guess yes 0.5 (a simple guess gives it: adding 20 and 97); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-missing-whole #3
+practice=fit for practice
+evidence=practice only
+hidden=-
+  46 PERCENT_AS_PLAIN_NUMBER: weak; guess yes 0.5 (a simple guess gives it: adding 10 and 36); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR6-PERCENT percent-missing-whole #4
+practice=fit for practice
+evidence=practice only
+hidden=-
+  261 PERCENT_AS_PLAIN_NUMBER: weak; guess yes 0.5 (a simple guess gives it: adding 50 and 211); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR5-COMPARE compare-symbol #0
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING
+FR5-COMPARE compare-symbol #1
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING
+FR5-COMPARE compare-symbol #2
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING
+FR5-COMPARE compare-symbol #3
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING
+FR5-COMPARE compare-symbol #4
+practice=fit for practice
+evidence=practice only
+hidden=WHOLE_NUMBER_THINKING
+FR5-COMPARE biggest-of-three #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1/8 WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-COMPARE biggest-of-three #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1/8 WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-COMPARE biggest-of-three #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1/10 WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-COMPARE biggest-of-three #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1/8 WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-COMPARE biggest-of-three #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1/6 WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip no (no simple slip on the right answer gives it); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-COMPARE compare-story #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Bongani WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-COMPARE compare-story #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Lwazi WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-COMPARE compare-story #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Kagiso WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-COMPARE compare-story #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Bongani WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-COMPARE compare-story #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Annelie WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-EQUIV equiv-odd-one-out #0
+practice=fit for practice
+evidence=practice only
+hidden=-
+FR5-EQUIV equiv-odd-one-out #1
+practice=fit for practice
+evidence=practice only
+hidden=-
+FR5-EQUIV equiv-odd-one-out #2
+practice=fit for practice
+evidence=practice only
+hidden=-
+FR5-EQUIV equiv-odd-one-out #3
+practice=fit for practice
+evidence=practice only
+hidden=-
+FR5-EQUIV equiv-odd-one-out #4
+practice=fit for practice
+evidence=practice only
+hidden=-
+FR5-EQUIV equiv-same-amount #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Naledi WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-EQUIV equiv-same-amount #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Mpho WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-EQUIV equiv-same-amount #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Mpho WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-EQUIV equiv-same-amount #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Pieter WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-EQUIV equiv-same-amount #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Refilwe WHOLE_NUMBER_THINKING: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-EQUIV equiv-story #0
+practice=fit for practice
+evidence=practice only
+hidden=-
+  1 EQUIV_CHANGES_ONE_PART: weak; guess yes 0.5 (a simple guess gives it: taking 1 from 2); copy yes; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where the mix-up's answer is not a number shown in the question | work out what the other mix-ups would answer (a teacher question)
+  7 EQUIV_ADDS_SAME_NUMBER: weak; guess yes 0.5 (a simple guess gives it: taking 1 from 8); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR5-EQUIV equiv-story #1
+practice=fit for practice
+evidence=practice only
+hidden=-
+  1 EQUIV_CHANGES_ONE_PART: weak; guess no 0.05 (no simple guess from the numbers gives it); copy yes; slip yes (a slip on the right answer (2) gives it: one too few); other not checked; format true; better: numbers where the mix-up's answer is not a number shown in the question | numbers where the mix-up's answer is far from the right answer | work out what the other mix-ups would answer (a teacher question)
+  5 EQUIV_ADDS_SAME_NUMBER: weak; guess yes 0.5 (a simple guess gives it: adding 4 and 1); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR5-EQUIV equiv-story #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1 EQUIV_CHANGES_ONE_PART: weak; guess no 0.05 (no simple guess from the numbers gives it); copy yes; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where the mix-up's answer is not a number shown in the question | work out what the other mix-ups would answer (a teacher question)
+  10 EQUIV_ADDS_SAME_NUMBER: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR5-EQUIV equiv-story #3
+practice=fit for practice
+evidence=practice only
+hidden=-
+  1 EQUIV_CHANGES_ONE_PART: weak; guess yes 0.5 (a simple guess gives it: taking 1 from 2); copy yes; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where the mix-up's answer is not a number shown in the question | work out what the other mix-ups would answer (a teacher question)
+  7 EQUIV_ADDS_SAME_NUMBER: weak; guess yes 0.5 (a simple guess gives it: taking 1 from 8); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR5-EQUIV equiv-story #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  1 EQUIV_CHANGES_ONE_PART: weak; guess no 0.05 (no simple guess from the numbers gives it); copy yes; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where the mix-up's answer is not a number shown in the question | work out what the other mix-ups would answer (a teacher question)
+  13 EQUIV_ADDS_SAME_NUMBER: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR5-ADDSUB add-estimate #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Less than 1 ADDS_TOPS_AND_BOTTOMS: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-ADDSUB add-estimate #1
+practice=fit for practice
+evidence=practice only
+hidden=ADDS_TOPS_AND_BOTTOMS
+FR5-ADDSUB add-estimate #2
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Less than 1 ADDS_TOPS_AND_BOTTOMS: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-ADDSUB add-estimate #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=-
+  Less than 1 ADDS_TOPS_AND_BOTTOMS: supporting; guess yes 0.3333333333333333 (a tap at random lands on it 1 time in 3); copy not checked; slip not checked (the answer is not a number); other not checked; format false; better: a typed version of the question, so the child has to produce the answer | more choices, including other mix-ups' answers | work out what the other mix-ups would answer (a teacher question)
+FR5-ADDSUB add-estimate #4
+practice=fit for practice
+evidence=practice only
+hidden=ADDS_TOPS_AND_BOTTOMS
+FR5-ADDSUB add-missing #0
+practice=fit for practice
+evidence=practice only
+hidden=NO_COMMON_DENOMINATOR,ADDS_TOPS_AND_BOTTOMS
+FR5-ADDSUB add-missing #1
+practice=fit for practice
+evidence=practice only
+hidden=NO_COMMON_DENOMINATOR,ADDS_TOPS_AND_BOTTOMS
+FR5-ADDSUB add-missing #2
+practice=fit for practice
+evidence=practice only
+hidden=NO_COMMON_DENOMINATOR,ADDS_TOPS_AND_BOTTOMS
+FR5-ADDSUB add-missing #3
+practice=fit for practice
+evidence=practice only
+hidden=NO_COMMON_DENOMINATOR,ADDS_TOPS_AND_BOTTOMS
+FR5-ADDSUB add-missing #4
+practice=fit for practice
+evidence=practice only
+hidden=NO_COMMON_DENOMINATOR,ADDS_TOPS_AND_BOTTOMS
+FR5-ADDSUB difference-story #0
+practice=fit for practice
+evidence=counts only with other answers
+hidden=ADDS_TOPS_AND_BOTTOMS,NO_COMMON_DENOMINATOR
+  3/4 WRONG_OPERATION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR5-ADDSUB difference-story #1
+practice=fit for practice
+evidence=counts only with other answers
+hidden=ADDS_TOPS_AND_BOTTOMS,NO_COMMON_DENOMINATOR
+  5/10 WRONG_OPERATION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR5-ADDSUB difference-story #2
+practice=fit for practice
+evidence=practice only
+hidden=ADDS_TOPS_AND_BOTTOMS,NO_COMMON_DENOMINATOR
+  1 WRONG_OPERATION: weak; guess yes 0.5 (a simple guess gives it: taking 2 from 3); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR5-ADDSUB difference-story #3
+practice=fit for practice
+evidence=counts only with other answers
+hidden=ADDS_TOPS_AND_BOTTOMS,NO_COMMON_DENOMINATOR
+  1 1/4 WRONG_OPERATION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR5-ADDSUB difference-story #4
+practice=fit for practice
+evidence=counts only with other answers
+hidden=ADDS_TOPS_AND_BOTTOMS,NO_COMMON_DENOMINATOR
+  1 1/10 WRONG_OPERATION: supporting; guess no 0.05 (no simple guess from the numbers gives it); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: work out what the other mix-ups would answer (a teacher question)
+FR5-OF of-dots #0
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY,OF_SWAPS_NUMBERS
+  63 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 21 by 3); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR5-OF of-dots #1
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY,OF_SWAPS_NUMBERS
+  50 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 10 by 5); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR5-OF of-dots #2
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY,OF_SWAPS_NUMBERS
+  72 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 24 by 3); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR5-OF of-dots #3
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY,OF_SWAPS_NUMBERS
+  36 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 18 by 2); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR5-OF of-dots #4
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY,OF_SWAPS_NUMBERS
+  100 OF_MULTIPLIES_BY_BOTTOM: weak; guess yes 0.5 (a simple guess gives it: multiplying 20 by 5); copy no; slip no (no simple slip on the right answer gives it); other not checked; format true; better: numbers where no simple guess gives the mix-up's answer | work out what the other mix-ups would answer (a teacher question)
+FR5-OF of-missing-whole #0
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY
+FR5-OF of-missing-whole #1
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY
+FR5-OF of-missing-whole #2
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY
+FR5-OF of-missing-whole #3
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY
+FR5-OF of-missing-whole #4
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY
+FR5-OF of-compare #0
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY
+FR5-OF of-compare #1
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY
+FR5-OF of-compare #2
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY
+FR5-OF of-compare #3
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY
+FR5-OF of-compare #4
+practice=fit for practice
+evidence=practice only
+hidden=OF_DIVIDES_ONLY

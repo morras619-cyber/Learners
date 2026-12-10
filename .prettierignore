@@ -6,3 +6,9 @@ test-results
 package-lock.json
 AGENTS.md
 src/generated
+
+# Sealed hidden test sets: byte-exact, fingerprinted; never reformat.
+data/simulation/hidden/set-*.json
+!data/simulation/hidden/set-*.seal.json
+data/simulation/hidden/teach-*.json
+!data/simulation/hidden/teach-*.seal.json
