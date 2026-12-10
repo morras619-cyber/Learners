@@ -149,6 +149,9 @@ export async function topicContent(db: Db, learner: Learner, topicId: string, al
       earlier: { select: { earlierSkillId: true } },
       items: {
         where: { status: { in: statuses }, objective: { status: { in: statuses } } },
+        // A fixed order, so the same seed always picks the same questions (an unordered list
+        // follows where rows happen to sit in the database, which changes when one is updated).
+        orderBy: [{ category: "asc" }, { generatorKey: "asc" }],
         select: {
           id: true,
           category: true,
