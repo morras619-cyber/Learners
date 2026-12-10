@@ -126,7 +126,7 @@ describe("parent journey words (I4)", () => {
   it("a check under way while practising never calls it forgetting, and says what happens next", () => {
     const text = decisionWords(decision("not_shown_while_practising", "x", 1), "Thabo", answers);
     expect(text).toMatch(/one-week check/);
-    expect(text).toMatch(/check again in a day or two, without help/);
+    expect(text).toMatch(/practise it a bit more, then check again without help/);
   });
 
   it("shows the next check date, and the practice history in South African dates", () => {
@@ -138,7 +138,7 @@ describe("parent journey words (I4)", () => {
       "Thabo",
       "2027-03-05",
     );
-    expect(v.next).toBe("A short check from 12 Mar, with no lesson or hints in between.");
+    expect(v.next).toBe("A short check from 12 Mar, done without hints.");
     expect(v.practice).toBe("Worked on this on 4 days since 1 Mar; last on 4 Mar.");
     const due = journeyForParent(
       journey({ phase: "waiting_for_later_check", nextDueOn: new Date("2027-03-05T00:00:00Z") }),
@@ -159,5 +159,42 @@ describe("parent journey words (I4)", () => {
       "3 Mar: this mix-up also showed while Thabo was working on another mix-up. Noted, but it doesn't change anything here.",
     ]);
     expect(v.timeline).toEqual([]);
+  });
+
+  it("still there while practising is never called remembered (finished status)", () => {
+    const finished = (kind: "remembered" | "alone_while_practising") =>
+      journeyForParent(
+        journey({ phase: "finished", finished: true, decisions: [decision(kind, "x", 2)] }),
+        "Thabo",
+        "2027-03-30",
+      ).status;
+    expect(finished("remembered")).toMatch(/still there at the later checks/);
+    expect(finished("alone_while_practising")).not.toMatch(/still there at the later checks/);
+    expect(finished("alone_while_practising")).toMatch(/don't know yet whether it stays/);
+  });
+
+  it("'the same mix-up came back' only when the engine's note says it showed again", () => {
+    const words = (note: string) => decisionWords(decision("retaught", note), "Thabo", answers);
+    expect(
+      words("the mix-up showed again at the check: taught again with the explanation that worked"),
+    ).toMatch(/^The same mix-up came back/);
+    expect(words("taught again after a catch-up check was not passed")).not.toMatch(/came back/);
+  });
+
+  it("going over it again says a lesson is included only when the engine gives one", () => {
+    const words = (note: string) =>
+      decisionWords(decision("revision_needed", note), "Thabo", answers);
+    expect(
+      words(
+        "revision needed: practising with less help, then checking alone again; no new lesson (the mix-up did not show)",
+      ),
+    ).not.toMatch(/lesson/);
+    expect(words("revision needed")).toMatch(/short lesson/);
+  });
+
+  it("right answers straight after a lesson are a good start, not 'without help' ability", () => {
+    expect(decisionWords(decision("explanation_worked"), "Thabo", answers)).not.toMatch(
+      /without help/,
+    );
   });
 });

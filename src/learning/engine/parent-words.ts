@@ -79,9 +79,9 @@ function referralWords(note: string, name: string): string {
   if (note.startsWith("no progress") || note.startsWith("no clear progress"))
     return `After many sessions, ${name} isn't yet making progress on the questions done without help.`;
   if (note.includes("two later checks") || note.startsWith("forgotten twice"))
-    return `Twice now, ${name} couldn't yet do this without help at a later check. Regular revision with you or the teacher will help.`;
+    return `Twice now, ${name} couldn't yet do this without help at a later check. Regular revision with you or the teacher can help.`;
   if (note.startsWith("still"))
-    return `Even after going over it again with extra support, ${name} can't yet do this without help at a later check. Regular revision with you or the teacher will help.`;
+    return `Even after going over it again with extra support, ${name} can't yet do this without help at a later check. Regular revision with you or the teacher can help.`;
   return `Learners can't help ${name} enough with this on its own yet.`;
 }
 
@@ -97,30 +97,34 @@ export function decisionWords(
   const check = checkName(d.laterCheck);
   switch (d.kind) {
     case "explanation_worked":
-      return `The lesson helped: ${name} could then answer new questions without help.`;
+      return `After the lesson, ${name} got the next few questions right alone. A good start; we'll check again over the coming days.`;
     case "b_helped":
-      return "The first explanation didn't help enough, so we taught it a different way. The second way helped.";
+      return `The first explanation didn't help enough, so we taught it a different way. After that, ${name} got more of the next questions right.`;
     case "b_not_shown":
       return `${name} improved. We can't say which explanation made the difference.`;
     case "independent_confirmed":
       return `${name} did this without help: ${right} of ${ev.length} new questions right, on ${days} ${days === 1 ? "day" : "days"}, including a story question.`;
     case "remembered":
-      return `At the ${check}, with no lesson in between, ${name} could still do it without help.`;
+      return `At the ${check}, after a break with no practice, ${name} could still do it without help.`;
     case "alone_while_practising":
       return `At the ${check}, ${name} did it without help. ${name} had also practised in the days before, so this shows it is still there with practice, not yet that it stays without practice.`;
     case "forgotten":
       return `At the ${check}, ${name} couldn't yet do this without help after a break. That is normal; we will teach it again.`;
     case "not_shown_while_practising":
-      return `At the ${check}, ${name} couldn't yet do this without help, even though ${name} has been practising. That can happen when practice still has help. We'll check again in a day or two, without help, before deciding what to do next.`;
+      return `At the ${check}, ${name} couldn't yet do this without help, even though ${name} has been practising. That can happen when practice still has help. We'll practise it a bit more, then check again without help before deciding what's next.`;
     case "practise_again":
-    case "revision_needed":
       return `${name} still does this best with a little help. We're practising it with less and less help, then checking again without help.`;
+    case "revision_needed":
+      return d.note.includes("no new lesson")
+        ? `${name} couldn't yet do this alone at the check, so we're going over it again with practice, then checking again without help.`
+        : `${name} couldn't yet do this alone at the check, so we're going over it again with a short lesson and practice, then checking again without help.`;
     case "retaught":
-      return d.mixUpShown
+      // policy.ts writes this note only when the mix-up showed again at the check.
+      return d.note.startsWith("the mix-up showed again")
         ? "The same mix-up came back, so we're teaching it again, starting with the explanation that helped before."
         : "We're teaching it again, starting with the explanation that helped before.";
     case "late_check_passed":
-      return `A later check, done late, went well. Because it was late, it doesn't tell us yet whether it stays at the usual time.`;
+      return `${name} did it without help at a later check that was done late. Because it was late, we don't know yet whether ${name} remembers it over time.`;
     case "late_check_failed":
       return `A later check, done late, didn't go well yet. We're teaching it again.`;
     case "not_yet_confirmed":
@@ -152,7 +156,7 @@ export function journeyForParent(
     case "starting":
     case "explaining":
       label = "Learning";
-      status = `${name} has started on this: a short lesson, then a few questions without help.`;
+      status = `${name} is learning this: a short lesson, then a few questions to try alone. If one way doesn't help, we try another.`;
       next = "More questions over the next few days, to see what has been learnt.";
       break;
     case "practising":
@@ -169,8 +173,8 @@ export function journeyForParent(
       label = "Waiting";
       status = `${name} has shown this without help. Now we wait, to see whether it stays.`;
       next = dueLater
-        ? `A short check from ${due}, with no lesson or hints in between.`
-        : "A short check is due now, with no lesson or hints in between.";
+        ? `A short check from ${due}, done without hints.`
+        : "A short check is due now, done without hints.";
       break;
     case "revising":
       label = "Going over it";
@@ -181,16 +185,22 @@ export function journeyForParent(
       label = "Finished";
       status = asked
         ? `Learners has done what it can on this for now.`
-        : last?.kind === "remembered" || last?.kind === "alone_while_practising"
+        : last?.kind === "remembered"
           ? `${name} can do this without help, and it was still there at the later checks.`
-          : last?.kind === "insufficient_recent_evidence"
-            ? "We don't know yet: there wasn't enough recent practice to tell."
-            : last?.kind === "not_yet_confirmed"
-              ? `${name} is improving, but we don't know yet whether ${name} can do this without help.`
-              : `This journey has ended.`;
+          : last?.kind === "alone_while_practising"
+            ? `${name} can do this without help while practising it. We don't know yet whether it stays without practice.`
+            : last?.kind === "late_check_passed"
+              ? `${name} did it without help at a late check. We don't know yet whether it stays.`
+              : last?.kind === "insufficient_recent_evidence"
+                ? "We don't know yet: there wasn't enough recent practice to tell."
+                : last?.kind === "not_yet_confirmed"
+                  ? `${name} is improving, but we don't know yet whether ${name} can do this without help.`
+                  : `This journey has ended.`;
       next = asked
         ? "See below for how you can help."
-        : "Nothing more for now. If the mix-up shows again, we'll start again from what helped.";
+        : last?.kind === "not_yet_confirmed"
+          ? "More practice will help; we'll start again from what helped."
+          : "Nothing more for now. If the mix-up shows again, we'll start again from what helped.";
       break;
   }
 
