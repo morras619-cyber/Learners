@@ -1,0 +1,79 @@
+/**
+ * A SUBJECT PACK: what the shared teaching engine needs from one subject, grade and topic. The
+ * engine (policy.ts) never knows the subject; a pack says which skills it covers, which
+ * question kinds can check each mix-up, and which rules apply.
+ *
+ * Only packs listed in ../packs/index.ts exist, and only Grade 6 fractions is implemented and
+ * tested. Nothing may claim the engine supports another subject or grade until its pack is
+ * built and tested (founder, 10 December 2026).
+ */
+import type { EngineRules } from "./rules";
+import type { EngineAnswer, QuestionKind, Purpose } from "./types";
+
+/** A real question chosen for one engine request (its content is the pack's own business). */
+export type PackQuestion = {
+  form: string;
+  skill: string;
+  category: string;
+  /** Identifies this exact question, so a journey never asks it twice. */
+  key: string;
+  /** Whether these numbers give the journey's mix-up its own predicted answer. */
+  showsMixUp: boolean;
+  question: unknown;
+};
+
+export type PackQuestionKind = {
+  /** The question generator (e.g. "compare-unit") and the skill it belongs to. */
+  form: string;
+  skill: string;
+  category: string;
+  multipleChoice: boolean;
+  choices: number;
+  /** Share of number choices whose predicted answers rate "supporting" or "strong" for the
+   * mix-up (1 when no mix-up is being checked). */
+  good: number;
+};
+
+export type CheckKinds = {
+  /** Kinds the engine checks with, taken in turn. */
+  kinds: PackQuestionKind[];
+  /** True when no kind is good enough for this mix-up, so weaker kinds are used (reported). */
+  weakOnly: boolean;
+  /** Unfamiliar-story ("application") kinds for the story check. */
+  application: PackQuestionKind[];
+};
+
+export interface SubjectPack {
+  /** Stable key stored with every journey (e.g. "grade6-fractions"). */
+  key: string;
+  /** Plain description, for reports and the founder: never shown as a claim to parents. */
+  label: string;
+  grades: number[];
+  /** Version of the question pool (stored with every journey; a change needs a new version). */
+  poolVersion: string;
+  /** The rules this pack runs with (the shared rules, adjusted only where approved). */
+  rules: EngineRules;
+  /** Whether the engine teaches this skill (a skill key from the pack's own data). */
+  covers(skillKey: string): boolean;
+  /** Question kinds that can check a mix-up (or the skill when no mix-up was seen). */
+  checkKinds(skillKey: string, code: string | null): CheckKinds;
+  /** Why a journey for this skill and mix-up cannot start yet, or null when it can. */
+  blocked(skillKey: string, code: string): string | null;
+  /** The question for one engine request (I3-0c): reproducible from `seed`; never a question
+   * already asked in this journey; separated from other mix-ups (see the pack). */
+  choose(input: {
+    code: string;
+    request: { kind: QuestionKind; purpose: Purpose };
+    asked: readonly { form: string; key: string }[];
+    exampleForm?: string;
+    seed: number;
+    language: string;
+    /** Questions the child already met elsewhere in the app (the pack's own key). */
+    avoid?: ReadonlySet<string>;
+  }): PackQuestion;
+  /** The key `avoid` uses for a question the child met anywhere in the app, from what an answer
+   * record stores (the question's prompt and right answer). */
+  seenKey(prompt: string, answer: string): string;
+  /** The child's first try as the engine reads it (null raw: "not sure"); null if unmarkable. */
+  answer(q: PackQuestion, raw: string | null): EngineAnswer | null;
+}

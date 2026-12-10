@@ -38,6 +38,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
     tests,
     missions,
     phones,
+    journeys,
   ] = await Promise.all([
     db.learnerProfile.findUniqueOrThrow({
       where: { id },
@@ -89,6 +90,8 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
             skill: { select: { code: true } },
             timeTakenMs: true,
             answeredAt: true,
+            // I3-0b: the teaching journey this answer belongs to (one owner per answer), if any.
+            skillJourney: { select: { mixUp: true, episode: true } },
             // Stage 49a: the tries after help that followed a wrong first answer.
             helpTries: {
               orderBy: { answeredAt: "asc" },
@@ -221,6 +224,47 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
       where: { learnerProfileId: id },
       select: { familyDevice: { select: { createdAt: true, lastUsedAt: true, revokedAt: true } } },
     }),
+    // Full-app integration I2: the teaching engine's record and conclusions, with evidence.
+    db.skillJourney.findMany({
+      where: { learnerProfileId: id },
+      orderBy: [{ createdAt: "asc" }, { episode: "asc" }],
+      select: {
+        skill: { select: { code: true } },
+        packKey: true,
+        rulesVersion: true,
+        poolVersion: true,
+        mixUp: true,
+        episode: true, // the episodes of one skill and mix-up share skill and mixUp
+        startMethod: true,
+        worked: true,
+        startedOn: true,
+        events: true,
+        phase: true,
+        nextDueOn: true,
+        finishedAt: true,
+        createdAt: true,
+        updatedAt: true,
+        decisions: {
+          orderBy: { seq: "asc" },
+          select: {
+            seq: true,
+            kind: true,
+            day: true,
+            decidedOn: true,
+            evidence: true,
+            independentOnly: true,
+            note: true,
+            rulesVersion: true,
+            laterCheck: true,
+            lateCheck: true,
+            practiceSessions: true,
+            daysSincePractice: true,
+            mixUpShown: true,
+            createdAt: true,
+          },
+        },
+      },
+    }),
   ]);
   await audit(db, {
     action: "learner.data_exported",
@@ -270,6 +314,18 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
       answers: answers.map(({ topic, ...a }) => ({ ...a, topic: topic.code })),
     })),
     dailyMissions: missions.map((m) => ({ ...m, day: m.day.toISOString().slice(0, 10) })),
+    /** The teaching engine's journey per skill: what happened (events, in order) and each
+     * conclusion with the answers it rests on (evidence = positions in the journey's answers). */
+    teachingJourneys: journeys.map(({ skill, startedOn, nextDueOn, decisions, ...j }) => ({
+      ...j,
+      skillCode: skill.code,
+      startedOn: startedOn.toISOString().slice(0, 10),
+      nextDueOn: nextDueOn?.toISOString().slice(0, 10) ?? null,
+      decisions: decisions.map((d) => ({
+        ...d,
+        decidedOn: d.decidedOn.toISOString().slice(0, 10),
+      })),
+    })),
   };
 }
 
@@ -295,7 +351,8 @@ export async function deleteChild(db: Db, parentId: string, childId: string, typ
       data: { withdrawnAt: new Date() },
     });
     // Removes the profile and, through the database's cascade rules, all practice sessions,
-    // answers, progress, XP, guardian links, log-in sessions, calendar events and study-plan settings.
+    // answers, progress, XP, guardian links, log-in sessions, calendar events, study-plan settings
+    // and the teaching engine's journeys and conclusions.
     const { count } = await tx.learnerProfile.deleteMany({
       where: { id: child.id, guardianLinks: { some: { userId: parentId } } },
     });

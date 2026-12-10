@@ -182,95 +182,101 @@ test("the demo parent sees Thabo's progress over time, and Thabo his next step",
   await expect(page.getByRole("button", { name: /Practise on my own/ })).toBeVisible();
 });
 
-test("acceptance 1, the screens: a child works through one round of steps in order", async ({
-  page,
-}) => {
-  test.setTimeout(120_000);
-  const email = uniqueEmail("loop");
-  await signUpConfirmedParent(page, email);
-  await addChild(page, "Lindi", "6", "3690");
-  // Three check-ups on the last three days (made up, through the real code): wrong on
-  // equivalent fractions. Days cannot pass in a browser test; the later days are in
-  // src/diagnosis/acceptance.db.test.ts.
-  execFileSync("npx", ["tsx", "e2e/seed-history.ts", email, "Lindi"], { stdio: "inherit" });
+// I3: with the teaching engine on, a child with a "likely" mix-up on a skill the engine teaches
+// gets a teaching journey instead of these steps (e2e/teaching-journey.spec.ts). This test checks
+// the existing steps, so it runs on the engine-off server, as production does.
+test.describe("with the teaching engine off", () => {
+  test.use({ baseURL: "http://localhost:3101" });
+  test("acceptance 1, the screens: a child works through one round of steps in order", async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    const email = uniqueEmail("loop");
+    await signUpConfirmedParent(page, email);
+    await addChild(page, "Lindi", "6", "3690");
+    // Three check-ups on the last three days (made up, through the real code): wrong on
+    // equivalent fractions. Days cannot pass in a browser test; the later days are in
+    // src/diagnosis/acceptance.db.test.ts.
+    execFileSync("npx", ["tsx", "e2e/seed-history.ts", email, "Lindi"], { stdio: "inherit" });
 
-  await page.getByRole("button", { name: "Set up this device for my children" }).click();
-  await expect(page).toHaveURL(/\/kids$/);
-  await childLogsIn(page, "Lindi", "3690");
-  await page.getByRole("link", { name: "Mathematics", exact: true }).click();
-  await expect(page).toHaveURL(/subjects/);
-  await page
-    .getByRole("link", { name: "COMMON FRACTIONS" })
-    .filter({ visible: true })
-    .first()
-    .click();
-  await expect(page).toHaveURL(/\/kids\/topics\//);
-  const topicUrl = page.url();
+    await page.getByRole("button", { name: "Set up this device for my children" }).click();
+    await expect(page).toHaveURL(/\/kids$/);
+    await childLogsIn(page, "Lindi", "3690");
+    await page.getByRole("link", { name: "Mathematics", exact: true }).click();
+    await expect(page).toHaveURL(/subjects/);
+    await page
+      .getByRole("link", { name: "COMMON FRACTIONS" })
+      .filter({ visible: true })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\/kids\/topics\//);
+    const topicUrl = page.url();
 
-  // Only the first step can be opened.
-  await expect(visible(page, "My next steps")).toBeVisible();
-  await expect(page.getByRole("button", { name: /Practise with hints/ })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: /Show what you learnt/ })).toHaveCount(0);
+    // Only the first step can be opened.
+    await expect(visible(page, "My next steps")).toBeVisible();
+    await expect(page.getByRole("button", { name: /Practise with hints/ })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /Show what you learnt/ })).toHaveCount(0);
 
-  // 1. Learn it: screen by screen to "I've got it!".
-  await page.getByRole("button", { name: /^Learn it/ }).click();
-  await expect(page).toHaveURL(/\/kids\/lesson\//);
-  for (let i = 0; i < 10; i++) {
-    const done = page.getByRole("button", { name: "I've got it!" });
-    if (await done.isVisible()) break;
-    await page.getByRole("button", { name: /^Next/ }).click();
-  }
-  await page.getByRole("button", { name: "I've got it!" }).click();
-  await expect(page).toHaveURL(topicUrl);
-
-  // 2 and 3. Practise with hints (open a hint), then on my own.
-  async function finishSession(firstShot?: string) {
-    const finished = page.getByRole("link", { name: "My next steps" });
-    for (let i = 0; i < 20; i++) {
-      const notSure = page.getByRole("button", { name: "I'm not sure yet" });
-      await expect(notSure.or(finished)).toBeVisible();
-      if (await finished.isVisible()) break;
-      await notSure.click();
-      // Stage 49a: "not sure" in practice opens help: a hint and the same question again.
-      const again = page.getByTestId("help-again").filter({ visible: true });
-      await expect(again).toBeVisible();
-      await expect(again).toContainText("Not quite. Have another look.");
-      await expect(again.getByTestId("hint")).not.toBeEmpty();
-      // The answer is not given away, and "not sure" is not offered twice.
-      await expect(page.getByTestId("right-answer")).toHaveCount(0);
-      await expect(page.getByRole("button", { name: "I'm not sure yet" })).toHaveCount(0);
-      if (i === 0 && firstShot) {
-        await page.screenshot({ path: test.info().outputPath(firstShot) });
-      }
-      await finishHelp(page);
-      await expect(page.getByTestId("right-answer").filter({ visible: true })).toBeVisible();
-      await page.getByRole("button", { name: /^(Next|See my results)$/ }).click();
+    // 1. Learn it: screen by screen to "I've got it!".
+    await page.getByRole("button", { name: /^Learn it/ }).click();
+    await expect(page).toHaveURL(/\/kids\/lesson\//);
+    for (let i = 0; i < 10; i++) {
+      const done = page.getByRole("button", { name: "I've got it!" });
+      if (await done.isVisible()) break;
+      await page.getByRole("button", { name: /^Next/ }).click();
     }
-    await expect(finished).toBeVisible();
-    await page.getByRole("link", { name: "My next steps" }).click();
-  }
-  await page.getByRole("button", { name: /Practise with hints/ }).click();
-  await expect(page).toHaveURL(/\/kids\/checkup\//);
-  await page.getByRole("button", { name: "Hint" }).click();
-  await expect(page.getByTestId("hint").filter({ visible: true })).toBeVisible();
-  await finishSession("stage49-3-fractions-help.png");
-  await page.getByRole("button", { name: /Practise on my own/ }).click();
-  await expect(page.getByRole("button", { name: "Hint" })).toHaveCount(0);
-  await finishSession();
+    await page.getByRole("button", { name: "I've got it!" }).click();
+    await expect(page).toHaveURL(topicUrl);
 
-  // 4. Show what you learnt: not today, from tomorrow.
-  await expect(visible(page, "Show what you learnt (tomorrow)")).toBeVisible();
-  await expect(page.getByRole("button", { name: /Show what you learnt/ })).toHaveCount(0);
+    // 2 and 3. Practise with hints (open a hint), then on my own.
+    async function finishSession(firstShot?: string) {
+      const finished = page.getByRole("link", { name: "My next steps" });
+      for (let i = 0; i < 20; i++) {
+        const notSure = page.getByRole("button", { name: "I'm not sure yet" });
+        await expect(notSure.or(finished)).toBeVisible();
+        if (await finished.isVisible()) break;
+        await notSure.click();
+        // Stage 49a: "not sure" in practice opens help: a hint and the same question again.
+        const again = page.getByTestId("help-again").filter({ visible: true });
+        await expect(again).toBeVisible();
+        await expect(again).toContainText("Not quite. Have another look.");
+        await expect(again.getByTestId("hint")).not.toBeEmpty();
+        // The answer is not given away, and "not sure" is not offered twice.
+        await expect(page.getByTestId("right-answer")).toHaveCount(0);
+        await expect(page.getByRole("button", { name: "I'm not sure yet" })).toHaveCount(0);
+        if (i === 0 && firstShot) {
+          await page.screenshot({ path: test.info().outputPath(firstShot) });
+        }
+        await finishHelp(page);
+        await expect(page.getByTestId("right-answer").filter({ visible: true })).toBeVisible();
+        await page.getByRole("button", { name: /^(Next|See my results)$/ }).click();
+      }
+      await expect(finished).toBeVisible();
+      await page.getByRole("link", { name: "My next steps" }).click();
+    }
+    await page.getByRole("button", { name: /Practise with hints/ }).click();
+    await expect(page).toHaveURL(/\/kids\/checkup\//);
+    await page.getByRole("button", { name: "Hint" }).click();
+    await expect(page.getByTestId("hint").filter({ visible: true })).toBeVisible();
+    await finishSession("stage49-3-fractions-help.png");
+    await page.getByRole("button", { name: /Practise on my own/ }).click();
+    await expect(page.getByRole("button", { name: "Hint" })).toHaveCount(0);
+    await finishSession();
 
-  // The parent sees the same plan, honestly.
-  await freshVisitor(page);
-  await logIn(page, email);
-  await page.getByRole("link", { name: /Lindi/ }).click();
-  await page.getByRole("link", { name: "See what the check-ups show" }).click();
-  await expect(
-    page.getByTestId("skills").getByText("Needs help", { exact: true }).first(),
-  ).toBeVisible();
-  await expect(
-    visible(page, /Show what they learnt \(a short retest\) \(from tomorrow\)/),
-  ).toBeVisible();
+    // 4. Show what you learnt: not today, from tomorrow.
+    await expect(visible(page, "Show what you learnt (tomorrow)")).toBeVisible();
+    await expect(page.getByRole("button", { name: /Show what you learnt/ })).toHaveCount(0);
+
+    // The parent sees the same plan, honestly.
+    await freshVisitor(page);
+    await logIn(page, email);
+    await page.getByRole("link", { name: /Lindi/ }).click();
+    await page.getByRole("link", { name: "See what the check-ups show" }).click();
+    await expect(
+      page.getByTestId("skills").getByText("Needs help", { exact: true }).first(),
+    ).toBeVisible();
+    await expect(
+      visible(page, /Show what they learnt \(a short retest\) \(from tomorrow\)/),
+    ).toBeVisible();
+  });
 });

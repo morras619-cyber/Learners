@@ -1,0 +1,594 @@
+/**
+ * Saving and resuming a child's journey with the shared teaching engine (full-app integration,
+ * I2). The record of a journey is its list of events; replaying them (replay.ts) rebuilds the
+ * engine's exact position, so learning resumes reliably between sessions, devices and restarts.
+ *
+ * Rules kept here:
+ *   - Only skills with a subject pack (today Grade 6 fractions) and only with the TEACHING_ENGINE
+ *     switch on. Everything else keeps the app's existing practice.
+ *   - Every query is scoped: by the signed-in child's own id (child screens) or through the
+ *     signed-in parent's family (getChild; parent screens). Another family's journey reads as
+ *     "not found".
+ *   - New events are checked by replaying them before anything is saved; a record that does not
+ *     fit is refused, so a saved journey can always be replayed.
+ *   - Safe when two devices answer at once: an update only succeeds if nobody else added events
+ *     first (eventCount is the version).
+ *   - Conclusions are written once, in order, with their evidence; replay always rebuilds the
+ *     same ones, so writing them again changes nothing.
+ *   - A finished journey is never changed again. If its mix-up comes back, a new episode starts
+ *     (episode 2, 3...) from fresh check-up evidence given after the last one finished; it may
+ *     start with the explanation that worked before, which is checked afresh.
+ *   - Nothing personal is stored: the events hold right or wrong, "not sure", which mix-up, the
+ *     question form and day numbers, plus the id of the app's own answer record.
+ */
+import { z } from "zod";
+import type { Db } from "@/db/client";
+import type { Prisma } from "@/generated/prisma/client";
+import { getConfig } from "@/lib/config";
+import { getChild } from "@/lib/learners";
+import { addDays, daysBetween, dateToDay, dayToDate, todayInSA } from "@/lib/calendar";
+import { packByKey, packFor } from "@/learning/packs";
+import { checkupMixUps } from "@/diagnosis/report";
+import type { SubjectPack } from "./pack";
+import { replay, type Position } from "./replay";
+import type { DecisionKind, EngineEvent } from "./types";
+import type { JourneyOptions, Trace } from "./policy";
+
+// ─── The stored record ───
+
+const Answer = z.object({
+  correct: z.boolean(),
+  notSure: z.boolean(),
+  misconception: z.string().max(80).nullable(),
+  form: z.string().max(80),
+  category: z.string().max(40),
+});
+/** One stored event: an engine event, plus (for answers) the id of the app's answer record. */
+export const StoredEvent = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("visit"), day: z.number().int().min(0).max(100_000) }),
+  z.object({ type: z.literal("session") }),
+  z.object({ type: z.literal("ask"), answer: Answer, attemptId: z.uuid().optional() }),
+  z.object({ type: z.literal("help-again"), correct: z.boolean() }),
+  // Practice on this skill in another journey (v4.3, decision 2): practice history only, never
+  // evidence. Added by the store, never by a child's device.
+  z.object({ type: z.literal("elsewhere"), day: z.number().int().min(0).max(100_000) }),
+]);
+export type StoredEvent = z.infer<typeof StoredEvent>;
+const StoredEvents = z.array(StoredEvent).max(5_000);
+
+export class JourneyNotFoundError extends Error {
+  constructor() {
+    super("Journey not found.");
+  }
+}
+/** Someone else added to the journey first (another device): load it again and retry. */
+export class JourneyChangedError extends Error {
+  constructor() {
+    super("The journey changed in the meantime.");
+  }
+}
+/** A finished journey is history: nothing is added to it (a new episode starts instead). */
+export class JourneyFinishedError extends Error {
+  constructor() {
+    super("This journey is finished.");
+  }
+}
+/**
+ * An answer record cannot belong to this journey (decision 2: one owner per answer). It is not
+ * the child's, already belongs to a journey, is used twice, or does not match the event.
+ */
+export class AnswerOwnershipError extends Error {
+  constructor(why: string) {
+    super(why);
+  }
+}
+export class EngineOffError extends Error {
+  constructor(why: string) {
+    super(why);
+  }
+}
+
+const PHASE = {
+  starting: "starting",
+  explaining: "explaining",
+  practising: "practising",
+  checking: "checking",
+  "waiting-for-later-check": "waiting_for_later_check",
+  revising: "revising",
+  finished: "finished",
+} as const satisfies Record<Trace["phase"], string>;
+
+const KIND = (k: DecisionKind) => k.replaceAll("-", "_") as DbDecisionKind;
+type DbDecisionKind =
+  | "explanation_worked"
+  | "b_helped"
+  | "b_not_shown"
+  | "independent_confirmed"
+  | "remembered"
+  | "forgotten"
+  | "retaught"
+  | "revision_needed"
+  | "alone_while_practising"
+  | "late_check_passed"
+  | "late_check_failed"
+  | "not_yet_confirmed"
+  | "insufficient_recent_evidence"
+  | "copying_noticed"
+  | "parent_suggested"
+  | "not_shown_while_practising"
+  | "practise_again";
+
+type JourneyRow = {
+  id: string;
+  learnerProfileId: string;
+  skillId: string;
+  packKey: string;
+  rulesVersion: string;
+  poolVersion: string;
+  mixUp: string;
+  startMethod: string | null;
+  startedOn: Date;
+  events: unknown;
+  eventCount: number;
+};
+
+function packOf(row: JourneyRow): SubjectPack {
+  const pack = packByKey(row.packKey);
+  if (!pack) throw new Error(`no subject pack "${row.packKey}"`);
+  if (pack.rules.version !== row.rulesVersion)
+    // A journey always continues with the rules it started with. A new rules version needs
+    // its own approval and a stated plan for journeys already under way.
+    throw new Error(
+      `journey rules ${row.rulesVersion} differ from pack rules ${pack.rules.version}`,
+    );
+  if (pack.poolVersion !== row.poolVersion)
+    // The same for the question pool (decision A): a journey keeps the pool it started with.
+    throw new Error(`journey pool ${row.poolVersion} differs from pack pool ${pack.poolVersion}`);
+  return pack;
+}
+
+/** The engine's position for a stored journey (replayed from its events). */
+export function positionOf(row: JourneyRow): Position & { events: StoredEvent[] } {
+  const events = StoredEvents.parse(row.events);
+  return { ...replay(row.mixUp, packOf(row).rules, events.map(toEngine), optionsOf(row)), events };
+}
+
+/** The engine options a journey was started with (a later episode's first explanation). */
+const optionsOf = (row: JourneyRow): JourneyOptions => ({
+  start: row.startMethod === "A" || row.startMethod === "B" ? row.startMethod : null,
+});
+
+const toEngine = (e: StoredEvent): EngineEvent =>
+  e.type === "ask" ? { type: "ask", answer: e.answer } : e;
+
+/** The calendar date of a journey day. */
+export const dateOfDay = (startedOn: Date, day: number) => addDays(dateToDay(startedOn), day);
+/** Today's journey day number (South African date). */
+export const dayOf = (startedOn: Date, now = new Date()) =>
+  daysBetween(dateToDay(startedOn), todayInSA(now));
+
+// ─── Child side (scoped by the signed-in child's own id) ───
+
+/** Why a journey was not started (the app keeps its existing practice for the skill). */
+export class NotLikelyError extends Error {
+  constructor(why: string) {
+    super(why);
+  }
+}
+
+/**
+ * Starts a journey for a child, skill and mix-up, or returns the one already there.
+ *
+ * Founder decisions (10 December 2026):
+ *   B. Only a mix-up the live check-up rates "likely" on this skill's topic starts a journey,
+ *      checked here on the server from the child's own answers. An error seen once, a
+ *      "possible" mix-up, too little evidence, or one the child has grown out of never does:
+ *      evidence is not a diagnosis.
+ *   C. One journey per child, skill and mix-up. Two mix-ups on the same skill get two
+ *      independent journeys, both open at once; neither waits for the other, and they are never
+ *      combined.
+ *   A. Mix-ups the pack blocks (today the two percentage mix-ups, which have no Grade 6 story
+ *      question yet) never start.
+ *
+ * Episodes (founder approval of the retention and restart design): if the open journey for this
+ * child, skill and mix-up exists it is returned. If the last one is finished, a new episode
+ * starts only when the mix-up is "likely" again from answers given after that episode finished;
+ * the old evidence never counts twice. The new episode starts with the explanation that worked
+ * last time (if one did) and checks it afresh. Finished episodes are kept unchanged.
+ */
+export async function startJourney(
+  db: Db,
+  learnerId: string,
+  skillCode: string,
+  mixUp: string,
+  now = new Date(),
+) {
+  const c = await journeyStartCheck(db, learnerId, skillCode, mixUp);
+  if (c.open) return c.open;
+  if (!c.ok) throw c.error;
+  const { pack, skill, last } = c;
+  return db.skillJourney.create({
+    data: {
+      learnerProfileId: learnerId,
+      skillId: skill.id,
+      packKey: pack.key,
+      rulesVersion: pack.rules.version,
+      poolVersion: pack.poolVersion,
+      mixUp,
+      episode: last ? last.episode + 1 : 1,
+      previousJourneyId: last?.id ?? null,
+      startMethod: last?.worked === "A" || last?.worked === "B" ? last.worked : null,
+      startedOn: dayToDate(todayInSA(now)),
+    },
+  });
+}
+
+/**
+ * Whether a journey for this child, skill and mix-up could start now (the rules of startJourney,
+ * without starting it). `open` is the journey already under way, if any. Never throws for a
+ * child's evidence: the reason is returned, so screens can keep the existing practice.
+ */
+export async function journeyStartCheck(
+  db: Db,
+  learnerId: string,
+  skillCode: string,
+  mixUp: string,
+) {
+  type Last = Awaited<ReturnType<Db["skillJourney"]["findFirst"]>>;
+  const no = (error: Error, last: Last = null) => ({ ok: false as const, error, open: null, last });
+  if (!getConfig().teachingEngine)
+    return no(new EngineOffError("The teaching engine is switched off."));
+  const pack = packFor(skillCode);
+  if (!pack) return no(new EngineOffError(`No subject pack teaches ${skillCode}.`));
+  const blocked = pack.blocked(skillCode, mixUp);
+  if (blocked) return no(new EngineOffError(blocked));
+  const skill = await db.diagnosticSkill.findFirst({
+    where: { code: skillCode },
+    orderBy: { createdAt: "desc" },
+    select: { id: true, topicId: true },
+  });
+  if (!skill) return no(new EngineOffError(`Skill ${skillCode} is not in the database.`));
+  const where = { learnerProfileId: learnerId, skillId: skill.id, mixUp };
+  const open = await db.skillJourney.findFirst({ where: { ...where, open: true } });
+  if (open) return { ok: false as const, error: null, open, last: open };
+  const last = await db.skillJourney.findFirst({ where, orderBy: { episode: "desc" } });
+  const since = last?.finishedAt ?? undefined;
+  const finding = (await checkupMixUps(db, learnerId, skill.topicId, since)).find(
+    (f) => f.code === mixUp,
+  );
+  const fresh = last ? " since the last episode finished" : "";
+  if (!finding)
+    return no(new NotLikelyError(`${mixUp} was not seen in the check-up${fresh}.`), last);
+  if (finding.status !== "likely")
+    return no(new NotLikelyError(`${mixUp} is "${finding.status}"${fresh}, not "likely".`), last);
+  if (!finding.skills.includes(skillCode))
+    return no(new NotLikelyError(`${mixUp} was not seen on ${skillCode}${fresh}.`), last);
+  return { ok: true as const, error: null, open: null, pack, skill, last };
+}
+
+/** The child's own journey (null if it is not theirs). */
+export async function childJourney(db: Db, learnerId: string, journeyId: string) {
+  return db.skillJourney.findFirst({ where: { id: journeyId, learnerProfileId: learnerId } });
+}
+
+/**
+ * Adds what happened to a child's journey. `expectedCount` is the number of events the caller
+ * replayed from; if another device added events meanwhile, JourneyChangedError is thrown and
+ * nothing is saved. The new events are replayed first: a record that does not fit the engine's
+ * requests is refused (ReplayError) and nothing is saved.
+ */
+export async function appendEvents(
+  db: Db,
+  learnerId: string,
+  journeyId: string,
+  expectedCount: number,
+  add: StoredEvent[],
+  now = new Date(),
+  opts: AppendOptions = {},
+) {
+  return db.$transaction((tx) =>
+    appendEventsIn(tx, learnerId, journeyId, expectedCount, add, now, opts),
+  );
+}
+
+export type AppendOptions = {
+  /** The app's screens set this: every answer must name its answer record (I3-0 review). */
+  requireAttemptIds?: boolean;
+};
+
+/**
+ * appendEvents inside a transaction the caller already holds, so the child's answer record and
+ * the journey's new events are saved together or not at all (I3).
+ */
+export async function appendEventsIn(
+  tx: Prisma.TransactionClient,
+  learnerId: string,
+  journeyId: string,
+  expectedCount: number,
+  add: StoredEvent[],
+  now = new Date(),
+  opts: AppendOptions = {},
+) {
+  const fresh = StoredEvents.parse(add);
+  if (opts.requireAttemptIds && fresh.some((e) => e.type === "ask" && !e.attemptId))
+    throw new AnswerOwnershipError("Every answer must come with its answer record.");
+  const row = await tx.skillJourney.findFirst({
+    where: { id: journeyId, learnerProfileId: learnerId },
+  });
+  if (!row) throw new JourneyNotFoundError();
+  if (row.finishedAt) throw new JourneyFinishedError();
+  if (row.eventCount !== expectedCount) throw new JourneyChangedError();
+  if (fresh.some((e) => e.type === "elsewhere"))
+    throw new AnswerOwnershipError("Practice elsewhere is recorded by the store only.");
+  const before = StoredEvents.parse(row.events);
+  const events = [...before, ...fresh];
+  const pos = replay(row.mixUp, packOf(row).rules, events.map(toEngine), optionsOf(row));
+  const next = pos.next;
+  const { count } = await tx.skillJourney.updateMany({
+    where: { id: row.id, eventCount: expectedCount },
+    data: {
+      events: events as unknown as object[],
+      eventCount: events.length,
+      phase: PHASE[pos.trace.phase],
+      nextDueOn:
+        next?.type === "visit" && next.notBefore !== null
+          ? dayToDate(dateOfDay(row.startedOn, next.notBefore))
+          : null,
+      finishedAt: pos.outcome ? now : null,
+      // "open" is true while unfinished and null once finished (one open episode at a time).
+      open: pos.outcome ? null : true,
+      worked: pos.outcome?.worked ?? null,
+    },
+  });
+  if (count !== 1) throw new JourneyChangedError();
+  await claimAnswers(tx, row, fresh);
+  await saveDecisions(tx, row, pos.trace);
+  if (fresh.some((e) => e.type === "session")) await noteElsewhere(tx, row, now);
+  return { ...pos, events, eventCount: events.length };
+}
+
+/**
+ * Decision 2, one owner per answer: each answer record named in the new events joins this
+ * journey, and only if it is the child's own, not yet in any journey, named once, and says the
+ * same as the event (right or wrong, "not sure", which mix-up). An answer can therefore never
+ * count as evidence for two journeys, nor for a journey and the check-up.
+ */
+async function claimAnswers(
+  tx: Pick<Db, "attempt" | "diagnosticSkill">,
+  row: JourneyRow,
+  fresh: StoredEvent[],
+) {
+  const asks = fresh.flatMap((e) =>
+    e.type === "ask" && e.attemptId ? [{ id: e.attemptId, answer: e.answer }] : [],
+  );
+  if (!asks.length) return;
+  const ids = asks.map((a) => a.id);
+  if (new Set(ids).size !== ids.length)
+    throw new AnswerOwnershipError("The same answer is used twice.");
+  // Only answers given on or after the journey's first day, on the journey's own topic: the
+  // check-up answers that started the journey (or any older answer) can never be taken over.
+  const { topicId } = await tx.diagnosticSkill.findUniqueOrThrow({
+    where: { id: row.skillId },
+    select: { topicId: true },
+  });
+  const found = await tx.attempt.findMany({
+    where: {
+      id: { in: ids },
+      learnerProfileId: row.learnerProfileId,
+      skillJourneyId: null,
+      answeredAt: { gte: dayToDate(dateToDay(row.startedOn)) },
+      practiceSession: { topicId },
+    },
+    select: {
+      id: true,
+      isCorrect: true,
+      notSure: true,
+      misconceptionCode: true,
+      category: true,
+      shown: true,
+    },
+  });
+  const byId = new Map(found.map((a) => [a.id, a]));
+  for (const { id, answer } of asks) {
+    const a = byId.get(id);
+    if (!a)
+      throw new AnswerOwnershipError(
+        "Answer not found, given before the journey started, on another topic, or already in a journey.",
+      );
+    if (
+      a.isCorrect !== answer.correct ||
+      a.notSure !== answer.notSure ||
+      (a.misconceptionCode ?? null) !== answer.misconception ||
+      (a.category !== null && a.category !== answer.category) ||
+      // The question form the server recorded with the answer (never the device's word).
+      (formOf(a.shown) ?? answer.form) !== answer.form
+    )
+      throw new AnswerOwnershipError("The answer record does not match the event.");
+  }
+  const { count } = await tx.attempt.updateMany({
+    where: { id: { in: ids }, skillJourneyId: null },
+    data: { skillJourneyId: row.id },
+  });
+  if (count !== ids.length) throw new AnswerOwnershipError("An answer was claimed meanwhile.");
+}
+
+/** The question form stored with an answer record, if any. */
+const formOf = (shown: unknown): string | undefined => {
+  const g = (shown as { generatorKey?: unknown } | null)?.generatorKey;
+  return typeof g === "string" ? g : undefined;
+};
+
+/**
+ * Decision 2, practice history across open journeys: a sitting in one journey is practice on
+ * the skill for the child's other open journeys on the same skill. Each gets an "elsewhere" event
+ * for that day (at most one a day). It changes only practice history (whether a later memory
+ * check counts as "while practising"); it is never an answer and never evidence.
+ */
+async function noteElsewhere(tx: Pick<Db, "skillJourney">, row: JourneyRow, now: Date) {
+  await notePractice(tx, row.learnerProfileId, row.skillId, now, row.id);
+}
+
+/**
+ * Founder decision (10 December 2026, after the I3 report): an extra-practice sitting on a skill
+ * is practice for every open journey on that skill, the journey it came from included. Each gets
+ * one "elsewhere" event for the day: practice history only (a later memory check counts it as
+ * recent practice; "B helped" is not credited). Never an answer, never evidence, and it never
+ * moves a journey on.
+ */
+export async function notePracticeOnSkill(
+  tx: Pick<Db, "skillJourney">,
+  learnerId: string,
+  skillId: string,
+  now: Date,
+) {
+  await notePractice(tx, learnerId, skillId, now, null);
+}
+
+async function notePractice(
+  tx: Pick<Db, "skillJourney">,
+  learnerId: string,
+  skillId: string,
+  now: Date,
+  except: string | null,
+) {
+  const others = await tx.skillJourney.findMany({
+    where: {
+      learnerProfileId: learnerId,
+      skillId,
+      open: true,
+      ...(except && { id: { not: except } }),
+    },
+  });
+  for (const o of others) {
+    const day = dayOf(o.startedOn, now);
+    if (day < 0) continue;
+    const events = StoredEvents.parse(o.events);
+    if (events.some((e) => e.type === "elsewhere" && e.day === day)) continue;
+    const next = [...events, { type: "elsewhere" as const, day }];
+    replay(o.mixUp, packOf(o).rules, next.map(toEngine), optionsOf(o)); // must still fit
+    const { count } = await tx.skillJourney.updateMany({
+      where: { id: o.id, eventCount: o.eventCount },
+      data: { events: next as unknown as object[], eventCount: next.length },
+    });
+    if (count !== 1) throw new JourneyChangedError();
+  }
+}
+
+/** Writes the conclusions not yet stored (the trace always rebuilds the same list, in order). */
+async function saveDecisions(tx: Pick<Db, "learningDecision">, row: JourneyRow, trace: Trace) {
+  const stored = await tx.learningDecision.count({ where: { journeyId: row.id } });
+  const add = trace.decisions.slice(stored);
+  if (!add.length) return;
+  await tx.learningDecision.createMany({
+    skipDuplicates: true,
+    data: add.map((d, i) => ({
+      journeyId: row.id,
+      learnerProfileId: row.learnerProfileId,
+      seq: stored + i,
+      kind: KIND(d.kind),
+      day: d.day,
+      decidedOn: dayToDate(dateOfDay(row.startedOn, d.day)),
+      evidence: d.evidence,
+      independentOnly: d.evidence.length > 0 && d.evidence.every((k) => !trace.answers[k].helped),
+      note: d.note,
+      rulesVersion: row.rulesVersion,
+      laterCheck: d.check?.number ?? null,
+      lateCheck: d.check ? d.check.late : null,
+      practiceSessions: d.check?.practiceSessions ?? null,
+      daysSincePractice: d.check?.daysSincePractice ?? null,
+      mixUpShown: d.check?.mixUpShown ?? null,
+    })),
+  });
+}
+
+/** What the sitting chooser needs to know about an open journey. */
+export type OpenJourney = {
+  id: string;
+  nextDueOn: Date | null;
+  updatedAt: Date;
+  /** A memory check is under way (some of its questions answered): it is finished first. */
+  midCheck: boolean;
+};
+
+/**
+ * Decision 2, one journey per sitting: when a child has more than one open journey on a skill,
+ * a sitting goes to one of them. A memory check already under way comes first, so its answers
+ * are all given before any other practice; then a memory check that is due (the earliest due),
+ * so check dates are kept; otherwise the journey that has waited longest. Pure, so it is easy to
+ * test.
+ */
+export function pickJourney(open: OpenJourney[], today: Date): OpenJourney | null {
+  const mid = open.find((j) => j.midCheck);
+  if (mid) return mid;
+  const due = open
+    .filter((j) => j.nextDueOn !== null && j.nextDueOn <= today)
+    .sort((a, b) => a.nextDueOn!.getTime() - b.nextDueOn!.getTime());
+  if (due.length) return due[0];
+  const waiting = open
+    .filter((j) => j.nextDueOn === null)
+    .sort((a, b) => a.updatedAt.getTime() - b.updatedAt.getTime());
+  return waiting[0] ?? null;
+}
+
+/** The child's journey for today's sitting on a skill (null: nothing to do today). */
+export async function nextSitting(db: Db, learnerId: string, skillCode: string, now = new Date()) {
+  const rows = await db.skillJourney.findMany({
+    where: { learnerProfileId: learnerId, open: true, skill: { code: skillCode } },
+  });
+  const open = rows.map((r) => {
+    const next = positionOf(r).next;
+    return {
+      id: r.id,
+      nextDueOn: r.nextDueOn,
+      updatedAt: r.updatedAt,
+      midCheck: next?.type === "ask" && next.purpose === "later-check",
+    };
+  });
+  const chosen = pickJourney(open, dayToDate(todayInSA(now)));
+  return chosen ? (rows.find((r) => r.id === chosen.id) ?? null) : null;
+}
+
+// ─── Parent side (scoped through the parent's family) ───
+
+/** A parent's view of their child's journeys and the conclusions with their evidence. */
+export async function parentJourneys(db: Db, parentId: string, childId: string) {
+  const child = await getChild(db, parentId, childId);
+  const rows = await db.skillJourney.findMany({
+    where: { learnerProfileId: child.id },
+    orderBy: [{ createdAt: "asc" }, { episode: "asc" }],
+    include: {
+      skill: { select: { code: true } },
+      decisions: { orderBy: { seq: "asc" } },
+    },
+  });
+  // Observations (decision 2): this mix-up seen in answers another journey owns. They are
+  // history, shown apart; they are never this journey's evidence and change no conclusion.
+  const seenElsewhere = await db.attempt.findMany({
+    where: {
+      learnerProfileId: child.id,
+      skillJourneyId: { not: null },
+      misconceptionCode: { in: rows.map((r) => r.mixUp) },
+    },
+    select: { skillJourneyId: true, misconceptionCode: true, answeredAt: true },
+    orderBy: { answeredAt: "asc" },
+  });
+  return rows.map((r) => {
+    const pos = positionOf(r);
+    return {
+      skillCode: r.skill.code,
+      mixUp: r.mixUp,
+      episode: r.episode,
+      previousJourneyId: r.previousJourneyId,
+      startMethod: r.startMethod,
+      phase: r.phase,
+      nextDueOn: r.nextDueOn,
+      finished: pos.outcome !== null,
+      outcome: pos.outcome,
+      decisions: r.decisions,
+      answers: pos.trace.answers,
+      observations: seenElsewhere
+        .filter((a) => a.misconceptionCode === r.mixUp && a.skillJourneyId !== r.id)
+        .map((a) => ({ seenOn: a.answeredAt, kind: "history" as const })),
+    };
+  });
+}

@@ -15,6 +15,7 @@ import {
   type DxHelpResult,
 } from "@/diagnosis/checkup";
 import { startPlannedStep, type StepKind } from "@/diagnosis/report";
+import { journeySkillIds } from "@/learning/engine/sitting";
 
 /** Start (or carry on) today's check-up for a topic. */
 export async function startCheckupAction(topicId: string) {
@@ -38,6 +39,8 @@ export async function startStepAction(topicId: string, skillId: string, kind: St
   const input = StepInput.safeParse({ topicId, skillId, kind });
   if (!input.success) notFound();
   const { topicId: t, skillId: id } = input.data;
+  // I3: a skill the teaching engine teaches has no separate steps (its journey card instead).
+  if ((await journeySkillIds(getDb(), learner, t)).has(id)) redirect(`/kids/topics/${t}`);
   const r = await startPlannedStep(getDb(), learner, t, id, input.data.kind, {
     allowDraftContent: getConfig().allowDraftContent,
   });

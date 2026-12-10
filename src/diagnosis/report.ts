@@ -66,12 +66,15 @@ export type SkillPlan = {
   stepBackFor: { childName: string; childNameAf: string } | null;
 };
 
-async function evidenceAttempts(db: Db, learnerId: string, topicId: string) {
+async function evidenceAttempts(db: Db, learnerId: string, topicId: string, since?: Date) {
   const rows = await db.attempt.findMany({
     where: {
       learnerProfileId: learnerId,
       skill: { topicId },
+      ...(since ? { answeredAt: { gt: since } } : {}),
       practiceSession: { kind: { in: [...EVIDENCE_KINDS] } },
+      // Answers owned by a teaching journey are that journey's evidence only (decision 2).
+      skillJourneyId: null,
     },
     orderBy: [{ answeredAt: "asc" }, { questionIndex: "asc" }],
     select: {
@@ -107,6 +110,22 @@ async function evidenceAttempts(db: Db, learnerId: string, topicId: string) {
       } satisfies EvidenceAttempt,
     };
   });
+}
+
+/**
+ * The live check-up's mix-up findings for one child and topic, exactly as the parent report
+ * rates them ("possible", "likely" or "grown out of"). The shared teaching engine uses this to
+ * start a journey only for a "likely" mix-up (founder decision B, 10 December 2026).
+ */
+export async function checkupMixUps(
+  db: Db,
+  learnerId: string,
+  topicId: string,
+  /** Only answers given after this moment (a later journey episode needs fresh evidence). */
+  since?: Date,
+) {
+  const rows = await evidenceAttempts(db, learnerId, topicId, since);
+  return misconceptionFindings(rows.map((r) => r.attempt));
 }
 
 /** Everything about one child and one topic's check-ups. */

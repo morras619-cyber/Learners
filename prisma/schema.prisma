@@ -449,6 +449,7 @@ model DiagnosticSkill {
   sessions   PracticeSession[]
   attempts   Attempt[]
   stickers   Sticker[]
+  journeys   SkillJourney[]
 
   @@unique([curriculumVersionId, code])
   @@index([topicId])
@@ -740,6 +741,8 @@ model LearnerProfile {
   dailyMissions     DailyMission[]
   deviceChildren    FamilyDeviceChild[]
   linkCodeChildren  DeviceLinkCodeChild[]
+  skillJourneys     SkillJourney[]
+  learningDecisions LearningDecision[]
 
   @@map("learner_profiles")
   @@schema("app")
@@ -870,6 +873,7 @@ enum SessionKind {
   guided // practise one skill with hints
   independent // practise one skill without hints
   retest // fresh check-up questions on one skill, after practising it
+  journey // a sitting in a teaching journey (shared engine, I3); never check-up evidence
 
   @@schema("app")
 }
@@ -958,11 +962,18 @@ model Attempt {
   exampleShown      Boolean             @default(false)
   /// Stage 49a: the tries after help that followed this (wrong) first try.
   helpTries         HelpTry[]
+  /// Full-app integration (decision 2, 10 December 2026): the ONE teaching journey this answer
+  /// belongs to (null for every answer outside a journey). One column, so an answer can never be
+  /// evidence in two journeys. Journey answers are judged by their journey only: the check-up's
+  /// mix-up rule leaves them out (src/diagnosis/report.ts).
+  skillJourneyId    String?             @db.Uuid
+  skillJourney      SkillJourney?       @relation(fields: [skillJourneyId], references: [id], onDelete: SetNull)
 
   @@unique([practiceSessionId, questionIndex])
   @@index([learnerProfileId, answeredAt])
   @@index([learnerProfileId, objectiveId])
   @@index([learnerProfileId, skillId])
+  @@index([skillJourneyId])
   @@map("attempts")
   @@schema("app")
 }
@@ -1260,6 +1271,116 @@ model Sticker {
   @@unique([learnerProfileId, skillId, reason])
   @@index([learnerProfileId, earnedAt])
   @@map("stickers")
+  @@schema("app")
+}
+
+/// Where a child is in the shared teaching engine's journey for one skill (full-app integration,
+/// I2). Only skills with a subject pack (src/learning/packs; today Grade 6 fractions only).
+enum JourneyPhase {
+  starting
+  explaining
+  practising
+  checking
+  waiting_for_later_check
+  revising
+  finished
+
+  @@schema("app")
+}
+
+/// A child's journey through one skill with the shared teaching engine (src/learning/engine).
+/// The record IS the list of events (what happened in reply to each engine request): replaying
+/// it rebuilds the exact position, so learning resumes reliably between sessions and devices.
+/// Events hold only what the engine reads (right or wrong, "not sure", which mix-up, question
+/// form) and the day number; never the child's typed answer or any personal detail.
+/// Deleted with the child (cascade); included in the parent's data download.
+model SkillJourney {
+  id                String          @id @default(uuid()) @db.Uuid
+  learnerProfileId  String          @db.Uuid
+  learnerProfile    LearnerProfile  @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  skillId           String          @db.Uuid
+  skill             DiagnosticSkill @relation(fields: [skillId], references: [id], onDelete: Restrict)
+  packKey           String // the subject pack, e.g. "grade6-fractions"
+  rulesVersion      String // the engine rules the journey runs with, e.g. "v4.1"
+  poolVersion       String // the pack's question pool, e.g. "g6-pool-2" (founder decision A)
+  mixUp             String // the mix-up the live check-up rated "likely" (decision B); one journey each (C)
+  episode           Int             @default(1) // 2, 3...: the mix-up came back after a finished journey
+  previousJourneyId String?         @unique @db.Uuid // the finished episode before this one
+  previous          SkillJourney?   @relation("JourneyEpisodes", fields: [previousJourneyId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  next              SkillJourney?   @relation("JourneyEpisodes")
+  startMethod       String? // a later episode starts with the explanation that worked before ("A" or "B")
+  worked            String? // set when finished: "A", "B" or "practice" (for a later episode)
+  open              Boolean?        @default(true) // true while unfinished, null once finished (one open per child, skill, mix-up)
+  startedOn         DateTime        @db.Date // day 0 of the journey's day numbers (South African date)
+  events            Json            @default("[]") // EngineEvent[], in order
+  eventCount        Int             @default(0) // also the version for safe concurrent updates
+  phase             JourneyPhase    @default(starting)
+  nextDueOn         DateTime?       @db.Date // a later check is not due before this date
+  finishedAt        DateTime?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  decisions LearningDecision[]
+  attempts  Attempt[]
+
+  @@unique([learnerProfileId, skillId, mixUp, episode])
+  @@unique([learnerProfileId, skillId, mixUp, open])
+  @@map("skill_journeys")
+  @@schema("app")
+}
+
+/// The kinds of conclusion the engine records (src/learning/engine/types.ts DecisionKind).
+enum LearningDecisionKind {
+  explanation_worked
+  b_helped
+  b_not_shown
+  independent_confirmed
+  remembered
+  forgotten
+  retaught
+  revision_needed
+  alone_while_practising
+  late_check_passed
+  late_check_failed
+  not_shown_while_practising
+  practise_again
+  not_yet_confirmed
+  insufficient_recent_evidence
+  copying_noticed
+  parent_suggested
+
+  @@schema("app")
+}
+
+/// The history of the engine's conclusions for a child, with the evidence behind each (indexes
+/// of the journey's answers, which the journey's events hold). Written once, never edited;
+/// rebuilt identically by replay. Not undeletable: removed with the journey and the child.
+model LearningDecision {
+  id                String               @id @default(uuid()) @db.Uuid
+  journeyId         String               @db.Uuid
+  journey           SkillJourney         @relation(fields: [journeyId], references: [id], onDelete: Cascade)
+  learnerProfileId  String               @db.Uuid
+  learnerProfile    LearnerProfile       @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  seq               Int // order within the journey (0, 1, 2, ...)
+  kind              LearningDecisionKind
+  day               Int // journey day number
+  decidedOn         DateTime             @db.Date
+  evidence          Int[] // indexes of the journey's answers this rests on
+  independentOnly   Boolean // every answer in the evidence was given alone (no hint, example or help)
+  note              String // the engine's fixed short reason (no child-specific text)
+  rulesVersion      String
+  /// Memory checks only (null otherwise): which check (1: one week, 2: three weeks), whether it
+  /// was a late catch-up, practice sessions since "can do it alone", days since last practice.
+  laterCheck        Int?
+  lateCheck         Boolean?
+  practiceSessions  Int?
+  daysSincePractice Int?
+  mixUpShown        Boolean?
+  createdAt         DateTime             @default(now())
+
+  @@unique([journeyId, seq])
+  @@index([learnerProfileId, decidedOn])
+  @@map("learning_decisions")
   @@schema("app")
 }
 

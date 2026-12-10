@@ -1,0 +1,35 @@
+/**
+ * I3: Afrikaans words for teaching sittings. Same shape as journey-en.ts (TypeScript checks it).
+ * Needs a language review before any real child sees it.
+ */
+import type { JourneyMessages } from "./journey-en";
+
+export const journeyAf: JourneyMessages = {
+  title: "Kom ons leer dit saam",
+  start: "Kom ons leer dit",
+  resume: "Gaan aan",
+  ready: "Vandag se leerwerk",
+  waitTomorrow: "Klaar vir vandag. Kom môre terug.",
+  waitOn: (date: string) => `Volgende keer: ${date}`,
+  memoryOn: (date: string) => `Op ${date} kyk ons wat jy onthou.`,
+  finishedAlone: "Jy kan dit op jou eie doen. Mooi so!",
+  finishedGrownUp: "Kom ons doen hierdie een saam met 'n grootmens.",
+  finishedNotYet: "Ons kom later weer na hierdie een terug.",
+  mode: {
+    "lesson-check": "Probeer nou 'n paar op jou eie. Aan die einde sien jy hoe jy vorder.",
+    example: "Kyk eers na die voorbeeld. Probeer dan 'n soortgelyke een.",
+    hint: "Daar is 'n wenk as jy dit nodig het.",
+    "try-first": "Probeer eers self. As dit nog nie reg is nie, help ons jou.",
+    alone: "Nou op jou eie, sonder wenke, sodat ons kan sien wat jy weet.",
+    memory: "Tyd om te onthou! Op jou eie, sonder wenke.",
+    extra: "Ekstra oefening! Jy sien by elkeen of dit reg is.",
+  },
+  exampleTitle: "Voorbeeld",
+  exampleAnswer: (answer: string) => `Antwoord: ${answer}`,
+  sittingDone: "Klaar vir vandag. Mooi so!",
+  extraDone: "Goed geoefen. Mooi so!",
+  answered: (n: number) => `Jy het vandag ${n} ${n === 1 ? "vraag" : "vrae"} beantwoord.`,
+  practiseMore: "Oefen nog",
+  homeTitle: "Jou leerwerk",
+  backToTopic: "Terug na die onderwerp",
+};

@@ -21,12 +21,23 @@ export default defineConfig({
     // Mobile-first: the main project is a small phone screen.
     { name: "mobile", use: { ...devices["Pixel 7"], launchOptions: { executablePath } } },
   ],
-  webServer: {
-    command: "npm run start -- -p 3100",
-    url: "http://localhost:3100/api/health",
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-    // The app must know its own address so its "same site only" check accepts the browser.
-    env: { APP_URL: "http://localhost:3100" },
-  },
+  webServer: [
+    {
+      command: "npm run start -- -p 3100",
+      url: "http://localhost:3100/api/health",
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+      // The app must know its own address so its "same site only" check accepts the browser.
+      env: { APP_URL: "http://localhost:3100" },
+    },
+    {
+      // I3: the same build with the teaching engine switched off, as in production. Tests of the
+      // existing experience that a journey would replace run here (see ENGINE_OFF_URL).
+      command: "npm run start -- -p 3101",
+      url: "http://localhost:3101/api/health",
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+      env: { APP_URL: "http://localhost:3101", TEACHING_ENGINE: "false" },
+    },
+  ],
 });

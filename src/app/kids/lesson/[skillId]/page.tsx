@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { getDb } from "@/db/client";
@@ -12,6 +12,8 @@ import { LessonSteps } from "./LessonSteps";
 import { ActivityHeader } from "@/components/kids/ui";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { messagesFor } from "@/i18n";
+import { sittingView } from "@/learning/engine/sitting";
+import { finishJourneyLessonAction } from "../../journey/actions";
 
 export const metadata: Metadata = { title: "Lesson - Learners" };
 
@@ -20,14 +22,29 @@ async function Lesson({
   searchParams,
 }: {
   params: Promise<{ skillId: string }>;
-  searchParams: Promise<{ way?: string | string[] }>;
+  searchParams: Promise<{ way?: string | string[]; journey?: string | string[] }>;
 }) {
   const { learner } = await requireChild();
   const { skillId } = await params;
+  const query = await searchParams;
+  // I3: the lesson of a teaching sitting. Only the explanation the engine asked for is shown,
+  // and finishing it moves the sitting on (never the topic's own lesson step).
+  const sitting =
+    typeof query.journey === "string" && getConfig().teachingEngine
+      ? await sittingView(getDb(), learner.id, query.journey)
+      : null;
+  if (typeof query.journey === "string") {
+    if (!sitting || sitting.skillId !== skillId) notFound();
+    // The lesson is already finished (e.g. the page re-rendered after "I've got it!"):
+    // carry on with the sitting rather than showing a dead end.
+    if (!sitting.lesson) redirect(`/kids/journey/${sitting.sessionId}`);
+  }
   // ?way=2 is "Learn it another way" (a second, different explanation).
-  const way = (await searchParams).way === "2" ? 2 : 1;
+  const way = sitting?.lesson ?? ((query.way === "2" ? 2 : 1) as 1 | 2);
   const lesson = await lessonFor(getDb(), learner, skillId, getConfig().allowDraftContent, way);
   if (!lesson) notFound();
+  // Never the quiet fallback to the first explanation in a sitting ("B helped" needs B).
+  if (sitting && lesson.explanation !== way) notFound();
   const { allowDraftContent } = getConfig();
   const topic = await topicForLearner(
     getDb(),
@@ -51,6 +68,11 @@ async function Lesson({
           steps={lesson.steps}
           language={lesson.english ? "en" : learner.language}
           explanation={lesson.explanation === 2 ? 2 : 1}
+          finishAction={
+            sitting
+              ? finishJourneyLessonAction.bind(null, sitting.sessionId, lesson.explanation)
+              : undefined
+          }
         />
       </div>
     </div>

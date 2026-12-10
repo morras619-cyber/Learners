@@ -35,6 +35,7 @@ const KIND_NAMES: Record<string, string> = {
   guided: "Practice with hints",
   independent: "Practice on their own",
   retest: "Retest",
+  journey: "Teaching session",
 };
 
 async function Progress({ params }: { params: Promise<{ childId: string }> }) {

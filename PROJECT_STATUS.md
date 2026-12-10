@@ -113,6 +113,39 @@ checkpoint to the development branch (no merge, no deployment, production behavi
 **Not approved:** production activation bars for the new engine; changes to the live Brain,
 database or parent reporting.
 
+## Decisions approved by the founder after the I3-0 review (10 December 2026)
+
+The shared teaching engine (rules v4.3, **not independently validated**) is connected to the
+database and, from stage I3, to the child screens for Grade 6 fractions, behind the
+`TEACHING_ENGINE` switch: on in development and private preview, **off in production**.
+
+1. Practice history stays skill-specific: practice in a journey on one skill is never shared with
+   journeys on another skill.
+2. After a second failed memory check while practising, the revision includes a lesson only when
+   the mix-up is still demonstrated; otherwise revision is practice with less help.
+3. Practice before a follow-up check counts as recent practice for that skill.
+4. Six mix-ups are temporarily blocked from teaching journeys (too few question forms or
+   questions): STOPS_AFTER_FIRST_STEP, ANSWERS_A_DIFFERENT_QUESTION, PART_TO_PART,
+   FRACTION_UPSIDE_DOWN, EQUIV_CHANGES_ONE_PART, MIXED_CONVERSION. They keep the existing practice
+   and stay on the roadmap for question-bank improvement (priority 3 below).
+
+I3 (child screens) approved; I4 (parent experience) waits for the founder's review of I3.
+
+**I3 follow-up (I3-6, 10 December 2026, uncommitted).** The founder's four decisions are built
+(extra practice that is never evidence, a home-screen journey card, reusing practice questions
+only after 28 days and never for checks, and positive lesson-check wording). Details: section 10
+of `docs/review/integration/i3-report.md`.
+
+**I3 built (10 December 2026, uncommitted, waiting for the founder's review).** A Grade 6 child
+whose check-ups rate a mix-up "likely" on a fractions skill sees one "Let's learn this together"
+card on the topic page instead of that skill's old steps. A sitting is a lesson, a few questions,
+help or a check, as the engine asks. There is one sitting per journey per day, so "come back
+tomorrow" is always true. A finished journey shows its honest result word. Skills without the
+engine and the six blocked mix-ups keep the existing experience. Home, "Today's session" and
+missions are unchanged. Parents see nothing new yet (I4). Code: `src/learning/engine/sitting.ts`
+and `sitting-rules.ts`, `src/app/kids/journey/`. Tests: `sitting.db.test.ts`,
+`sitting-rules.test.ts`, `e2e/teaching-journey.spec.ts`. Report: `docs/review/integration/i3-report.md`.
+
 ## Waiting for the founder
 
 See `docs/open-questions.md`, especially:
@@ -133,6 +166,8 @@ See `docs/open-questions.md`, especially:
 2. Teaching engine versions 3 and 4 done as investigations (10 December 2026). The founder's
    next step: prove the actual learning experience, including real learners in a properly
    designed pilot (approval needed), rather than more engine versions.
-3. Better check questions for the six weakly checked mix-ups (draft, teacher-reviewed).
+3. Better check questions for the six weakly checked mix-ups (draft, teacher-reviewed), and
+   enough questions and question forms to unblock the six mix-ups blocked from teaching journeys
+   (founder decision 4 above; plus the two percentage mix-ups, which need a Grade 6 story question).
 4. Only after that, and with approval: shadow mode, then a small consented pilot on South
    African hosting (T4).

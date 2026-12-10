@@ -1,0 +1,1314 @@
+/**
+ * TEACHING SITTINGS in the real app (I3; founder approval, 10 December 2026: "begin I3 child-
+ * screen integration in the existing Learners app, using the approved architecture and the
+ * existing parent/child account system"). Development and private preview only: everything
+ * here refuses to run unless the TEACHING_ENGINE switch is on, and the switch cannot be on in
+ * production (src/lib/config.ts).
+ *
+ * A SITTING is one practice session (kind "journey") in one journey (decision 2: one journey per
+ * sitting). It runs from an accepted visit until the engine next waits for a visit, or the journey
+ * finishes. Everything the child does is saved in the same transaction as the journey's events:
+ * the answer record (attempt), the event that names it (one owner per answer), the next question
+ * chosen, and the session's progress. A refused save leaves nothing behind.
+ *
+ * Rules kept here (I3 choices, stated in the I3 report):
+ *   F2  One journey per mix-up at a time, on the first skill of the topic where the check-up saw
+ *       the mix-up and the pack can teach it. Mix-ups the pack blocks keep the existing practice.
+ *   F3  Right or wrong is shown only after practice questions. Questions that find out (after a
+ *       lesson, checks alone, memory checks) say only "thanks"; they are never marked on screen.
+ *   F5  One engine sitting a day in each journey: when the engine could not use a sitting for
+ *       its next step, the child is told to come back tomorrow, or on the memory check's day
+ *       (sitting-rules.ts). Founder decision after the I3 report: a keen child may then do EXTRA
+ *       PRACTICE. An extra sitting is the app's own (right or wrong shown, help after a wrong
+ *       try); the engine never sees its answers. It hears only that the child practised the
+ *       skill that day ("elsewhere" events: practice history, never evidence), so extra practice
+ *       never counts as evidence and never moves a journey on.
+ *   Founder decision after the I3 report: when no fresh question is left, a question may be
+ *   asked again only if the child last saw it at least REUSE_AFTER_DAYS ago, and only for
+ *   teaching (practice, extra practice, worked examples, help questions), never for a question
+ *   whose answer is evidence (after a lesson, checks, memory checks). Such answers are marked
+ *   "repeat" in the answer record.
+ *   F6  A finished journey shows its honest outcome, never "mastered".
+ *   The visit day is always the server's (South African) date, never the device's.
+ *   Questions come from the pack (never one already asked in this journey, never one the child
+ *   met elsewhere in the topic) and are saved with the app's own question record, so marking,
+ *   the data download and deleting a child work as for every other answer.
+ */
+import { z } from "zod";
+import type { Db } from "@/db/client";
+import { Prisma } from "@/generated/prisma/client";
+import { getConfig } from "@/lib/config";
+import { addDays, dayToDate, todayInSA } from "@/lib/calendar";
+import { toLanguage, type Language } from "@/i18n/languages";
+import { markDx, type DxQuestion } from "@/diagnosis/generators";
+import type { Visual } from "@/practice/visuals";
+import { awardXp, XP_SESSION_COMPLETED } from "@/practice/xp";
+import {
+  answerLabel,
+  fairDxTwin,
+  lessonFor,
+  mixUpText,
+  topicContent,
+  type DxAnswerResult,
+  type DxExplained,
+  type DxHelpResult,
+  type DxHelpView,
+  type DxScreenQuestion,
+  type Learner,
+} from "@/diagnosis/checkup";
+import { checkupMixUps } from "@/diagnosis/report";
+import { packByKey } from "@/learning/packs";
+import type { PackQuestion, SubjectPack } from "./pack";
+import type { Position } from "./replay";
+import type { Purpose, Support, EngineOutcome } from "./types";
+import { chooseWithReuse, seedOf, visitToday } from "./sitting-rules";
+import {
+  JourneyChangedError,
+  appendEventsIn,
+  childJourney,
+  dateOfDay,
+  dayOf,
+  journeyStartCheck,
+  pickJourney,
+  positionOf,
+  notePracticeOnSkill,
+  startJourney,
+  type StoredEvent,
+} from "./store";
+
+// ─── The session's plan (server only; the screen gets sittingView) ───
+
+type JItem = {
+  itemId: string;
+  skillId: string;
+  objectiveId: string;
+  category: string;
+  generatorKey: string;
+  /** The pack's key for this exact question (never asked twice in a journey). */
+  key: string;
+  purpose: Purpose;
+  /** Help before the first try (counted as supported, never independent). */
+  hintBefore: boolean;
+  /** The worked example is on screen for this question. */
+  exampleShown: boolean;
+  /** A wrong first try opens help and another try. */
+  helpAfterWrong: boolean;
+  /** Asked before, long ago (practice only, never evidence: see REUSE_AFTER_DAYS). */
+  repeat?: boolean;
+  q: DxQuestion;
+};
+
+type JPending = {
+  index: number;
+  step: "again" | "twin";
+  ruledOut: string[];
+  given: string | null;
+  misconception: string | null;
+  /** Step "twin": the twin (never sent to the phone). */
+  twin?: { q: DxQuestion; key: string; generatorKey: string; itemId: string };
+};
+
+type JPlan = {
+  journeyId: string;
+  language: Language;
+  showsDraft: boolean;
+  /** The journey day of this sitting (the server's date). */
+  day: number;
+  items: JItem[];
+  /** The guided-practice help level of this sitting, if any. */
+  support?: Support;
+  /** The lesson to read now, before any question (explanation 1 is A, 2 is B). */
+  lesson?: { method: "A" | "B"; explanation: 1 | 2 };
+  /** The worked example of an "example" sitting. */
+  example?: { form: string; key: string; q: DxQuestion };
+  /** Questions shown but not asked (examples, twins): never asked again in this journey. */
+  shownKeys: { form: string; key: string }[];
+  pending?: JPending;
+  /** An extra-practice sitting (the app's own; the engine never sees its answers). */
+  extra?: boolean;
+  /** How the sitting ended. */
+  end?: "visit" | "finished";
+};
+
+const readPlan = (json: Prisma.JsonValue) => json as unknown as JPlan;
+const asJson = (plan: JPlan) => plan as unknown as Prisma.InputJsonValue;
+
+/** Only the subject packs whose questions are the app's fraction questions (today: the only one). */
+const dxPack = (key: string): SubjectPack => {
+  const pack = packByKey(key);
+  if (!pack) throw new Error(`no subject pack "${key}"`);
+  return pack;
+};
+const dxOf = (q: PackQuestion) => q.question as DxQuestion;
+
+export class SittingError extends Error {}
+
+// ─── What the topic screen offers ───
+
+export type JourneyCard = {
+  skillId: string;
+  skillCode: string;
+  childName: string;
+  childNameAf: string;
+  /**
+   * start: a journey can start (a mix-up the check-up rates "likely"); resume: a sitting is under
+   * way; ready: today's sitting can start; wait: come back on `on`; finished: see `finished`.
+   */
+  state: "start" | "resume" | "ready" | "wait" | "finished";
+  /** For "wait": the date to come back, and whether it is a memory check. */
+  on: Date | null;
+  memoryCheck: boolean;
+  /** For "finished": the honest outcome (F6). */
+  finished: FinishedWord | null;
+};
+
+/** What a finished journey may say to a child (F6). Never "mastered" or "struggling". */
+export type FinishedWord = "alone" | "grown-up" | "not-yet";
+export function finishedWord(o: EngineOutcome): FinishedWord {
+  if (o.referred) return "grown-up";
+  const last = o.laterChecks.at(-1);
+  if (o.verifiedDay !== null && last?.shown && !last.late) return "alone";
+  return "not-yet";
+}
+
+const engineOn = () => getConfig().teachingEngine;
+
+/**
+ * The teaching-journey cards for a topic: one per skill the engine teaches this child now. Skills
+ * not listed keep the existing practice steps. Empty when the switch is off.
+ */
+export async function journeyCards(
+  db: Db,
+  learner: Learner,
+  topicId: string,
+  now = new Date(),
+): Promise<JourneyCard[]> {
+  if (!engineOn()) return [];
+  const content = await topicContent(db, learner, topicId, getConfig().allowDraftContent);
+  if (!content) return [];
+  const skills = await db.diagnosticSkill.findMany({
+    where: { id: { in: content.skills.map((s) => s.id) } },
+    orderBy: { sortOrder: "asc" },
+    select: { id: true, code: true, childName: true, childNameAf: true },
+  });
+  const [findings, rows] = await Promise.all([
+    checkupMixUps(db, learner.id, topicId),
+    db.skillJourney.findMany({
+      where: { learnerProfileId: learner.id, skillId: { in: skills.map((s) => s.id) } },
+      orderBy: { episode: "desc" },
+    }),
+  ]);
+  const bucket = new Map<string, { open: typeof rows; offers: string[]; finished: typeof rows }>();
+  const at = (skillId: string) => {
+    if (!bucket.has(skillId)) bucket.set(skillId, { open: [], offers: [], finished: [] });
+    return bucket.get(skillId)!;
+  };
+  const codes = new Set([
+    ...findings.filter((f) => f.status === "likely").map((f) => f.code),
+    ...rows.map((r) => r.mixUp),
+  ]);
+  for (const code of codes) {
+    const open = rows.find((r) => r.mixUp === code && r.open);
+    if (open) {
+      at(open.skillId).open.push(open);
+      continue;
+    }
+    // F2: the first skill of the topic where the mix-up was seen and the pack can teach it.
+    const finding = findings.find((f) => f.code === code);
+    let placed = false;
+    for (const s of skills) {
+      if (!finding?.skills.includes(s.code)) continue;
+      const c = await journeyStartCheck(db, learner.id, s.code, code);
+      if (c.ok) {
+        at(s.id).offers.push(code);
+        placed = true;
+        break;
+      }
+    }
+    if (placed) continue;
+    const done = rows.find((r) => r.mixUp === code && r.finishedAt);
+    if (done) at(done.skillId).finished.push(done);
+  }
+
+  const today = todayInSA(now);
+  const cards: JourneyCard[] = [];
+  for (const s of skills) {
+    const b = bucket.get(s.id);
+    if (!b) continue;
+    const base = {
+      skillId: s.id,
+      skillCode: s.code,
+      childName: s.childName,
+      childNameAf: s.childNameAf,
+      on: null,
+      memoryCheck: false,
+      finished: null,
+    };
+    const states = await Promise.all(b.open.map((r) => sittingState(db, learner.id, r, now)));
+    if (states.some((x) => x.state === "resume")) cards.push({ ...base, state: "resume" });
+    else if (b.offers.length) cards.push({ ...base, state: "start" });
+    else if (states.some((x) => x.state === "ready")) cards.push({ ...base, state: "ready" });
+    else if (states.length) {
+      const soonest = states.reduce((a, x) => ((x.on ?? today) < (a.on ?? today) ? x : a));
+      cards.push({
+        ...base,
+        state: "wait",
+        on: dayToDate(soonest.on ?? today),
+        memoryCheck: soonest.memoryCheck,
+      });
+    } else if (b.finished.length) {
+      cards.push({
+        ...base,
+        state: "finished",
+        finished: finishedWord(positionOf(b.finished[0]).outcome!),
+      });
+    }
+  }
+  return cards;
+}
+
+/** Skills whose existing practice steps the journey cards replace (none when switched off). */
+export async function journeySkillIds(db: Db, learner: Learner, topicId: string) {
+  return new Set((await journeyCards(db, learner, topicId)).map((c) => c.skillId));
+}
+
+type JourneyRow = NonNullable<Awaited<ReturnType<typeof childJourney>>>;
+
+/** An open journey's sitting today: under way, ready to start, or come back on a day. */
+async function sittingState(db: Db, learnerId: string, row: JourneyRow, now: Date) {
+  const open = await openSitting(db, learnerId, row);
+  if (open) return { state: "resume" as const, on: null, memoryCheck: false, row };
+  const v = await today(db, learnerId, row, now);
+  if (v.ok) return { state: "ready" as const, on: null, memoryCheck: false, row };
+  return {
+    state: "wait" as const,
+    on: dateOfDay(row.startedOn, v.on),
+    memoryCheck: v.why === "memory-check",
+    row,
+  };
+}
+
+/**
+ * Whether today's sitting can start: one the engine can use for its next step (F5), and at most
+ * one sitting a day in each journey, so "come back tomorrow" on the end screen is always true.
+ */
+async function today(
+  db: Pick<Db, "practiceSession">,
+  learnerId: string,
+  row: JourneyRow,
+  now: Date,
+) {
+  const day = dayOf(row.startedOn, now);
+  const sat = await db.practiceSession.findMany({
+    where: {
+      learnerProfileId: learnerId,
+      kind: "journey",
+      skillId: row.skillId,
+      completedAt: { not: null },
+    },
+    select: { plan: true },
+  });
+  // Extra-practice sittings do not count: they are not the engine's sitting for the day.
+  if (
+    sat.some((x) => {
+      const p = readPlan(x.plan);
+      return p.journeyId === row.id && !p.extra && p.day >= day;
+    })
+  )
+    return { ok: false as const, on: day + 1, why: "tomorrow" as const };
+  const pos = positionOf(row);
+  return visitToday(
+    row.mixUp,
+    dxPack(row.packKey).rules,
+    pos.events.map((e) => (e.type === "ask" ? { type: "ask" as const, answer: e.answer } : e)),
+    { start: row.startMethod === "A" || row.startMethod === "B" ? row.startMethod : null },
+    day,
+  );
+}
+
+/** The unfinished sitting of a journey, if any (the child's own). */
+async function openSitting(db: Pick<Db, "practiceSession">, learnerId: string, row: JourneyRow) {
+  const open = await db.practiceSession.findMany({
+    where: {
+      learnerProfileId: learnerId,
+      kind: "journey",
+      skillId: row.skillId,
+      completedAt: null,
+    },
+    select: { id: true, plan: true },
+  });
+  return open.find((s) => readPlan(s.plan).journeyId === row.id) ?? null;
+}
+
+export type SittingStart =
+  { ok: true; sessionId: string } | { ok: false; reason: "not_available" | "wait"; on?: Date };
+
+/**
+ * The child taps the journey card of a skill: start any journeys the card offers, then carry on
+ * the sitting under way, or start today's sitting in the journey that needs it most (decision 2).
+ */
+export async function startSkillSitting(
+  db: Db,
+  learner: Learner,
+  skillId: string,
+  now = new Date(),
+): Promise<SittingStart> {
+  if (!engineOn() || !z.uuid().safeParse(skillId).success)
+    return { ok: false, reason: "not_available" };
+  const skill = await db.diagnosticSkill.findUnique({
+    where: { id: skillId },
+    select: { topicId: true, code: true },
+  });
+  if (!skill) return { ok: false, reason: "not_available" };
+  const card = (await journeyCards(db, learner, skill.topicId, now)).find(
+    (c) => c.skillId === skillId,
+  );
+  if (!card || card.state === "finished") return { ok: false, reason: "not_available" };
+  if (card.state === "start") {
+    // Every offered mix-up on this skill gets its own journey (decision C); none is combined.
+    const findings = await checkupMixUps(db, learner.id, skill.topicId);
+    for (const f of findings.filter(
+      (x) => x.status === "likely" && x.skills.includes(skill.code),
+    )) {
+      const c = await journeyStartCheck(db, learner.id, skill.code, f.code);
+      if (c.ok) await startJourney(db, learner.id, skill.code, f.code, now);
+    }
+  }
+  const rows = await db.skillJourney.findMany({
+    where: { learnerProfileId: learner.id, skillId, open: true },
+  });
+  const states = await Promise.all(rows.map((r) => sittingState(db, learner.id, r, now)));
+  const resume = states.find((s) => s.state === "resume");
+  const ready = states.filter((s) => s.state === "ready");
+  const chosenId =
+    resume?.row.id ??
+    pickJourney(
+      ready.map((s) => {
+        const next = positionOf(s.row).next;
+        return {
+          id: s.row.id,
+          nextDueOn: s.row.nextDueOn,
+          updatedAt: s.row.updatedAt,
+          midCheck: next?.type === "ask" && next.purpose === "later-check",
+        };
+      }),
+      dayToDate(todayInSA(now)),
+    )?.id ??
+    // pickJourney leaves out journeys waiting for a later date; a ready one may still be due today.
+    ready[0]?.row.id;
+  if (!chosenId) {
+    const soonest = states.filter((s) => s.on).sort((a, b) => (a.on! < b.on! ? -1 : 1))[0];
+    return { ok: false, reason: "wait", on: soonest?.on ? dayToDate(soonest.on) : undefined };
+  }
+  return startSitting(db, learner, chosenId, now);
+}
+
+/** Carry on, or start, today's sitting in one of the child's journeys. */
+export async function startSitting(
+  db: Db,
+  learner: Learner,
+  journeyId: string,
+  now = new Date(),
+): Promise<SittingStart> {
+  if (!engineOn()) return { ok: false, reason: "not_available" };
+  const row = await childJourney(db, learner.id, journeyId);
+  if (!row || row.finishedAt) return { ok: false, reason: "not_available" };
+  const already = await openSitting(db, learner.id, row);
+  if (already) return { ok: true, sessionId: already.id };
+  const skill = await db.diagnosticSkill.findUniqueOrThrow({
+    where: { id: row.skillId },
+    select: { topicId: true },
+  });
+  const content = await topicContent(db, learner, skill.topicId, getConfig().allowDraftContent);
+  if (!content?.skills.some((s) => s.id === row.skillId))
+    return { ok: false, reason: "not_available" };
+  const v = await today(db, learner.id, row, now);
+  const day = dayOf(row.startedOn, now);
+  if (!v.ok) return { ok: false, reason: "wait", on: dayToDate(dateOfDay(row.startedOn, v.on)) };
+  try {
+    const sessionId = await db.$transaction(async (tx) => {
+      const plan: JPlan = {
+        journeyId: row.id,
+        language: toLanguage(learner.language),
+        // The pack's questions and skills are DRAFT, for teacher review: always the banner.
+        showsDraft: true,
+        day,
+        items: [],
+        shownKeys: [],
+      };
+      const session = await tx.practiceSession.create({
+        data: {
+          learnerProfileId: learner.id,
+          topicId: skill.topicId,
+          skillId: row.skillId,
+          kind: "journey",
+          startedAt: now,
+          plan: asJson(plan),
+        },
+      });
+      const visits: StoredEvent[] = Array.from({ length: v.visits }, () => ({
+        type: "visit" as const,
+        day,
+      }));
+      const after = await appendEventsIn(tx, learner.id, row.id, row.eventCount, visits, now, {
+        requireAttemptIds: true,
+      });
+      const ctx = await contextFor(tx, learner, row, content, session.id, now);
+      await advance(tx, ctx, session.id, plan, after, now);
+      return session.id;
+    });
+    return { ok: true, sessionId };
+  } catch (e) {
+    // Two taps at once: the other tap started the sitting.
+    if (e instanceof JourneyChangedError) {
+      const open = await openSitting(db, learner.id, row);
+      if (open) return { ok: true, sessionId: open.id };
+      return { ok: false, reason: "not_available" };
+    }
+    throw e;
+  }
+}
+
+// ─── Moving a sitting on ───
+
+type Tx = Prisma.TransactionClient;
+type Content = NonNullable<Awaited<ReturnType<typeof topicContent>>>;
+type Ctx = {
+  learnerId: string;
+  row: JourneyRow;
+  pack: SubjectPack;
+  content: Content;
+  /** Questions this journey already used (all its sittings, with the journey day), for "never
+   * the same twice". */
+  asked: { form: string; key: string; day: number }[];
+  /** Questions the child met anywhere in the topic (the pack's seen key), with the last time. */
+  avoid: Map<string, Date>;
+  now: Date;
+};
+
+async function contextFor(
+  tx: Tx,
+  learner: Learner,
+  row: JourneyRow,
+  content: Content,
+  sessionId: string,
+  now: Date,
+): Promise<Ctx> {
+  const pack = dxPack(row.packKey);
+  const sittings = await tx.practiceSession.findMany({
+    where: {
+      learnerProfileId: learner.id,
+      kind: "journey",
+      skillId: row.skillId,
+      id: { not: sessionId },
+    },
+    select: { plan: true },
+  });
+  const asked = sittings
+    .map((s) => readPlan(s.plan))
+    .filter((p) => p.journeyId === row.id)
+    .flatMap((p) => [
+      ...p.items.map((i) => ({ form: i.generatorKey, key: i.key, day: p.day })),
+      ...(p.shownKeys ?? []).map((k) => ({ ...k, day: p.day })),
+    ]);
+  const seen = await tx.attempt.findMany({
+    where: { learnerProfileId: learner.id, practiceSession: { topicId: content.topicId } },
+    select: { shown: true, answeredAt: true },
+  });
+  const avoid = new Map<string, Date>();
+  for (const a of seen) {
+    const s = a.shown as { prompt?: unknown; correctAnswer?: unknown } | null;
+    if (typeof s?.prompt === "string" && typeof s.correctAnswer === "string") {
+      const k = pack.seenKey(s.prompt, s.correctAnswer);
+      const last = avoid.get(k);
+      if (!last || a.answeredAt > last) avoid.set(k, a.answeredAt);
+    }
+  }
+  return { learnerId: learner.id, row, pack, content, asked, avoid, now };
+}
+
+/** The app's own question record for a pack question (its item, objective and skill). */
+function recordFor(ctx: Ctx, chosen: PackQuestion) {
+  const skill = ctx.content.skills.find((s) => s.code === chosen.skill);
+  const items = skill?.items.filter((i) => i.generatorKey === chosen.form) ?? [];
+  const item =
+    items.find((i) => i.category === chosen.category && i.use === "practice") ??
+    items.find((i) => i.category === chosen.category) ??
+    items[0];
+  if (!skill || !item)
+    throw new SittingError(`No question record for ${chosen.skill} ${chosen.form}.`);
+  return { itemId: item.id, skillId: skill.id, objectiveId: item.objectiveId };
+}
+
+function choose(
+  ctx: Ctx,
+  plan: JPlan,
+  request: { kind: "new" | "application" | "same-as-example"; purpose: Purpose },
+  salt: string,
+  exampleForm?: string,
+): PackQuestion & { repeat: boolean } {
+  return chooseWithReuse(ctx.pack, {
+    input: {
+      code: ctx.row.mixUp,
+      request,
+      exampleForm,
+      seed: seedOf(`${ctx.row.id}:${salt}`),
+      language: plan.language,
+    },
+    earlier: ctx.asked,
+    now: [...plan.items.map((i) => ({ form: i.generatorKey, key: i.key })), ...plan.shownKeys],
+    seen: ctx.avoid,
+    today: plan.day,
+    at: ctx.now,
+  });
+}
+
+/**
+ * After the journey's events changed: do what the engine asks next, within the sitting. A
+ * guided-practice session starts at once; a lesson waits for the child to read it; a question is
+ * chosen and waits for the answer; a wait for a visit (or the end of the journey) ends the
+ * sitting, with its XP. Saves the plan.
+ */
+async function advance(
+  tx: Tx,
+  ctx: Ctx,
+  sessionId: string,
+  plan: JPlan,
+  start: Position & { eventCount: number },
+  now: Date,
+): Promise<{ finished: boolean; xp?: { earned: number; reachedDailyCap: boolean } }> {
+  let pos = start;
+  for (let guard = 0; guard < 10; guard++) {
+    const req = pos.next;
+    if (!req || req.type === "visit") {
+      plan.end = pos.outcome ? "finished" : "visit";
+      return completeSitting(tx, ctx, sessionId, plan, now);
+    }
+    if (req.type === "session") {
+      if (req.kind === "extra")
+        // F5: such sittings are never offered (sitting-rules.ts).
+        throw new SittingError("An extra-practice sitting is not offered in the app.");
+      if (req.kind === "lesson") {
+        plan.lesson = { method: req.method, explanation: req.method === "A" ? 1 : 2 };
+        break;
+      }
+      plan.support = req.support;
+      plan.example = undefined;
+      if (req.support === "example") {
+        const ex = choose(
+          ctx,
+          plan,
+          { kind: "new", purpose: "practice" },
+          `example:${pos.eventCount}`,
+        );
+        recordFor(ctx, ex); // a form the app can show
+        plan.example = { form: ex.form, key: ex.key, q: dxOf(ex) };
+        plan.shownKeys.push({ form: ex.form, key: ex.key });
+      }
+      pos = await appendEventsIn(
+        tx,
+        ctx.learnerId,
+        ctx.row.id,
+        pos.eventCount,
+        [{ type: "session" }],
+        now,
+        {
+          requireAttemptIds: true,
+        },
+      );
+      continue;
+    }
+    if (req.type === "ask") {
+      const chosen = choose(
+        ctx,
+        plan,
+        { kind: req.kind, purpose: req.purpose },
+        `ask:${pos.trace.answers.length}`,
+        req.kind === "same-as-example" ? plan.example?.form : undefined,
+      );
+      plan.items.push({
+        ...recordFor(ctx, chosen),
+        category: chosen.category,
+        generatorKey: chosen.form,
+        key: chosen.key,
+        purpose: req.purpose,
+        hintBefore: req.hintBefore,
+        exampleShown: req.exampleBefore && !req.exampleHidden && !!plan.example,
+        helpAfterWrong: req.helpAfterWrong,
+        ...(chosen.repeat && { repeat: true }),
+        q: dxOf(chosen),
+      });
+      break;
+    }
+    // "help-again" is opened by the answer that led to it (submitJourneyAnswer).
+    throw new SittingError("Help was asked for without a wrong answer.");
+  }
+  await tx.practiceSession.update({ where: { id: sessionId }, data: { plan: asJson(plan) } });
+  return { finished: false };
+}
+
+/** The sitting is over: saved as completed, with its XP (capped daily, cosmetic only). */
+async function completeSitting(tx: Tx, ctx: Ctx, sessionId: string, plan: JPlan, now: Date) {
+  plan.support = undefined;
+  plan.example = undefined;
+  await tx.practiceSession.update({
+    where: { id: sessionId },
+    data: { completedAt: now, plan: asJson(plan) },
+  });
+  const xp = await awardXp(
+    tx,
+    ctx.learnerId,
+    sessionId,
+    [{ reason: "session_completed", amount: XP_SESSION_COMPLETED }],
+    now,
+  );
+  return { finished: true, xp };
+}
+
+// ─── Extra practice (founder decision after the I3 report) ───
+
+/**
+ * The next question of an extra-practice sitting, or its end. As many questions as the engine's
+ * own extra practice (rules.extraPractice), with right or wrong shown and help after a wrong try.
+ */
+async function nextExtra(
+  tx: Tx,
+  ctx: Ctx,
+  sessionId: string,
+  plan: JPlan,
+  now: Date,
+): Promise<{ finished: boolean; xp?: { earned: number; reachedDailyCap: boolean } }> {
+  if (plan.items.length >= ctx.pack.rules.extraPractice.questions) {
+    plan.end = "visit";
+    return completeSitting(tx, ctx, sessionId, plan, now);
+  }
+  const chosen = choose(
+    ctx,
+    plan,
+    { kind: "new", purpose: "extra-practice" },
+    `extra:${sessionId}:${plan.items.length}`,
+  );
+  plan.items.push({
+    ...recordFor(ctx, chosen),
+    category: chosen.category,
+    generatorKey: chosen.form,
+    key: chosen.key,
+    purpose: "extra-practice",
+    hintBefore: false,
+    exampleShown: false,
+    helpAfterWrong: true,
+    ...(chosen.repeat && { repeat: true }),
+    q: dxOf(chosen),
+  });
+  await tx.practiceSession.update({ where: { id: sessionId }, data: { plan: asJson(plan) } });
+  return { finished: false };
+}
+
+/**
+ * "Practise more": an extra-practice sitting on a skill whose engine sitting for today is done
+ * (or whose memory check is not due yet). Only offered when the journey card says "wait". The
+ * engine never sees the answers: every open journey on the skill only records that the child
+ * practised it today (store.notePracticeOnSkill).
+ */
+export async function startExtraPractice(
+  db: Db,
+  learner: Learner,
+  skillId: string,
+  now = new Date(),
+): Promise<SittingStart> {
+  if (!engineOn() || !z.uuid().safeParse(skillId).success)
+    return { ok: false, reason: "not_available" };
+  const skill = await db.diagnosticSkill.findUnique({
+    where: { id: skillId },
+    select: { topicId: true },
+  });
+  if (!skill) return { ok: false, reason: "not_available" };
+  const card = (await journeyCards(db, learner, skill.topicId, now)).find(
+    (c) => c.skillId === skillId,
+  );
+  if (!card || card.state !== "wait") return { ok: false, reason: "not_available" };
+  const row = await db.skillJourney.findFirst({
+    where: { learnerProfileId: learner.id, skillId, open: true },
+    orderBy: { startedOn: "asc" },
+  });
+  if (!row) return { ok: false, reason: "not_available" };
+  const content = await topicContent(db, learner, skill.topicId, getConfig().allowDraftContent);
+  if (!content?.skills.some((s) => s.id === skillId)) return { ok: false, reason: "not_available" };
+  try {
+    const sessionId = await db.$transaction(async (tx) => {
+      const plan: JPlan = {
+        journeyId: row.id,
+        language: toLanguage(learner.language),
+        showsDraft: true,
+        day: dayOf(row.startedOn, now),
+        items: [],
+        shownKeys: [],
+        extra: true,
+      };
+      const session = await tx.practiceSession.create({
+        data: {
+          learnerProfileId: learner.id,
+          topicId: skill.topicId,
+          skillId,
+          kind: "journey",
+          startedAt: now,
+          plan: asJson(plan),
+        },
+      });
+      await notePracticeOnSkill(tx, learner.id, skillId, now);
+      const ctx = await contextFor(tx, learner, row, content, session.id, now);
+      await nextExtra(tx, ctx, session.id, plan, now);
+      return session.id;
+    });
+    return { ok: true, sessionId };
+  } catch (e) {
+    if (e instanceof JourneyChangedError) return { ok: false, reason: "not_available" };
+    throw e;
+  }
+}
+
+async function ownSitting(db: Pick<Db, "practiceSession">, learnerId: string, sessionId: string) {
+  if (!z.uuid().safeParse(sessionId).success) return null;
+  return db.practiceSession.findFirst({
+    where: { id: sessionId, learnerProfileId: learnerId, kind: "journey" },
+    include: {
+      topic: { select: { id: true, title: true, subject: { select: { code: true } } } },
+      skill: { select: { id: true, childName: true, childNameAf: true } },
+      _count: { select: { attempts: true } },
+      xpEntries: { select: { amount: true } },
+    },
+  });
+}
+
+/** The session, its journey and the topic content, for an action on a sitting under way. */
+async function loadSitting(db: Db, learner: Learner, sessionId: string) {
+  if (!engineOn()) return null;
+  const s = await ownSitting(db, learner.id, sessionId);
+  if (!s || s.completedAt) return null;
+  const plan = readPlan(s.plan);
+  const row = await childJourney(db, learner.id, plan.journeyId);
+  if (!row || row.finishedAt) return null;
+  const content = await topicContent(db, learner, s.topicId, getConfig().allowDraftContent);
+  if (!content) return null;
+  return { s, plan, row, content };
+}
+
+const FEEDBACK: readonly Purpose[] = ["practice", "extra-practice"];
+
+/** The child's first try at the sitting's current question. */
+export async function submitJourneyAnswer(
+  db: Db,
+  learner: Learner,
+  input: {
+    sessionId: string;
+    index: number;
+    answer: string;
+    notSure?: boolean;
+    hintShown?: boolean;
+  },
+  now = new Date(),
+  retried = false,
+): Promise<DxAnswerResult> {
+  const got = await loadSitting(db, learner, input.sessionId);
+  if (!got) return { ok: false, reason: "not_found" };
+  const { s, plan, row, content } = got;
+  const index = s._count.attempts;
+  if (input.index !== index || plan.pending || plan.lesson || index >= plan.items.length)
+    return { ok: false, reason: "already_answered" };
+  if (!plan.extra && positionOf(row).next?.type !== "ask")
+    return { ok: false, reason: "already_answered" };
+  const item = plan.items[index];
+  const q = item.q;
+  const pack = dxPack(row.packKey);
+
+  let answerGiven = "?";
+  if (!input.notSure) {
+    const marked = markDx(q, input.answer);
+    if (!marked.ok) return { ok: false, reason: marked.reason };
+    answerGiven = marked.answerGiven;
+  }
+  const chosen: PackQuestion = {
+    form: item.generatorKey,
+    skill: content.skills.find((x) => x.id === item.skillId)?.code ?? "",
+    category: item.category,
+    key: item.key,
+    showsMixUp: false,
+    question: q,
+  };
+  const answer = pack.answer(chosen, input.notSure ? null : input.answer);
+  if (!answer) return { ok: false, reason: "not_a_number" };
+
+  // A wrong first try with help after it: the help ladder opens (as in "practise with hints").
+  if (item.helpAfterWrong && !answer.correct) {
+    const ruledOut = q.type === "multiple_choice" && !input.notSure ? [answerGiven] : [];
+    const given = input.notSure
+      ? null
+      : q.type === "multiple_choice"
+        ? (q.choices.find((c) => c.key === answerGiven)?.label ?? answerGiven)
+        : answerGiven;
+    plan.pending = {
+      index,
+      step: "again",
+      ruledOut,
+      given,
+      misconception: answer.misconception,
+    };
+  }
+
+  try {
+    const result = await db.$transaction(async (tx) => {
+      const attempt = await tx.attempt.create({
+        data: {
+          practiceSessionId: s.id,
+          questionIndex: index,
+          learnerProfileId: learner.id,
+          objectiveId: item.objectiveId,
+          diagnosticItemId: item.itemId,
+          skillId: item.skillId,
+          category: item.category as never,
+          shown: {
+            prompt: q.prompt,
+            choices: q.type === "multiple_choice" ? q.choices : null,
+            correctAnswer: q.answer,
+            workedStep: q.workedStep,
+            generatorKey: item.generatorKey,
+            key: item.key,
+            purpose: item.purpose,
+            exampleShown: item.exampleShown,
+            repeat: item.repeat ?? false,
+          },
+          answerGiven,
+          isCorrect: answer.correct,
+          misconceptionCode: answer.misconception,
+          notSure: answer.notSure,
+          laterRecheck: false,
+          hintShown: item.hintBefore && !!q.hint && !!input.hintShown,
+          answeredAt: now,
+        },
+      });
+      await tx.practiceSession.update({
+        where: { id: s.id },
+        data: {
+          questionCount: { increment: 1 },
+          correctCount: { increment: answer.correct ? 1 : 0 },
+        },
+      });
+      if (plan.extra) {
+        // Extra practice: the engine never sees this answer.
+        const ctx = await contextFor(tx, learner, row, content, s.id, now);
+        if (plan.pending) {
+          const guessOnly =
+            q.type === "multiple_choice" && q.choices.length - plan.pending.ruledOut.length <= 1;
+          if (!guessOnly) {
+            await tx.practiceSession.update({ where: { id: s.id }, data: { plan: asJson(plan) } });
+            return { finished: false, helpExplained: false };
+          }
+          const twin = twinFor(ctx, plan, item);
+          if (twin) {
+            plan.pending = { ...plan.pending, step: "twin", ruledOut: [], given: null, twin };
+            await tx.practiceSession.update({ where: { id: s.id }, data: { plan: asJson(plan) } });
+            return { finished: false, helpExplained: false };
+          }
+          plan.pending = undefined;
+          return { ...(await nextExtra(tx, ctx, s.id, plan, now)), helpExplained: true };
+        }
+        return { ...(await nextExtra(tx, ctx, s.id, plan, now)), helpExplained: false };
+      }
+      const after = await appendEventsIn(
+        tx,
+        learner.id,
+        row.id,
+        row.eventCount,
+        [{ type: "ask", answer, attemptId: attempt.id }],
+        now,
+        { requireAttemptIds: true },
+      );
+      if (plan.pending) {
+        // The ladder starts with the same question again (or a twin when one choice is left).
+        const guessOnly =
+          q.type === "multiple_choice" && q.choices.length - plan.pending.ruledOut.length <= 1;
+        if (after.next?.type !== "help-again")
+          throw new SittingError("The engine did not ask for help after a wrong try.");
+        const ctx = await contextFor(tx, learner, row, content, s.id, now);
+        if (guessOnly) {
+          const twin = twinFor(ctx, plan, item);
+          if (twin)
+            plan.pending = { ...plan.pending, step: "twin", ruledOut: [], given: null, twin };
+          else {
+            // No fair twin: explained, and the help is over.
+            plan.pending = undefined;
+            const done = await appendEventsIn(
+              tx,
+              learner.id,
+              row.id,
+              after.eventCount,
+              [{ type: "help-again", correct: false }],
+              now,
+              { requireAttemptIds: true },
+            );
+            return { ...(await advance(tx, ctx, s.id, plan, done, now)), helpExplained: true };
+          }
+        }
+        await tx.practiceSession.update({ where: { id: s.id }, data: { plan: asJson(plan) } });
+        return { finished: false, helpExplained: false };
+      }
+      const ctx = await contextFor(tx, learner, row, content, s.id, now);
+      return { ...(await advance(tx, ctx, s.id, plan, after, now)), helpExplained: false };
+    });
+    if (plan.pending) {
+      return {
+        ok: true,
+        finished: false,
+        feedback: { correct: false, correctAnswer: "", workedStep: "", mixUp: null },
+        help: helpView(plan),
+      };
+    }
+    const show = FEEDBACK.includes(item.purpose) || result.helpExplained;
+    return {
+      ok: true,
+      finished: result.finished,
+      help: null,
+      xp: result.xp,
+      feedback: show
+        ? {
+            correct: answer.correct,
+            correctAnswer: answerLabel(q),
+            workedStep: q.workedStep,
+            mixUp: !answer.correct ? mixUpText(plan.language, answer.misconception) : null,
+          }
+        : null,
+    };
+  } catch (e) {
+    // Another journey's practice note changed this record meanwhile: nothing was saved; once more.
+    if (e instanceof JourneyChangedError && !retried)
+      return submitJourneyAnswer(db, learner, input, now, true);
+    // Two taps at once: the database allows one answer per question, and one change per journey.
+    if (
+      (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") ||
+      e instanceof JourneyChangedError
+    )
+      return { ok: false, reason: "already_answered" };
+    throw e;
+  }
+}
+
+/** A twin for a question: the same kind with new numbers, never one already used (or null). */
+function twinFor(ctx: Ctx, plan: JPlan, item: JItem): JPending["twin"] | null {
+  for (let n = 0; n < 6; n++) {
+    let t: PackQuestion;
+    try {
+      t = choose(
+        ctx,
+        plan,
+        { kind: "same-as-example", purpose: "practice" },
+        `twin:${plan.items.length}:${n}`,
+        item.generatorKey,
+      );
+    } catch {
+      return null;
+    }
+    if (!fairDxTwin(item.q, dxOf(t), 1)) {
+      plan.shownKeys.push({ form: t.form, key: t.key }); // not fair: never again
+      continue;
+    }
+    const rec = recordFor(ctx, t);
+    plan.shownKeys.push({ form: t.form, key: t.key });
+    return { q: dxOf(t), key: t.key, generatorKey: t.form, itemId: rec.itemId };
+  }
+  return null;
+}
+
+/** A try after help, or "Show me the answer" (the ladder of "practise with hints"). */
+export async function submitJourneyHelp(
+  db: Db,
+  learner: Learner,
+  input: {
+    sessionId: string;
+    index: number;
+    step: "again" | "twin";
+    answer?: string;
+    gaveUp?: boolean;
+  },
+  now = new Date(),
+  retried = false,
+): Promise<DxHelpResult> {
+  const got = await loadSitting(db, learner, input.sessionId);
+  if (!got) return { ok: false, reason: "not_found" };
+  const { s, plan, row, content } = got;
+  const p = plan.pending;
+  if (!p || p.index !== input.index || p.step !== input.step)
+    return { ok: false, reason: "already_answered" };
+  const item = plan.items[p.index];
+  const q = p.step === "twin" ? p.twin!.q : item.q;
+  const attempt = await db.attempt.findUnique({
+    where: { practiceSessionId_questionIndex: { practiceSessionId: s.id, questionIndex: p.index } },
+    select: { id: true },
+  });
+  if (!attempt) return { ok: false, reason: "not_found" };
+
+  let answerGiven = "";
+  let correct = false;
+  let misconception: string | null = null;
+  if (!input.gaveUp) {
+    const answer = (input.answer ?? "").trim();
+    if (p.step === "again" && p.ruledOut.includes(answer))
+      return { ok: false, reason: "bad_choice" };
+    const marked = markDx(q, answer);
+    if (!marked.ok) return { ok: false, reason: marked.reason };
+    ({ answerGiven, correct, misconception } = marked);
+  }
+
+  let outcome: Extract<DxHelpResult, { ok: true }>["outcome"];
+  let finished = false;
+  try {
+    await db.$transaction(async (tx) => {
+      const ctx = await contextFor(tx, learner, row, content, s.id, now);
+      let next: JPending | undefined;
+      if (input.gaveUp) outcome = "shown";
+      else if (p.step === "twin") outcome = correct ? "twin_right" : "twin_wrong";
+      else if (correct) outcome = "got_it";
+      else {
+        const twin = twinFor(ctx, plan, item);
+        outcome = twin ? "twin" : "explained";
+        if (twin)
+          next = { index: p.index, step: "twin", ruledOut: [], given: null, misconception, twin };
+      }
+      plan.pending = next;
+      await tx.helpTry.create({
+        data: {
+          attemptId: attempt.id,
+          learnerProfileId: learner.id,
+          step: p.step,
+          help: p.step === "twin" ? "explanation" : "hint",
+          ...(p.step === "twin" && {
+            shown: {
+              prompt: q.prompt,
+              choices: q.type === "multiple_choice" ? q.choices : null,
+              correctAnswer: q.answer,
+              workedStep: q.workedStep,
+              generatorKey: p.twin!.generatorKey,
+              diagnosticItemId: p.twin!.itemId,
+              key: p.twin!.key,
+            },
+          }),
+          answerGiven,
+          isCorrect: correct,
+          gaveUp: !!input.gaveUp,
+          misconceptionCode: misconception,
+          answeredAt: now,
+        },
+      });
+      if (next) {
+        await tx.practiceSession.update({ where: { id: s.id }, data: { plan: asJson(plan) } });
+        return;
+      }
+      // Extra practice: the engine never hears about it.
+      if (plan.extra) {
+        finished = (await nextExtra(tx, ctx, s.id, plan, now)).finished;
+        return;
+      }
+      // The help is over: the engine hears whether the child got there with help.
+      const done = await appendEventsIn(
+        tx,
+        learner.id,
+        row.id,
+        row.eventCount,
+        [{ type: "help-again", correct: outcome === "got_it" || outcome === "twin_right" }],
+        now,
+        { requireAttemptIds: true },
+      );
+      finished = (await advance(tx, ctx, s.id, plan, done, now)).finished;
+    });
+  } catch (e) {
+    if (e instanceof JourneyChangedError && !retried)
+      return submitJourneyHelp(db, learner, input, now, true);
+    if (
+      (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") ||
+      e instanceof JourneyChangedError
+    )
+      return { ok: false, reason: "already_answered" };
+    throw e;
+  }
+  return {
+    ok: true,
+    outcome: outcome!,
+    explained: {
+      correctAnswer: answerLabel(q),
+      workedStep: q.workedStep,
+      mixUp: correct ? null : mixUpText(plan.language, misconception),
+    },
+    help: helpView(plan),
+    finished,
+  };
+}
+
+/**
+ * The child read the sitting's lesson to the end. Only the explanation the engine asked for
+ * counts (A is explanation 1, B is explanation 2); the app's quiet fallback to explanation 1 is
+ * refused here, so "B helped" can never rest on a lesson the child did not see.
+ */
+export async function finishJourneyLesson(
+  db: Db,
+  learner: Learner,
+  sessionId: string,
+  explanation: number,
+  now = new Date(),
+  retried = false,
+): Promise<boolean> {
+  const got = await loadSitting(db, learner, sessionId);
+  if (!got) return false;
+  const { s, plan, row, content } = got;
+  const pos = positionOf(row);
+  if (!plan.lesson || pos.next?.type !== "session" || pos.next.kind !== "lesson") return false;
+  if (explanation !== plan.lesson.explanation) return false;
+  const lesson = await lessonFor(
+    db,
+    learner,
+    row.skillId,
+    getConfig().allowDraftContent,
+    plan.lesson.explanation,
+  );
+  if (!lesson || lesson.explanation !== plan.lesson.explanation) return false;
+  try {
+    await db.$transaction(async (tx) => {
+      plan.lesson = undefined;
+      const after = await appendEventsIn(
+        tx,
+        learner.id,
+        row.id,
+        row.eventCount,
+        [{ type: "session" }],
+        now,
+        {
+          requireAttemptIds: true,
+        },
+      );
+      const ctx = await contextFor(tx, learner, row, content, s.id, now);
+      await advance(tx, ctx, s.id, plan, after, now);
+    });
+  } catch (e) {
+    // Changed meanwhile (another tap, or another journey's practice note): look again once.
+    if (e instanceof JourneyChangedError && !retried)
+      return finishJourneyLesson(db, learner, sessionId, explanation, now, true);
+    if (e instanceof JourneyChangedError) return false;
+    throw e;
+  }
+  return true;
+}
+
+// ─── What the screen shows ───
+
+function screen(q: DxQuestion, hint: boolean): DxScreenQuestion {
+  return {
+    type: q.type,
+    prompt: q.prompt,
+    choices: q.type === "multiple_choice" ? q.choices : null,
+    visual: q.visual ?? null,
+    allowWhole: q.type === "fraction" ? q.allowWhole : false,
+    hint: hint && q.hint ? q.hint : null,
+  };
+}
+
+function helpView(plan: JPlan): DxHelpView | null {
+  const p = plan.pending;
+  if (!p) return null;
+  const q = plan.items[p.index].q;
+  if (p.step === "again")
+    return {
+      step: "again",
+      ruledOut: p.ruledOut,
+      hint: mixUpText(plan.language, p.misconception) ?? q.hint,
+      given: p.given,
+    };
+  const first: DxExplained = {
+    correctAnswer: answerLabel(q),
+    workedStep: q.workedStep,
+    mixUp: mixUpText(plan.language, p.misconception),
+  };
+  return { step: "twin", first, twin: screen(p.twin!.q, false) };
+}
+
+/** The worked example as the screen shows it (its answer and its step: it is an example). */
+export type SittingExample = {
+  prompt: string;
+  visual: Visual | null;
+  answer: string;
+  workedStep: string;
+};
+
+/** How the current question is asked, for the short line above it. */
+export type SittingMode =
+  "lesson-check" | "example" | "hint" | "try-first" | "alone" | "memory" | "extra";
+
+const modeOf = (item: JItem, support: Support | undefined): SittingMode =>
+  item.purpose === "extra-practice"
+    ? "extra"
+    : item.purpose === "after-explain"
+      ? "lesson-check"
+      : item.purpose === "check"
+        ? "alone"
+        : item.purpose === "later-check"
+          ? "memory"
+          : support === "example"
+            ? "example"
+            : item.hintBefore
+              ? "hint"
+              : "try-first";
+
+/** What a sitting's screen shows. Never the answer to the current question. */
+export async function sittingView(db: Db, learnerId: string, sessionId: string) {
+  if (!engineOn()) return null;
+  const s = await ownSitting(db, learnerId, sessionId);
+  if (!s) return null;
+  const plan = readPlan(s.plan);
+  const journey = await db.skillJourney.findFirst({
+    where: { id: plan.journeyId, learnerProfileId: learnerId },
+  });
+  if (!journey) return null;
+  const p = plan.pending;
+  const index = p ? p.index : s._count.attempts;
+  const item = s.completedAt ? undefined : plan.items[index];
+  const outcome = s.completedAt && plan.end === "finished" ? positionOf(journey).outcome : null;
+  return {
+    sessionId: s.id,
+    skillId: s.skill?.id ?? null,
+    topicId: s.topic.id,
+    skillName: s.skill ? (plan.language === "af" ? s.skill.childNameAf : s.skill.childName) : null,
+    showsDraft: plan.showsDraft,
+    index,
+    completed: !!s.completedAt,
+    xpEarned: s.xpEntries.reduce((n, x) => n + x.amount, 0),
+    /** The lesson to read first (the page sends the child there). */
+    lesson: !s.completedAt && plan.lesson ? plan.lesson.explanation : null,
+    current: item ? screen(p?.step === "twin" ? p.twin!.q : item.q, item.hintBefore) : null,
+    mode: item ? modeOf(item, plan.support) : null,
+    /** Right or wrong after this question (practice only, F3). */
+    feedback: item ? FEEDBACK.includes(item.purpose) || item.helpAfterWrong : false,
+    example:
+      item?.exampleShown && plan.example
+        ? ({
+            prompt: plan.example.q.prompt,
+            visual: plan.example.q.visual ?? null,
+            answer: answerLabel(plan.example.q),
+            workedStep: plan.example.q.workedStep,
+          } satisfies SittingExample)
+        : null,
+    help: s.completedAt ? null : helpView(plan),
+    /** An extra-practice sitting (founder decision): never evidence. */
+    extra: !!plan.extra,
+    /** How many questions the child answered in this sitting (the end screen's progress line). */
+    answered: s._count.attempts,
+    /** After the sitting: when to come back, or how the journey ended. */
+    end: s.completedAt
+      ? {
+          finished: outcome ? finishedWord(outcome) : null,
+          nextOn: outcome ? null : (journey.nextDueOn ?? nextDay(s.completedAt)),
+          memoryCheck: !outcome && journey.nextDueOn !== null,
+        }
+      : null,
+  };
+}
+export type SittingView = NonNullable<Awaited<ReturnType<typeof sittingView>>>;
+
+/** Tomorrow's date (South Africa) after a moment. */
+const nextDay = (at: Date) => dayToDate(addDays(todayInSA(at), 1));

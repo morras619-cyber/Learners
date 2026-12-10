@@ -666,13 +666,13 @@ function screenQuestion(q: DxQuestion, kind: DxKind): DxScreenQuestion {
 }
 
 /** The right answer as the child reads it (a choice's words, not its key). */
-const answerLabel = (q: DxQuestion) =>
+export const answerLabel = (q: DxQuestion) =>
   q.type === "multiple_choice"
     ? (q.choices.find((c) => c.key === q.answer)?.label ?? q.answer)
     : q.answer;
 
 /** Why a wrong answer that matches a known mix-up is wrong, in the child's words. */
-const mixUpText = (language: Language, code: string | null) =>
+export const mixUpText = (language: Language, code: string | null) =>
   code ? (messagesFor(language).dx.mixUp[code as Misconception] ?? null) : null;
 
 /** A question explained: its answer, the worked step, and the mix-up the child's answer showed. */

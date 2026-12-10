@@ -2,9 +2,12 @@ import { getDb } from "@/db/client";
 import { getConfig } from "@/lib/config";
 import { messagesFor } from "@/i18n";
 import { toLanguage } from "@/i18n/languages";
+import { journeyMessagesFor } from "@/i18n/journey";
 import type { Learner } from "@/diagnosis/checkup";
 import { topicDiagnosis, type SkillPlan, type StepKind } from "@/diagnosis/report";
 import { startCheckupAction, startStepAction } from "./actions";
+import { journeyCards } from "@/learning/engine/sitting";
+import { JourneyCardItem } from "../journey/JourneyCardItem";
 import { BTN_PRIMARY, BTN_QUIET, IconTile, SOFT_SHADOW, type Tone } from "@/components/kids/ui";
 import {
   BookIcon,
@@ -49,6 +52,12 @@ export async function CheckupPanel({
   if (!d) return null;
   const language = toLanguage(learner.language);
   const t = messagesFor(language).dx.ui;
+  const j = journeyMessagesFor(language);
+  // I3: skills the shared teaching engine teaches this child show one journey card instead of
+  // the four steps. Empty when the TEACHING_ENGINE switch is off: everything stays as it was.
+  const cards = await journeyCards(getDb(), learner, topicId);
+  const inJourney = new Set(cards.map((c) => c.skillId));
+  const plans = d.plans.filter((p) => !inJourney.has(p.skillId));
   const stepLabel = (kind: StepKind, status: string, explanation: 1 | 2) =>
     kind === "lesson"
       ? explanation === 2
@@ -74,7 +83,9 @@ export async function CheckupPanel({
             ? t.whyGoBack(language === "af" ? p.stepBackFor.childNameAf : p.stepBackFor.childName)
             : null;
 
-  const hasNext = d.plans.some((p) => p.steps.some((s) => s.status === "next"));
+  const hasNext =
+    plans.some((p) => p.steps.some((s) => s.status === "next")) ||
+    cards.some((c) => c.state !== "wait" && c.state !== "finished");
 
   return (
     <section
@@ -105,10 +116,19 @@ export async function CheckupPanel({
         </>
       )}
 
-      {d.plans.length > 0 && (
+      {cards.length > 0 && (
+        <div className="flex flex-col gap-3" data-testid="journey-cards">
+          <h3 className="text-xl font-extrabold text-[#1b2540]">{j.title}</h3>
+          {cards.map((c) => (
+            <JourneyCardItem key={c.skillId} card={c} topicId={topicId} language={language} />
+          ))}
+        </div>
+      )}
+
+      {plans.length > 0 && (
         <div className="flex flex-col gap-3">
           <h3 className="text-xl font-extrabold text-[#1b2540]">{t.nextSteps}</h3>
-          {d.plans.map((p) => (
+          {plans.map((p) => (
             <div key={p.skillId} className="flex flex-col gap-2">
               <p className="text-lg font-bold text-zinc-600">
                 {language === "af" ? p.childNameAf : p.childName}

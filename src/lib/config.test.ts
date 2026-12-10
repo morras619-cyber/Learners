@@ -154,3 +154,28 @@ describe("parseConfig: NEXT_ENGINE_SHADOW (founder, 10 December 2026)", () => {
     ).toThrow(ConfigError);
   });
 });
+
+describe("parseConfig: TEACHING_ENGINE (founder approval, 10 December 2026)", () => {
+  it("is on in development, test and preview, and off in production", () => {
+    expect(parseConfig({ ...base, APP_ENV: "development" }).teachingEngine).toBe(true);
+    expect(parseConfig({ ...base, APP_ENV: "test" }).teachingEngine).toBe(true);
+    const preview = { ...base, APP_URL: "https://learners-git-branch.vercel.app" };
+    expect(parseConfig({ ...preview, VERCEL_ENV: "preview" }).teachingEngine).toBe(true);
+    expect(parseConfig({ ...preview, APP_ENV: "preview" }).teachingEngine).toBe(true);
+    expect(parseConfig(prod).teachingEngine).toBe(false);
+  });
+
+  it("can be switched off outside production", () => {
+    expect(
+      parseConfig({ ...base, APP_ENV: "development", TEACHING_ENGINE: "false" }).teachingEngine,
+    ).toBe(false);
+  });
+
+  it("refuses to start in production with it on, with or without any override", () => {
+    expect(() => parseConfig({ ...prod, TEACHING_ENGINE: "true" })).toThrow(/separate approval/);
+    expect(() =>
+      parseConfig({ ...prod, TEACHING_ENGINE: "true", [DRAFT_OVERRIDE_VAR]: "yes" }),
+    ).toThrow(ConfigError);
+    expect(parseConfig({ ...prod, TEACHING_ENGINE: "false" }).teachingEngine).toBe(false);
+  });
+});

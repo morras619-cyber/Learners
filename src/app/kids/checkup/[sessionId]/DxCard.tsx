@@ -19,25 +19,34 @@ import {
   BTN_PRIMARY,
   BTN_QUIET,
   CHOICE,
+  Chip,
   FractionText,
   HelperBubble,
   SOFT_SHADOW,
   StatusRow,
   SavedNote,
+  XpBadge,
 } from "@/components/kids/ui";
 import { ArrowDown, Backspace, BulbIcon, Check, Chevron } from "@/components/kids/icons";
 
 type Props = {
   sessionId: string;
-  kind: DxKind;
+  /** "journey": a teaching sitting (I3), whose length the engine decides as it goes. */
+  kind: DxKind | "journey";
   index: number;
-  total: number;
+  /** Null when the number of questions is not known in advance (a teaching sitting). */
+  total: number | null;
   question: DxScreenQuestion;
   language: string;
   grade: number;
   xp: number;
   /** Stage 49a: help still open on this question (after a reload). */
   help?: DxHelpView | null;
+  /** A teaching sitting's own server actions (I3); the check-up's by default. */
+  answerAction?: typeof dxAnswerAction;
+  helpAction?: typeof dxHelpAction;
+  /** Show right or wrong after this question (default: in practice only). */
+  showFeedback?: boolean;
 };
 
 type Done = Extract<DxAnswerResult, { ok: true }> & { notSure: boolean };
@@ -132,6 +141,8 @@ export function DxCard({
   language,
   grade,
   xp,
+  answerAction = dxAnswerAction,
+  helpAction = dxHelpAction,
   ...props
 }: Props) {
   const m = messagesFor(language);
@@ -197,7 +208,7 @@ export function DxCard({
   function giveUp() {
     if (pending || !help) return;
     startTransition(async () => {
-      handleHelp(await dxHelpAction({ sessionId, index, step: help.step, gaveUp: true }));
+      handleHelp(await helpAction({ sessionId, index, step: help.step, gaveUp: true }));
     });
   }
 
@@ -206,10 +217,10 @@ export function DxCard({
     setMessage(null);
     startTransition(async () => {
       if (help) {
-        handleHelp(await dxHelpAction({ sessionId, index, step: help.step, answer }));
+        handleHelp(await helpAction({ sessionId, index, step: help.step, answer }));
         return;
       }
-      const r = await dxAnswerAction({ sessionId, index, answer, notSure, hintShown: showHint });
+      const r = await answerAction({ sessionId, index, answer, notSure, hintShown: showHint });
       if (r.ok && r.help) {
         // Not quite: help, then another try (Stage 49a). The answer stays a secret for now.
         playTryAgain();
@@ -242,7 +253,7 @@ export function DxCard({
     return whole ? `${whole} ${f}` : f;
   }
 
-  const practice = kind === "guided" || kind === "independent";
+  const practice = props.showFeedback ?? (kind === "guided" || kind === "independent");
   const answering = !done && !helpDone;
   const ruledOut = help?.step === "again" ? help.ruledOut : [];
   const h = m.help;
@@ -254,14 +265,21 @@ export function DxCard({
 
   return (
     <div className="flex w-full flex-col items-center gap-4">
-      <StatusRow
-        grade={t.grade(grade)}
-        done={index + (done || helpDone ? 1 : 0)}
-        total={total}
-        text={t.questionOf(index + 1, total)}
-        label={t.progress}
-        xp={xp}
-      />
+      {total === null ? (
+        <div className="flex w-full items-center justify-between gap-2">
+          <Chip className="text-brand-teal bg-[#dcefe9]">{t.grade(grade)}</Chip>
+          <XpBadge xp={xp} label={`${xp} XP`} />
+        </div>
+      ) : (
+        <StatusRow
+          grade={t.grade(grade)}
+          done={index + (done || helpDone ? 1 : 0)}
+          total={total}
+          text={t.questionOf(index + 1, total)}
+          label={t.progress}
+          xp={xp}
+        />
+      )}
 
       {/* Stage 49a: before a twin, the first question explained. */}
       {help?.step === "twin" && answering && (

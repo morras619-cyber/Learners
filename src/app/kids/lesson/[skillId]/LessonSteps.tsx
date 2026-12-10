@@ -26,8 +26,11 @@ export function LessonSteps({
   steps,
   language,
   explanation,
+  finishAction,
 }: {
   skillId: string;
+  /** A teaching sitting's own "I've got it" (I3), already bound; the topic's lesson by default. */
+  finishAction?: () => Promise<void>;
   title: string;
   /** 2 = "Learn it another way". */
   explanation: 1 | 2;
@@ -67,7 +70,10 @@ export function LessonSteps({
         </div>
       )}
       {last ? (
-        <form action={finishLessonAction.bind(null, skillId, explanation)} className="w-full">
+        <form
+          action={finishAction ?? finishLessonAction.bind(null, skillId, explanation)}
+          className="w-full"
+        >
           <button type="submit" className={BTN_DONE}>
             <Check className="h-7 w-7" /> {dx.lessonDone}
           </button>

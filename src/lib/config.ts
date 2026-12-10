@@ -44,6 +44,13 @@ export type AppConfig = {
    * switched on in production yet).
    */
   nextEngineShadow: boolean;
+  /**
+   * The shared teaching engine (src/learning/engine) as the decision-maker for skills that have
+   * a subject pack (today Grade 6 fractions only). Founder, 10 December 2026: on in development
+   * and preview, OFF in production; switching it on in production needs separate approval, so
+   * the app refuses to start with it true there.
+   */
+  teachingEngine: boolean;
 };
 
 export class ConfigError extends Error {
@@ -79,6 +86,7 @@ const envSchema = z.object({
   MAIL_TRANSPORT: z.enum(["smtp", "memory"]).optional(),
   ALLOW_DRAFT_CONTENT: booleanString.optional(),
   NEXT_ENGINE_SHADOW: booleanString.optional(),
+  TEACHING_ENGINE: booleanString.optional(),
   [DRAFT_OVERRIDE_VAR]: z.string().optional(),
   // Stage 47: web push keys (base64url). Both or neither.
   VAPID_PUBLIC_KEY: z
@@ -149,6 +157,12 @@ export function parseConfig(env: Env): AppConfig {
         "production yet; it may only run in development, test and preview with made-up data.",
     );
   }
+  if (isProduction && e.TEACHING_ENGINE) {
+    problems.push(
+      "TEACHING_ENGINE is true in production. The shared teaching engine is approved for " +
+        "development and preview only; production needs the founder's separate approval.",
+    );
+  }
   if (isProduction && e.MAIL_TRANSPORT === "memory") {
     problems.push("MAIL_TRANSPORT=memory is only for tests; production must send real email.");
   }
@@ -185,6 +199,7 @@ export function parseConfig(env: Env): AppConfig {
           }
         : null,
     nextEngineShadow: e.NEXT_ENGINE_SHADOW ?? false,
+    teachingEngine: e.TEACHING_ENGINE ?? !isProduction,
   };
 }
 

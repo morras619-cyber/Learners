@@ -52,6 +52,9 @@ import { addDays, childCalendar, isReminderDue, todayInSA } from "@/lib/calendar
 import { EventCard, whenWords } from "../calendar/EventCard";
 import { todaysSession } from "@/lib/study";
 import { todaysMission, type MissionView } from "@/missions/mission";
+import { journeyCards, type JourneyCard } from "@/learning/engine/sitting";
+import { journeyMessagesFor } from "@/i18n/journey";
+import { JourneyCardItem } from "../journey/JourneyCardItem";
 
 export const metadata: Metadata = { title: "Your subjects - Learners" };
 
@@ -79,6 +82,9 @@ async function ChildHome() {
   const { subjects, showsDraft } = await subjectsForGrade(getDb(), opts);
   const inClass = await classTopicsForLearner(getDb(), learner.id, opts);
   const nextSteps = await nextStepTopics(learner);
+  // I3 (founder decision after the I3 report): the child's active teaching journeys, so they
+  // need not remember which topic page to open. Empty when the TEACHING_ENGINE switch is off.
+  const journeys = await activeJourneys(learner);
   // The one big "carry on" card: a check-up topic with a next step, else a topic from class.
   const hero: Item | undefined =
     nextSteps[0] ??
@@ -226,12 +232,32 @@ async function ChildHome() {
         </section>
       )}
 
+      {journeys.length > 0 && (
+        <section
+          className={`flex w-full flex-col gap-4 rounded-[28px] bg-white p-4 text-left ring-1 ring-black/5 ${SOFT_SHADOW}`}
+          aria-labelledby="home-journeys"
+          data-testid="home-journeys"
+        >
+          <h2 id="home-journeys" className="text-xl font-extrabold text-[#1b2540]">
+            {journeyMessagesFor(learner.language).homeTitle}
+          </h2>
+          {journeys.map((x) => (
+            <JourneyCardItem
+              key={x.card.skillId}
+              card={x.card}
+              topicId={x.topicId}
+              topicName={x.topicName}
+              language={toLanguage(learner.language)}
+            />
+          ))}
+        </section>
+      )}
+
       {hero && (
         <section className="flex w-full flex-col gap-3 text-left">
           <h2 className="text-xl font-extrabold text-[#1b2540]">{t.continueLearning}</h2>
           <Link
             href={`/kids/topics/${hero.topicId}`}
-            aria-label={`${hero.subjectName} ${displayTitle(hero.title)}`}
             className="to-brand-teal relative flex min-h-40 w-full items-center overflow-hidden rounded-[28px] bg-gradient-to-br from-[#1a7a72] p-5 text-white shadow-[0_18px_30px_-16px_rgba(11,63,59,0.8)] transition active:scale-[0.99]"
           >
             <span className="relative z-10 flex max-w-[62%] flex-col items-start gap-1">
@@ -429,6 +455,21 @@ function TopicRow({ item, accent }: { item: Item; accent?: Accent }) {
       </Link>
     </li>
   );
+}
+
+/** The child's teaching journeys that are not finished, on every check-up topic (I3). */
+async function activeJourneys(learner: Learner) {
+  const db = getDb();
+  const { allowDraftContent } = getConfig();
+  const out: { card: JourneyCard; topicId: string; topicName?: string }[] = [];
+  for (const id of await checkupTopicIds(db, learner, allowDraftContent)) {
+    const cards = (await journeyCards(db, learner, id)).filter((c) => c.state !== "finished");
+    if (!cards.length) continue;
+    const topic = await topicForLearner(db, id, learnerOptions(learner, allowDraftContent));
+    for (const card of cards)
+      out.push({ card, topicId: id, topicName: topic ? displayTitle(topic.title) : undefined });
+  }
+  return out;
 }
 
 /** Check-up topics where the child has something to do next. */
