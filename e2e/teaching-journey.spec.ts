@@ -75,7 +75,7 @@ test("a teaching sitting: the lesson, questions on my own without marks, then co
 
   // Questions on my own after the lesson: never marked on screen (finding out, not marking).
   const mode = page.getByTestId("journey-mode").filter({ visible: true });
-  await expect(mode).toHaveText("Now try a few on your own. You'll see your progress at the end.");
+  await expect(mode).toHaveText("Now try a few on your own, to show what you've learnt.");
   await expect(page.getByRole("button", { name: "Hint" })).toHaveCount(0);
   await page.screenshot({ path: test.info().outputPath("journey-question.png"), fullPage: true });
   await check(page, "journey question");
@@ -124,7 +124,7 @@ test("a teaching sitting: the lesson, questions on my own without marks, then co
     await expect(page.getByTestId("right-answer").filter({ visible: true }).first()).toBeVisible();
     await page.getByRole("button", { name: /^(Next|See my results)$/ }).click();
   }
-  await expect(visible(page, "Great practising. Well done!")).toBeVisible();
+  await expect(visible(page, "You practised well. Well done!")).toBeVisible();
   await finished.click();
   await expect(card.getByText("Done for today. Come back tomorrow.")).toBeVisible();
 

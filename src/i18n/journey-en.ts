@@ -15,7 +15,7 @@ export const journeyEn = {
   finishedGrownUp: "Let's do this one with a grown-up next.",
   finishedNotYet: "We'll come back to this one another time.",
   mode: {
-    "lesson-check": "Now try a few on your own. You'll see your progress at the end.",
+    "lesson-check": "Now try a few on your own, to show what you've learnt.",
     example: "Look at the example first. Then try one like it.",
     hint: "A hint is here if you need it.",
     "try-first": "Try first this time. If it's not right yet, we'll help.",
@@ -26,7 +26,7 @@ export const journeyEn = {
   exampleTitle: "Example",
   exampleAnswer: (answer: string) => `Answer: ${answer}`,
   sittingDone: "Done for today. Well done!",
-  extraDone: "Great practising. Well done!",
+  extraDone: "You practised well. Well done!",
   answered: (n: number) => `You answered ${n} ${n === 1 ? "question" : "questions"} today.`,
   practiseMore: "Practise more",
   homeTitle: "Your learning",
