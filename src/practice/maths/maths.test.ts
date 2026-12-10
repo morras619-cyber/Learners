@@ -1,4 +1,6 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { addFractions, formatFraction, parseFraction, sameValue } from "@/diagnosis/fractions";
 import { af } from "@/i18n/af";
 import { en } from "@/i18n/en";
 import { explain } from "../tutor";
@@ -108,6 +110,13 @@ const SAMPLES: Record<Key, unknown[]> = {
     { denominators: [2, 3, 4, 5], mode: "same", ops: ["+", "−"], mixed: false },
     { denominators: [2, 4, 8, 3, 6, 12], mode: "related", ops: ["+", "−"], mixed: true },
     { denominators: [2, 3, 4, 5, 6, 7, 8, 9, 10, 12], mode: "any", ops: ["+", "−"], mixed: true },
+    {
+      denominators: [2, 3, 4, 6, 8, 10, 12],
+      mode: "related",
+      ops: ["+", "−"],
+      mixed: true,
+      keepBottom: true,
+    },
   ],
   "fraction-of": [
     { denominators: [2, 4], max: 20 },
@@ -429,6 +438,43 @@ describe("specific answers", () => {
       expect(q.prompt).toContain(`${a.n}/${a.d} = `);
       expect(q.answer).toBe(a.missing === "top" ? a.n * a.k : a.d * a.k);
     }
+  });
+
+  it("Grades 5 and 6 add and subtract fractions without simplifying (CAPS IP 2011, Gr 5 and 6)", () => {
+    // "It is not expected that learners know rules for simplifying fractions": the answer keeps
+    // the shared bottom number, with the wholes regrouped (5 7/5 = 6 2/5).
+    const p = SAMPLES["add-subtract-fractions"][3];
+    expect(p).toMatchObject({ keepBottom: true });
+    for (const lang of [en, af])
+      for (let i = 1; i <= 300; i++) {
+        const q = generateQuestion("add-subtract-fractions", p, seededRng(i), lang);
+        const m = q.prompt.match(/^(.+) ([+−]) (.+) = \?$/);
+        expect(m, q.prompt).toBeTruthy();
+        const [a, b] = [parseFraction(m![1])!, parseFraction(m![3])!];
+        const exact = addFractions(a, b, m![2] === "+" ? 1 : -1);
+        expect(q.answer).toBe(formatFraction(exact));
+        expect(q.workedStep).not.toMatch(/simplif|vereenvoudig/i);
+        if (q.type !== "multiple_choice") throw new Error("multiple choice expected");
+        expect(q.choices.filter((c) => sameValue(parseFraction(c)!, exact))).toEqual([q.answer]);
+      }
+  });
+
+  it("the Grade 5 and 6 files never ask for simplifying (Grade 7 keeps it)", () => {
+    const file = (g: number) =>
+      (
+        JSON.parse(
+          readFileSync(`data/curriculum/grade${g}_maths_question_templates.json`, "utf8"),
+        ) as { questions: { templateKey: string; params: Record<string, unknown> }[] }
+      ).questions;
+    for (const g of [5, 6]) {
+      expect(
+        file(g).some((q) => q.templateKey === "simplify-fraction"),
+        `${g}`,
+      ).toBe(false);
+      for (const q of file(g).filter((x) => x.templateKey === "add-subtract-fractions"))
+        expect(q.params.keepBottom, `${g}`).toBe(true);
+    }
+    expect(file(7).some((q) => q.templateKey === "simplify-fraction")).toBe(true);
   });
 
   it("times tables: product or quotient is right", () => {

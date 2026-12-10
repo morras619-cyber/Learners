@@ -201,12 +201,13 @@ export const FRACTION_TEMPLATES = {
   "add-subtract-fractions": define({
     type: "multiple_choice",
     description:
-      "Add or subtract fractions. same: same bottom numbers; related: one bottom number a multiple of the other; any. mixed: with whole numbers.",
+      "Add or subtract fractions. same: same bottom numbers; related: one bottom number a multiple of the other; any. mixed: with whole numbers. keepBottom: the answer keeps the shared bottom number and is not simplified (Grades 5 and 6: CAPS IP 2011 says learners are not expected to know rules for simplifying).",
     params: z.object({
       denominators,
       mode: z.enum(["same", "related", "any"]),
       ops: z.array(z.enum(["+", "−"])).min(1),
       mixed: z.boolean(),
+      keepBottom: z.boolean().optional(),
     }),
     easier: (p, level) => ({
       ...p,
@@ -214,7 +215,7 @@ export const FRACTION_TEMPLATES = {
       mixed: level === 2 && p.mixed,
       mode: level === 1 ? "same" : p.mode,
     }),
-    generate: ({ denominators, mode, ops, mixed }, rng, m) => {
+    generate: ({ denominators, mode, ops, mixed, keepBottom }, rng, m) => {
       const ds = denominators.filter((x) => x >= 2).length
         ? denominators.filter((x) => x >= 2)
         : [2, 4];
@@ -235,16 +236,19 @@ export const FRACTION_TEMPLATES = {
         b = { w: mixed ? randomInt(rng, 0, 3) : 0, n: randomInt(rng, 1, d2 - 1), d: d2 };
         if (op === "+" || compareFractions(a, b) > 0) break;
       }
+      // exact keeps the shared bottom number, with the wholes regrouped (5 7/5 = 6 2/5).
       const exact = addFractions(a, b, op === "+" ? 1 : -1);
-      const answer = simplest(exact);
+      const tidy = (x: Fraction) => (keepBottom ? toMixed(improper(x).n, x.d) : simplest(x));
+      const answer = keepBottom ? exact : simplest(exact);
       const wrong: Fraction[] = [
         toMixed(improper(a).n + (op === "+" ? 1 : -1) * improper(b).n, a.d + b.d),
         { ...answer, w: answer.w + 1 },
-        simplest(addFractions(a, b, op === "+" ? -1 : 1)),
+        tidy(addFractions(a, b, op === "+" ? -1 : 1)),
         { w: answer.w, n: answer.n + 1, d: answer.d },
         { w: answer.w, n: Math.max(1, answer.n), d: answer.d + 1 },
       ];
       const lcd = exact.d;
+      const sumStep = keepBottom ? m.mq.fractionSumKeepStep : m.mq.fractionSumStep;
       return {
         type: "multiple_choice",
         prompt: `${ft(a)} ${op} ${ft(b)} = ?`,
@@ -253,18 +257,20 @@ export const FRACTION_TEMPLATES = {
           ft(answer),
           notEqual(
             answer,
-            wrong.map((w) => (w.n >= w.d ? simplest(w) : w)),
+            wrong.map((w) => (w.n >= w.d ? tidy(w) : w)),
           ),
         ),
         answer: ft(answer),
-        workedStep: m.mq.fractionSumStep(f(lcd), ft(answer)),
+        workedStep: sumStep(f(lcd), ft(answer)),
         facts: {
           kind: "steps",
           steps: [
             step(a.d === b.d ? m.mq.sameBottomAdd : m.mq.makeSameBottom(f(lcd))),
             step(
-              m.mq.fractionSumStep(f(lcd), ft(answer)),
-              `${ft(a)} ${op} ${ft(b)} = ${ft(exact)} = ${ft(answer)}`,
+              sumStep(f(lcd), ft(answer)),
+              keepBottom
+                ? `${ft(a)} ${op} ${ft(b)} = ${ft(exact)}`
+                : `${ft(a)} ${op} ${ft(b)} = ${ft(exact)} = ${ft(answer)}`,
             ),
           ],
         },

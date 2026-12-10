@@ -257,7 +257,8 @@
         "denominators": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "mode": "same",
         "ops": ["+", "−"],
-        "mixed": false
+        "mixed": false,
+        "keepBottom": true
       },
       "basis": "Addition and subtraction of common fractions with the same denominators"
     },
@@ -269,7 +270,8 @@
         "denominators": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "mode": "same",
         "ops": ["+", "−"],
-        "mixed": true
+        "mixed": true,
+        "keepBottom": true
       },
       "basis": "Addition and subtraction of mixed numbers [same bottom numbers NOT FROM ATP]"
     },

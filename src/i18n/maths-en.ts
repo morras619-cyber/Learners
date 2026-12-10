@@ -243,6 +243,8 @@ export const mathsEn = {
   sameBottomAdd: "The bottom numbers are the same: add or subtract the top numbers.",
   makeSameBottom: (d: S) => `First make the bottom numbers the same: ${d}.`,
   fractionSumStep: (d: S, ans: S) => `Use ${d} as the bottom number, then simplify: ${ans}.`,
+  /** Grades 5 and 6 (CAPS: no simplifying rules expected): the answer keeps the bottom number. */
+  fractionSumKeepStep: (d: S, ans: S) => `Use ${d} as the bottom number: ${ans}.`,
   fractionOfNumber: (fr: S, n: S) => `What is ${fr} of ${n}?`,
   shareInto: (d: S) => `Share into ${d} equal parts.`,
   takeParts: (n: S) => `Take ${n} of the parts.`,

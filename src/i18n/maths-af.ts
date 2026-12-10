@@ -244,6 +244,7 @@ export const mathsAf: MathsMessages = {
   makeSameBottom: (d: S) => `Maak eers die onderste getalle dieselfde: ${d}.`,
   fractionSumStep: (d: S, ans: S) =>
     `Gebruik ${d} as die onderste getal, en vereenvoudig dan: ${ans}.`,
+  fractionSumKeepStep: (d: S, ans: S) => `Gebruik ${d} as die onderste getal: ${ans}.`,
   fractionOfNumber: (fr: S, n: S) => `Wat is ${fr} van ${n}?`,
   shareInto: (d: S) => `Deel in ${d} gelyke dele.`,
   takeParts: (n: S) => `Neem ${n} van die dele.`,

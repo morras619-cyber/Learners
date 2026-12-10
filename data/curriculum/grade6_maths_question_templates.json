@@ -435,7 +435,8 @@
         "denominators": [2, 3, 4, 6, 8, 10, 12],
         "mode": "related",
         "ops": ["+", "−"],
-        "mixed": false
+        "mixed": false,
+        "keepBottom": true
       },
       "basis": "Addition and subtraction of common fractions in which one denominator is a multiple of another"
     },
@@ -447,7 +448,8 @@
         "denominators": [2, 3, 4, 6, 8, 10, 12],
         "mode": "related",
         "ops": ["+", "−"],
-        "mixed": true
+        "mixed": true,
+        "keepBottom": true
       },
       "basis": "Addition and subtraction of mixed numbers"
     },
@@ -489,16 +491,6 @@
       "params": {
         "denominators": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "maxFactor": 10
-      },
-      "basis": "Recognise and use equivalent forms of common fractions with 1-digit or 2-digit denominators (fractions in which one denominator is a multiple of another)"
-    },
-    {
-      "objectiveCode": "G6-T2-05-07",
-      "templateKey": "simplify-fraction",
-      "type": "multiple_choice",
-      "params": {
-        "denominators": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "maxFactor": 8
       },
       "basis": "Recognise and use equivalent forms of common fractions with 1-digit or 2-digit denominators (fractions in which one denominator is a multiple of another)"
     },
