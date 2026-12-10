@@ -91,4 +91,4 @@ page + 5.
 Fixes A1–A4, A9 (part) and A10 (part) are in `src/diagnosis/generators.ts`,
 `data/diagnostics/grade6_fractions.json` or `src/i18n/dx-*.ts`. These files are fingerprinted in
 the frozen DX v2 baseline, and the guard test fails if they change. The founder must decide how
-to handle this before those fixes are made (see the I3 report for the options).
+to handle this before those fixes are made.
