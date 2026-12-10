@@ -112,7 +112,7 @@ describe("teaching engine (T2, simulation only)", () => {
 });
 
 describe("teaching hidden set (sealed)", () => {
-  it.each(["teach-1", "teach-2", "teach-3"])(
+  it.each(["teach-1", "teach-2", "teach-3", "teach-4"])(
     "%s matches its seal (never reformatted or edited)",
     async (n) => {
       const { fingerprint } = await import("@/simulation/frozen/manifest");

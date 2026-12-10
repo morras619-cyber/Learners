@@ -6,8 +6,17 @@
 import { TeachLearner, type Response, type TeachProfile } from "./learner";
 import { baseline, teach, type BaselineResult, type TeachResult } from "./engine";
 import { teachV3 } from "./engine-v3";
+import { teachV4, type V4Rules } from "./engine-v4";
 
-export type EngineChoice = { version: 2 | 3; window?: number };
+export type EngineChoice = { version: 2 | 3 | 4; window?: number; rules?: V4Rules };
+
+/** Every "can do it alone" decision an engine made (first, and again after re-teaching), read
+ * from its own step log, so all versions are counted the same way. */
+export function decisionDays(e: TeachResult): number[] {
+  return e.steps
+    .filter((s) => s.what.startsWith("verified alone") || / verified$/.test(s.what))
+    .map((s) => s.day);
+}
 
 export type Outcome = {
   id: string;
@@ -26,6 +35,8 @@ export type Outcome = {
     baseWeekAfter: boolean;
     /** Engine later checks: was each "shown" true at that day? */
     engineLaterTrue: boolean[];
+    /** Every "can do it alone" decision, judged on its day. */
+    decisionsTrue: boolean[];
     /** At referral, could the learner do it alone? (A referral is fitting when it could not.) */
     referredWhileNotUnderstanding: boolean | null;
   };
@@ -38,9 +49,11 @@ export function runOne(
 ): Outcome {
   const le = new TeachLearner(p, seed);
   const engine =
-    choice.version === 3
-      ? teachV3(p.id, p.code, le, { window: choice.window })
-      : teach(p.id, p.code, le);
+    choice.version === 4
+      ? teachV4(p.id, p.code, le, { window: choice.window, rules: choice.rules })
+      : choice.version === 3
+        ? teachV3(p.id, p.code, le, { window: choice.window })
+        : teach(p.id, p.code, le);
   const lb = new TeachLearner(p, seed);
   const base = baseline(p.id, p.code, lb);
   return {
@@ -57,6 +70,7 @@ export function runOne(
       engineWeekAfter: le.wouldRemember(engine.lastTeachingDay, 7),
       baseWeekAfter: lb.wouldRemember(base.lastTeachingDay, 7),
       engineLaterTrue: engine.laterChecks.map((c) => le.understandsAlone(c.day)),
+      decisionsTrue: decisionDays(engine).map((d) => le.understandsAlone(d)),
       referredWhileNotUnderstanding: engine.referred
         ? !le.understandsAlone(engine.referred.day)
         : null,
@@ -80,6 +94,15 @@ export type Tally = {
   /** Not referred, yet not understanding alone a week after teaching ended. */
   missedReferral: number;
   copyingNoticed: number;
+  /** Every "can do it alone" decision, and how many were wrong on their day. */
+  decisions: number;
+  wrongDecisions: number;
+  /** Explanation B credited, and credited for an "after another" learner (B truly the cause). */
+  bCredited: number;
+  bCreditedTrue: number;
+  /** Later checks where the learner had truly forgotten, and of those, found forgotten. */
+  laterTrulyForgotten: number;
+  laterForgottenFound: number;
   /** Version 3: window over, still improving, not yet confirmed. */
   notYetConfirmed: number;
   /** Not yet confirmed, and truly could not do it alone (a fair "not yet"). */
@@ -109,6 +132,12 @@ export function tally(xs: readonly Outcome[]): Tally {
     referredFitting: 0,
     missedReferral: 0,
     copyingNoticed: 0,
+    decisions: 0,
+    wrongDecisions: 0,
+    bCredited: 0,
+    bCreditedTrue: 0,
+    laterTrulyForgotten: 0,
+    laterForgottenFound: 0,
     notYetConfirmed: 0,
     notYetTrue: 0,
     workedA: 0,
@@ -138,6 +167,18 @@ export function tally(xs: readonly Outcome[]): Tally {
       if (o.truth.referredWhileNotUnderstanding) t.referredFitting++;
     } else if (!o.truth.engineWeekAfter && !e.notYetConfirmed) t.missedReferral++;
     if (e.copyingNoticed) t.copyingNoticed++;
+    t.decisions += o.truth.decisionsTrue.length;
+    t.wrongDecisions += o.truth.decisionsTrue.filter((x) => !x).length;
+    if (e.worked === "B") {
+      t.bCredited++;
+      if (o.response === "after-another") t.bCreditedTrue++;
+    }
+    e.laterChecks.forEach((c, i) => {
+      if (!o.truth.engineLaterTrue[i]) {
+        t.laterTrulyForgotten++;
+        if (!c.shown) t.laterForgottenFound++;
+      }
+    });
     if (e.notYetConfirmed) {
       t.notYetConfirmed++;
       if (!o.truth.engineWeekAfter) t.notYetTrue++;

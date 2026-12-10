@@ -227,3 +227,115 @@ seeds = 165 runs.
 **Uncertain.** These are made-up learners with made-up response types; the numbers test the
 engine's decisions, not whether any explanation teaches a real child. teach-3 has now been used;
 any further change (for example to forgetting or to "not yet") needs a new hidden set teach-4.
+
+## Version 4: the teach-4 stage (10 December 2026)
+
+Founder decision (10 December 2026): "Proceed with Option 3". Version 3 is a promising
+provisional baseline, **not approved for production or app integration**. Version 4 is an
+investigation only: nothing in the app uses it; the live Learning Brain, database, parent reports
+and app behaviour are unchanged. Not committed (the founder asked for separate approval).
+
+**Order of work, as directed.**
+
+1. **Version 3 and teach-3 preserved.** `engine-v3.ts` is unchanged. A lock test
+   (`engine-v3.lock.test.ts`) checks its fingerprint against the teach-3 run record, and pins its
+   decisions on every development learner. The teach-3 files and results are untouched.
+2. **Comparison reconciled** (`t4-investigation.md`, development learners only; see below).
+3. **teach-4 written and sealed first** by a new assessment-specialist agent run, from
+   `docs/review/simulation/hidden-test/brief-teach-4.md`. The brief asks for learners for each of
+   the four questions, and a new optional expectation `explanationBHelps`. teach-4 has 65 learners
+   x 3 seeds. Fingerprint `f3a29de5...`, copied in byte for byte and checked. It was not read.
+4. **Version 4 developed** (`engine-v4.ts`) on the development learners only, plus a second, wider
+   development population (`devPopulationWide`: forgetting after up to 10 days, slips up to 0.2).
+   The first population stopped at 7 days, which hid the forgetting problem.
+5. **Frozen and run once** on teach-4 (fingerprints in `data/simulation/hidden/teach-4-run.json`,
+   lock test `engine-v4.lock.test.ts`). The same run included version 4 with six weeks, version 3
+   with three and six weeks, version 2 and the baseline. Results: `t4-hidden-teach-4-results.md`.
+
+### Reconciling the comparison (founder's technical point)
+
+- **Different denominators.** "1 of 78" and "7 of 107" counted the runs where each engine reached
+  a decision. Version 2 decides sooner and for more runs; version 3 says "not yet confirmed" for
+  many runs version 2 decided on. The rates compare how often each engine was wrong _when it
+  decided_. Wrong decisions per 100 runs, a common denominator, are in `t4-investigation.md`.
+- **A definition difference was found.** Earlier reports counted the engine's _final_ state.
+  Version 2 keeps its first "can do it alone" day after a learner forgets and is re-taught.
+  Version 3 clears it, so a first decision followed by forgetting dropped out of version 3's
+  count. All reports from this stage count **every** decision on its day, for every engine
+  (measure 1); the old count is shown alongside (measure 1b). On teach-4 the difference matters:
+  version 3 is 2 of 124 counted this way against 1 of 106 the old way, and version 2 is 37 of 254
+  (15%) against 13 of 134 (10%).
+- **teach-3 was not recounted.** Recounting it would mean running a used hidden set again, so
+  its published figures stand as they are. On the development learners the two ways of counting
+  give the same result for version 3 (1 wrong). Version 2's teach-3 figure of 7 of 107 is probably
+  an undercount.
+- **Six weeks:** the same runs, the same definitions and the same rules; only the teaching
+  window differs. Measure 8b in the teach-3 report ('confirmed in the last three days') is
+  measured against each window's own end, so its denominators are not comparable.
+
+### What version 4 changes (one per priority; full notes at the top of `engine-v4.ts`)
+
+1. **Forgetting:** two spaced later checks (a week after teaching, then two weeks after that), 4
+   questions each, with a clear pass, a clear fail, and more questions when unclear.
+2. **Needless "not yet":** most capable learners left unconfirmed by version 3 failed a check
+   block by a single careless slip. In version 4, a block with one wrong answer that is not the
+   mix-up is extended with 4 fresh answers, which must all be right. A block is never simply
+   ignored, and never mixed with the mix-up. Independence still needs a story question right,
+   answers on 2 or more days, and 2 or more question forms. The locked tracker's 'latest 3
+   answers' rule is no longer one of the conditions, because it failed 67 all-right blocks on the
+   development learners.
+3. **Explanation B:** when A does not work, A is taught once more before B, as a comparison. B is
+   credited only when neither round of A showed learning and B did; otherwise the result says
+   "improved, but B is not shown to be the cause".
+4. **Question burden:** 2 practice questions instead of 3 once help is at its lightest.
+5. **Fixed during development:** if the time limit ended before any practice, the engine called in
+   a parent with no evidence. It now says "not yet confirmed".
+
+### The one run on teach-4 (195 runs per engine)
+
+| Measure (target)                                          | v4, three weeks         | v4, six weeks | v3, three weeks     | v2         | Baseline |
+| --------------------------------------------------------- | ----------------------- | ------------- | ------------------- | ---------- | -------- |
+| 1. Wrong "can do it alone", every decision (below 5%)     | **0 of 184**            | 0 of 203      | 2 of 124            | 37 of 254  | 2 of 120 |
+| 2. Guided-practice learners a week later                  | **100%**, none referred | 100%          | 97%                 | 67%        | 100%     |
+| 3. Gradual improvers referred early                       | **0 of 33**             | 0             | 0                   | 3          | -        |
+| 4. Never improve: referred, fittingly                     | **18 of 18**            | 18 of 18      | 17 of 18            | 18 of 18   | -        |
+| 5. B credited: right learner type / 'after another' found | **17 of 18** / 17 of 24 | same          | 23 of 35 / 23 of 24 | same as v3 | -        |
+| 6. Forgetters found and taught again                      | **36 of 36**            | 36 of 36      | 11 of 36            | 13 of 36   | -        |
+| 7. Questions per learner                                  | **62**                  | 68            | 74                  | 41         | 78       |
+| 8. "Not yet confirmed" (could in fact do it alone)        | **25 (24)**             | 5 (5)         | 56 (46)             | 0          | -        |
+
+**What this shows, priority by priority:**
+
+1. **Forgetting: solved in the simulation.** Every forgetter was found (36 of 36; version 3: 11),
+   including all 12 who forget only after more than a week. Version 3 found none of those.
+   **Cost:** 12 false alarms (a later check said "forgotten" when the learner remembered), so some
+   children would be re-taught needlessly.
+2. **Needless "not yet": more than halved, with no rise in false independence.** 25 runs end "not
+   yet confirmed" (version 3: 56), with 0 wrong decisions out of 184. Most of the remaining 25 are
+   learners who need guided practice and are still improving at three weeks. Given six weeks, only
+   5 remain. So for these learners, time really is the limit, not the checking rule.
+3. **Explanation B: credit is now almost always right, but found less often.** 17 of 18 B credits
+   were for learners whom B really helps (version 3: 23 of 35). B was credited for 17 of the 24
+   runs where it really helped (version 3: 23). Teaching A a second time as a comparison costs
+   these learners time and sometimes hides B's effect. Within one child the engine still cannot
+   fully separate "B helped" from "would have improved anyway": the comparison is reasonable
+   evidence, not proof. Which explanation works more often is better answered across many
+   children, in a pilot.
+4. **Question burden: lower.** 62 questions per learner (version 3: 74; baseline: 78). Version 2's
+   41 came with 15% wrong decisions.
+
+**Disagreements with the independent author** (agreement: reaches alone 71%, referral 83%,
+forgetting 90%, B 94%):
+
+- The largest is a design question, not a measurement. For a learner who forgets, is re-taught
+  and forgets again by the next spaced check, version 4 calls in a parent or teacher ("forgotten
+  twice", 33 runs). The author judged that no referral is needed: Learners could plan regular
+  revision itself. Open question 107.
+- Also: 12 guided-practice runs did not reach a confirmed result within three weeks; the author
+  expected them to.
+
+**Uncertain.** These are made-up learners: the results test the engine's decisions, not real
+teaching. The learner model decides, for example, that a re-taught forgetter remembers twice as
+long, and that later checks are not themselves practice. Version 4's spaced checks may matter
+more or less with real children. teach-4 has now been used. Version 4 is a candidate baseline for
+a pilot design, not for the live app.

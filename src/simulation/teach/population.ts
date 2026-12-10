@@ -39,3 +39,30 @@ export function devPopulation(): TeachProfile[] {
       }
   return out;
 }
+
+/**
+ * A second DEVELOPMENT population for the teach-4 stage (10 December 2026): the same types and
+ * mix-ups, but the wider settings the first one lacks: careless slips up to 0.2, forgetting
+ * after 2 to 10 days (the first stops at 7, so it had no one who forgets only after a week), and
+ * 2 to 8 teaching steps. `devPopulation()` is unchanged, so version 3's lock still holds.
+ */
+export function devPopulationWide(): TeachProfile[] {
+  const out: TeachProfile[] = [];
+  for (const response of RESPONSES)
+    for (const code of DEV_CODES)
+      for (let k = 0; k < 3; k++) {
+        const rng = simRng(hashSeed("dev-wide", response, code, k));
+        out.push({
+          id: `wide-${response}-${code.toLowerCase().slice(0, 10)}-${k}`,
+          response,
+          code,
+          slip: Math.round(rng() * 0.2 * 100) / 100,
+          guesses: k === 0 ? 0.9 : Math.round(rng() * 0.5 * 100) / 100,
+          mixUpShows: Math.round((0.2 + rng() * 0.75) * 100) / 100,
+          stepsNeeded: 2 + Math.floor(rng() * 7),
+          forgetAfterDays: 2 + Math.floor(rng() * 9),
+          learnsWhenHelpFades: k !== 2,
+        });
+      }
+  return out;
+}

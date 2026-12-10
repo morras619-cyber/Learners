@@ -35,6 +35,9 @@ export const teachLearnerSchema = z
         referral: z.enum(["needed", "not needed"]),
         /** Should Learners find that the learner forgot, and teach again? */
         forgetsAndNeedsReteaching: yesNo,
+        /** From teach-4 (optional): if explanation B is tried, does B itself cause the
+         * improvement (rather than the learner improving anyway)? */
+        explanationBHelps: yesNo.optional(),
         note: z.string().max(400),
       })
       .strict(),
