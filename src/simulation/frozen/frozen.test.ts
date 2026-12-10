@@ -34,6 +34,8 @@ const V2_1_CHANGED = [
   "src/diagnosis/generators.ts", // worked step keeps the question's order (review A1)
   "src/i18n/dx-af.ts", // Afrikaans KABV terms, singular forms
   "src/i18n/dx-en.ts", // worked-step wording, singular forms
+  "src/i18n/maths-af.ts", // practice step without "simplify" (Grades 5 and 6)
+  "src/i18n/maths-en.ts", // practice step without "simplify" (Grades 5 and 6)
 ];
 
 describe("frozen diagnostic system", () => {
