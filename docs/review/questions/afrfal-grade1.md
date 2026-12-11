@@ -3726,7 +3726,7 @@ The child sees the pictures without their words.
 | Question              | Met watter letter begin dit?                          |
 | Picture               | 🐟 vis                                                |
 | Option a ✔            | v                                                     |
-| Option b              | f                                                     |
+| Option b              | k                                                     |
 | Option c              | s                                                     |
 | Answer                | v                                                     |
 | Hint                  | Sê die prent se naam stadig. Wat is die eerste klank? |
@@ -3741,7 +3741,7 @@ The child sees the pictures without their words.
 | Question              | Met watter letter begin dit?                          |
 | Picture               | 🦆 eend                                               |
 | Option a ✔            | e                                                     |
-| Option b              | d                                                     |
+| Option b              | o                                                     |
 | Option c              | a                                                     |
 | Answer                | e                                                     |
 | Hint                  | Sê die prent se naam stadig. Wat is die eerste klank? |
@@ -4283,16 +4283,16 @@ The child sees the pictures without their words.
 
 ### AFRFAL-G1-T4-03-06-Q9: Choose one
 
-|                       | Afrikaans                       |
-| --------------------- | ------------------------------- |
-| Question              | Hoeveel bene het 'n perd?       |
-| Picture               | 🐎 perd                         |
-| Option a ✔            | 4                               |
-| Option b              | 2                               |
-| Option c              | 6                               |
-| Answer                | 4                               |
-| Hint                  | Kyk na die prent. Tel die bene. |
-| Why (after answering) | 'n Perd het 4 bene.             |
+|                       | Afrikaans                 |
+| --------------------- | ------------------------- |
+| Question              | Hoeveel bene het 'n perd? |
+| Picture               | 🐎 perd                   |
+| Option a ✔            | 4                         |
+| Option b              | 2                         |
+| Option c              | 6                         |
+| Answer                | 4                         |
+| Hint                  | Dink aan 'n regte perd.   |
+| Why (after answering) | 'n Perd het 4 bene.       |
 
 The child sees the pictures without their words.
 
@@ -4665,7 +4665,7 @@ The child sees the pictures without their words.
 | AFRFAL-G1-T4-01-15 | Short spoken answers about the teacher's story, done aloud in class. Yes/no questions about a picture are practised in AFRFAL-G1-T4-03-06.                                                                   |
 | AFRFAL-G1-T4-01-16 | Listening and speaking, done aloud with the teacher and the class (the app has no sound yet).                                                                                                                |
 | AFRFAL-G1-T4-01-17 | Growing spoken vocabulary through the term's talk, done aloud in class. The ability words (vlermuise kan vlieg) are practised in AFRFAL-G1-T4-03-07.                                                         |
-| AFRFAL-G1-T4-01-18 | Using 'kan', adverbs and 'nie ... nie' when speaking, done aloud in class. Hearing 'kan' and 'kan nie ... nie' is practised in AFRFAL-G1-T4-03-06 and -03-07.                                                |
+| AFRFAL-G1-T4-01-18 | Using 'kan', adverbs and 'nie ... nie' when speaking, done aloud in class. 'kan' is practised in AFRFAL-G1-T4-03-06 and -03-07; the negative 'kan nie ... nie' is classroom only.                            |
 | AFRFAL-G1-T4-03-01 | Reading words in the child's surroundings (road signs, shop and brand names) is done with the real signs and packets. The app shows no brand names and has no pictures of signs.                             |
 | AFRFAL-G1-T4-03-02 | Shared reading: the teacher reads a big book aloud; the children follow, talk, join in, act and draw. Grade 1 First Additional Language children are not yet reading on their own.                           |
 | AFRFAL-G1-T4-03-03 | Shared reading: the teacher reads a big book aloud; the children follow, talk, join in, act and draw. Grade 1 First Additional Language children are not yet reading on their own.                           |

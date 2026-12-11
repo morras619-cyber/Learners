@@ -4985,7 +4985,7 @@
         "prompt": "Met watter letter begin dit?",
         "options": {
           "a": "v",
-          "b": "f",
+          "b": "k",
           "c": "s"
         },
         "hint": "Sê die prent se naam stadig. Wat is die eerste klank?",
@@ -5003,7 +5003,7 @@
         "prompt": "Met watter letter begin dit?",
         "options": {
           "a": "e",
-          "b": "d",
+          "b": "o",
           "c": "a"
         },
         "hint": "Sê die prent se naam stadig. Wat is die eerste klank?",
@@ -5735,7 +5735,7 @@
           "b": "2",
           "c": "6"
         },
-        "hint": "Kyk na die prent. Tel die bene.",
+        "hint": "Dink aan 'n regte perd.",
         "why": "'n Perd het 4 bene."
       },
       "answer": "a",
@@ -6892,7 +6892,7 @@
     },
     {
       "objective": "AFRFAL-G1-T4-01-18",
-      "why": "Using 'kan', adverbs and 'nie ... nie' when speaking, done aloud in class. Hearing 'kan' and 'kan nie ... nie' is practised in AFRFAL-G1-T4-03-06 and -03-07."
+      "why": "Using 'kan', adverbs and 'nie ... nie' when speaking, done aloud in class. 'kan' is practised in AFRFAL-G1-T4-03-06 and -03-07; the negative 'kan nie ... nie' is classroom only."
     },
     {
       "objective": "AFRFAL-G1-T4-03-01",
