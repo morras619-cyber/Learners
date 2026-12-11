@@ -211,9 +211,10 @@ describe("Intermediate and Senior Phase grade fit", () => {
       for (const link of file.questions.filter((l) => l.templateKey === "compare-fractions")) {
         for (let i = 0; i < 200; i++) {
           const q = generateQuestion("compare-fractions", link.params, rng, en);
-          const [a, b] = (q.choices ?? []).map((c) => String(c).split("/").map(Number));
+          const choices = q.type === "multiple_choice" ? q.choices : [];
+          const [a, b] = choices.map((c) => String(c).split("/").map(Number));
           const unit = a[0] === 1 && b[0] === 1;
-          if (!unit && a[1] !== b[1] && a[1] % b[1] && b[1] % a[1]) bad.push(String(q.choices));
+          if (!unit && a[1] !== b[1] && a[1] % b[1] && b[1] % a[1]) bad.push(String(choices));
         }
       }
       expect(bad.slice(0, 5)).toEqual([]);

@@ -95,6 +95,10 @@ const SAMPLES: Record<Key, unknown[]> = {
     { patterns: ["squares", "triangles", "dotSquares"], maxStage: 20 },
   ],
   "name-fraction": [{ denominators: [2, 4] }, { denominators: [2, 3, 4, 5, 6, 8, 10, 12] }],
+  "compare-collections": [
+    { asks: ["more", "fewer"], max: 5 },
+    { asks: ["more", "fewer", "most", "least", "same", "order"], max: 20 },
+  ],
   "compare-fractions": [
     { denominators: [2, 4, 8], mode: ["same", "unit"] },
     { denominators: [2, 3, 4, 5, 6, 8, 10, 12], mode: ["same", "unit", "any"] },

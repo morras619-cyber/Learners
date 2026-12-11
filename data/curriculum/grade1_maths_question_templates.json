@@ -166,70 +166,70 @@
     },
     {
       "objectiveCode": "G1-T1-05-01",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["more", "fewer", "most", "least"],
         "max": 5
       },
       "basis": "Compare collection of objects according to: – many, fewer; most, least [range 5 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T1-05-02",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["order"],
         "max": 5
       },
       "basis": "Order collection of objects from: – most to least and least to most [range 5 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T1-05-03",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["most", "least", "more", "fewer"],
         "max": 5
       },
       "basis": "Compare collection of objects according to: – most, least; more than, less than [range 5 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T1-05-04",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["order"],
         "max": 5
       },
       "basis": "Order collection of objects from: – most to least, and least to most [range 5 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T1-05-05",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["same"],
         "max": 5
       },
       "basis": "Compare collection of objects according to: – the same as, just as many; different [range 5 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T1-05-06",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["order"],
         "max": 5
       },
       "basis": "Order collection of objects according to: – most to least and least to most [range 5 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T1-05-07",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["more", "fewer"],
         "max": 5
       },
       "basis": "Compare collection of objects according to: – more than, less than; [range 5 from the topic heading; the child counts each collection; side-by-side collections still to come]"
@@ -851,70 +851,70 @@
     },
     {
       "objectiveCode": "G1-T2-05-01",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["more", "fewer", "most", "least"],
         "max": 10
       },
       "basis": "Compare collection of objects according to: – many, fewer; most, least [range 10 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T2-05-02",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["order"],
         "max": 10
       },
       "basis": "Order collection of objects from: – most to least and least to most [range 10 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T2-05-03",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["most", "least", "more", "fewer"],
         "max": 10
       },
       "basis": "Compare collection of objects according to: – most, least; more than, less than [range 10 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T2-05-04",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["order"],
         "max": 10
       },
       "basis": "Order collection of objects from: – most to least, and least to most [range 10 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T2-05-05",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["same"],
         "max": 10
       },
       "basis": "Compare collection of objects according to: – the same as, just as many; different [range 10 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T2-05-06",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["order"],
         "max": 10
       },
       "basis": "Order collection of objects according to: – most to least and least to most [range 10 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T2-05-07",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["more", "fewer"],
         "max": 10
       },
       "basis": "Compare collection of objects according to: – more than, less than; [range 10 from the topic heading; the child counts each collection; side-by-side collections still to come]"
@@ -1629,70 +1629,70 @@
     },
     {
       "objectiveCode": "G1-T3-05-01",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["more", "fewer", "most", "least"],
         "max": 15
       },
       "basis": "Compare collection of objects according to: – many, fewer; most, least [range 15 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T3-05-02",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["order"],
         "max": 15
       },
       "basis": "Order collection of objects from: – most to least and least to most [range 15 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T3-05-03",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["most", "least", "more", "fewer"],
         "max": 15
       },
       "basis": "Compare collection of objects according to: – most, least; more than, less than [range 15 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T3-05-04",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["order"],
         "max": 15
       },
       "basis": "Order collection of objects from: – most to least, and least to most [range 15 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T3-05-05",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["same"],
         "max": 15
       },
       "basis": "Compare collection of objects according to: – the same as, just as many; different [range 15 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T3-05-06",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["order"],
         "max": 15
       },
       "basis": "Order collection of objects according to: – most to least and least to most [range 15 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T3-05-07",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["more", "fewer"],
         "max": 15
       },
       "basis": "Compare collection of objects according to: – more than, less than; [range 15 from the topic heading; the child counts each collection; side-by-side collections still to come]"
@@ -2312,70 +2312,70 @@
     },
     {
       "objectiveCode": "G1-T4-05-01",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["more", "fewer", "most", "least"],
         "max": 20
       },
       "basis": "Compare collection of objects according to: – many, fewer; most, least [range 20 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T4-05-02",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["order"],
         "max": 20
       },
       "basis": "Order collection of objects from: – most to least and least to most [range 20 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T4-05-03",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["most", "least", "more", "fewer"],
         "max": 20
       },
       "basis": "Compare collection of objects according to: – most, least; more than, less than [range 20 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T4-05-04",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["order"],
         "max": 20
       },
       "basis": "Order collection of objects from: – most to least, and least to most [range 20 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T4-05-05",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["same"],
         "max": 20
       },
       "basis": "Compare collection of objects according to: – the same as, just as many; different [range 20 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T4-05-06",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["order"],
         "max": 20
       },
       "basis": "Order collection of objects according to: – most to least and least to most [range 20 from the topic heading; the child counts each collection; side-by-side collections still to come]"
     },
     {
       "objectiveCode": "G1-T4-05-07",
-      "templateKey": "count-objects",
-      "type": "numeric",
+      "templateKey": "compare-collections",
+      "type": "multiple_choice",
       "params": {
-        "min": 1,
+        "asks": ["more", "fewer"],
         "max": 20
       },
       "basis": "Compare collection of objects according to: – more than, less than; [range 20 from the topic heading; the child counts each collection; side-by-side collections still to come]"

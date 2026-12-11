@@ -10,11 +10,17 @@
  *     "Simple patterns in which shapes or groups of shapes are repeated in the same way"
  *     (ATP Gr 3 T1).
  *   Time: "Use clocks to calculate the length of time in hours and half hours" (ATP Gr 2-3).
+ *   Collections: "Compare collection of objects according to: many, fewer; most, least; more
+ *     than, less than; the same as, just as many; different" and "Order collection of objects
+ *     from most to least and least to most" (ATP Gr 1, topic 5, every term).
  */
 import { z } from "zod";
 import { formatNumber as f, pick, randomInt, shuffle } from "../numbers";
 import { choicesWith, define } from "../template-kit";
+import { THINGS } from "../visuals";
 import { numberList, step } from "./kit";
+
+export const COLLECTION_ASKS = ["more", "fewer", "most", "least", "same", "order"] as const;
 
 export const PATTERN_SHAPES = ["circle", "triangle", "square", "star"] as const;
 type PatternShape = (typeof PATTERN_SHAPES)[number];
@@ -154,6 +160,92 @@ export const FOUNDATION_TEMPLATES = {
             step(m.mq.timePassedStep(start, end, answer)),
           ],
         },
+      };
+    },
+  }),
+  "compare-collections": define({
+    type: "multiple_choice",
+    description:
+      "Grade 1: rows of pictures; who has more, fewer, the most, the least or just as many, or put them in order.",
+    params: z.object({
+      asks: z.array(z.enum(COLLECTION_ASKS)).min(1),
+      /** The biggest row. */
+      max: z.number().int().min(4).max(20),
+    }),
+    easier: (p, level) => ({ ...p, max: Math.min(p.max, level === 1 ? 5 : 10) }),
+    generate: ({ asks, max }, rng, m) => {
+      const ask = pick(rng, asks);
+      const rows = ask === "more" || ask === "fewer" ? 2 : 3;
+      const names = shuffle(rng, [...m.mq.names]).slice(0, rows);
+      // Different counts (so "most" has one answer); for "same", two rows match.
+      const counts = shuffle(
+        rng,
+        Array.from({ length: max }, (_, i) => i + 1),
+      ).slice(0, rows);
+      if (ask === "same") counts[1] = counts[0];
+      const thing = pick(rng, THINGS);
+      const people = names.map((name, i) => ({ name, count: counts[i] }));
+      const byMost = [...people].sort((a, b) => b.count - a.count);
+      let answer: string;
+      let wrong: string[];
+      if (ask === "same") {
+        answer = m.mq.twoNames(names[0], names[1]);
+        wrong = [m.mq.twoNames(names[0], names[2]), m.mq.twoNames(names[1], names[2])];
+      } else if (ask === "order") {
+        const mostFirst = rng() < 0.5;
+        const order = mostFirst ? byMost : [...byMost].reverse();
+        answer = order.map((p) => p.name).join(", ");
+        wrong = [
+          [order[1], order[0], order[2]],
+          [order[0], order[2], order[1]],
+          [...order].reverse(),
+        ].map((o) => o.map((p) => p.name).join(", "));
+        return {
+          type: "multiple_choice",
+          prompt: m.mq.orderCollections(mostFirst),
+          choices: choicesWith(rng, answer, wrong),
+          answer,
+          visual: {
+            kind: "pictograph",
+            rows: people.map((p) => ({ label: p.name, count: p.count })),
+            per: 1,
+            thing,
+          },
+          workedStep: m.mq.collectionsStep(
+            people.map((p) => `${p.name} ${f(p.count)}`).join(", "),
+            answer,
+          ),
+          facts: {
+            kind: "steps",
+            steps: [
+              step(
+                m.mq.collectionsStep(
+                  people.map((p) => `${p.name} ${f(p.count)}`).join(", "),
+                  answer,
+                ),
+              ),
+            ],
+          },
+        };
+      } else {
+        const top = ask === "more" || ask === "most" ? byMost[0] : byMost[byMost.length - 1];
+        answer = top.name;
+        wrong = names.filter((n) => n !== answer);
+      }
+      const counted = people.map((p) => `${p.name} ${f(p.count)}`).join(", ");
+      return {
+        type: "multiple_choice",
+        prompt: m.mq.whoHas[ask as Exclude<typeof ask, "order">],
+        choices: choicesWith(rng, answer, wrong),
+        answer,
+        visual: {
+          kind: "pictograph",
+          rows: people.map((p) => ({ label: p.name, count: p.count })),
+          per: 1,
+          thing,
+        },
+        workedStep: m.mq.collectionsStep(counted, answer),
+        facts: { kind: "steps", steps: [step(m.mq.collectionsStep(counted, answer))] },
       };
     },
   }),

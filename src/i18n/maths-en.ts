@@ -698,6 +698,17 @@ export const mathsEn = {
     bird: "🐦",
     orange: "🍊",
   } as Record<string, S>,
+  whoHas: {
+    more: "Who has more?",
+    fewer: "Who has fewer?",
+    most: "Who has the most?",
+    least: "Who has the least?",
+    same: "Which two have just as many?",
+  },
+  twoNames: (a: S, b: S) => `${a} and ${b}`,
+  orderCollections: (mostFirst: boolean): S =>
+    mostFirst ? "Put them in order from most to least." : "Put them in order from least to most.",
+  collectionsStep: (counted: S, answer: S) => `Count each row: ${counted}. So: ${answer}.`,
   justLeftOf: (t: S) => `Which picture is just to the left of ${t}?`,
   justRightOf: (t: S) => `Which picture is just to the right of ${t}?`,
   findIt: (t: S) => `Find ${t} in the row.`,

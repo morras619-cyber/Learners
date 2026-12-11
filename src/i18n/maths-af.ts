@@ -696,6 +696,19 @@ export const mathsAf: MathsMessages = {
     bird: "🐦",
     orange: "🍊",
   },
+  whoHas: {
+    more: "Wie het meer?",
+    fewer: "Wie het minder?",
+    most: "Wie het die meeste?",
+    least: "Wie het die minste?",
+    same: "Watter twee het ewe veel?",
+  },
+  twoNames: (a: S, b: S) => `${a} en ${b}`,
+  orderCollections: (mostFirst: boolean) =>
+    mostFirst
+      ? "Rangskik hulle van die meeste tot die minste."
+      : "Rangskik hulle van die minste tot die meeste.",
+  collectionsStep: (counted: S, answer: S) => `Tel elke ry: ${counted}. Dus: ${answer}.`,
   justLeftOf: (t: S) => `Watter prentjie is net links van ${t}?`,
   justRightOf: (t: S) => `Watter prentjie is net regs van ${t}?`,
   findIt: (t: S) => `Kry ${t} in die ry.`,
