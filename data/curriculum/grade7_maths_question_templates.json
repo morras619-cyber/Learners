@@ -250,11 +250,11 @@
       "templateKey": "decimal-calc",
       "type": "multiple_choice",
       "params": {
-        "ops": ["×whole", "×10"],
+        "ops": ["×whole", "×10", "×decimal"],
         "places": 3,
         "maxWhole": 50
       },
-      "basis": "Multiply decimal fractions to include: – Decimal fractions to at least 3 decimal places by whole numbers – Decimal fractions to at least 2 decimal places by decimal fractions to at least 1 decimal place [decimal × decimal still to come]"
+      "basis": "Multiply decimal fractions to include: – Decimal fractions to at least 3 decimal places by whole numbers – Decimal fractions to at least 2 decimal places by decimal fractions to at least 1 decimal place"
     },
     {
       "objectiveCode": "G7-T1-04-07",
@@ -335,6 +335,15 @@
       "params": {
         "kinds": ["square", "cube", "sqrt", "cbrt"],
         "maxBase": 12
+      },
+      "basis": "Calculations involving all four operations using numbers in exponential form, limited exponents up to 5, and square and cube roots"
+    },
+    {
+      "objectiveCode": "G7-T2-02-05",
+      "templateKey": "powers-mixed",
+      "type": "numeric",
+      "params": {
+        "maxBase": 6
       },
       "basis": "Calculations involving all four operations using numbers in exponential form, limited exponents up to 5, and square and cube roots"
     },

@@ -209,6 +209,9 @@ export const mathsAf: MathsMessages = {
     })[law],
   orderOpsRule: "Hakies eerste, dan × en ÷, dan + en −.",
   doFirst: "Doen hierdie deel eerste:",
+  orderPowersRule: "Hakies eerste, dan magte en wortels, dan × en ÷, dan + en −.",
+  decimalTimesDecimal: (a: S, b: S, ab: S, places: S) =>
+    `Maal sonder die kommas: ${a} × ${b} = ${ab}. Tel die desimale plekke in albei getalle saam (${places}) en sit hulle terug.`,
   orderOpsStep: (first: S, ans: S) => `Eers ${first}. Maak dan klaar: die antwoord is ${ans}.`,
 
   prime: "Priemgetal",

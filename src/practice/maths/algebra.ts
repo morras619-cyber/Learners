@@ -380,4 +380,59 @@ export const ALGEBRA_TEMPLATES = {
       };
     },
   }),
+  // Grade 7 (ATP p.2): "Calculations involving all four operations using numbers in
+  // exponential form", with square and cube roots.
+  "powers-mixed": define({
+    type: "numeric",
+    description:
+      "Grade 7: a calculation mixing powers or roots with +, −, × (order of operations).",
+    params: z.object({ maxBase: z.number().int().min(2).max(10) }),
+    easier: (p, level) => ({ maxBase: Math.min(p.maxBase, level === 1 ? 3 : 5) }),
+    generate: ({ maxBase }, rng, m) => {
+      const a = randomInt(rng, 2, Math.min(maxBase, 5));
+      const e = a === 2 ? randomInt(rng, 2, 5) : a === 3 ? randomInt(rng, 2, 3) : 2;
+      const pow = a ** e;
+      const b = randomInt(rng, 2, 9);
+      const c = randomInt(rng, 2, 9);
+      const s = randomInt(rng, 2, maxBase);
+      const form = pick(rng, ["a^e+b×c", "(a+b)²−c", "√s²×b+a^e", "a^e×b−c", "∛s³+a^e"]);
+      let text: string, answer: number, first: string;
+      if (form === "a^e+b×c") {
+        text = `${power(f(a), e)} + ${f(b)} × ${f(c)}`;
+        answer = pow + b * c;
+        first = `${power(f(a), e)} = ${f(pow)}, ${f(b)} × ${f(c)} = ${f(b * c)}`;
+      } else if (form === "(a+b)²−c") {
+        text = `(${f(a)} + ${f(b)})² − ${f(c)}`;
+        answer = (a + b) ** 2 - c;
+        first = `${f(a)} + ${f(b)} = ${f(a + b)}, ${power(f(a + b), 2)} = ${f((a + b) ** 2)}`;
+      } else if (form === "√s²×b+a^e") {
+        text = `√${f(s * s)} × ${f(b)} + ${power(f(a), e)}`;
+        answer = s * b + pow;
+        first = `√${f(s * s)} = ${f(s)}, ${power(f(a), e)} = ${f(pow)}`;
+      } else if (form === "a^e×b−c") {
+        text = `${power(f(a), e)} × ${f(b)} − ${f(c)}`;
+        answer = pow * b - c;
+        first = `${power(f(a), e)} = ${f(pow)}, ${f(pow)} × ${f(b)} = ${f(pow * b)}`;
+      } else {
+        const t = Math.min(s, 6);
+        text = `∛${f(t ** 3)} + ${power(f(a), e)}`;
+        answer = t + pow;
+        first = `∛${f(t ** 3)} = ${f(t)}, ${power(f(a), e)} = ${f(pow)}`;
+      }
+      return {
+        type: "numeric",
+        prompt: `${text} = □`,
+        answer,
+        workedStep: m.mq.orderOpsStep(first, f(answer)),
+        facts: {
+          kind: "steps",
+          steps: [
+            step(m.mq.orderPowersRule),
+            step(m.mq.doFirst, first),
+            step(m.mq.isAnswer(f(answer)), `${text} = ${f(answer)}`),
+          ],
+        },
+      };
+    },
+  }),
 } as const;

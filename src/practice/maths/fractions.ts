@@ -652,9 +652,11 @@ export const FRACTION_TEMPLATES = {
   "decimal-calc": define({
     type: "multiple_choice",
     description:
-      "Add, subtract, multiply or divide decimals (by whole numbers, or by 10, 100, 1 000).",
+      "Add, subtract, multiply or divide decimals (by whole numbers, or by 10, 100, 1 000); ×decimal: a decimal times a decimal (Grade 7).",
     params: z.object({
-      ops: z.array(z.enum(["+", "−", "×10", "÷10", "×whole", "÷whole", "round"])).min(1),
+      ops: z
+        .array(z.enum(["+", "−", "×10", "÷10", "×whole", "÷whole", "×decimal", "round"]))
+        .min(1),
       places: z.number().int().min(1).max(3),
       maxWhole: z.number().int().min(1),
       /** For ×10 and ÷10: which of 10, 100 and 1 000 to use. */
@@ -696,6 +698,17 @@ export const FRACTION_TEMPLATES = {
           prompt = `${shortDecimal(a, places)} ÷ ${f(k)} = ?`;
         }
         work = op === "×10" ? m.mq.digitsLeft(f(kp)) : m.mq.digitsRight(f(kp));
+      } else if (op === "×decimal") {
+        // Grade 7 (ATP p.1): a decimal (1 or 2 places) times a decimal with 1 place.
+        const ap = Math.min(places, 2);
+        let a = randomInt(rng, 2, Math.min(maxWhole, 20) * 10 ** ap - 1);
+        let b = randomInt(rng, 2, 99);
+        if (b % 10 === 0) b += 1; // keep a real decimal place (no "2,0")
+        if (a % 10 === 0) a += 1;
+        ans = a * b;
+        ansPlaces = ap + 1;
+        prompt = `${shortDecimal(a, ap)} × ${shortDecimal(b, 1)} = ?`;
+        work = m.mq.decimalTimesDecimal(f(a), f(b), f(a * b), f(ansPlaces));
       } else if (op === "×whole" || op === "÷whole") {
         const k = randomInt(rng, 2, 9);
         const a = num();

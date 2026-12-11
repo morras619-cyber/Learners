@@ -151,11 +151,13 @@ const SAMPLES: Record<Key, unknown[]> = {
   "decimal-calc": [
     { ops: ["+", "−"], places: 1, maxWhole: 10 },
     { ops: ["+", "−", "×10", "÷10", "×whole", "÷whole", "round"], places: 3, maxWhole: 100 },
+    { ops: ["×decimal"], places: 2, maxWhole: 20 },
   ],
   integers: [
     { ops: ["compare"], max: 10 },
     { ops: ["compare", "+", "−"], max: 50 },
   ],
+  "powers-mixed": [{ maxBase: 3 }, { maxBase: 10 }],
   "squares-cubes": [
     { kinds: ["square", "sqrt"], maxBase: 12 },
     { kinds: ["square", "cube", "sqrt", "cbrt"], maxBase: 20 },

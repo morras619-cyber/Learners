@@ -215,6 +215,9 @@ export const mathsEn = {
     })[law],
   orderOpsRule: "Brackets first, then × and ÷, then + and −.",
   doFirst: "Do this part first:",
+  orderPowersRule: "Brackets first, then powers and roots, then × and ÷, then + and −.",
+  decimalTimesDecimal: (a: S, b: S, ab: S, places: S) =>
+    `Multiply without the commas: ${a} × ${b} = ${ab}. Count the decimal places in both numbers together (${places}) and put them back.`,
   orderOpsStep: (first: S, ans: S) => `First ${first}. Then finish: the answer is ${ans}.`,
 
   // Primes, factors, multiples
