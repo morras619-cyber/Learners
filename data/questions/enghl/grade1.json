@@ -811,6 +811,47 @@
       }
     },
     {
+      "id": "ENGHL-G1-T1-04-01-Q4",
+      "objective": "ENGHL-G1-T1-04-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Frog and dog rhyme.",
+        "hint": "Say frog. Then say dog. Do they end the same?",
+        "why": "Frog and dog end with the same sound, so they rhyme."
+      },
+      "answer": "true",
+      "picture": "frog",
+      "mixUps": {
+        "false": "NOT_A_RHYME"
+      }
+    },
+    {
+      "id": "ENGHL-G1-T1-04-01-Q5",
+      "objective": "ENGHL-G1-T1-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one rhymes with bee?",
+        "options": {
+          "a": "tree",
+          "b": "bed",
+          "c": "cow"
+        },
+        "hint": "Say bee. Listen to the end sound.",
+        "why": "Bee and tree end with the same sound."
+      },
+      "answer": "a",
+      "picture": "bee",
+      "pictures": {
+        "a": "tree",
+        "b": "bed",
+        "c": "cow"
+      },
+      "mixUps": {
+        "b": "SAME_FIRST_SOUND",
+        "c": "NOT_A_RHYME"
+      }
+    },
+    {
       "id": "ENGHL-G1-T2-02-01-Q1",
       "objective": "ENGHL-G1-T2-02-01",
       "format": "build_word",
@@ -3956,6 +3997,12 @@
     },
     "END_MARK": {
       "en": "Chose an end mark that does not fit the kind of sentence (a question needs a question mark, a telling sentence a full stop)."
+    },
+    "NOT_A_RHYME": {
+      "en": "Chose a word that does not end with the same sound, so it does not rhyme."
+    },
+    "SAME_FIRST_SOUND": {
+      "en": "Chose a word that starts with the same sound instead of one that ends with the same sound."
     }
   }
 }

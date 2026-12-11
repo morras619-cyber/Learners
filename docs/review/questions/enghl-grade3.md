@@ -4,7 +4,7 @@ Made from `data/questions/enghl/grade3.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-233 questions on 72 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+235 questions on 72 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 35d: English Home Language Grade 3, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c). Pictures from the phone's own emoji, short fixed instructions, letter tiles. Stories, poems, adverts, charts, the letter, the news report and the experiment were written for this app. Listening and speaking, handwriting, reading with the teacher and writing whole texts are classroom only. Draft, not teacher-reviewed.
 
@@ -2443,6 +2443,17 @@ The gap is shown as `___`.
 | Hint                  | A verse is a group of lines.        |
 | Why (after answering) | Two groups of four lines: 2 verses. |
 
+### ENGHL-G3-T3-03-04-Q4: True or false
+
+|                                     | English                                                                                                |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Passage                             | sea                                                                                                    |
+| Question                            | Each verse has four lines.                                                                             |
+| Answer                              | True                                                                                                   |
+| Hint                                | Count the lines in each group.                                                                         |
+| Why (after answering)               | True. Each verse is a group of four lines.                                                             |
+| Mix-up if false: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
+
 ## ENGHL-G3-T3-03-05
 
 ### ENGHL-G3-T3-03-05-Q1: Choose one
@@ -2482,6 +2493,17 @@ The gap is shown as `___`.
 | Answer                | shop                                                                                         |
 | Hint                  | Words in a dictionary are in ABC order. If the first letters match, look at the next letter. |
 | Why (after answering) | shop comes first: look at the letters one by one.                                            |
+
+### ENGHL-G3-T3-03-05-Q4: True or false
+
+|                                     | English                                                                                                |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Passage                             | fruit                                                                                                  |
+| Question                            | Fewer children like oranges than apples.                                                               |
+| Answer                              | True                                                                                                   |
+| Hint                                | Find Orange and Apple. Which number is smaller?                                                        |
+| Why (after answering)               | True. 2 children like oranges and 4 like apples.                                                       |
+| Mix-up if false: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
 
 ## ENGHL-G3-T3-03-06
 

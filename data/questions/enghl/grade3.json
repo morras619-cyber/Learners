@@ -2832,6 +2832,21 @@
       "passage": "sea"
     },
     {
+      "id": "ENGHL-G3-T3-03-04-Q4",
+      "objective": "ENGHL-G3-T3-03-04",
+      "format": "true_false",
+      "passage": "sea",
+      "en": {
+        "prompt": "Each verse has four lines.",
+        "hint": "Count the lines in each group.",
+        "why": "True. Each verse is a group of four lines."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "DETAIL_NOT_IN_TEXT"
+      }
+    },
+    {
       "id": "ENGHL-G3-T3-03-05-Q1",
       "objective": "ENGHL-G3-T3-03-05",
       "format": "choose_one",
@@ -2880,6 +2895,21 @@
         "why": "shop comes first: look at the letters one by one."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGHL-G3-T3-03-05-Q4",
+      "objective": "ENGHL-G3-T3-03-05",
+      "format": "true_false",
+      "passage": "fruit",
+      "en": {
+        "prompt": "Fewer children like oranges than apples.",
+        "hint": "Find Orange and Apple. Which number is smaller?",
+        "why": "True. 2 children like oranges and 4 like apples."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "DETAIL_NOT_IN_TEXT"
+      }
     },
     {
       "id": "ENGHL-G3-T3-03-06-Q1",

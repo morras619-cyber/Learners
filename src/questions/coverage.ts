@@ -203,6 +203,20 @@ export const FINISHED = [
   { stage: "35c", subject: "ENGHL", grade: 2, term: 2, prefix: "ENGHL-G2-T2-" },
   { stage: "35c", subject: "ENGHL", grade: 2, term: 3, prefix: "ENGHL-G2-T3-" },
   { stage: "35c", subject: "ENGHL", grade: 2, term: 4, prefix: "ENGHL-G2-T4-" },
+  { stage: "35b", subject: "ENGHL", grade: 1, term: 1, prefix: "ENGHL-G1-T1-" },
+  { stage: "35b", subject: "ENGHL", grade: 1, term: 2, prefix: "ENGHL-G1-T2-" },
+  { stage: "35d", subject: "ENGHL", grade: 3, term: 1, prefix: "ENGHL-G3-T1-" },
+  { stage: "35d", subject: "ENGHL", grade: 3, term: 2, prefix: "ENGHL-G3-T2-" },
+  { stage: "35d", subject: "ENGHL", grade: 3, term: 3, prefix: "ENGHL-G3-T3-" },
+  { stage: "35d", subject: "ENGHL", grade: 3, term: 4, prefix: "ENGHL-G3-T4-" },
+  { stage: "36b", subject: "ENGFAL", grade: 1, term: 1, prefix: "ENGFAL-G1-T1-" },
+  { stage: "36b", subject: "ENGFAL", grade: 1, term: 2, prefix: "ENGFAL-G1-T2-" },
+  { stage: "36b", subject: "ENGFAL", grade: 1, term: 3, prefix: "ENGFAL-G1-T3-" },
+  { stage: "36b", subject: "ENGFAL", grade: 1, term: 4, prefix: "ENGFAL-G1-T4-" },
+  { stage: "36c", subject: "ENGFAL", grade: 2, term: 1, prefix: "ENGFAL-G2-T1-" },
+  { stage: "36c", subject: "ENGFAL", grade: 2, term: 2, prefix: "ENGFAL-G2-T2-" },
+  { stage: "36c", subject: "ENGFAL", grade: 2, term: 3, prefix: "ENGFAL-G2-T3-" },
+  { stage: "36c", subject: "ENGFAL", grade: 2, term: 4, prefix: "ENGFAL-G2-T4-" },
 ] as const;
 
 export const QUESTIONS_PER_OBJECTIVE = 3;

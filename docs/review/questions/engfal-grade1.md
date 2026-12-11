@@ -503,7 +503,7 @@ The gap is shown as `___`.
 | Answer                         | at                                                                                                             |
 | Hint                           | Read the sentence with each word.                                                                              |
 | Why (after answering)          | We are at school.                                                                                              |
-| Mix-up if b: LOOKALIKE_WORD    | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter.      |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
 | Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
 
 The gap is shown as `___`.
@@ -749,7 +749,7 @@ The child sees the pictures without their words.
 | Answer                         | She                                                                                                            |
 | Hint                           | Read the sentence with each word.                                                                              |
 | Why (after answering)          | She is happy.                                                                                                  |
-| Mix-up if b: LOOKALIKE_WORD    | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter.      |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
 | Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
 
 The gap is shown as `___`.
@@ -1828,7 +1828,7 @@ The gap is shown as `___`.
 | Answer                         | think                                                                                                          |
 | Hint                           | Read the sentence with each word.                                                                              |
 | Why (after answering)          | I think it will rain.                                                                                          |
-| Mix-up if b: LOOKALIKE_WORD    | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter.      |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
 | Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
 
 The gap is shown as `___`.
@@ -3851,18 +3851,21 @@ The gap is shown as `___`.
 | Hint                  | Look at every letter.           |
 | Why (after answering) | sick is the same word: s-i-c-k. |
 
-### ENGFAL-G1-T4-02-43-Q3: True or false
+### ENGFAL-G1-T4-02-43-Q3: Word bank
 
-|                                        | English                                                                              |
-| -------------------------------------- | ------------------------------------------------------------------------------------ |
-| Question                               | We get milk from cows.                                                               |
-| Picture                                | 🥛 milk                                                                              |
-| Answer                                 | True                                                                                 |
-| Hint                                   | Look at the picture. Read the words.                                                 |
-| Why (after answering)                  | Cows give us milk.                                                                   |
-| Mix-up if false: PICTURE_WORD_MISMATCH | Does not yet link the word to its picture, or answered without checking the picture. |
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | I ___ milk at the shop.                                                                                        |
+| Option a ✔                     | get                                                                                                            |
+| Option b                       | sick                                                                                                           |
+| Option c                       | cows                                                                                                           |
+| Answer                         | get                                                                                                            |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | I get milk at the shop.                                                                                        |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
 
-The child sees the pictures without their words.
+The gap is shown as `___`.
 
 ## ENGFAL-G1-T4-02-44
 
@@ -3978,7 +3981,7 @@ The gap is shown as `___`.
 |                              | English                                                                                          |
 | ---------------------------- | ------------------------------------------------------------------------------------------------ |
 | Passage                      | mango                                                                                            |
-| Question                     | The boys end up sad.                                                                             |
+| Question                     | At the end, both are sad.                                                                        |
 | Answer                       | False                                                                                            |
 | Hint                         | Read the story again.                                                                            |
 | Why (after answering)        | Gogo cuts the mango in half. Now they are both happy.                                            |
@@ -4179,13 +4182,13 @@ The gap is shown as `___`.
 |                           | English                                                                                          |
 | ------------------------- | ------------------------------------------------------------------------------------------------ |
 | Passage                   | mango                                                                                            |
-| Question                  | Why is Gogo's plan good?                                                                         |
-| Option a ✔                | Both boys get some.                                                                              |
-| Option b                  | Gogo gets the mango.                                                                             |
-| Option c                  | The mango is big.                                                                                |
-| Answer                    | Both boys get some.                                                                              |
+| Question                  | Who has a good idea?                                                                             |
+| Option a ✔                | Gogo                                                                                             |
+| Option b                  | one boy                                                                                          |
+| Option c                  | nobody                                                                                           |
+| Answer                    | Gogo                                                                                             |
 | Hint                      | Read the story again.                                                                            |
-| Why (after answering)     | Each boy gets half, so it is fair and both are happy.                                            |
+| Why (after answering)     | Gogo cuts it in half. Now the boys are both happy.                                               |
 | Mix-up if b: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 | Mix-up if c: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 
@@ -4247,14 +4250,14 @@ The gap is shown as `___`.
 
 ### ENGFAL-G1-T4-03-09-Q2: True or false
 
-|                               | English                                                                                          |
-| ----------------------------- | ------------------------------------------------------------------------------------------------ |
-| Passage                       | biscuits                                                                                         |
-| Question                      | Aisha and her mother are kind.                                                                   |
-| Answer                        | True                                                                                             |
-| Hint                          | Read the story again.                                                                            |
-| Why (after answering)         | They share the biscuits with the neighbours. That is kind.                                       |
-| Mix-up if false: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
+|                                    | English                                                    |
+| ---------------------------------- | ---------------------------------------------------------- |
+| Passage                            | biscuits                                                   |
+| Question                           | Aisha and her mother are kind.                             |
+| Answer                             | True                                                       |
+| Hint                               | Read the story again.                                      |
+| Why (after answering)              | They share the biscuits with the neighbours. That is kind. |
+| Mix-up if false: INFERENCE_NOT_YET | Reads the words but does not yet work out what they show.  |
 
 ### ENGFAL-G1-T4-03-09-Q3: Choose one
 

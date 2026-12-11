@@ -4,7 +4,7 @@ Made from `data/questions/enghl/grade1.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-189 questions on 61 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+191 questions on 61 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 35b: English Home Language Grade 1, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c). For children who are only starting to read: pictures from the phone's own emoji (src/questions/pictures.ts), short fixed instructions, at most 3 choices, letter tiles. Which letters Term 1 uses is not in the ATP (flag 1, Stage 35 plan): any letter with a clear picture. Stories and posters were written for this app. Listening and speaking, handwriting, and reading with the teacher are classroom only. Draft, not teacher-reviewed.
 
@@ -625,6 +625,32 @@ The child sees the pictures without their words.
 | Answer                | spoon                                                                      |
 | Hint                  | Say moon. Then say each word. Tap every one that ends with the same sound. |
 | Why (after answering) | Moon rhymes with spoon.                                                    |
+
+### ENGHL-G1-T1-04-01-Q4: True or false
+
+|                              | English                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| Question                     | Frog and dog rhyme.                                                       |
+| Picture                      | 🐸 frog                                                                   |
+| Answer                       | True                                                                      |
+| Hint                         | Say frog. Then say dog. Do they end the same?                             |
+| Why (after answering)        | Frog and dog end with the same sound, so they rhyme.                      |
+| Mix-up if false: NOT_A_RHYME | Chose a word that does not end with the same sound, so it does not rhyme. |
+
+### ENGHL-G1-T1-04-01-Q5: Choose one
+
+|                               | English                                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------------------------ |
+| Question                      | Which one rhymes with bee?                                                                 |
+| Picture                       | 🐝 bee                                                                                     |
+| Option a ✔                    | 🌳 tree                                                                                    |
+| Option b                      | 🛏️ bed                                                                                     |
+| Option c                      | 🐄 cow                                                                                     |
+| Answer                        | tree                                                                                       |
+| Hint                          | Say bee. Listen to the end sound.                                                          |
+| Why (after answering)         | Bee and tree end with the same sound.                                                      |
+| Mix-up if b: SAME_FIRST_SOUND | Chose a word that starts with the same sound instead of one that ends with the same sound. |
+| Mix-up if c: NOT_A_RHYME      | Chose a word that does not end with the same sound, so it does not rhyme.                  |
 
 ## ENGHL-G1-T2-02-01
 

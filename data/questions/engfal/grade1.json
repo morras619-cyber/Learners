@@ -5,6 +5,9 @@
   "language": "en",
   "note": "Stage 36b: English First Additional Language Grade 1, Terms 1-4, written by Claude week by week from the 2021 revised ATP (its sounds, sight words and theme words), in English only. Pictures from the phone's own emoji, short fixed instructions, letter tiles. Stories were written for this app. Greetings, songs, rhymes, the question of the day, shared reading of the teacher's book and writing frames are classroom only. Draft, not teacher-reviewed.",
   "mixUps": {
+    "INFERENCE_NOT_YET": {
+      "en": "Reads the words but does not yet work out what they show."
+    },
     "LETTER_TURNED": {
       "en": "Mixes up letters that look alike when turned (b, d and p)."
     },
@@ -724,7 +727,7 @@
       },
       "answer": "a",
       "mixUps": {
-        "b": "LOOKALIKE_WORD",
+        "b": "WORD_DOES_NOT_FIT",
         "c": "WORD_DOES_NOT_FIT"
       }
     },
@@ -1028,7 +1031,7 @@
       },
       "answer": "a",
       "mixUps": {
-        "b": "LOOKALIKE_WORD",
+        "b": "WORD_DOES_NOT_FIT",
         "c": "WORD_DOES_NOT_FIT"
       }
     },
@@ -2444,7 +2447,7 @@
       },
       "answer": "a",
       "mixUps": {
-        "b": "LOOKALIKE_WORD",
+        "b": "WORD_DOES_NOT_FIT",
         "c": "WORD_DOES_NOT_FIT"
       }
     },
@@ -4988,17 +4991,21 @@
     {
       "id": "ENGFAL-G1-T4-02-43-Q3",
       "objective": "ENGFAL-G1-T4-02-43",
-      "format": "true_false",
+      "format": "word_bank",
       "en": {
-        "prompt": "We get milk from cows.",
-        "hint": "Look at the picture. Read the words.",
-        "why": "Cows give us milk."
+        "prompt": "I ___ milk at the shop.",
+        "options": {
+          "a": "get",
+          "b": "sick",
+          "c": "cows"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "I get milk at the shop."
       },
-      "answer": "true",
-      "picture": "milk",
-      "showWords": false,
+      "answer": "a",
       "mixUps": {
-        "false": "PICTURE_WORD_MISMATCH"
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
       }
     },
     {
@@ -5142,7 +5149,7 @@
       "format": "true_false",
       "passage": "mango",
       "en": {
-        "prompt": "The boys end up sad.",
+        "prompt": "At the end, both are sad.",
         "hint": "Read the story again.",
         "why": "Gogo cuts the mango in half. Now they are both happy."
       },
@@ -5395,14 +5402,14 @@
       "format": "choose_one",
       "passage": "mango",
       "en": {
-        "prompt": "Why is Gogo's plan good?",
+        "prompt": "Who has a good idea?",
         "options": {
-          "a": "Both boys get some.",
-          "b": "Gogo gets the mango.",
-          "c": "The mango is big."
+          "a": "Gogo",
+          "b": "one boy",
+          "c": "nobody"
         },
         "hint": "Read the story again.",
-        "why": "Each boy gets half, so it is fair and both are happy."
+        "why": "Gogo cuts it in half. Now the boys are both happy."
       },
       "answer": "a",
       "mixUps": {
@@ -5492,7 +5499,7 @@
       },
       "answer": "true",
       "mixUps": {
-        "false": "NOT_IN_STORY"
+        "false": "INFERENCE_NOT_YET"
       }
     },
     {
