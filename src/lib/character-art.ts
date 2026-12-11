@@ -6,7 +6,8 @@ import art from "./character-art.json";
 
 export const CHARACTER_ART: readonly string[] = art.files;
 export const ART_MAX_BYTES = 30 * 1024;
-export const ART_NAME = /^[a-z]+-(idle|happy|thinking|cheering)\.(webp|png)$/;
+/** <animal>-<mood> for the whole body, <animal>-face-<mood> for the round buddy (head and shoulders). */
+export const ART_NAME = /^[a-z]+-(face-)?(idle|happy|thinking|cheering)\.(webp|png)$/;
 
 /** Does this PNG or WebP file have a see-through (alpha) channel? Reads the file header. */
 export function hasAlpha(bytes: Uint8Array): boolean {

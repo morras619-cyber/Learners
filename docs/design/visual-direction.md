@@ -168,9 +168,14 @@ the 12-animal list above.
   picker (`public/characters/<animal>-idle.webp`, 384 px tall, see-through, at most 30 KB). The
   originals, lossless, are in `docs/design/mascot/buddies/`. The pictures are taller than wide
   and are fitted inside the round frames without stretching.
-- **Moods:** there is one picture per animal, so the buddy shows its mood by moving (jump for joy,
-  thoughtful tilt, cheer) rather than by a different face. A picture per mood can be added later
-  as `<animal>-happy.webp` and so on; the app picks it up by itself.
+- **Faces (founder, same day):** a head-and-shoulders picture in two moods, normal and excited, for
+  owl, rhino, panda, penguin, giraffe, fox, zebra and rabbit (`<animal>-face-idle.webp`,
+  `<animal>-face-happy.webp`, 256 px, at most 30 KB; originals in `docs/design/mascot/buddies/faces/`).
+  The round buddy (beside questions, on the home and dress-up screens, missions and check-ups)
+  shows the face: normal while the child works, excited after a right answer or a cheer, and the
+  calm normal face after a mistake (never a sad face). It still moves for its mood. The whole body
+  stays on "Who is learning?", the PIN screen and the parent's picker. Lion and elephant have no
+  face pictures yet, so their whole body stands in.
 - **Code drawings:** kept only as a stand-in for the seven animals that had them, in case a picture
   is ever missing.
 - **Still open:** the founder's mock-ups of how the buddies fit on each screen (sizes and hat

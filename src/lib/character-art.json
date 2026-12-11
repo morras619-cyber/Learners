@@ -1,15 +1,31 @@
 {
-  "note": "Finished character pictures in public/characters, one listed here per file, named <animal>-<mood>.webp or .png (moods: idle, happy, thinking, cheering; idle stands in for any missing mood). Each must have a see-through background and be at most 30 KB. The ten buddies are the founder's characters (11 December 2026).",
+  "note": "Finished character pictures in public/characters, one listed here per file, named <animal>-<mood>.webp or .png (whole body) or <animal>-face-<mood>.webp (head and shoulders, for the round buddy) (moods: idle, happy, thinking, cheering; idle stands in for any missing mood). Each must have a see-through background and be at most 30 KB. The ten buddies are the founder's characters (11 December 2026).",
   "files": [
     "elephant-idle.webp",
+    "fox-face-happy.webp",
+    "fox-face-idle.webp",
     "fox-idle.webp",
+    "giraffe-face-happy.webp",
+    "giraffe-face-idle.webp",
     "giraffe-idle.webp",
     "lion-idle.webp",
+    "owl-face-happy.webp",
+    "owl-face-idle.webp",
     "owl-idle.webp",
+    "panda-face-happy.webp",
+    "panda-face-idle.webp",
     "panda-idle.webp",
+    "penguin-face-happy.webp",
+    "penguin-face-idle.webp",
     "penguin-idle.webp",
+    "rabbit-face-happy.webp",
+    "rabbit-face-idle.webp",
     "rabbit-idle.webp",
+    "rhino-face-happy.webp",
+    "rhino-face-idle.webp",
     "rhino-idle.webp",
+    "zebra-face-happy.webp",
+    "zebra-face-idle.webp",
     "zebra-idle.webp"
   ]
 }

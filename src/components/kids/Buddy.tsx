@@ -1,7 +1,8 @@
 /**
  * The child's animal, wearing their dress-up choices. It bobs gently, jumps for joy on a
  * right answer, tilts its head thoughtfully after a mistake and cheers with its arms up for a
- * finished mission, a level up or a new outfit (Stage 37). Its face changes with the mood.
+ * finished mission, a level up or a new outfit (Stage 37). It shows the founder's face picture
+ * (normal, or excited for a right answer or a cheer; 11 December 2026).
  * Phones set to "reduce motion" see it standing still.
  */
 import { AnimalArt } from "@/components/kids/animals/AnimalArt";
@@ -42,7 +43,7 @@ export function Buddy({
     >
       {/* `key` restarts the animation each time the mood changes */}
       <span key={mood} className={`relative block leading-none buddy-${mood}`}>
-        <AnimalArt animal={avatarKey} mood={mood} px={s.px} />
+        <AnimalArt animal={avatarKey} mood={mood} px={s.px} face />
         {h && (
           <span
             className="absolute left-1/2 -translate-x-1/2 leading-none"

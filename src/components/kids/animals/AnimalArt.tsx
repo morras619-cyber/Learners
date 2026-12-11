@@ -10,12 +10,13 @@ import { AnimalSvg, type Mood } from "./kit";
 import { LOOKS } from "./looks";
 
 /** The picture file to use for an animal and mood, if the real artwork has one. */
-export function artFileFor(animal: string, mood: Mood): string | null {
-  // A cheering picture can stand in with the happy one; any mood falls back to idle.
+export function artFileFor(animal: string, mood: Mood, face = false): string | null {
+  // A cheering picture can stand in with the happy one; any mood falls back to idle (thinking,
+  // after a mistake, shows the calm face, never a sad one). A face falls back to the whole body.
+  const moods = [mood, ...(mood === "cheering" ? ["happy"] : []), "idle"];
   const wanted = [
-    `${animal}-${mood}`,
-    ...(mood === "cheering" ? [`${animal}-happy`] : []),
-    `${animal}-idle`,
+    ...(face ? moods.map((m) => `${animal}-face-${m}`) : []),
+    ...moods.map((m) => `${animal}-${m}`),
   ];
   for (const name of wanted) {
     const file = CHARACTER_ART.find((f) => f.replace(/\.(webp|png)$/, "") === name);
@@ -28,13 +29,16 @@ export function AnimalArt({
   animal,
   mood = "idle",
   px,
+  face = false,
 }: {
   animal: string;
   mood?: Mood;
   /** Width and height in CSS pixels. */
   px: number;
+  /** Head and shoulders (the round buddy beside questions) instead of the whole body. */
+  face?: boolean;
 }) {
-  const file = artFileFor(animal, mood) ?? artFileFor("lion", mood);
+  const file = artFileFor(animal, mood, face) ?? artFileFor("lion", mood, face);
   if (file) {
     return (
       // A small local picture file with a fixed size: next/image would add nothing here.
