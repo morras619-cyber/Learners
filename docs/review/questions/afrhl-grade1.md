@@ -3015,7 +3015,7 @@ The child sees the pictures without their words.
 | Option c              | 3                            |
 | Answer                | 1                            |
 | Hint                  | Klap die woord stadig uit.   |
-| Why (after answering) | Kat het 1 lettergrepe.       |
+| Why (after answering) | Kat het 1 lettergreep.       |
 
 ## AFRHL-G1-T3-04-19
 
@@ -4571,7 +4571,7 @@ The child sees the pictures without their words.
 | Option c              | 3                            |
 | Answer                | 1                            |
 | Hint                  | Klap die woord stadig uit.   |
-| Why (after answering) | Bal het 1 lettergrepe.       |
+| Why (after answering) | Bal het 1 lettergreep.       |
 
 ## AFRHL-G1-T4-04-14
 

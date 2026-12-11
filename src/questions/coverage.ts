@@ -156,6 +156,7 @@ export const FINISHED = [
   { stage: "40c", subject: "AFRFAL", grade: 1, term: 1, prefix: "AFRFAL-G1-T1-" },
   { stage: "40c", subject: "AFRFAL", grade: 1, term: 2, prefix: "AFRFAL-G1-T2-" },
   { stage: "40c", subject: "AFRFAL", grade: 1, term: 3, prefix: "AFRFAL-G1-T3-" },
+  { stage: "CF-3", subject: "AFRFAL", grade: 1, term: 4, prefix: "AFRFAL-G1-T4-" },
   { stage: "40d", subject: "AFRFAL", grade: 2, term: 1, prefix: "AFRFAL-G2-T1-" },
   { stage: "40d", subject: "AFRFAL", grade: 2, term: 2, prefix: "AFRFAL-G2-T2-" },
   { stage: "40d", subject: "AFRFAL", grade: 2, term: 3, prefix: "AFRFAL-G2-T3-" },

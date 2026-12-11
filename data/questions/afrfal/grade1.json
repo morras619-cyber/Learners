@@ -3,7 +3,7 @@
   "subject": "AFRFAL",
   "grade": 1,
   "language": "af",
-  "note": "Stage 40c: Afrikaans First Additional Language Grade 1, Terms 1-3, from the 2021 revised ATP (there is no Term 4 plan in the published ATP; nothing is borrowed), written by Claude in Afrikaans only. For children only starting to learn Afrikaans: the ATP's own theme words (tap the picture), sight words (find the same word) and sounds in the ATP's order (a, s, l, v; o, p, g, r, h, e, b, w, k; j, i, m, u, d, y, x, f, t; plurals with -s). Pictures from the phone's own emoji, short fixed instructions, at most 3 choices. The parent is asked to read along. Greetings, songs, rhymes, the question of the day, shared reading of the teacher's big book and drawing are classroom only. Draft, not teacher-reviewed.",
+  "note": "Stage 40c: Afrikaans First Additional Language Grade 1, Terms 1-3, from the 2021 revised ATP (there is no Term 4 plan in the published ATP; nothing is borrowed), written by Claude in Afrikaans only. For children only starting to learn Afrikaans: the ATP's own theme words (tap the picture), sight words (find the same word) and sounds in the ATP's order (a, s, l, v; o, p, g, r, h, e, b, w, k; j, i, m, u, d, y, x, f, t; plurals with -s). Pictures from the phone's own emoji, short fixed instructions, at most 3 choices. The parent is asked to read along. Greetings, songs, rhymes, the question of the day, shared reading of the teacher's big book and drawing are classroom only. Term 4 (no ATP plan) follows the 2011 KABV book, Afrikaans Eerste Addisionele Taal Grondslagfase, PDF pp. 45-49: syllables, rhymes, beginning sounds, plurals with -s and -e, the theme words for things that fly, picture questions and riddles. Draft, not teacher-reviewed.",
   "passages": {},
   "questions": [
     {
@@ -110,13 +110,13 @@
       "objective": "AFRFAL-G1-T1-02-22",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is meer: 6 of 8?",
+        "prompt": "Watter kant het meer sirkels?",
         "options": {
-          "a": "8",
-          "b": "6"
+          "a": "● ● ● ● ●",
+          "b": "● ●"
         },
-        "hint": "Tel tot by elke getal.",
-        "why": "8 is meer as 6."
+        "hint": "Meer beteken 'n groter klomp.",
+        "why": "Die kant met 5 sirkels het meer."
       },
       "answer": "a"
     },
@@ -4502,6 +4502,1443 @@
         "c": "banana"
       },
       "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-01-Q1",
+      "objective": "AFRFAL-G1-T4-02-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Hoeveel lettergrepe het vis?",
+        "options": {
+          "a": "1",
+          "b": "2",
+          "c": "3"
+        },
+        "hint": "Klap die woord stadig uit.",
+        "why": "Vis het 1 lettergreep: vis."
+      },
+      "answer": "a",
+      "picture": "fish",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-01-Q2",
+      "objective": "AFRFAL-G1-T4-02-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Hoeveel lettergrepe het by?",
+        "options": {
+          "a": "1",
+          "b": "2",
+          "c": "3"
+        },
+        "hint": "Klap die woord stadig uit.",
+        "why": "By het 1 lettergreep: by."
+      },
+      "answer": "a",
+      "picture": "bee",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-01-Q3",
+      "objective": "AFRFAL-G1-T4-02-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Hoeveel lettergrepe het hond?",
+        "options": {
+          "a": "1",
+          "b": "2",
+          "c": "3"
+        },
+        "hint": "Klap die woord stadig uit.",
+        "why": "Hond het 1 lettergreep: hond."
+      },
+      "answer": "a",
+      "picture": "dog",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-01-Q4",
+      "objective": "AFRFAL-G1-T4-02-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Hoeveel lettergrepe het vlermuis?",
+        "options": {
+          "a": "2",
+          "b": "1",
+          "c": "3"
+        },
+        "hint": "Klap die woord stadig uit.",
+        "why": "Vlermuis het 2 lettergrepe: vler-muis."
+      },
+      "answer": "a",
+      "picture": "bat",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-01-Q5",
+      "objective": "AFRFAL-G1-T4-02-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Hoeveel lettergrepe het padda?",
+        "options": {
+          "a": "2",
+          "b": "1",
+          "c": "3"
+        },
+        "hint": "Klap die woord stadig uit.",
+        "why": "Padda het 2 lettergrepe: pad-da."
+      },
+      "answer": "a",
+      "picture": "frog",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-01-Q6",
+      "objective": "AFRFAL-G1-T4-02-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Hoeveel lettergrepe het sebra?",
+        "options": {
+          "a": "2",
+          "b": "1",
+          "c": "3"
+        },
+        "hint": "Klap die woord stadig uit.",
+        "why": "Sebra het 2 lettergrepe: se-bra."
+      },
+      "answer": "a",
+      "picture": "zebra",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-01-Q7",
+      "objective": "AFRFAL-G1-T4-02-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Hoeveel lettergrepe het skoenlapper?",
+        "options": {
+          "a": "3",
+          "b": "1",
+          "c": "2"
+        },
+        "hint": "Klap die woord stadig uit.",
+        "why": "Skoenlapper het 3 lettergrepe: skoen-lap-per."
+      },
+      "answer": "a",
+      "picture": "butterfly",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-01-Q8",
+      "objective": "AFRFAL-G1-T4-02-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Hoeveel lettergrepe het pikkewyn?",
+        "options": {
+          "a": "3",
+          "b": "1",
+          "c": "2"
+        },
+        "hint": "Klap die woord stadig uit.",
+        "why": "Pikkewyn het 3 lettergrepe: pik-ke-wyn."
+      },
+      "answer": "a",
+      "picture": "penguin",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-01-Q9",
+      "objective": "AFRFAL-G1-T4-02-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Hoeveel lettergrepe het kameelperd?",
+        "options": {
+          "a": "3",
+          "b": "1",
+          "c": "2"
+        },
+        "hint": "Klap die woord stadig uit.",
+        "why": "Kameelperd het 3 lettergrepe: ka-meel-perd."
+      },
+      "answer": "a",
+      "picture": "giraffe",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-02-Q1",
+      "objective": "AFRFAL-G1-T4-02-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een rym met huis?",
+        "options": {
+          "a": "muis",
+          "b": "hond",
+          "c": "boom"
+        },
+        "hint": "Sê huis en dan elke prent se naam. Watter een klink aan die einde dieselfde?",
+        "why": "Huis en muis rym."
+      },
+      "answer": "a",
+      "picture": "house",
+      "pictures": {
+        "a": "mouse",
+        "b": "dog",
+        "c": "tree"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-02-Q2",
+      "objective": "AFRFAL-G1-T4-02-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een rym met rok?",
+        "options": {
+          "a": "bok",
+          "b": "rot",
+          "c": "son"
+        },
+        "hint": "Sê rok en dan elke prent se naam. Watter een klink aan die einde dieselfde?",
+        "why": "Rok en bok rym."
+      },
+      "answer": "a",
+      "picture": "dress",
+      "pictures": {
+        "a": "goat",
+        "b": "rat",
+        "c": "sun"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-02-Q3",
+      "objective": "AFRFAL-G1-T4-02-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een rym met hand?",
+        "options": {
+          "a": "tand",
+          "b": "hoed",
+          "c": "vis"
+        },
+        "hint": "Sê hand en dan elke prent se naam. Watter een klink aan die einde dieselfde?",
+        "why": "Hand en tand rym."
+      },
+      "answer": "a",
+      "picture": "hand",
+      "pictures": {
+        "a": "tooth",
+        "b": "hat",
+        "c": "fish"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-02-Q4",
+      "objective": "AFRFAL-G1-T4-02-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een rym met maan?",
+        "options": {
+          "a": "swaan",
+          "b": "muis",
+          "c": "bed"
+        },
+        "hint": "Sê maan en dan elke prent se naam. Watter een klink aan die einde dieselfde?",
+        "why": "Maan en swaan rym."
+      },
+      "answer": "a",
+      "picture": "moon",
+      "pictures": {
+        "a": "swan",
+        "b": "mouse",
+        "c": "bed"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-02-Q5",
+      "objective": "AFRFAL-G1-T4-02-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een rym met boek?",
+        "options": {
+          "a": "koek",
+          "b": "bal",
+          "c": "slang"
+        },
+        "hint": "Sê boek en dan elke prent se naam. Watter een klink aan die einde dieselfde?",
+        "why": "Boek en koek rym."
+      },
+      "answer": "a",
+      "picture": "book",
+      "pictures": {
+        "a": "cake",
+        "b": "ball",
+        "c": "snake"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-02-Q6",
+      "objective": "AFRFAL-G1-T4-02-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een rym met skaap?",
+        "options": {
+          "a": "aap",
+          "b": "slak",
+          "c": "pen"
+        },
+        "hint": "Sê skaap en dan elke prent se naam. Watter een klink aan die einde dieselfde?",
+        "why": "Skaap en aap rym."
+      },
+      "answer": "a",
+      "picture": "sheep",
+      "pictures": {
+        "a": "monkey",
+        "b": "snail",
+        "c": "pen"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-02-Q7",
+      "objective": "AFRFAL-G1-T4-02-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een rym met krap?",
+        "options": {
+          "a": "sap",
+          "b": "kat",
+          "c": "boom"
+        },
+        "hint": "Sê krap en dan elke prent se naam. Watter een klink aan die einde dieselfde?",
+        "why": "Krap en sap rym."
+      },
+      "answer": "a",
+      "picture": "crab",
+      "pictures": {
+        "a": "juice",
+        "b": "cat",
+        "c": "tree"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-02-Q8",
+      "objective": "AFRFAL-G1-T4-02-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een rym met mier?",
+        "options": {
+          "a": "tier",
+          "b": "maan",
+          "c": "bus"
+        },
+        "hint": "Sê mier en dan elke prent se naam. Watter een klink aan die einde dieselfde?",
+        "why": "Mier en tier rym."
+      },
+      "answer": "a",
+      "picture": "ant",
+      "pictures": {
+        "a": "tiger",
+        "b": "moon",
+        "c": "bus"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-02-Q9",
+      "objective": "AFRFAL-G1-T4-02-02",
+      "format": "true_false",
+      "af": {
+        "prompt": "Kat en mat rym.",
+        "hint": "Watter woorde klink aan die einde dieselfde?",
+        "why": "Kat en mat rym: k-at, m-at."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-02-Q10",
+      "objective": "AFRFAL-G1-T4-02-02",
+      "format": "true_false",
+      "af": {
+        "prompt": "Bal en bed rym.",
+        "hint": "Watter woorde klink aan die einde dieselfde?",
+        "why": "Bal en bed begin albei met b, maar hulle rym nie."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-03-Q1",
+      "objective": "AFRFAL-G1-T4-02-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een begin met l?",
+        "options": {
+          "a": "leeu",
+          "b": "byl",
+          "c": "koei"
+        },
+        "hint": "Sê elke prent se naam. Luister na die eerste klank.",
+        "why": "Leeu begin met l."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "lion",
+        "b": "axe",
+        "c": "cow"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-03-Q2",
+      "objective": "AFRFAL-G1-T4-02-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een begin met p?",
+        "options": {
+          "a": "perd",
+          "b": "beer",
+          "c": "kat"
+        },
+        "hint": "Sê elke prent se naam. Luister na die eerste klank.",
+        "why": "Perd begin met p."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "horse",
+        "b": "bear",
+        "c": "cat"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-03-Q3",
+      "objective": "AFRFAL-G1-T4-02-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een begin met s?",
+        "options": {
+          "a": "slang",
+          "b": "vis",
+          "c": "hond"
+        },
+        "hint": "Sê elke prent se naam. Luister na die eerste klank.",
+        "why": "Slang begin met s."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "snake",
+        "b": "fish",
+        "c": "dog"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-03-Q4",
+      "objective": "AFRFAL-G1-T4-02-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een begin met r?",
+        "options": {
+          "a": "roos",
+          "b": "ster",
+          "c": "bal"
+        },
+        "hint": "Sê elke prent se naam. Luister na die eerste klank.",
+        "why": "Roos begin met r."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "rose",
+        "b": "star",
+        "c": "ball"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-03-Q5",
+      "objective": "AFRFAL-G1-T4-02-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Met watter letter begin dit?",
+        "options": {
+          "a": "l",
+          "b": "p",
+          "c": "b"
+        },
+        "hint": "Sê die prent se naam stadig. Wat is die eerste klank?",
+        "why": "Lepel begin met l."
+      },
+      "answer": "a",
+      "picture": "spoon",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-03-Q6",
+      "objective": "AFRFAL-G1-T4-02-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Met watter letter begin dit?",
+        "options": {
+          "a": "v",
+          "b": "f",
+          "c": "s"
+        },
+        "hint": "Sê die prent se naam stadig. Wat is die eerste klank?",
+        "why": "Vis begin met v."
+      },
+      "answer": "a",
+      "picture": "fish",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-03-Q7",
+      "objective": "AFRFAL-G1-T4-02-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Met watter letter begin dit?",
+        "options": {
+          "a": "e",
+          "b": "d",
+          "c": "a"
+        },
+        "hint": "Sê die prent se naam stadig. Wat is die eerste klank?",
+        "why": "Eend begin met e."
+      },
+      "answer": "a",
+      "picture": "duck",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-03-Q8",
+      "objective": "AFRFAL-G1-T4-02-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord begin met g?",
+        "options": {
+          "a": "gaap",
+          "b": "kaap",
+          "c": "aap"
+        },
+        "hint": "Kyk na die eerste letter.",
+        "why": "Gaap begin met g."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-03-Q9",
+      "objective": "AFRFAL-G1-T4-02-03",
+      "format": "true_false",
+      "af": {
+        "prompt": "Loop begin met l.",
+        "hint": "Kyk na die eerste letter.",
+        "why": "L-oop: loop begin met l."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-03-Q10",
+      "objective": "AFRFAL-G1-T4-02-03",
+      "format": "true_false",
+      "af": {
+        "prompt": "Hoed begin met d.",
+        "hint": "Kyk na die eerste letter.",
+        "why": "Hoed begin met h. Die d is aan die einde."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-04-Q1",
+      "objective": "AFRFAL-G1-T4-02-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Een voël, twee ...",
+        "options": {
+          "a": "voëls",
+          "b": "voële",
+          "c": "voël"
+        },
+        "hint": "Meer as een: sit -s of -e aan die einde.",
+        "why": "Een voël, twee voëls."
+      },
+      "answer": "a",
+      "picture": "bird",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-04-Q2",
+      "objective": "AFRFAL-G1-T4-02-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Een tou, twee ...",
+        "options": {
+          "a": "toue",
+          "b": "tous",
+          "c": "tou"
+        },
+        "hint": "Meer as een: sit -s of -e aan die einde.",
+        "why": "Een tou, twee toue."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-04-Q3",
+      "objective": "AFRFAL-G1-T4-02-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Een hond, twee ...",
+        "options": {
+          "a": "honde",
+          "b": "honds",
+          "c": "hond"
+        },
+        "hint": "Meer as een: sit -s of -e aan die einde.",
+        "why": "Een hond, twee honde."
+      },
+      "answer": "a",
+      "picture": "dog",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-04-Q4",
+      "objective": "AFRFAL-G1-T4-02-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Een appel, twee ...",
+        "options": {
+          "a": "appels",
+          "b": "appele",
+          "c": "appel"
+        },
+        "hint": "Meer as een: sit -s of -e aan die einde.",
+        "why": "Een appel, twee appels."
+      },
+      "answer": "a",
+      "picture": "apple",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-04-Q5",
+      "objective": "AFRFAL-G1-T4-02-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Een perd, twee ...",
+        "options": {
+          "a": "perde",
+          "b": "perds",
+          "c": "perd"
+        },
+        "hint": "Meer as een: sit -s of -e aan die einde.",
+        "why": "Een perd, twee perde."
+      },
+      "answer": "a",
+      "picture": "horse",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-04-Q6",
+      "objective": "AFRFAL-G1-T4-02-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Een eier, twee ...",
+        "options": {
+          "a": "eiers",
+          "b": "eiere",
+          "c": "eier"
+        },
+        "hint": "Meer as een: sit -s of -e aan die einde.",
+        "why": "Een eier, twee eiers."
+      },
+      "answer": "a",
+      "picture": "egg",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-04-Q7",
+      "objective": "AFRFAL-G1-T4-02-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Een hand, twee ...",
+        "options": {
+          "a": "hande",
+          "b": "hands",
+          "c": "hand"
+        },
+        "hint": "Meer as een: sit -s of -e aan die einde.",
+        "why": "Een hand, twee hande."
+      },
+      "answer": "a",
+      "picture": "hand",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-04-Q8",
+      "objective": "AFRFAL-G1-T4-02-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Een sleutel, twee ...",
+        "options": {
+          "a": "sleutels",
+          "b": "sleutele",
+          "c": "sleutel"
+        },
+        "hint": "Meer as een: sit -s of -e aan die einde.",
+        "why": "Een sleutel, twee sleutels."
+      },
+      "answer": "a",
+      "picture": "key",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-04-Q9",
+      "objective": "AFRFAL-G1-T4-02-04",
+      "format": "true_false",
+      "af": {
+        "prompt": "Een boek, twee boeks.",
+        "hint": "Meer as een: sit -s of -e aan die einde.",
+        "why": "Een boek, twee boeke."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "AFRFAL-G1-T4-02-04-Q10",
+      "objective": "AFRFAL-G1-T4-02-04",
+      "format": "true_false",
+      "af": {
+        "prompt": "Een wortel, twee wortels.",
+        "hint": "Meer as een: sit -s of -e aan die einde.",
+        "why": "Een wortel, twee wortels."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-05-Q1",
+      "objective": "AFRFAL-G1-T4-03-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waar is die voël?",
+        "options": {
+          "a": "voël",
+          "b": "vis",
+          "c": "kat"
+        },
+        "hint": "Lees die woord. Kyk na elke prent.",
+        "why": "Dit is 'n voël."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bird",
+        "b": "fish",
+        "c": "cat"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-05-Q2",
+      "objective": "AFRFAL-G1-T4-03-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waar is die skoenlapper?",
+        "options": {
+          "a": "skoenlapper",
+          "b": "ruspe",
+          "c": "slak"
+        },
+        "hint": "Lees die woord. Kyk na elke prent.",
+        "why": "Dit is 'n skoenlapper."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "butterfly",
+        "b": "caterpillar",
+        "c": "snail"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-05-Q3",
+      "objective": "AFRFAL-G1-T4-03-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waar is die vlermuis?",
+        "options": {
+          "a": "vlermuis",
+          "b": "muis",
+          "c": "uil"
+        },
+        "hint": "Lees die woord. Kyk na elke prent.",
+        "why": "Dit is 'n vlermuis."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bat",
+        "b": "mouse",
+        "c": "owl"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-05-Q4",
+      "objective": "AFRFAL-G1-T4-03-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waar is die by?",
+        "options": {
+          "a": "by",
+          "b": "mier",
+          "c": "lieweheersbesie"
+        },
+        "hint": "Lees die woord. Kyk na elke prent.",
+        "why": "Dit is 'n by."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bee",
+        "b": "ant",
+        "c": "ladybird"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-05-Q5",
+      "objective": "AFRFAL-G1-T4-03-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waar is die uil?",
+        "options": {
+          "a": "uil",
+          "b": "papegaai",
+          "c": "pikkewyn"
+        },
+        "hint": "Lees die woord. Kyk na elke prent.",
+        "why": "Dit is 'n uil."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "owl",
+        "b": "parrot",
+        "c": "penguin"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-05-Q6",
+      "objective": "AFRFAL-G1-T4-03-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waar is die papegaai?",
+        "options": {
+          "a": "papegaai",
+          "b": "hoender",
+          "c": "eend"
+        },
+        "hint": "Lees die woord. Kyk na elke prent.",
+        "why": "Dit is 'n papegaai."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "parrot",
+        "b": "chicken",
+        "c": "duck"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-05-Q7",
+      "objective": "AFRFAL-G1-T4-03-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waar is die vliegtuig?",
+        "options": {
+          "a": "vliegtuig",
+          "b": "helikopter",
+          "c": "vuurpyl"
+        },
+        "hint": "Lees die woord. Kyk na elke prent.",
+        "why": "Dit is 'n vliegtuig."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "plane",
+        "b": "helicopter",
+        "c": "rocket"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-05-Q8",
+      "objective": "AFRFAL-G1-T4-03-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waar is die vlieër?",
+        "options": {
+          "a": "vlieër",
+          "b": "vlag",
+          "c": "sambreel"
+        },
+        "hint": "Lees die woord. Kyk na elke prent.",
+        "why": "Dit is 'n vlieër."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "kite",
+        "b": "flag",
+        "c": "umbrella"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-05-Q9",
+      "objective": "AFRFAL-G1-T4-03-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Waar is die lieweheersbesie?",
+        "options": {
+          "a": "lieweheersbesie",
+          "b": "by",
+          "c": "skoenlapper"
+        },
+        "hint": "Lees die woord. Kyk na elke prent.",
+        "why": "Dit is 'n lieweheersbesie."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "ladybird",
+        "b": "bee",
+        "c": "butterfly"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-07-Q1",
+      "objective": "AFRFAL-G1-T4-03-07",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat kan vlieg?",
+        "options": {
+          "a": "voël",
+          "b": "kat",
+          "c": "vis"
+        },
+        "hint": "Watter een gaan op in die lug?",
+        "why": "'n Voël kan vlieg."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bird",
+        "b": "cat",
+        "c": "fish"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-07-Q2",
+      "objective": "AFRFAL-G1-T4-03-07",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat kan vlieg?",
+        "options": {
+          "a": "skoenlapper",
+          "b": "slak",
+          "c": "hond"
+        },
+        "hint": "Watter een gaan op in die lug?",
+        "why": "'n Skoenlapper kan vlieg."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "butterfly",
+        "b": "snail",
+        "c": "dog"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-07-Q3",
+      "objective": "AFRFAL-G1-T4-03-07",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat kan vlieg?",
+        "options": {
+          "a": "vliegtuig",
+          "b": "bus",
+          "c": "trein"
+        },
+        "hint": "Watter een gaan op in die lug?",
+        "why": "'n Vliegtuig kan vlieg."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "plane",
+        "b": "bus",
+        "c": "train"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-07-Q4",
+      "objective": "AFRFAL-G1-T4-03-07",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat kan vlieg?",
+        "options": {
+          "a": "vlermuis",
+          "b": "muis",
+          "c": "koei"
+        },
+        "hint": "Watter een gaan op in die lug?",
+        "why": "'n Vlermuis kan vlieg."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bat",
+        "b": "mouse",
+        "c": "cow"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-07-Q5",
+      "objective": "AFRFAL-G1-T4-03-07",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat kan vlieg?",
+        "options": {
+          "a": "by",
+          "b": "slang",
+          "c": "vark"
+        },
+        "hint": "Watter een gaan op in die lug?",
+        "why": "'n By kan vlieg."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bee",
+        "b": "snake",
+        "c": "pig"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-07-Q6",
+      "objective": "AFRFAL-G1-T4-03-07",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat kan vlieg?",
+        "options": {
+          "a": "uil",
+          "b": "perd",
+          "c": "skaap"
+        },
+        "hint": "Watter een gaan op in die lug?",
+        "why": "'n Uil kan vlieg."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "owl",
+        "b": "horse",
+        "c": "sheep"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-07-Q7",
+      "objective": "AFRFAL-G1-T4-03-07",
+      "format": "word_bank",
+      "af": {
+        "prompt": "'n Voël kan ___.",
+        "options": {
+          "a": "vlieg",
+          "b": "blaf",
+          "c": "lees"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "'n Voël kan vlieg."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-07-Q8",
+      "objective": "AFRFAL-G1-T4-03-07",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die voël vlieg in die ___.",
+        "options": {
+          "a": "lug",
+          "b": "see",
+          "c": "grond"
+        },
+        "hint": "Lees die sin. Watter woord pas?",
+        "why": "Die voël vlieg in die lug."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-07-Q9",
+      "objective": "AFRFAL-G1-T4-03-07",
+      "format": "true_false",
+      "af": {
+        "prompt": "'n Koei kan vlieg.",
+        "hint": "Het 'n koei vlerke?",
+        "why": "Nee, 'n koei kan nie vlieg nie."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-06-Q1",
+      "objective": "AFRFAL-G1-T4-03-06",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Kan 'n voël vlieg?",
+        "options": {
+          "a": "Ja",
+          "b": "Nee"
+        },
+        "hint": "Kyk na die prent.",
+        "why": "Ja, 'n voël kan vlieg."
+      },
+      "answer": "a",
+      "picture": "bird",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-06-Q2",
+      "objective": "AFRFAL-G1-T4-03-06",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Kan 'n slak vlieg?",
+        "options": {
+          "a": "Nee",
+          "b": "Ja"
+        },
+        "hint": "Kyk na die prent.",
+        "why": "Nee, 'n slak kan nie vlieg nie."
+      },
+      "answer": "a",
+      "picture": "snail",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-06-Q3",
+      "objective": "AFRFAL-G1-T4-03-06",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Kan 'n vlermuis vlieg?",
+        "options": {
+          "a": "Ja",
+          "b": "Nee"
+        },
+        "hint": "Kyk na die prent.",
+        "why": "Ja, 'n vlermuis kan vlieg."
+      },
+      "answer": "a",
+      "picture": "bat",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-06-Q4",
+      "objective": "AFRFAL-G1-T4-03-06",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Kan 'n olifant vlieg?",
+        "options": {
+          "a": "Nee",
+          "b": "Ja"
+        },
+        "hint": "Kyk na die prent.",
+        "why": "Nee, 'n olifant kan nie vlieg nie."
+      },
+      "answer": "a",
+      "picture": "elephant",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-06-Q5",
+      "objective": "AFRFAL-G1-T4-03-06",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Kan 'n vis swem?",
+        "options": {
+          "a": "Ja",
+          "b": "Nee"
+        },
+        "hint": "Kyk na die prent.",
+        "why": "Ja, 'n vis kan swem."
+      },
+      "answer": "a",
+      "picture": "fish",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-06-Q6",
+      "objective": "AFRFAL-G1-T4-03-06",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Kan 'n hond vlieg?",
+        "options": {
+          "a": "Nee",
+          "b": "Ja"
+        },
+        "hint": "Kyk na die prent.",
+        "why": "Nee, 'n hond kan nie vlieg nie."
+      },
+      "answer": "a",
+      "picture": "dog",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-06-Q7",
+      "objective": "AFRFAL-G1-T4-03-06",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Kan 'n skoenlapper vlieg?",
+        "options": {
+          "a": "Ja",
+          "b": "Nee"
+        },
+        "hint": "Kyk na die prent.",
+        "why": "Ja, 'n skoenlapper kan vlieg."
+      },
+      "answer": "a",
+      "picture": "butterfly",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-06-Q8",
+      "objective": "AFRFAL-G1-T4-03-06",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Kan 'n by vlieg?",
+        "options": {
+          "a": "Ja",
+          "b": "Nee"
+        },
+        "hint": "Kyk na die prent.",
+        "why": "Ja, 'n by kan vlieg."
+      },
+      "answer": "a",
+      "picture": "bee",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-03-06-Q9",
+      "objective": "AFRFAL-G1-T4-03-06",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Hoeveel bene het 'n perd?",
+        "options": {
+          "a": "4",
+          "b": "2",
+          "c": "6"
+        },
+        "hint": "Kyk na die prent. Tel die bene.",
+        "why": "'n Perd het 4 bene."
+      },
+      "answer": "a",
+      "picture": "horse",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-01-09-Q1",
+      "objective": "AFRFAL-G1-T4-01-09",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Ek het vlerke. Wat is ek?",
+        "options": {
+          "a": "voël",
+          "b": "hond",
+          "c": "slang"
+        },
+        "hint": "Luister na die raaisel. Kyk na elke prent.",
+        "why": "'n Voël het vlerke."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bird",
+        "b": "dog",
+        "c": "snake"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-01-09-Q2",
+      "objective": "AFRFAL-G1-T4-01-09",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Ek maak spinnerakke. Wat is ek?",
+        "options": {
+          "a": "spinnekop",
+          "b": "mier",
+          "c": "by"
+        },
+        "hint": "Luister na die raaisel. Kyk na elke prent.",
+        "why": "'n Spinnekop maak spinnerakke."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "spider",
+        "b": "ant",
+        "c": "bee"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-01-09-Q3",
+      "objective": "AFRFAL-G1-T4-01-09",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Ek sê: miaau. Wat is ek?",
+        "options": {
+          "a": "kat",
+          "b": "hond",
+          "c": "koei"
+        },
+        "hint": "Luister na die raaisel. Kyk na elke prent.",
+        "why": "'n Kat sê miaau."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "cat",
+        "b": "dog",
+        "c": "cow"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-01-09-Q4",
+      "objective": "AFRFAL-G1-T4-01-09",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Ek sê: woef. Wat is ek?",
+        "options": {
+          "a": "hond",
+          "b": "kat",
+          "c": "perd"
+        },
+        "hint": "Luister na die raaisel. Kyk na elke prent.",
+        "why": "'n Hond sê woef."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "dog",
+        "b": "cat",
+        "c": "horse"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-01-09-Q5",
+      "objective": "AFRFAL-G1-T4-01-09",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Ek maak heuning. Wat is ek?",
+        "options": {
+          "a": "by",
+          "b": "skoenlapper",
+          "c": "mier"
+        },
+        "hint": "Luister na die raaisel. Kyk na elke prent.",
+        "why": "'n By maak heuning."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "bee",
+        "b": "butterfly",
+        "c": "ant"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-01-09-Q6",
+      "objective": "AFRFAL-G1-T4-01-09",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Ek het strepe. Wat is ek?",
+        "options": {
+          "a": "sebra",
+          "b": "perd",
+          "c": "koei"
+        },
+        "hint": "Luister na die raaisel. Kyk na elke prent.",
+        "why": "'n Sebra het strepe."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "zebra",
+        "b": "horse",
+        "c": "cow"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-01-09-Q7",
+      "objective": "AFRFAL-G1-T4-01-09",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Ek gee melk. Wat is ek?",
+        "options": {
+          "a": "koei",
+          "b": "vark",
+          "c": "hoender"
+        },
+        "hint": "Luister na die raaisel. Kyk na elke prent.",
+        "why": "'n Koei gee melk."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "cow",
+        "b": "pig",
+        "c": "chicken"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-01-09-Q8",
+      "objective": "AFRFAL-G1-T4-01-09",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Ek skyn snags. Wat is ek?",
+        "options": {
+          "a": "maan",
+          "b": "son",
+          "c": "boom"
+        },
+        "hint": "Luister na die raaisel. Kyk na elke prent.",
+        "why": "Die maan skyn snags."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "moon",
+        "b": "sun",
+        "c": "tree"
+      },
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-01-09-Q9",
+      "objective": "AFRFAL-G1-T4-01-09",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Ek kan spring. Wat is ek?",
+        "options": {
+          "a": "kangaroe",
+          "b": "slak",
+          "c": "slang"
+        },
+        "hint": "Luister na die raaisel. Kyk na elke prent.",
+        "why": "'n Kangaroe kan spring."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "kangaroo",
+        "b": "snail",
+        "c": "snake"
+      },
+      "showWords": false
     }
   ],
   "classroomOnly": [
@@ -5388,6 +6825,110 @@
     {
       "objective": "AFRFAL-G1-T3-05-30",
       "why": "The teacher's resources for the week (big books, flash cards, posters, workbook): not a skill to practise."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-01-01",
+      "why": "The term's themes (topics for talking in class): not a skill to practise on its own. The theme words (things that fly) are practised in AFRFAL-G1-T4-03-05 and -03-07."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-01-02",
+      "why": "Listening and speaking, done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-01-03",
+      "why": "Listening and speaking, done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-01-04",
+      "why": "Pointing at things in the classroom or a picture, done aloud with the teacher. Finding a named thing in a picture is practised in AFRFAL-G1-T4-03-05."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-01-05",
+      "why": "Listening and speaking, done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-01-06",
+      "why": "Listening and speaking, done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-01-07",
+      "why": "Listening and speaking, done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-01-08",
+      "why": "Listening and speaking, done aloud in class. The word 'kan' in short sentences is practised in AFRFAL-G1-T4-03-06 and -03-07."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-01-10",
+      "why": "Listening and speaking, done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-01-11",
+      "why": "Listening and speaking, done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-01-12",
+      "why": "Listening and speaking, done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-01-13",
+      "why": "Listening and speaking, done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-01-14",
+      "why": "Following the teacher's instructions during a story, done aloud in class. Finding a named thing in a picture is practised in AFRFAL-G1-T4-03-05."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-01-15",
+      "why": "Short spoken answers about the teacher's story, done aloud in class. Yes/no questions about a picture are practised in AFRFAL-G1-T4-03-06."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-01-16",
+      "why": "Listening and speaking, done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-01-17",
+      "why": "Growing spoken vocabulary through the term's talk, done aloud in class. The ability words (vlermuise kan vlieg) are practised in AFRFAL-G1-T4-03-07."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-01-18",
+      "why": "Using 'kan', adverbs and 'nie ... nie' when speaking, done aloud in class. Hearing 'kan' and 'kan nie ... nie' is practised in AFRFAL-G1-T4-03-06 and -03-07."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-03-01",
+      "why": "Reading words in the child's surroundings (road signs, shop and brand names) is done with the real signs and packets. The app shows no brand names and has no pictures of signs."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-03-02",
+      "why": "Shared reading: the teacher reads a big book aloud; the children follow, talk, join in, act and draw. Grade 1 First Additional Language children are not yet reading on their own."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-03-03",
+      "why": "Shared reading: the teacher reads a big book aloud; the children follow, talk, join in, act and draw. Grade 1 First Additional Language children are not yet reading on their own."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-03-04",
+      "why": "Shared reading: the teacher reads a big book aloud; the children follow, talk, join in, act and draw. Grade 1 First Additional Language children are not yet reading on their own."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-03-08",
+      "why": "Shared reading: the teacher reads a big book aloud; the children follow, talk, join in, act and draw. Grade 1 First Additional Language children are not yet reading on their own."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-03-09",
+      "why": "Shared reading: the teacher reads a big book aloud; the children follow, talk, join in, act and draw. Grade 1 First Additional Language children are not yet reading on their own."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-03-10",
+      "why": "Shared reading: the teacher reads a big book aloud; the children follow, talk, join in, act and draw. Grade 1 First Additional Language children are not yet reading on their own."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-04-01",
+      "why": "Writing: the teacher writes the children's words with them (captions, lists), on paper in class."
+    },
+    {
+      "objective": "AFRFAL-G1-T4-04-02",
+      "why": "Writing: the teacher writes the children's words with them (captions, lists), on paper in class."
     }
   ]
 }

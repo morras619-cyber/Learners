@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import { readQuestionFile } from "./import";
 
 const OBJECTIVES = [
+  "AFRFAL-G1-T1-02-22",
   "AFRFAL-G2-T1-02-34",
   "AFRFAL-G2-T1-02-35",
   "AFRFAL-G3-T1-02-31",
@@ -14,9 +15,9 @@ const OBJECTIVES = [
 ];
 
 describe("Afrikaans FAL meer/minder questions", () => {
-  it.each([2, 3])("Grade %i compares groups, not numbers", (grade) => {
-    const qs = readQuestionFile(`data/questions/afrfal/grade${grade}.json`).questions.filter((q) =>
-      OBJECTIVES.includes(q.objective),
+  it.each([1, 2, 3])("Grade %i compares groups, not numbers", (grade) => {
+    const qs = readQuestionFile(`data/questions/afrfal/grade${grade}.json`).questions.filter(
+      (q) => OBJECTIVES.includes(q.objective) && /\b(meer|minder)\b/.test(q.af.prompt),
     );
     expect(qs.length).toBeGreaterThan(0);
     for (const q of qs) {

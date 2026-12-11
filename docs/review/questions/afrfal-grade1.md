@@ -4,9 +4,9 @@ Made from `data/questions/afrfal/grade1.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-246 questions on 82 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+321 questions on 90 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
-Note: Stage 40c: Afrikaans First Additional Language Grade 1, Terms 1-3, from the 2021 revised ATP (there is no Term 4 plan in the published ATP; nothing is borrowed), written by Claude in Afrikaans only. For children only starting to learn Afrikaans: the ATP's own theme words (tap the picture), sight words (find the same word) and sounds in the ATP's order (a, s, l, v; o, p, g, r, h, e, b, w, k; j, i, m, u, d, y, x, f, t; plurals with -s). Pictures from the phone's own emoji, short fixed instructions, at most 3 choices. The parent is asked to read along. Greetings, songs, rhymes, the question of the day, shared reading of the teacher's big book and drawing are classroom only. Draft, not teacher-reviewed.
+Note: Stage 40c: Afrikaans First Additional Language Grade 1, Terms 1-3, from the 2021 revised ATP (there is no Term 4 plan in the published ATP; nothing is borrowed), written by Claude in Afrikaans only. For children only starting to learn Afrikaans: the ATP's own theme words (tap the picture), sight words (find the same word) and sounds in the ATP's order (a, s, l, v; o, p, g, r, h, e, b, w, k; j, i, m, u, d, y, x, f, t; plurals with -s). Pictures from the phone's own emoji, short fixed instructions, at most 3 choices. The parent is asked to read along. Greetings, songs, rhymes, the question of the day, shared reading of the teacher's big book and drawing are classroom only. Term 4 (no ATP plan) follows the 2011 KABV book, Afrikaans Eerste Addisionele Taal Grondslagfase, PDF pp. 45-49: syllables, rhymes, beginning sounds, plurals with -s and -e, the theme words for things that fly, picture questions and riddles. Draft, not teacher-reviewed.
 
 ## AFRFAL-G1-T1-02-21
 
@@ -81,14 +81,14 @@ The child sees the pictures without their words.
 
 ### AFRFAL-G1-T1-02-22-Q3: Choose one
 
-|                       | Afrikaans              |
-| --------------------- | ---------------------- |
-| Question              | Wat is meer: 6 of 8?   |
-| Option a ✔            | 8                      |
-| Option b              | 6                      |
-| Answer                | 8                      |
-| Hint                  | Tel tot by elke getal. |
-| Why (after answering) | 8 is meer as 6.        |
+|                       | Afrikaans                        |
+| --------------------- | -------------------------------- |
+| Question              | Watter kant het meer sirkels?    |
+| Option a ✔            | ● ● ● ● ●                        |
+| Option b              | ● ●                              |
+| Answer                | ● ● ● ● ●                        |
+| Hint                  | Meer beteken 'n groter klomp.    |
+| Why (after answering) | Die kant met 5 sirkels het meer. |
 
 ## AFRFAL-G1-T1-02-23
 
@@ -3369,6 +3369,1061 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
+## AFRFAL-G1-T4-02-01
+
+### AFRFAL-G1-T4-02-01-Q1: Choose one
+
+|                       | Afrikaans                    |
+| --------------------- | ---------------------------- |
+| Question              | Hoeveel lettergrepe het vis? |
+| Picture               | 🐟 vis                       |
+| Option a ✔            | 1                            |
+| Option b              | 2                            |
+| Option c              | 3                            |
+| Answer                | 1                            |
+| Hint                  | Klap die woord stadig uit.   |
+| Why (after answering) | Vis het 1 lettergreep: vis.  |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-01-Q2: Choose one
+
+|                       | Afrikaans                   |
+| --------------------- | --------------------------- |
+| Question              | Hoeveel lettergrepe het by? |
+| Picture               | 🐝 by                       |
+| Option a ✔            | 1                           |
+| Option b              | 2                           |
+| Option c              | 3                           |
+| Answer                | 1                           |
+| Hint                  | Klap die woord stadig uit.  |
+| Why (after answering) | By het 1 lettergreep: by.   |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-01-Q3: Choose one
+
+|                       | Afrikaans                     |
+| --------------------- | ----------------------------- |
+| Question              | Hoeveel lettergrepe het hond? |
+| Picture               | 🐕 hond                       |
+| Option a ✔            | 1                             |
+| Option b              | 2                             |
+| Option c              | 3                             |
+| Answer                | 1                             |
+| Hint                  | Klap die woord stadig uit.    |
+| Why (after answering) | Hond het 1 lettergreep: hond. |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-01-Q4: Choose one
+
+|                       | Afrikaans                              |
+| --------------------- | -------------------------------------- |
+| Question              | Hoeveel lettergrepe het vlermuis?      |
+| Picture               | 🦇 vlermuis                            |
+| Option a ✔            | 2                                      |
+| Option b              | 1                                      |
+| Option c              | 3                                      |
+| Answer                | 2                                      |
+| Hint                  | Klap die woord stadig uit.             |
+| Why (after answering) | Vlermuis het 2 lettergrepe: vler-muis. |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-01-Q5: Choose one
+
+|                       | Afrikaans                        |
+| --------------------- | -------------------------------- |
+| Question              | Hoeveel lettergrepe het padda?   |
+| Picture               | 🐸 padda                         |
+| Option a ✔            | 2                                |
+| Option b              | 1                                |
+| Option c              | 3                                |
+| Answer                | 2                                |
+| Hint                  | Klap die woord stadig uit.       |
+| Why (after answering) | Padda het 2 lettergrepe: pad-da. |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-01-Q6: Choose one
+
+|                       | Afrikaans                        |
+| --------------------- | -------------------------------- |
+| Question              | Hoeveel lettergrepe het sebra?   |
+| Picture               | 🦓 sebra                         |
+| Option a ✔            | 2                                |
+| Option b              | 1                                |
+| Option c              | 3                                |
+| Answer                | 2                                |
+| Hint                  | Klap die woord stadig uit.       |
+| Why (after answering) | Sebra het 2 lettergrepe: se-bra. |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-01-Q7: Choose one
+
+|                       | Afrikaans                                     |
+| --------------------- | --------------------------------------------- |
+| Question              | Hoeveel lettergrepe het skoenlapper?          |
+| Picture               | 🦋 skoenlapper                                |
+| Option a ✔            | 3                                             |
+| Option b              | 1                                             |
+| Option c              | 2                                             |
+| Answer                | 3                                             |
+| Hint                  | Klap die woord stadig uit.                    |
+| Why (after answering) | Skoenlapper het 3 lettergrepe: skoen-lap-per. |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-01-Q8: Choose one
+
+|                       | Afrikaans                               |
+| --------------------- | --------------------------------------- |
+| Question              | Hoeveel lettergrepe het pikkewyn?       |
+| Picture               | 🐧 pikkewyn                             |
+| Option a ✔            | 3                                       |
+| Option b              | 1                                       |
+| Option c              | 2                                       |
+| Answer                | 3                                       |
+| Hint                  | Klap die woord stadig uit.              |
+| Why (after answering) | Pikkewyn het 3 lettergrepe: pik-ke-wyn. |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-01-Q9: Choose one
+
+|                       | Afrikaans                                   |
+| --------------------- | ------------------------------------------- |
+| Question              | Hoeveel lettergrepe het kameelperd?         |
+| Picture               | 🦒 kameelperd                               |
+| Option a ✔            | 3                                           |
+| Option b              | 1                                           |
+| Option c              | 2                                           |
+| Answer                | 3                                           |
+| Hint                  | Klap die woord stadig uit.                  |
+| Why (after answering) | Kameelperd het 3 lettergrepe: ka-meel-perd. |
+
+The child sees the pictures without their words.
+
+## AFRFAL-G1-T4-02-02
+
+### AFRFAL-G1-T4-02-02-Q1: Choose one
+
+|                       | Afrikaans                                                                    |
+| --------------------- | ---------------------------------------------------------------------------- |
+| Question              | Watter een rym met huis?                                                     |
+| Picture               | 🏠 huis                                                                      |
+| Option a ✔            | 🐁 muis                                                                      |
+| Option b              | 🐕 hond                                                                      |
+| Option c              | 🌳 boom                                                                      |
+| Answer                | muis                                                                         |
+| Hint                  | Sê huis en dan elke prent se naam. Watter een klink aan die einde dieselfde? |
+| Why (after answering) | Huis en muis rym.                                                            |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-02-Q2: Choose one
+
+|                       | Afrikaans                                                                   |
+| --------------------- | --------------------------------------------------------------------------- |
+| Question              | Watter een rym met rok?                                                     |
+| Picture               | 👗 rok                                                                      |
+| Option a ✔            | 🐐 bok                                                                      |
+| Option b              | 🐀 rot                                                                      |
+| Option c              | ☀️ son                                                                      |
+| Answer                | bok                                                                         |
+| Hint                  | Sê rok en dan elke prent se naam. Watter een klink aan die einde dieselfde? |
+| Why (after answering) | Rok en bok rym.                                                             |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-02-Q3: Choose one
+
+|                       | Afrikaans                                                                    |
+| --------------------- | ---------------------------------------------------------------------------- |
+| Question              | Watter een rym met hand?                                                     |
+| Picture               | ✋ hand                                                                      |
+| Option a ✔            | 🦷 tand                                                                      |
+| Option b              | 🎩 hoed                                                                      |
+| Option c              | 🐟 vis                                                                       |
+| Answer                | tand                                                                         |
+| Hint                  | Sê hand en dan elke prent se naam. Watter een klink aan die einde dieselfde? |
+| Why (after answering) | Hand en tand rym.                                                            |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-02-Q4: Choose one
+
+|                       | Afrikaans                                                                    |
+| --------------------- | ---------------------------------------------------------------------------- |
+| Question              | Watter een rym met maan?                                                     |
+| Picture               | 🌙 maan                                                                      |
+| Option a ✔            | 🦢 swaan                                                                     |
+| Option b              | 🐁 muis                                                                      |
+| Option c              | 🛏️ bed                                                                       |
+| Answer                | swaan                                                                        |
+| Hint                  | Sê maan en dan elke prent se naam. Watter een klink aan die einde dieselfde? |
+| Why (after answering) | Maan en swaan rym.                                                           |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-02-Q5: Choose one
+
+|                       | Afrikaans                                                                    |
+| --------------------- | ---------------------------------------------------------------------------- |
+| Question              | Watter een rym met boek?                                                     |
+| Picture               | 📖 boek                                                                      |
+| Option a ✔            | 🎂 koek                                                                      |
+| Option b              | ⚽ bal                                                                       |
+| Option c              | 🐍 slang                                                                     |
+| Answer                | koek                                                                         |
+| Hint                  | Sê boek en dan elke prent se naam. Watter een klink aan die einde dieselfde? |
+| Why (after answering) | Boek en koek rym.                                                            |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-02-Q6: Choose one
+
+|                       | Afrikaans                                                                     |
+| --------------------- | ----------------------------------------------------------------------------- |
+| Question              | Watter een rym met skaap?                                                     |
+| Picture               | 🐑 skaap                                                                      |
+| Option a ✔            | 🐒 aap                                                                        |
+| Option b              | 🐌 slak                                                                       |
+| Option c              | 🖊️ pen                                                                        |
+| Answer                | aap                                                                           |
+| Hint                  | Sê skaap en dan elke prent se naam. Watter een klink aan die einde dieselfde? |
+| Why (after answering) | Skaap en aap rym.                                                             |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-02-Q7: Choose one
+
+|                       | Afrikaans                                                                    |
+| --------------------- | ---------------------------------------------------------------------------- |
+| Question              | Watter een rym met krap?                                                     |
+| Picture               | 🦀 krap                                                                      |
+| Option a ✔            | 🧃 sap                                                                       |
+| Option b              | 🐈 kat                                                                       |
+| Option c              | 🌳 boom                                                                      |
+| Answer                | sap                                                                          |
+| Hint                  | Sê krap en dan elke prent se naam. Watter een klink aan die einde dieselfde? |
+| Why (after answering) | Krap en sap rym.                                                             |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-02-Q8: Choose one
+
+|                       | Afrikaans                                                                    |
+| --------------------- | ---------------------------------------------------------------------------- |
+| Question              | Watter een rym met mier?                                                     |
+| Picture               | 🐜 mier                                                                      |
+| Option a ✔            | 🐅 tier                                                                      |
+| Option b              | 🌙 maan                                                                      |
+| Option c              | 🚌 bus                                                                       |
+| Answer                | tier                                                                         |
+| Hint                  | Sê mier en dan elke prent se naam. Watter een klink aan die einde dieselfde? |
+| Why (after answering) | Mier en tier rym.                                                            |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-02-Q9: True or false
+
+|                       | Afrikaans                                    |
+| --------------------- | -------------------------------------------- |
+| Question              | Kat en mat rym.                              |
+| Answer                | Waar                                         |
+| Hint                  | Watter woorde klink aan die einde dieselfde? |
+| Why (after answering) | Kat en mat rym: k-at, m-at.                  |
+
+### AFRFAL-G1-T4-02-02-Q10: True or false
+
+|                       | Afrikaans                                         |
+| --------------------- | ------------------------------------------------- |
+| Question              | Bal en bed rym.                                   |
+| Answer                | Onwaar                                            |
+| Hint                  | Watter woorde klink aan die einde dieselfde?      |
+| Why (after answering) | Bal en bed begin albei met b, maar hulle rym nie. |
+
+## AFRFAL-G1-T4-02-03
+
+### AFRFAL-G1-T4-02-03-Q1: Choose one
+
+|                       | Afrikaans                                           |
+| --------------------- | --------------------------------------------------- |
+| Question              | Watter een begin met l?                             |
+| Option a ✔            | 🦁 leeu                                             |
+| Option b              | 🪓 byl                                              |
+| Option c              | 🐄 koei                                             |
+| Answer                | leeu                                                |
+| Hint                  | Sê elke prent se naam. Luister na die eerste klank. |
+| Why (after answering) | Leeu begin met l.                                   |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-03-Q2: Choose one
+
+|                       | Afrikaans                                           |
+| --------------------- | --------------------------------------------------- |
+| Question              | Watter een begin met p?                             |
+| Option a ✔            | 🐎 perd                                             |
+| Option b              | 🐻 beer                                             |
+| Option c              | 🐈 kat                                              |
+| Answer                | perd                                                |
+| Hint                  | Sê elke prent se naam. Luister na die eerste klank. |
+| Why (after answering) | Perd begin met p.                                   |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-03-Q3: Choose one
+
+|                       | Afrikaans                                           |
+| --------------------- | --------------------------------------------------- |
+| Question              | Watter een begin met s?                             |
+| Option a ✔            | 🐍 slang                                            |
+| Option b              | 🐟 vis                                              |
+| Option c              | 🐕 hond                                             |
+| Answer                | slang                                               |
+| Hint                  | Sê elke prent se naam. Luister na die eerste klank. |
+| Why (after answering) | Slang begin met s.                                  |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-03-Q4: Choose one
+
+|                       | Afrikaans                                           |
+| --------------------- | --------------------------------------------------- |
+| Question              | Watter een begin met r?                             |
+| Option a ✔            | 🌹 roos                                             |
+| Option b              | ⭐ ster                                             |
+| Option c              | ⚽ bal                                              |
+| Answer                | roos                                                |
+| Hint                  | Sê elke prent se naam. Luister na die eerste klank. |
+| Why (after answering) | Roos begin met r.                                   |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-03-Q5: Choose one
+
+|                       | Afrikaans                                             |
+| --------------------- | ----------------------------------------------------- |
+| Question              | Met watter letter begin dit?                          |
+| Picture               | 🥄 lepel                                              |
+| Option a ✔            | l                                                     |
+| Option b              | p                                                     |
+| Option c              | b                                                     |
+| Answer                | l                                                     |
+| Hint                  | Sê die prent se naam stadig. Wat is die eerste klank? |
+| Why (after answering) | Lepel begin met l.                                    |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-03-Q6: Choose one
+
+|                       | Afrikaans                                             |
+| --------------------- | ----------------------------------------------------- |
+| Question              | Met watter letter begin dit?                          |
+| Picture               | 🐟 vis                                                |
+| Option a ✔            | v                                                     |
+| Option b              | f                                                     |
+| Option c              | s                                                     |
+| Answer                | v                                                     |
+| Hint                  | Sê die prent se naam stadig. Wat is die eerste klank? |
+| Why (after answering) | Vis begin met v.                                      |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-03-Q7: Choose one
+
+|                       | Afrikaans                                             |
+| --------------------- | ----------------------------------------------------- |
+| Question              | Met watter letter begin dit?                          |
+| Picture               | 🦆 eend                                               |
+| Option a ✔            | e                                                     |
+| Option b              | d                                                     |
+| Option c              | a                                                     |
+| Answer                | e                                                     |
+| Hint                  | Sê die prent se naam stadig. Wat is die eerste klank? |
+| Why (after answering) | Eend begin met e.                                     |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-03-Q8: Choose one
+
+|                       | Afrikaans                 |
+| --------------------- | ------------------------- |
+| Question              | Watter woord begin met g? |
+| Option a ✔            | gaap                      |
+| Option b              | kaap                      |
+| Option c              | aap                       |
+| Answer                | gaap                      |
+| Hint                  | Kyk na die eerste letter. |
+| Why (after answering) | Gaap begin met g.         |
+
+### AFRFAL-G1-T4-02-03-Q9: True or false
+
+|                       | Afrikaans                 |
+| --------------------- | ------------------------- |
+| Question              | Loop begin met l.         |
+| Answer                | Waar                      |
+| Hint                  | Kyk na die eerste letter. |
+| Why (after answering) | L-oop: loop begin met l.  |
+
+### AFRFAL-G1-T4-02-03-Q10: True or false
+
+|                       | Afrikaans                                 |
+| --------------------- | ----------------------------------------- |
+| Question              | Hoed begin met d.                         |
+| Answer                | Onwaar                                    |
+| Hint                  | Kyk na die eerste letter.                 |
+| Why (after answering) | Hoed begin met h. Die d is aan die einde. |
+
+## AFRFAL-G1-T4-02-04
+
+### AFRFAL-G1-T4-02-04-Q1: Choose one
+
+|                       | Afrikaans                                |
+| --------------------- | ---------------------------------------- |
+| Question              | Een voël, twee ...                       |
+| Picture               | 🐦 voël                                  |
+| Option a ✔            | voëls                                    |
+| Option b              | voële                                    |
+| Option c              | voël                                     |
+| Answer                | voëls                                    |
+| Hint                  | Meer as een: sit -s of -e aan die einde. |
+| Why (after answering) | Een voël, twee voëls.                    |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-04-Q2: Choose one
+
+|                       | Afrikaans                                |
+| --------------------- | ---------------------------------------- |
+| Question              | Een tou, twee ...                        |
+| Option a ✔            | toue                                     |
+| Option b              | tous                                     |
+| Option c              | tou                                      |
+| Answer                | toue                                     |
+| Hint                  | Meer as een: sit -s of -e aan die einde. |
+| Why (after answering) | Een tou, twee toue.                      |
+
+### AFRFAL-G1-T4-02-04-Q3: Choose one
+
+|                       | Afrikaans                                |
+| --------------------- | ---------------------------------------- |
+| Question              | Een hond, twee ...                       |
+| Picture               | 🐕 hond                                  |
+| Option a ✔            | honde                                    |
+| Option b              | honds                                    |
+| Option c              | hond                                     |
+| Answer                | honde                                    |
+| Hint                  | Meer as een: sit -s of -e aan die einde. |
+| Why (after answering) | Een hond, twee honde.                    |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-04-Q4: Choose one
+
+|                       | Afrikaans                                |
+| --------------------- | ---------------------------------------- |
+| Question              | Een appel, twee ...                      |
+| Picture               | 🍎 appel                                 |
+| Option a ✔            | appels                                   |
+| Option b              | appele                                   |
+| Option c              | appel                                    |
+| Answer                | appels                                   |
+| Hint                  | Meer as een: sit -s of -e aan die einde. |
+| Why (after answering) | Een appel, twee appels.                  |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-04-Q5: Choose one
+
+|                       | Afrikaans                                |
+| --------------------- | ---------------------------------------- |
+| Question              | Een perd, twee ...                       |
+| Picture               | 🐎 perd                                  |
+| Option a ✔            | perde                                    |
+| Option b              | perds                                    |
+| Option c              | perd                                     |
+| Answer                | perde                                    |
+| Hint                  | Meer as een: sit -s of -e aan die einde. |
+| Why (after answering) | Een perd, twee perde.                    |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-04-Q6: Choose one
+
+|                       | Afrikaans                                |
+| --------------------- | ---------------------------------------- |
+| Question              | Een eier, twee ...                       |
+| Picture               | 🥚 eier                                  |
+| Option a ✔            | eiers                                    |
+| Option b              | eiere                                    |
+| Option c              | eier                                     |
+| Answer                | eiers                                    |
+| Hint                  | Meer as een: sit -s of -e aan die einde. |
+| Why (after answering) | Een eier, twee eiers.                    |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-04-Q7: Choose one
+
+|                       | Afrikaans                                |
+| --------------------- | ---------------------------------------- |
+| Question              | Een hand, twee ...                       |
+| Picture               | ✋ hand                                  |
+| Option a ✔            | hande                                    |
+| Option b              | hands                                    |
+| Option c              | hand                                     |
+| Answer                | hande                                    |
+| Hint                  | Meer as een: sit -s of -e aan die einde. |
+| Why (after answering) | Een hand, twee hande.                    |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-04-Q8: Choose one
+
+|                       | Afrikaans                                |
+| --------------------- | ---------------------------------------- |
+| Question              | Een sleutel, twee ...                    |
+| Picture               | 🔑 sleutel                               |
+| Option a ✔            | sleutels                                 |
+| Option b              | sleutele                                 |
+| Option c              | sleutel                                  |
+| Answer                | sleutels                                 |
+| Hint                  | Meer as een: sit -s of -e aan die einde. |
+| Why (after answering) | Een sleutel, twee sleutels.              |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-02-04-Q9: True or false
+
+|                       | Afrikaans                                |
+| --------------------- | ---------------------------------------- |
+| Question              | Een boek, twee boeks.                    |
+| Answer                | Onwaar                                   |
+| Hint                  | Meer as een: sit -s of -e aan die einde. |
+| Why (after answering) | Een boek, twee boeke.                    |
+
+### AFRFAL-G1-T4-02-04-Q10: True or false
+
+|                       | Afrikaans                                |
+| --------------------- | ---------------------------------------- |
+| Question              | Een wortel, twee wortels.                |
+| Answer                | Waar                                     |
+| Hint                  | Meer as een: sit -s of -e aan die einde. |
+| Why (after answering) | Een wortel, twee wortels.                |
+
+## AFRFAL-G1-T4-03-05
+
+### AFRFAL-G1-T4-03-05-Q1: Choose one
+
+|                       | Afrikaans                          |
+| --------------------- | ---------------------------------- |
+| Question              | Waar is die voël?                  |
+| Option a ✔            | 🐦 voël                            |
+| Option b              | 🐟 vis                             |
+| Option c              | 🐈 kat                             |
+| Answer                | voël                               |
+| Hint                  | Lees die woord. Kyk na elke prent. |
+| Why (after answering) | Dit is 'n voël.                    |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-05-Q2: Choose one
+
+|                       | Afrikaans                          |
+| --------------------- | ---------------------------------- |
+| Question              | Waar is die skoenlapper?           |
+| Option a ✔            | 🦋 skoenlapper                     |
+| Option b              | 🐛 ruspe                           |
+| Option c              | 🐌 slak                            |
+| Answer                | skoenlapper                        |
+| Hint                  | Lees die woord. Kyk na elke prent. |
+| Why (after answering) | Dit is 'n skoenlapper.             |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-05-Q3: Choose one
+
+|                       | Afrikaans                          |
+| --------------------- | ---------------------------------- |
+| Question              | Waar is die vlermuis?              |
+| Option a ✔            | 🦇 vlermuis                        |
+| Option b              | 🐁 muis                            |
+| Option c              | 🦉 uil                             |
+| Answer                | vlermuis                           |
+| Hint                  | Lees die woord. Kyk na elke prent. |
+| Why (after answering) | Dit is 'n vlermuis.                |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-05-Q4: Choose one
+
+|                       | Afrikaans                          |
+| --------------------- | ---------------------------------- |
+| Question              | Waar is die by?                    |
+| Option a ✔            | 🐝 by                              |
+| Option b              | 🐜 mier                            |
+| Option c              | 🐞 lieweheersbesie                 |
+| Answer                | by                                 |
+| Hint                  | Lees die woord. Kyk na elke prent. |
+| Why (after answering) | Dit is 'n by.                      |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-05-Q5: Choose one
+
+|                       | Afrikaans                          |
+| --------------------- | ---------------------------------- |
+| Question              | Waar is die uil?                   |
+| Option a ✔            | 🦉 uil                             |
+| Option b              | 🦜 papegaai                        |
+| Option c              | 🐧 pikkewyn                        |
+| Answer                | uil                                |
+| Hint                  | Lees die woord. Kyk na elke prent. |
+| Why (after answering) | Dit is 'n uil.                     |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-05-Q6: Choose one
+
+|                       | Afrikaans                          |
+| --------------------- | ---------------------------------- |
+| Question              | Waar is die papegaai?              |
+| Option a ✔            | 🦜 papegaai                        |
+| Option b              | 🐔 hoender                         |
+| Option c              | 🦆 eend                            |
+| Answer                | papegaai                           |
+| Hint                  | Lees die woord. Kyk na elke prent. |
+| Why (after answering) | Dit is 'n papegaai.                |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-05-Q7: Choose one
+
+|                       | Afrikaans                          |
+| --------------------- | ---------------------------------- |
+| Question              | Waar is die vliegtuig?             |
+| Option a ✔            | ✈️ vliegtuig                       |
+| Option b              | 🚁 helikopter                      |
+| Option c              | 🚀 vuurpyl                         |
+| Answer                | vliegtuig                          |
+| Hint                  | Lees die woord. Kyk na elke prent. |
+| Why (after answering) | Dit is 'n vliegtuig.               |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-05-Q8: Choose one
+
+|                       | Afrikaans                          |
+| --------------------- | ---------------------------------- |
+| Question              | Waar is die vlieër?                |
+| Option a ✔            | 🪁 vlieër                          |
+| Option b              | 🚩 vlag                            |
+| Option c              | ☂️ sambreel                        |
+| Answer                | vlieër                             |
+| Hint                  | Lees die woord. Kyk na elke prent. |
+| Why (after answering) | Dit is 'n vlieër.                  |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-05-Q9: Choose one
+
+|                       | Afrikaans                          |
+| --------------------- | ---------------------------------- |
+| Question              | Waar is die lieweheersbesie?       |
+| Option a ✔            | 🐞 lieweheersbesie                 |
+| Option b              | 🐝 by                              |
+| Option c              | 🦋 skoenlapper                     |
+| Answer                | lieweheersbesie                    |
+| Hint                  | Lees die woord. Kyk na elke prent. |
+| Why (after answering) | Dit is 'n lieweheersbesie.         |
+
+The child sees the pictures without their words.
+
+## AFRFAL-G1-T4-03-07
+
+### AFRFAL-G1-T4-03-07-Q1: Choose one
+
+|                       | Afrikaans                      |
+| --------------------- | ------------------------------ |
+| Question              | Wat kan vlieg?                 |
+| Option a ✔            | 🐦 voël                        |
+| Option b              | 🐈 kat                         |
+| Option c              | 🐟 vis                         |
+| Answer                | voël                           |
+| Hint                  | Watter een gaan op in die lug? |
+| Why (after answering) | 'n Voël kan vlieg.             |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-07-Q2: Choose one
+
+|                       | Afrikaans                      |
+| --------------------- | ------------------------------ |
+| Question              | Wat kan vlieg?                 |
+| Option a ✔            | 🦋 skoenlapper                 |
+| Option b              | 🐌 slak                        |
+| Option c              | 🐕 hond                        |
+| Answer                | skoenlapper                    |
+| Hint                  | Watter een gaan op in die lug? |
+| Why (after answering) | 'n Skoenlapper kan vlieg.      |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-07-Q3: Choose one
+
+|                       | Afrikaans                      |
+| --------------------- | ------------------------------ |
+| Question              | Wat kan vlieg?                 |
+| Option a ✔            | ✈️ vliegtuig                   |
+| Option b              | 🚌 bus                         |
+| Option c              | 🚆 trein                       |
+| Answer                | vliegtuig                      |
+| Hint                  | Watter een gaan op in die lug? |
+| Why (after answering) | 'n Vliegtuig kan vlieg.        |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-07-Q4: Choose one
+
+|                       | Afrikaans                      |
+| --------------------- | ------------------------------ |
+| Question              | Wat kan vlieg?                 |
+| Option a ✔            | 🦇 vlermuis                    |
+| Option b              | 🐁 muis                        |
+| Option c              | 🐄 koei                        |
+| Answer                | vlermuis                       |
+| Hint                  | Watter een gaan op in die lug? |
+| Why (after answering) | 'n Vlermuis kan vlieg.         |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-07-Q5: Choose one
+
+|                       | Afrikaans                      |
+| --------------------- | ------------------------------ |
+| Question              | Wat kan vlieg?                 |
+| Option a ✔            | 🐝 by                          |
+| Option b              | 🐍 slang                       |
+| Option c              | 🐖 vark                        |
+| Answer                | by                             |
+| Hint                  | Watter een gaan op in die lug? |
+| Why (after answering) | 'n By kan vlieg.               |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-07-Q6: Choose one
+
+|                       | Afrikaans                      |
+| --------------------- | ------------------------------ |
+| Question              | Wat kan vlieg?                 |
+| Option a ✔            | 🦉 uil                         |
+| Option b              | 🐎 perd                        |
+| Option c              | 🐑 skaap                       |
+| Answer                | uil                            |
+| Hint                  | Watter een gaan op in die lug? |
+| Why (after answering) | 'n Uil kan vlieg.              |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-07-Q7: Word bank
+
+|                       | Afrikaans                       |
+| --------------------- | ------------------------------- |
+| Question              | 'n Voël kan ___.                |
+| Option a ✔            | vlieg                           |
+| Option b              | blaf                            |
+| Option c              | lees                            |
+| Answer                | vlieg                           |
+| Hint                  | Lees die sin. Watter woord pas? |
+| Why (after answering) | 'n Voël kan vlieg.              |
+
+The gap is shown as `___`.
+
+### AFRFAL-G1-T4-03-07-Q8: Word bank
+
+|                       | Afrikaans                       |
+| --------------------- | ------------------------------- |
+| Question              | Die voël vlieg in die ___.      |
+| Option a ✔            | lug                             |
+| Option b              | see                             |
+| Option c              | grond                           |
+| Answer                | lug                             |
+| Hint                  | Lees die sin. Watter woord pas? |
+| Why (after answering) | Die voël vlieg in die lug.      |
+
+The gap is shown as `___`.
+
+### AFRFAL-G1-T4-03-07-Q9: True or false
+
+|                       | Afrikaans                       |
+| --------------------- | ------------------------------- |
+| Question              | 'n Koei kan vlieg.              |
+| Answer                | Onwaar                          |
+| Hint                  | Het 'n koei vlerke?             |
+| Why (after answering) | Nee, 'n koei kan nie vlieg nie. |
+
+## AFRFAL-G1-T4-03-06
+
+### AFRFAL-G1-T4-03-06-Q1: Choose one
+
+|                       | Afrikaans              |
+| --------------------- | ---------------------- |
+| Question              | Kan 'n voël vlieg?     |
+| Picture               | 🐦 voël                |
+| Option a ✔            | Ja                     |
+| Option b              | Nee                    |
+| Answer                | Ja                     |
+| Hint                  | Kyk na die prent.      |
+| Why (after answering) | Ja, 'n voël kan vlieg. |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-06-Q2: Choose one
+
+|                       | Afrikaans                       |
+| --------------------- | ------------------------------- |
+| Question              | Kan 'n slak vlieg?              |
+| Picture               | 🐌 slak                         |
+| Option a ✔            | Nee                             |
+| Option b              | Ja                              |
+| Answer                | Nee                             |
+| Hint                  | Kyk na die prent.               |
+| Why (after answering) | Nee, 'n slak kan nie vlieg nie. |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-06-Q3: Choose one
+
+|                       | Afrikaans                  |
+| --------------------- | -------------------------- |
+| Question              | Kan 'n vlermuis vlieg?     |
+| Picture               | 🦇 vlermuis                |
+| Option a ✔            | Ja                         |
+| Option b              | Nee                        |
+| Answer                | Ja                         |
+| Hint                  | Kyk na die prent.          |
+| Why (after answering) | Ja, 'n vlermuis kan vlieg. |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-06-Q4: Choose one
+
+|                       | Afrikaans                          |
+| --------------------- | ---------------------------------- |
+| Question              | Kan 'n olifant vlieg?              |
+| Picture               | 🐘 olifant                         |
+| Option a ✔            | Nee                                |
+| Option b              | Ja                                 |
+| Answer                | Nee                                |
+| Hint                  | Kyk na die prent.                  |
+| Why (after answering) | Nee, 'n olifant kan nie vlieg nie. |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-06-Q5: Choose one
+
+|                       | Afrikaans            |
+| --------------------- | -------------------- |
+| Question              | Kan 'n vis swem?     |
+| Picture               | 🐟 vis               |
+| Option a ✔            | Ja                   |
+| Option b              | Nee                  |
+| Answer                | Ja                   |
+| Hint                  | Kyk na die prent.    |
+| Why (after answering) | Ja, 'n vis kan swem. |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-06-Q6: Choose one
+
+|                       | Afrikaans                       |
+| --------------------- | ------------------------------- |
+| Question              | Kan 'n hond vlieg?              |
+| Picture               | 🐕 hond                         |
+| Option a ✔            | Nee                             |
+| Option b              | Ja                              |
+| Answer                | Nee                             |
+| Hint                  | Kyk na die prent.               |
+| Why (after answering) | Nee, 'n hond kan nie vlieg nie. |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-06-Q7: Choose one
+
+|                       | Afrikaans                     |
+| --------------------- | ----------------------------- |
+| Question              | Kan 'n skoenlapper vlieg?     |
+| Picture               | 🦋 skoenlapper                |
+| Option a ✔            | Ja                            |
+| Option b              | Nee                           |
+| Answer                | Ja                            |
+| Hint                  | Kyk na die prent.             |
+| Why (after answering) | Ja, 'n skoenlapper kan vlieg. |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-06-Q8: Choose one
+
+|                       | Afrikaans            |
+| --------------------- | -------------------- |
+| Question              | Kan 'n by vlieg?     |
+| Picture               | 🐝 by                |
+| Option a ✔            | Ja                   |
+| Option b              | Nee                  |
+| Answer                | Ja                   |
+| Hint                  | Kyk na die prent.    |
+| Why (after answering) | Ja, 'n by kan vlieg. |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-03-06-Q9: Choose one
+
+|                       | Afrikaans                       |
+| --------------------- | ------------------------------- |
+| Question              | Hoeveel bene het 'n perd?       |
+| Picture               | 🐎 perd                         |
+| Option a ✔            | 4                               |
+| Option b              | 2                               |
+| Option c              | 6                               |
+| Answer                | 4                               |
+| Hint                  | Kyk na die prent. Tel die bene. |
+| Why (after answering) | 'n Perd het 4 bene.             |
+
+The child sees the pictures without their words.
+
+## AFRFAL-G1-T4-01-09
+
+### AFRFAL-G1-T4-01-09-Q1: Choose one
+
+|                       | Afrikaans                                  |
+| --------------------- | ------------------------------------------ |
+| Question              | Ek het vlerke. Wat is ek?                  |
+| Option a ✔            | 🐦 voël                                    |
+| Option b              | 🐕 hond                                    |
+| Option c              | 🐍 slang                                   |
+| Answer                | voël                                       |
+| Hint                  | Luister na die raaisel. Kyk na elke prent. |
+| Why (after answering) | 'n Voël het vlerke.                        |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-01-09-Q2: Choose one
+
+|                       | Afrikaans                                  |
+| --------------------- | ------------------------------------------ |
+| Question              | Ek maak spinnerakke. Wat is ek?            |
+| Option a ✔            | 🕷️ spinnekop                               |
+| Option b              | 🐜 mier                                    |
+| Option c              | 🐝 by                                      |
+| Answer                | spinnekop                                  |
+| Hint                  | Luister na die raaisel. Kyk na elke prent. |
+| Why (after answering) | 'n Spinnekop maak spinnerakke.             |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-01-09-Q3: Choose one
+
+|                       | Afrikaans                                  |
+| --------------------- | ------------------------------------------ |
+| Question              | Ek sê: miaau. Wat is ek?                   |
+| Option a ✔            | 🐈 kat                                     |
+| Option b              | 🐕 hond                                    |
+| Option c              | 🐄 koei                                    |
+| Answer                | kat                                        |
+| Hint                  | Luister na die raaisel. Kyk na elke prent. |
+| Why (after answering) | 'n Kat sê miaau.                           |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-01-09-Q4: Choose one
+
+|                       | Afrikaans                                  |
+| --------------------- | ------------------------------------------ |
+| Question              | Ek sê: woef. Wat is ek?                    |
+| Option a ✔            | 🐕 hond                                    |
+| Option b              | 🐈 kat                                     |
+| Option c              | 🐎 perd                                    |
+| Answer                | hond                                       |
+| Hint                  | Luister na die raaisel. Kyk na elke prent. |
+| Why (after answering) | 'n Hond sê woef.                           |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-01-09-Q5: Choose one
+
+|                       | Afrikaans                                  |
+| --------------------- | ------------------------------------------ |
+| Question              | Ek maak heuning. Wat is ek?                |
+| Option a ✔            | 🐝 by                                      |
+| Option b              | 🦋 skoenlapper                             |
+| Option c              | 🐜 mier                                    |
+| Answer                | by                                         |
+| Hint                  | Luister na die raaisel. Kyk na elke prent. |
+| Why (after answering) | 'n By maak heuning.                        |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-01-09-Q6: Choose one
+
+|                       | Afrikaans                                  |
+| --------------------- | ------------------------------------------ |
+| Question              | Ek het strepe. Wat is ek?                  |
+| Option a ✔            | 🦓 sebra                                   |
+| Option b              | 🐎 perd                                    |
+| Option c              | 🐄 koei                                    |
+| Answer                | sebra                                      |
+| Hint                  | Luister na die raaisel. Kyk na elke prent. |
+| Why (after answering) | 'n Sebra het strepe.                       |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-01-09-Q7: Choose one
+
+|                       | Afrikaans                                  |
+| --------------------- | ------------------------------------------ |
+| Question              | Ek gee melk. Wat is ek?                    |
+| Option a ✔            | 🐄 koei                                    |
+| Option b              | 🐖 vark                                    |
+| Option c              | 🐔 hoender                                 |
+| Answer                | koei                                       |
+| Hint                  | Luister na die raaisel. Kyk na elke prent. |
+| Why (after answering) | 'n Koei gee melk.                          |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-01-09-Q8: Choose one
+
+|                       | Afrikaans                                  |
+| --------------------- | ------------------------------------------ |
+| Question              | Ek skyn snags. Wat is ek?                  |
+| Option a ✔            | 🌙 maan                                    |
+| Option b              | ☀️ son                                     |
+| Option c              | 🌳 boom                                    |
+| Answer                | maan                                       |
+| Hint                  | Luister na die raaisel. Kyk na elke prent. |
+| Why (after answering) | Die maan skyn snags.                       |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-01-09-Q9: Choose one
+
+|                       | Afrikaans                                  |
+| --------------------- | ------------------------------------------ |
+| Question              | Ek kan spring. Wat is ek?                  |
+| Option a ✔            | 🦘 kangaroe                                |
+| Option b              | 🐌 slak                                    |
+| Option c              | 🐍 slang                                   |
+| Answer                | kangaroe                                   |
+| Hint                  | Luister na die raaisel. Kyk na elke prent. |
+| Why (after answering) | 'n Kangaroe kan spring.                    |
+
+The child sees the pictures without their words.
+
 ## Classroom only (no questions)
 
 | Objective          | Why                                                                                                                                                                                                          |
@@ -3594,3 +4649,29 @@ The child sees the pictures without their words.
 | AFRFAL-G1-T3-05-28 | The teacher's resources for the week (big books, flash cards, posters, workbook): not a skill to practise.                                                                                                   |
 | AFRFAL-G1-T3-05-29 | The teacher's resources for the week (big books, flash cards, posters, workbook): not a skill to practise.                                                                                                   |
 | AFRFAL-G1-T3-05-30 | The teacher's resources for the week (big books, flash cards, posters, workbook): not a skill to practise.                                                                                                   |
+| AFRFAL-G1-T4-01-01 | The term's themes (topics for talking in class): not a skill to practise on its own. The theme words (things that fly) are practised in AFRFAL-G1-T4-03-05 and -03-07.                                       |
+| AFRFAL-G1-T4-01-02 | Listening and speaking, done aloud with the teacher and the class (the app has no sound yet).                                                                                                                |
+| AFRFAL-G1-T4-01-03 | Listening and speaking, done aloud with the teacher and the class (the app has no sound yet).                                                                                                                |
+| AFRFAL-G1-T4-01-04 | Pointing at things in the classroom or a picture, done aloud with the teacher. Finding a named thing in a picture is practised in AFRFAL-G1-T4-03-05.                                                        |
+| AFRFAL-G1-T4-01-05 | Listening and speaking, done aloud with the teacher and the class (the app has no sound yet).                                                                                                                |
+| AFRFAL-G1-T4-01-06 | Listening and speaking, done aloud with the teacher and the class (the app has no sound yet).                                                                                                                |
+| AFRFAL-G1-T4-01-07 | Listening and speaking, done aloud with the teacher and the class (the app has no sound yet).                                                                                                                |
+| AFRFAL-G1-T4-01-08 | Listening and speaking, done aloud in class. The word 'kan' in short sentences is practised in AFRFAL-G1-T4-03-06 and -03-07.                                                                                |
+| AFRFAL-G1-T4-01-10 | Listening and speaking, done aloud with the teacher and the class (the app has no sound yet).                                                                                                                |
+| AFRFAL-G1-T4-01-11 | Listening and speaking, done aloud with the teacher and the class (the app has no sound yet).                                                                                                                |
+| AFRFAL-G1-T4-01-12 | Listening and speaking, done aloud with the teacher and the class (the app has no sound yet).                                                                                                                |
+| AFRFAL-G1-T4-01-13 | Listening and speaking, done aloud with the teacher and the class (the app has no sound yet).                                                                                                                |
+| AFRFAL-G1-T4-01-14 | Following the teacher's instructions during a story, done aloud in class. Finding a named thing in a picture is practised in AFRFAL-G1-T4-03-05.                                                             |
+| AFRFAL-G1-T4-01-15 | Short spoken answers about the teacher's story, done aloud in class. Yes/no questions about a picture are practised in AFRFAL-G1-T4-03-06.                                                                   |
+| AFRFAL-G1-T4-01-16 | Listening and speaking, done aloud with the teacher and the class (the app has no sound yet).                                                                                                                |
+| AFRFAL-G1-T4-01-17 | Growing spoken vocabulary through the term's talk, done aloud in class. The ability words (vlermuise kan vlieg) are practised in AFRFAL-G1-T4-03-07.                                                         |
+| AFRFAL-G1-T4-01-18 | Using 'kan', adverbs and 'nie ... nie' when speaking, done aloud in class. Hearing 'kan' and 'kan nie ... nie' is practised in AFRFAL-G1-T4-03-06 and -03-07.                                                |
+| AFRFAL-G1-T4-03-01 | Reading words in the child's surroundings (road signs, shop and brand names) is done with the real signs and packets. The app shows no brand names and has no pictures of signs.                             |
+| AFRFAL-G1-T4-03-02 | Shared reading: the teacher reads a big book aloud; the children follow, talk, join in, act and draw. Grade 1 First Additional Language children are not yet reading on their own.                           |
+| AFRFAL-G1-T4-03-03 | Shared reading: the teacher reads a big book aloud; the children follow, talk, join in, act and draw. Grade 1 First Additional Language children are not yet reading on their own.                           |
+| AFRFAL-G1-T4-03-04 | Shared reading: the teacher reads a big book aloud; the children follow, talk, join in, act and draw. Grade 1 First Additional Language children are not yet reading on their own.                           |
+| AFRFAL-G1-T4-03-08 | Shared reading: the teacher reads a big book aloud; the children follow, talk, join in, act and draw. Grade 1 First Additional Language children are not yet reading on their own.                           |
+| AFRFAL-G1-T4-03-09 | Shared reading: the teacher reads a big book aloud; the children follow, talk, join in, act and draw. Grade 1 First Additional Language children are not yet reading on their own.                           |
+| AFRFAL-G1-T4-03-10 | Shared reading: the teacher reads a big book aloud; the children follow, talk, join in, act and draw. Grade 1 First Additional Language children are not yet reading on their own.                           |
+| AFRFAL-G1-T4-04-01 | Writing: the teacher writes the children's words with them (captions, lists), on paper in class.                                                                                                             |
+| AFRFAL-G1-T4-04-02 | Writing: the teacher writes the children's words with them (captions, lists), on paper in class.                                                                                                             |
