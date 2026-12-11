@@ -790,6 +790,42 @@
       "passage": "new-girl"
     },
     {
+      "id": "ENGHL-G3-T1-03-06-Q3",
+      "objective": "ENGHL-G3-T1-03-06",
+      "format": "choose_one",
+      "passage": "surprise",
+      "en": {
+        "prompt": "Why was Gran so quiet?",
+        "options": {
+          "a": "She was keeping a secret.",
+          "b": "She was cross with Nandi.",
+          "c": "She did not like cake."
+        },
+        "hint": "Read what Gran says at the end.",
+        "why": "Gran said, \"We wanted to surprise you.\" She was keeping the party a secret."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DETAIL_NOT_IN_TEXT",
+        "c": "DETAIL_NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGHL-G3-T1-03-06-Q4",
+      "objective": "ENGHL-G3-T1-03-06",
+      "format": "true_false",
+      "passage": "new-girl",
+      "en": {
+        "prompt": "Thabo was kind to Lerato.",
+        "hint": "What did Thabo do when he saw Lerato alone?",
+        "why": "True. Thabo saw her alone and asked her to play."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "DETAIL_NOT_IN_TEXT"
+      }
+    },
+    {
       "id": "ENGHL-G3-T1-03-08-Q1",
       "objective": "ENGHL-G3-T1-03-08",
       "format": "choose_one",
@@ -822,6 +858,48 @@
       },
       "answer": "a",
       "passage": "new-girl"
+    },
+    {
+      "id": "ENGHL-G3-T1-03-08-Q3",
+      "objective": "ENGHL-G3-T1-03-08",
+      "format": "word_bank",
+      "passage": "help",
+      "en": {
+        "prompt": "The main character in this story is ___.",
+        "options": {
+          "a": "Zola",
+          "b": "Brother",
+          "c": "Sister"
+        },
+        "hint": "Who is in the story from start to end?",
+        "why": "Zola is in the whole story. Brother and Sister are only in part of it."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MAIN_CHARACTER",
+        "c": "MAIN_CHARACTER"
+      }
+    },
+    {
+      "id": "ENGHL-G3-T1-03-08-Q4",
+      "objective": "ENGHL-G3-T1-03-08",
+      "format": "choose_one",
+      "passage": "new-girl",
+      "en": {
+        "prompt": "Who says \"Yes, please!\"?",
+        "options": {
+          "a": "Lerato",
+          "b": "Thabo",
+          "c": "the teacher"
+        },
+        "hint": "Speech marks show the words someone says. Who says them?",
+        "why": "Lerato smiled and said \"Yes, please!\" when Thabo asked her to play."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DETAIL_NOT_IN_TEXT",
+        "c": "DETAIL_NOT_IN_TEXT"
+      }
     },
     {
       "id": "ENGHL-G3-T1-03-09-Q1",
@@ -909,6 +987,44 @@
       "passage": "help"
     },
     {
+      "id": "ENGHL-G3-T1-03-10-Q3",
+      "objective": "ENGHL-G3-T1-03-10",
+      "format": "choose_one",
+      "passage": "help",
+      "en": {
+        "prompt": "Why did Zola carry it alone?",
+        "options": {
+          "a": "Nobody would help her.",
+          "b": "The bucket was very small.",
+          "c": "She wanted to be alone."
+        },
+        "hint": "Read what Brother and Sister said.",
+        "why": "Brother and Sister both said \"Not me\", so nobody helped her."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DETAIL_NOT_IN_TEXT",
+        "c": "DETAIL_NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGHL-G3-T1-03-10-Q4",
+      "objective": "ENGHL-G3-T1-03-10",
+      "format": "word_bank",
+      "passage": "help",
+      "en": {
+        "prompt": "Zola carried the water step by ___.",
+        "options": {
+          "a": "step",
+          "b": "stop",
+          "c": "stem"
+        },
+        "hint": "Find the words step by in the story.",
+        "why": "The story says she carried it step by step."
+      },
+      "answer": "a"
+    },
+    {
       "id": "ENGHL-G3-T1-03-11-Q1",
       "objective": "ENGHL-G3-T1-03-11",
       "format": "choose_one",
@@ -943,6 +1059,42 @@
       "passage": "help"
     },
     {
+      "id": "ENGHL-G3-T1-03-11-Q3",
+      "objective": "ENGHL-G3-T1-03-11",
+      "format": "choose_one",
+      "passage": "wind",
+      "en": {
+        "prompt": "Which words start two lines?",
+        "options": {
+          "a": "The wind is",
+          "b": "It shakes the",
+          "c": "All day long"
+        },
+        "hint": "Look at the start of each line.",
+        "why": "The first two lines both start with The wind is."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DETAIL_NOT_IN_TEXT",
+        "c": "DETAIL_NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGHL-G3-T1-03-11-Q4",
+      "objective": "ENGHL-G3-T1-03-11",
+      "format": "true_false",
+      "passage": "sea",
+      "en": {
+        "prompt": "Two lines start with Waves.",
+        "hint": "Look at the first word of each line.",
+        "why": "True. Waves come in, Waves go out."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "DETAIL_NOT_IN_TEXT"
+      }
+    },
+    {
       "id": "ENGHL-G3-T1-03-12-Q1",
       "objective": "ENGHL-G3-T1-03-12",
       "format": "choose_one",
@@ -975,6 +1127,42 @@
       },
       "answer": "a",
       "passage": "help"
+    },
+    {
+      "id": "ENGHL-G3-T1-03-12-Q3",
+      "objective": "ENGHL-G3-T1-03-12",
+      "format": "choose_one",
+      "passage": "bridge",
+      "en": {
+        "prompt": "What is the story mostly about?",
+        "options": {
+          "a": "A grumpy goat becomes kind.",
+          "b": "A girl sells oranges.",
+          "c": "A bridge falls down."
+        },
+        "hint": "Think about the start and the end of the story.",
+        "why": "At the start the goat is grumpy. At the end he is kind."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SMALL_PART_AS_MAIN_IDEA",
+        "c": "DETAIL_NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGHL-G3-T1-03-12-Q4",
+      "objective": "ENGHL-G3-T1-03-12",
+      "format": "true_false",
+      "passage": "surprise",
+      "en": {
+        "prompt": "Nandi is the main character.",
+        "hint": "Who is the whole story about?",
+        "why": "True. The story is about Nandi's birthday surprise."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MAIN_CHARACTER"
+      }
     },
     {
       "id": "ENGHL-G3-T1-04-01-Q1",
@@ -1152,6 +1340,46 @@
         "why": "First, next, finally."
       },
       "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "ENGHL-G3-T1-04-04-Q3",
+      "objective": "ENGHL-G3-T1-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Where are you going ___",
+        "options": {
+          "a": "?",
+          "b": ".",
+          "c": ","
+        },
+        "hint": "Is it telling or asking?",
+        "why": "It asks something, so it ends with a question mark."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "END_MARK",
+        "c": "END_MARK"
+      }
+    },
+    {
+      "id": "ENGHL-G3-T1-04-04-Q4",
+      "objective": "ENGHL-G3-T1-04-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word is spelt correctly?",
+        "options": {
+          "a": "train",
+          "b": "trane",
+          "c": "trayn"
+        },
+        "hint": "Think of words like rain and paint.",
+        "why": "train has ai, like rain."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SPELT_AS_IT_SOUNDS",
+        "c": "SPELT_AS_IT_SOUNDS"
+      }
     },
     {
       "id": "ENGHL-G3-T1-04-05-Q1",
@@ -1829,6 +2057,48 @@
       "passage": "bridge"
     },
     {
+      "id": "ENGHL-G3-T2-03-07-Q3",
+      "objective": "ENGHL-G3-T2-03-07",
+      "format": "choose_one",
+      "passage": "takkies",
+      "en": {
+        "prompt": "Who is the advert for?",
+        "options": {
+          "a": "children",
+          "b": "teachers",
+          "c": "grandparents"
+        },
+        "hint": "Read about the sizes.",
+        "why": "Kids' sizes and running faster than your friends: it is for children."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ADVERT_CLUES",
+        "c": "ADVERT_CLUES"
+      }
+    },
+    {
+      "id": "ENGHL-G3-T2-03-07-Q4",
+      "objective": "ENGHL-G3-T2-03-07",
+      "format": "word_bank",
+      "passage": "bridge",
+      "en": {
+        "prompt": "At first, the goat was ___ to people.",
+        "options": {
+          "a": "rude",
+          "b": "kind",
+          "c": "quiet"
+        },
+        "hint": "What did the goat shout at people?",
+        "why": "He shouted \"Go away!\", so at first he was rude."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DETAIL_NOT_IN_TEXT",
+        "c": "DETAIL_NOT_IN_TEXT"
+      }
+    },
+    {
       "id": "ENGHL-G3-T2-04-02-Q1",
       "objective": "ENGHL-G3-T2-04-02",
       "format": "word_bank",
@@ -2107,6 +2377,46 @@
         "why": "friend is spelt f-r-i-e-n-d."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGHL-G3-T2-04-07-Q3",
+      "objective": "ENGHL-G3-T2-04-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which sentence ends correctly?",
+        "options": {
+          "a": "Can I play with you?",
+          "b": "Can I play with you.",
+          "c": "Can I play with you,"
+        },
+        "hint": "Is the sentence asking something?",
+        "why": "It is a question, so it ends with a question mark."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "END_MARK",
+        "c": "END_MARK"
+      }
+    },
+    {
+      "id": "ENGHL-G3-T2-04-07-Q4",
+      "objective": "ENGHL-G3-T2-04-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The children ___ in the park.",
+        "options": {
+          "a": "played",
+          "b": "playd",
+          "c": "plaied"
+        },
+        "hint": "Think of words like stayed and sprayed.",
+        "why": "played is play + ed."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SPELT_AS_IT_SOUNDS",
+        "c": "SPELT_AS_IT_SOUNDS"
+      }
     },
     {
       "id": "ENGHL-G3-T3-02-01-Q1",
@@ -2604,6 +2914,48 @@
       },
       "answer": "a",
       "passage": "sea"
+    },
+    {
+      "id": "ENGHL-G3-T3-03-06-Q3",
+      "objective": "ENGHL-G3-T3-03-06",
+      "format": "choose_one",
+      "passage": "sea",
+      "en": {
+        "prompt": "Which word rhymes with wall?",
+        "options": {
+          "a": "all",
+          "b": "sand",
+          "c": "build"
+        },
+        "hint": "Say the words. Which one ends like wall?",
+        "why": "wall and all rhyme. They end the same."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_A_RHYME",
+        "c": "NOT_A_RHYME"
+      }
+    },
+    {
+      "id": "ENGHL-G3-T3-03-06-Q4",
+      "objective": "ENGHL-G3-T3-03-06",
+      "format": "choose_one",
+      "passage": "wind",
+      "en": {
+        "prompt": "Why does the poet say whispers?",
+        "options": {
+          "a": "The wind is soft now.",
+          "b": "The wind is loud now.",
+          "c": "The wind can talk."
+        },
+        "hint": "How loud is a whisper?",
+        "why": "A whisper is soft, so the wind is gentle now."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DETAIL_NOT_IN_TEXT",
+        "c": "WORDS_TAKEN_LITERALLY"
+      }
     },
     {
       "id": "ENGHL-G3-T3-04-02-Q1",
@@ -3497,6 +3849,47 @@
       "answer": ["a", "b", "c", "d"]
     },
     {
+      "id": "ENGHL-G3-T4-03-06-Q3",
+      "objective": "ENGHL-G3-T4-03-06",
+      "format": "choose_one",
+      "passage": "shop",
+      "en": {
+        "prompt": "Why did Kagiso get a job?",
+        "options": {
+          "a": "He was honest.",
+          "b": "He took the sweets.",
+          "c": "He locked the door."
+        },
+        "hint": "What did Kagiso do when he saw the open shop?",
+        "why": "He did not take anything and told Mr Dlamini. He was honest."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DETAIL_NOT_IN_TEXT",
+        "c": "DETAIL_NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGHL-G3-T4-03-06-Q4",
+      "objective": "ENGHL-G3-T4-03-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which comes first in a dictionary?",
+        "options": {
+          "a": "map",
+          "b": "milk",
+          "c": "mud"
+        },
+        "hint": "The first letters match. Look at the second letter.",
+        "why": "map comes first: a comes before i and u."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ABC_ORDER",
+        "c": "ABC_ORDER"
+      }
+    },
+    {
       "id": "ENGHL-G3-T4-04-02-Q1",
       "objective": "ENGHL-G3-T4-04-02",
       "format": "choose_one",
@@ -4170,5 +4563,34 @@
       "objective": "ENGHL-G3-T4-05-06",
       "why": "Handwriting: forming letters and joined writing with a pencil, with the teacher."
     }
-  ]
+  ],
+  "mixUps": {
+    "DETAIL_NOT_IN_TEXT": {
+      "en": "Chose something the text does not say. The child may have guessed instead of looking back at the text."
+    },
+    "MAIN_CHARACTER": {
+      "en": "Chose a character who is only in part of the story, not the one the whole story is about."
+    },
+    "SMALL_PART_AS_MAIN_IDEA": {
+      "en": "Chose one small part of the story instead of what the whole story is about."
+    },
+    "WORDS_TAKEN_LITERALLY": {
+      "en": "Read the poet's words as if they were exactly true (the wind really talking) instead of what they show."
+    },
+    "END_MARK": {
+      "en": "Chose an end mark that does not fit the kind of sentence (a question needs a question mark)."
+    },
+    "SPELT_AS_IT_SOUNDS": {
+      "en": "Spelt the word the way it sounds instead of using the usual spelling pattern."
+    },
+    "ADVERT_CLUES": {
+      "en": "Missed the clues in the advert's words that show who it is for."
+    },
+    "NOT_A_RHYME": {
+      "en": "Chose a word from the poem that does not have the same end sound."
+    },
+    "ABC_ORDER": {
+      "en": "Looked only at the first letter, or not at ABC order, when the first letters are the same."
+    }
+  }
 }

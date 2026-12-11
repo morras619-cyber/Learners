@@ -4,7 +4,7 @@ Made from `data/questions/enghl/grade3.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-213 questions on 72 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+233 questions on 72 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 35d: English Home Language Grade 3, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c). Pictures from the phone's own emoji, short fixed instructions, letter tiles. Stories, poems, adverts, charts, the letter, the news report and the experiment were written for this app. Listening and speaking, handwriting, reading with the teacher and writing whole texts are classroom only. Draft, not teacher-reviewed.
 
@@ -770,6 +770,32 @@ The gap is shown as `___`.
 | Hint                  | How do you feel on your first day somewhere new? |
 | Why (after answering) | She was new and felt shy.                        |
 
+### ENGHL-G3-T1-03-06-Q3: Choose one
+
+|                                 | English                                                                                                |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Passage                         | surprise                                                                                               |
+| Question                        | Why was Gran so quiet?                                                                                 |
+| Option a ✔                      | She was keeping a secret.                                                                              |
+| Option b                        | She was cross with Nandi.                                                                              |
+| Option c                        | She did not like cake.                                                                                 |
+| Answer                          | She was keeping a secret.                                                                              |
+| Hint                            | Read what Gran says at the end.                                                                        |
+| Why (after answering)           | Gran said, "We wanted to surprise you." She was keeping the party a secret.                            |
+| Mix-up if b: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
+| Mix-up if c: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
+
+### ENGHL-G3-T1-03-06-Q4: True or false
+
+|                                     | English                                                                                                |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Passage                             | new-girl                                                                                               |
+| Question                            | Thabo was kind to Lerato.                                                                              |
+| Answer                              | True                                                                                                   |
+| Hint                                | What did Thabo do when he saw Lerato alone?                                                            |
+| Why (after answering)               | True. Thabo saw her alone and asked her to play.                                                       |
+| Mix-up if false: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
+
 ## ENGHL-G3-T1-03-08
 
 ### ENGHL-G3-T1-03-08-Q1: Choose one
@@ -797,6 +823,38 @@ The gap is shown as `___`.
 | Answer                | Lerato makes new friends.                        |
 | Hint                  | What is the whole story about?                   |
 | Why (after answering) | Lerato is new and alone, then she makes friends. |
+
+### ENGHL-G3-T1-03-08-Q3: Word bank
+
+|                             | English                                                                                   |
+| --------------------------- | ----------------------------------------------------------------------------------------- |
+| Passage                     | help                                                                                      |
+| Question                    | The main character in this story is ___.                                                  |
+| Option a ✔                  | Zola                                                                                      |
+| Option b                    | Brother                                                                                   |
+| Option c                    | Sister                                                                                    |
+| Answer                      | Zola                                                                                      |
+| Hint                        | Who is in the story from start to end?                                                    |
+| Why (after answering)       | Zola is in the whole story. Brother and Sister are only in part of it.                    |
+| Mix-up if b: MAIN_CHARACTER | Chose a character who is only in part of the story, not the one the whole story is about. |
+| Mix-up if c: MAIN_CHARACTER | Chose a character who is only in part of the story, not the one the whole story is about. |
+
+The gap is shown as `___`.
+
+### ENGHL-G3-T1-03-08-Q4: Choose one
+
+|                                 | English                                                                                                |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Passage                         | new-girl                                                                                               |
+| Question                        | Who says "Yes, please!"?                                                                               |
+| Option a ✔                      | Lerato                                                                                                 |
+| Option b                        | Thabo                                                                                                  |
+| Option c                        | the teacher                                                                                            |
+| Answer                          | Lerato                                                                                                 |
+| Hint                            | Speech marks show the words someone says. Who says them?                                               |
+| Why (after answering)           | Lerato smiled and said "Yes, please!" when Thabo asked her to play.                                    |
+| Mix-up if b: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
+| Mix-up if c: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
 
 ## ENGHL-G3-T1-03-09
 
@@ -867,6 +925,36 @@ The gap is shown as `___`.
 | Hint                  | Read the sentence again. What did Zola do with the bucket? |
 | Why (after answering) | She carried the bucket: she took it home with her.         |
 
+### ENGHL-G3-T1-03-10-Q3: Choose one
+
+|                                 | English                                                                                                |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Passage                         | help                                                                                                   |
+| Question                        | Why did Zola carry it alone?                                                                           |
+| Option a ✔                      | Nobody would help her.                                                                                 |
+| Option b                        | The bucket was very small.                                                                             |
+| Option c                        | She wanted to be alone.                                                                                |
+| Answer                          | Nobody would help her.                                                                                 |
+| Hint                            | Read what Brother and Sister said.                                                                     |
+| Why (after answering)           | Brother and Sister both said "Not me", so nobody helped her.                                           |
+| Mix-up if b: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
+| Mix-up if c: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
+
+### ENGHL-G3-T1-03-10-Q4: Word bank
+
+|                       | English                                     |
+| --------------------- | ------------------------------------------- |
+| Passage               | help                                        |
+| Question              | Zola carried the water step by ___.         |
+| Option a ✔            | step                                        |
+| Option b              | stop                                        |
+| Option c              | stem                                        |
+| Answer                | step                                        |
+| Hint                  | Find the words step by in the story.        |
+| Why (after answering) | The story says she carried it step by step. |
+
+The gap is shown as `___`.
+
 ## ENGHL-G3-T1-03-11
 
 ### ENGHL-G3-T1-03-11-Q1: Choose one
@@ -895,6 +983,32 @@ The gap is shown as `___`.
 | Hint                  | Look at the questions in the story.                           |
 | Why (after answering) | "Who will help me?" and "Who wants tea?" both start with Who. |
 
+### ENGHL-G3-T1-03-11-Q3: Choose one
+
+|                                 | English                                                                                                |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Passage                         | wind                                                                                                   |
+| Question                        | Which words start two lines?                                                                           |
+| Option a ✔                      | The wind is                                                                                            |
+| Option b                        | It shakes the                                                                                          |
+| Option c                        | All day long                                                                                           |
+| Answer                          | The wind is                                                                                            |
+| Hint                            | Look at the start of each line.                                                                        |
+| Why (after answering)           | The first two lines both start with The wind is.                                                       |
+| Mix-up if b: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
+| Mix-up if c: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
+
+### ENGHL-G3-T1-03-11-Q4: True or false
+
+|                                     | English                                                                                                |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Passage                             | sea                                                                                                    |
+| Question                            | Two lines start with Waves.                                                                            |
+| Answer                              | True                                                                                                   |
+| Hint                                | Look at the first word of each line.                                                                   |
+| Why (after answering)               | True. Waves come in, Waves go out.                                                                     |
+| Mix-up if false: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
+
 ## ENGHL-G3-T1-03-12
 
 ### ENGHL-G3-T1-03-12-Q1: Choose one
@@ -922,6 +1036,32 @@ The gap is shown as `___`.
 | Answer                | She finds it funny.      |
 | Hint                  | Read the last line.      |
 | Why (after answering) | Zola laughed.            |
+
+### ENGHL-G3-T1-03-12-Q3: Choose one
+
+|                                      | English                                                                                                |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| Passage                              | bridge                                                                                                 |
+| Question                             | What is the story mostly about?                                                                        |
+| Option a ✔                           | A grumpy goat becomes kind.                                                                            |
+| Option b                             | A girl sells oranges.                                                                                  |
+| Option c                             | A bridge falls down.                                                                                   |
+| Answer                               | A grumpy goat becomes kind.                                                                            |
+| Hint                                 | Think about the start and the end of the story.                                                        |
+| Why (after answering)                | At the start the goat is grumpy. At the end he is kind.                                                |
+| Mix-up if b: SMALL_PART_AS_MAIN_IDEA | Chose one small part of the story instead of what the whole story is about.                            |
+| Mix-up if c: DETAIL_NOT_IN_TEXT      | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
+
+### ENGHL-G3-T1-03-12-Q4: True or false
+
+|                                 | English                                                                                   |
+| ------------------------------- | ----------------------------------------------------------------------------------------- |
+| Passage                         | surprise                                                                                  |
+| Question                        | Nandi is the main character.                                                              |
+| Answer                          | True                                                                                      |
+| Hint                            | Who is the whole story about?                                                             |
+| Why (after answering)           | True. The story is about Nandi's birthday surprise.                                       |
+| Mix-up if false: MAIN_CHARACTER | Chose a character who is only in part of the story, not the one the whole story is about. |
 
 ## ENGHL-G3-T1-04-01
 
@@ -1071,6 +1211,36 @@ The gap is shown as `___`.
 | Answer                | First, get your bag. → Next, walk to the gate. → Finally, wait for me. |
 | Hint                  | Look for first, next and finally.                                      |
 | Why (after answering) | First, next, finally.                                                  |
+
+### ENGHL-G3-T1-04-04-Q3: Word bank
+
+|                       | English                                                                                      |
+| --------------------- | -------------------------------------------------------------------------------------------- |
+| Question              | Where are you going ___                                                                      |
+| Option a ✔            | ?                                                                                            |
+| Option b              | .                                                                                            |
+| Option c              | ,                                                                                            |
+| Answer                | ?                                                                                            |
+| Hint                  | Is it telling or asking?                                                                     |
+| Why (after answering) | It asks something, so it ends with a question mark.                                          |
+| Mix-up if b: END_MARK | Chose an end mark that does not fit the kind of sentence (a question needs a question mark). |
+| Mix-up if c: END_MARK | Chose an end mark that does not fit the kind of sentence (a question needs a question mark). |
+
+The gap is shown as `___`.
+
+### ENGHL-G3-T1-04-04-Q4: Choose one
+
+|                                 | English                                                                       |
+| ------------------------------- | ----------------------------------------------------------------------------- |
+| Question                        | Which word is spelt correctly?                                                |
+| Option a ✔                      | train                                                                         |
+| Option b                        | trane                                                                         |
+| Option c                        | trayn                                                                         |
+| Answer                          | train                                                                         |
+| Hint                            | Think of words like rain and paint.                                           |
+| Why (after answering)           | train has ai, like rain.                                                      |
+| Mix-up if b: SPELT_AS_IT_SOUNDS | Spelt the word the way it sounds instead of using the usual spelling pattern. |
+| Mix-up if c: SPELT_AS_IT_SOUNDS | Spelt the word the way it sounds instead of using the usual spelling pattern. |
 
 ## ENGHL-G3-T1-04-05
 
@@ -1638,6 +1808,38 @@ The child sees the pictures without their words.
 | Hint                  | What did the girl do for the goat?          |
 | Why (after answering) | She shared her orange, so he was kind back. |
 
+### ENGHL-G3-T2-03-07-Q3: Choose one
+
+|                           | English                                                               |
+| ------------------------- | --------------------------------------------------------------------- |
+| Passage                   | takkies                                                               |
+| Question                  | Who is the advert for?                                                |
+| Option a ✔                | children                                                              |
+| Option b                  | teachers                                                              |
+| Option c                  | grandparents                                                          |
+| Answer                    | children                                                              |
+| Hint                      | Read about the sizes.                                                 |
+| Why (after answering)     | Kids' sizes and running faster than your friends: it is for children. |
+| Mix-up if b: ADVERT_CLUES | Missed the clues in the advert's words that show who it is for.       |
+| Mix-up if c: ADVERT_CLUES | Missed the clues in the advert's words that show who it is for.       |
+
+### ENGHL-G3-T2-03-07-Q4: Word bank
+
+|                                 | English                                                                                                |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Passage                         | bridge                                                                                                 |
+| Question                        | At first, the goat was ___ to people.                                                                  |
+| Option a ✔                      | rude                                                                                                   |
+| Option b                        | kind                                                                                                   |
+| Option c                        | quiet                                                                                                  |
+| Answer                          | rude                                                                                                   |
+| Hint                            | What did the goat shout at people?                                                                     |
+| Why (after answering)           | He shouted "Go away!", so at first he was rude.                                                        |
+| Mix-up if b: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
+| Mix-up if c: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
+
+The gap is shown as `___`.
+
 ## ENGHL-G3-T2-04-02
 
 ### ENGHL-G3-T2-04-02-Q1: Word bank
@@ -1871,6 +2073,36 @@ The gap is shown as `___`.
 | Answer                | frend                                       |
 | Hint                  | Say the word slowly. Which one looks right? |
 | Why (after answering) | friend is spelt f-r-i-e-n-d.                |
+
+### ENGHL-G3-T2-04-07-Q3: Choose one
+
+|                       | English                                                                                      |
+| --------------------- | -------------------------------------------------------------------------------------------- |
+| Question              | Which sentence ends correctly?                                                               |
+| Option a ✔            | Can I play with you?                                                                         |
+| Option b              | Can I play with you.                                                                         |
+| Option c              | Can I play with you,                                                                         |
+| Answer                | Can I play with you?                                                                         |
+| Hint                  | Is the sentence asking something?                                                            |
+| Why (after answering) | It is a question, so it ends with a question mark.                                           |
+| Mix-up if b: END_MARK | Chose an end mark that does not fit the kind of sentence (a question needs a question mark). |
+| Mix-up if c: END_MARK | Chose an end mark that does not fit the kind of sentence (a question needs a question mark). |
+
+### ENGHL-G3-T2-04-07-Q4: Word bank
+
+|                                 | English                                                                       |
+| ------------------------------- | ----------------------------------------------------------------------------- |
+| Question                        | The children ___ in the park.                                                 |
+| Option a ✔                      | played                                                                        |
+| Option b                        | playd                                                                         |
+| Option c                        | plaied                                                                        |
+| Answer                          | played                                                                        |
+| Hint                            | Think of words like stayed and sprayed.                                       |
+| Why (after answering)           | played is play + ed.                                                          |
+| Mix-up if b: SPELT_AS_IT_SOUNDS | Spelt the word the way it sounds instead of using the usual spelling pattern. |
+| Mix-up if c: SPELT_AS_IT_SOUNDS | Spelt the word the way it sounds instead of using the usual spelling pattern. |
+
+The gap is shown as `___`.
 
 ## ENGHL-G3-T3-02-01
 
@@ -2278,6 +2510,36 @@ The gap is shown as `___`.
 | Answer                | call                            |
 | Hint                  | Read the first verse.           |
 | Why (after answering) | Seagulls call and fly about.    |
+
+### ENGHL-G3-T3-03-06-Q3: Choose one
+
+|                          | English                                                           |
+| ------------------------ | ----------------------------------------------------------------- |
+| Passage                  | sea                                                               |
+| Question                 | Which word rhymes with wall?                                      |
+| Option a ✔               | all                                                               |
+| Option b                 | sand                                                              |
+| Option c                 | build                                                             |
+| Answer                   | all                                                               |
+| Hint                     | Say the words. Which one ends like wall?                          |
+| Why (after answering)    | wall and all rhyme. They end the same.                            |
+| Mix-up if b: NOT_A_RHYME | Chose a word from the poem that does not have the same end sound. |
+| Mix-up if c: NOT_A_RHYME | Chose a word from the poem that does not have the same end sound. |
+
+### ENGHL-G3-T3-03-06-Q4: Choose one
+
+|                                    | English                                                                                                 |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Passage                            | wind                                                                                                    |
+| Question                           | Why does the poet say whispers?                                                                         |
+| Option a ✔                         | The wind is soft now.                                                                                   |
+| Option b                           | The wind is loud now.                                                                                   |
+| Option c                           | The wind can talk.                                                                                      |
+| Answer                             | The wind is soft now.                                                                                   |
+| Hint                               | How loud is a whisper?                                                                                  |
+| Why (after answering)              | A whisper is soft, so the wind is gentle now.                                                           |
+| Mix-up if b: DETAIL_NOT_IN_TEXT    | Chose something the text does not say. The child may have guessed instead of looking back at the text.  |
+| Mix-up if c: WORDS_TAKEN_LITERALLY | Read the poet's words as if they were exactly true (the wind really talking) instead of what they show. |
 
 ## ENGHL-G3-T3-04-02
 
@@ -3009,6 +3271,35 @@ The gap is shown as `___`.
 | Answer                | sad → sea → sit → sun                                                                        |
 | Hint                  | Words in a dictionary are in ABC order. If the first letters match, look at the next letter. |
 | Why (after answering) | sad, sea, sit, sun: look at the second letter.                                               |
+
+### ENGHL-G3-T4-03-06-Q3: Choose one
+
+|                                 | English                                                                                                |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Passage                         | shop                                                                                                   |
+| Question                        | Why did Kagiso get a job?                                                                              |
+| Option a ✔                      | He was honest.                                                                                         |
+| Option b                        | He took the sweets.                                                                                    |
+| Option c                        | He locked the door.                                                                                    |
+| Answer                          | He was honest.                                                                                         |
+| Hint                            | What did Kagiso do when he saw the open shop?                                                          |
+| Why (after answering)           | He did not take anything and told Mr Dlamini. He was honest.                                           |
+| Mix-up if b: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
+| Mix-up if c: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
+
+### ENGHL-G3-T4-03-06-Q4: Choose one
+
+|                        | English                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------ |
+| Question               | Which comes first in a dictionary?                                                         |
+| Option a ✔             | map                                                                                        |
+| Option b               | milk                                                                                       |
+| Option c               | mud                                                                                        |
+| Answer                 | map                                                                                        |
+| Hint                   | The first letters match. Look at the second letter.                                        |
+| Why (after answering)  | map comes first: a comes before i and u.                                                   |
+| Mix-up if b: ABC_ORDER | Looked only at the first letter, or not at ABC order, when the first letters are the same. |
+| Mix-up if c: ABC_ORDER | Looked only at the first letter, or not at ABC order, when the first letters are the same. |
 
 ## ENGHL-G3-T4-04-02
 

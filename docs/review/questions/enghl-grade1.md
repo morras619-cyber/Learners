@@ -4,7 +4,7 @@ Made from `data/questions/enghl/grade1.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-183 questions on 61 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+189 questions on 61 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 35b: English Home Language Grade 1, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c). For children who are only starting to read: pictures from the phone's own emoji (src/questions/pictures.ts), short fixed instructions, at most 3 choices, letter tiles. Which letters Term 1 uses is not in the ATP (flag 1, Stage 35 plan): any letter with a clear picture. Stories and posters were written for this app. Listening and speaking, handwriting, and reading with the teacher are classroom only. Draft, not teacher-reviewed.
 
@@ -426,6 +426,17 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
+### ENGHL-G1-T1-03-03-Q4: True or false
+
+|                                    | English                                                                                                |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Passage                            | max                                                                                                    |
+| Question                           | Max sits in the tree.                                                                                  |
+| Answer                             | False                                                                                                  |
+| Hint                               | Read the story again. Where does Max sit?                                                              |
+| Why (after answering)              | Max sits in the sun, not in a tree.                                                                    |
+| Mix-up if true: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
+
 ## ENGHL-G1-T1-03-04
 
 ### ENGHL-G1-T1-03-04-Q1: Choose one
@@ -464,6 +475,16 @@ The child sees the pictures without their words.
 | Hint                  | A question mark comes at the end of a question. |
 | Why (after answering) | This is a question mark: ?                      |
 
+### ENGHL-G1-T1-03-04-Q4: True or false
+
+|                               | English                                                   |
+| ----------------------------- | --------------------------------------------------------- |
+| Question                      | A book starts at the back.                                |
+| Answer                        | False                                                     |
+| Hint                          | Where do we open a book?                                  |
+| Why (after answering)         | A book starts at the front.                               |
+| Mix-up if true: BOOK_HANDLING | Not yet sure how a book is held and read (front to back). |
+
 ## ENGHL-G1-T1-03-13
 
 ### ENGHL-G1-T1-03-13-Q1: Choose one
@@ -501,6 +522,22 @@ The child sees the pictures without their words.
 | Answer                | mat                                    |
 | Hint                  | Look at the first letter of each word. |
 | Why (after answering) | mat starts with m.                     |
+
+### ENGHL-G1-T1-03-13-Q4: Word bank
+
+|                           | English                                                             |
+| ------------------------- | ------------------------------------------------------------------- |
+| Question                  | Sipho starts with ___.                                              |
+| Option a ✔                | S                                                                   |
+| Option b                  | P                                                                   |
+| Option c                  | O                                                                   |
+| Answer                    | S                                                                   |
+| Hint                      | Look at the first letter of the name.                               |
+| Why (after answering)     | Sipho starts with S.                                                |
+| Mix-up if b: FIRST_LETTER | Chose a letter from inside the word, not the letter it starts with. |
+| Mix-up if c: FIRST_LETTER | Chose a letter from inside the word, not the letter it starts with. |
+
+The gap is shown as `___`.
 
 ## ENGHL-G1-T1-03-14
 
@@ -932,6 +969,17 @@ The gap is shown as `___`.
 | Hint                  | Who is in every sentence?       |
 | Why (after answering) | The story is about Max the cat. |
 
+### ENGHL-G1-T2-03-06-Q4: True or false
+
+|                                | English                                                                                   |
+| ------------------------------ | ----------------------------------------------------------------------------------------- |
+| Passage                        | max                                                                                       |
+| Question                       | Max is a dog.                                                                             |
+| Answer                         | False                                                                                     |
+| Hint                           | Read the story again.                                                                     |
+| Why (after answering)          | Max is a cat, not a dog.                                                                  |
+| Mix-up if true: MAIN_CHARACTER | Chose a character who is only in part of the story, not the one the whole story is about. |
+
 ## ENGHL-G1-T2-03-07
 
 ### ENGHL-G1-T2-03-07-Q1: Choose one
@@ -971,6 +1019,20 @@ The gap is shown as `___`.
 | Hint                  | Read the story again. |
 | Why (after answering) | Sipho kicks the ball. |
 
+### ENGHL-G1-T2-03-07-Q4: Word bank
+
+|                             | English                                                        |
+| --------------------------- | -------------------------------------------------------------- |
+| Question                    | ___ sits in the sun.                                           |
+| Option a ✔                  | Max                                                            |
+| Option b                    | max                                                            |
+| Answer                      | Max                                                            |
+| Hint                        | A sentence starts with a capital letter.                       |
+| Why (after answering)       | Max starts the sentence and is a name, so it has a capital M.  |
+| Mix-up if b: CAPITAL_LETTER | Missed that a sentence and a name start with a capital letter. |
+
+The gap is shown as `___`.
+
 ## ENGHL-G1-T2-03-08
 
 ### ENGHL-G1-T2-03-08-Q1: Choose one
@@ -1007,6 +1069,16 @@ The gap is shown as `___`.
 | Answer                | a full stop                       |
 | Hint                  | Look at the end of a sentence.    |
 | Why (after answering) | A sentence ends with a full stop. |
+
+### ENGHL-G1-T2-03-08-Q4: True or false
+
+|                                 | English                                                        |
+| ------------------------------- | -------------------------------------------------------------- |
+| Question                        | Names start with a capital letter.                             |
+| Answer                          | True                                                           |
+| Hint                            | Look at names like Sipho and Thabo.                            |
+| Why (after answering)           | Names start with a capital letter, like Lerato.                |
+| Mix-up if false: CAPITAL_LETTER | Missed that a sentence and a name start with a capital letter. |
 
 ## ENGHL-G1-T2-04-03
 

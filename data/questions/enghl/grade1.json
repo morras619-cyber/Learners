@@ -538,6 +538,21 @@
       "showWords": false
     },
     {
+      "id": "ENGHL-G1-T1-03-03-Q4",
+      "objective": "ENGHL-G1-T1-03-03",
+      "format": "true_false",
+      "passage": "max",
+      "en": {
+        "prompt": "Max sits in the tree.",
+        "hint": "Read the story again. Where does Max sit?",
+        "why": "Max sits in the sun, not in a tree."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "DETAIL_NOT_IN_TEXT"
+      }
+    },
+    {
       "id": "ENGHL-G1-T1-03-04-Q1",
       "objective": "ENGHL-G1-T1-03-04",
       "format": "choose_one",
@@ -586,6 +601,20 @@
       "answer": "a"
     },
     {
+      "id": "ENGHL-G1-T1-03-04-Q4",
+      "objective": "ENGHL-G1-T1-03-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "A book starts at the back.",
+        "hint": "Where do we open a book?",
+        "why": "A book starts at the front."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "BOOK_HANDLING"
+      }
+    },
+    {
       "id": "ENGHL-G1-T1-03-13-Q1",
       "objective": "ENGHL-G1-T1-03-13",
       "format": "choose_one",
@@ -632,6 +661,26 @@
         "why": "mat starts with m."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T1-03-13-Q4",
+      "objective": "ENGHL-G1-T1-03-13",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Sipho starts with ___.",
+        "options": {
+          "a": "S",
+          "b": "P",
+          "c": "O"
+        },
+        "hint": "Look at the first letter of the name.",
+        "why": "Sipho starts with S."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FIRST_LETTER",
+        "c": "FIRST_LETTER"
+      }
     },
     {
       "id": "ENGHL-G1-T1-03-14-Q1",
@@ -1187,6 +1236,21 @@
       "passage": "max"
     },
     {
+      "id": "ENGHL-G1-T2-03-06-Q4",
+      "objective": "ENGHL-G1-T2-03-06",
+      "format": "true_false",
+      "passage": "max",
+      "en": {
+        "prompt": "Max is a dog.",
+        "hint": "Read the story again.",
+        "why": "Max is a cat, not a dog."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "MAIN_CHARACTER"
+      }
+    },
+    {
       "id": "ENGHL-G1-T2-03-07-Q1",
       "objective": "ENGHL-G1-T2-03-07",
       "format": "choose_one",
@@ -1236,6 +1300,24 @@
       "passage": "red-ball"
     },
     {
+      "id": "ENGHL-G1-T2-03-07-Q4",
+      "objective": "ENGHL-G1-T2-03-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "___ sits in the sun.",
+        "options": {
+          "a": "Max",
+          "b": "max"
+        },
+        "hint": "A sentence starts with a capital letter.",
+        "why": "Max starts the sentence and is a name, so it has a capital M."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CAPITAL_LETTER"
+      }
+    },
+    {
       "id": "ENGHL-G1-T2-03-08-Q1",
       "objective": "ENGHL-G1-T2-03-08",
       "format": "choose_one",
@@ -1281,6 +1363,20 @@
         "why": "A sentence ends with a full stop."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGHL-G1-T2-03-08-Q4",
+      "objective": "ENGHL-G1-T2-03-08",
+      "format": "true_false",
+      "en": {
+        "prompt": "Names start with a capital letter.",
+        "hint": "Look at names like Sipho and Thabo.",
+        "why": "Names start with a capital letter, like Lerato."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "CAPITAL_LETTER"
+      }
     },
     {
       "id": "ENGHL-G1-T2-04-03-Q1",
@@ -3842,5 +3938,22 @@
       "objective": "ENGHL-G1-T4-05-06",
       "why": "Handwriting: forming letters and patterns with a pencil or crayon, with the teacher."
     }
-  ]
+  ],
+  "mixUps": {
+    "DETAIL_NOT_IN_TEXT": {
+      "en": "Chose something the text does not say. The child may have guessed instead of looking back at the text."
+    },
+    "MAIN_CHARACTER": {
+      "en": "Chose a character who is only in part of the story, not the one the whole story is about."
+    },
+    "CAPITAL_LETTER": {
+      "en": "Missed that a sentence and a name start with a capital letter."
+    },
+    "FIRST_LETTER": {
+      "en": "Chose a letter from inside the word, not the letter it starts with."
+    },
+    "BOOK_HANDLING": {
+      "en": "Not yet sure how a book is held and read (front to back)."
+    }
+  }
 }
