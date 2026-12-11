@@ -4,7 +4,7 @@ Made from `data/questions/camusic/grade7.json` by `npm run review:questions`. Do
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-24 questions on 7 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+64 questions on 12 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Grade 7 Creative Arts: Music (Stage 38e). Theory only (Stage 38 flag 4: music in words, no staff drawing); making and performing stay in class. Afrikaans terms follow the KABV Skeppende Kunste (2011). Draft, not teacher-reviewed.
 
@@ -327,31 +327,614 @@ The gap is shown as `___`.
 | Hint                  | Bigger = more.                                                 | Groter = meer.                                                              |
 | Why (after answering) | Size often shows dynamics in a graphic score.                  | Grootte wys dikwels dinamiek in 'n grafiese partituur.                      |
 
+## CAMUSIC-G7-T4-01-01
+
+### CAMUSIC-G7-T4-01-01-Q1: Choose one
+
+|                               | English                                                                            | Afrikaans                                                                             |
+| ----------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                      | The four spaces of the bass clef, from bottom to top, are ...                      | Die vier spasies van die bassleutel, van onder na bo, is ...                          |
+| Option a                      | F, A, C, E                                                                         | F, A, C, E                                                                            |
+| Option b ✔                    | A, C, E, G                                                                         | A, C, E, G                                                                            |
+| Option c                      | G, B, D, F                                                                         | G, B, D, F                                                                            |
+| Option d                      | E, G, B, D                                                                         | E, G, B, D                                                                            |
+| Answer                        | A, C, E, G                                                                         | A, C, E, G                                                                            |
+| Hint                          | The treble clef spaces spell FACE. The bass clef spaces are different.             | Die diskantsleutel se spasies spel FACE. Die bassleutel se spasies is anders.         |
+| Why (after answering)         | The bass clef spaces are A, C, E, G. F, A, C, E are the treble clef spaces.        | Die bassleutel se spasies is A, C, E, G. F, A, C, E is die diskantsleutel se spasies. |
+| Mix-up if a: MUSIC_CLEF_MIXUP | Mixes up the letter names of the treble clef and the bass clef.                    | Verwar die lettername van die diskantsleutel en die bassleutel.                       |
+| Mix-up if c: MUSIC_LINE_SPACE | Mixes up notes on the lines with notes in the spaces, or counts the lines wrongly. | Verwar note op die lyne met note in die spasies, of tel die lyne verkeerd.            |
+| Mix-up if d: MUSIC_CLEF_MIXUP | Mixes up the letter names of the treble clef and the bass clef.                    | Verwar die lettername van die diskantsleutel en die bassleutel.                       |
+
+### CAMUSIC-G7-T4-01-01-Q2: Choose one
+
+|                               | English                                                                                                                           | Afrikaans                                                                                                                      |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                      | The treble clef is also called the G clef, because its curl circles the line for G. Which line is that, counting from the bottom? | Die diskantsleutel word ook die G-sleutel genoem, omdat sy krul om die lyn vir G draai. Watter lyn is dit, van onder af getel? |
+| Option a ✔                    | The second line                                                                                                                   | Die tweede lyn                                                                                                                 |
+| Option b                      | The first line                                                                                                                    | Die eerste lyn                                                                                                                 |
+| Option c                      | The fourth line                                                                                                                   | Die vierde lyn                                                                                                                 |
+| Option d                      | The third line                                                                                                                    | Die derde lyn                                                                                                                  |
+| Answer                        | The second line                                                                                                                   | Die tweede lyn                                                                                                                 |
+| Hint                          | Say the treble clef line notes from the bottom up.                                                                                | Sê die diskantsleutel se lynnote van onder na bo.                                                                              |
+| Why (after answering)         | The lines are E, G, B, D, F, so G is on the second line.                                                                          | Die lyne is E, G, B, D, F, dus is G op die tweede lyn.                                                                         |
+| Mix-up if b: MUSIC_LINE_SPACE | Mixes up notes on the lines with notes in the spaces, or counts the lines wrongly.                                                | Verwar note op die lyne met note in die spasies, of tel die lyne verkeerd.                                                     |
+| Mix-up if c: MUSIC_CLEF_MIXUP | Mixes up the letter names of the treble clef and the bass clef.                                                                   | Verwar die lettername van die diskantsleutel en die bassleutel.                                                                |
+| Mix-up if d: MUSIC_LINE_SPACE | Mixes up notes on the lines with notes in the spaces, or counts the lines wrongly.                                                | Verwar note op die lyne met note in die spasies, of tel die lyne verkeerd.                                                     |
+
+### CAMUSIC-G7-T4-01-01-Q3: True or false
+
+|                                   | English                                                                                           | Afrikaans                                                                                              |
+| --------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Question                          | The bass clef is also called the F clef, because its two dots sit on either side of the F line.   | Die bassleutel word ook die F-sleutel genoem, omdat sy twee kolletjies weerskante van die F-lyn sit.   |
+| Answer                            | True                                                                                              | Waar                                                                                                   |
+| Hint                              | The bass clef lines are G, B, D, F, A from the bottom.                                            | Die bassleutel se lyne is G, B, D, F, A van onder af.                                                  |
+| Why (after answering)             | The two dots sit either side of the fourth line, which is F. That is why it is called the F clef. | Die twee kolletjies sit weerskante van die vierde lyn, wat F is. Daarom word dit die F-sleutel genoem. |
+| Mix-up if false: MUSIC_CLEF_MIXUP | Mixes up the letter names of the treble clef and the bass clef.                                   | Verwar die lettername van die diskantsleutel en die bassleutel.                                        |
+
+### CAMUSIC-G7-T4-01-01-Q4: Match
+
+|                       | English                                                                                                                                         | Afrikaans                                                                                                                                             |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question              | Match each clef to the kind of notes it is mostly used for.                                                                                     | Pas elke sleutel by die soort note waarvoor dit meestal gebruik word.                                                                                 |
+| Option a              | Treble clef                                                                                                                                     | Diskantsleutel                                                                                                                                        |
+| Option b              | Bass clef                                                                                                                                       | Bassleutel                                                                                                                                            |
+| Partner p             | Lower notes, such as a tuba or a bass guitar                                                                                                    | Laer note, soos 'n tuba of 'n baskitaar                                                                                                               |
+| Partner q             | Higher notes, such as a flute or a whistle                                                                                                      | Hoër note, soos 'n fluit of 'n fluitjie                                                                                                               |
+| Answer                | Treble clef – Higher notes, such as a flute or a whistle; Bass clef – Lower notes, such as a tuba or a bass guitar                              | Diskantsleutel – Hoër note, soos 'n fluit of 'n fluitjie; Bassleutel – Laer note, soos 'n tuba of 'n baskitaar                                        |
+| Hint                  | Bass is low.                                                                                                                                    | Bas is laag.                                                                                                                                          |
+| Why (after answering) | The treble clef is used for higher notes, such as a flute or a whistle. The bass clef is used for lower notes, such as a tuba or a bass guitar. | Die diskantsleutel word vir hoër note gebruik, soos 'n fluit of 'n fluitjie. Die bassleutel word vir laer note gebruik, soos 'n tuba of 'n baskitaar. |
+
+### CAMUSIC-G7-T4-01-01-Q5: Choose one
+
+|                                   | English                                                                                  | Afrikaans                                                                                     |
+| --------------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Question                          | A song starts slowly and gets faster and faster. Which music word describes this change? | 'n Lied begin stadig en word al hoe vinniger. Watter musiekwoord beskryf hierdie verandering? |
+| Option a                          | Dynamics                                                                                 | Dinamiek                                                                                      |
+| Option b                          | Meter                                                                                    | Tydmaat                                                                                       |
+| Option c ✔                        | Tempo                                                                                    | Tempo                                                                                         |
+| Option d                          | Pitch                                                                                    | Toonhoogte                                                                                    |
+| Answer                            | Tempo                                                                                    | Tempo                                                                                         |
+| Hint                              | Fast and slow.                                                                           | Vinnig en stadig.                                                                             |
+| Why (after answering)             | Tempo is how fast or slow music is. Dynamics is how loud or soft.                        | Tempo is hoe vinnig of stadig musiek is. Dinamiek is hoe hard of sag.                         |
+| Mix-up if a: MUSIC_TEMPO_DYNAMICS | Mixes up tempo (fast or slow) with dynamics (loud or soft).                              | Verwar tempo (vinnig of stadig) met dinamiek (hard of sag).                                   |
+| Mix-up if b: MUSIC_METER_MIXUP    | Mixes up duple, triple and quadruple time.                                               | Verwar tweeslag-, drieslag- en vierslagmaat.                                                  |
+| Mix-up if d: MUSIC_PITCH_DURATION | Mixes up pitch (high or low) with duration (long or short) or speed.                     | Verwar toonhoogte (hoog of laag) met duur (lank of kort) of spoed.                            |
+
+### CAMUSIC-G7-T4-01-01-Q6: Choose one
+
+|                                   | English                                                                                                          | Afrikaans                                                                                                            |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Question                          | A choir sings very softly at first, then gradually louder until the end. Which music word describes this change? | 'n Koor sing eers baie sag, dan geleidelik harder tot aan die einde. Watter musiekwoord beskryf hierdie verandering? |
+| Option a                          | Tempo                                                                                                            | Tempo                                                                                                                |
+| Option b                          | Meter                                                                                                            | Tydmaat                                                                                                              |
+| Option c                          | Texture                                                                                                          | Tekstuur                                                                                                             |
+| Option d ✔                        | Dynamics                                                                                                         | Dinamiek                                                                                                             |
+| Answer                            | Dynamics                                                                                                         | Dinamiek                                                                                                             |
+| Hint                              | Loud and soft.                                                                                                   | Hard en sag.                                                                                                         |
+| Why (after answering)             | Dynamics is how loud or soft music is, and how the loudness changes.                                             | Dinamiek is hoe hard of sag musiek is, en hoe die hardheid verander.                                                 |
+| Mix-up if a: MUSIC_TEMPO_DYNAMICS | Mixes up tempo (fast or slow) with dynamics (loud or soft).                                                      | Verwar tempo (vinnig of stadig) met dinamiek (hard of sag).                                                          |
+| Mix-up if b: MUSIC_METER_MIXUP    | Mixes up duple, triple and quadruple time.                                                                       | Verwar tweeslag-, drieslag- en vierslagmaat.                                                                         |
+| Mix-up if c: MUSIC_TEXTURE_MIXUP  | Mixes up texture (how many layers of sound) with tempo, dynamics or pitch.                                       | Verwar tekstuur (hoeveel lae klank) met tempo, dinamiek of toonhoogte.                                               |
+
+### CAMUSIC-G7-T4-01-01-Q7: Choose one
+
+|                                | English                                                                       | Afrikaans                                                                    |
+| ------------------------------ | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Question                       | A song is counted 1-2, 1-2, with a strong beat on every 1. What is its meter? | 'n Lied word 1-2, 1-2 getel, met 'n sterk slag op elke 1. Wat is sy tydmaat? |
+| Option a ✔                     | Duple time                                                                    | Tweeslagmaat                                                                 |
+| Option b                       | Triple time                                                                   | Drieslagmaat                                                                 |
+| Option c                       | Quadruple time                                                                | Vierslagmaat                                                                 |
+| Option d                       | A polyrhythm                                                                  | 'n Poliritme                                                                 |
+| Answer                         | Duple time                                                                    | Tweeslagmaat                                                                 |
+| Hint                           | How many beats are in each group?                                             | Hoeveel slae is in elke groep?                                               |
+| Why (after answering)          | Two beats in each bar is duple time.                                          | Twee slae in elke maat is tweeslagmaat.                                      |
+| Mix-up if b: MUSIC_METER_MIXUP | Mixes up duple, triple and quadruple time.                                    | Verwar tweeslag-, drieslag- en vierslagmaat.                                 |
+| Mix-up if c: MUSIC_METER_MIXUP | Mixes up duple, triple and quadruple time.                                    | Verwar tweeslag-, drieslag- en vierslagmaat.                                 |
+| Mix-up if d: MUSIC_POLYRHYTHM  | Thinks a polyrhythm is one rhythm, or everyone playing the same pattern.      | Dink 'n poliritme is een ritme, of almal wat dieselfde patroon speel.        |
+
+### CAMUSIC-G7-T4-01-01-Q8: True or false
+
+|                                    | English                                                | Afrikaans                                         |
+| ---------------------------------- | ------------------------------------------------------ | ------------------------------------------------- |
+| Question                           | In tonic sol-fa, 'so' is the fifth note of the scale.  | In solfa is 'so' die vyfde noot van die toonleer. |
+| Answer                             | True                                                   | Waar                                              |
+| Hint                               | Count up: do, re, mi, fa, so.                          | Tel op: do, re, mi, fa, so.                       |
+| Why (after answering)              | Do, re, mi, fa, so: 'so' is the fifth note.            | Do, re, mi, fa, so: 'so' is die vyfde noot.       |
+| Mix-up if false: MUSIC_SOLFA_ORDER | Does not yet know the order of the tonic sol-fa notes. | Ken nog nie die volgorde van die solfa-note nie.  |
+
+## CAMUSIC-G7-T4-01-02
+
+### CAMUSIC-G7-T4-01-02-Q1: Choose one
+
+|                               | English                                                                           | Afrikaans                                                                         |
+| ----------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Question                      | A minim is followed by a crotchet. How many crotchet beats do they last together? | 'n Halfnoot word deur 'n kwartnoot gevolg. Hoeveel kwartnootslae duur hulle saam? |
+| Option a                      | 2                                                                                 | 2                                                                                 |
+| Option b ✔                    | 3                                                                                 | 3                                                                                 |
+| Option c                      | 4                                                                                 | 4                                                                                 |
+| Option d                      | 1 and a half                                                                      | 1 en 'n half                                                                      |
+| Answer                        | 3                                                                                 | 3                                                                                 |
+| Hint                          | A minim lasts 2 beats and a crotchet lasts 1.                                     | 'n Halfnoot duur 2 slae en 'n kwartnoot 1.                                        |
+| Why (after answering)         | 2 beats + 1 beat = 3 beats.                                                       | 2 slae + 1 slag = 3 slae.                                                         |
+| Mix-up if a: MUSIC_NOTE_VALUE | Mixes up how long note values last (for example a minim and a crotchet).          | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot).       |
+| Mix-up if c: MUSIC_NOTE_VALUE | Mixes up how long note values last (for example a minim and a crotchet).          | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot).       |
+| Mix-up if d: MUSIC_NOTE_VALUE | Mixes up how long note values last (for example a minim and a crotchet).          | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot).       |
+
+### CAMUSIC-G7-T4-01-02-Q2: Choose one
+
+|                               | English                                                                  | Afrikaans                                                                           |
+| ----------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| Question                      | Which notes fill exactly one bar of quadruple time (4 crotchet beats)?   | Watter note vul presies een maat vierslagmaat (4 kwartnootslae)?                    |
+| Option a                      | A minim and a crotchet                                                   | 'n Halfnoot en 'n kwartnoot                                                         |
+| Option b                      | A dotted minim and a minim                                               | 'n Gepunteerde halfnoot en 'n halfnoot                                              |
+| Option c ✔                    | A dotted minim and a crotchet                                            | 'n Gepunteerde halfnoot en 'n kwartnoot                                             |
+| Option d                      | Two crotchets and a quaver                                               | Twee kwartnote en 'n agstenoot                                                      |
+| Answer                        | A dotted minim and a crotchet                                            | 'n Gepunteerde halfnoot en 'n kwartnoot                                             |
+| Hint                          | A dotted minim lasts 3 beats.                                            | 'n Gepunteerde halfnoot duur 3 slae.                                                |
+| Why (after answering)         | 3 beats + 1 beat = 4 beats. The others make 3, 5 and 2 and a half beats. | 3 slae + 1 slag = 4 slae. Die ander maak 3, 5 en 2 en 'n half slae.                 |
+| Mix-up if a: MUSIC_NOTE_VALUE | Mixes up how long note values last (for example a minim and a crotchet). | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot).         |
+| Mix-up if b: MUSIC_DOT_RULE   | Does not yet apply the dot rule: a dot adds half the note's value.       | Pas nog nie die puntreël toe nie: 'n punt tel die helfte van die noot se waarde by. |
+| Mix-up if d: MUSIC_NOTE_VALUE | Mixes up how long note values last (for example a minim and a crotchet). | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot).         |
+
+### CAMUSIC-G7-T4-01-02-Q3: Match
+
+|                       | English                                                                                                                                               | Afrikaans                                                                                                                                                               |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question              | Match each group of notes to the single note that lasts just as long.                                                                                 | Pas elke groep note by die enkele noot wat net so lank duur.                                                                                                            |
+| Option a              | Two quavers                                                                                                                                           | Twee agstenote                                                                                                                                                          |
+| Option b              | Two crotchets                                                                                                                                         | Twee kwartnote                                                                                                                                                          |
+| Option c              | Two minims                                                                                                                                            | Twee halfnote                                                                                                                                                           |
+| Option d              | Three crotchets                                                                                                                                       | Drie kwartnote                                                                                                                                                          |
+| Partner p             | A dotted minim                                                                                                                                        | 'n Gepunteerde halfnoot                                                                                                                                                 |
+| Partner q             | A crotchet                                                                                                                                            | 'n Kwartnoot                                                                                                                                                            |
+| Partner r             | A minim                                                                                                                                               | 'n Halfnoot                                                                                                                                                             |
+| Partner s             | A semibreve                                                                                                                                           | 'n Heelnoot                                                                                                                                                             |
+| Answer                | Two quavers – A crotchet; Two crotchets – A minim; Two minims – A semibreve; Three crotchets – A dotted minim                                         | Twee agstenote – 'n Kwartnoot; Twee kwartnote – 'n Halfnoot; Twee halfnote – 'n Heelnoot; Drie kwartnote – 'n Gepunteerde halfnoot                                      |
+| Hint                  | Add up the beats: a quaver is half a beat.                                                                                                            | Tel die slae bymekaar: 'n agstenoot is 'n halwe slag.                                                                                                                   |
+| Why (after answering) | Two quavers = 1 beat (a crotchet), two crotchets = 2 beats (a minim), two minims = 4 beats (a semibreve), three crotchets = 3 beats (a dotted minim). | Twee agstenote = 1 slag ('n kwartnoot), twee kwartnote = 2 slae ('n halfnoot), twee halfnote = 4 slae ('n heelnoot), drie kwartnote = 3 slae ('n gepunteerde halfnoot). |
+
+### CAMUSIC-G7-T4-01-02-Q4: Choose one
+
+|                                  | English                                                                                           | Afrikaans                                                                              |
+| -------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Question                         | What does the texture of music describe?                                                          | Wat beskryf die tekstuur van musiek?                                                   |
+| Option a ✔                       | How many layers of sound are heard at the same time                                               | Hoeveel lae klank gelyk gehoor word                                                    |
+| Option b                         | How fast the music is                                                                             | Hoe vinnig die musiek is                                                               |
+| Option c                         | How loud the music is                                                                             | Hoe hard die musiek is                                                                 |
+| Option d                         | How high the melody goes                                                                          | Hoe hoog die melodie gaan                                                              |
+| Answer                           | How many layers of sound are heard at the same time                                               | Hoeveel lae klank gelyk gehoor word                                                    |
+| Hint                             | Think of thin or thick, like cloth.                                                               | Dink aan dun of dik, soos materiaal.                                                   |
+| Why (after answering)            | Texture is about layers: one voice alone is thin, many voices and instruments together are thick. | Tekstuur gaan oor lae: een stem alleen is dun, baie stemme en instrumente saam is dik. |
+| Mix-up if b: MUSIC_TEXTURE_MIXUP | Mixes up texture (how many layers of sound) with tempo, dynamics or pitch.                        | Verwar tekstuur (hoeveel lae klank) met tempo, dinamiek of toonhoogte.                 |
+| Mix-up if c: MUSIC_TEXTURE_MIXUP | Mixes up texture (how many layers of sound) with tempo, dynamics or pitch.                        | Verwar tekstuur (hoeveel lae klank) met tempo, dinamiek of toonhoogte.                 |
+| Mix-up if d: MUSIC_TEXTURE_MIXUP | Mixes up texture (how many layers of sound) with tempo, dynamics or pitch.                        | Verwar tekstuur (hoeveel lae klank) met tempo, dinamiek of toonhoogte.                 |
+
+### CAMUSIC-G7-T4-01-02-Q5: Match
+
+|                       | English                                                                                                                       | Afrikaans                                                                                                                        |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Question              | Match each performance to its texture.                                                                                        | Pas elke uitvoering by sy tekstuur.                                                                                              |
+| Option a              | One person singing alone, with no instruments                                                                                 | Een persoon wat alleen sing, sonder instrumente                                                                                  |
+| Option b              | A full choir with drums, guitars and a keyboard                                                                               | 'n Volle koor met tromme, kitare en 'n klawerbord                                                                                |
+| Partner p             | Thin texture                                                                                                                  | Dun tekstuur                                                                                                                     |
+| Partner q             | Thick texture                                                                                                                 | Dik tekstuur                                                                                                                     |
+| Answer                | One person singing alone, with no instruments – Thin texture; A full choir with drums, guitars and a keyboard – Thick texture | Een persoon wat alleen sing, sonder instrumente – Dun tekstuur; 'n Volle koor met tromme, kitare en 'n klawerbord – Dik tekstuur |
+| Hint                  | Count the layers of sound.                                                                                                    | Tel die lae klank.                                                                                                               |
+| Why (after answering) | One voice alone has a thin texture. Many voices and instruments together make a thick texture.                                | Een stem alleen het 'n dun tekstuur. Baie stemme en instrumente saam maak 'n dik tekstuur.                                       |
+
+### CAMUSIC-G7-T4-01-02-Q6: True or false
+
+|                                   | English                                                                  | Afrikaans                                                                                |
+| --------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| Question                          | The lyrics of a song are the words that are sung.                        | Die liedwoorde (lirieke) van 'n lied is die woorde wat gesing word.                      |
+| Answer                            | True                                                                     | Waar                                                                                     |
+| Hint                              | Lyrics are not the tune.                                                 | Liedwoorde is nie die wysie nie.                                                         |
+| Why (after answering)             | Lyrics are the words of a song. The melody is the tune they are sung to. | Liedwoorde is die woorde van 'n lied. Die melodie is die wysie waarop hulle gesing word. |
+| Mix-up if false: MUSIC_TERM_MIXUP | Mixes up two music words taught close together.                          | Verwar twee musiekwoorde wat naby mekaar geleer word.                                    |
+
+### CAMUSIC-G7-T4-01-02-Q7: Choose one
+
+|                              | English                                                                                                       | Afrikaans                                                                                                                            |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | A piece of music has a slow tempo, soft dynamics and a low, gentle melody. Which story might it go with best? | 'n Musiekstuk het 'n stadige tempo, sagte dinamiek en 'n lae, sagte melodie. By watter storie pas dit die beste?                     |
+| Option a                     | A busy, happy market day                                                                                      | 'n Besige, vrolike markdag                                                                                                           |
+| Option b                     | A soccer team celebrating a goal                                                                              | 'n Sokkerspan wat 'n doel vier                                                                                                       |
+| Option c                     | A loud thunderstorm                                                                                           | 'n Harde donderstorm                                                                                                                 |
+| Option d ✔                   | A sad goodbye at a train station                                                                              | 'n Hartseer afskeid by 'n treinstasie                                                                                                |
+| Answer                       | A sad goodbye at a train station                                                                              | 'n Hartseer afskeid by 'n treinstasie                                                                                                |
+| Hint                         | How does slow, soft and low music make you feel?                                                              | Hoe laat stadige, sagte en lae musiek jou voel?                                                                                      |
+| Why (after answering)        | Slow, soft, low music often sounds calm or sad, so it suits a sad goodbye better than a busy or loud scene.   | Stadige, sagte, lae musiek klink dikwels kalm of hartseer, dus pas dit beter by 'n hartseer afskeid as by 'n besige of harde toneel. |
+| Mix-up if a: MUSIC_MOOD_LINK | Does not yet link tempo, dynamics and pitch to the mood or story of the music.                                | Verbind nog nie tempo, dinamiek en toonhoogte met die stemming of storie van die musiek nie.                                         |
+| Mix-up if b: MUSIC_MOOD_LINK | Does not yet link tempo, dynamics and pitch to the mood or story of the music.                                | Verbind nog nie tempo, dinamiek en toonhoogte met die stemming of storie van die musiek nie.                                         |
+| Mix-up if c: MUSIC_MOOD_LINK | Does not yet link tempo, dynamics and pitch to the mood or story of the music.                                | Verbind nog nie tempo, dinamiek en toonhoogte met die stemming of storie van die musiek nie.                                         |
+
+### CAMUSIC-G7-T4-01-02-Q8: Put in order
+
+|                       | English                                                                         | Afrikaans                                                                                       |
+| --------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Question              | Put these notes in order from shortest to longest.                              | Rangskik hierdie note van kortste na langste.                                                   |
+| Option a (place 4)    | Dotted minim                                                                    | Gepunteerde halfnoot                                                                            |
+| Option b (place 2)    | Crotchet                                                                        | Kwartnoot                                                                                       |
+| Option c (place 1)    | Quaver                                                                          | Agstenoot                                                                                       |
+| Option d (place 5)    | Semibreve                                                                       | Heelnoot                                                                                        |
+| Option e (place 3)    | Minim                                                                           | Halfnoot                                                                                        |
+| Answer                | Quaver → Crotchet → Minim → Dotted minim → Semibreve                            | Agstenoot → Kwartnoot → Halfnoot → Gepunteerde halfnoot → Heelnoot                              |
+| Hint                  | Half a beat, 1, 2, 3, 4.                                                        | 'n Halwe slag, 1, 2, 3, 4.                                                                      |
+| Why (after answering) | Quaver (half a beat), crotchet (1), minim (2), dotted minim (3), semibreve (4). | Agstenoot ('n halwe slag), kwartnoot (1), halfnoot (2), gepunteerde halfnoot (3), heelnoot (4). |
+
+## CAMUSIC-G7-T4-01-03
+
+### CAMUSIC-G7-T4-01-03-Q1: Choose one
+
+|                               | English                                                                                           | Afrikaans                                                                                                         |
+| ----------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Question                      | How many semiquavers last as long as one crotchet?                                                | Hoeveel sestiendenote duur net so lank soos een kwartnoot?                                                        |
+| Option a ✔                    | 4                                                                                                 | 4                                                                                                                 |
+| Option b                      | 2                                                                                                 | 2                                                                                                                 |
+| Option c                      | 8                                                                                                 | 8                                                                                                                 |
+| Answer                        | 4                                                                                                 | 4                                                                                                                 |
+| Hint                          | A quaver is half a crotchet, and a semiquaver is half a quaver.                                   | 'n Agstenoot is die helfte van 'n kwartnoot, en 'n sestiendenoot is die helfte van 'n agstenoot.                  |
+| Why (after answering)         | Two semiquavers make a quaver, and two quavers make a crotchet, so 4 semiquavers make a crotchet. | Twee sestiendenote maak 'n agstenoot, en twee agstenote maak 'n kwartnoot, dus maak 4 sestiendenote 'n kwartnoot. |
+| Mix-up if b: MUSIC_NOTE_VALUE | Mixes up how long note values last (for example a minim and a crotchet).                          | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot).                                       |
+| Mix-up if c: MUSIC_NOTE_VALUE | Mixes up how long note values last (for example a minim and a crotchet).                          | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot).                                       |
+
+### CAMUSIC-G7-T4-01-03-Q2: Match
+
+|                       | English                                                                                          | Afrikaans                                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| Question              | Match each group of semiquavers to the note it equals.                                           | Pas elke groep sestiendenote by die noot waaraan dit gelyk is.                                               |
+| Option a              | Two semiquavers                                                                                  | Twee sestiendenote                                                                                           |
+| Option b              | Four semiquavers                                                                                 | Vier sestiendenote                                                                                           |
+| Option c              | Eight semiquavers                                                                                | Agt sestiendenote                                                                                            |
+| Partner p             | A quaver                                                                                         | 'n Agstenoot                                                                                                 |
+| Partner q             | A crotchet                                                                                       | 'n Kwartnoot                                                                                                 |
+| Partner r             | A minim                                                                                          | 'n Halfnoot                                                                                                  |
+| Answer                | Two semiquavers – A quaver; Four semiquavers – A crotchet; Eight semiquavers – A minim           | Twee sestiendenote – 'n Agstenoot; Vier sestiendenote – 'n Kwartnoot; Agt sestiendenote – 'n Halfnoot        |
+| Hint                  | Four semiquavers make one beat.                                                                  | Vier sestiendenote maak een slag.                                                                            |
+| Why (after answering) | Two semiquavers = a quaver (half a beat), four = a crotchet (1 beat), eight = a minim (2 beats). | Twee sestiendenote = 'n agstenoot ('n halwe slag), vier = 'n kwartnoot (1 slag), agt = 'n halfnoot (2 slae). |
+
+### CAMUSIC-G7-T4-01-03-Q3: Choose one
+
+|                                | English                                                                                                                  | Afrikaans                                                                                                              |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Over the same stretch of time, one group claps 3 even claps while another group claps 2 even claps. What is this called? | Oor dieselfde tydsduur klap een groep 3 gelyke klappe terwyl 'n ander groep 2 gelyke klappe klap. Wat word dit genoem? |
+| Option a                       | Unison                                                                                                                   | Eenstemmig (unisoon)                                                                                                   |
+| Option b                       | Triple time                                                                                                              | Drieslagmaat                                                                                                           |
+| Option c ✔                     | A polyrhythm                                                                                                             | 'n Poliritme                                                                                                           |
+| Option d                       | A rest                                                                                                                   | 'n Rus                                                                                                                 |
+| Answer                         | A polyrhythm                                                                                                             | 'n Poliritme                                                                                                           |
+| Hint                           | Two different rhythms at once.                                                                                           | Twee verskillende ritmes gelyk.                                                                                        |
+| Why (after answering)          | Playing two or more different rhythms at the same time, like 3 against 2, makes a polyrhythm.                            | Om twee of meer verskillende ritmes gelyk te speel, soos 3 teen 2, maak 'n poliritme.                                  |
+| Mix-up if a: MUSIC_POLYRHYTHM  | Thinks a polyrhythm is one rhythm, or everyone playing the same pattern.                                                 | Dink 'n poliritme is een ritme, of almal wat dieselfde patroon speel.                                                  |
+| Mix-up if b: MUSIC_METER_MIXUP | Mixes up duple, triple and quadruple time.                                                                               | Verwar tweeslag-, drieslag- en vierslagmaat.                                                                           |
+| Mix-up if d: MUSIC_TERM_MIXUP  | Mixes up two music words taught close together.                                                                          | Verwar twee musiekwoorde wat naby mekaar geleer word.                                                                  |
+
+### CAMUSIC-G7-T4-01-03-Q4: True or false
+
+|                                   | English                                                                          | Afrikaans                                                                         |
+| --------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Question                          | A polyrhythm can be made by layering a pattern of 2 against a pattern of 3.      | 'n Poliritme kan gemaak word deur 'n patroon van 2 teen 'n patroon van 3 te laag. |
+| Answer                            | True                                                                             | Waar                                                                              |
+| Hint                              | Poly means many.                                                                 | Poli beteken baie.                                                                |
+| Why (after answering)             | Layering 2 against 3 puts two different rhythms together, which is a polyrhythm. | Om 2 teen 3 te laag, sit twee verskillende ritmes saam, wat 'n poliritme is.      |
+| Mix-up if false: MUSIC_POLYRHYTHM | Thinks a polyrhythm is one rhythm, or everyone playing the same pattern.         | Dink 'n poliritme is een ritme, of almal wat dieselfde patroon speel.             |
+
+### CAMUSIC-G7-T4-01-03-Q5: Choose one
+
+|                               | English                                                                       | Afrikaans                                                                   |
+| ----------------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Question                      | A bar of quadruple time holds 4 crotchet beats. How many semiquavers fill it? | 'n Maat in vierslagmaat hou 4 kwartnootslae. Hoeveel sestiendenote vul dit? |
+| Option a                      | 4                                                                             | 4                                                                           |
+| Option b                      | 8                                                                             | 8                                                                           |
+| Option c                      | 12                                                                            | 12                                                                          |
+| Option d ✔                    | 16                                                                            | 16                                                                          |
+| Answer                        | 16                                                                            | 16                                                                          |
+| Hint                          | Each crotchet beat holds 4 semiquavers.                                       | Elke kwartnootslag hou 4 sestiendenote.                                     |
+| Why (after answering)         | 4 beats x 4 semiquavers = 16 semiquavers.                                     | 4 slae x 4 sestiendenote = 16 sestiendenote.                                |
+| Mix-up if a: MUSIC_NOTE_VALUE | Mixes up how long note values last (for example a minim and a crotchet).      | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot). |
+| Mix-up if b: MUSIC_NOTE_VALUE | Mixes up how long note values last (for example a minim and a crotchet).      | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot). |
+| Mix-up if c: MUSIC_NOTE_VALUE | Mixes up how long note values last (for example a minim and a crotchet).      | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot). |
+
+### CAMUSIC-G7-T4-01-03-Q6: Choose one
+
+|                                | English                                                                             | Afrikaans                                                                    |
+| ------------------------------ | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Question                       | Counting 'do' as the first note, which is the third note of the tonic sol-fa scale? | As 'do' die eerste noot is, watter is die derde noot van die solfa-toonleer? |
+| Option a                       | re                                                                                  | re                                                                           |
+| Option b ✔                     | mi                                                                                  | mi                                                                           |
+| Option c                       | fa                                                                                  | fa                                                                           |
+| Option d                       | so                                                                                  | so                                                                           |
+| Answer                         | mi                                                                                  | mi                                                                           |
+| Hint                           | Do, re, ...                                                                         | Do, re, ...                                                                  |
+| Why (after answering)          | Do (1), re (2), mi (3).                                                             | Do (1), re (2), mi (3).                                                      |
+| Mix-up if a: MUSIC_SOLFA_ORDER | Does not yet know the order of the tonic sol-fa notes.                              | Ken nog nie die volgorde van die solfa-note nie.                             |
+| Mix-up if c: MUSIC_SOLFA_ORDER | Does not yet know the order of the tonic sol-fa notes.                              | Ken nog nie die volgorde van die solfa-note nie.                             |
+| Mix-up if d: MUSIC_SOLFA_ORDER | Does not yet know the order of the tonic sol-fa notes.                              | Ken nog nie die volgorde van die solfa-note nie.                             |
+
+### CAMUSIC-G7-T4-01-03-Q7: Choose all that apply
+
+|                       | English                                                                                                           | Afrikaans                                                                                                        |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Question              | Which notes are shorter than a crotchet?                                                                          | Watter note is korter as 'n kwartnoot?                                                                           |
+| Option a ✔            | Quaver                                                                                                            | Agstenoot                                                                                                        |
+| Option b ✔            | Semiquaver                                                                                                        | Sestiendenoot                                                                                                    |
+| Option c              | Minim                                                                                                             | Halfnoot                                                                                                         |
+| Option d              | Semibreve                                                                                                         | Heelnoot                                                                                                         |
+| Option e              | Dotted minim                                                                                                      | Gepunteerde halfnoot                                                                                             |
+| Answer                | Quaver, Semiquaver                                                                                                | Agstenoot, Sestiendenoot                                                                                         |
+| Hint                  | A crotchet lasts 1 beat.                                                                                          | 'n Kwartnoot duur 1 slag.                                                                                        |
+| Why (after answering) | A quaver (half a beat) and a semiquaver (a quarter of a beat) are shorter than a crotchet. The others are longer. | 'n Agstenoot ('n halwe slag) en 'n sestiendenoot ('n kwart slag) is korter as 'n kwartnoot. Die ander is langer. |
+
+### CAMUSIC-G7-T4-01-03-Q8: Word bank
+
+|                               | English                                                                  | Afrikaans                                                                   |
+| ----------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| Question                      | A note that lasts a quarter of a crotchet beat is called a ___.          | 'n Noot wat 'n kwart van 'n kwartnootslag duur, word 'n ___ genoem.         |
+| Option a ✔                    | semiquaver                                                               | sestiendenoot                                                               |
+| Option b                      | quaver                                                                   | agstenoot                                                                   |
+| Option c                      | minim                                                                    | halfnoot                                                                    |
+| Answer                        | semiquaver                                                               | sestiendenoot                                                               |
+| Hint                          | It is half of a quaver.                                                  | Dit is die helfte van 'n agstenoot.                                         |
+| Why (after answering)         | A semiquaver lasts a quarter of a beat: four of them fill one crotchet.  | 'n Sestiendenoot duur 'n kwart van 'n slag: vier daarvan vul een kwartnoot. |
+| Mix-up if b: MUSIC_NOTE_VALUE | Mixes up how long note values last (for example a minim and a crotchet). | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot). |
+| Mix-up if c: MUSIC_NOTE_VALUE | Mixes up how long note values last (for example a minim and a crotchet). | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot). |
+
+The gap is shown as `___`.
+
+## CAMUSIC-G7-T4-01-04
+
+### CAMUSIC-G7-T4-01-04-Q1: Choose one
+
+|                                  | English                                                                               | Afrikaans                                                                                    |
+| -------------------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Question                         | A graphic score is read from left to right. What does moving from left to right show? | 'n Grafiese partituur word van links na regs gelees. Wat wys die beweging van links na regs? |
+| Option a ✔                       | The order in which sounds happen in time                                              | Die volgorde waarin klanke in tyd gebeur                                                     |
+| Option b                         | How loud the sounds are                                                               | Hoe hard die klanke is                                                                       |
+| Option c                         | How high or low the sounds are                                                        | Hoe hoog of laag die klanke is                                                               |
+| Option d                         | Which clef to use                                                                     | Watter sleutel om te gebruik                                                                 |
+| Answer                           | The order in which sounds happen in time                                              | Die volgorde waarin klanke in tyd gebeur                                                     |
+| Hint                             | Like reading a sentence.                                                              | Soos om 'n sin te lees.                                                                      |
+| Why (after answering)            | In a graphic score, left to right is time: what comes first, and what comes next.     | In 'n grafiese partituur is links na regs tyd: wat eerste kom, en wat volgende kom.          |
+| Mix-up if b: MUSIC_GRAPHIC_SCORE | Does not yet read what the shapes, sizes and positions in a graphic score stand for.  | Lees nog nie waarvoor die vorms, groottes en posisies in 'n grafiese partituur staan nie.    |
+| Mix-up if c: MUSIC_GRAPHIC_SCORE | Does not yet read what the shapes, sizes and positions in a graphic score stand for.  | Lees nog nie waarvoor die vorms, groottes en posisies in 'n grafiese partituur staan nie.    |
+| Mix-up if d: MUSIC_CLEF_MIXUP    | Mixes up the letter names of the treble clef and the bass clef.                       | Verwar die lettername van die diskantsleutel en die bassleutel.                              |
+
+### CAMUSIC-G7-T4-01-04-Q2: Choose one
+
+|                                   | English                                                                                      | Afrikaans                                                                                 |
+| --------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Question                          | In a graphic score, a line slopes upwards from left to right. What does it most likely show? | In 'n grafiese partituur loop 'n lyn van links na regs opwaarts. Wat wys dit waarskynlik? |
+| Option a                          | The music getting slower                                                                     | Die musiek wat stadiger word                                                              |
+| Option b                          | The sound stopping                                                                           | Die klank wat stop                                                                        |
+| Option c ✔                        | The pitch rising, going higher                                                               | Die toonhoogte wat styg, al hoër                                                          |
+| Option d                          | A drum being hit once                                                                        | 'n Drom wat een keer geslaan word                                                         |
+| Answer                            | The pitch rising, going higher                                                               | Die toonhoogte wat styg, al hoër                                                          |
+| Hint                              | Up on the page often means up in sound.                                                      | Op op die bladsy beteken dikwels op in klank.                                             |
+| Why (after answering)             | A line that climbs up the page usually shows the pitch getting higher.                       | 'n Lyn wat op teen die bladsy klim, wys gewoonlik dat die toonhoogte hoër word.           |
+| Mix-up if a: MUSIC_PITCH_DURATION | Mixes up pitch (high or low) with duration (long or short) or speed.                         | Verwar toonhoogte (hoog of laag) met duur (lank of kort) of spoed.                        |
+| Mix-up if b: MUSIC_GRAPHIC_SCORE  | Does not yet read what the shapes, sizes and positions in a graphic score stand for.         | Lees nog nie waarvoor die vorms, groottes en posisies in 'n grafiese partituur staan nie. |
+| Mix-up if d: MUSIC_GRAPHIC_SCORE  | Does not yet read what the shapes, sizes and positions in a graphic score stand for.         | Lees nog nie waarvoor die vorms, groottes en posisies in 'n grafiese partituur staan nie. |
+
+### CAMUSIC-G7-T4-01-04-Q3: True or false
+
+|                                      | English                                                                                                              | Afrikaans                                                                                                                     |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                             | A graphic score is a kind of non-conventional notation, because it does not use the usual staff and notes.           | 'n Grafiese partituur is 'n soort nie-konvensionele notasie, omdat dit nie die gewone notebalk en note gebruik nie.           |
+| Answer                               | True                                                                                                                 | Waar                                                                                                                          |
+| Hint                                 | Conventional means the usual, standard way.                                                                          | Konvensioneel beteken die gewone, standaard manier.                                                                           |
+| Why (after answering)                | Graphic scores use pictures, lines and shapes instead of the standard staff and notes, so they are non-conventional. | Grafiese partiture gebruik prente, lyne en vorms in plaas van die standaard notebalk en note, dus is hulle nie-konvensioneel. |
+| Mix-up if false: MUSIC_GRAPHIC_SCORE | Does not yet read what the shapes, sizes and positions in a graphic score stand for.                                 | Lees nog nie waarvoor die vorms, groottes en posisies in 'n grafiese partituur staan nie.                                     |
+
+### CAMUSIC-G7-T4-01-04-Q4: Match
+
+|                       | English                                                                                                                                             | Afrikaans                                                                                                                                   |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question              | Match each graphic score symbol to what it most likely means.                                                                                       | Pas elke simbool in 'n grafiese partituur by wat dit waarskynlik beteken.                                                                   |
+| Option a              | A shape that grows bigger and bigger                                                                                                                | 'n Vorm wat al hoe groter word                                                                                                              |
+| Option b              | A long, unbroken line                                                                                                                               | 'n Lang, ongebroke lyn                                                                                                                      |
+| Option c              | A row of short dashes                                                                                                                               | 'n Ry kort strepies                                                                                                                         |
+| Partner p             | Short, separate sounds                                                                                                                              | Kort, aparte klanke                                                                                                                         |
+| Partner q             | Getting louder                                                                                                                                      | Harder word                                                                                                                                 |
+| Partner r             | One long, held sound                                                                                                                                | Een lang, aangehoue klank                                                                                                                   |
+| Answer                | A shape that grows bigger and bigger – Getting louder; A long, unbroken line – One long, held sound; A row of short dashes – Short, separate sounds | 'n Vorm wat al hoe groter word – Harder word; 'n Lang, ongebroke lyn – Een lang, aangehoue klank; 'n Ry kort strepies – Kort, aparte klanke |
+| Hint                  | Size, length and breaks all mean something.                                                                                                         | Grootte, lengte en onderbrekings beteken almal iets.                                                                                        |
+| Why (after answering) | A growing shape shows getting louder, a long line shows a long held sound, and short dashes show short, separate sounds.                            | 'n Groeiende vorm wys harder word, 'n lang lyn wys 'n lang aangehoue klank, en kort strepies wys kort, aparte klanke.                       |
+
+### CAMUSIC-G7-T4-01-04-Q5: Put in order
+
+|                       | English                                                                                                                                                              | Afrikaans                                                                                                                                                          |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Question              | A class makes a sound picture of a rainstorm that comes and goes. Put the sounds in order.                                                                           | 'n Klas maak 'n klankprent van 'n reënstorm wat kom en gaan. Rangskik die klanke in volgorde.                                                                      |
+| Option a (place 2)    | Light drizzle: soft finger taps                                                                                                                                      | Ligte motreën: sagte vingertikke                                                                                                                                   |
+| Option b (place 3)    | Heavy rain and thunder: loud drumming                                                                                                                                | Swaar reën en donder: harde tromspel                                                                                                                               |
+| Option c (place 4)    | The rain fades away: soft taps again                                                                                                                                 | Die reën sterf weg: weer sagte tikke                                                                                                                               |
+| Option d (place 1)    | A gentle wind before the rain: soft 'whoosh' sounds                                                                                                                  | 'n Sagte wind voor die reën: sagte 'woesj'-klanke                                                                                                                  |
+| Answer                | A gentle wind before the rain: soft 'whoosh' sounds → Light drizzle: soft finger taps → Heavy rain and thunder: loud drumming → The rain fades away: soft taps again | 'n Sagte wind voor die reën: sagte 'woesj'-klanke → Ligte motreën: sagte vingertikke → Swaar reën en donder: harde tromspel → Die reën sterf weg: weer sagte tikke |
+| Hint                  | The storm builds up, reaches its loudest, then dies away.                                                                                                            | Die storm bou op, bereik sy hardste, en sterf dan weg.                                                                                                             |
+| Why (after answering) | A storm that comes and goes builds from wind, to drizzle, to heavy rain, then fades away again.                                                                      | 'n Storm wat kom en gaan, bou op van wind, na motreën, na swaar reën, en sterf dan weer weg.                                                                       |
+
+### CAMUSIC-G7-T4-01-04-Q6: Choose one
+
+|                                  | English                                                                                                                | Afrikaans                                                                                                              |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Question                         | In African drumming, the lead drummer plays a pattern and the group answers with its own pattern. What is this called? | In Afrika-tromspel speel die leiertromspeler 'n patroon en die groep antwoord met sy eie patroon. Wat word dit genoem? |
+| Option a                         | A polyrhythm                                                                                                           | 'n Poliritme                                                                                                           |
+| Option b ✔                       | Call and response                                                                                                      | Roep en antwoord                                                                                                       |
+| Option c                         | A riff                                                                                                                 | 'n Riff                                                                                                                |
+| Option d                         | A graphic score                                                                                                        | 'n Grafiese partituur                                                                                                  |
+| Answer                           | Call and response                                                                                                      | Roep en antwoord                                                                                                       |
+| Hint                             | One calls, the others reply.                                                                                           | Een roep, die ander antwoord.                                                                                          |
+| Why (after answering)            | When a leader plays or sings and a group answers, it is call and response.                                             | Wanneer 'n leier speel of sing en 'n groep antwoord, is dit roep en antwoord.                                          |
+| Mix-up if a: MUSIC_POLYRHYTHM    | Thinks a polyrhythm is one rhythm, or everyone playing the same pattern.                                               | Dink 'n poliritme is een ritme, of almal wat dieselfde patroon speel.                                                  |
+| Mix-up if c: MUSIC_REPEAT_TERMS  | Mixes up ostinato, riff, improvisation, call and response, and question and answer.                                    | Verwar ostinato, riff, improvisasie, roep en antwoord, en vraag en antwoord.                                           |
+| Mix-up if d: MUSIC_GRAPHIC_SCORE | Does not yet read what the shapes, sizes and positions in a graphic score stand for.                                   | Lees nog nie waarvoor die vorms, groottes en posisies in 'n grafiese partituur staan nie.                              |
+
+### CAMUSIC-G7-T4-01-04-Q7: True or false
+
+|                                   | English                                                                                  | Afrikaans                                                                                        |
+| --------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                          | A djembe is a drum that is usually played with the bare hands.                           | 'n Djembe is 'n drom wat gewoonlik met die kaal hande gespeel word.                              |
+| Answer                            | True                                                                                     | Waar                                                                                             |
+| Hint                              | Think of how the drummer makes the sound.                                                | Dink aan hoe die tromspeler die klank maak.                                                      |
+| Why (after answering)             | The djembe, a goblet-shaped drum from West Africa, is played with the hands, not sticks. | Die djembe, 'n bekervormige drom uit Wes-Afrika, word met die hande gespeel, nie met stokke nie. |
+| Mix-up if false: MUSIC_TERM_MIXUP | Mixes up two music words taught close together.                                          | Verwar twee musiekwoorde wat naby mekaar geleer word.                                            |
+
+### CAMUSIC-G7-T4-01-04-Q8: Choose all that apply
+
+|                       | English                                                                                                             | Afrikaans                                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Question              | Which can be used in a graphic score?                                                                               | Watter kan in 'n grafiese partituur gebruik word?                                                                         |
+| Option a ✔            | Pictures                                                                                                            | Prente                                                                                                                    |
+| Option b ✔            | Lines and shapes                                                                                                    | Lyne en vorms                                                                                                             |
+| Option c ✔            | Colours                                                                                                             | Kleure                                                                                                                    |
+| Option d              | Only notes on a staff                                                                                               | Net note op 'n notebalk                                                                                                   |
+| Answer                | Pictures, Lines and shapes, Colours                                                                                 | Prente, Lyne en vorms, Kleure                                                                                             |
+| Hint                  | A graphic score is non-conventional notation.                                                                       | 'n Grafiese partituur is nie-konvensionele notasie.                                                                       |
+| Why (after answering) | Graphic scores can use pictures, lines, shapes and colours. A score with only staff notes is conventional notation. | Grafiese partiture kan prente, lyne, vorms en kleure gebruik. 'n Partituur met net notebalknote is konvensionele notasie. |
+
+## CAMUSIC-G7-T4-02-01
+
+### CAMUSIC-G7-T4-02-01-Q1: Choose one
+
+|                                 | English                                                                                           | Afrikaans                                                                                           |
+| ------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                        | A short musical pattern that repeats over and over, often in the background, is called ...        | 'n Kort musiekpatroon wat oor en oor herhaal, dikwels in die agtergrond, word ... genoem.           |
+| Option a ✔                      | an ostinato                                                                                       | 'n ostinato                                                                                         |
+| Option b                        | an improvisation                                                                                  | 'n improvisasie                                                                                     |
+| Option c                        | a polyrhythm                                                                                      | 'n poliritme                                                                                        |
+| Option d                        | a lyric                                                                                           | 'n liedwoord                                                                                        |
+| Answer                          | an ostinato                                                                                       | 'n ostinato                                                                                         |
+| Hint                            | Think of a pattern that keeps going round and round.                                              | Dink aan 'n patroon wat aanhou rondgaan.                                                            |
+| Why (after answering)           | An ostinato is a short pattern repeated again and again. Other music is often built on top of it. | 'n Ostinato is 'n kort patroon wat oor en oor herhaal word. Ander musiek word dikwels daarbo gebou. |
+| Mix-up if b: MUSIC_REPEAT_TERMS | Mixes up ostinato, riff, improvisation, call and response, and question and answer.               | Verwar ostinato, riff, improvisasie, roep en antwoord, en vraag en antwoord.                        |
+| Mix-up if c: MUSIC_POLYRHYTHM   | Thinks a polyrhythm is one rhythm, or everyone playing the same pattern.                          | Dink 'n poliritme is een ritme, of almal wat dieselfde patroon speel.                               |
+| Mix-up if d: MUSIC_TERM_MIXUP   | Mixes up two music words taught close together.                                                   | Verwar twee musiekwoorde wat naby mekaar geleer word.                                               |
+
+### CAMUSIC-G7-T4-02-01-Q2: True or false
+
+|                                     | English                                                                             | Afrikaans                                                                                                      |
+| ----------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Question                            | To improvise means to make up music on the spot, without writing it down first.     | Om te improviseer beteken om musiek op die ingewing van die oomblik te maak, sonder om dit eers neer te skryf. |
+| Answer                              | True                                                                                | Waar                                                                                                           |
+| Hint                                | Is it planned beforehand?                                                           | Word dit vooraf beplan?                                                                                        |
+| Why (after answering)               | Improvising is creating music in the moment, often over an ostinato or riff.        | Om te improviseer, is om musiek in die oomblik te skep, dikwels oor 'n ostinato of riff.                       |
+| Mix-up if false: MUSIC_REPEAT_TERMS | Mixes up ostinato, riff, improvisation, call and response, and question and answer. | Verwar ostinato, riff, improvisasie, roep en antwoord, en vraag en antwoord.                                   |
+
+### CAMUSIC-G7-T4-02-01-Q3: Match
+
+|                       | English                                                                                                                                                                                                                  | Afrikaans                                                                                                                                                                                                                             |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question              | Match each music idea to its meaning.                                                                                                                                                                                    | Pas elke musiekidee by sy betekenis.                                                                                                                                                                                                  |
+| Option a              | Melodic question and answer                                                                                                                                                                                              | Melodiese vraag en antwoord                                                                                                                                                                                                           |
+| Option b              | Melodic repetition                                                                                                                                                                                                       | Melodiese herhaling                                                                                                                                                                                                                   |
+| Option c              | Riff                                                                                                                                                                                                                     | Riff                                                                                                                                                                                                                                  |
+| Partner p             | The same tune is played or sung again                                                                                                                                                                                    | Dieselfde wysie word weer gespeel of gesing                                                                                                                                                                                           |
+| Partner q             | A short, catchy repeated pattern, often in popular music                                                                                                                                                                 | 'n Kort, pakkende herhaalde patroon, dikwels in populêre musiek                                                                                                                                                                       |
+| Partner r             | One phrase sounds unfinished and the next phrase completes it                                                                                                                                                            | Een frase klink onvoltooid en die volgende frase voltooi dit                                                                                                                                                                          |
+| Answer                | Melodic question and answer – One phrase sounds unfinished and the next phrase completes it; Melodic repetition – The same tune is played or sung again; Riff – A short, catchy repeated pattern, often in popular music | Melodiese vraag en antwoord – Een frase klink onvoltooid en die volgende frase voltooi dit; Melodiese herhaling – Dieselfde wysie word weer gespeel of gesing; Riff – 'n Kort, pakkende herhaalde patroon, dikwels in populêre musiek |
+| Hint                  | Answering, repeating, and a catchy pattern.                                                                                                                                                                              | Antwoord, herhaal, en 'n pakkende patroon.                                                                                                                                                                                            |
+| Why (after answering) | In question and answer, one phrase sounds unfinished and the next completes it. Repetition plays a tune again. A riff is a short, catchy repeated pattern.                                                               | In vraag en antwoord klink een frase onvoltooid en die volgende voltooi dit. Herhaling speel 'n wysie weer. 'n Riff is 'n kort, pakkende herhaalde patroon.                                                                           |
+
+### CAMUSIC-G7-T4-02-01-Q4: Choose one
+
+|                                  | English                                                                                                                                     | Afrikaans                                                                                                                                   |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                         | One singer sings a phrase that ends on 'so', and it sounds unfinished. A second singer answers with a phrase that ends on 'do'. This is ... | Een sanger sing 'n frase wat op 'so' eindig, en dit klink onvoltooid. 'n Tweede sanger antwoord met 'n frase wat op 'do' eindig. Dit is ... |
+| Option a                         | an ostinato                                                                                                                                 | 'n ostinato                                                                                                                                 |
+| Option b                         | unison                                                                                                                                      | eenstemmig (unisoon)                                                                                                                        |
+| Option c ✔                       | melodic question and answer                                                                                                                 | melodiese vraag en antwoord                                                                                                                 |
+| Option d                         | a graphic score                                                                                                                             | 'n grafiese partituur                                                                                                                       |
+| Answer                           | melodic question and answer                                                                                                                 | melodiese vraag en antwoord                                                                                                                 |
+| Hint                             | 'Do' is the home note, so ending on it sounds finished.                                                                                     | 'Do' is die tuisnoot, dus klink dit voltooid as 'n frase daarop eindig.                                                                     |
+| Why (after answering)            | The first phrase asks (it ends away from home) and the second answers (it ends on 'do', the home note).                                     | Die eerste frase vra (dit eindig weg van die tuisnoot) en die tweede antwoord (dit eindig op 'do', die tuisnoot).                           |
+| Mix-up if a: MUSIC_REPEAT_TERMS  | Mixes up ostinato, riff, improvisation, call and response, and question and answer.                                                         | Verwar ostinato, riff, improvisasie, roep en antwoord, en vraag en antwoord.                                                                |
+| Mix-up if b: MUSIC_TERM_MIXUP    | Mixes up two music words taught close together.                                                                                             | Verwar twee musiekwoorde wat naby mekaar geleer word.                                                                                       |
+| Mix-up if d: MUSIC_GRAPHIC_SCORE | Does not yet read what the shapes, sizes and positions in a graphic score stand for.                                                        | Lees nog nie waarvoor die vorms, groottes en posisies in 'n grafiese partituur staan nie.                                                   |
+
+### CAMUSIC-G7-T4-02-01-Q5: Choose one
+
+|                                 | English                                                                                                    | Afrikaans                                                                                                    |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Question                        | A class writes four-line song lyrics about a social issue. Which topic is a social issue?                  | 'n Klas skryf vierreël-liedwoorde oor 'n sosiale kwessie. Watter onderwerp is 'n sosiale kwessie?            |
+| Option a                        | The colour of a guitar                                                                                     | Die kleur van 'n kitaar                                                                                      |
+| Option b ✔                      | Keeping the rivers in our town free of litter                                                              | Om die riviere in ons dorp vry van rommel te hou                                                             |
+| Option c                        | The names of the notes on the treble clef                                                                  | Die name van die note op die diskantsleutel                                                                  |
+| Option d                        | How many beats a minim lasts                                                                               | Hoeveel slae 'n halfnoot duur                                                                                |
+| Answer                          | Keeping the rivers in our town free of litter                                                              | Om die riviere in ons dorp vry van rommel te hou                                                             |
+| Hint                            | A social issue is a problem that affects a community.                                                      | 'n Sosiale kwessie is 'n probleem wat 'n gemeenskap raak.                                                    |
+| Why (after answering)           | Litter in rivers affects a whole community, so it is a social issue. The others are facts or descriptions. | Rommel in riviere raak 'n hele gemeenskap, dus is dit 'n sosiale kwessie. Die ander is feite of beskrywings. |
+| Mix-up if a: MUSIC_SOCIAL_ISSUE | Does not yet tell a social issue (a problem that affects a community) apart from other song topics.        | Onderskei nog nie 'n sosiale kwessie ('n probleem wat 'n gemeenskap raak) van ander liedonderwerpe nie.      |
+| Mix-up if c: MUSIC_SOCIAL_ISSUE | Does not yet tell a social issue (a problem that affects a community) apart from other song topics.        | Onderskei nog nie 'n sosiale kwessie ('n probleem wat 'n gemeenskap raak) van ander liedonderwerpe nie.      |
+| Mix-up if d: MUSIC_SOCIAL_ISSUE | Does not yet tell a social issue (a problem that affects a community) apart from other song topics.        | Onderskei nog nie 'n sosiale kwessie ('n probleem wat 'n gemeenskap raak) van ander liedonderwerpe nie.      |
+
+### CAMUSIC-G7-T4-02-01-Q6: Choose one
+
+|                                  | English                                                                              | Afrikaans                                                                                     |
+| -------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| Question                         | In the last verse of a song, more instruments and voices join in. What changes most? | In die laaste vers van 'n lied sluit meer instrumente en stemme aan. Wat verander die meeste? |
+| Option a ✔                       | The texture gets thicker                                                             | Die tekstuur word dikker                                                                      |
+| Option b                         | The tempo gets slower                                                                | Die tempo word stadiger                                                                       |
+| Option c                         | The meter changes to triple time                                                     | Die tydmaat verander na drieslagmaat                                                          |
+| Option d                         | The pitch gets lower                                                                 | Die toonhoogte word laer                                                                      |
+| Answer                           | The texture gets thicker                                                             | Die tekstuur word dikker                                                                      |
+| Hint                             | More layers of sound.                                                                | Meer lae klank.                                                                               |
+| Why (after answering)            | Adding instruments and voices adds layers, so the texture gets thicker.              | Om instrumente en stemme by te voeg, voeg lae by, dus word die tekstuur dikker.               |
+| Mix-up if b: MUSIC_TEXTURE_MIXUP | Mixes up texture (how many layers of sound) with tempo, dynamics or pitch.           | Verwar tekstuur (hoeveel lae klank) met tempo, dinamiek of toonhoogte.                        |
+| Mix-up if c: MUSIC_METER_MIXUP   | Mixes up duple, triple and quadruple time.                                           | Verwar tweeslag-, drieslag- en vierslagmaat.                                                  |
+| Mix-up if d: MUSIC_TEXTURE_MIXUP | Mixes up texture (how many layers of sound) with tempo, dynamics or pitch.           | Verwar tekstuur (hoeveel lae klank) met tempo, dinamiek of toonhoogte.                        |
+
+### CAMUSIC-G7-T4-02-01-Q7: Choose one
+
+|                               | English                                                                            | Afrikaans                                                                               |
+| ----------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Question                      | Which note sits on the bottom line of the bass clef?                               | Watter noot sit op die onderste lyn van die bassleutel?                                 |
+| Option a                      | E                                                                                  | E                                                                                       |
+| Option b                      | A                                                                                  | A                                                                                       |
+| Option c                      | F                                                                                  | F                                                                                       |
+| Option d ✔                    | G                                                                                  | G                                                                                       |
+| Answer                        | G                                                                                  | G                                                                                       |
+| Hint                          | Think of the bass clef line notes, starting at the bottom.                         | Dink aan die bassleutel se lynnote, van onder af.                                       |
+| Why (after answering)         | The bottom line of the bass clef is G. E is the bottom line of the treble clef.    | Die onderste lyn van die bassleutel is G. E is die onderste lyn van die diskantsleutel. |
+| Mix-up if a: MUSIC_CLEF_MIXUP | Mixes up the letter names of the treble clef and the bass clef.                    | Verwar die lettername van die diskantsleutel en die bassleutel.                         |
+| Mix-up if b: MUSIC_LINE_SPACE | Mixes up notes on the lines with notes in the spaces, or counts the lines wrongly. | Verwar note op die lyne met note in die spasies, of tel die lyne verkeerd.              |
+| Mix-up if c: MUSIC_LINE_SPACE | Mixes up notes on the lines with notes in the spaces, or counts the lines wrongly. | Verwar note op die lyne met note in die spasies, of tel die lyne verkeerd.              |
+
+### CAMUSIC-G7-T4-02-01-Q8: Choose one
+
+|                               | English                                                                                                    | Afrikaans                                                                                                          |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Question                      | A drummer plays the pattern 'crotchet, crotchet, minim' twice. How many crotchet beats is that altogether? | 'n Tromspeler speel die patroon 'kwartnoot, kwartnoot, halfnoot' twee keer. Hoeveel kwartnootslae is dit altesaam? |
+| Option a                      | 4                                                                                                          | 4                                                                                                                  |
+| Option b                      | 6                                                                                                          | 6                                                                                                                  |
+| Option c ✔                    | 8                                                                                                          | 8                                                                                                                  |
+| Option d                      | 10                                                                                                         | 10                                                                                                                 |
+| Answer                        | 8                                                                                                          | 8                                                                                                                  |
+| Hint                          | Work out one pattern first, then remember it is played twice.                                              | Werk eers een patroon uit, en onthou dan dit word twee keer gespeel.                                               |
+| Why (after answering)         | One pattern is 1 + 1 + 2 = 4 beats. Played twice, that is 8 beats.                                         | Een patroon is 1 + 1 + 2 = 4 slae. Twee keer gespeel, is dit 8 slae.                                               |
+| Mix-up if a: MUSIC_MISREAD    | Misreads the question, for example counts a pattern once when it is played twice.                          | Lees die vraag verkeerd, byvoorbeeld tel 'n patroon een keer wanneer dit twee keer gespeel word.                   |
+| Mix-up if b: MUSIC_NOTE_VALUE | Mixes up how long note values last (for example a minim and a crotchet).                                   | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot).                                        |
+| Mix-up if d: MUSIC_NOTE_VALUE | Mixes up how long note values last (for example a minim and a crotchet).                                   | Verwar hoe lank nootwaardes duur (byvoorbeeld 'n halfnoot en 'n kwartnoot).                                        |
+
 ## Classroom only (no questions)
 
-| Objective           | Why                                                                                                                                        |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| CAMUSIC-G7-T1-02-01 | Repeats theory practised in an earlier week (clefs, note values, sol-fa, graphic scores), with singing, clapping or playing done in class. |
-| CAMUSIC-G7-T1-03-02 | Listening to real music and responding by clapping, humming, moving or describing it: needs live or recorded music, done in class.         |
-| CAMUSIC-G7-T1-03-03 | Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped.                                          |
-| CAMUSIC-G7-T1-04-01 | An assessment, revision or task row, not a new skill.                                                                                      |
-| CAMUSIC-G7-T2-01-02 | Listening to real music and responding by clapping, humming, moving or describing it: needs live or recorded music, done in class.         |
-| CAMUSIC-G7-T2-01-04 | Listening to real music and responding by clapping, humming, moving or describing it: needs live or recorded music, done in class.         |
-| CAMUSIC-G7-T2-01-05 | Listening to real music and responding by clapping, humming, moving or describing it: needs live or recorded music, done in class.         |
-| CAMUSIC-G7-T2-01-06 | Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped.                                          |
-| CAMUSIC-G7-T2-01-07 | Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped.                                          |
-| CAMUSIC-G7-T2-01-08 | Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped.                                          |
-| CAMUSIC-G7-T2-02-01 | An assessment, revision or task row, not a new skill.                                                                                      |
-| CAMUSIC-G7-T3-01-02 | Repeats theory practised in an earlier week (clefs, note values, sol-fa, graphic scores), with singing, clapping or playing done in class. |
-| CAMUSIC-G7-T3-01-05 | Repeats theory practised in an earlier week (clefs, note values, sol-fa, graphic scores), with singing, clapping or playing done in class. |
-| CAMUSIC-G7-T3-01-06 | Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped.                                          |
-| CAMUSIC-G7-T3-01-07 | Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped.                                          |
-| CAMUSIC-G7-T3-02-01 | An assessment, revision or task row, not a new skill.                                                                                      |
-| CAMUSIC-G7-T4-01-01 | Repeats theory practised in an earlier week (clefs, note values, sol-fa, graphic scores), with singing, clapping or playing done in class. |
-| CAMUSIC-G7-T4-01-02 | Repeats theory practised in an earlier week (clefs, note values, sol-fa, graphic scores), with singing, clapping or playing done in class. |
-| CAMUSIC-G7-T4-01-03 | Repeats theory practised in an earlier week (clefs, note values, sol-fa, graphic scores), with singing, clapping or playing done in class. |
-| CAMUSIC-G7-T4-01-04 | Repeats theory practised in an earlier week (clefs, note values, sol-fa, graphic scores), with singing, clapping or playing done in class. |
-| CAMUSIC-G7-T4-01-05 | Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped.                                          |
-| CAMUSIC-G7-T4-01-06 | Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped.                                          |
-| CAMUSIC-G7-T4-01-07 | Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped.                                          |
-| CAMUSIC-G7-T4-02-01 | An assessment, revision or task row, not a new skill.                                                                                      |
+| Objective           | Why                                                                                                                                                                                                |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CAMUSIC-G7-T1-02-01 | Repeats theory practised in an earlier week (clefs, note values, sol-fa, graphic scores), with singing, clapping or playing done in class.                                                         |
+| CAMUSIC-G7-T1-03-02 | Listening to real music and responding by clapping, humming, moving or describing it: needs live or recorded music, done in class.                                                                 |
+| CAMUSIC-G7-T1-03-03 | Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped.                                                                                                  |
+| CAMUSIC-G7-T1-04-01 | An assessment, revision or task row, not a new skill.                                                                                                                                              |
+| CAMUSIC-G7-T2-01-02 | Listening to real music and responding by clapping, humming, moving or describing it: needs live or recorded music, done in class.                                                                 |
+| CAMUSIC-G7-T2-01-04 | Listening to real music and responding by clapping, humming, moving or describing it: needs live or recorded music, done in class.                                                                 |
+| CAMUSIC-G7-T2-01-05 | Listening to real music and responding by clapping, humming, moving or describing it: needs live or recorded music, done in class.                                                                 |
+| CAMUSIC-G7-T2-01-06 | Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped.                                                                                                  |
+| CAMUSIC-G7-T2-01-07 | Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped.                                                                                                  |
+| CAMUSIC-G7-T2-01-08 | Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped.                                                                                                  |
+| CAMUSIC-G7-T2-02-01 | An assessment, revision or task row, not a new skill.                                                                                                                                              |
+| CAMUSIC-G7-T3-01-02 | Repeats theory practised in an earlier week (clefs, note values, sol-fa, graphic scores), with singing, clapping or playing done in class.                                                         |
+| CAMUSIC-G7-T3-01-05 | Repeats theory practised in an earlier week (clefs, note values, sol-fa, graphic scores), with singing, clapping or playing done in class.                                                         |
+| CAMUSIC-G7-T3-01-06 | Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped.                                                                                                  |
+| CAMUSIC-G7-T3-01-07 | Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped.                                                                                                  |
+| CAMUSIC-G7-T3-02-01 | An assessment, revision or task row, not a new skill.                                                                                                                                              |
+| CAMUSIC-G7-T4-01-05 | Creating and performing music (improvising on an ostinato or riff, sound pictures, writing a song): done in class. The words ostinato, riff and improvise are practised under CAMUSIC-G7-T4-02-01. |
+| CAMUSIC-G7-T4-01-06 | Continues the previous week's creating and performing (improvising, sound pictures, song writing): done in class, not tapped.                                                                      |
+| CAMUSIC-G7-T4-01-07 | Continues the previous week's creating and performing (improvising, sound pictures, song writing): done in class, not tapped.                                                                      |

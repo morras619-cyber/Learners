@@ -3,6 +3,52 @@
   "subject": "CADANCE",
   "grade": 7,
   "note": "Grade 7 Creative Arts: Dance (Stage 38e). Theory only (Stage 38 flag 4: music in words, no staff drawing); making and performing stay in class. Afrikaans terms follow the KABV Skeppende Kunste (2011). Draft, not teacher-reviewed.",
+  "mixUps": {
+    "DANCE_LOCOMOTOR_MIXUP": {
+      "en": "Mixes up locomotor movements (travelling from place to place) with non-locomotor movements (on the spot).",
+      "af": "Verwar lokomotoriese bewegings (van plek tot plek) met nie-lokomotoriese bewegings (op die plek)."
+    },
+    "DANCE_BODY_CARE_GAP": {
+      "en": "Does not yet link a part of the dance class (warm-up, floor work, cool-down) to what it does for the body.",
+      "af": "Verbind nog nie 'n deel van die dansklas (opwarming, vloerwerk, afkoeling) met wat dit vir die liggaam doen nie."
+    },
+    "DANCE_SAFETY_MISS": {
+      "en": "Misses a safety rule of the dance class, such as landing softly or keeping the floor clear.",
+      "af": "Mis 'n veiligheidsreël van die dansklas, soos sag land of die vloer skoon hou."
+    },
+    "DANCE_POSTURE_MYTH": {
+      "en": "Thinks a stiff, locked, arched or slouched body is good posture.",
+      "af": "Dink 'n stywe, gesluite, geholde of krom liggaam is goeie postuur."
+    },
+    "DANCE_ELEMENT_MIXUP": {
+      "en": "Mixes up the dance elements space, time and force (energy).",
+      "af": "Verwar die danselemente ruimte, tyd en krag (energie)."
+    },
+    "DANCE_SPACE_TERMS": {
+      "en": "Mixes up the parts of space: level, direction, pathway, shape and dimension (size).",
+      "af": "Verwar die dele van ruimte: vlak, rigting, baan, vorm en dimensie (grootte)."
+    },
+    "DANCE_TERM_MIXUP": {
+      "en": "Mixes up two dance terms that are taught close together.",
+      "af": "Verwar twee dansterme wat naby mekaar geleer word."
+    },
+    "DANCE_POSITION_MIXUP": {
+      "en": "Mixes up parallel feet (pointing straight forward) with turned-out legs (rotated outwards from the hips).",
+      "af": "Verwar parallelle voete (reguit vorentoe) met uitgedraaide bene (uitwaarts gedraai vanaf die heupe)."
+    },
+    "DANCE_STYLE_MIXUP": {
+      "en": "Mixes up the features or origins of different dance styles.",
+      "af": "Verwar die kenmerke of oorsprong van verskillende dansstyle."
+    },
+    "DANCE_STIMULUS_MIXUP": {
+      "en": "Mixes up the stimulus (the starting idea for a dance) with other dance words.",
+      "af": "Verwar die stimulus (die beginidee vir 'n dans) met ander danswoorde."
+    },
+    "DANCE_MEANING_MISSED": {
+      "en": "Does not yet see that movement and eye focus in a dance can carry meaning.",
+      "af": "Sien nog nie dat beweging en oogfokus in 'n dans betekenis kan dra nie."
+    }
+  },
   "questions": [
     {
       "id": "CADANCE-G7-T1-01-01-Q1",
@@ -714,6 +760,743 @@
         "why": "Alle style gebruik die liggaam, die danselemente en ritme. Spitsskoene behoort net tot ballet."
       },
       "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "CADANCE-G7-T4-01-01-Q1",
+      "objective": "CADANCE-G7-T4-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which way of landing from a small jump is safest?",
+        "options": {
+          "a": "Flat feet with straight, locked knees",
+          "b": "Heels first with straight legs",
+          "c": "Toes, then the ball of the foot, then the heel, bending the knees",
+          "d": "Staying high on the toes without bending"
+        },
+        "hint": "Think of rolling down through the foot and bending to soften the landing.",
+        "why": "Rolling toe-ball-heel and bending the knees soaks up the shock and protects the joints."
+      },
+      "af": {
+        "prompt": "Watter manier om ná 'n klein sprong te land, is die veiligste?",
+        "options": {
+          "a": "Plat voete met reguit, gesluite knieë",
+          "b": "Hakke eerste met reguit bene",
+          "c": "Tone, dan die bal van die voet, dan die hak, en buig die knieë",
+          "d": "Hoog op die tone bly sonder om te buig"
+        },
+        "hint": "Dink daaraan om deur die voet af te rol en te buig om die landing sag te maak.",
+        "why": "Om tone-bal-hak af te rol en die knieë te buig, vang die skok op en beskerm die gewrigte."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "DANCE_SAFETY_MISS",
+        "b": "DANCE_SAFETY_MISS",
+        "d": "DANCE_SAFETY_MISS"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T4-01-01-Q2",
+      "objective": "CADANCE-G7-T4-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which belong to the conventions (agreed rules) of a dance class?",
+        "options": {
+          "a": "Greeting the teacher and class at the start",
+          "b": "Wearing clothes you can move freely in",
+          "c": "Running into the space before the warm-up starts",
+          "d": "Taking off jewellery before dancing",
+          "e": "Chewing gum while dancing"
+        },
+        "hint": "Think about safety and respect.",
+        "why": "Conventions keep everyone safe and show respect: greeting, the right clothes, and no jewellery or gum."
+      },
+      "af": {
+        "prompt": "Watter hoort by die konvensies (afgespreekte reëls) van 'n dansklas?",
+        "options": {
+          "a": "Die onderwyser en klas aan die begin groet",
+          "b": "Klere dra waarin jy vrylik kan beweeg",
+          "c": "Die ruimte instorm voor die opwarming begin",
+          "d": "Juwele afhaal voor jy dans",
+          "e": "Kougom kou terwyl jy dans"
+        },
+        "hint": "Dink aan veiligheid en respek.",
+        "why": "Konvensies hou almal veilig en wys respek: groet, die regte klere, en geen juwele of kougom nie."
+      },
+      "answer": ["a", "b", "d"]
+    },
+    {
+      "id": "CADANCE-G7-T4-01-01-Q3",
+      "objective": "CADANCE-G7-T4-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Swinging the arms while standing in one place is a locomotor movement.",
+        "hint": "Does the dancer travel to a new place?",
+        "why": "It stays on the spot, so it is non-locomotor. Locomotor movements travel, like walking or leaping."
+      },
+      "af": {
+        "prompt": "Om die arms te swaai terwyl jy op een plek staan, is 'n lokomotoriese beweging.",
+        "hint": "Beweeg die danser na 'n nuwe plek?",
+        "why": "Dit bly op die plek, dus is dit nie-lokomotories. Lokomotoriese bewegings verplaas, soos loop of spring."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "DANCE_LOCOMOTOR_MIXUP"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T4-01-01-Q4",
+      "objective": "CADANCE-G7-T4-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Before class, a dancer sees a schoolbag lying in the dance space. What should she do first?",
+        "options": {
+          "a": "Dance around it carefully",
+          "b": "Move it to the side so the floor is clear",
+          "c": "Use it as a prop in the warm-up",
+          "d": "Leave it, because the teacher will see it"
+        },
+        "hint": "What could make someone trip?",
+        "why": "A clear floor is part of a safe dance environment: nobody can trip or land on something."
+      },
+      "af": {
+        "prompt": "Voor die klas sien 'n danser 'n skooltas in die dansruimte lê. Wat moet sy eerste doen?",
+        "options": {
+          "a": "Versigtig om dit dans",
+          "b": "Skuif dit eenkant toe sodat die vloer skoon is",
+          "c": "Gebruik dit as 'n rekwisiet in die opwarming",
+          "d": "Los dit, want die onderwyser sal dit sien"
+        },
+        "hint": "Waaroor kan iemand struikel?",
+        "why": "'n Skoon vloer is deel van 'n veilige dansomgewing: niemand kan struikel of op iets land nie."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DANCE_SAFETY_MISS",
+        "c": "DANCE_SAFETY_MISS",
+        "d": "DANCE_SAFETY_MISS"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T4-01-01-Q5",
+      "objective": "CADANCE-G7-T4-01-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put these parts of a dance class in the right order.",
+        "options": {
+          "a": "Jumps",
+          "b": "Cooling down",
+          "c": "Warm-up",
+          "d": "Floor work"
+        },
+        "hint": "Start gently, build up to jumping, end calmly.",
+        "why": "The warm-up prepares the body, floor work builds strength and flexibility, jumps come when the body is ready, and cooling down ends the class."
+      },
+      "af": {
+        "prompt": "Rangskik hierdie dele van 'n dansklas in die regte volgorde.",
+        "options": {
+          "a": "Spronge",
+          "b": "Afkoeling",
+          "c": "Opwarming",
+          "d": "Vloerwerk"
+        },
+        "hint": "Begin saggies, bou op na spring, eindig kalm.",
+        "why": "Die opwarming berei die liggaam voor, vloerwerk bou krag en soepelheid, spronge kom wanneer die liggaam gereed is, en die afkoeling sluit die klas af."
+      },
+      "answer": ["c", "d", "a", "b"]
+    },
+    {
+      "id": "CADANCE-G7-T4-01-01-Q6",
+      "objective": "CADANCE-G7-T4-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which instruction helps a dancer find good posture and alignment?",
+        "options": {
+          "a": "Push your stomach forward and arch your back",
+          "b": "Lock your knees back as far as they go",
+          "c": "Let your shoulders round forward to relax",
+          "d": "Imagine a string gently pulling the top of your head up"
+        },
+        "hint": "Good alignment lines up head, shoulders and hips.",
+        "why": "Lengthening up through the head lines up the head, shoulders and hips, while the knees stay soft."
+      },
+      "af": {
+        "prompt": "Watter opdrag help 'n danser om goeie postuur en liggaamsbelyning te kry?",
+        "options": {
+          "a": "Druk jou maag vorentoe en hol jou rug",
+          "b": "Sluit jou knieë so ver agtertoe as wat hulle gaan",
+          "c": "Laat jou skouers vorentoe rond om te ontspan",
+          "d": "Verbeel jou 'n tou trek die bokant van jou kop saggies op"
+        },
+        "hint": "Goeie belyning bring kop, skouers en heupe in lyn.",
+        "why": "Om deur die kop op te rek, bring die kop, skouers en heupe in lyn, terwyl die knieë sag bly."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "DANCE_POSTURE_MYTH",
+        "b": "DANCE_POSTURE_MYTH",
+        "c": "DANCE_POSTURE_MYTH"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T4-01-01-Q7",
+      "objective": "CADANCE-G7-T4-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Floor work that strengthens the core (stomach and back muscles) helps a dancer keep balance.",
+        "hint": "The core is the middle of the body.",
+        "why": "A strong core keeps the spine steady, which helps balance, posture and safe movement."
+      },
+      "af": {
+        "prompt": "Vloerwerk wat die kern (maag- en rugspiere) versterk, help 'n danser om balans te hou.",
+        "hint": "Die kern is die middel van die liggaam.",
+        "why": "'n Sterk kern hou die ruggraat stewig, wat help met balans, postuur en veilige beweging."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "DANCE_BODY_CARE_GAP"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T4-01-01-Q8",
+      "objective": "CADANCE-G7-T4-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which movement is non-locomotor?",
+        "options": {
+          "a": "Twisting the upper body while the feet stay still",
+          "b": "Galloping across the floor",
+          "c": "Running in a circle",
+          "d": "Skipping forwards"
+        },
+        "hint": "Which one stays on the spot?",
+        "why": "Twisting happens on the spot. The others travel from place to place, so they are locomotor."
+      },
+      "af": {
+        "prompt": "Watter beweging is nie-lokomotories?",
+        "options": {
+          "a": "Die bolyf draai terwyl die voete stilstaan",
+          "b": "Galop oor die vloer",
+          "c": "In 'n sirkel hardloop",
+          "d": "Vorentoe huppel"
+        },
+        "hint": "Watter een bly op die plek?",
+        "why": "Draai gebeur op die plek. Die ander verplaas van plek tot plek, dus is hulle lokomotories."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DANCE_LOCOMOTOR_MIXUP",
+        "c": "DANCE_LOCOMOTOR_MIXUP",
+        "d": "DANCE_LOCOMOTOR_MIXUP"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T4-01-04-Q1",
+      "objective": "CADANCE-G7-T4-01-04",
+      "format": "match",
+      "en": {
+        "prompt": "Match each word about time in dance to its meaning.",
+        "options": {
+          "a": "Tempo",
+          "b": "Accent",
+          "c": "Duration",
+          "d": "Phrasing"
+        },
+        "targets": {
+          "p": "How long a movement lasts",
+          "q": "The speed of the movement or music",
+          "r": "A strong, stressed movement or beat",
+          "s": "Grouping movements like a sentence"
+        },
+        "hint": "Speed, stress, how long, and grouping.",
+        "why": "Tempo is speed, an accent is a stressed movement, duration is how long a movement lasts, and phrasing groups movements like a sentence."
+      },
+      "af": {
+        "prompt": "Pas elke woord oor tyd in dans by sy betekenis.",
+        "options": {
+          "a": "Tempo",
+          "b": "Aksent",
+          "c": "Duur",
+          "d": "Frasering"
+        },
+        "targets": {
+          "p": "Hoe lank 'n beweging hou",
+          "q": "Die spoed van die beweging of musiek",
+          "r": "'n Sterk, beklemtoonde beweging of slag",
+          "s": "Bewegings groepeer soos 'n sin"
+        },
+        "hint": "Spoed, klem, hoe lank, en groepering.",
+        "why": "Tempo is spoed, 'n aksent is 'n beklemtoonde beweging, duur is hoe lank 'n beweging hou, en frasering groepeer bewegings soos 'n sin."
+      },
+      "answer": {
+        "a": "q",
+        "b": "r",
+        "c": "p",
+        "d": "s"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T4-01-04-Q2",
+      "objective": "CADANCE-G7-T4-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Dancers stamp loudly on every first beat and step softly on the others. What are the loud stamps?",
+        "options": {
+          "a": "Pathways",
+          "b": "Accents",
+          "c": "Levels",
+          "d": "Tempo"
+        },
+        "hint": "Which beats are stressed?",
+        "why": "An accent is a stressed beat or movement. Stamping on the first beat makes it stand out."
+      },
+      "af": {
+        "prompt": "Dansers stamp hard op elke eerste slag en trap sag op die ander. Wat is die harde stampe?",
+        "options": {
+          "a": "Bane",
+          "b": "Aksente",
+          "c": "Vlakke",
+          "d": "Tempo"
+        },
+        "hint": "Watter slae word beklemtoon?",
+        "why": "'n Aksent is 'n beklemtoonde slag of beweging. Om op die eerste slag te stamp, laat dit uitstaan."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DANCE_ELEMENT_MIXUP",
+        "c": "DANCE_ELEMENT_MIXUP",
+        "d": "DANCE_TERM_MIXUP"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T4-01-04-Q3",
+      "objective": "CADANCE-G7-T4-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A dancer's feet are side by side and both point straight forward. This position is called ...",
+        "options": {
+          "a": "turned out",
+          "b": "spotting",
+          "c": "parallel",
+          "d": "a pathway"
+        },
+        "hint": "Think of two railway lines.",
+        "why": "Feet side by side, pointing straight ahead, are in parallel."
+      },
+      "af": {
+        "prompt": "'n Danser se voete is langs mekaar en wys albei reguit vorentoe. Hierdie posisie word ... genoem.",
+        "options": {
+          "a": "uitgedraai",
+          "b": "oogfokus",
+          "c": "parallel",
+          "d": "'n baan"
+        },
+        "hint": "Dink aan twee spoorlyne.",
+        "why": "Voete langs mekaar wat reguit vorentoe wys, is parallel."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "DANCE_POSITION_MIXUP",
+        "b": "DANCE_TERM_MIXUP",
+        "d": "DANCE_SPACE_TERMS"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T4-01-04-Q4",
+      "objective": "CADANCE-G7-T4-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Outward rotation (turn-out) means the legs turn outwards from the hips, not only from the feet.",
+        "hint": "Where should the turn start so the knees stay safe?",
+        "why": "Turning out from the hips keeps the knees and feet in line, which protects the knees."
+      },
+      "af": {
+        "prompt": "Uitwaartse rotasie (uitdraai) beteken die bene draai uitwaarts vanaf die heupe, nie net vanaf die voete nie.",
+        "hint": "Waar moet die draai begin sodat die knieë veilig bly?",
+        "why": "Om vanaf die heupe uit te draai, hou die knieë en voete in lyn, wat die knieë beskerm."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "DANCE_POSITION_MIXUP"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T4-01-04-Q5",
+      "objective": "CADANCE-G7-T4-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A dancer moves slowly from one foot to the other, shifting the body's weight. This is ...",
+        "options": {
+          "a": "transfer of weight",
+          "b": "elevation",
+          "c": "a freeze",
+          "d": "a pathway"
+        },
+        "hint": "What moves from one foot to the other?",
+        "why": "Shifting the body's weight from one foot to the other is called transfer of weight."
+      },
+      "af": {
+        "prompt": "'n Danser beweeg stadig van een voet na die ander en skuif die liggaam se gewig oor. Dit is ...",
+        "options": {
+          "a": "gewigsoordrag",
+          "b": "elevasie",
+          "c": "'n stilstand",
+          "d": "'n baan"
+        },
+        "hint": "Wat beweeg van een voet na die ander?",
+        "why": "Om die liggaam se gewig van een voet na die ander te skuif, word gewigsoordrag genoem."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DANCE_TERM_MIXUP",
+        "c": "DANCE_TERM_MIXUP",
+        "d": "DANCE_SPACE_TERMS"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T4-01-04-Q6",
+      "objective": "CADANCE-G7-T4-01-04",
+      "format": "match",
+      "en": {
+        "prompt": "Match each kind of force (energy) to a movement image.",
+        "options": {
+          "a": "Smooth",
+          "b": "Jerky",
+          "c": "Strong",
+          "d": "Light"
+        },
+        "targets": {
+          "p": "A slow, flowing arm wave",
+          "q": "A robot's sudden, stop-start moves",
+          "r": "Pushing a heavy car",
+          "s": "A leaf drifting down"
+        },
+        "hint": "Flowing, stop-start, heavy, or drifting?",
+        "why": "Smooth energy flows on and on, jerky energy stops and starts, strong energy pushes hard, and light energy drifts gently."
+      },
+      "af": {
+        "prompt": "Pas elke soort krag (energie) by 'n bewegingsbeeld.",
+        "options": {
+          "a": "Glad",
+          "b": "Rukkerig",
+          "c": "Sterk",
+          "d": "Lig"
+        },
+        "targets": {
+          "p": "'n Stadige, vloeiende armgolf",
+          "q": "'n Robot se skielike stop-begin-bewegings",
+          "r": "'n Swaar motor stoot",
+          "s": "'n Blaar wat stadig afdryf"
+        },
+        "hint": "Vloeiend, stop-begin, swaar, of dryf?",
+        "why": "Gladde energie vloei aanhoudend, rukkerige energie stop en begin, sterk energie stoot hard, en ligte energie dryf saggies."
+      },
+      "answer": {
+        "a": "p",
+        "b": "q",
+        "c": "r",
+        "d": "s"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T4-01-04-Q7",
+      "objective": "CADANCE-G7-T4-01-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are parts of the dance element space?",
+        "options": {
+          "a": "Levels",
+          "b": "Pathways",
+          "c": "Directions",
+          "d": "Tempo",
+          "e": "Accent"
+        },
+        "hint": "Space is about where the body moves.",
+        "why": "Space covers levels, pathways, directions, shape and dimension. Tempo and accent belong to time."
+      },
+      "af": {
+        "prompt": "Watter is dele van die danselement ruimte?",
+        "options": {
+          "a": "Vlakke",
+          "b": "Bane",
+          "c": "Rigtings",
+          "d": "Tempo",
+          "e": "Aksent"
+        },
+        "hint": "Ruimte gaan oor waar die liggaam beweeg.",
+        "why": "Ruimte sluit vlakke, bane, rigtings, vorm en dimensie in. Tempo en aksent hoort by tyd."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "CADANCE-G7-T4-01-04-Q8",
+      "objective": "CADANCE-G7-T4-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A dancer makes very big, wide movements, then very small ones. Which part of space is changing?",
+        "options": {
+          "a": "Level",
+          "b": "Direction",
+          "c": "Tempo",
+          "d": "Dimension (size)"
+        },
+        "hint": "Big or small?",
+        "why": "Dimension is the size of a movement: big and wide, or small and close to the body."
+      },
+      "af": {
+        "prompt": "'n Danser maak baie groot, wye bewegings, en dan baie klein bewegings. Watter deel van ruimte verander?",
+        "options": {
+          "a": "Vlak",
+          "b": "Rigting",
+          "c": "Tempo",
+          "d": "Dimensie (grootte)"
+        },
+        "hint": "Groot of klein?",
+        "why": "Dimensie is die grootte van 'n beweging: groot en wyd, of klein en naby die liggaam."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "DANCE_SPACE_TERMS",
+        "b": "DANCE_SPACE_TERMS",
+        "c": "DANCE_ELEMENT_MIXUP"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T4-01-05-Q1",
+      "objective": "CADANCE-G7-T4-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which South African dance is known for fast, energetic footwork that grew up on township streets?",
+        "options": {
+          "a": "Pantsula",
+          "b": "Ballet",
+          "c": "Ballroom waltz",
+          "d": "Hip hop"
+        },
+        "hint": "It is a South African street dance.",
+        "why": "Pantsula grew up in South African townships and is known for quick, sharp footwork."
+      },
+      "af": {
+        "prompt": "Watter Suid-Afrikaanse dans is bekend vir vinnige, energieke voetwerk wat in township-strate ontstaan het?",
+        "options": {
+          "a": "Pantsula",
+          "b": "Ballet",
+          "c": "Baldans (wals)",
+          "d": "Hiphop"
+        },
+        "hint": "Dit is 'n Suid-Afrikaanse straatdans.",
+        "why": "Pantsula het in Suid-Afrikaanse townships ontstaan en is bekend vir vinnige, skerp voetwerk."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DANCE_STYLE_MIXUP",
+        "c": "DANCE_STYLE_MIXUP",
+        "d": "DANCE_STYLE_MIXUP"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T4-01-05-Q2",
+      "objective": "CADANCE-G7-T4-01-05",
+      "format": "match",
+      "en": {
+        "prompt": "Match each dance style to where it began.",
+        "options": {
+          "a": "Ballet",
+          "b": "Hip hop",
+          "c": "Gumboot dance",
+          "d": "Amapiano dance"
+        },
+        "targets": {
+          "p": "Gold mines of South Africa",
+          "q": "South African townships, to a new music style",
+          "r": "Royal courts of Europe, long ago",
+          "s": "Streets of New York in the 1970s"
+        },
+        "hint": "Two began in South Africa, two began overseas.",
+        "why": "Ballet began in royal courts in Europe, hip hop on the streets of New York, gumboot dance in South African gold mines, and amapiano dance in South African townships."
+      },
+      "af": {
+        "prompt": "Pas elke dansstyl by waar dit begin het.",
+        "options": {
+          "a": "Ballet",
+          "b": "Hiphop",
+          "c": "Gumboot-dans",
+          "d": "Amapiano-dans"
+        },
+        "targets": {
+          "p": "Goudmyne van Suid-Afrika",
+          "q": "Suid-Afrikaanse townships, op 'n nuwe musiekstyl",
+          "r": "Koninklike howe in Europa, lank gelede",
+          "s": "Strate van New York in die 1970's"
+        },
+        "hint": "Twee het in Suid-Afrika begin, twee oorsee.",
+        "why": "Ballet het in koninklike howe in Europa begin, hiphop in die strate van New York, gumboot-dans in Suid-Afrikaanse goudmyne, en amapiano-dans in Suid-Afrikaanse townships."
+      },
+      "answer": {
+        "a": "r",
+        "b": "s",
+        "c": "p",
+        "d": "q"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T4-01-05-Q3",
+      "objective": "CADANCE-G7-T4-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A group makes a dance from a photograph of a busy taxi rank. In dance, the photograph is called the ...",
+        "options": {
+          "a": "costume",
+          "b": "accent",
+          "c": "stimulus",
+          "d": "pathway"
+        },
+        "hint": "It is the starting idea for the dance.",
+        "why": "A stimulus is anything that gives dancers ideas for movement: a picture, story, theme or sound."
+      },
+      "af": {
+        "prompt": "'n Groep maak 'n dans uit 'n foto van 'n besige taxistaanplek. In dans word die foto die ... genoem.",
+        "options": {
+          "a": "kostuum",
+          "b": "aksent",
+          "c": "stimulus",
+          "d": "baan"
+        },
+        "hint": "Dit is die beginidee vir die dans.",
+        "why": "'n Stimulus is enigiets wat dansers idees vir beweging gee: 'n prent, storie, tema of klank."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "DANCE_STIMULUS_MIXUP",
+        "b": "DANCE_STIMULUS_MIXUP",
+        "d": "DANCE_STIMULUS_MIXUP"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T4-01-05-Q4",
+      "objective": "CADANCE-G7-T4-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "When dancers improvise, they make up movements in the moment instead of learning set steps.",
+        "hint": "Is the dance planned and practised beforehand?",
+        "why": "Improvising means creating movement in the moment, often in response to a stimulus."
+      },
+      "af": {
+        "prompt": "Wanneer dansers improviseer, bedink hulle bewegings in die oomblik self in plaas daarvan om vaste passies te leer.",
+        "hint": "Word die dans vooraf beplan en geoefen?",
+        "why": "Om te improviseer beteken om beweging in die oomblik te skep, dikwels in reaksie op 'n stimulus."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "DANCE_TERM_MIXUP"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T4-01-05-Q5",
+      "objective": "CADANCE-G7-T4-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a dance about two friends who are arguing, the dancers turn their faces away from each other. What does this help show?",
+        "options": {
+          "a": "That the dance is finished",
+          "b": "That the friends are upset with each other",
+          "c": "That they forgot the steps",
+          "d": "That they are spotting for a turn"
+        },
+        "hint": "Where the eyes look can show a feeling.",
+        "why": "Looking away from someone can show anger or hurt. Eye focus helps the audience read the story."
+      },
+      "af": {
+        "prompt": "In 'n dans oor twee vriende wat stry, draai die dansers hul gesigte weg van mekaar. Wat help dit wys?",
+        "options": {
+          "a": "Dat die dans klaar is",
+          "b": "Dat die vriende vir mekaar ontsteld is",
+          "c": "Dat hulle die passies vergeet het",
+          "d": "Dat hulle oogfokus ('spotting') vir 'n draai gebruik"
+        },
+        "hint": "Waarheen die oë kyk, kan 'n gevoel wys.",
+        "why": "Om van iemand weg te kyk, kan woede of seerkry wys. Oogfokus help die gehoor om die storie te lees."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DANCE_MEANING_MISSED",
+        "c": "DANCE_MEANING_MISSED",
+        "d": "DANCE_TERM_MIXUP"
+      }
+    },
+    {
+      "id": "CADANCE-G7-T4-01-05-Q6",
+      "objective": "CADANCE-G7-T4-01-05",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are similarities between gumboot dance and pantsula?",
+        "options": {
+          "a": "Both come from South Africa",
+          "b": "Both use strong rhythms made with the feet",
+          "c": "Both are usually danced in pointe shoes",
+          "d": "Both are danced only by couples"
+        },
+        "hint": "Think about where they come from and how the feet are used.",
+        "why": "Both are South African and both make strong rhythms with the feet. Pointe shoes belong to ballet, and couples to ballroom."
+      },
+      "af": {
+        "prompt": "Watter is ooreenkomste tussen gumboot-dans en pantsula?",
+        "options": {
+          "a": "Albei kom uit Suid-Afrika",
+          "b": "Albei gebruik sterk ritmes wat met die voete gemaak word",
+          "c": "Albei word gewoonlik op spitsskoene gedans",
+          "d": "Albei word net deur paartjies gedans"
+        },
+        "hint": "Dink aan waar hulle vandaan kom en hoe die voete gebruik word.",
+        "why": "Albei is Suid-Afrikaans en albei maak sterk ritmes met die voete. Spitsskoene hoort by ballet, en paartjies by baldans."
+      },
+      "answer": ["a", "b"]
+    },
+    {
+      "id": "CADANCE-G7-T4-01-05-Q7",
+      "objective": "CADANCE-G7-T4-01-05",
+      "format": "order",
+      "en": {
+        "prompt": "A group makes a short dance from a South African photograph. Put their steps in order.",
+        "options": {
+          "a": "Rehearse and perform the sequence",
+          "b": "Look at the photograph and talk about its mood and ideas",
+          "c": "Choose the best movements and put them in order",
+          "d": "Improvise movements that show those ideas"
+        },
+        "hint": "Ideas first, then trying things out, then choosing, then performing.",
+        "why": "Dancers start from the stimulus, improvise to find movement, compose a sequence from the best ideas, then rehearse and perform it."
+      },
+      "af": {
+        "prompt": "'n Groep maak 'n kort dans uit 'n Suid-Afrikaanse foto. Rangskik hul stappe in volgorde.",
+        "options": {
+          "a": "Oefen die reeks en voer dit op",
+          "b": "Kyk na die foto en praat oor sy stemming en idees",
+          "c": "Kies die beste bewegings en rangskik hulle",
+          "d": "Improviseer bewegings wat daardie idees wys"
+        },
+        "hint": "Eers idees, dan uitprobeer, dan kies, dan opvoer.",
+        "why": "Dansers begin by die stimulus, improviseer om beweging te vind, komponeer 'n reeks uit die beste idees, en oefen en voer dit dan op."
+      },
+      "answer": ["b", "d", "c", "a"]
+    },
+    {
+      "id": "CADANCE-G7-T4-01-05-Q8",
+      "objective": "CADANCE-G7-T4-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "Ballroom dances are usually danced alone, without a partner.",
+        "hint": "Think of a waltz.",
+        "why": "Ballroom dances such as the waltz are danced by couples."
+      },
+      "af": {
+        "prompt": "Baldanse word gewoonlik alleen gedans, sonder 'n maat.",
+        "hint": "Dink aan 'n wals.",
+        "why": "Baldanse soos die wals word deur paartjies gedans."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "DANCE_STYLE_MIXUP"
+      }
     }
   ],
   "classroomOnly": [
@@ -762,24 +1545,12 @@
       "why": "An assessment, revision or task row, not a new skill."
     },
     {
-      "objective": "CADANCE-G7-T4-01-01",
-      "why": "Revision of earlier terms: the earlier objectives already have questions."
-    },
-    {
       "objective": "CADANCE-G7-T4-01-02",
       "why": "Reflecting on the child's own work or experiences: done in class or in a journal, not tapped (Stage 38 rule: no questions about the child's own feelings)."
     },
     {
       "objective": "CADANCE-G7-T4-01-03",
       "why": "Reflecting on the child's own work or experiences: done in class or in a journal, not tapped (Stage 38 rule: no questions about the child's own feelings)."
-    },
-    {
-      "objective": "CADANCE-G7-T4-01-04",
-      "why": "Revision of earlier terms: the earlier objectives already have questions."
-    },
-    {
-      "objective": "CADANCE-G7-T4-01-05",
-      "why": "An assessment, revision or task row, not a new skill."
     }
   ]
 }

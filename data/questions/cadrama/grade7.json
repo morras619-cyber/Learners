@@ -3,6 +3,56 @@
   "subject": "CADRAMA",
   "grade": 7,
   "note": "Grade 7 Creative Arts: Drama (Stage 38e). Theory only (Stage 38 flag 4: music in words, no staff drawing); making and performing stay in class. Afrikaans terms follow the KABV Skeppende Kunste (2011). Draft, not teacher-reviewed.",
+  "mixUps": {
+    "DRAMA_ELEMENT_MIXUP": {
+      "en": "Mixes up story elements such as character, setting, time, conflict and moral.",
+      "af": "Verwar storie-elemente soos karakter, agtergrond, tyd, konflik en sedeles."
+    },
+    "DRAMA_CHARACTER_CLUE": {
+      "en": "Misses the clues (actions and words) that show what a character is like or feels.",
+      "af": "Mis die leidrade (aksies en woorde) wat wys hoe 'n karakter is of voel."
+    },
+    "DRAMA_NARRATION_DIALOGUE": {
+      "en": "Mixes up narration (the storyteller telling) with dialogue (characters speaking).",
+      "af": "Verwar vertelling (die verteller vertel) met dialoog (karakters praat)."
+    },
+    "DRAMA_VOICE_TERMS": {
+      "en": "Mixes up voice words: pitch, pace, volume, pause, emphasis, inflection and tone-colour.",
+      "af": "Verwar stemwoorde: toonhoogte, pas, volume, pouse, klem, stembuiging en toonkleur."
+    },
+    "DRAMA_EMPHASIS_MEANING": {
+      "en": "Does not yet link which word is stressed with the meaning it gives the sentence.",
+      "af": "Verbind nog nie watter woord beklemtoon word met die betekenis wat dit aan die sin gee nie."
+    },
+    "DRAMA_BODY_VOICE": {
+      "en": "Mixes up physical characterisation (using the body) with vocal characterisation (using the voice).",
+      "af": "Verwar fisiese karakterisering (die liggaam gebruik) met vokale karakterisering (die stem gebruik)."
+    },
+    "DRAMA_NOT_ACTOR_SKILL": {
+      "en": "Chooses a costume, prop or sound when the question asks about the actor's own voice or body.",
+      "af": "Kies 'n kostuum, rekwisiet of klank wanneer die vraag oor die akteur se eie stem of liggaam vra."
+    },
+    "DRAMA_SOUND_SOURCE": {
+      "en": "Mixes up sound effects made with the voice with body percussion, recordings or lighting.",
+      "af": "Verwar klankeffekte wat met die stem gemaak word met lyfperkussie, opnames of beligting."
+    },
+    "DRAMA_STORY_PURPOSE": {
+      "en": "Does not yet see what a part of a performance (voice, sound, song, listening) is for.",
+      "af": "Sien nog nie waarvoor 'n deel van 'n opvoering (stem, klank, lied, luister) is nie."
+    },
+    "DRAMA_CAREER_MIXUP": {
+      "en": "Mixes up what people in drama and related careers do.",
+      "af": "Verwar wat mense in drama en verwante beroepe doen."
+    },
+    "DRAMA_CHORAL_MIXUP": {
+      "en": "Mixes up choral verse methods such as unison, antiphonal, cumulative and solo lines.",
+      "af": "Verwar spreekkoormetodes soos eenstemmig, antifonaal, kumulatief en solo-reëls."
+    },
+    "DRAMA_VOCAL_SKILL_MIXUP": {
+      "en": "Mixes up voice skills: breathing, resonance, articulation and projection.",
+      "af": "Verwar stemvaardighede: asemhaling, resonansie, artikulasie en projeksie."
+    }
+  },
   "questions": [
     {
       "id": "CADRAMA-G7-T1-01-02-Q1",
@@ -901,6 +951,246 @@
       "answer": "true"
     },
     {
+      "id": "CADRAMA-G7-T4-01-01-Q1",
+      "objective": "CADRAMA-G7-T4-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Read: 'Long ago, Tortoise wanted to cross the river, but the bridge was broken. Clever Hare said he would help, but only for a basket of figs.' Who are the characters?",
+        "options": {
+          "a": "The river and the bridge",
+          "b": "Tortoise and Hare",
+          "c": "Long ago",
+          "d": "A basket of figs"
+        },
+        "hint": "Characters are the ones who think, speak and act.",
+        "why": "Tortoise and Hare act and speak, so they are the characters. The river is part of the setting."
+      },
+      "af": {
+        "prompt": "Lees: 'Lank gelede wou Skilpad die rivier oorsteek, maar die brug was stukkend. Slim Haas het gesê hy sal help, maar net vir 'n mandjie vye.' Wie is die karakters?",
+        "options": {
+          "a": "Die rivier en die brug",
+          "b": "Skilpad en Haas",
+          "c": "Lank gelede",
+          "d": "'n Mandjie vye"
+        },
+        "hint": "Karakters is dié wat dink, praat en optree.",
+        "why": "Skilpad en Haas tree op en praat, dus is hulle die karakters. Die rivier is deel van die agtergrond."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_ELEMENT_MIXUP",
+        "c": "DRAMA_ELEMENT_MIXUP",
+        "d": "DRAMA_ELEMENT_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-01-Q2",
+      "objective": "CADRAMA-G7-T4-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Read: 'Long ago, Tortoise wanted to cross the river, but the bridge was broken.' What is the setting of this folktale?",
+        "options": {
+          "a": "By a river, long ago",
+          "b": "Tortoise",
+          "c": "The bridge was broken",
+          "d": "Be patient and kind"
+        },
+        "hint": "The setting is where and when the story happens.",
+        "why": "The setting is the place and time: by a river, long ago. The broken bridge is the problem."
+      },
+      "af": {
+        "prompt": "Lees: 'Lank gelede wou Skilpad die rivier oorsteek, maar die brug was stukkend.' Wat is die agtergrond (plek en tyd) van hierdie volksverhaal?",
+        "options": {
+          "a": "By 'n rivier, lank gelede",
+          "b": "Skilpad",
+          "c": "Die brug was stukkend",
+          "d": "Wees geduldig en vriendelik"
+        },
+        "hint": "Die agtergrond is waar en wanneer die storie gebeur.",
+        "why": "Die agtergrond is die plek en tyd: by 'n rivier, lank gelede. Die stukkende brug is die probleem."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DRAMA_ELEMENT_MIXUP",
+        "c": "DRAMA_ELEMENT_MIXUP",
+        "d": "DRAMA_ELEMENT_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-01-Q3",
+      "objective": "CADRAMA-G7-T4-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "'Jackal kept stealing Crow's food, so Crow made a plan to trick him.' This sentence mostly tells us about the story's ...",
+        "options": {
+          "a": "setting",
+          "b": "moral",
+          "c": "conflict (problem)",
+          "d": "title"
+        },
+        "hint": "What is the trouble between the characters?",
+        "why": "Jackal stealing from Crow is the conflict: the problem that drives the story."
+      },
+      "af": {
+        "prompt": "'Jakkals het aanhoudend Kraai se kos gesteel, en toe maak Kraai 'n plan om hom te fop.' Hierdie sin vertel ons veral van die storie se ...",
+        "options": {
+          "a": "agtergrond",
+          "b": "sedeles",
+          "c": "konflik (probleem)",
+          "d": "titel"
+        },
+        "hint": "Watter moeilikheid is daar tussen die karakters?",
+        "why": "Dat Jakkals by Kraai steel, is die konflik: die probleem wat die storie aandryf."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "DRAMA_ELEMENT_MIXUP",
+        "b": "DRAMA_ELEMENT_MIXUP",
+        "d": "DRAMA_ELEMENT_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-01-Q4",
+      "objective": "CADRAMA-G7-T4-01-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put the events of this folktale in plot order: beginning, problem, climax, ending.",
+        "options": {
+          "a": "Little Tortoise tricks Elephant into walking away",
+          "b": "The animals live happily near a waterhole",
+          "c": "All the animals drink again and thank Tortoise",
+          "d": "A greedy elephant blocks the waterhole so no one can drink"
+        },
+        "hint": "First meet the animals, then the trouble, then the turning point, then the end.",
+        "why": "A plot moves from the beginning, to the problem, to the climax (the trick), to the ending where the problem is solved."
+      },
+      "af": {
+        "prompt": "Rangskik die gebeure van hierdie volksverhaal in die volgorde van die intrige: begin, probleem, klimaks, einde.",
+        "options": {
+          "a": "Klein Skilpad fop Olifant sodat hy wegstap",
+          "b": "Die diere woon gelukkig naby 'n watergat",
+          "c": "Al die diere drink weer en bedank Skilpad",
+          "d": "'n Gulsige olifant versper die watergat sodat niemand kan drink nie"
+        },
+        "hint": "Ontmoet eers die diere, dan die moeilikheid, dan die keerpunt, dan die einde.",
+        "why": "'n Intrige beweeg van die begin, na die probleem, na die klimaks (die toertjie), na die einde waar die probleem opgelos word."
+      },
+      "answer": ["b", "d", "a", "c"]
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-01-Q5",
+      "objective": "CADRAMA-G7-T4-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A folktale ends: 'And so Hare learnt that if you trick your friends, you end up with no friends.' This line gives the story's ...",
+        "options": {
+          "a": "setting",
+          "b": "climax",
+          "c": "characters",
+          "d": "moral"
+        },
+        "hint": "What lesson is the listener meant to take home?",
+        "why": "The moral is the lesson of the story. Many folktales end by stating it."
+      },
+      "af": {
+        "prompt": "'n Volksverhaal eindig: 'En so het Haas geleer dat as jy jou vriende fop, jy sonder vriende sit.' Hierdie reël gee die storie se ...",
+        "options": {
+          "a": "agtergrond",
+          "b": "klimaks",
+          "c": "karakters",
+          "d": "sedeles"
+        },
+        "hint": "Watter les moet die luisteraar saamneem?",
+        "why": "Die sedeles is die les van die storie. Baie volksverhale eindig deur dit te sê."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "DRAMA_ELEMENT_MIXUP",
+        "b": "DRAMA_ELEMENT_MIXUP",
+        "c": "DRAMA_ELEMENT_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-01-Q6",
+      "objective": "CADRAMA-G7-T4-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "When actors analyse a folktale, they look for clues about how each character thinks and feels.",
+        "hint": "Why would an actor study the text before performing?",
+        "why": "Text analysis helps actors understand each character, so they can choose the right voice and movement."
+      },
+      "af": {
+        "prompt": "Wanneer akteurs 'n volksverhaal ontleed, soek hulle leidrade oor hoe elke karakter dink en voel.",
+        "hint": "Hoekom sou 'n akteur die teks bestudeer voor hy optree?",
+        "why": "Teksontleding help akteurs om elke karakter te verstaan, sodat hulle die regte stem en beweging kan kies."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "DRAMA_STORY_PURPOSE"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-01-Q7",
+      "objective": "CADRAMA-G7-T4-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "When analysing a folktale for performance, which questions are useful?",
+        "options": {
+          "a": "Who are the characters and what do they want?",
+          "b": "Where and when does the story happen?",
+          "c": "What is the lesson of the story?",
+          "d": "How many pages does the book have?"
+        },
+        "hint": "Which questions help you understand the story itself?",
+        "why": "Characters, setting and moral help actors understand and perform the story. The number of pages does not."
+      },
+      "af": {
+        "prompt": "Watter vrae is nuttig wanneer jy 'n volksverhaal vir 'n opvoering ontleed?",
+        "options": {
+          "a": "Wie is die karakters en wat wil hulle hê?",
+          "b": "Waar en wanneer gebeur die storie?",
+          "c": "Wat is die les van die storie?",
+          "d": "Hoeveel bladsye het die boek?"
+        },
+        "hint": "Watter vrae help jou om die storie self te verstaan?",
+        "why": "Karakters, agtergrond en sedeles help akteurs om die storie te verstaan en op te voer. Die getal bladsye doen dit nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-01-Q8",
+      "objective": "CADRAMA-G7-T4-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "'Hare smiled sweetly. \"Of course I will carry your basket,\" he said, hiding the figs behind his back.' What does this show about Hare?",
+        "options": {
+          "a": "He is sly and cannot be trusted",
+          "b": "He is shy and quiet",
+          "c": "He is very tired",
+          "d": "He is the narrator"
+        },
+        "hint": "Compare what Hare says with what Hare does.",
+        "why": "Hare says something kind but hides the figs: his actions show he is sly."
+      },
+      "af": {
+        "prompt": "'Haas het soet geglimlag. \"Natuurlik sal ek jou mandjie dra,\" het hy gesê en die vye agter sy rug weggesteek.' Wat wys dit van Haas?",
+        "options": {
+          "a": "Hy is slu en kan nie vertrou word nie",
+          "b": "Hy is skaam en stil",
+          "c": "Hy is baie moeg",
+          "d": "Hy is die verteller"
+        },
+        "hint": "Vergelyk wat Haas sê met wat Haas doen.",
+        "why": "Haas sê iets vriendeliks, maar steek die vye weg: sy aksies wys hy is slu."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DRAMA_CHARACTER_CLUE",
+        "c": "DRAMA_CHARACTER_CLUE",
+        "d": "DRAMA_NARRATION_DIALOGUE"
+      }
+    },
+    {
       "id": "CADRAMA-G7-T4-01-02-Q1",
       "objective": "CADRAMA-G7-T4-01-02",
       "format": "match",
@@ -983,6 +1273,171 @@
         "why": "Volksverhale dra gewoonlik 'n sedeles vir die luisteraars."
       },
       "answer": "a"
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-02-Q4",
+      "objective": "CADRAMA-G7-T4-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "'Long, long ago, when animals could still talk ...' Who usually says a line like this in a folktale performance?",
+        "options": {
+          "a": "The audience",
+          "b": "The stage manager",
+          "c": "The narrator (storyteller)",
+          "d": "Two characters, in dialogue"
+        },
+        "hint": "Who tells the story to the listeners?",
+        "why": "The narrator opens the story and describes what happens. Characters speak in dialogue."
+      },
+      "af": {
+        "prompt": "'Lank, lank gelede, toe die diere nog kon praat ...' Wie sê gewoonlik so 'n reël in 'n volksverhaal-opvoering?",
+        "options": {
+          "a": "Die gehoor",
+          "b": "Die verhoogbestuurder",
+          "c": "Die verteller",
+          "d": "Twee karakters, in dialoog"
+        },
+        "hint": "Wie vertel die storie aan die luisteraars?",
+        "why": "Die verteller begin die storie en beskryf wat gebeur. Karakters praat in dialoog."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "DRAMA_STORY_PURPOSE",
+        "b": "DRAMA_CAREER_MIXUP",
+        "d": "DRAMA_NARRATION_DIALOGUE"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-02-Q5",
+      "objective": "CADRAMA-G7-T4-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each line to the kind of storytelling it is.",
+        "options": {
+          "a": "Monkey: Give me back my drum!",
+          "b": "The sun went down, and the forest became quiet."
+        },
+        "targets": {
+          "p": "Dialogue",
+          "q": "Narration"
+        },
+        "hint": "Is a character speaking, or is the story being told?",
+        "why": "A character speaking is dialogue. Describing what happens is narration."
+      },
+      "af": {
+        "prompt": "Pas elke reël by die soort storievertelling wat dit is.",
+        "options": {
+          "a": "Aap: Gee my drom terug!",
+          "b": "Die son het ondergegaan en die woud het stil geword."
+        },
+        "targets": {
+          "p": "Dialoog",
+          "q": "Vertelling"
+        },
+        "hint": "Praat 'n karakter, of word die storie vertel?",
+        "why": "As 'n karakter praat, is dit dialoog. As beskryf word wat gebeur, is dit vertelling."
+      },
+      "answer": {
+        "a": "p",
+        "b": "q"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-02-Q6",
+      "objective": "CADRAMA-G7-T4-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who helps a person who struggles to speak clearly, for example after an illness?",
+        "options": {
+          "a": "A voice and speech therapist",
+          "b": "A master of ceremonies",
+          "c": "An agent",
+          "d": "A radio presenter"
+        },
+        "hint": "Which job is about helping, like a therapist?",
+        "why": "A voice and speech therapist helps people improve how they speak and use their voice."
+      },
+      "af": {
+        "prompt": "Wie help 'n persoon wat sukkel om duidelik te praat, byvoorbeeld ná 'n siekte?",
+        "options": {
+          "a": "'n Stem- en spraakterapeut",
+          "b": "'n Seremoniemeester",
+          "c": "'n Agent",
+          "d": "'n Radio-aanbieder"
+        },
+        "hint": "Watter werk gaan oor help, soos 'n terapeut?",
+        "why": "'n Stem- en spraakterapeut help mense om beter te praat en hul stem beter te gebruik."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DRAMA_CAREER_MIXUP",
+        "c": "DRAMA_CAREER_MIXUP",
+        "d": "DRAMA_CAREER_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-02-Q7",
+      "objective": "CADRAMA-G7-T4-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each career to what the person does.",
+        "options": {
+          "a": "Drama therapist",
+          "b": "Master of ceremonies",
+          "c": "Agent",
+          "d": "Radio presenter"
+        },
+        "targets": {
+          "p": "Speaks to listeners on air and hosts shows",
+          "q": "Finds work for performers and helps with contracts",
+          "r": "Hosts an event and keeps the programme running",
+          "s": "Uses drama activities to help people with feelings and problems"
+        },
+        "hint": "Helping, hosting, finding work, broadcasting.",
+        "why": "Each of these careers uses drama skills: helping people, hosting events, finding work for performers, or speaking on air."
+      },
+      "af": {
+        "prompt": "Pas elke beroep by wat die persoon doen.",
+        "options": {
+          "a": "Dramaterapeut",
+          "b": "Seremoniemeester",
+          "c": "Agent",
+          "d": "Radio-aanbieder"
+        },
+        "targets": {
+          "p": "Praat met luisteraars oor die lug en bied programme aan",
+          "q": "Vind werk vir kunstenaars en help met kontrakte",
+          "r": "Bied 'n geleentheid aan en hou die program aan die gang",
+          "s": "Gebruik drama-aktiwiteite om mense met gevoelens en probleme te help"
+        },
+        "hint": "Help, aanbied, werk vind, uitsaai.",
+        "why": "Elkeen van hierdie beroepe gebruik dramavaardighede: mense help, geleenthede aanbied, werk vir kunstenaars vind, of oor die lug praat."
+      },
+      "answer": {
+        "a": "s",
+        "b": "r",
+        "c": "q",
+        "d": "p"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-02-Q8",
+      "objective": "CADRAMA-G7-T4-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "A drama teacher, a movement therapist and a television presenter can all use drama skills in their work.",
+        "hint": "Think about voice, movement and confidence in front of people.",
+        "why": "Drama skills such as voice, movement and presence are useful in many related careers."
+      },
+      "af": {
+        "prompt": "'n Drama-onderwyser, 'n bewegingsterapeut en 'n televisie-aanbieder kan almal dramavaardighede in hul werk gebruik.",
+        "hint": "Dink aan stem, beweging en selfvertroue voor mense.",
+        "why": "Dramavaardighede soos stem, beweging en teenwoordigheid is nuttig in baie verwante beroepe."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "DRAMA_CAREER_MIXUP"
+      }
     },
     {
       "id": "CADRAMA-G7-T4-01-03-Q1",
@@ -1074,6 +1529,169 @@
       "answer": "true"
     },
     {
+      "id": "CADRAMA-G7-T4-01-03-Q4",
+      "objective": "CADRAMA-G7-T4-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The voice goes up at the end of a question and down at the end of a statement. This rise and fall is called ...",
+        "options": {
+          "a": "volume",
+          "b": "inflection",
+          "c": "pace",
+          "d": "resonance"
+        },
+        "hint": "It is the voice bending up and down.",
+        "why": "Inflection is the rise and fall of the voice, which helps show meaning, such as a question."
+      },
+      "af": {
+        "prompt": "Die stem gaan op aan die einde van 'n vraag en af aan die einde van 'n stelling. Hierdie styg en daal word ... genoem.",
+        "options": {
+          "a": "volume",
+          "b": "stembuiging",
+          "c": "pas",
+          "d": "resonansie"
+        },
+        "hint": "Dit is die stem wat op en af buig.",
+        "why": "Stembuiging is die styg en daal van die stem, wat help om betekenis te wys, soos 'n vraag."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_VOICE_TERMS",
+        "c": "DRAMA_VOICE_TERMS",
+        "d": "DRAMA_VOCAL_SKILL_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-03-Q5",
+      "objective": "CADRAMA-G7-T4-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A storyteller uses the same pitch for two voices, but the giant sounds warm and rough and the snake sounds thin and breathy. What is she changing?",
+        "options": {
+          "a": "Pause",
+          "b": "Emphasis",
+          "c": "Tone-colour",
+          "d": "Articulation"
+        },
+        "hint": "Not how high or low, but what the voice sounds like.",
+        "why": "Tone-colour is the quality or 'colour' of a voice, such as warm, rough, thin or breathy."
+      },
+      "af": {
+        "prompt": "'n Verteller gebruik dieselfde toonhoogte vir twee stemme, maar die reus klink warm en rof en die slang klink dun en asemrig. Wat verander sy?",
+        "options": {
+          "a": "Pouse",
+          "b": "Klem",
+          "c": "Toonkleur",
+          "d": "Artikulasie"
+        },
+        "hint": "Nie hoe hoog of laag nie, maar hoe die stem klink.",
+        "why": "Toonkleur is die gehalte of 'kleur' van 'n stem, soos warm, rof, dun of asemrig."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "DRAMA_VOICE_TERMS",
+        "b": "DRAMA_VOICE_TERMS",
+        "d": "DRAMA_VOCAL_SKILL_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-03-Q6",
+      "objective": "CADRAMA-G7-T4-01-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each storytelling moment to the voice choice that suits it best.",
+        "options": {
+          "a": "A tiny mouse speaks",
+          "b": "Just before a scary surprise",
+          "c": "An exciting chase",
+          "d": "Reaching the back row of a big hall"
+        },
+        "targets": {
+          "p": "A high pitch",
+          "q": "A pause",
+          "r": "A faster pace",
+          "s": "More volume"
+        },
+        "hint": "Think high or low, stop, fast, and loud.",
+        "why": "A high pitch suits a mouse, a pause builds suspense, a faster pace adds excitement, and more volume helps everyone hear."
+      },
+      "af": {
+        "prompt": "Pas elke oomblik in 'n storie by die stemkeuse wat die beste daarby pas.",
+        "options": {
+          "a": "'n Piepklein muis praat",
+          "b": "Net voor 'n skrikwekkende verrassing",
+          "c": "'n Opwindende jaagtog",
+          "d": "Die agterste ry in 'n groot saal bereik"
+        },
+        "targets": {
+          "p": "'n Hoë toonhoogte",
+          "q": "'n Pouse",
+          "r": "'n Vinniger pas",
+          "s": "Meer volume"
+        },
+        "hint": "Dink aan hoog of laag, stop, vinnig, en hard.",
+        "why": "'n Hoë toonhoogte pas by 'n muis, 'n pouse bou spanning, 'n vinniger pas voeg opwinding by, en meer volume help almal om te hoor."
+      },
+      "answer": {
+        "a": "p",
+        "b": "q",
+        "c": "r",
+        "d": "s"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-03-Q7",
+      "objective": "CADRAMA-G7-T4-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Speaking at the same pitch, pace and volume the whole time keeps an audience most interested.",
+        "hint": "Think of a voice that never changes.",
+        "why": "A voice that never changes becomes dull. Changing pitch, pace and volume keeps the audience listening."
+      },
+      "af": {
+        "prompt": "Om heeltyd op dieselfde toonhoogte, pas en volume te praat, hou 'n gehoor die meeste geïnteresseerd.",
+        "hint": "Dink aan 'n stem wat nooit verander nie.",
+        "why": "'n Stem wat nooit verander nie, raak vervelig. Om toonhoogte, pas en volume te verander, hou die gehoor aan die luister."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "DRAMA_STORY_PURPOSE"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-03-Q8",
+      "objective": "CADRAMA-G7-T4-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "'I did not take the bread.' Which word should be stressed to mean 'someone else took it'?",
+        "options": {
+          "a": "I",
+          "b": "bread",
+          "c": "take",
+          "d": "not"
+        },
+        "hint": "Stress the word that points to the person.",
+        "why": "Stressing 'I' suggests it was someone else. Stressing 'bread' would suggest something else was taken."
+      },
+      "af": {
+        "prompt": "'Ek het nie die brood gevat nie.' Watter woord moet beklemtoon word om te beteken 'iemand anders het dit gevat'?",
+        "options": {
+          "a": "Ek",
+          "b": "brood",
+          "c": "gevat",
+          "d": "nie"
+        },
+        "hint": "Beklemtoon die woord wat na die persoon wys.",
+        "why": "As 'Ek' beklemtoon word, beteken dit iemand anders het dit gedoen. As 'brood' beklemtoon word, is iets anders gevat."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DRAMA_EMPHASIS_MEANING",
+        "c": "DRAMA_EMPHASIS_MEANING",
+        "d": "DRAMA_EMPHASIS_MEANING"
+      }
+    },
+    {
       "id": "CADRAMA-G7-T4-01-04-Q1",
       "objective": "CADRAMA-G7-T4-01-04",
       "format": "choose_all",
@@ -1151,6 +1769,667 @@
         "why": "Oogkontak hou die gehoor by die storie betrokke."
       },
       "answer": "false"
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-04-Q4",
+      "objective": "CADRAMA-G7-T4-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "An actor plays Old Tortoise by moving slowly with a bent back. This is ...",
+        "options": {
+          "a": "vocal characterisation",
+          "b": "physical characterisation",
+          "c": "narration",
+          "d": "a sound effect"
+        },
+        "hint": "Is the actor using the voice or the body?",
+        "why": "Changing how the body moves to show a character is physical characterisation."
+      },
+      "af": {
+        "prompt": "'n Akteur speel Ou Skilpad deur stadig met 'n krom rug te beweeg. Dit is ...",
+        "options": {
+          "a": "vokale karakterisering",
+          "b": "fisiese karakterisering",
+          "c": "vertelling",
+          "d": "'n klankeffek"
+        },
+        "hint": "Gebruik die akteur die stem of die liggaam?",
+        "why": "Om te verander hoe die liggaam beweeg om 'n karakter te wys, is fisiese karakterisering."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_BODY_VOICE",
+        "c": "DRAMA_NARRATION_DIALOGUE",
+        "d": "DRAMA_SOUND_SOURCE"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-04-Q5",
+      "objective": "CADRAMA-G7-T4-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which choice is vocal characterisation for a proud lion king?",
+        "options": {
+          "a": "Walking with the chest pushed out",
+          "b": "A gold crown made of card",
+          "c": "A deep, slow, booming voice",
+          "d": "Shaking the mane proudly"
+        },
+        "hint": "Vocal means the voice.",
+        "why": "A deep, slow, booming voice is vocal characterisation. Walking and shaking the mane are physical; the crown is a costume."
+      },
+      "af": {
+        "prompt": "Watter keuse is vokale karakterisering vir 'n trotse leeukoning?",
+        "options": {
+          "a": "Loop met die bors uitgestoot",
+          "b": "'n Goue kroon van karton",
+          "c": "'n Diep, stadige, dreunende stem",
+          "d": "Die maanhare trots skud"
+        },
+        "hint": "Vokaal beteken die stem.",
+        "why": "'n Diep, stadige, dreunende stem is vokale karakterisering. Loop en die maanhare skud is fisies; die kroon is 'n kostuum."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "DRAMA_BODY_VOICE",
+        "b": "DRAMA_NOT_ACTOR_SKILL",
+        "d": "DRAMA_BODY_VOICE"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-04-Q6",
+      "objective": "CADRAMA-G7-T4-01-04",
+      "format": "match",
+      "en": {
+        "prompt": "Match each facial expression to the feeling it most likely shows.",
+        "options": {
+          "a": "Wide eyes and an open mouth",
+          "b": "Narrowed eyes and a sly smile",
+          "c": "A frown with lips pressed together"
+        },
+        "targets": {
+          "p": "Shock",
+          "q": "Planning a trick",
+          "r": "Anger"
+        },
+        "hint": "Look at the eyes and the mouth.",
+        "why": "Wide eyes and an open mouth show shock, a sly smile shows a character planning a trick, and a tight frown shows anger."
+      },
+      "af": {
+        "prompt": "Pas elke gesigsuitdrukking by die gevoel wat dit waarskynlik wys.",
+        "options": {
+          "a": "Wyd oop oë en 'n oop mond",
+          "b": "Skrefiesoë en 'n slu glimlag",
+          "c": "'n Frons met lippe styf op mekaar"
+        },
+        "targets": {
+          "p": "Skok",
+          "q": "Beplan 'n poets",
+          "r": "Woede"
+        },
+        "hint": "Kyk na die oë en die mond.",
+        "why": "Wyd oop oë en 'n oop mond wys skok, 'n slu glimlag wys 'n karakter wat 'n poets beplan, en 'n stywe frons wys woede."
+      },
+      "answer": {
+        "a": "p",
+        "b": "q",
+        "c": "r"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-04-Q7",
+      "objective": "CADRAMA-G7-T4-01-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which help a storyteller keep the audience involved?",
+        "options": {
+          "a": "Looking at different parts of the audience",
+          "b": "Using gestures that match the words",
+          "c": "Turning their back for most of the story",
+          "d": "Using facial expressions to show feelings"
+        },
+        "hint": "What lets the audience see and feel the story?",
+        "why": "Eye contact, gestures and facial expressions connect the storyteller with the audience. Turning away breaks that connection."
+      },
+      "af": {
+        "prompt": "Watter help 'n verteller om die gehoor betrokke te hou?",
+        "options": {
+          "a": "Na verskillende dele van die gehoor kyk",
+          "b": "Gebare gebruik wat by die woorde pas",
+          "c": "Die grootste deel van die storie met die rug na die gehoor staan",
+          "d": "Gesigsuitdrukkings gebruik om gevoelens te wys"
+        },
+        "hint": "Wat laat die gehoor die storie sien en voel?",
+        "why": "Oogkontak, gebare en gesigsuitdrukkings verbind die verteller met die gehoor. Om weg te draai, breek daardie verbinding."
+      },
+      "answer": ["a", "b", "d"]
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-04-Q8",
+      "objective": "CADRAMA-G7-T4-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Body language can show what a character feels even when the character says nothing.",
+        "hint": "Think of slumped shoulders or a proud walk.",
+        "why": "The way a character stands and moves shows feelings, even in silence."
+      },
+      "af": {
+        "prompt": "Lyftaal kan wys wat 'n karakter voel, selfs wanneer die karakter niks sê nie.",
+        "hint": "Dink aan hangende skouers of 'n trotse loop.",
+        "why": "Die manier waarop 'n karakter staan en beweeg, wys gevoelens, selfs in stilte."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "DRAMA_CHARACTER_CLUE"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-05-Q1",
+      "objective": "CADRAMA-G7-T4-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A group performs a folktale set at night. Which is a vocal sound effect they could use?",
+        "options": {
+          "a": "Clapping hands and slapping thighs",
+          "b": "Playing a recording from a speaker",
+          "c": "Dimming the classroom lights",
+          "d": "Making owl hoots and cricket chirps with their voices"
+        },
+        "hint": "Vocal means made with the voice.",
+        "why": "Owl hoots and cricket chirps made with the mouth are vocal sound effects. Clapping is body percussion; lights are not sound."
+      },
+      "af": {
+        "prompt": "'n Groep voer 'n volksverhaal op wat in die nag afspeel. Watter een is 'n vokale klankeffek wat hulle kan gebruik?",
+        "options": {
+          "a": "Hande klap en op die dye slaan",
+          "b": "'n Opname deur 'n luidspreker speel",
+          "c": "Die klaskamerligte dowwer maak",
+          "d": "Uil- en kriekgeluide met hul stemme maak"
+        },
+        "hint": "Vokaal beteken met die stem gemaak.",
+        "why": "Uil- en kriekgeluide wat met die mond gemaak word, is vokale klankeffekte. Klap is lyfperkussie; ligte is nie klank nie."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "DRAMA_SOUND_SOURCE",
+        "b": "DRAMA_SOUND_SOURCE",
+        "c": "DRAMA_SOUND_SOURCE"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-05-Q2",
+      "objective": "CADRAMA-G7-T4-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "Vocal sound effects need expensive equipment.",
+        "hint": "What do you need to make a sound with your voice?",
+        "why": "Vocal sound effects need only the performers' voices, so any group can use them."
+      },
+      "af": {
+        "prompt": "Vokale klankeffekte het duur toerusting nodig.",
+        "hint": "Wat het jy nodig om 'n klank met jou stem te maak?",
+        "why": "Vokale klankeffekte het net die spelers se stemme nodig, dus kan enige groep dit gebruik."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "DRAMA_SOUND_SOURCE"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-05-Q3",
+      "objective": "CADRAMA-G7-T4-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why might a group add soft, humming wind sounds in the background while the narrator speaks?",
+        "options": {
+          "a": "To create the mood and setting of the scene",
+          "b": "To make the words harder to hear",
+          "c": "To replace the dialogue",
+          "d": "To show who the narrator is"
+        },
+        "hint": "How does a background sound make the audience feel?",
+        "why": "Background sounds help the audience imagine where the story happens and feel its mood."
+      },
+      "af": {
+        "prompt": "Hoekom sou 'n groep sagte, neuriënde windgeluide in die agtergrond byvoeg terwyl die verteller praat?",
+        "options": {
+          "a": "Om die stemming en agtergrond van die toneel te skep",
+          "b": "Om die woorde moeiliker hoorbaar te maak",
+          "c": "Om die dialoog te vervang",
+          "d": "Om te wys wie die verteller is"
+        },
+        "hint": "Hoe laat 'n agtergrondklank die gehoor voel?",
+        "why": "Agtergrondklanke help die gehoor om te verbeel waar die storie gebeur en die stemming te voel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DRAMA_STORY_PURPOSE",
+        "c": "DRAMA_STORY_PURPOSE",
+        "d": "DRAMA_STORY_PURPOSE"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-05-Q4",
+      "objective": "CADRAMA-G7-T4-01-05",
+      "format": "match",
+      "en": {
+        "prompt": "Match each vocal sound effect to the scene it suggests.",
+        "options": {
+          "a": "'Shhh ... shhh' rising and falling",
+          "b": "A low rumble, then a loud 'BOOM'",
+          "c": "Clip-clop clicks of the tongue",
+          "d": "High chirps and twitters"
+        },
+        "targets": {
+          "p": "Birds in the morning",
+          "q": "Waves at the seaside",
+          "r": "A thunderstorm",
+          "s": "A horse arriving"
+        },
+        "hint": "Imagine each sound with your eyes closed.",
+        "why": "Rising and falling 'shhh' sounds like waves, a rumble and boom like thunder, tongue clicks like hooves, and chirps like birds."
+      },
+      "af": {
+        "prompt": "Pas elke vokale klankeffek by die toneel wat dit voorstel.",
+        "options": {
+          "a": "'Sjjj ... sjjj' wat styg en daal",
+          "b": "'n Lae gedreun, dan 'n harde 'BOEM'",
+          "c": "Klip-klop-klikke van die tong",
+          "d": "Hoë getjirp en gekwetter"
+        },
+        "targets": {
+          "p": "Voëls in die oggend",
+          "q": "Golwe by die see",
+          "r": "'n Donderstorm",
+          "s": "'n Perd wat aankom"
+        },
+        "hint": "Verbeel jou elke klank met jou oë toe.",
+        "why": "Stygende en dalende 'sjjj'-klanke klink soos golwe, 'n gedreun en boem soos donder, tongklikke soos hoewe, en getjirp soos voëls."
+      },
+      "answer": {
+        "a": "q",
+        "b": "r",
+        "c": "s",
+        "d": "p"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-05-Q5",
+      "objective": "CADRAMA-G7-T4-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a folktale, the village celebrates because the rain has come back. Where would a song fit best?",
+        "options": {
+          "a": "Loudly over the narrator's opening words",
+          "b": "At the celebration, when the rain returns",
+          "c": "When a character whispers a secret"
+        },
+        "hint": "When would the characters themselves want to sing?",
+        "why": "A song fits a moment in the story where singing makes sense, such as a celebration. It should not drown out important words."
+      },
+      "af": {
+        "prompt": "In 'n volksverhaal vier die dorp fees omdat die reën teruggekom het. Waar sal 'n lied die beste pas?",
+        "options": {
+          "a": "Hard bo-oor die verteller se openingswoorde",
+          "b": "By die fees, wanneer die reën terugkom",
+          "c": "Wanneer 'n karakter 'n geheim fluister"
+        },
+        "hint": "Wanneer sou die karakters self wil sing?",
+        "why": "'n Lied pas by 'n oomblik in die storie waar sing sin maak, soos 'n fees. Dit moet nie belangrike woorde verdrink nie."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_STORY_PURPOSE",
+        "c": "DRAMA_STORY_PURPOSE"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-05-Q6",
+      "objective": "CADRAMA-G7-T4-01-05",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these sounds can be made with the voice alone?",
+        "options": {
+          "a": "Wind howling",
+          "b": "A dog barking",
+          "c": "Stamping feet",
+          "d": "A door creaking",
+          "e": "Clapping hands"
+        },
+        "hint": "Could you make it with your mouth and throat only?",
+        "why": "Howling, barking and creaking can be made with the voice. Stamping and clapping are body percussion."
+      },
+      "af": {
+        "prompt": "Watter van hierdie klanke kan net met die stem gemaak word?",
+        "options": {
+          "a": "Wind wat huil",
+          "b": "'n Hond wat blaf",
+          "c": "Voete wat stamp",
+          "d": "'n Deur wat kraak",
+          "e": "Hande wat klap"
+        },
+        "hint": "Kan jy dit net met jou mond en keel maak?",
+        "why": "Huil, blaf en kraak kan met die stem gemaak word. Stamp en klap is lyfperkussie."
+      },
+      "answer": ["a", "b", "d"]
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-05-Q7",
+      "objective": "CADRAMA-G7-T4-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "A soundtrack in a storytelling performance is a sound or music that continues in the background during a scene.",
+        "hint": "Think of what you hear behind the words in a film.",
+        "why": "A soundtrack runs underneath the action and words, and helps build the mood."
+      },
+      "af": {
+        "prompt": "'n Klankbaan in 'n storievertel-opvoering is 'n klank of musiek wat in die agtergrond aanhou tydens 'n toneel.",
+        "hint": "Dink aan wat jy agter die woorde in 'n film hoor.",
+        "why": "'n Klankbaan loop onder die aksie en woorde deur en help om die stemming te bou."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "DRAMA_STORY_PURPOSE"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-01-05-Q8",
+      "objective": "CADRAMA-G7-T4-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The narrator speaks while the group makes rain sounds. What should the group do with their volume?",
+        "options": {
+          "a": "Make the sounds as loud as possible the whole time",
+          "b": "Speak the narrator's lines together with the narrator",
+          "c": "Keep the sounds soft enough for the narrator to be heard"
+        },
+        "hint": "Which is more important here: the words or the rain?",
+        "why": "Background sounds support the story, so they must stay soft enough for the words to be heard."
+      },
+      "af": {
+        "prompt": "Die verteller praat terwyl die groep reënklanke maak. Wat moet die groep met hul volume doen?",
+        "options": {
+          "a": "Die klanke heeltyd so hard as moontlik maak",
+          "b": "Die verteller se reëls saam met die verteller sê",
+          "c": "Die klanke sag genoeg hou sodat die verteller gehoor kan word"
+        },
+        "hint": "Wat is hier belangriker: die woorde of die reën?",
+        "why": "Agtergrondklanke ondersteun die storie, dus moet hulle sag genoeg bly sodat die woorde gehoor kan word."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "DRAMA_STORY_PURPOSE",
+        "b": "DRAMA_NARRATION_DIALOGUE"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-02-01-Q1",
+      "objective": "CADRAMA-G7-T4-02-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each member of the creative team to their job.",
+        "options": {
+          "a": "Director",
+          "b": "Playwright",
+          "c": "Producer",
+          "d": "Composer"
+        },
+        "targets": {
+          "p": "Writes the script",
+          "q": "Guides the actors and decides how the whole play will look and feel",
+          "r": "Writes the music",
+          "s": "Arranges the money and organises the production"
+        },
+        "hint": "Guiding, writing, organising, music.",
+        "why": "The playwright writes the script, the director guides the actors, the producer arranges money and organisation, and the composer writes the music."
+      },
+      "af": {
+        "prompt": "Pas elke lid van die kreatiewe span by hul werk.",
+        "options": {
+          "a": "Regisseur",
+          "b": "Toneelskrywer",
+          "c": "Vervaardiger",
+          "d": "Komponis"
+        },
+        "targets": {
+          "p": "Skryf die teks",
+          "q": "Lei die akteurs en besluit hoe die hele toneelstuk sal lyk en voel",
+          "r": "Skryf die musiek",
+          "s": "Reël die geld en organiseer die produksie"
+        },
+        "hint": "Lei, skryf, organiseer, musiek.",
+        "why": "Die toneelskrywer skryf die teks, die regisseur lei die akteurs, die vervaardiger reël geld en organisasie, en die komponis skryf die musiek."
+      },
+      "answer": {
+        "a": "q",
+        "b": "p",
+        "c": "s",
+        "d": "r"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-02-01-Q2",
+      "objective": "CADRAMA-G7-T4-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who plans which lights will shine, and when, before the show opens?",
+        "options": {
+          "a": "The lighting technician",
+          "b": "The lighting designer",
+          "c": "The costume designer",
+          "d": "The front-of-house staff"
+        },
+        "hint": "Planning belongs to the creative team; running the lights during the show belongs to the support team.",
+        "why": "The lighting designer plans the lighting. The lighting technician operates the lights during the show."
+      },
+      "af": {
+        "prompt": "Wie beplan watter ligte wanneer sal skyn, voordat die vertoning begin?",
+        "options": {
+          "a": "Die beligtingstegnikus",
+          "b": "Die beligtingsontwerper",
+          "c": "Die kostuumontwerper",
+          "d": "Die voorhuispersoneel"
+        },
+        "hint": "Beplanning hoort by die kreatiewe span; die ligte tydens die vertoning beheer, hoort by die ondersteuningspan.",
+        "why": "Die beligtingsontwerper beplan die beligting. Die beligtingstegnikus beheer die ligte tydens die vertoning."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_CAREER_MIXUP",
+        "c": "DRAMA_CAREER_MIXUP",
+        "d": "DRAMA_CAREER_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-02-01-Q3",
+      "objective": "CADRAMA-G7-T4-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which voice skill makes the voice full and rich by letting the sound vibrate in the chest and head?",
+        "options": {
+          "a": "Resonance",
+          "b": "Articulation",
+          "c": "Projection",
+          "d": "Pace"
+        },
+        "hint": "Think of a sound that hums and fills a space.",
+        "why": "Resonance is the voice vibrating in the spaces of the chest and head, which makes it full and rich."
+      },
+      "af": {
+        "prompt": "Watter stemvaardigheid maak die stem vol en ryk deur die klank in die bors en kop te laat vibreer?",
+        "options": {
+          "a": "Resonansie",
+          "b": "Artikulasie",
+          "c": "Projeksie",
+          "d": "Pas"
+        },
+        "hint": "Dink aan 'n klank wat gons en 'n ruimte vul.",
+        "why": "Resonansie is die stem wat in die ruimtes van die bors en kop vibreer, wat dit vol en ryk maak."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DRAMA_VOCAL_SKILL_MIXUP",
+        "c": "DRAMA_VOCAL_SKILL_MIXUP",
+        "d": "DRAMA_VOICE_TERMS"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-02-01-Q4",
+      "objective": "CADRAMA-G7-T4-02-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each voice skill to its meaning.",
+        "options": {
+          "a": "Articulation",
+          "b": "Projection",
+          "c": "Breathing"
+        },
+        "targets": {
+          "p": "Making the voice carry to the back of the space without shouting",
+          "q": "Using deep, controlled breaths to support the voice",
+          "r": "Shaping sounds clearly with the lips, tongue and teeth"
+        },
+        "hint": "Clear sounds, carrying far, and support.",
+        "why": "Articulation shapes sounds clearly, projection carries the voice to the back of the space, and breathing gives the voice support."
+      },
+      "af": {
+        "prompt": "Pas elke stemvaardigheid by sy betekenis.",
+        "options": {
+          "a": "Artikulasie",
+          "b": "Projeksie",
+          "c": "Asemhaling"
+        },
+        "targets": {
+          "p": "Die stem tot agter in die ruimte laat dra sonder om te skree",
+          "q": "Diep, beheerde asemhaling gebruik om die stem te ondersteun",
+          "r": "Klanke duidelik vorm met die lippe, tong en tande"
+        },
+        "hint": "Duidelike klanke, ver dra, en ondersteuning.",
+        "why": "Artikulasie vorm klanke duidelik, projeksie dra die stem tot agter in die ruimte, en asemhaling ondersteun die stem."
+      },
+      "answer": {
+        "a": "r",
+        "b": "p",
+        "c": "q"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-02-01-Q5",
+      "objective": "CADRAMA-G7-T4-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a choral verse, group A says the first line, group B answers with the next line, and they keep taking turns. This method is ...",
+        "options": {
+          "a": "unison",
+          "b": "cumulative",
+          "c": "antiphonal",
+          "d": "a solo line"
+        },
+        "hint": "Two groups, taking turns.",
+        "why": "Antiphonal speaking means two groups answering each other, line by line."
+      },
+      "af": {
+        "prompt": "In 'n spreekkoor sê groep A die eerste reël, groep B antwoord met die volgende reël, en hulle hou so aan om die beurt. Hierdie metode is ...",
+        "options": {
+          "a": "eenstemmig (unisoon)",
+          "b": "kumulatief",
+          "c": "antifonaal (beurtspraak)",
+          "d": "'n solo-reël"
+        },
+        "hint": "Twee groepe, om die beurt.",
+        "why": "Antifonale spraak beteken twee groepe wat mekaar reël vir reël antwoord."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "DRAMA_CHORAL_MIXUP",
+        "b": "DRAMA_CHORAL_MIXUP",
+        "d": "DRAMA_CHORAL_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-02-01-Q6",
+      "objective": "CADRAMA-G7-T4-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Listening for cues helps a choral verse group start each line at the right moment.",
+        "hint": "A cue is a signal that it is your turn.",
+        "why": "Listening and responding to cues keeps a group together and makes the timing sharp."
+      },
+      "af": {
+        "prompt": "Om vir wenke (aanwysings) te luister, help 'n spreekkoorgroep om elke reël op die regte oomblik te begin.",
+        "hint": "'n Wenk is 'n sein dat dit jou beurt is.",
+        "why": "Om na wenke te luister en daarop te reageer, hou 'n groep saam en maak die tydsberekening skerp."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "DRAMA_STORY_PURPOSE"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-02-01-Q7",
+      "objective": "CADRAMA-G7-T4-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A designer, a director and a producer belong to the ... of a production.",
+        "options": {
+          "a": "creative team",
+          "b": "support team",
+          "c": "audience",
+          "d": "chorus"
+        },
+        "hint": "These people plan and create the show before it opens.",
+        "why": "The creative team plans and creates the production. The support team, such as stagehands, keeps the show running."
+      },
+      "af": {
+        "prompt": "'n Ontwerper, 'n regisseur en 'n vervaardiger behoort aan die ... van 'n produksie.",
+        "options": {
+          "a": "kreatiewe span",
+          "b": "ondersteuningspan",
+          "c": "gehoor",
+          "d": "koor"
+        },
+        "hint": "Hierdie mense beplan en skep die vertoning voor dit begin.",
+        "why": "Die kreatiewe span beplan en skep die produksie. Die ondersteuningspan, soos verhoogwerkers, hou die vertoning aan die gang."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DRAMA_CAREER_MIXUP",
+        "c": "DRAMA_ELEMENT_MIXUP",
+        "d": "DRAMA_CHORAL_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T4-02-01-Q8",
+      "objective": "CADRAMA-G7-T4-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A drama is set in a minibus taxi on the way to Durban in 1994. Which element of drama does '1994' tell the audience about?",
+        "options": {
+          "a": "Space",
+          "b": "Theme",
+          "c": "Characters",
+          "d": "Time"
+        },
+        "hint": "When does it happen?",
+        "why": "'1994' tells the audience when the drama happens, so it is about time. The taxi is the space."
+      },
+      "af": {
+        "prompt": "'n Drama speel af in 'n minibustaxi op pad Durban toe in 1994. Oor watter drama-element vertel '1994' die gehoor?",
+        "options": {
+          "a": "Ruimte",
+          "b": "Tema",
+          "c": "Karakters",
+          "d": "Tyd"
+        },
+        "hint": "Wanneer gebeur dit?",
+        "why": "'1994' vertel die gehoor wanneer die drama gebeur, dus gaan dit oor tyd. Die taxi is die ruimte."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "DRAMA_ELEMENT_MIXUP",
+        "b": "DRAMA_ELEMENT_MIXUP",
+        "c": "DRAMA_ELEMENT_MIXUP"
+      }
     }
   ],
   "classroomOnly": [
@@ -1219,20 +2498,8 @@
       "why": "An assessment, revision or task row, not a new skill."
     },
     {
-      "objective": "CADRAMA-G7-T4-01-01",
-      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
-    },
-    {
-      "objective": "CADRAMA-G7-T4-01-05",
-      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
-    },
-    {
       "objective": "CADRAMA-G7-T4-01-06",
       "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
-    },
-    {
-      "objective": "CADRAMA-G7-T4-02-01",
-      "why": "An assessment, revision or task row, not a new skill."
     }
   ]
 }

@@ -3,6 +3,64 @@
   "subject": "CAVISUAL",
   "grade": 7,
   "note": "Grade 7 Creative Arts: Visual Arts (Stage 38e). Theory only (Stage 38 flag 4: music in words, no staff drawing); making and performing stay in class. Afrikaans terms follow the KABV Skeppende Kunste (2011). Draft, not teacher-reviewed.",
+  "mixUps": {
+    "ART_ELEMENT_PRINCIPLE": {
+      "en": "Mixes up art elements (line, shape, tone, texture, colour) with design principles (balance, contrast, emphasis, proportion ...).",
+      "af": "Verwar kunselemente (lyn, vorm, toonwaarde, tekstuur, kleur) met ontwerpbeginsels (balans, kontras, klem, proporsie ...)."
+    },
+    "ART_PRINCIPLE_MIXUP": {
+      "en": "Mixes up two design principles, such as balance and emphasis.",
+      "af": "Verwar twee ontwerpbeginsels, soos balans en klem."
+    },
+    "ART_ELEMENT_MIXUP": {
+      "en": "Mixes up two art elements, such as line and tone.",
+      "af": "Verwar twee kunselemente, soos lyn en toonwaarde."
+    },
+    "ART_COLOUR_MIXUP": {
+      "en": "Mixes up colour words: complementary, monochromatic, tint and shade.",
+      "af": "Verwar kleurwoorde: komplementêr, monochromaties, tint en skakering."
+    },
+    "ART_SHAPE_MIXUP": {
+      "en": "Mixes up geometric and organic shapes.",
+      "af": "Verwar geometriese en organiese vorms."
+    },
+    "ART_TERM_EVERYDAY": {
+      "en": "Reads an art word in its everyday meaning instead of its art meaning.",
+      "af": "Lees 'n kunswoord in sy alledaagse betekenis in plaas van sy kunsbetekenis."
+    },
+    "ART_LIFE_DRAWING": {
+      "en": "Mixes up life drawing (from a real model) with drawing from memory, tracing or a still life.",
+      "af": "Verwar lewetekening (van 'n regte model) met teken uit die geheue, oortrek of 'n stillewe."
+    },
+    "ART_PROPORTION_GAP": {
+      "en": "Does not yet compare the sizes of the parts of a body (proportion).",
+      "af": "Vergelyk nog nie die groottes van die dele van 'n liggaam (proporsie) nie."
+    },
+    "ART_3D_TERMS": {
+      "en": "Mixes up 3D making words such as maquette, metamorphosis and scoring.",
+      "af": "Verwar 3D-maakwoorde soos maket, metamorfose en inkerf."
+    },
+    "ART_ENVIRONMENT_LINK": {
+      "en": "Does not yet link reusing materials with less waste.",
+      "af": "Verbind nog nie die hergebruik van materiale met minder afval nie."
+    },
+    "ART_SYMBOL_LITERAL": {
+      "en": "Reads a symbol only as the object it shows, not the idea it stands for.",
+      "af": "Lees 'n simbool net as die voorwerp wat dit wys, nie as die idee waarvoor dit staan nie."
+    },
+    "ART_ROLE_MIXUP": {
+      "en": "Does not yet see the role an artist can play in society.",
+      "af": "Sien nog nie watter rol 'n kunstenaar in die samelewing kan speel nie."
+    },
+    "ART_LOOKING_STEPS": {
+      "en": "Mixes up describing an artwork (what you see) with interpreting it (what it may mean) or judging it.",
+      "af": "Verwar om 'n kunswerk te beskryf (wat jy sien) met om dit te vertolk (wat dit kan beteken) of te beoordeel."
+    },
+    "ART_ONE_MEANING": {
+      "en": "Thinks an artwork has only one correct meaning for every viewer.",
+      "af": "Dink 'n kunswerk het net een korrekte betekenis vir elke kyker."
+    }
+  },
   "questions": [
     {
       "id": "CAVISUAL-G7-T1-01-02-Q1",
@@ -737,6 +795,991 @@
         "why": "Respek vir ander se menings is deel van gesprekke oor kuns."
       },
       "answer": "true"
+    },
+    {
+      "id": "CAVISUAL-G7-T4-01-01-Q1",
+      "objective": "CAVISUAL-G7-T4-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A Ndebele-style wall painting uses bold shapes with straight edges, such as triangles and rectangles. What kind of shapes are these?",
+        "options": {
+          "a": "Organic shapes",
+          "b": "Geometric shapes",
+          "c": "Textures",
+          "d": "Tints"
+        },
+        "hint": "Could you draw them with a ruler?",
+        "why": "Triangles and rectangles have straight, regular edges, so they are geometric shapes."
+      },
+      "af": {
+        "prompt": "'n Muurskildery in Ndebele-styl gebruik sterk vorms met reguit rande, soos driehoeke en reghoeke. Watter soort vorms is dit?",
+        "options": {
+          "a": "Organiese vorms",
+          "b": "Geometriese vorms",
+          "c": "Teksture",
+          "d": "Tinte"
+        },
+        "hint": "Kan jy hulle met 'n liniaal teken?",
+        "why": "Driehoeke en reghoeke het reguit, reëlmatige rande, dus is hulle geometriese vorms."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_SHAPE_MIXUP",
+        "c": "ART_ELEMENT_MIXUP",
+        "d": "ART_COLOUR_MIXUP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-01-01-Q2",
+      "objective": "CAVISUAL-G7-T4-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which of these is a design principle, not an art element?",
+        "options": {
+          "a": "Line",
+          "b": "Texture",
+          "c": "Colour",
+          "d": "Contrast"
+        },
+        "hint": "Elements are the building blocks; principles are how you arrange them.",
+        "why": "Contrast is a design principle. Line, texture and colour are art elements."
+      },
+      "af": {
+        "prompt": "Watter een hiervan is 'n ontwerpbeginsel, nie 'n kunselement nie?",
+        "options": {
+          "a": "Lyn",
+          "b": "Tekstuur",
+          "c": "Kleur",
+          "d": "Kontras"
+        },
+        "hint": "Elemente is die boustene; beginsels is hoe jy hulle rangskik.",
+        "why": "Kontras is 'n ontwerpbeginsel. Lyn, tekstuur en kleur is kunselemente."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "ART_ELEMENT_PRINCIPLE",
+        "b": "ART_ELEMENT_PRINCIPLE",
+        "c": "ART_ELEMENT_PRINCIPLE"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-01-01-Q3",
+      "objective": "CAVISUAL-G7-T4-01-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each example to the art element it shows most.",
+        "options": {
+          "a": "The rough bark on a drawn tree",
+          "b": "Shading from light grey to black",
+          "c": "A thin pen outline around a face",
+          "d": "Bright orange beside deep blue"
+        },
+        "targets": {
+          "p": "Tone",
+          "q": "Colour",
+          "r": "Texture",
+          "s": "Line"
+        },
+        "hint": "Surface, light and dark, outline, and hue.",
+        "why": "Rough bark shows texture, shading shows tone, an outline is line, and orange beside blue is about colour."
+      },
+      "af": {
+        "prompt": "Pas elke voorbeeld by die kunselement wat dit die meeste wys.",
+        "options": {
+          "a": "Die growwe bas van 'n getekende boom",
+          "b": "Skaduwee van liggrys tot swart",
+          "c": "'n Dun pen-buitelyn om 'n gesig",
+          "d": "Helder oranje langs diepblou"
+        },
+        "targets": {
+          "p": "Toonwaarde",
+          "q": "Kleur",
+          "r": "Tekstuur",
+          "s": "Lyn"
+        },
+        "hint": "Oppervlak, lig en donker, buitelyn, en kleurtint.",
+        "why": "Growwe bas wys tekstuur, skaduwee wys toonwaarde, 'n buitelyn is lyn, en oranje langs blou gaan oor kleur."
+      },
+      "answer": {
+        "a": "r",
+        "b": "p",
+        "c": "s",
+        "d": "q"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-01-01-Q4",
+      "objective": "CAVISUAL-G7-T4-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Using only light and dark tones of one colour gives a complementary colour scheme.",
+        "hint": "Complementary colours are opposite each other on the colour wheel.",
+        "why": "Tones of one colour make a monochromatic scheme. Complementary colours are two different colours opposite each other."
+      },
+      "af": {
+        "prompt": "Om net ligte en donker tone van een kleur te gebruik, gee 'n komplementêre kleurskema.",
+        "hint": "Komplementêre kleure is oorkant mekaar op die kleurwiel.",
+        "why": "Tone van een kleur maak 'n monochromatiese skema. Komplementêre kleure is twee verskillende kleure oorkant mekaar."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "ART_COLOUR_MIXUP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-01-01-Q5",
+      "objective": "CAVISUAL-G7-T4-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A poster has white letters on a black background so that it can be read from far away. Which design principle helps most?",
+        "options": {
+          "a": "Contrast",
+          "b": "Rhythm",
+          "c": "Proportion",
+          "d": "Texture"
+        },
+        "hint": "How different are white and black?",
+        "why": "Strong differences, like white against black, are contrast. Contrast makes the letters easy to see."
+      },
+      "af": {
+        "prompt": "'n Plakkaat het wit letters op 'n swart agtergrond sodat dit van ver af gelees kan word. Watter ontwerpbeginsel help die meeste?",
+        "options": {
+          "a": "Kontras",
+          "b": "Ritme",
+          "c": "Proporsie",
+          "d": "Tekstuur"
+        },
+        "hint": "Hoe verskil wit en swart?",
+        "why": "Sterk verskille, soos wit teen swart, is kontras. Kontras maak die letters maklik om te sien."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ART_PRINCIPLE_MIXUP",
+        "c": "ART_PRINCIPLE_MIXUP",
+        "d": "ART_ELEMENT_PRINCIPLE"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-01-01-Q6",
+      "objective": "CAVISUAL-G7-T4-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "An artist adds a little black to green paint. What has she made?",
+        "options": {
+          "a": "A tint of green",
+          "b": "The complementary colour of green",
+          "c": "A shade of green",
+          "d": "A brighter green"
+        },
+        "hint": "White makes a tint. What does black make?",
+        "why": "Adding black makes a shade, which is darker. Adding white would make a tint."
+      },
+      "af": {
+        "prompt": "'n Kunstenaar voeg 'n bietjie swart by groen verf. Wat het sy gemaak?",
+        "options": {
+          "a": "'n Tint van groen",
+          "b": "Die komplementêre kleur van groen",
+          "c": "'n Skakering van groen",
+          "d": "'n Helderder groen"
+        },
+        "hint": "Wit maak 'n tint. Wat maak swart?",
+        "why": "Om swart by te voeg, maak 'n skakering, wat donkerder is. Om wit by te voeg, sou 'n tint maak."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "ART_COLOUR_MIXUP",
+        "b": "ART_COLOUR_MIXUP",
+        "d": "ART_COLOUR_MIXUP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-01-01-Q7",
+      "objective": "CAVISUAL-G7-T4-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are design principles?",
+        "options": {
+          "a": "Balance",
+          "b": "Emphasis",
+          "c": "Proportion",
+          "d": "Texture",
+          "e": "Shape"
+        },
+        "hint": "Principles describe how the parts are arranged.",
+        "why": "Balance, emphasis and proportion are design principles. Texture and shape are art elements."
+      },
+      "af": {
+        "prompt": "Watter is ontwerpbeginsels?",
+        "options": {
+          "a": "Balans",
+          "b": "Klem",
+          "c": "Proporsie",
+          "d": "Tekstuur",
+          "e": "Vorm"
+        },
+        "hint": "Beginsels beskryf hoe die dele gerangskik is.",
+        "why": "Balans, klem en proporsie is ontwerpbeginsels. Tekstuur en vorm is kunselemente."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "CAVISUAL-G7-T4-01-01-Q8",
+      "objective": "CAVISUAL-G7-T4-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Asymmetrical balance means both sides of an artwork are exactly the same.",
+        "hint": "'A-' at the start of a word often means 'not'.",
+        "why": "Asymmetrical balance uses different things on each side that still feel even. Both sides the same is symmetrical balance."
+      },
+      "af": {
+        "prompt": "Asimmetriese balans beteken albei kante van 'n kunswerk is presies dieselfde.",
+        "hint": "'A-' aan die begin van 'n woord beteken dikwels 'nie'.",
+        "why": "Asimmetriese balans gebruik verskillende dinge aan elke kant wat steeds eweredig voel. Albei kante dieselfde is simmetriese balans."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "ART_PRINCIPLE_MIXUP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-02-01-Q1",
+      "objective": "CAVISUAL-G7-T4-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is life drawing?",
+        "options": {
+          "a": "Drawing a real person who poses in front of you",
+          "b": "Drawing a person from memory",
+          "c": "Drawing a bowl of fruit on a table",
+          "d": "Tracing a photo of a person"
+        },
+        "hint": "The model is really there.",
+        "why": "Life drawing means drawing from a live model who is posing. A bowl of fruit would be a still life."
+      },
+      "af": {
+        "prompt": "Wat is lewetekening?",
+        "options": {
+          "a": "'n Regte persoon teken wat voor jou poseer",
+          "b": "'n Persoon uit die geheue teken",
+          "c": "'n Bak vrugte op 'n tafel teken",
+          "d": "'n Foto van 'n persoon oortrek"
+        },
+        "hint": "Die model is regtig daar.",
+        "why": "Lewetekening beteken om van 'n lewende model te teken wat poseer. 'n Bak vrugte sou 'n stillewe wees."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ART_LIFE_DRAWING",
+        "c": "ART_LIFE_DRAWING",
+        "d": "ART_LIFE_DRAWING"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-02-01-Q2",
+      "objective": "CAVISUAL-G7-T4-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A drawing 'in line only' uses outlines and lines, without shading in tone.",
+        "hint": "Line and tone are two different art elements.",
+        "why": "In line only means the artist uses line and leaves out shading (tone)."
+      },
+      "af": {
+        "prompt": "'n Tekening 'net in lyn' gebruik buitelyne en lyne, sonder om toonwaarde in te skadu.",
+        "hint": "Lyn en toonwaarde is twee verskillende kunselemente.",
+        "why": "Net in lyn beteken die kunstenaar gebruik lyn en laat skaduwee (toonwaarde) uit."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "ART_ELEMENT_MIXUP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-02-01-Q3",
+      "objective": "CAVISUAL-G7-T4-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A model is draped in a blanket. How can the artist show the folds using line only?",
+        "options": {
+          "a": "By shading the folds dark grey",
+          "b": "By colouring the blanket in",
+          "c": "By drawing only straight, ruled lines",
+          "d": "With curving lines that follow the folds"
+        },
+        "hint": "Line only: no shading and no colour.",
+        "why": "Curving lines that follow each fold show the shape of the blanket without shading or colour."
+      },
+      "af": {
+        "prompt": "'n Model is in 'n kombers gedrapeer. Hoe kan die kunstenaar die voue net met lyn wys?",
+        "options": {
+          "a": "Deur die voue donkergrys in te skadu",
+          "b": "Deur die kombers in te kleur",
+          "c": "Deur net reguit lyne met 'n liniaal te trek",
+          "d": "Met geboë lyne wat die voue volg"
+        },
+        "hint": "Net lyn: geen skaduwee en geen kleur nie.",
+        "why": "Geboë lyne wat elke vou volg, wys die vorm van die kombers sonder skaduwee of kleur."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "ART_ELEMENT_MIXUP",
+        "b": "ART_ELEMENT_MIXUP",
+        "c": "ART_SHAPE_MIXUP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-02-01-Q4",
+      "objective": "CAVISUAL-G7-T4-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a drawing of a runner, the lines of the body slant forward. Which design principle shows movement here?",
+        "options": {
+          "a": "Balance",
+          "b": "Direction",
+          "c": "Texture",
+          "d": "Proportion"
+        },
+        "hint": "Which way do the lines lead the eye?",
+        "why": "Direction is the way lines and shapes lead the eye. Slanting lines suggest movement."
+      },
+      "af": {
+        "prompt": "In 'n tekening van 'n hardloper hel die lyne van die liggaam vorentoe. Watter ontwerpbeginsel wys hier beweging?",
+        "options": {
+          "a": "Balans",
+          "b": "Rigting",
+          "c": "Tekstuur",
+          "d": "Proporsie"
+        },
+        "hint": "Waarheen lei die lyne die oog?",
+        "why": "Rigting is die manier waarop lyne en vorms die oog lei. Skuins lyne stel beweging voor."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_PRINCIPLE_MIXUP",
+        "c": "ART_ELEMENT_PRINCIPLE",
+        "d": "ART_PRINCIPLE_MIXUP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-02-01-Q5",
+      "objective": "CAVISUAL-G7-T4-02-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each kind of line to the feeling it often gives in a drawing.",
+        "options": {
+          "a": "Diagonal (slanting) lines",
+          "b": "Horizontal lines",
+          "c": "Vertical lines"
+        },
+        "targets": {
+          "p": "Movement and action",
+          "q": "Calm and rest",
+          "r": "Strength and standing tall"
+        },
+        "hint": "Think of someone running, lying down, and standing tall.",
+        "why": "Diagonal lines suggest movement, horizontal lines feel calm and restful, and vertical lines feel strong and upright."
+      },
+      "af": {
+        "prompt": "Pas elke soort lyn by die gevoel wat dit dikwels in 'n tekening gee.",
+        "options": {
+          "a": "Diagonale (skuins) lyne",
+          "b": "Horisontale lyne",
+          "c": "Vertikale lyne"
+        },
+        "targets": {
+          "p": "Beweging en aksie",
+          "q": "Kalmte en rus",
+          "r": "Krag en regop staan"
+        },
+        "hint": "Dink aan iemand wat hardloop, lê, en regop staan.",
+        "why": "Diagonale lyne stel beweging voor, horisontale lyne voel kalm en rustig, en vertikale lyne voel sterk en regop."
+      },
+      "answer": {
+        "a": "p",
+        "b": "q",
+        "c": "r"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-02-01-Q6",
+      "objective": "CAVISUAL-G7-T4-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "When drawing a standing adult, artists often use the head as a measure. About how many heads tall is an adult's whole body?",
+        "options": {
+          "a": "About 2 heads",
+          "b": "About 4 heads",
+          "c": "About 7 to 8 heads",
+          "d": "About 15 heads"
+        },
+        "hint": "The head is quite small compared with the whole body.",
+        "why": "An adult is roughly 7 to 8 heads tall. Using the head as a measure helps keep the proportions of a figure right."
+      },
+      "af": {
+        "prompt": "Wanneer kunstenaars 'n staande volwassene teken, gebruik hulle dikwels die kop as maatstaf. Omtrent hoeveel koppe lank is 'n volwassene se hele liggaam?",
+        "options": {
+          "a": "Omtrent 2 koppe",
+          "b": "Omtrent 4 koppe",
+          "c": "Omtrent 7 tot 8 koppe",
+          "d": "Omtrent 15 koppe"
+        },
+        "hint": "Die kop is taamlik klein vergeleke met die hele liggaam.",
+        "why": "'n Volwassene is ongeveer 7 tot 8 koppe lank. Om die kop as maatstaf te gebruik, help om die proporsies van 'n figuur reg te hou."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "ART_PROPORTION_GAP",
+        "b": "ART_PROPORTION_GAP",
+        "d": "ART_PROPORTION_GAP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-02-01-Q7",
+      "objective": "CAVISUAL-G7-T4-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Drawing 'on a large scale' means making the drawing big, for example on a large sheet of paper.",
+        "hint": "In art, scale is about size.",
+        "why": "Scale in art means size. A large-scale drawing is big, which encourages free, bold lines."
+      },
+      "af": {
+        "prompt": "Om 'op groot skaal' te teken, beteken om die tekening groot te maak, byvoorbeeld op 'n groot vel papier.",
+        "hint": "In kuns gaan skaal oor grootte.",
+        "why": "Skaal in kuns beteken grootte. 'n Grootskaalse tekening is groot, wat vrye, sterk lyne aanmoedig."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "ART_TERM_EVERYDAY"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-02-01-Q8",
+      "objective": "CAVISUAL-G7-T4-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A model walks slowly across the room. The artist makes quick, flowing lines to catch the action, not the details. What kind of drawing is this?",
+        "options": {
+          "a": "A gesture drawing",
+          "b": "A still life",
+          "c": "A collage",
+          "d": "A maquette"
+        },
+        "hint": "It catches movement quickly.",
+        "why": "A gesture drawing uses quick, loose lines to capture a pose or movement, especially of a model in motion."
+      },
+      "af": {
+        "prompt": "'n Model stap stadig deur die vertrek. Die kunstenaar maak vinnige, vloeiende lyne om die aksie vas te vang, nie die besonderhede nie. Watter soort tekening is dit?",
+        "options": {
+          "a": "'n Gebaartekening",
+          "b": "'n Stillewe",
+          "c": "'n Collage",
+          "d": "'n Maket"
+        },
+        "hint": "Dit vang beweging vinnig vas.",
+        "why": "'n Gebaartekening gebruik vinnige, los lyne om 'n houding of beweging vas te vang, veral van 'n model wat beweeg."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ART_LIFE_DRAWING",
+        "c": "ART_TERM_EVERYDAY",
+        "d": "ART_3D_TERMS"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-03-01-Q1",
+      "objective": "CAVISUAL-G7-T4-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In art, the 'metamorphosis' of a recyclable object means ...",
+        "options": {
+          "a": "throwing it away",
+          "b": "changing it into something completely new",
+          "c": "painting it one colour only",
+          "d": "drawing it from observation"
+        },
+        "hint": "Think of a caterpillar becoming a butterfly.",
+        "why": "Metamorphosis is a complete change of form, such as turning a plastic bottle into a bird sculpture."
+      },
+      "af": {
+        "prompt": "In kuns beteken die 'metamorfose' van 'n herwinbare voorwerp ...",
+        "options": {
+          "a": "om dit weg te gooi",
+          "b": "om dit in iets heeltemal nuuts te verander",
+          "c": "om dit net een kleur te verf",
+          "d": "om dit uit waarneming te teken"
+        },
+        "hint": "Dink aan 'n ruspe wat 'n skoenlapper word.",
+        "why": "Metamorfose is 'n volledige verandering van vorm, soos om 'n plastiekbottel in 'n voëlbeeldhouwerk te verander."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_3D_TERMS",
+        "c": "ART_3D_TERMS",
+        "d": "ART_3D_TERMS"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-03-01-Q2",
+      "objective": "CAVISUAL-G7-T4-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is a maquette (sometimes spelt 'marquette')?",
+        "options": {
+          "a": "A large finished statue",
+          "b": "A flat drawing in line only",
+          "c": "A small model made to plan a bigger sculpture",
+          "d": "A kind of glue"
+        },
+        "hint": "It comes before the big artwork.",
+        "why": "A maquette is a small, quick model that helps an artist plan a bigger 3D artwork."
+      },
+      "af": {
+        "prompt": "Wat is 'n maket (Engels: 'maquette')?",
+        "options": {
+          "a": "'n Groot, voltooide standbeeld",
+          "b": "'n Plat tekening net in lyn",
+          "c": "'n Klein model wat gemaak word om 'n groter beeldhouwerk te beplan",
+          "d": "'n Soort gom"
+        },
+        "hint": "Dit kom voor die groot kunswerk.",
+        "why": "'n Maket is 'n klein, vinnige model wat 'n kunstenaar help om 'n groter 3D-kunswerk te beplan."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "ART_3D_TERMS",
+        "b": "ART_3D_TERMS",
+        "d": "ART_3D_TERMS"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-03-01-Q3",
+      "objective": "CAVISUAL-G7-T4-03-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are good recyclable materials for a 3D artwork?",
+        "options": {
+          "a": "Plastic bottle caps",
+          "b": "Cardboard boxes",
+          "c": "Old newspaper",
+          "d": "Fresh fruit"
+        },
+        "hint": "Which materials would otherwise be thrown away, and will last?",
+        "why": "Bottle caps, cardboard and newspaper can be reused and they last. Fresh fruit rots, so it is not a good building material."
+      },
+      "af": {
+        "prompt": "Watter is goeie herwinbare materiale vir 'n 3D-kunswerk?",
+        "options": {
+          "a": "Plastiekbotteldoppies",
+          "b": "Kartondose",
+          "c": "Ou koerante",
+          "d": "Vars vrugte"
+        },
+        "hint": "Watter materiale sou anders weggegooi word, en sal hou?",
+        "why": "Botteldoppies, karton en koerante kan hergebruik word en hulle hou. Vars vrugte vrot, dus is dit nie 'n goeie boumateriaal nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "CAVISUAL-G7-T4-03-01-Q4",
+      "objective": "CAVISUAL-G7-T4-03-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each craft skill to what it means.",
+        "options": {
+          "a": "Scoring",
+          "b": "Tying",
+          "c": "Wrapping",
+          "d": "Pasting"
+        },
+        "targets": {
+          "p": "Sticking parts together with glue",
+          "q": "Covering a shape by winding material around it",
+          "r": "Joining parts with string or wire",
+          "s": "Pressing or lightly cutting a line so card folds neatly"
+        },
+        "hint": "Folding, string, winding and glue.",
+        "why": "Scoring makes a line so card folds neatly, tying joins with string or wire, wrapping winds material around a shape, and pasting sticks with glue."
+      },
+      "af": {
+        "prompt": "Pas elke handwerkvaardigheid by wat dit beteken.",
+        "options": {
+          "a": "Inkerf",
+          "b": "Vasbind",
+          "c": "Toedraai",
+          "d": "Plak"
+        },
+        "targets": {
+          "p": "Dele met gom aan mekaar heg",
+          "q": "'n Vorm bedek deur materiaal daarom te draai",
+          "r": "Dele met tou of draad aan mekaar las",
+          "s": "'n Lyn indruk of liggies insny sodat karton netjies vou"
+        },
+        "hint": "Vou, tou, draai en gom.",
+        "why": "Inkerf maak 'n lyn sodat karton netjies vou, vasbind las met tou of draad, toedraai draai materiaal om 'n vorm, en plak heg met gom."
+      },
+      "answer": {
+        "a": "s",
+        "b": "r",
+        "c": "q",
+        "d": "p"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-03-01-Q5",
+      "objective": "CAVISUAL-G7-T4-03-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A 3D artwork has height, width and depth, so it can be looked at from different sides.",
+        "hint": "3D means three dimensions.",
+        "why": "3D artworks take up space in three dimensions, so artists must think about how they look from every side."
+      },
+      "af": {
+        "prompt": "'n 3D-kunswerk het hoogte, breedte en diepte, dus kan daar van verskillende kante na gekyk word.",
+        "hint": "3D beteken drie dimensies.",
+        "why": "3D-kunswerke neem ruimte in drie dimensies in, dus moet kunstenaars dink aan hoe hulle van elke kant lyk."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "ART_3D_TERMS"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-03-01-Q6",
+      "objective": "CAVISUAL-G7-T4-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why do artists make a maquette before a large sculpture?",
+        "options": {
+          "a": "To test ideas, shapes and balance before using lots of material",
+          "b": "Because the maquette is sold instead of the sculpture",
+          "c": "Because large sculptures do not need any planning"
+        },
+        "hint": "What problems could a big sculpture run into?",
+        "why": "A maquette lets the artist try out ideas cheaply and fix problems before building the large work."
+      },
+      "af": {
+        "prompt": "Hoekom maak kunstenaars 'n maket voor 'n groot beeldhouwerk?",
+        "options": {
+          "a": "Om idees, vorms en balans te toets voordat baie materiaal gebruik word",
+          "b": "Omdat die maket in plaas van die beeldhouwerk verkoop word",
+          "c": "Omdat groot beeldhouwerke geen beplanning nodig het nie"
+        },
+        "hint": "Watter probleme kan met 'n groot beeldhouwerk opduik?",
+        "why": "'n Maket laat die kunstenaar idees goedkoop uittoets en probleme regmaak voordat die groot werk gebou word."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ART_3D_TERMS",
+        "c": "ART_3D_TERMS"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-03-01-Q7",
+      "objective": "CAVISUAL-G7-T4-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why is making art from recyclable materials good for the environment?",
+        "options": {
+          "a": "It makes art more expensive",
+          "b": "Recyclable materials never break",
+          "c": "It means no glue is needed",
+          "d": "Less waste ends up on rubbish dumps"
+        },
+        "hint": "Where would the bottles and boxes go otherwise?",
+        "why": "Reusing materials keeps them out of rubbish dumps, so there is less waste."
+      },
+      "af": {
+        "prompt": "Hoekom is kuns van herwinbare materiale goed vir die omgewing?",
+        "options": {
+          "a": "Dit maak kuns duurder",
+          "b": "Herwinbare materiale breek nooit nie",
+          "c": "Dit beteken geen gom is nodig nie",
+          "d": "Minder afval beland op vullishope"
+        },
+        "hint": "Waarheen sou die bottels en bokse anders gaan?",
+        "why": "Om materiale te hergebruik, hou hulle weg van vullishope, dus is daar minder afval."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "ART_ENVIRONMENT_LINK",
+        "b": "ART_ENVIRONMENT_LINK",
+        "c": "ART_ENVIRONMENT_LINK"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-03-01-Q8",
+      "objective": "CAVISUAL-G7-T4-03-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps of a metamorphosis artwork in a sensible order.",
+        "options": {
+          "a": "Cut, join and build the new form",
+          "b": "Collect a clean recyclable object",
+          "c": "Finish the surface, for example by painting or wrapping",
+          "d": "Plan the new form with a quick sketch or maquette"
+        },
+        "hint": "Collect, plan, build, finish.",
+        "why": "First collect the object, then plan, then build, and finish the surface last."
+      },
+      "af": {
+        "prompt": "Rangskik die stappe van 'n metamorfose-kunswerk in 'n sinvolle volgorde.",
+        "options": {
+          "a": "Sny, las en bou die nuwe vorm",
+          "b": "Versamel 'n skoon herwinbare voorwerp",
+          "c": "Werk die oppervlak af, byvoorbeeld deur te verf of toe te draai",
+          "d": "Beplan die nuwe vorm met 'n vinnige skets of maket"
+        },
+        "hint": "Versamel, beplan, bou, afwerk.",
+        "why": "Versamel eers die voorwerp, beplan dan, bou dan, en werk laaste die oppervlak af."
+      },
+      "answer": ["b", "d", "a", "c"]
+    },
+    {
+      "id": "CAVISUAL-G7-T4-04-02-Q1",
+      "objective": "CAVISUAL-G7-T4-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a painting, a white dove flies above a crowd of people. What does the dove most likely stand for?",
+        "options": {
+          "a": "A bird for sale",
+          "b": "Winter weather",
+          "c": "Peace",
+          "d": "A pet"
+        },
+        "hint": "Think of the idea, not just the bird.",
+        "why": "A white dove is a well-known symbol of peace. Symbols stand for ideas."
+      },
+      "af": {
+        "prompt": "In 'n skildery vlieg 'n wit duif bo 'n skare mense. Waarvoor staan die duif waarskynlik?",
+        "options": {
+          "a": "'n Voël wat te koop is",
+          "b": "Winterweer",
+          "c": "Vrede",
+          "d": "'n Troeteldier"
+        },
+        "hint": "Dink aan die idee, nie net die voël nie.",
+        "why": "'n Wit duif is 'n bekende simbool van vrede. Simbole staan vir idees."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "ART_SYMBOL_LITERAL",
+        "b": "ART_SYMBOL_LITERAL",
+        "d": "ART_SYMBOL_LITERAL"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-04-02-Q2",
+      "objective": "CAVISUAL-G7-T4-04-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "In art, a symbol is an image that stands for an idea, such as a heart standing for love.",
+        "hint": "Does the heart mean only the body part?",
+        "why": "A symbol carries a meaning beyond what it shows. Artists use symbols to share ideas."
+      },
+      "af": {
+        "prompt": "In kuns is 'n simbool 'n beeld wat vir 'n idee staan, soos 'n hart wat vir liefde staan.",
+        "hint": "Beteken die hart net die liggaamsdeel?",
+        "why": "'n Simbool dra 'n betekenis buiten wat dit wys. Kunstenaars gebruik simbole om idees te deel."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "ART_SYMBOL_LITERAL"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-04-02-Q3",
+      "objective": "CAVISUAL-G7-T4-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "During a drought, an artist paints a large mural about saving water on a wall in a township. What role is the artist playing?",
+        "options": {
+          "a": "Sharing an important message with the community",
+          "b": "Keeping the wall clean",
+          "c": "Selling paint",
+          "d": "Giving the weather forecast"
+        },
+        "hint": "Why paint about water on a public wall?",
+        "why": "Artists can share messages that help a community, such as saving water during a drought."
+      },
+      "af": {
+        "prompt": "Tydens 'n droogte skilder 'n kunstenaar 'n groot muurskildery oor waterbesparing op 'n muur in 'n township. Watter rol speel die kunstenaar?",
+        "options": {
+          "a": "Om 'n belangrike boodskap met die gemeenskap te deel",
+          "b": "Om die muur skoon te hou",
+          "c": "Om verf te verkoop",
+          "d": "Om die weervoorspelling te gee"
+        },
+        "hint": "Hoekom skilder jy oor water op 'n openbare muur?",
+        "why": "Kunstenaars kan boodskappe deel wat 'n gemeenskap help, soos om water tydens 'n droogte te spaar."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ART_ROLE_MIXUP",
+        "c": "ART_ROLE_MIXUP",
+        "d": "ART_ROLE_MIXUP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-04-02-Q4",
+      "objective": "CAVISUAL-G7-T4-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "You look at an artwork and list what you see: a woman, a basket and bright colours. What are you doing?",
+        "options": {
+          "a": "Judging the artwork",
+          "b": "Describing the artwork",
+          "c": "Interpreting its meaning",
+          "d": "Making the artwork"
+        },
+        "hint": "You are only saying what is there.",
+        "why": "Saying what you can see is describing. Interpreting is saying what it may mean; judging is saying how good it is."
+      },
+      "af": {
+        "prompt": "Jy kyk na 'n kunswerk en noem wat jy sien: 'n vrou, 'n mandjie en helder kleure. Wat doen jy?",
+        "options": {
+          "a": "Die kunswerk beoordeel",
+          "b": "Die kunswerk beskryf",
+          "c": "Die betekenis vertolk",
+          "d": "Die kunswerk maak"
+        },
+        "hint": "Jy sê net wat daar is.",
+        "why": "Om te sê wat jy kan sien, is beskryf. Vertolk is om te sê wat dit kan beteken; beoordeel is om te sê hoe goed dit is."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_LOOKING_STEPS",
+        "c": "ART_LOOKING_STEPS",
+        "d": "ART_LOOKING_STEPS"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-04-02-Q5",
+      "objective": "CAVISUAL-G7-T4-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which sentence interprets an artwork, rather than only describing it?",
+        "options": {
+          "a": "There is a brown chair in the centre.",
+          "b": "The background is pale blue.",
+          "c": "The chair has four legs.",
+          "d": "The empty chair may show that someone is missed."
+        },
+        "hint": "Which sentence says what the artwork might mean?",
+        "why": "Saying the empty chair may show that someone is missed is an interpretation. The others only describe what is seen."
+      },
+      "af": {
+        "prompt": "Watter sin vertolk 'n kunswerk, eerder as om dit net te beskryf?",
+        "options": {
+          "a": "Daar is 'n bruin stoel in die middel.",
+          "b": "Die agtergrond is ligblou.",
+          "c": "Die stoel het vier pote.",
+          "d": "Die leë stoel kan wys dat iemand gemis word."
+        },
+        "hint": "Watter sin sê wat die kunswerk kan beteken?",
+        "why": "Om te sê die leë stoel kan wys dat iemand gemis word, is 'n vertolking. Die ander beskryf net wat gesien word."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "ART_LOOKING_STEPS",
+        "b": "ART_LOOKING_STEPS",
+        "c": "ART_LOOKING_STEPS"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-04-02-Q6",
+      "objective": "CAVISUAL-G7-T4-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "An artist presses a leaf into soft clay to leave a pattern on the surface. Which art element is she adding?",
+        "options": {
+          "a": "Texture",
+          "b": "Tone",
+          "c": "Proportion",
+          "d": "Colour"
+        },
+        "hint": "How would the surface feel to touch?",
+        "why": "Pressing a leaf into clay changes how the surface feels and looks, which is texture."
+      },
+      "af": {
+        "prompt": "'n Kunstenaar druk 'n blaar in sagte klei om 'n patroon op die oppervlak te los. Watter kunselement voeg sy by?",
+        "options": {
+          "a": "Tekstuur",
+          "b": "Toonwaarde",
+          "c": "Proporsie",
+          "d": "Kleur"
+        },
+        "hint": "Hoe sou die oppervlak voel as jy dit aanraak?",
+        "why": "Om 'n blaar in klei te druk, verander hoe die oppervlak voel en lyk, en dit is tekstuur."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ART_ELEMENT_MIXUP",
+        "c": "ART_ELEMENT_PRINCIPLE",
+        "d": "ART_ELEMENT_MIXUP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-04-02-Q7",
+      "objective": "CAVISUAL-G7-T4-04-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Every viewer must find exactly the same meaning in an artwork.",
+        "hint": "Do people always see things the same way?",
+        "why": "Different viewers can find different meanings in an artwork. We respect other people's views, as long as they can point to what they see."
+      },
+      "af": {
+        "prompt": "Elke kyker moet presies dieselfde betekenis in 'n kunswerk vind.",
+        "hint": "Sien mense dinge altyd op dieselfde manier?",
+        "why": "Verskillende kykers kan verskillende betekenisse in 'n kunswerk vind. Ons respekteer ander se menings, solank hulle kan wys na wat hulle sien."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "ART_ONE_MEANING"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T4-04-02-Q8",
+      "objective": "CAVISUAL-G7-T4-04-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each art word to its meaning.",
+        "options": {
+          "a": "Still life",
+          "b": "Collage",
+          "c": "Life drawing",
+          "d": "Maquette"
+        },
+        "targets": {
+          "p": "Artwork made by sticking pieces of paper or other materials onto a surface",
+          "q": "A drawing of a real model who is posing",
+          "r": "A small model used to plan a sculpture",
+          "s": "An artwork of objects arranged on a table"
+        },
+        "hint": "Objects, pasted pieces, a live model, and a small model.",
+        "why": "A still life shows arranged objects, a collage is made of pasted pieces, life drawing is from a live model, and a maquette is a small planning model."
+      },
+      "af": {
+        "prompt": "Pas elke kunswoord by sy betekenis.",
+        "options": {
+          "a": "Stillewe",
+          "b": "Collage",
+          "c": "Lewetekening",
+          "d": "Maket"
+        },
+        "targets": {
+          "p": "Kunswerk wat gemaak word deur stukke papier of ander materiale op 'n oppervlak te plak",
+          "q": "'n Tekening van 'n regte model wat poseer",
+          "r": "'n Klein model wat gebruik word om 'n beeldhouwerk te beplan",
+          "s": "'n Kunswerk van voorwerpe wat op 'n tafel gerangskik is"
+        },
+        "hint": "Voorwerpe, geplakte stukke, 'n lewende model, en 'n klein model.",
+        "why": "'n Stillewe wys gerangskikte voorwerpe, 'n collage word van geplakte stukke gemaak, lewetekening is van 'n lewende model, en 'n maket is 'n klein beplanningsmodel."
+      },
+      "answer": {
+        "a": "s",
+        "b": "p",
+        "c": "q",
+        "d": "r"
+      }
     }
   ],
   "classroomOnly": [
@@ -841,44 +1884,28 @@
       "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
     },
     {
-      "objective": "CAVISUAL-G7-T4-01-01",
-      "why": "Revision of earlier terms: the earlier objectives already have questions."
-    },
-    {
-      "objective": "CAVISUAL-G7-T4-02-01",
-      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
-    },
-    {
       "objective": "CAVISUAL-G7-T4-02-02",
-      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+      "why": "Continues the life-drawing practice of the week before (drawing a model in line): done in class. Its theory is practised under CAVISUAL-G7-T4-02-01."
     },
     {
       "objective": "CAVISUAL-G7-T4-02-03",
-      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
-    },
-    {
-      "objective": "CAVISUAL-G7-T4-03-01",
-      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+      "why": "Continues the life-drawing practice of the week before (drawing a model in line): done in class. Its theory is practised under CAVISUAL-G7-T4-02-01."
     },
     {
       "objective": "CAVISUAL-G7-T4-03-02",
-      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+      "why": "Continues building the 3D metamorphosis artwork: done in class. Its theory (maquette, metamorphosis, craft skills, recycling) is practised under CAVISUAL-G7-T4-03-01."
     },
     {
       "objective": "CAVISUAL-G7-T4-03-03",
-      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+      "why": "Continues building the 3D metamorphosis artwork: done in class. Its theory (maquette, metamorphosis, craft skills, recycling) is practised under CAVISUAL-G7-T4-03-01."
     },
     {
       "objective": "CAVISUAL-G7-T4-03-04",
-      "why": "Making or performing art (drawing, building, moving, singing, acting): done in class, not tapped."
+      "why": "Finishing a 2D or 3D artwork for formal assessment: done in class, not tapped."
     },
     {
       "objective": "CAVISUAL-G7-T4-04-01",
-      "why": "An assessment, revision or task row, not a new skill."
-    },
-    {
-      "objective": "CAVISUAL-G7-T4-04-02",
-      "why": "An assessment, revision or task row, not a new skill."
+      "why": "Practical exam: the learner makes and exhibits a 2D and a 3D artwork, marked in class. The written test beside it is practised under CAVISUAL-G7-T4-04-02."
     }
   ]
 }
