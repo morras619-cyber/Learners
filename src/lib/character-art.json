@@ -1,6 +1,8 @@
 {
   "note": "Finished character pictures in public/characters, one listed here per file, named <animal>-<mood>.webp or .png (whole body) or <animal>-face-<mood>.webp (head and shoulders, for the round buddy) (moods: idle, happy, thinking, cheering; idle stands in for any missing mood). Each must have a see-through background and be at most 30 KB. The ten buddies are the founder's characters (11 December 2026).",
   "files": [
+    "elephant-face-happy.webp",
+    "elephant-face-idle.webp",
     "elephant-idle.webp",
     "fox-face-happy.webp",
     "fox-face-idle.webp",
@@ -8,6 +10,8 @@
     "giraffe-face-happy.webp",
     "giraffe-face-idle.webp",
     "giraffe-idle.webp",
+    "lion-face-happy.webp",
+    "lion-face-idle.webp",
     "lion-idle.webp",
     "owl-face-happy.webp",
     "owl-face-idle.webp",

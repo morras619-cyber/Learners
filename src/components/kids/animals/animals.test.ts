@@ -44,17 +44,12 @@ describe("the founder's buddy pictures (11 December 2026)", () => {
   });
 
   it("the round buddy shows the face: normal, excited for a right answer or a cheer", () => {
-    const faces = ["fox", "giraffe", "owl", "panda", "penguin", "rabbit", "rhino", "zebra"];
-    for (const a of faces) {
+    for (const a of AVATAR_KEYS) {
       expect(artFileFor(a, "idle", true)).toBe(`/characters/${a}-face-idle.webp`);
       expect(artFileFor(a, "happy", true)).toBe(`/characters/${a}-face-happy.webp`);
       expect(artFileFor(a, "cheering", true)).toBe(`/characters/${a}-face-happy.webp`);
       // After a mistake: the calm face, never a sad one.
       expect(artFileFor(a, "thinking", true)).toBe(`/characters/${a}-face-idle.webp`);
-    }
-    // No face pictures yet for the lion and the elephant: the whole body stands in.
-    for (const a of ["lion", "elephant"]) {
-      expect(artFileFor(a, "happy", true)).toBe(`/characters/${a}-idle.webp`);
     }
   });
 
