@@ -193,6 +193,16 @@ export const FINISHED = [
   { stage: "38e", subject: "CAVISUAL", grade: 7, term: 2, prefix: "CAVISUAL-G7-T2-" },
   { stage: "38e", subject: "CAVISUAL", grade: 7, term: 3, prefix: "CAVISUAL-G7-T3-" },
   { stage: "38e", subject: "CAVISUAL", grade: 7, term: 4, prefix: "CAVISUAL-G7-T4-" },
+  { stage: "CF-3", subject: "AFRHL", grade: 3, term: 1, prefix: "AFRHL-G3-T1-" },
+  { stage: "CF-3", subject: "AFRHL", grade: 3, term: 2, prefix: "AFRHL-G3-T2-" },
+  { stage: "CF-3", subject: "AFRHL", grade: 3, term: 3, prefix: "AFRHL-G3-T3-" },
+  { stage: "CF-3", subject: "AFRHL", grade: 3, term: 4, prefix: "AFRHL-G3-T4-" },
+  { stage: "35b", subject: "ENGHL", grade: 1, term: 3, prefix: "ENGHL-G1-T3-" },
+  { stage: "35b", subject: "ENGHL", grade: 1, term: 4, prefix: "ENGHL-G1-T4-" },
+  { stage: "35c", subject: "ENGHL", grade: 2, term: 1, prefix: "ENGHL-G2-T1-" },
+  { stage: "35c", subject: "ENGHL", grade: 2, term: 2, prefix: "ENGHL-G2-T2-" },
+  { stage: "35c", subject: "ENGHL", grade: 2, term: 3, prefix: "ENGHL-G2-T3-" },
+  { stage: "35c", subject: "ENGHL", grade: 2, term: 4, prefix: "ENGHL-G2-T4-" },
 ] as const;
 
 export const QUESTIONS_PER_OBJECTIVE = 3;
