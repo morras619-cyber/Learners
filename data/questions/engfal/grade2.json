@@ -4,6 +4,35 @@
   "grade": 2,
   "language": "en",
   "note": "Stage 36c: English First Additional Language Grade 2, Terms 1-4, written by Claude week by week from the 2021 revised ATP (its sounds, sight words and theme words), in English only. Pictures from the phone's own emoji, short fixed instructions, letter tiles. Stories, the survey and the chart were written for this app. Greetings, songs, the question of the day, guided and shared reading of the teacher's books and writing frames are classroom only. Draft, not teacher-reviewed.",
+  "mixUps": {
+    "LOOKS_ALIKE_WORD": {
+      "en": "Picks a word that looks or sounds like the right one (for example its for it's, or rain for train)."
+    },
+    "MEANING_NOT_YET_KNOWN": {
+      "en": "May not know this word's meaning yet. Try the word again with a picture or an action."
+    },
+    "MORE_FEWER_MIXED": {
+      "en": "Mixes up which group has more and which has fewer."
+    },
+    "NOT_IN_TEXT": {
+      "en": "Chooses an answer that sounds likely but that the text does not say or show."
+    },
+    "OPPOSITE_WORD": {
+      "en": "Picks the word with the opposite meaning (for example rich for poor)."
+    },
+    "SAME_THEME_WORD": {
+      "en": "Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning."
+    },
+    "SOUND_MIXED": {
+      "en": "Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan)."
+    },
+    "WORD_ENDING_MIXED": {
+      "en": "Picks the right word with a different ending (for example sleep for sleeping)."
+    },
+    "WORD_ORDER_MIXED": {
+      "en": "Does not yet see which word order makes a sentence."
+    }
+  },
   "passages": {
     "box": {
       "en": {
@@ -272,6 +301,35 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T1-02-30-Q3",
+      "objective": "ENGFAL-G2-T1-02-30",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the boat.",
+        "options": {
+          "a": "car",
+          "b": "boat",
+          "c": "train",
+          "d": "plane"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a boat. It moves on water."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "c": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      },
+      "pictures": {
+        "a": "car",
+        "b": "boat",
+        "c": "train",
+        "d": "plane"
+      },
+      "showWords": false
+    },
+    {
       "id": "ENGFAL-G2-T1-02-31-Q1",
       "objective": "ENGFAL-G2-T1-02-31",
       "format": "word_bank",
@@ -304,6 +362,35 @@
         "why": "Please sit on the chair."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T1-02-31-Q3",
+      "objective": "ENGFAL-G2-T1-02-31",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the sad face.",
+        "options": {
+          "a": "happy",
+          "b": "angry",
+          "c": "sad",
+          "d": "scared"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This face is sad. It is crying."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "OPPOSITE_WORD",
+        "b": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      },
+      "pictures": {
+        "a": "happy",
+        "b": "angry",
+        "c": "sad",
+        "d": "scared"
+      },
+      "showWords": false
     },
     {
       "id": "ENGFAL-G2-T1-02-32-Q1",
@@ -340,6 +427,20 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T1-02-32-Q3",
+      "objective": "ENGFAL-G2-T1-02-32",
+      "format": "true_false",
+      "en": {
+        "prompt": "We sleep in a bed.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. We sleep in a bed at night."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T1-02-33-Q1",
       "objective": "ENGFAL-G2-T1-02-33",
       "format": "word_bank",
@@ -374,6 +475,20 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T1-02-33-Q3",
+      "objective": "ENGFAL-G2-T1-02-33",
+      "format": "true_false",
+      "en": {
+        "prompt": "Friends help each other.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. Good friends help each other."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T1-02-34-Q1",
       "objective": "ENGFAL-G2-T1-02-34",
       "format": "word_bank",
@@ -406,6 +521,28 @@
         "why": "The cat is behind the door."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T1-02-34-Q3",
+      "objective": "ENGFAL-G2-T1-02-34",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The bird sits on ___ of the tree.",
+        "options": {
+          "a": "front",
+          "b": "top",
+          "c": "yellow",
+          "d": "brave"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "The bird sits on top of the tree."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "c": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      }
     },
     {
       "id": "ENGFAL-G2-T1-04-03-Q1",
@@ -444,6 +581,21 @@
       "passage": "box"
     },
     {
+      "id": "ENGFAL-G2-T1-04-03-Q3",
+      "objective": "ENGFAL-G2-T1-04-03",
+      "format": "true_false",
+      "passage": "box",
+      "en": {
+        "prompt": "The box is small.",
+        "hint": "Read the story again. Find the box.",
+        "why": "No. The story says it is a big box."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "NOT_IN_TEXT"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T1-04-04-Q1",
       "objective": "ENGFAL-G2-T1-04-04",
       "format": "choose_one",
@@ -460,6 +612,46 @@
       },
       "answer": "a",
       "passage": "box"
+    },
+    {
+      "id": "ENGFAL-G2-T1-04-04-Q2",
+      "objective": "ENGFAL-G2-T1-04-04",
+      "format": "choose_one",
+      "passage": "box",
+      "en": {
+        "prompt": "Where does the box go?",
+        "options": {
+          "a": "to the shop",
+          "b": "to school",
+          "c": "to Sipho's house",
+          "d": "to the park"
+        },
+        "hint": "Read the first line of the story again.",
+        "why": "The story says: A big box comes to Sipho's house."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGFAL-G2-T1-04-04-Q3",
+      "objective": "ENGFAL-G2-T1-04-04",
+      "format": "order",
+      "passage": "box",
+      "en": {
+        "prompt": "Put the story in order.",
+        "options": {
+          "a": "Sipho smiles.",
+          "b": "A big box comes.",
+          "c": "Something goes, \"Woof!\""
+        },
+        "hint": "What happens first in the story?",
+        "why": "First the box comes. Then something goes \"Woof!\" Then Sipho smiles."
+      },
+      "answer": ["b", "c", "a"]
     },
     {
       "id": "ENGFAL-G2-T1-05-02-Q1",
@@ -1013,6 +1205,20 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T2-02-30-Q3",
+      "objective": "ENGFAL-G2-T2-02-30",
+      "format": "true_false",
+      "en": {
+        "prompt": "Helpful people help others.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. Helpful people help others."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T2-02-31-Q1",
       "objective": "ENGFAL-G2-T2-02-31",
       "format": "word_bank",
@@ -1045,6 +1251,35 @@
         "why": "A bully is mean to other children."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T2-02-31-Q3",
+      "objective": "ENGFAL-G2-T2-02-31",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one is a snack?",
+        "options": {
+          "a": "chair",
+          "b": "bag",
+          "c": "apple",
+          "d": "pencil"
+        },
+        "hint": "Which one can you eat?",
+        "why": "An apple is a snack. We can eat it."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "b": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      },
+      "pictures": {
+        "a": "chair",
+        "b": "bag",
+        "c": "apple",
+        "d": "pencil"
+      },
+      "showWords": true
     },
     {
       "id": "ENGFAL-G2-T2-02-32-Q1",
@@ -1081,6 +1316,20 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T2-02-32-Q3",
+      "objective": "ENGFAL-G2-T2-02-32",
+      "format": "true_false",
+      "en": {
+        "prompt": "You buy bread at a shop.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. We pay money to buy bread at a shop."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T2-02-33-Q1",
       "objective": "ENGFAL-G2-T2-02-33",
       "format": "word_bank",
@@ -1113,6 +1362,20 @@
         "why": "Do not give up. Try again!"
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T2-02-33-Q3",
+      "objective": "ENGFAL-G2-T2-02-33",
+      "format": "true_false",
+      "en": {
+        "prompt": "Practise helps you get better.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. When you practise, you get better."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      }
     },
     {
       "id": "ENGFAL-G2-T2-02-34-Q1",
@@ -1149,6 +1412,28 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T2-02-34-Q3",
+      "objective": "ENGFAL-G2-T2-02-34",
+      "format": "word_bank",
+      "en": {
+        "prompt": "School starts at eight. I came at nine. I am ___.",
+        "options": {
+          "a": "early",
+          "b": "late",
+          "c": "thirsty",
+          "d": "grumpy"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "Nine is after eight, so I am late."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "OPPOSITE_WORD",
+        "c": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T2-02-36-Q1",
       "objective": "ENGFAL-G2-T2-02-36",
       "format": "word_bank",
@@ -1181,6 +1466,28 @@
         "why": "Hold the eggs carefully."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T2-02-36-Q3",
+      "objective": "ENGFAL-G2-T2-02-36",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does tripped mean?",
+        "options": {
+          "a": "ate something",
+          "b": "fell over something",
+          "c": "sang a song",
+          "d": "went to sleep"
+        },
+        "hint": "Think of a foot hitting a stone.",
+        "why": "Tripped means your foot hit something and you fell."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "MEANING_NOT_YET_KNOWN",
+        "c": "MEANING_NOT_YET_KNOWN",
+        "d": "MEANING_NOT_YET_KNOWN"
+      }
     },
     {
       "id": "ENGFAL-G2-T2-02-37-Q1",
@@ -1224,6 +1531,28 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T2-02-37-Q3",
+      "objective": "ENGFAL-G2-T2-02-37",
+      "format": "word_bank",
+      "en": {
+        "prompt": "We walk on the ___ to school.",
+        "options": {
+          "a": "oops",
+          "b": "away",
+          "c": "path",
+          "d": "angry"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "We walk on the path to school."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "b": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T2-02-38-Q1",
       "objective": "ENGFAL-G2-T2-02-38",
       "format": "word_bank",
@@ -1256,6 +1585,20 @@
         "why": "It is dark at night."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T2-02-38-Q3",
+      "objective": "ENGFAL-G2-T2-02-38",
+      "format": "true_false",
+      "en": {
+        "prompt": "A forest has many trees.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. A forest is a place with many trees."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      }
     },
     {
       "id": "ENGFAL-G2-T2-02-39-Q1",
@@ -1292,6 +1635,35 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T2-02-39-Q3",
+      "objective": "ENGFAL-G2-T2-02-39",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one can climb trees?",
+        "options": {
+          "a": "fish",
+          "b": "monkey",
+          "c": "whale",
+          "d": "cow"
+        },
+        "hint": "Look at each animal. Which one has hands to hold on?",
+        "why": "A monkey can climb trees."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "c": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      },
+      "pictures": {
+        "a": "fish",
+        "b": "monkey",
+        "c": "whale",
+        "d": "cow"
+      },
+      "showWords": true
+    },
+    {
       "id": "ENGFAL-G2-T2-02-40-Q1",
       "objective": "ENGFAL-G2-T2-02-40",
       "format": "word_bank",
@@ -1324,6 +1696,21 @@
         "why": "We waited for the bus."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T2-02-40-Q3",
+      "objective": "ENGFAL-G2-T2-02-40",
+      "format": "true_false",
+      "en": {
+        "prompt": "A bike has two tyres.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. A bike has two wheels, and each wheel has a tyre."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      },
+      "picture": "bike"
     },
     {
       "id": "ENGFAL-G2-T2-02-41-Q1",
@@ -1360,6 +1747,35 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T2-02-41-Q3",
+      "objective": "ENGFAL-G2-T2-02-41",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the tree.",
+        "options": {
+          "a": "plant",
+          "b": "flower",
+          "c": "leaf",
+          "d": "tree"
+        },
+        "hint": "Read the word. Look at each picture.",
+        "why": "This is a tree."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "b": "SAME_THEME_WORD",
+        "c": "SAME_THEME_WORD"
+      },
+      "pictures": {
+        "a": "plant",
+        "b": "flower",
+        "c": "leaf",
+        "d": "tree"
+      },
+      "showWords": false
+    },
+    {
       "id": "ENGFAL-G2-T2-02-42-Q1",
       "objective": "ENGFAL-G2-T2-02-42",
       "format": "word_bank",
@@ -1392,6 +1808,28 @@
         "why": "We grow beans in the garden."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T2-02-42-Q3",
+      "objective": "ENGFAL-G2-T2-02-42",
+      "format": "word_bank",
+      "en": {
+        "prompt": "May I ___ have some water?",
+        "options": {
+          "a": "idea",
+          "b": "please",
+          "c": "half",
+          "d": "garden"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "May I please have some water? Please is a kind word."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "c": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      }
     },
     {
       "id": "ENGFAL-G2-T2-02-43-Q1",
@@ -1428,6 +1866,21 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T2-02-43-Q3",
+      "objective": "ENGFAL-G2-T2-02-43",
+      "format": "true_false",
+      "en": {
+        "prompt": "A drum makes a loud noise.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. A drum is loud when you hit it."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      },
+      "picture": "drum"
+    },
+    {
       "id": "ENGFAL-G2-T2-02-44-Q1",
       "objective": "ENGFAL-G2-T2-02-44",
       "format": "word_bank",
@@ -1460,6 +1913,21 @@
         "why": "Yesterday I was happy."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T2-02-44-Q3",
+      "objective": "ENGFAL-G2-T2-02-44",
+      "format": "true_false",
+      "en": {
+        "prompt": "A plant needs water.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. A plant needs water to grow."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      },
+      "picture": "plant"
     },
     {
       "id": "ENGFAL-G2-T2-02-45-Q1",
@@ -1496,6 +1964,28 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T2-02-45-Q3",
+      "objective": "ENGFAL-G2-T2-02-45",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word means very pretty?",
+        "options": {
+          "a": "dinner",
+          "b": "beautiful",
+          "c": "listened",
+          "d": "wasn't"
+        },
+        "hint": "Read each word. Which one tells how something looks?",
+        "why": "Beautiful means very pretty."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "c": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T2-02-46-Q1",
       "objective": "ENGFAL-G2-T2-02-46",
       "format": "word_bank",
@@ -1528,6 +2018,28 @@
         "why": "Please come to my party."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T2-02-46-Q3",
+      "objective": "ENGFAL-G2-T2-02-46",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I ___ eat my lunch. I am hungry.",
+        "options": {
+          "a": "didn't",
+          "b": "soon",
+          "c": "come",
+          "d": "dozen"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "I didn't eat my lunch, so I am hungry."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SAME_THEME_WORD",
+        "c": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      }
     },
     {
       "id": "ENGFAL-G2-T2-02-47-Q1",
@@ -1564,6 +2076,21 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T2-02-47-Q3",
+      "objective": "ENGFAL-G2-T2-02-47",
+      "format": "true_false",
+      "en": {
+        "prompt": "A snail is slimy.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. A snail is wet and slimy."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      },
+      "picture": "snail"
+    },
+    {
       "id": "ENGFAL-G2-T2-02-48-Q1",
       "objective": "ENGFAL-G2-T2-02-48",
       "format": "word_bank",
@@ -1598,6 +2125,35 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T2-02-48-Q3",
+      "objective": "ENGFAL-G2-T2-02-48",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which animal lives on a farm?",
+        "options": {
+          "a": "whale",
+          "b": "shark",
+          "c": "cow",
+          "d": "penguin"
+        },
+        "hint": "Which animal does a farmer keep?",
+        "why": "A cow lives on a farm."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "b": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      },
+      "pictures": {
+        "a": "whale",
+        "b": "shark",
+        "c": "cow",
+        "d": "penguin"
+      },
+      "showWords": true
+    },
+    {
       "id": "ENGFAL-G2-T2-02-49-Q1",
       "objective": "ENGFAL-G2-T2-02-49",
       "format": "word_bank",
@@ -1630,6 +2186,20 @@
         "why": "I couldn't find my book."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T2-02-49-Q3",
+      "objective": "ENGFAL-G2-T2-02-49",
+      "format": "true_false",
+      "en": {
+        "prompt": "A home is where people live.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. People live in a home."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      }
     },
     {
       "id": "ENGFAL-G2-T2-05-01-Q1",
@@ -1887,6 +2457,26 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T2-05-05-Q3",
+      "objective": "ENGFAL-G2-T2-05-05",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "k",
+          "b": "i",
+          "c": "t",
+          "d": "e",
+          "e": "a"
+        },
+        "hint": "The i says its name. Remember the e at the end.",
+        "why": "Kite: k-i-t-e. The e at the end makes the i say its name."
+      },
+      "answer": "kite",
+      "picture": "kite",
+      "showWords": false
+    },
+    {
       "id": "ENGFAL-G2-T2-05-06-Q1",
       "objective": "ENGFAL-G2-T2-05-06",
       "format": "choose_one",
@@ -2077,6 +2667,28 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T2-05-09-Q3",
+      "objective": "ENGFAL-G2-T2-05-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word rhymes with hen?",
+        "options": {
+          "a": "tin",
+          "b": "ten",
+          "c": "hat",
+          "d": "hop"
+        },
+        "hint": "Say hen. Listen to the end sound.",
+        "why": "Hen and ten end with the same sound: -en."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SOUND_MIXED",
+        "c": "LOOKS_ALIKE_WORD",
+        "d": "LOOKS_ALIKE_WORD"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T2-05-10-Q1",
       "objective": "ENGFAL-G2-T2-05-10",
       "format": "word_bank",
@@ -2114,6 +2726,28 @@
       "showWords": false
     },
     {
+      "id": "ENGFAL-G2-T2-05-10-Q3",
+      "objective": "ENGFAL-G2-T2-05-10",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Blend the sounds: d-o-g.",
+        "options": {
+          "a": "dig",
+          "b": "dot",
+          "c": "dog",
+          "d": "log"
+        },
+        "hint": "Say each sound. Then say them fast.",
+        "why": "d-o-g makes dog."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "SOUND_MIXED",
+        "b": "SOUND_MIXED",
+        "d": "SOUND_MIXED"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T3-02-33-Q1",
       "objective": "ENGFAL-G2-T3-02-33",
       "format": "word_bank",
@@ -2148,6 +2782,20 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T3-02-33-Q3",
+      "objective": "ENGFAL-G2-T3-02-33",
+      "format": "true_false",
+      "en": {
+        "prompt": "A farmer grows food.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. A farmer grows food on a farm."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T3-02-34-Q1",
       "objective": "ENGFAL-G2-T3-02-34",
       "format": "word_bank",
@@ -2180,6 +2828,28 @@
         "why": "He has no money. He is poor."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T3-02-34-Q3",
+      "objective": "ENGFAL-G2-T3-02-34",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What is the opposite of poor?",
+        "options": {
+          "a": "thin",
+          "b": "rich",
+          "c": "sneaky",
+          "d": "clever"
+        },
+        "hint": "Poor means you have little money.",
+        "why": "Poor means having little money. Rich means having a lot of money."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "c": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      }
     },
     {
       "id": "ENGFAL-G2-T3-02-36-Q1",
@@ -2223,6 +2893,35 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T3-02-36-Q3",
+      "objective": "ENGFAL-G2-T3-02-36",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one is an instrument?",
+        "options": {
+          "a": "chair",
+          "b": "apple",
+          "c": "guitar",
+          "d": "hat"
+        },
+        "hint": "Which one can make music?",
+        "why": "A guitar is an instrument. We play music on it."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "b": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      },
+      "pictures": {
+        "a": "chair",
+        "b": "apple",
+        "c": "guitar",
+        "d": "hat"
+      },
+      "showWords": true
+    },
+    {
       "id": "ENGFAL-G2-T3-02-37-Q1",
       "objective": "ENGFAL-G2-T3-02-37",
       "format": "word_bank",
@@ -2257,6 +2956,20 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T3-02-37-Q3",
+      "objective": "ENGFAL-G2-T3-02-37",
+      "format": "true_false",
+      "en": {
+        "prompt": "Too many sweets are unhealthy.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. Too many sweets are not good for your body."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T3-02-38-Q1",
       "objective": "ENGFAL-G2-T3-02-38",
       "format": "word_bank",
@@ -2289,6 +3002,21 @@
         "why": "Mmm, this food is delicious!"
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T3-02-38-Q3",
+      "objective": "ENGFAL-G2-T3-02-38",
+      "format": "true_false",
+      "en": {
+        "prompt": "Cows eat grass in the field.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. A field is open land with grass."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      },
+      "picture": "cow"
     },
     {
       "id": "ENGFAL-G2-T3-02-39-Q1",
@@ -2397,6 +3125,21 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T3-02-41-Q3",
+      "objective": "ENGFAL-G2-T3-02-41",
+      "format": "true_false",
+      "en": {
+        "prompt": "We see the moon at night.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. We often see the moon at night."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      },
+      "picture": "moon"
+    },
+    {
       "id": "ENGFAL-G2-T3-02-42-Q1",
       "objective": "ENGFAL-G2-T3-02-42",
       "format": "word_bank",
@@ -2429,6 +3172,28 @@
         "why": "The rain made us wet."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T3-02-42-Q3",
+      "objective": "ENGFAL-G2-T3-02-42",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Lebo came ___ in the race. She won!",
+        "options": {
+          "a": "rain",
+          "b": "first",
+          "c": "woke",
+          "d": "dance"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "Lebo won, so she came first."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "c": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      }
     },
     {
       "id": "ENGFAL-G2-T3-02-43-Q1",
@@ -2465,6 +3230,28 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T3-02-43-Q3",
+      "objective": "ENGFAL-G2-T3-02-43",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Dad keeps a ___ tyre in the car.",
+        "options": {
+          "a": "quickly",
+          "b": "worried",
+          "c": "spare",
+          "d": "village"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "A spare tyre is an extra tyre."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "b": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T3-02-44-Q1",
       "objective": "ENGFAL-G2-T3-02-44",
       "format": "word_bank",
@@ -2497,6 +3284,20 @@
         "why": "We share our lunch."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T3-02-44-Q3",
+      "objective": "ENGFAL-G2-T3-02-44",
+      "format": "true_false",
+      "en": {
+        "prompt": "We eat soup from a bowl.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. We put soup in a bowl."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      }
     },
     {
       "id": "ENGFAL-G2-T3-02-45-Q1",
@@ -2533,6 +3334,28 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T3-02-45-Q3",
+      "objective": "ENGFAL-G2-T3-02-45",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is short for 'it is'?",
+        "options": {
+          "a": "its",
+          "b": "it's",
+          "c": "is it",
+          "d": "it"
+        },
+        "hint": "Look for the word with ' in it.",
+        "why": "It's is short for it is. The ' shows where a letter is missing."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "LOOKS_ALIKE_WORD",
+        "c": "WORD_ORDER_MIXED",
+        "d": "LOOKS_ALIKE_WORD"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T3-02-46-Q1",
       "objective": "ENGFAL-G2-T3-02-46",
       "format": "word_bank",
@@ -2565,6 +3388,20 @@
         "why": "He asked me for a pencil."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T3-02-46-Q3",
+      "objective": "ENGFAL-G2-T3-02-46",
+      "format": "true_false",
+      "en": {
+        "prompt": "Didn't means did not.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. Didn't is short for did not."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      }
     },
     {
       "id": "ENGFAL-G2-T3-02-47-Q1",
@@ -2601,6 +3438,28 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T3-02-47-Q3",
+      "objective": "ENGFAL-G2-T3-02-47",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The sun ___ the wet clothes.",
+        "options": {
+          "a": "other",
+          "b": "dried",
+          "c": "better",
+          "d": "auntie"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "The sun dried the wet clothes."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "c": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T3-02-48-Q1",
       "objective": "ENGFAL-G2-T3-02-48",
       "format": "word_bank",
@@ -2633,6 +3492,28 @@
         "why": "An elephant is very strong."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T3-02-48-Q3",
+      "objective": "ENGFAL-G2-T3-02-48",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I ___ an apple for lunch.",
+        "options": {
+          "a": "teased",
+          "b": "strong",
+          "c": "ate",
+          "d": "kitchen"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "I ate an apple for lunch."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "b": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      }
     },
     {
       "id": "ENGFAL-G2-T3-02-49-Q1",
@@ -2669,6 +3550,28 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T3-02-49-Q3",
+      "objective": "ENGFAL-G2-T3-02-49",
+      "format": "word_bank",
+      "en": {
+        "prompt": "___ many apples are there?",
+        "options": {
+          "a": "Paid",
+          "b": "How",
+          "c": "Voice",
+          "d": "Heard"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "How many apples are there? We use how to ask a question."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "c": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T3-02-50-Q1",
       "objective": "ENGFAL-G2-T3-02-50",
       "format": "word_bank",
@@ -2701,6 +3604,20 @@
         "why": "Next year I will be in Grade 3."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T3-02-50-Q3",
+      "objective": "ENGFAL-G2-T3-02-50",
+      "format": "true_false",
+      "en": {
+        "prompt": "A year has twelve months.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. There are twelve months in a year."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      }
     },
     {
       "id": "ENGFAL-G2-T3-05-01-Q1",
@@ -3153,6 +4070,28 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T3-05-08-Q3",
+      "objective": "ENGFAL-G2-T3-05-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word ends with ing?",
+        "options": {
+          "a": "sleep",
+          "b": "sleeping",
+          "c": "slept",
+          "d": "sleeps"
+        },
+        "hint": "Look at the end of each word.",
+        "why": "Sleeping: sl-ee-p-ing. It ends with ing."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "WORD_ENDING_MIXED",
+        "c": "WORD_ENDING_MIXED",
+        "d": "WORD_ENDING_MIXED"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T3-05-09-Q1",
       "objective": "ENGFAL-G2-T3-05-09",
       "format": "build_word",
@@ -3245,6 +4184,28 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T3-05-10-Q3",
+      "objective": "ENGFAL-G2-T3-05-10",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word ends with ch?",
+        "options": {
+          "a": "rip",
+          "b": "rich",
+          "c": "ring",
+          "d": "rid"
+        },
+        "hint": "Say each word. Listen to the last sound.",
+        "why": "Rich: r-i-ch. It ends with ch."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SOUND_MIXED",
+        "c": "SOUND_MIXED",
+        "d": "SOUND_MIXED"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T4-02-21-Q1",
       "objective": "ENGFAL-G2-T4-02-21",
       "format": "choose_one",
@@ -3286,6 +4247,20 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T4-02-21-Q3",
+      "objective": "ENGFAL-G2-T4-02-21",
+      "format": "true_false",
+      "en": {
+        "prompt": "Furious means very angry.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. Furious means very, very angry."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T4-02-22-Q1",
       "objective": "ENGFAL-G2-T4-02-22",
       "format": "word_bank",
@@ -3318,6 +4293,20 @@
         "why": "A warrior protects the people."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T4-02-22-Q3",
+      "objective": "ENGFAL-G2-T4-02-22",
+      "format": "true_false",
+      "en": {
+        "prompt": "A king sits on a throne.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. A throne is a king's or queen's special chair."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      }
     },
     {
       "id": "ENGFAL-G2-T4-02-24-Q1",
@@ -3354,6 +4343,28 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T4-02-24-Q3",
+      "objective": "ENGFAL-G2-T4-02-24",
+      "format": "word_bank",
+      "en": {
+        "prompt": "My sock has a ___ in it.",
+        "options": {
+          "a": "mirror",
+          "b": "hole",
+          "c": "rubbish",
+          "d": "pretty"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "My sock has a hole in it."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "c": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T4-02-25-Q1",
       "objective": "ENGFAL-G2-T4-02-25",
       "format": "word_bank",
@@ -3386,6 +4397,28 @@
         "why": "These shoes are too small. They do not fit."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T4-02-25-Q3",
+      "objective": "ENGFAL-G2-T4-02-25",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Thandi won the race. She feels ___.",
+        "options": {
+          "a": "small",
+          "b": "size",
+          "c": "proud",
+          "d": "tease"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "Thandi won, so she feels proud."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "b": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      }
     },
     {
       "id": "ENGFAL-G2-T4-02-26-Q1",
@@ -3422,6 +4455,20 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T4-02-26-Q3",
+      "objective": "ENGFAL-G2-T4-02-26",
+      "format": "true_false",
+      "en": {
+        "prompt": "We live on planet Earth.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. Earth is the planet we live on."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T4-02-29-Q1",
       "objective": "ENGFAL-G2-T4-02-29",
       "format": "word_bank",
@@ -3454,6 +4501,28 @@
         "why": "We are helping Mom in the kitchen."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T4-02-29-Q3",
+      "objective": "ENGFAL-G2-T4-02-29",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Wash your hands, ___ eat.",
+        "options": {
+          "a": "this",
+          "b": "turn",
+          "c": "then",
+          "d": "school"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "Wash your hands, then eat. Then means after that."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "b": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      }
     },
     {
       "id": "ENGFAL-G2-T4-02-30-Q1",
@@ -3490,6 +4559,20 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T4-02-30-Q3",
+      "objective": "ENGFAL-G2-T4-02-30",
+      "format": "true_false",
+      "en": {
+        "prompt": "Saturday is on the weekend.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. Saturday and Sunday are the weekend."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T4-02-31-Q1",
       "objective": "ENGFAL-G2-T4-02-31",
       "format": "word_bank",
@@ -3522,6 +4605,28 @@
         "why": "We played until it was dark."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T4-02-31-Q3",
+      "objective": "ENGFAL-G2-T4-02-31",
+      "format": "word_bank",
+      "en": {
+        "prompt": "___ at the door?",
+        "options": {
+          "a": "Passed",
+          "b": "Until",
+          "c": "Before",
+          "d": "Who's"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "Who's at the door? Who's is short for who is."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "b": "SAME_THEME_WORD",
+        "c": "SAME_THEME_WORD"
+      }
     },
     {
       "id": "ENGFAL-G2-T4-02-32-Q1",
@@ -3558,6 +4663,28 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T4-02-32-Q3",
+      "objective": "ENGFAL-G2-T4-02-32",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One sock is here. Where is the ___ one?",
+        "options": {
+          "a": "young",
+          "b": "other",
+          "c": "raise",
+          "d": "saw"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "Where is the other one? Other means the second one."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "c": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T4-02-33-Q1",
       "objective": "ENGFAL-G2-T4-02-33",
       "format": "word_bank",
@@ -3590,6 +4717,20 @@
         "why": "Do you remember my name?"
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T4-02-33-Q3",
+      "objective": "ENGFAL-G2-T4-02-33",
+      "format": "true_false",
+      "en": {
+        "prompt": "It is kind to be mean.",
+        "hint": "Think about what the words mean.",
+        "why": "No. Being mean is unkind."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "MEANING_NOT_YET_KNOWN"
+      }
     },
     {
       "id": "ENGFAL-G2-T4-02-34-Q1",
@@ -3626,6 +4767,28 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T4-02-34-Q3",
+      "objective": "ENGFAL-G2-T4-02-34",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Please ___ me a story.",
+        "options": {
+          "a": "idea",
+          "b": "tell",
+          "c": "happen",
+          "d": "sounds"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "Please tell me a story."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SAME_THEME_WORD",
+        "c": "SAME_THEME_WORD",
+        "d": "SAME_THEME_WORD"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T4-02-35-Q1",
       "objective": "ENGFAL-G2-T4-02-35",
       "format": "word_bank",
@@ -3660,6 +4823,20 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T4-02-35-Q3",
+      "objective": "ENGFAL-G2-T4-02-35",
+      "format": "true_false",
+      "en": {
+        "prompt": "Many people live in a city.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. A city is a big place with many people."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T4-02-36-Q1",
       "objective": "ENGFAL-G2-T4-02-36",
       "format": "word_bank",
@@ -3692,6 +4869,20 @@
         "why": "Thank you for the gift!"
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T4-02-36-Q3",
+      "objective": "ENGFAL-G2-T4-02-36",
+      "format": "true_false",
+      "en": {
+        "prompt": "Food gives us energy.",
+        "hint": "Think about what the words mean.",
+        "why": "Yes. Food gives our bodies energy to move and play."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      }
     },
     {
       "id": "ENGFAL-G2-T4-04-01-Q1",
@@ -3730,6 +4921,21 @@
       "passage": "paper"
     },
     {
+      "id": "ENGFAL-G2-T4-04-01-Q3",
+      "objective": "ENGFAL-G2-T4-04-01",
+      "format": "true_false",
+      "passage": "paper",
+      "en": {
+        "prompt": "Zweli was happy when it tore.",
+        "hint": "Read the story again.",
+        "why": "No. The story says Zweli was sad."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "NOT_IN_TEXT"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T4-04-02-Q1",
       "objective": "ENGFAL-G2-T4-04-02",
       "format": "choose_one",
@@ -3746,6 +4952,46 @@
       },
       "answer": "a",
       "passage": "paper"
+    },
+    {
+      "id": "ENGFAL-G2-T4-04-02-Q2",
+      "objective": "ENGFAL-G2-T4-04-02",
+      "format": "choose_one",
+      "passage": "paper",
+      "en": {
+        "prompt": "Who helped Zweli?",
+        "options": {
+          "a": "Sipho",
+          "b": "Ayo",
+          "c": "the teacher",
+          "d": "his mom"
+        },
+        "hint": "Read the story again.",
+        "why": "The story says his friend Ayo said, \"Let's fix it!\""
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGFAL-G2-T4-04-02-Q3",
+      "objective": "ENGFAL-G2-T4-04-02",
+      "format": "order",
+      "passage": "paper",
+      "en": {
+        "prompt": "Put the story in order.",
+        "options": {
+          "a": "The wind tore it.",
+          "b": "They fixed it with tape.",
+          "c": "Zweli drew a lion."
+        },
+        "hint": "What happened first in the story?",
+        "why": "Zweli drew a lion. Then the wind tore it. Then they fixed it with tape."
+      },
+      "answer": ["c", "a", "b"]
     },
     {
       "id": "ENGFAL-G2-T4-04-03-Q1",
@@ -3784,6 +5030,21 @@
       "passage": "queen"
     },
     {
+      "id": "ENGFAL-G2-T4-04-03-Q3",
+      "objective": "ENGFAL-G2-T4-04-03",
+      "format": "true_false",
+      "passage": "queen",
+      "en": {
+        "prompt": "Queen Amina ruled a small village.",
+        "hint": "Read the story again.",
+        "why": "No. The story says she ruled a big city."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "NOT_IN_TEXT"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T4-04-04-Q1",
       "objective": "ENGFAL-G2-T4-04-04",
       "format": "choose_one",
@@ -3800,6 +5061,44 @@
       },
       "answer": "a",
       "passage": "queen"
+    },
+    {
+      "id": "ENGFAL-G2-T4-04-04-Q2",
+      "objective": "ENGFAL-G2-T4-04-04",
+      "format": "choose_one",
+      "passage": "queen",
+      "en": {
+        "prompt": "Do people remember Queen Amina?",
+        "options": {
+          "a": "No, nobody knows her name.",
+          "b": "Yes, they tell stories about her.",
+          "c": "No, she lived far away."
+        },
+        "hint": "Read the last line of the story.",
+        "why": "The story says: People still tell stories about her."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGFAL-G2-T4-04-04-Q3",
+      "objective": "ENGFAL-G2-T4-04-04",
+      "format": "order",
+      "passage": "queen",
+      "en": {
+        "prompt": "Put the story in order.",
+        "options": {
+          "a": "People still tell stories about her.",
+          "b": "Queen Amina ruled a city.",
+          "c": "She built strong walls."
+        },
+        "hint": "Which part is long ago? Which part is now?",
+        "why": "Long ago she ruled a city and built walls. Today people still tell stories about her."
+      },
+      "answer": ["b", "c", "a"]
     },
     {
       "id": "ENGFAL-G2-T4-04-05-Q1",
@@ -3838,6 +5137,21 @@
       "passage": "bully"
     },
     {
+      "id": "ENGFAL-G2-T4-04-05-Q3",
+      "objective": "ENGFAL-G2-T4-04-05",
+      "format": "true_false",
+      "passage": "bully",
+      "en": {
+        "prompt": "Neo is a good friend.",
+        "hint": "Think about what Neo did.",
+        "why": "Yes. Neo helped Lindi when Jabu was unkind."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MEANING_NOT_YET_KNOWN"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T4-04-06-Q1",
       "objective": "ENGFAL-G2-T4-04-06",
       "format": "choose_one",
@@ -3854,6 +5168,46 @@
       },
       "answer": "a",
       "passage": "bully"
+    },
+    {
+      "id": "ENGFAL-G2-T4-04-06-Q2",
+      "objective": "ENGFAL-G2-T4-04-06",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Neo thinks laughing at Lindi is ___.",
+        "options": {
+          "a": "funny",
+          "b": "unkind",
+          "c": "fun",
+          "d": "clever"
+        },
+        "hint": "What did Neo say to Jabu?",
+        "why": "Neo said, \"That is unkind.\""
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      },
+      "passage": "bully"
+    },
+    {
+      "id": "ENGFAL-G2-T4-04-06-Q3",
+      "objective": "ENGFAL-G2-T4-04-06",
+      "format": "order",
+      "passage": "bully",
+      "en": {
+        "prompt": "Put the story in order.",
+        "options": {
+          "a": "Neo said, \"Stop it.\"",
+          "b": "Jabu laughed at Lindi's shoes.",
+          "c": "Jabu said sorry."
+        },
+        "hint": "What happened first in the story?",
+        "why": "Jabu laughed. Neo said, \"Stop it.\" Later Jabu said sorry."
+      },
+      "answer": ["b", "a", "c"]
     },
     {
       "id": "ENGFAL-G2-T4-04-07-Q1",
@@ -3892,6 +5246,21 @@
       "passage": "plastic"
     },
     {
+      "id": "ENGFAL-G2-T4-04-07-Q3",
+      "objective": "ENGFAL-G2-T4-04-07",
+      "format": "true_false",
+      "passage": "plastic",
+      "en": {
+        "prompt": "Mpho's class watched the video.",
+        "hint": "Read the story again.",
+        "why": "Yes. The story says: Her class watched it."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "NOT_IN_TEXT"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T4-04-08-Q1",
       "objective": "ENGFAL-G2-T4-04-08",
       "format": "choose_one",
@@ -3908,6 +5277,44 @@
       },
       "answer": "a",
       "passage": "plastic"
+    },
+    {
+      "id": "ENGFAL-G2-T4-04-08-Q2",
+      "objective": "ENGFAL-G2-T4-04-08",
+      "format": "choose_one",
+      "passage": "plastic",
+      "en": {
+        "prompt": "Who came to clean the beach?",
+        "options": {
+          "a": "only Mpho",
+          "b": "Mpho and her class",
+          "c": "nobody"
+        },
+        "hint": "Read the last line of the story.",
+        "why": "The story says they all came: Mpho and her class."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "ENGFAL-G2-T4-04-08-Q3",
+      "objective": "ENGFAL-G2-T4-04-08",
+      "format": "order",
+      "passage": "plastic",
+      "en": {
+        "prompt": "Put the story in order.",
+        "options": {
+          "a": "Mpho saw plastic on the beach.",
+          "b": "They all cleaned the beach.",
+          "c": "She made a short video."
+        },
+        "hint": "What happened first in the story?",
+        "why": "Mpho saw the plastic. She made a video. Then they all cleaned the beach."
+      },
+      "answer": ["a", "c", "b"]
     },
     {
       "id": "ENGFAL-G2-T4-05-01-Q1",
@@ -4007,6 +5414,28 @@
         "why": "slot starts with sl."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G2-T4-05-02-Q3",
+      "objective": "ENGFAL-G2-T4-05-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Blend the sounds: sl-ing.",
+        "options": {
+          "a": "sing",
+          "b": "sling",
+          "c": "slip",
+          "d": "ring"
+        },
+        "hint": "Say sl. Then say ing. Now say them fast.",
+        "why": "sl-ing makes sling."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SOUND_MIXED",
+        "c": "SOUND_MIXED",
+        "d": "SOUND_MIXED"
+      }
     },
     {
       "id": "ENGFAL-G2-T4-05-03-Q1",
@@ -4309,6 +5738,35 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T4-05-07-Q3",
+      "objective": "ENGFAL-G2-T4-05-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with sh?",
+        "options": {
+          "a": "chair",
+          "b": "shell",
+          "c": "sun",
+          "d": "cheese"
+        },
+        "hint": "Say the name of each picture. Listen to the first sound.",
+        "why": "Shell starts with sh."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SOUND_MIXED",
+        "c": "SOUND_MIXED",
+        "d": "SOUND_MIXED"
+      },
+      "pictures": {
+        "a": "chair",
+        "b": "shell",
+        "c": "sun",
+        "d": "cheese"
+      },
+      "showWords": false
+    },
+    {
       "id": "ENGFAL-G2-T4-05-08-Q1",
       "objective": "ENGFAL-G2-T4-05-08",
       "format": "choose_one",
@@ -4357,6 +5815,35 @@
       "showWords": false
     },
     {
+      "id": "ENGFAL-G2-T4-05-08-Q3",
+      "objective": "ENGFAL-G2-T4-05-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one is a pin?",
+        "options": {
+          "a": "pen",
+          "b": "pan",
+          "c": "pin",
+          "d": "bin"
+        },
+        "hint": "Say pin slowly. Listen to the middle sound.",
+        "why": "This is a pin. Pin, pen and pan sound close: listen to the middle sound."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "SOUND_MIXED",
+        "b": "SOUND_MIXED",
+        "d": "SOUND_MIXED"
+      },
+      "pictures": {
+        "a": "pen",
+        "b": "pan",
+        "c": "pin",
+        "d": "bin"
+      },
+      "showWords": false
+    },
+    {
       "id": "ENGFAL-G2-T4-05-09-Q1",
       "objective": "ENGFAL-G2-T4-05-09",
       "format": "build_word",
@@ -4394,6 +5881,35 @@
       },
       "answer": "moon",
       "picture": "moon",
+      "showWords": false
+    },
+    {
+      "id": "ENGFAL-G2-T4-05-09-Q3",
+      "objective": "ENGFAL-G2-T4-05-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with tr?",
+        "options": {
+          "a": "rain",
+          "b": "train",
+          "c": "car",
+          "d": "bus"
+        },
+        "hint": "Say the name of each picture. Listen to the first two sounds.",
+        "why": "Train starts with tr: t-r-ai-n."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "LOOKS_ALIKE_WORD",
+        "c": "SOUND_MIXED",
+        "d": "SOUND_MIXED"
+      },
+      "pictures": {
+        "a": "rain",
+        "b": "train",
+        "c": "car",
+        "d": "bus"
+      },
       "showWords": false
     },
     {
@@ -4436,6 +5952,35 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G2-T4-05-10-Q3",
+      "objective": "ENGFAL-G2-T4-05-10",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one ends with sh?",
+        "options": {
+          "a": "fox",
+          "b": "frog",
+          "c": "fish",
+          "d": "flag"
+        },
+        "hint": "Say the name of each picture. Listen to the last sound.",
+        "why": "Fish ends with sh: f-i-sh."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "SOUND_MIXED",
+        "b": "SOUND_MIXED",
+        "d": "SOUND_MIXED"
+      },
+      "pictures": {
+        "a": "fox",
+        "b": "frog",
+        "c": "fish",
+        "d": "flag"
+      },
+      "showWords": false
+    },
+    {
       "id": "ENGFAL-G2-T4-06-06-Q1",
       "objective": "ENGFAL-G2-T4-06-06",
       "format": "order",
@@ -4470,6 +6015,26 @@
         "why": "My dog likes to run."
       },
       "answer": ["a", "b", "c", "d", "e"]
+    },
+    {
+      "id": "ENGFAL-G2-T4-06-06-Q3",
+      "objective": "ENGFAL-G2-T4-06-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which sentence is in order?",
+        "options": {
+          "a": "High fly can birds.",
+          "b": "Birds can fly high.",
+          "c": "Can high fly birds."
+        },
+        "hint": "Read each one. Which one makes sense?",
+        "why": "Birds can fly high. It starts with a capital letter and makes sense."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "WORD_ORDER_MIXED",
+        "c": "WORD_ORDER_MIXED"
+      }
     },
     {
       "id": "ENGFAL-G2-T4-06-07-Q1",
@@ -4508,6 +6073,24 @@
       "answer": ["a", "b", "c", "d", "e"]
     },
     {
+      "id": "ENGFAL-G2-T4-06-07-Q3",
+      "objective": "ENGFAL-G2-T4-06-07",
+      "format": "order",
+      "en": {
+        "prompt": "Put the words in order.",
+        "options": {
+          "a": "pond.",
+          "b": "Ducks",
+          "c": "the",
+          "d": "swim",
+          "e": "in"
+        },
+        "hint": "The first word has a capital letter. The last word has a full stop.",
+        "why": "Ducks swim in the pond."
+      },
+      "answer": ["b", "d", "e", "c", "a"]
+    },
+    {
       "id": "ENGFAL-G2-T4-06-08-Q1",
       "objective": "ENGFAL-G2-T4-06-08",
       "format": "choose_one",
@@ -4543,6 +6126,29 @@
       "passage": "phones"
     },
     {
+      "id": "ENGFAL-G2-T4-06-08-Q3",
+      "objective": "ENGFAL-G2-T4-06-08",
+      "format": "choose_one",
+      "passage": "phones",
+      "en": {
+        "prompt": "How many children were asked?",
+        "options": {
+          "a": "18",
+          "b": "7",
+          "c": "25",
+          "d": "11"
+        },
+        "hint": "Add the yes and the no children.",
+        "why": "18 said yes and 7 said no. 18 + 7 = 25."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
       "id": "ENGFAL-G2-T4-06-09-Q1",
       "objective": "ENGFAL-G2-T4-06-09",
       "format": "choose_one",
@@ -4576,6 +6182,21 @@
       },
       "answer": "a",
       "passage": "fruit"
+    },
+    {
+      "id": "ENGFAL-G2-T4-06-09-Q3",
+      "objective": "ENGFAL-G2-T4-06-09",
+      "format": "true_false",
+      "passage": "fruit",
+      "en": {
+        "prompt": "More like apples than bananas.",
+        "hint": "Look at the numbers for apples and bananas.",
+        "why": "No. 5 like apples and 9 like bananas. More like bananas."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "MORE_FEWER_MIXED"
+      }
     }
   ],
   "classroomOnly": [
