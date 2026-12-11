@@ -4,9 +4,166 @@ Made from `data/questions/afrfal/grade3.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-390 questions on 130 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+510 questions on 136 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
-Note: Stage 40d: Afrikaans First Additional Language Grade 3, Terms 1-4, from the 2021 revised ATP, written by Claude in Afrikaans only. The ATP's own theme words (choose the word, opposites, meanings), sight words (find the same word), the sounds it names (ei, eu, oe, ou, ui, ie; st-, dr-, gl-, pl-, br-, fr-, kr-, sk-, str-, skr-; -lf, -nt, -rk, -rs; double consonants in plurals; syllables, rhymes, beginning sounds) and its language-use points (pronouns, plurals, tenses, se, adjectives, countable nouns and units, articles, prepositions, degrees of comparison). At most 4 choices. Three weeks of theme words on sensitive subjects, listening and speaking, reading with the teacher and own writing are classroom only. Draft, not teacher-reviewed.
+Note: Stage 40d: Afrikaans First Additional Language Grade 3, Terms 1-4, from the 2021 revised ATP, written by Claude in Afrikaans only. The ATP's own theme words (choose the word, opposites, meanings), sight words (find the same word), the sounds it names (ei, eu, oe, ou, ui, ie; st-, dr-, gl-, pl-, br-, fr-, kr-, sk-, str-, skr-; -lf, -nt, -rk, -rs; double consonants in plurals; syllables, rhymes, beginning sounds) and its language-use points (pronouns, plurals, tenses, se, adjectives, countable nouns and units, articles, prepositions, degrees of comparison). At most 4 choices. Three weeks of theme words on sensitive subjects, listening and speaking, reading with the teacher and own writing are classroom only. Draft, not teacher-reviewed. GAP-21 (11 December 2026, draft): 24 short passages of at most 60 words, written for this app on each term's themes (six per term), with literal questions first and at most one simple inference. Term 1 links them to shared reading (weeks 1-6, 8 and 10). In Terms 2-4 the topic maps have no shared-reading objective (the ATP's shared-reading page is not imported), so they are linked to the term's reading objective (group guided reading); reading aloud with the teacher stays classroom only.
+
+## Reading passages
+
+Written for this app, not copied from a book.
+
+### Passage g3t1-skooldag
+
+**Die eerste skooldag**
+
+> Dit is die eerste dag in Graad 3. Pieter is 'n bietjie skaam. Hy ken net een seun in die klas. Sy naam is Bongani. Die juffrou gee vir elke kind 'n nuwe boek. Pieter en Bongani het dieselfde boek, maar hulle potlode is anders. Bongani se potlood is rooi en Pieter s'n is geel.
+
+### Passage g3t1-tuin
+
+**Die skooltuin**
+
+> Graad 3 plant groente in die skooltuin. Die seuns plant vyf rye wortels. Die meisies plant drie rye spinasie. Elke oggend gee Lindiwe die plante water. Na 'n paar weke is die groente groot. Die klas maak sop vir die ouers. Almal sê die sop is heerlik.
+
+### Passage g3t1-geheim
+
+**'n Goeie vriendin**
+
+> Ayesha en Mieke is beste vriende. Een dag fluister Mieke vir Ayesha 'n geheim: “Ek is bang vir die donker.” Ayesha belowe om dit vir niemand te vertel nie. Later terg 'n paar kinders vir Mieke. Ayesha verdedig haar en sê: “Los haar uit!” Nou weet Mieke haar vriendin is betroubaar.
+
+### Passage g3t1-nuwe-maat
+
+**Die nuwe meisie**
+
+> 'n Nuwe meisie kom na ons klas. Haar naam is Karabo. Sy kom van Polokwane af. Sy is skaam en sit alleen. Ilse is vriendelik. Sy gaan sit by Karabo en deel haar kos. Elke dag speel hulle saam. Nou is Karabo nie meer skaam nie.
+
+### Passage g3t1-resies
+
+**Die groot resies**
+
+> Jaco is klein, maar hy is vasbeslote. Hy wil die resies by die skool wen. Elke middag oefen hy op die veld. Hy spring oor die versperrings. Op die dag van die resies val hy amper, maar hy hardloop verder. Jaco kom tweede. Hy kry 'n blou lint. Hy is gelukkig, want hy het sy bes gedoen.
+
+### Passage g3t1-doel
+
+**Zinhle se doel**
+
+> Zinhle se doel is om elke week 'n boek te lees. Die eerste week kla sy: “Dit is te moeilik!” Toe besluit sy om elke aand tien bladsye te lees. Haar houding verander. Na 'n maand het sy vier boeke gelees. Die biblioteek gee vir haar 'n nuwe boek as geskenk. Zinhle is baie dankbaar.
+
+### Passage g3t2-broers
+
+**Die drie broers**
+
+> Lwazi het twee broers. Sizwe is die oudste en Lwazi is die jongste. Andile is in die middel. Een dag wil Lwazi en Andile albei met die bal speel. Hulle stry hard. Sizwe sê: “Speel saam, dan is dit lekkerder.” Hulle probeer dit. Nou speel al drie broers saam sokker.
+
+### Passage g3t2-fiets
+
+**Aanhouer wen**
+
+> Retha kry 'n fiets vir haar verjaardag. Sy trap die pedaal, maar die fiets kantel en sy val om. Sy wil opgee. Haar oupa sê: “Probeer weer. Aanhouer wen!” Elke middag oefen sy en Oupa hou die fiets vas. Na twee weke het sy goeie balans. Nou ry sy alleen.
+
+### Passage g3t2-omgee
+
+**Ma is siek**
+
+> Ma is siek en lê in die bed. Die kinders wil help. Tumi maak roosterbrood en tee vir Ma. Sanele was die skottelgoed in die kombuis. Pa hang die wasgoed op. Klein Neo maak 'n poppeskou om Ma te laat lag. Ma sê: “Julle is so nuttig. Ek voel al beter.”
+
+### Passage g3t2-sokker
+
+**Die sokkerspan**
+
+> 'n Groep seuns sê vir Lebo: “Meisies kan nie sokker speel nie.” Dit is wreed. Lebo is ontsteld en sit alleen. Haar maat Kabelo sê: “Kom speel by ons span.” Lebo trek haar stewels aan. Sy is talentvol en skop twee doele. Die skare juig. Lebo is trots.
+
+### Passage g3t2-boodskap
+
+**'n Boodskap vir Pa**
+
+> Pa
+>
+> Ek is by Ouma. Sy het my gevra om met die wasgoed te help. My skoene was vuil, toe het ek dit skoongemaak. Daar is pap in die pot vir jou. Ek sal om vyfuur tuis wees.
+>
+> Groete\
+> Siya
+
+### Passage g3t2-speurder
+
+**Die speurder**
+
+> Mpho se pen is weg. Sy speel speurder en soek 'n leidraad. Op die vloer is daar blou kryt. Die kryt lei na die kas. Agter die kas kruip haar boetie weg. Hy het die pen in sy hand! “Ek wou net teken,” sê hy. Mpho lag en gee vir hom 'n ou pen.
+
+### Passage g3t3-musa
+
+**Die nuwe klasmaat**
+
+> Daar is 'n nuwe seun in die klas. Sy naam is Musa. Met pouse staan hy altyd alleen. Hy lyk eensaam. Tumelo dink oor hoe Musa voel. Hy nooi Musa uit om saam te speel. Musa glimlag. Nou sluit die maats hom altyd in. Musa is dankbaar.
+
+### Passage g3t3-armband
+
+**Die blink armband**
+
+> Op pad skool toe sien Fatima iets skitter in die gras. Dit is 'n pragtige armband. Sy wil dit hou, maar sy weet dit is nie hare nie. Sy gee dit vir die hoof. Die volgende dag kom 'n tannie na die skool. Die armband is hare. Sy het dit vermis. “Dankie dat jy eerlik was,” sê sy.
+
+### Passage g3t3-windpomp
+
+**Water vir die plaas**
+
+> Daar is 'n droogte in die Karoo. Die diere op Oom Sakkie se plaas het nie genoeg water nie. Die windpomp is stukkend. Oom Sakkie en sy seun Dawid is vasberade. Hulle sit 'n nuwe metaalpyp in. Toe die wind begin waai, pomp die windpomp weer water. Die diere drink.
+
+### Passage g3t3-lamp
+
+**Ilse se uitvinding**
+
+> Ilse vind ou goed by die skrootwerf: 'n battery, draad en 'n klein gloeilamp. Sy bou 'n lamp vir haar ouma. Die ander kinders spot eers met haar. Maar die lamp werk! 'n Joernalis skryf 'n artikel oor haar uitvinding. Nou is Ilse beroemd in haar dorp.
+
+### Passage g3t3-biblioteek
+
+**In die biblioteek**
+
+> Sanele wil leer hoe bye heuning maak. Hy gaan na die biblioteek. Die bibliotekaresse help hom. Sy wys vir hom 'n boek oor bye. Dan soek hulle saam inligting op die rekenaar. In die boekwinkel is boeke duur, maar in die biblioteek kan jy dit gratis leen.
+
+### Passage g3t3-tablet
+
+**Oupa leer iets nuuts**
+
+> Oupa Koos het 'n nuwe tablet. Hy weet nie hoe dit werk nie. Sy kleindogter Mia wys hom stap vir stap. Eers druk hy die knoppie om dit aan te skakel. Dan soek hulle 'n video oor voëls op die internet. Oupa lag: “'n Mens is nooit te oud om te leer nie!”
+
+### Passage g3t4-gradueer
+
+**Nomsa se groot dag**
+
+> Thandi se suster, Nomsa, gradueer vandag by die universiteit. Sy het vier jaar lank studeer om 'n onderwyser te word. Die hele familie is daar. Ma huil van blydskap. Nomsa sê vir Thandi: “Opvoeding gee jou 'n geleentheid. Werk hard op skool.” Thandi wil ook eendag studeer.
+
+### Passage g3t4-geluid
+
+**Die vreemde geluid**
+
+> Een aand hoor Lukas 'n vreemde geluid buite. Hy is bang. Hy loer deur die venster, maar sien niks. Sy ma sê: “Kom ons bly kalm. Haal stadig asem in en uit.” Hulle tel saam tot vyf. Toe kyk hulle weer. Dit is net die bure se kat op die heining!
+
+### Passage g3t4-dagboek
+
+**Uit Jana se dagboek**
+
+> Maandag\
+> Môre skryf ons 'n wiskundetoets. Ek voel baie spanning. Ek kan nie slaap nie.
+>
+> Dinsdag\
+> Voor skool het ek met my hond gaan stap. Ek het na die voëls in die natuur geluister. Toe was ek baie kalmer. Die toets was nie so moeilik nie.
+
+### Passage g3t4-trek
+
+**Lindi trek weg**
+
+> Kim se beste maat, Lindi, trek na Bloemfontein. Kim is baie hartseer. Haar ouma is bedagsaam. Sy luister en gee goeie raad: “Maak 'n boek met foto's van julle twee. Dan het jy mooi herinneringe.” Kim maak die boek en gee dit vir Lindi. Hulle belowe om elke week te bel. Kim voel beter.
+
+### Passage g3t4-museum
+
+**'n Uitstappie na die museum**
+
+> Graad 3 gaan na die museum. Elke kind kry 'n kaartjie. 'n Toergids lei hulle deur die museum. Sy wys vir hulle ou potte en krale. “Mense het dit honderde jare gelede gemaak,” sê sy. “Ons het dit uit die grond gegrawe.” Die kinders dink dit is wonderlik.
+
+### Passage g3t4-vakansie
+
+**Die vakansie**
+
+> Die skooljaar is verby. Sibusiso gaan in die vakansie na sy oom in Durban. Hulle gaan in die see swem en vis vang. Sibusiso pak sy klere, 'n hoed en 'n boek in. Hy is opgewonde, maar ook 'n bietjie hartseer. Hy gaan sy maats vir ses weke nie sien nie.
 
 ## AFRFAL-G3-T1-02-28
 
@@ -5194,236 +5351,1942 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+## AFRFAL-G3-T1-04-01
+
+### AFRFAL-G3-T1-04-01-Q1: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t1-skooldag                                                      |
+| Question                 | In watter graad is Pieter?                                         |
+| Option a ✔               | Graad 3                                                            |
+| Option b                 | Graad 2                                                            |
+| Option c                 | Graad 4                                                            |
+| Answer                   | Graad 3                                                            |
+| Hint                     | Lees die eerste sin.                                               |
+| Why (after answering)    | Die teks sê: “Dit is die eerste dag in Graad 3.”                   |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T1-04-01-Q2: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t1-skooldag                                                      |
+| Question                 | Hoe voel Pieter?                                                   |
+| Option a                 | baie kwaad                                                         |
+| Option b ✔               | 'n bietjie skaam                                                   |
+| Option c                 | siek                                                               |
+| Answer                   | 'n bietjie skaam                                                   |
+| Hint                     | Lees die tweede sin.                                               |
+| Why (after answering)    | Die teks sê: “Pieter is 'n bietjie skaam.”                         |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T1-04-01-Q3: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t1-skooldag                                                      |
+| Question                 | Watter kleur is Pieter se potlood?                                 |
+| Option a                 | rooi                                                               |
+| Option b                 | blou                                                               |
+| Option c ✔               | geel                                                               |
+| Answer                   | geel                                                               |
+| Hint                     | Lees die laaste sin baie mooi.                                     |
+| Why (after answering)    | Die teks sê: “Bongani se potlood is rooi en Pieter s'n is geel.”   |
+| Mix-up if a: WHO_MIXED   | Verwar wie in die teks wat doen, sê of het.                        |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T1-04-01-Q4: True or false
+
+|                                 | Afrikaans                                                                      |
+| ------------------------------- | ------------------------------------------------------------------------------ |
+| Passage                         | g3t1-skooldag                                                                  |
+| Question                        | Die seuns het dieselfde boek.                                                  |
+| Answer                          | Waar                                                                           |
+| Hint                            | Soek die woord 'dieselfde'.                                                    |
+| Why (after answering)           | Die teks sê: “Pieter en Bongani het dieselfde boek.” Dit is waar.              |
+| Mix-up if false: MISSED_IN_TEXT | Sê 'n ware sin is vals: het dalk die sin in die teks gemis of verkeerd gelees. |
+
+### AFRFAL-G3-T1-04-01-Q5: True or false
+
+|                              | Afrikaans                                                                                                                                                           |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                      | g3t1-skooldag                                                                                                                                                       |
+| Question                     | Hulle potlode is ook dieselfde.                                                                                                                                     |
+| Answer                       | Onwaar                                                                                                                                                              |
+| Hint                         | Soek die woord 'anders'.                                                                                                                                            |
+| Why (after answering)        | Die teks sê: “hulle potlode is anders.” Een is rooi en een is geel.                                                                                                 |
+| Mix-up if true: WORD_MEANING | Ken dalk nog nie die betekenis van 'n temawoord uit die teks nie (bv. dieselfde en anders, duur en goedkoop). Dit kan 'n taalgaping wees eerder as 'n leesprobleem. |
+
+### AFRFAL-G3-T1-04-01-Q6: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t1-tuin                                                          |
+| Question                 | Wat plant die seuns?                                               |
+| Option a ✔               | wortels                                                            |
+| Option b                 | spinasie                                                           |
+| Option c                 | aartappels                                                         |
+| Answer                   | wortels                                                            |
+| Hint                     | Lees die tweede sin.                                               |
+| Why (after answering)    | Die teks sê: “Die seuns plant vyf rye wortels.”                    |
+| Mix-up if b: WHO_MIXED   | Verwar wie in die teks wat doen, sê of het.                        |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T1-04-01-Q7: Choose one
+
+|                           | Afrikaans                                                                                                         |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Passage                   | g3t1-tuin                                                                                                         |
+| Question                  | Hoeveel rye spinasie is daar?                                                                                     |
+| Option a                  | vyf                                                                                                               |
+| Option b ✔                | drie                                                                                                              |
+| Option c                  | twee                                                                                                              |
+| Answer                    | drie                                                                                                              |
+| Hint                      | Soek die woord 'spinasie'.                                                                                        |
+| Why (after answering)     | Die teks sê: “Die meisies plant drie rye spinasie.”                                                               |
+| Mix-up if a: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks (nog 'n naam, plek, getal of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if c: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                                                |
+
+### AFRFAL-G3-T1-04-01-Q8: True or false
+
+|                               | Afrikaans                                                                                                                                                           |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                       | g3t1-tuin                                                                                                                                                           |
+| Question                      | Daar is meer rye wortels.                                                                                                                                           |
+| Answer                        | Waar                                                                                                                                                                |
+| Hint                          | Vergelyk vyf rye en drie rye.                                                                                                                                       |
+| Why (after answering)         | Daar is vyf rye wortels en drie rye spinasie. Vyf is meer as drie.                                                                                                  |
+| Mix-up if false: WORD_MEANING | Ken dalk nog nie die betekenis van 'n temawoord uit die teks nie (bv. dieselfde en anders, duur en goedkoop). Dit kan 'n taalgaping wees eerder as 'n leesprobleem. |
+
+### AFRFAL-G3-T1-04-01-Q9: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t1-tuin                                                          |
+| Question                 | Wie gee die plante water?                                          |
+| Option a                 | die seuns                                                          |
+| Option b                 | die ouers                                                          |
+| Option c ✔               | Lindiwe                                                            |
+| Answer                   | Lindiwe                                                            |
+| Hint                     | Soek die woord 'water'.                                            |
+| Why (after answering)    | Die teks sê: “Elke oggend gee Lindiwe die plante water.”           |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T1-04-01-Q10: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t1-tuin                                                          |
+| Question                 | Vir wie maak die klas sop?                                         |
+| Option a ✔               | vir die ouers                                                      |
+| Option b                 | vir die juffrou                                                    |
+| Option c                 | vir 'n ander skool                                                 |
+| Answer                   | vir die ouers                                                      |
+| Hint                     | Soek die woord 'sop'.                                              |
+| Why (after answering)    | Die teks sê: “Die klas maak sop vir die ouers.”                    |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+## AFRFAL-G3-T1-04-03
+
+### AFRFAL-G3-T1-04-03-Q1: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t1-geheim                                                        |
+| Question                 | Wie is beste vriende?                                              |
+| Option a                 | Mieke en die juffrou                                               |
+| Option b ✔               | Ayesha en Mieke                                                    |
+| Option c                 | Ayesha en die kinders                                              |
+| Answer                   | Ayesha en Mieke                                                    |
+| Hint                     | Lees die eerste sin.                                               |
+| Why (after answering)    | Die teks sê: “Ayesha en Mieke is beste vriende.”                   |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: WHO_MIXED   | Verwar wie in die teks wat doen, sê of het.                        |
+
+### AFRFAL-G3-T1-04-03-Q2: Choose one
+
+|                               | Afrikaans                                                                                   |
+| ----------------------------- | ------------------------------------------------------------------------------------------- |
+| Passage                       | g3t1-geheim                                                                                 |
+| Question                      | Hoe vertel Mieke die geheim?                                                                |
+| Option a                      | sy skree dit                                                                                |
+| Option b                      | sy skryf dit                                                                                |
+| Option c ✔                    | sy fluister dit                                                                             |
+| Answer                        | sy fluister dit                                                                             |
+| Hint                          | Soek die woord 'geheim'.                                                                    |
+| Why (after answering)         | Die teks sê: “Een dag fluister Mieke vir Ayesha 'n geheim.”                                 |
+| Mix-up if a: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is. |
+| Mix-up if b: NOT_IN_TEXT      | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                          |
+
+### AFRFAL-G3-T1-04-03-Q3: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t1-geheim                                                        |
+| Question                 | Waarvoor is Mieke bang?                                            |
+| Option a ✔               | vir die donker                                                     |
+| Option b                 | vir honde                                                          |
+| Option c                 | vir die skool                                                      |
+| Answer                   | vir die donker                                                     |
+| Hint                     | Lees die geheim.                                                   |
+| Why (after answering)    | Mieke sê: “Ek is bang vir die donker.”                             |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T1-04-03-Q4: True or false
+
+|                                  | Afrikaans                                                                                   |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| Passage                          | g3t1-geheim                                                                                 |
+| Question                         | Ayesha vertel die geheim vir almal.                                                         |
+| Answer                           | Onwaar                                                                                      |
+| Hint                             | Soek die woord 'belowe'.                                                                    |
+| Why (after answering)            | Die teks sê: “Ayesha belowe om dit vir niemand te vertel nie.”                              |
+| Mix-up if true: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is. |
+
+### AFRFAL-G3-T1-04-03-Q5: Choose one
+
+|                           | Afrikaans                                                                                                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                   | g3t1-geheim                                                                                                                                                         |
+| Question                  | Wat beteken betroubaar hier?                                                                                                                                        |
+| Option a                  | Sy is baie skaam.                                                                                                                                                   |
+| Option b ✔                | Jy kan op haar staatmaak.                                                                                                                                           |
+| Option c                  | Sy praat baie hard.                                                                                                                                                 |
+| Answer                    | Jy kan op haar staatmaak.                                                                                                                                           |
+| Hint                      | Wat het Ayesha gedoen?                                                                                                                                              |
+| Why (after answering)     | Ayesha hou die geheim en sy verdedig Mieke. Mieke kan op haar staatmaak: sy is betroubaar.                                                                          |
+| Mix-up if a: WORD_MEANING | Ken dalk nog nie die betekenis van 'n temawoord uit die teks nie (bv. dieselfde en anders, duur en goedkoop). Dit kan 'n taalgaping wees eerder as 'n leesprobleem. |
+| Mix-up if c: WORD_MEANING | Ken dalk nog nie die betekenis van 'n temawoord uit die teks nie (bv. dieselfde en anders, duur en goedkoop). Dit kan 'n taalgaping wees eerder as 'n leesprobleem. |
+
+### AFRFAL-G3-T1-04-03-Q6: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t1-nuwe-maat                                                     |
+| Question                 | Waar kom Karabo vandaan?                                           |
+| Option a                 | Kaapstad                                                           |
+| Option b                 | Durban                                                             |
+| Option c ✔               | Polokwane                                                          |
+| Answer                   | Polokwane                                                          |
+| Hint                     | Lees die derde sin.                                                |
+| Why (after answering)    | Die teks sê: “Sy kom van Polokwane af.”                            |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T1-04-03-Q7: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t1-nuwe-maat                                                     |
+| Question                 | Wie is vriendelik met Karabo?                                      |
+| Option a ✔               | Ilse                                                               |
+| Option b                 | Karabo                                                             |
+| Option c                 | die juffrou                                                        |
+| Answer                   | Ilse                                                               |
+| Hint                     | Soek die woord 'vriendelik'.                                       |
+| Why (after answering)    | Die teks sê: “Ilse is vriendelik.”                                 |
+| Mix-up if b: WHO_MIXED   | Verwar wie in die teks wat doen, sê of het.                        |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T1-04-03-Q8: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t1-nuwe-maat                                                     |
+| Question                 | Wat deel Ilse?                                                     |
+| Option a                 | haar boeke                                                         |
+| Option b ✔               | haar kos                                                           |
+| Option c                 | haar potlode                                                       |
+| Answer                   | haar kos                                                           |
+| Hint                     | Soek die woord 'deel'.                                             |
+| Why (after answering)    | Die teks sê: “Sy gaan sit by Karabo en deel haar kos.”             |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T1-04-03-Q9: True or false
+
+|                                 | Afrikaans                                                                      |
+| ------------------------------- | ------------------------------------------------------------------------------ |
+| Passage                         | g3t1-nuwe-maat                                                                 |
+| Question                        | Karabo sit eers alleen.                                                        |
+| Answer                          | Waar                                                                           |
+| Hint                            | Lees die vierde sin.                                                           |
+| Why (after answering)           | Die teks sê: “Sy is skaam en sit alleen.” Dit is waar.                         |
+| Mix-up if false: MISSED_IN_TEXT | Sê 'n ware sin is vals: het dalk die sin in die teks gemis of verkeerd gelees. |
+
+### AFRFAL-G3-T1-04-03-Q10: Choose one
+
+|                               | Afrikaans                                                                                   |
+| ----------------------------- | ------------------------------------------------------------------------------------------- |
+| Passage                       | g3t1-nuwe-maat                                                                              |
+| Question                      | Hoe is Ilse?                                                                                |
+| Option a                      | skaam en stil                                                                               |
+| Option b                      | kwaad en onbeskof                                                                           |
+| Option c ✔                    | vrygewig en vriendelik                                                                      |
+| Answer                        | vrygewig en vriendelik                                                                      |
+| Hint                          | Wat doen Ilse vir Karabo?                                                                   |
+| Why (after answering)         | Ilse is vriendelik en sy deel haar kos. Iemand wat deel, is vrygewig.                       |
+| Mix-up if a: WHO_MIXED        | Verwar wie in die teks wat doen, sê of het.                                                 |
+| Mix-up if b: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is. |
+
+## AFRFAL-G3-T1-04-05
+
+### AFRFAL-G3-T1-04-05-Q1: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t1-resies                                                        |
+| Question                 | Wat wil Jaco wen?                                                  |
+| Option a ✔               | die resies                                                         |
+| Option b                 | 'n sokkerwedstryd                                                  |
+| Option c                 | 'n tekenkompetisie                                                 |
+| Answer                   | die resies                                                         |
+| Hint                     | Lees die tweede sin.                                               |
+| Why (after answering)    | Die teks sê: “Hy wil die resies by die skool wen.”                 |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T1-04-05-Q2: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t1-resies                                                        |
+| Question                 | Wanneer oefen Jaco?                                                |
+| Option a                 | elke oggend                                                        |
+| Option b ✔               | elke middag                                                        |
+| Option c                 | net Saterdae                                                       |
+| Answer                   | elke middag                                                        |
+| Hint                     | Soek die woord 'oefen'.                                            |
+| Why (after answering)    | Die teks sê: “Elke middag oefen hy op die veld.”                   |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T1-04-05-Q3: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t1-resies                                                        |
+| Question                 | In watter plek kom Jaco?                                           |
+| Option a                 | eerste                                                             |
+| Option b                 | laaste                                                             |
+| Option c ✔               | tweede                                                             |
+| Answer                   | tweede                                                             |
+| Hint                     | Lees die sesde sin.                                                |
+| Why (after answering)    | Die teks sê: “Jaco kom tweede.”                                    |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T1-04-05-Q4: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t1-resies                                                        |
+| Question                 | Wat kry Jaco?                                                      |
+| Option a ✔               | 'n blou lint                                                       |
+| Option b                 | 'n trofee                                                          |
+| Option c                 | geld                                                               |
+| Answer                   | 'n blou lint                                                       |
+| Hint                     | Soek die woord 'kry'.                                              |
+| Why (after answering)    | Die teks sê: “Hy kry 'n blou lint.”                                |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T1-04-05-Q5: True or false
+
+|                                  | Afrikaans                                                                                   |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| Passage                          | g3t1-resies                                                                                 |
+| Question                         | Jaco gee op.                                                                                |
+| Answer                           | Onwaar                                                                                      |
+| Hint                             | Wat doen Jaco toe hy amper val?                                                             |
+| Why (after answering)            | Die teks sê: “hy val amper, maar hy hardloop verder.” Hy gee nie op nie.                    |
+| Mix-up if true: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is. |
+
+### AFRFAL-G3-T1-04-05-Q6: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t1-doel                                                          |
+| Question                 | Wat is Zinhle se doel?                                             |
+| Option a                 | vinnig hardloop                                                    |
+| Option b ✔               | elke week 'n boek lees                                             |
+| Option c                 | 'n boek skryf                                                      |
+| Answer                   | elke week 'n boek lees                                             |
+| Hint                     | Lees die eerste sin.                                               |
+| Why (after answering)    | Die teks sê: “Zinhle se doel is om elke week 'n boek te lees.”     |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T1-04-05-Q7: Choose one
+
+|                           | Afrikaans                                                                                                         |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Passage                   | g3t1-doel                                                                                                         |
+| Question                  | Hoeveel bladsye lees sy elke aand?                                                                                |
+| Option a                  | vier                                                                                                              |
+| Option b                  | twee                                                                                                              |
+| Option c ✔                | tien                                                                                                              |
+| Answer                    | tien                                                                                                              |
+| Hint                      | Soek die woord 'bladsye'.                                                                                         |
+| Why (after answering)     | Die teks sê: “Toe besluit sy om elke aand tien bladsye te lees.”                                                  |
+| Mix-up if a: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks (nog 'n naam, plek, getal of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if b: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                                                |
+
+### AFRFAL-G3-T1-04-05-Q8: Choose one
+
+|                           | Afrikaans                                                                                                         |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Passage                   | g3t1-doel                                                                                                         |
+| Question                  | Hoeveel boeke lees sy altesaam?                                                                                   |
+| Option a ✔                | vier                                                                                                              |
+| Option b                  | tien                                                                                                              |
+| Option c                  | een                                                                                                               |
+| Answer                    | vier                                                                                                              |
+| Hint                      | Soek die woord 'maand'.                                                                                           |
+| Why (after answering)     | Die teks sê: “Na 'n maand het sy vier boeke gelees.”                                                              |
+| Mix-up if b: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks (nog 'n naam, plek, getal of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if c: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                                                |
+
+### AFRFAL-G3-T1-04-05-Q9: True or false
+
+|                                 | Afrikaans                                                                      |
+| ------------------------------- | ------------------------------------------------------------------------------ |
+| Passage                         | g3t1-doel                                                                      |
+| Question                        | Zinhle kla die eerste week.                                                    |
+| Answer                          | Waar                                                                           |
+| Hint                            | Lees die tweede sin.                                                           |
+| Why (after answering)           | Die teks sê: “Die eerste week kla sy.” Dit is waar.                            |
+| Mix-up if false: MISSED_IN_TEXT | Sê 'n ware sin is vals: het dalk die sin in die teks gemis of verkeerd gelees. |
+
+### AFRFAL-G3-T1-04-05-Q10: Choose one
+
+|                          | Afrikaans                                                           |
+| ------------------------ | ------------------------------------------------------------------- |
+| Passage                  | g3t1-doel                                                           |
+| Question                 | Wat kry Zinhle van die biblioteek?                                  |
+| Option a                 | geld                                                                |
+| Option b ✔               | 'n nuwe boek                                                        |
+| Option c                 | 'n trofee                                                           |
+| Answer                   | 'n nuwe boek                                                        |
+| Hint                     | Soek die woord 'biblioteek'.                                        |
+| Why (after answering)    | Die teks sê: “Die biblioteek gee vir haar 'n nuwe boek as geskenk.” |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.  |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.  |
+
+## AFRFAL-G3-T2-03-01
+
+### AFRFAL-G3-T2-03-01-Q1: Choose one
+
+|                        | Afrikaans                                                   |
+| ---------------------- | ----------------------------------------------------------- |
+| Passage                | g3t2-broers                                                 |
+| Question               | Wie is die oudste broer?                                    |
+| Option a               | Lwazi                                                       |
+| Option b               | Andile                                                      |
+| Option c ✔             | Sizwe                                                       |
+| Answer                 | Sizwe                                                       |
+| Hint                   | Soek die woord 'oudste'.                                    |
+| Why (after answering)  | Die teks sê: “Sizwe is die oudste en Lwazi is die jongste.” |
+| Mix-up if a: WHO_MIXED | Verwar wie in die teks wat doen, sê of het.                 |
+| Mix-up if b: WHO_MIXED | Verwar wie in die teks wat doen, sê of het.                 |
+
+### AFRFAL-G3-T2-03-01-Q2: Choose one
+
+|                           | Afrikaans                                                                                                         |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Passage                   | g3t2-broers                                                                                                       |
+| Question                  | Hoeveel broers het Lwazi?                                                                                         |
+| Option a ✔                | twee                                                                                                              |
+| Option b                  | drie                                                                                                              |
+| Option c                  | een                                                                                                               |
+| Answer                    | twee                                                                                                              |
+| Hint                      | Lees die eerste sin.                                                                                              |
+| Why (after answering)     | Die teks sê: “Lwazi het twee broers.” Saam met Lwazi is hulle drie broers.                                        |
+| Mix-up if b: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks (nog 'n naam, plek, getal of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if c: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                                                |
+
+### AFRFAL-G3-T2-03-01-Q3: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t2-broers                                                        |
+| Question                 | Waaroor stry Lwazi en Andile?                                      |
+| Option a                 | oor die kos                                                        |
+| Option b ✔               | oor die bal                                                        |
+| Option c                 | oor 'n boek                                                        |
+| Answer                   | oor die bal                                                        |
+| Hint                     | Soek die woord 'stry'.                                             |
+| Why (after answering)    | Lwazi en Andile wil albei met die bal speel. Hulle stry hard.      |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T2-03-01-Q4: True or false
+
+|                                  | Afrikaans                                                                                   |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| Passage                          | g3t2-broers                                                                                 |
+| Question                         | Die broers stry nooit nie.                                                                  |
+| Answer                           | Onwaar                                                                                      |
+| Hint                             | Soek die woord 'stry'.                                                                      |
+| Why (after answering)            | Die teks sê: “Hulle stry hard.”                                                             |
+| Mix-up if true: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is. |
+
+### AFRFAL-G3-T2-03-01-Q5: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t2-broers                                                        |
+| Question                 | Wat is Sizwe se plan?                                              |
+| Option a                 | Hulle moet ophou speel.                                            |
+| Option b                 | Hy wil die bal hou.                                                |
+| Option c ✔               | Hulle moet saam speel.                                             |
+| Answer                   | Hulle moet saam speel.                                             |
+| Hint                     | Lees wat Sizwe sê.                                                 |
+| Why (after answering)    | Sizwe sê: “Speel saam, dan is dit lekkerder.”                      |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T2-03-01-Q6: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t2-fiets                                                         |
+| Question                 | Wat kry Retha vir haar verjaardag?                                 |
+| Option a ✔               | 'n fiets                                                           |
+| Option b                 | 'n bal                                                             |
+| Option c                 | 'n pop                                                             |
+| Answer                   | 'n fiets                                                           |
+| Hint                     | Lees die eerste sin.                                               |
+| Why (after answering)    | Die teks sê: “Retha kry 'n fiets vir haar verjaardag.”             |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T2-03-01-Q7: Choose one
+
+|                          | Afrikaans                                                                                                       |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Passage                  | g3t2-fiets                                                                                                      |
+| Question                 | Wat gebeur eerste?                                                                                              |
+| Option a                 | Sy ry alleen.                                                                                                   |
+| Option b ✔               | Sy val om.                                                                                                      |
+| Option c                 | Sy het goeie balans.                                                                                            |
+| Answer                   | Sy val om.                                                                                                      |
+| Hint                     | Lees die begin van die storie.                                                                                  |
+| Why (after answering)    | Eers val sy om. Na twee weke het sy goeie balans. Aan die einde ry sy alleen.                                   |
+| Mix-up if a: ORDER_MIXED | Verwar wat eerste en wat later in die teks gebeur, bv. hoe iemand eers voel en hoe hy of sy aan die einde voel. |
+| Mix-up if c: ORDER_MIXED | Verwar wat eerste en wat later in die teks gebeur, bv. hoe iemand eers voel en hoe hy of sy aan die einde voel. |
+
+### AFRFAL-G3-T2-03-01-Q8: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t2-fiets                                                         |
+| Question                 | Wie help vir Retha?                                                |
+| Option a                 | haar ma                                                            |
+| Option b                 | haar maat                                                          |
+| Option c ✔               | haar oupa                                                          |
+| Answer                   | haar oupa                                                          |
+| Hint                     | Soek wie praat.                                                    |
+| Why (after answering)    | Haar oupa sê: “Probeer weer.” Oupa hou ook die fiets vas.          |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T2-03-01-Q9: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t2-fiets                                                         |
+| Question                 | Hoe lank oefen sy?                                                 |
+| Option a ✔               | twee weke                                                          |
+| Option b                 | twee dae                                                           |
+| Option c                 | 'n hele jaar                                                       |
+| Answer                   | twee weke                                                          |
+| Hint                     | Soek die woord 'weke'.                                             |
+| Why (after answering)    | Die teks sê: “Na twee weke het sy goeie balans.”                   |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T2-03-01-Q10: Choose one
+
+|                               | Afrikaans                                                                                                                                                           |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                       | g3t2-fiets                                                                                                                                                          |
+| Question                      | Wat beteken “Aanhouer wen”?                                                                                                                                         |
+| Option a                      | As dit moeilik is, gee op.                                                                                                                                          |
+| Option b ✔                    | As jy aanhou probeer, sal jy slaag.                                                                                                                                 |
+| Option c                      | Net die vinnigste kind wen.                                                                                                                                         |
+| Answer                        | As jy aanhou probeer, sal jy slaag.                                                                                                                                 |
+| Hint                          | Wat het Retha gedoen?                                                                                                                                               |
+| Why (after answering)         | Retha het aangehou oefen en nou kan sy ry. Wie aanhou probeer, slaag.                                                                                               |
+| Mix-up if a: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is.                                                                         |
+| Mix-up if c: WORD_MEANING     | Ken dalk nog nie die betekenis van 'n temawoord uit die teks nie (bv. dieselfde en anders, duur en goedkoop). Dit kan 'n taalgaping wees eerder as 'n leesprobleem. |
+
+### AFRFAL-G3-T2-03-01-Q11: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t2-omgee                                                         |
+| Question                 | Wat maak Tumi vir Ma?                                              |
+| Option a                 | sop en brood                                                       |
+| Option b                 | 'n poppeskou                                                       |
+| Option c ✔               | roosterbrood en tee                                                |
+| Answer                   | roosterbrood en tee                                                |
+| Hint                     | Soek die naam Tumi.                                                |
+| Why (after answering)    | Die teks sê: “Tumi maak roosterbrood en tee vir Ma.”               |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if b: WHO_MIXED   | Verwar wie in die teks wat doen, sê of het.                        |
+
+### AFRFAL-G3-T2-03-01-Q12: Choose one
+
+|                        | Afrikaans                                                 |
+| ---------------------- | --------------------------------------------------------- |
+| Passage                | g3t2-omgee                                                |
+| Question               | Wie was die skottelgoed?                                  |
+| Option a ✔             | Sanele                                                    |
+| Option b               | Pa                                                        |
+| Option c               | Tumi                                                      |
+| Answer                 | Sanele                                                    |
+| Hint                   | Soek die woord 'skottelgoed'.                             |
+| Why (after answering)  | Die teks sê: “Sanele was die skottelgoed in die kombuis.” |
+| Mix-up if b: WHO_MIXED | Verwar wie in die teks wat doen, sê of het.               |
+| Mix-up if c: WHO_MIXED | Verwar wie in die teks wat doen, sê of het.               |
+
+### AFRFAL-G3-T2-03-01-Q13: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t2-omgee                                                         |
+| Question                 | Wat doen Pa?                                                       |
+| Option a                 | Hy kook kos.                                                       |
+| Option b ✔               | Hy hang die wasgoed op.                                            |
+| Option c                 | Hy was die skottelgoed.                                            |
+| Answer                   | Hy hang die wasgoed op.                                            |
+| Hint                     | Soek die woord 'Pa'.                                               |
+| Why (after answering)    | Die teks sê: “Pa hang die wasgoed op.”                             |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: WHO_MIXED   | Verwar wie in die teks wat doen, sê of het.                        |
+
+### AFRFAL-G3-T2-03-01-Q14: True or false
+
+|                                 | Afrikaans                                                                      |
+| ------------------------------- | ------------------------------------------------------------------------------ |
+| Passage                         | g3t2-omgee                                                                     |
+| Question                        | Neo wil Ma laat lag.                                                           |
+| Answer                          | Waar                                                                           |
+| Hint                            | Soek die naam Neo.                                                             |
+| Why (after answering)           | Die teks sê: “Klein Neo maak 'n poppeskou om Ma te laat lag.” Dit is waar.     |
+| Mix-up if false: MISSED_IN_TEXT | Sê 'n ware sin is vals: het dalk die sin in die teks gemis of verkeerd gelees. |
+
+### AFRFAL-G3-T2-03-01-Q15: True or false
+
+|                                  | Afrikaans                                                                                   |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| Passage                          | g3t2-omgee                                                                                  |
+| Question                         | Ma voel slegter.                                                                            |
+| Answer                           | Onwaar                                                                                      |
+| Hint                             | Lees wat Ma sê.                                                                             |
+| Why (after answering)            | Ma sê: “Ek voel al beter.”                                                                  |
+| Mix-up if true: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is. |
+
+### AFRFAL-G3-T2-03-01-Q16: Choose one
+
+|                          | Afrikaans                                                                                                       |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Passage                  | g3t2-sokker                                                                                                     |
+| Question                 | Hoe voel Lebo eers?                                                                                             |
+| Option a                 | trots                                                                                                           |
+| Option b                 | gelukkig                                                                                                        |
+| Option c ✔               | ontsteld                                                                                                        |
+| Answer                   | ontsteld                                                                                                        |
+| Hint                     | Lees die begin van die storie.                                                                                  |
+| Why (after answering)    | Die teks sê: “Lebo is ontsteld en sit alleen.” Aan die einde is sy trots.                                       |
+| Mix-up if a: ORDER_MIXED | Verwar wat eerste en wat later in die teks gebeur, bv. hoe iemand eers voel en hoe hy of sy aan die einde voel. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                                              |
+
+### AFRFAL-G3-T2-03-01-Q17: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t2-sokker                                                        |
+| Question                 | Wie nooi Lebo om te speel?                                         |
+| Option a ✔               | Kabelo                                                             |
+| Option b                 | die groep seuns                                                    |
+| Option c                 | die skare                                                          |
+| Answer                   | Kabelo                                                             |
+| Hint                     | Soek wie sê: “Kom speel”.                                          |
+| Why (after answering)    | Haar maat Kabelo sê: “Kom speel by ons span.”                      |
+| Mix-up if b: WHO_MIXED   | Verwar wie in die teks wat doen, sê of het.                        |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T2-03-01-Q18: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t2-sokker                                                        |
+| Question                 | Hoeveel doele skop Lebo?                                           |
+| Option a                 | een                                                                |
+| Option b ✔               | twee                                                               |
+| Option c                 | drie                                                               |
+| Answer                   | twee                                                               |
+| Hint                     | Soek die woord 'doele'.                                            |
+| Why (after answering)    | Die teks sê: “Sy is talentvol en skop twee doele.”                 |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T2-03-01-Q19: True or false
+
+|                                  | Afrikaans                                                                                   |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| Passage                          | g3t2-sokker                                                                                 |
+| Question                         | Die groep seuns is vriendelik.                                                              |
+| Answer                           | Onwaar                                                                                      |
+| Hint                             | Lees die tweede sin.                                                                        |
+| Why (after answering)            | Die seuns sê iets lelik. Die teks sê: “Dit is wreed.”                                       |
+| Mix-up if true: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is. |
+
+### AFRFAL-G3-T2-03-01-Q20: Choose one
+
+|                          | Afrikaans                                                                                                       |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Passage                  | g3t2-sokker                                                                                                     |
+| Question                 | Hoekom is Lebo trots?                                                                                           |
+| Option a                 | Die seuns het haar geterg.                                                                                      |
+| Option b                 | Sy het nuwe stewels.                                                                                            |
+| Option c ✔               | Sy het goed gespeel.                                                                                            |
+| Answer                   | Sy het goed gespeel.                                                                                            |
+| Hint                     | Wat gebeur voor die laaste sin?                                                                                 |
+| Why (after answering)    | Lebo skop twee doele en die skare juig. Sy het goed gespeel, daarom is sy trots.                                |
+| Mix-up if a: ORDER_MIXED | Verwar wat eerste en wat later in die teks gebeur, bv. hoe iemand eers voel en hoe hy of sy aan die einde voel. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                                              |
+
+### AFRFAL-G3-T2-03-01-Q21: Choose one
+
+|                        | Afrikaans                                                     |
+| ---------------------- | ------------------------------------------------------------- |
+| Passage                | g3t2-boodskap                                                 |
+| Question               | Wie skryf die boodskap?                                       |
+| Option a ✔             | Siya                                                          |
+| Option b               | Pa                                                            |
+| Option c               | Ouma                                                          |
+| Answer                 | Siya                                                          |
+| Hint                   | Lees die laaste reël.                                         |
+| Why (after answering)  | Die boodskap eindig met “Groete Siya”. Siya skryf dit vir Pa. |
+| Mix-up if b: WHO_MIXED | Verwar wie in die teks wat doen, sê of het.                   |
+| Mix-up if c: WHO_MIXED | Verwar wie in die teks wat doen, sê of het.                   |
+
+### AFRFAL-G3-T2-03-01-Q22: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t2-boodskap                                                      |
+| Question                 | Waar is Siya?                                                      |
+| Option a                 | by die skool                                                       |
+| Option b ✔               | by Ouma                                                            |
+| Option c                 | by die winkel                                                      |
+| Answer                   | by Ouma                                                            |
+| Hint                     | Lees die eerste sin.                                               |
+| Why (after answering)    | Siya skryf: “Ek is by Ouma.”                                       |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T2-03-01-Q23: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t2-boodskap                                                      |
+| Question                 | Wat is in die pot?                                                 |
+| Option a                 | sop                                                                |
+| Option b                 | rys                                                                |
+| Option c ✔               | pap                                                                |
+| Answer                   | pap                                                                |
+| Hint                     | Soek die woord 'pot'.                                              |
+| Why (after answering)    | Siya skryf: “Daar is pap in die pot vir jou.”                      |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T2-03-01-Q24: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t2-boodskap                                                      |
+| Question                 | Hoe laat kom Siya tuis?                                            |
+| Option a ✔               | om vyfuur                                                          |
+| Option b                 | om drie-uur                                                        |
+| Option c                 | môreoggend                                                         |
+| Answer                   | om vyfuur                                                          |
+| Hint                     | Soek die woord 'tuis'.                                             |
+| Why (after answering)    | Siya skryf: “Ek sal om vyfuur tuis wees.”                          |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T2-03-01-Q25: True or false
+
+|                             | Afrikaans                                                                                                       |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Passage                     | g3t2-boodskap                                                                                                   |
+| Question                    | Siya se skoene is nog vuil.                                                                                     |
+| Answer                      | Onwaar                                                                                                          |
+| Hint                        | Lees die sin oor die skoene.                                                                                    |
+| Why (after answering)       | Die skoene was vuil, maar Siya het dit skoongemaak. Nou is dit skoon.                                           |
+| Mix-up if true: ORDER_MIXED | Verwar wat eerste en wat later in die teks gebeur, bv. hoe iemand eers voel en hoe hy of sy aan die einde voel. |
+
+### AFRFAL-G3-T2-03-01-Q26: Choose one
+
+|                           | Afrikaans                                                                                                         |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Passage                   | g3t2-speurder                                                                                                     |
+| Question                  | Wat soek Mpho?                                                                                                    |
+| Option a                  | haar dagboek                                                                                                      |
+| Option b ✔                | haar pen                                                                                                          |
+| Option c                  | blou kryt                                                                                                         |
+| Answer                    | haar pen                                                                                                          |
+| Hint                      | Lees die eerste sin.                                                                                              |
+| Why (after answering)     | Die teks sê: “Mpho se pen is weg.” Sy soek haar pen.                                                              |
+| Mix-up if a: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                                                |
+| Mix-up if c: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks (nog 'n naam, plek, getal of ding), nie die een waarna die vraag vra nie. |
+
+### AFRFAL-G3-T2-03-01-Q27: Choose one
+
+|                          | Afrikaans                                                               |
+| ------------------------ | ----------------------------------------------------------------------- |
+| Passage                  | g3t2-speurder                                                           |
+| Question                 | Wat is die leidraad?                                                    |
+| Option a                 | 'n pen in die kas                                                       |
+| Option b                 | 'n brief                                                                |
+| Option c ✔               | blou kryt op die vloer                                                  |
+| Answer                   | blou kryt op die vloer                                                  |
+| Hint                     | Soek die woord 'vloer'.                                                 |
+| Why (after answering)    | Die teks sê: “Op die vloer is daar blou kryt. Die kryt lei na die kas.” |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.      |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.      |
+
+### AFRFAL-G3-T2-03-01-Q28: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t2-speurder                                                      |
+| Question                 | Waar kruip die boetie weg?                                         |
+| Option a ✔               | agter die kas                                                      |
+| Option b                 | onder die bed                                                      |
+| Option c                 | in die tuin                                                        |
+| Answer                   | agter die kas                                                      |
+| Hint                     | Soek die woord 'wegkruip'.                                         |
+| Why (after answering)    | Die teks sê: “Agter die kas kruip haar boetie weg.”                |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T2-03-01-Q29: True or false
+
+|                                 | Afrikaans                                                                      |
+| ------------------------------- | ------------------------------------------------------------------------------ |
+| Passage                         | g3t2-speurder                                                                  |
+| Question                        | Die boetie wou teken.                                                          |
+| Answer                          | Waar                                                                           |
+| Hint                            | Lees wat die boetie sê.                                                        |
+| Why (after answering)           | Die boetie sê: “Ek wou net teken.” Dit is waar.                                |
+| Mix-up if false: MISSED_IN_TEXT | Sê 'n ware sin is vals: het dalk die sin in die teks gemis of verkeerd gelees. |
+
+### AFRFAL-G3-T2-03-01-Q30: Choose one
+
+|                          | Afrikaans                                                              |
+| ------------------------ | ---------------------------------------------------------------------- |
+| Passage                  | g3t2-speurder                                                          |
+| Question                 | Is Mpho aan die einde kwaad?                                           |
+| Option a                 | Ja, sy skree.                                                          |
+| Option b ✔               | Nee, sy lag.                                                           |
+| Option c                 | Ja, sy huil.                                                           |
+| Answer                   | Nee, sy lag.                                                           |
+| Hint                     | Lees die laaste sin.                                                   |
+| Why (after answering)    | Die teks sê: “Mpho lag en gee vir hom 'n ou pen.” Sy is nie kwaad nie. |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.     |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.     |
+
+## AFRFAL-G3-T3-03-01
+
+### AFRFAL-G3-T3-03-01-Q1: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t3-musa                                                          |
+| Question                 | Wie is die nuwe seun?                                              |
+| Option a                 | Tumelo                                                             |
+| Option b                 | Sipho                                                              |
+| Option c ✔               | Musa                                                               |
+| Answer                   | Musa                                                               |
+| Hint                     | Lees die eerste twee sinne.                                        |
+| Why (after answering)    | Die teks sê: “Daar is 'n nuwe seun in die klas. Sy naam is Musa.”  |
+| Mix-up if a: WHO_MIXED   | Verwar wie in die teks wat doen, sê of het.                        |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T3-03-01-Q2: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t3-musa                                                          |
+| Question                 | Wanneer staan Musa alleen?                                         |
+| Option a ✔               | met pouse                                                          |
+| Option b                 | in die klas                                                        |
+| Option c                 | na skool                                                           |
+| Answer                   | met pouse                                                          |
+| Hint                     | Soek die woord 'alleen'.                                           |
+| Why (after answering)    | Die teks sê: “Met pouse staan hy altyd alleen.”                    |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T3-03-01-Q3: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t3-musa                                                          |
+| Question                 | Wat doen Tumelo?                                                   |
+| Option a                 | Hy terg Musa.                                                      |
+| Option b ✔               | Hy nooi Musa uit om te speel.                                      |
+| Option c                 | Hy speel alleen.                                                   |
+| Answer                   | Hy nooi Musa uit om te speel.                                      |
+| Hint                     | Soek die naam Tumelo.                                              |
+| Why (after answering)    | Die teks sê: “Hy nooi Musa uit om saam te speel.”                  |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T3-03-01-Q4: True or false
+
+|                              | Afrikaans                                                                                                                                                           |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                      | g3t3-musa                                                                                                                                                           |
+| Question                     | Die maats sluit Musa nou uit.                                                                                                                                       |
+| Answer                       | Onwaar                                                                                                                                                              |
+| Hint                         | Lees die tweede laaste sin.                                                                                                                                         |
+| Why (after answering)        | Die teks sê: “Nou sluit die maats hom altyd in.” Insluit is die teenoorgestelde van uitsluit.                                                                       |
+| Mix-up if true: WORD_MEANING | Ken dalk nog nie die betekenis van 'n temawoord uit die teks nie (bv. dieselfde en anders, duur en goedkoop). Dit kan 'n taalgaping wees eerder as 'n leesprobleem. |
+
+### AFRFAL-G3-T3-03-01-Q5: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t3-musa                                                          |
+| Question                 | Hoe wys Tumelo medelye?                                            |
+| Option a                 | Hy wen 'n speletjie.                                               |
+| Option b                 | Hy bly stil.                                                       |
+| Option c ✔               | Hy dink oor Musa en help hom.                                      |
+| Answer                   | Hy dink oor Musa en help hom.                                      |
+| Hint                     | Wat doen Tumelo vir Musa?                                          |
+| Why (after answering)    | Tumelo dink oor hoe Musa voel en nooi hom uit. Dit is medelye.     |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T3-03-01-Q6: Choose one
+
+|                          | Afrikaans                                                                                                       |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Passage                  | g3t3-armband                                                                                                    |
+| Question                 | Waar kry Fatima die armband?                                                                                    |
+| Option a ✔               | in die gras                                                                                                     |
+| Option b                 | in die klas                                                                                                     |
+| Option c                 | by die hoof                                                                                                     |
+| Answer                   | in die gras                                                                                                     |
+| Hint                     | Lees die eerste sin.                                                                                            |
+| Why (after answering)    | Die teks sê: “sien Fatima iets skitter in die gras.”                                                            |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                                              |
+| Mix-up if c: ORDER_MIXED | Verwar wat eerste en wat later in die teks gebeur, bv. hoe iemand eers voel en hoe hy of sy aan die einde voel. |
+
+### AFRFAL-G3-T3-03-01-Q7: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t3-armband                                                       |
+| Question                 | Vir wie gee sy die armband?                                        |
+| Option a                 | vir haar ma                                                        |
+| Option b ✔               | vir die hoof                                                       |
+| Option c                 | vir haar maat                                                      |
+| Answer                   | vir die hoof                                                       |
+| Hint                     | Soek die woord 'gee'.                                              |
+| Why (after answering)    | Die teks sê: “Sy gee dit vir die hoof.”                            |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T3-03-01-Q8: Choose one
+
+|                        | Afrikaans                                                                     |
+| ---------------------- | ----------------------------------------------------------------------------- |
+| Passage                | g3t3-armband                                                                  |
+| Question               | Wie is die eienaar?                                                           |
+| Option a               | Fatima                                                                        |
+| Option b               | die hoof                                                                      |
+| Option c ✔             | 'n tannie                                                                     |
+| Answer                 | 'n tannie                                                                     |
+| Hint                   | Wie het die armband vermis?                                                   |
+| Why (after answering)  | Die teks sê: “Die armband is hare. Sy het dit vermis.” Dit is die tannie s'n. |
+| Mix-up if a: WHO_MIXED | Verwar wie in die teks wat doen, sê of het.                                   |
+| Mix-up if b: WHO_MIXED | Verwar wie in die teks wat doen, sê of het.                                   |
+
+### AFRFAL-G3-T3-03-01-Q9: True or false
+
+|                                  | Afrikaans                                                                                   |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| Passage                          | g3t3-armband                                                                                |
+| Question                         | Fatima hou die armband.                                                                     |
+| Answer                           | Onwaar                                                                                      |
+| Hint                             | Lees die derde sin tot die einde.                                                           |
+| Why (after answering)            | Die teks sê: “Sy wil dit hou, maar ...” Sy gee dit vir die hoof.                            |
+| Mix-up if true: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is. |
+
+### AFRFAL-G3-T3-03-01-Q10: Choose one
+
+|                               | Afrikaans                                                                                   |
+| ----------------------------- | ------------------------------------------------------------------------------------------- |
+| Passage                       | g3t3-armband                                                                                |
+| Question                      | Watter woord beskryf Fatima?                                                                |
+| Option a ✔                    | eerlik                                                                                      |
+| Option b                      | oneerlik                                                                                    |
+| Option c                      | lui                                                                                         |
+| Answer                        | eerlik                                                                                      |
+| Hint                          | Lees wat die tannie sê.                                                                     |
+| Why (after answering)         | Fatima gee die armband terug. Die tannie sê: “Dankie dat jy eerlik was.”                    |
+| Mix-up if b: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is. |
+| Mix-up if c: NOT_IN_TEXT      | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                          |
+
+### AFRFAL-G3-T3-03-01-Q11: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t3-windpomp                                                      |
+| Question                 | Waar is die droogte?                                               |
+| Option a                 | in Durban                                                          |
+| Option b ✔               | in die Karoo                                                       |
+| Option c                 | by die see                                                         |
+| Answer                   | in die Karoo                                                       |
+| Hint                     | Lees die eerste sin.                                               |
+| Why (after answering)    | Die teks sê: “Daar is 'n droogte in die Karoo.”                    |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T3-03-01-Q12: Choose one
+
+|                               | Afrikaans                                                                                   |
+| ----------------------------- | ------------------------------------------------------------------------------------------- |
+| Passage                       | g3t3-windpomp                                                                               |
+| Question                      | Wat is die probleem?                                                                        |
+| Option a                      | Die diere is siek.                                                                          |
+| Option b                      | Dit reën te veel.                                                                           |
+| Option c ✔                    | Die diere het nie genoeg water nie.                                                         |
+| Answer                        | Die diere het nie genoeg water nie.                                                         |
+| Hint                          | Lees die tweede sin.                                                                        |
+| Why (after answering)         | Die teks sê: “Die diere ... het nie genoeg water nie.” Die windpomp is ook stukkend.        |
+| Mix-up if a: NOT_IN_TEXT      | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                          |
+| Mix-up if b: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is. |
+
+### AFRFAL-G3-T3-03-01-Q13: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t3-windpomp                                                      |
+| Question                 | Wat sit hulle in?                                                  |
+| Option a ✔               | 'n nuwe pyp                                                        |
+| Option b                 | 'n nuwe dak                                                        |
+| Option c                 | 'n nuwe hek                                                        |
+| Answer                   | 'n nuwe pyp                                                        |
+| Hint                     | Soek die woord 'nuwe'.                                             |
+| Why (after answering)    | Die teks sê: “Hulle sit 'n nuwe metaalpyp in.”                     |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T3-03-01-Q14: Choose one
+
+|                          | Afrikaans                                                             |
+| ------------------------ | --------------------------------------------------------------------- |
+| Passage                  | g3t3-windpomp                                                         |
+| Question                 | Wat laat die windpomp werk?                                           |
+| Option a                 | die son                                                               |
+| Option b ✔               | die wind                                                              |
+| Option c                 | elektrisiteit                                                         |
+| Answer                   | die wind                                                              |
+| Hint                     | Lees die tweede laaste sin.                                           |
+| Why (after answering)    | Die teks sê: “Toe die wind begin waai, pomp die windpomp weer water.” |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.    |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.    |
+
+### AFRFAL-G3-T3-03-01-Q15: True or false
+
+|                              | Afrikaans                                                                                                       |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Passage                      | g3t3-windpomp                                                                                                   |
+| Question                     | Die windpomp werk weer.                                                                                         |
+| Answer                       | Waar                                                                                                            |
+| Hint                         | Lees die einde van die storie.                                                                                  |
+| Why (after answering)        | Eers was die windpomp stukkend. Aan die einde pomp dit weer water.                                              |
+| Mix-up if false: ORDER_MIXED | Verwar wat eerste en wat later in die teks gebeur, bv. hoe iemand eers voel en hoe hy of sy aan die einde voel. |
+
+### AFRFAL-G3-T3-03-01-Q16: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t3-lamp                                                          |
+| Question                 | Waar vind Ilse die goed?                                           |
+| Option a                 | by die skool                                                       |
+| Option b                 | in 'n winkel                                                       |
+| Option c ✔               | by die skrootwerf                                                  |
+| Answer                   | by die skrootwerf                                                  |
+| Hint                     | Lees die eerste sin.                                               |
+| Why (after answering)    | Die teks sê: “Ilse vind ou goed by die skrootwerf.”                |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T3-03-01-Q17: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t3-lamp                                                          |
+| Question                 | Wat bou Ilse?                                                      |
+| Option a ✔               | 'n lamp                                                            |
+| Option b                 | 'n radio                                                           |
+| Option c                 | 'n windpomp                                                        |
+| Answer                   | 'n lamp                                                            |
+| Hint                     | Lees die tweede sin.                                               |
+| Why (after answering)    | Die teks sê: “Sy bou 'n lamp vir haar ouma.”                       |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T3-03-01-Q18: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t3-lamp                                                          |
+| Question                 | Wat doen die kinders eers?                                         |
+| Option a                 | Hulle help haar.                                                   |
+| Option b ✔               | Hulle spot met haar.                                               |
+| Option c                 | Hulle skryf 'n artikel.                                            |
+| Answer                   | Hulle spot met haar.                                               |
+| Hint                     | Soek die woord 'eers'.                                             |
+| Why (after answering)    | Die teks sê: “Die ander kinders spot eers met haar.”               |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: WHO_MIXED   | Verwar wie in die teks wat doen, sê of het.                        |
+
+### AFRFAL-G3-T3-03-01-Q19: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t3-lamp                                                          |
+| Question                 | Wie skryf 'n artikel?                                              |
+| Option a                 | Ilse                                                               |
+| Option b                 | haar ouma                                                          |
+| Option c ✔               | 'n joernalis                                                       |
+| Answer                   | 'n joernalis                                                       |
+| Hint                     | Soek die woord 'artikel'.                                          |
+| Why (after answering)    | Die teks sê: “'n Joernalis skryf 'n artikel oor haar uitvinding.”  |
+| Mix-up if a: WHO_MIXED   | Verwar wie in die teks wat doen, sê of het.                        |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T3-03-01-Q20: True or false
+
+|                                  | Afrikaans                                                                                   |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| Passage                          | g3t3-lamp                                                                                   |
+| Question                         | Die lamp werk nie.                                                                          |
+| Answer                           | Onwaar                                                                                      |
+| Hint                             | Lees die vierde sin.                                                                        |
+| Why (after answering)            | Die teks sê: “Maar die lamp werk!”                                                          |
+| Mix-up if true: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is. |
+
+### AFRFAL-G3-T3-03-01-Q21: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t3-biblioteek                                                    |
+| Question                 | Wat wil Sanele leer?                                               |
+| Option a ✔               | hoe bye heuning maak                                               |
+| Option b                 | hoe om te swem                                                     |
+| Option c                 | hoe 'n rekenaar werk                                               |
+| Answer                   | hoe bye heuning maak                                               |
+| Hint                     | Lees die eerste sin.                                               |
+| Why (after answering)    | Die teks sê: “Sanele wil leer hoe bye heuning maak.”               |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T3-03-01-Q22: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t3-biblioteek                                                    |
+| Question                 | Wie help Sanele?                                                   |
+| Option a                 | sy juffrou                                                         |
+| Option b ✔               | die bibliotekaresse                                                |
+| Option c                 | sy ma                                                              |
+| Answer                   | die bibliotekaresse                                                |
+| Hint                     | Lees die derde sin.                                                |
+| Why (after answering)    | Die teks sê: “Die bibliotekaresse help hom.”                       |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T3-03-01-Q23: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t3-biblioteek                                                    |
+| Question                 | Wat doen hulle na die boek?                                        |
+| Option a                 | Hulle gaan huis toe.                                               |
+| Option b                 | Hulle koop 'n boek.                                                |
+| Option c ✔               | Hulle soek op die rekenaar.                                        |
+| Answer                   | Hulle soek op die rekenaar.                                        |
+| Hint                     | Soek die woord 'Dan'.                                              |
+| Why (after answering)    | Die teks sê: “Dan soek hulle saam inligting op die rekenaar.”      |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T3-03-01-Q24: True or false
+
+|                              | Afrikaans                                                                                                                                                           |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                      | g3t3-biblioteek                                                                                                                                                     |
+| Question                     | Boeke in die boekwinkel is goedkoop.                                                                                                                                |
+| Answer                       | Onwaar                                                                                                                                                              |
+| Hint                         | Soek die woord 'boekwinkel'.                                                                                                                                        |
+| Why (after answering)        | Die teks sê: “In die boekwinkel is boeke duur.” Duur is die teenoorgestelde van goedkoop.                                                                           |
+| Mix-up if true: WORD_MEANING | Ken dalk nog nie die betekenis van 'n temawoord uit die teks nie (bv. dieselfde en anders, duur en goedkoop). Dit kan 'n taalgaping wees eerder as 'n leesprobleem. |
+
+### AFRFAL-G3-T3-03-01-Q25: Choose one
+
+|                           | Afrikaans                                                                                                         |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Passage                   | g3t3-biblioteek                                                                                                   |
+| Question                  | Hoekom is die biblioteek goed?                                                                                    |
+| Option a ✔                | Jy kan boeke gratis leen.                                                                                         |
+| Option b                  | Die boeke is duur.                                                                                                |
+| Option c                  | Jy kan heuning koop.                                                                                              |
+| Answer                    | Jy kan boeke gratis leen.                                                                                         |
+| Hint                      | Lees die laaste sin.                                                                                              |
+| Why (after answering)     | Die teks sê: “in die biblioteek kan jy dit gratis leen.”                                                          |
+| Mix-up if b: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks (nog 'n naam, plek, getal of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if c: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                                                |
+
+### AFRFAL-G3-T3-03-01-Q26: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t3-tablet                                                        |
+| Question                 | Wat het Oupa Koos?                                                 |
+| Option a                 | 'n nuwe rekenaar                                                   |
+| Option b ✔               | 'n nuwe tablet                                                     |
+| Option c                 | 'n nuwe radio                                                      |
+| Answer                   | 'n nuwe tablet                                                     |
+| Hint                     | Lees die eerste sin.                                               |
+| Why (after answering)    | Die teks sê: “Oupa Koos het 'n nuwe tablet.”                       |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T3-03-01-Q27: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t3-tablet                                                        |
+| Question                 | Wie wys Oupa hoe dit werk?                                         |
+| Option a                 | sy seun                                                            |
+| Option b                 | die juffrou                                                        |
+| Option c ✔               | Mia                                                                |
+| Answer                   | Mia                                                                |
+| Hint                     | Lees die derde sin.                                                |
+| Why (after answering)    | Die teks sê: “Sy kleindogter Mia wys hom stap vir stap.”           |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T3-03-01-Q28: Choose one
+
+|                          | Afrikaans                                                                                                       |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Passage                  | g3t3-tablet                                                                                                     |
+| Question                 | Wat doen Oupa eerste?                                                                                           |
+| Option a ✔               | Hy druk die knoppie.                                                                                            |
+| Option b                 | Hy kyk 'n video.                                                                                                |
+| Option c                 | Hy soek op die internet.                                                                                        |
+| Answer                   | Hy druk die knoppie.                                                                                            |
+| Hint                     | Soek die woord 'Eers'.                                                                                          |
+| Why (after answering)    | Die teks sê: “Eers druk hy die knoppie om dit aan te skakel.” Dan soek hulle 'n video.                          |
+| Mix-up if b: ORDER_MIXED | Verwar wat eerste en wat later in die teks gebeur, bv. hoe iemand eers voel en hoe hy of sy aan die einde voel. |
+| Mix-up if c: ORDER_MIXED | Verwar wat eerste en wat later in die teks gebeur, bv. hoe iemand eers voel en hoe hy of sy aan die einde voel. |
+
+### AFRFAL-G3-T3-03-01-Q29: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t3-tablet                                                        |
+| Question                 | Waaroor gaan die video?                                            |
+| Option a                 | oor honde                                                          |
+| Option b ✔               | oor voëls                                                          |
+| Option c                 | oor kos                                                            |
+| Answer                   | oor voëls                                                          |
+| Hint                     | Soek die woord 'video'.                                            |
+| Why (after answering)    | Die teks sê: “Dan soek hulle 'n video oor voëls.”                  |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T3-03-01-Q30: True or false
+
+|                                  | Afrikaans                                                                                   |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| Passage                          | g3t3-tablet                                                                                 |
+| Question                         | Oupa dink hy is te oud.                                                                     |
+| Answer                           | Onwaar                                                                                      |
+| Hint                             | Lees wat Oupa sê.                                                                           |
+| Why (after answering)            | Oupa sê: “'n Mens is nooit te oud om te leer nie!”                                          |
+| Mix-up if true: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is. |
+
+## AFRFAL-G3-T4-03-01
+
+### AFRFAL-G3-T4-03-01-Q1: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t4-gradueer                                                      |
+| Question                 | Waar gradueer Nomsa?                                               |
+| Option a                 | by die laerskool                                                   |
+| Option b                 | by die hoërskool                                                   |
+| Option c ✔               | by die universiteit                                                |
+| Answer                   | by die universiteit                                                |
+| Hint                     | Lees die eerste sin.                                               |
+| Why (after answering)    | Die teks sê: “Nomsa gradueer vandag by die universiteit.”          |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T4-03-01-Q2: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t4-gradueer                                                      |
+| Question                 | Hoe lank het Nomsa studeer?                                        |
+| Option a ✔               | vier jaar                                                          |
+| Option b                 | twee jaar                                                          |
+| Option c                 | een jaar                                                           |
+| Answer                   | vier jaar                                                          |
+| Hint                     | Soek die woord 'studeer'.                                          |
+| Why (after answering)    | Die teks sê: “Sy het vier jaar lank studeer.”                      |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T4-03-01-Q3: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t4-gradueer                                                      |
+| Question                 | Wat gaan Nomsa word?                                               |
+| Option a                 | 'n dokter                                                          |
+| Option b ✔               | 'n onderwyser                                                      |
+| Option c                 | 'n prokureur                                                       |
+| Answer                   | 'n onderwyser                                                      |
+| Hint                     | Lees die tweede sin.                                               |
+| Why (after answering)    | Die teks sê: “Sy het ... studeer om 'n onderwyser te word.”        |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T4-03-01-Q4: True or false
+
+|                                  | Afrikaans                                                                                   |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| Passage                          | g3t4-gradueer                                                                               |
+| Question                         | Ma huil, want sy is hartseer.                                                               |
+| Answer                           | Onwaar                                                                                      |
+| Hint                             | Lees die sin oor Ma.                                                                        |
+| Why (after answering)            | Die teks sê: “Ma huil van blydskap.” Sy is bly, nie hartseer nie.                           |
+| Mix-up if true: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is. |
+
+### AFRFAL-G3-T4-03-01-Q5: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t4-gradueer                                                      |
+| Question                 | Wat wil Thandi eendag doen?                                        |
+| Option a                 | die skool los                                                      |
+| Option b                 | by die huis bly                                                    |
+| Option c ✔               | studeer                                                            |
+| Answer                   | studeer                                                            |
+| Hint                     | Lees die laaste sin.                                               |
+| Why (after answering)    | Die teks sê: “Thandi wil ook eendag studeer.”                      |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T4-03-01-Q6: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t4-geluid                                                        |
+| Question                 | Wanneer hoor Lukas die geluid?                                     |
+| Option a ✔               | een aand                                                           |
+| Option b                 | een oggend                                                         |
+| Option c                 | met pouse                                                          |
+| Answer                   | een aand                                                           |
+| Hint                     | Lees die eerste sin.                                               |
+| Why (after answering)    | Die teks sê: “Een aand hoor Lukas 'n vreemde geluid buite.”        |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T4-03-01-Q7: Choose one
+
+|                          | Afrikaans                                                                                                       |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Passage                  | g3t4-geluid                                                                                                     |
+| Question                 | Hoe voel Lukas eers?                                                                                            |
+| Option a                 | kalm                                                                                                            |
+| Option b ✔               | bang                                                                                                            |
+| Option c                 | gelukkig                                                                                                        |
+| Answer                   | bang                                                                                                            |
+| Hint                     | Lees die tweede sin.                                                                                            |
+| Why (after answering)    | Die teks sê: “Hy is bang.” Later help Ma hom om kalm te bly.                                                    |
+| Mix-up if a: ORDER_MIXED | Verwar wat eerste en wat later in die teks gebeur, bv. hoe iemand eers voel en hoe hy of sy aan die einde voel. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                                              |
+
+### AFRFAL-G3-T4-03-01-Q8: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t4-geluid                                                        |
+| Question                 | Tot watter getal tel hulle?                                        |
+| Option a                 | tien                                                               |
+| Option b                 | drie                                                               |
+| Option c ✔               | vyf                                                                |
+| Answer                   | vyf                                                                |
+| Hint                     | Soek die woord 'tel'.                                              |
+| Why (after answering)    | Die teks sê: “Hulle tel saam tot vyf.”                             |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T4-03-01-Q9: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t4-geluid                                                        |
+| Question                 | Wat maak die geluid?                                               |
+| Option a ✔               | die bure se kat                                                    |
+| Option b                 | 'n hond                                                            |
+| Option c                 | die wind                                                           |
+| Answer                   | die bure se kat                                                    |
+| Hint                     | Lees die laaste sin.                                               |
+| Why (after answering)    | Die teks sê: “Dit is net die bure se kat op die heining!”          |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T4-03-01-Q10: True or false
+
+|                             | Afrikaans                                                          |
+| --------------------------- | ------------------------------------------------------------------ |
+| Passage                     | g3t4-geluid                                                        |
+| Question                    | Ma skree vir Lukas.                                                |
+| Answer                      | Onwaar                                                             |
+| Hint                        | Lees wat Ma sê.                                                    |
+| Why (after answering)       | Ma skree nie. Sy sê rustig: “Kom ons bly kalm.”                    |
+| Mix-up if true: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T4-03-01-Q11: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t4-dagboek                                                       |
+| Question                 | Watter toets skryf Jana?                                           |
+| Option a                 | 'n spellingtoets                                                   |
+| Option b ✔               | 'n wiskundetoets                                                   |
+| Option c                 | 'n leestoets                                                       |
+| Answer                   | 'n wiskundetoets                                                   |
+| Hint                     | Lees Maandag se eerste sin.                                        |
+| Why (after answering)    | Jana skryf: “Môre skryf ons 'n wiskundetoets.”                     |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T4-03-01-Q12: Choose one
+
+|                          | Afrikaans                                                                                                       |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Passage                  | g3t4-dagboek                                                                                                    |
+| Question                 | Hoe voel Jana op Maandag?                                                                                       |
+| Option a                 | baie kalm                                                                                                       |
+| Option b                 | baie lui                                                                                                        |
+| Option c ✔               | vol spanning                                                                                                    |
+| Answer                   | vol spanning                                                                                                    |
+| Hint                     | Lees wat Jana op Maandag skryf.                                                                                 |
+| Why (after answering)    | Jana skryf op Maandag: “Ek voel baie spanning.”                                                                 |
+| Mix-up if a: ORDER_MIXED | Verwar wat eerste en wat later in die teks gebeur, bv. hoe iemand eers voel en hoe hy of sy aan die einde voel. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                                              |
+
+### AFRFAL-G3-T4-03-01-Q13: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t4-dagboek                                                       |
+| Question                 | Met wie gaan stap Jana?                                            |
+| Option a ✔               | met haar hond                                                      |
+| Option b                 | met haar ma                                                        |
+| Option c                 | met haar maat                                                      |
+| Answer                   | met haar hond                                                      |
+| Hint                     | Lees wat Jana op Dinsdag skryf.                                    |
+| Why (after answering)    | Jana skryf: “Voor skool het ek met my hond gaan stap.”             |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T4-03-01-Q14: True or false
+
+|                              | Afrikaans                                                                                                                                                           |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                      | g3t4-dagboek                                                                                                                                                        |
+| Question                     | Jana gaan stap na skool.                                                                                                                                            |
+| Answer                       | Onwaar                                                                                                                                                              |
+| Hint                         | Soek die woord 'skool' by Dinsdag.                                                                                                                                  |
+| Why (after answering)        | Jana skryf: “Voor skool het ek ... gaan stap.” Voor is die teenoorgestelde van na.                                                                                  |
+| Mix-up if true: WORD_MEANING | Ken dalk nog nie die betekenis van 'n temawoord uit die teks nie (bv. dieselfde en anders, duur en goedkoop). Dit kan 'n taalgaping wees eerder as 'n leesprobleem. |
+
+### AFRFAL-G3-T4-03-01-Q15: Choose one
+
+|                          | Afrikaans                                                                             |
+| ------------------------ | ------------------------------------------------------------------------------------- |
+| Passage                  | g3t4-dagboek                                                                          |
+| Question                 | Wat maak Jana kalmer?                                                                 |
+| Option a                 | laat slaap                                                                            |
+| Option b ✔               | stap in die natuur                                                                    |
+| Option c                 | televisie kyk                                                                         |
+| Answer                   | stap in die natuur                                                                    |
+| Hint                     | Lees wat Jana op Dinsdag doen.                                                        |
+| Why (after answering)    | Jana het gaan stap en na die voëls in die natuur geluister. “Toe was ek baie kalmer.” |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                    |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                    |
+
+### AFRFAL-G3-T4-03-01-Q16: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t4-trek                                                          |
+| Question                 | Waarheen trek Lindi?                                               |
+| Option a                 | Kaapstad                                                           |
+| Option b                 | Pretoria                                                           |
+| Option c ✔               | Bloemfontein                                                       |
+| Answer                   | Bloemfontein                                                       |
+| Hint                     | Lees die eerste sin.                                               |
+| Why (after answering)    | Die teks sê: “Kim se beste maat, Lindi, trek na Bloemfontein.”     |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T4-03-01-Q17: Choose one
+
+|                          | Afrikaans                                                            |
+| ------------------------ | -------------------------------------------------------------------- |
+| Passage                  | g3t4-trek                                                            |
+| Question                 | Wie gee vir Kim raad?                                                |
+| Option a ✔               | haar ouma                                                            |
+| Option b                 | Lindi                                                                |
+| Option c                 | haar juffrou                                                         |
+| Answer                   | haar ouma                                                            |
+| Hint                     | Soek die woord 'raad'.                                               |
+| Why (after answering)    | Die teks sê: “Haar ouma is bedagsaam. Sy luister en gee goeie raad.” |
+| Mix-up if b: WHO_MIXED   | Verwar wie in die teks wat doen, sê of het.                          |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.   |
+
+### AFRFAL-G3-T4-03-01-Q18: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t4-trek                                                          |
+| Question                 | Wat maak Kim?                                                      |
+| Option a                 | 'n koek                                                            |
+| Option b ✔               | 'n boek met foto's                                                 |
+| Option c                 | 'n brief                                                           |
+| Answer                   | 'n boek met foto's                                                 |
+| Hint                     | Lees Ouma se raad.                                                 |
+| Why (after answering)    | Ouma sê: “Maak 'n boek met foto's.” Kim maak die boek.             |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T4-03-01-Q19: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t4-trek                                                          |
+| Question                 | Hoe gereeld gaan hulle bel?                                        |
+| Option a                 | elke dag                                                           |
+| Option b                 | een keer 'n jaar                                                   |
+| Option c ✔               | elke week                                                          |
+| Answer                   | elke week                                                          |
+| Hint                     | Soek die woord 'bel'.                                              |
+| Why (after answering)    | Die teks sê: “Hulle belowe om elke week te bel.”                   |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T4-03-01-Q20: True or false
+
+|                              | Afrikaans                                                                                                       |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Passage                      | g3t4-trek                                                                                                       |
+| Question                     | Kim voel aan die einde beter.                                                                                   |
+| Answer                       | Waar                                                                                                            |
+| Hint                         | Lees die laaste sin.                                                                                            |
+| Why (after answering)        | Eers is Kim baie hartseer. Die teks eindig: “Kim voel beter.”                                                   |
+| Mix-up if false: ORDER_MIXED | Verwar wat eerste en wat later in die teks gebeur, bv. hoe iemand eers voel en hoe hy of sy aan die einde voel. |
+
+### AFRFAL-G3-T4-03-01-Q21: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t4-museum                                                        |
+| Question                 | Waarheen gaan Graad 3?                                             |
+| Option a ✔               | na die museum                                                      |
+| Option b                 | na die dieretuin                                                   |
+| Option c                 | na die biblioteek                                                  |
+| Answer                   | na die museum                                                      |
+| Hint                     | Lees die eerste sin.                                               |
+| Why (after answering)    | Die teks sê: “Graad 3 gaan na die museum.”                         |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T4-03-01-Q22: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t4-museum                                                        |
+| Question                 | Wie lei die kinders?                                               |
+| Option a                 | hulle juffrou                                                      |
+| Option b ✔               | 'n toergids                                                        |
+| Option c                 | 'n boer                                                            |
+| Answer                   | 'n toergids                                                        |
+| Hint                     | Soek die woord 'lei'.                                              |
+| Why (after answering)    | Die teks sê: “'n Toergids lei hulle deur die museum.”              |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T4-03-01-Q23: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t4-museum                                                        |
+| Question                 | Wat wys die toergids?                                              |
+| Option a                 | nuwe speelgoed                                                     |
+| Option b                 | ou motors                                                          |
+| Option c ✔               | ou potte en krale                                                  |
+| Answer                   | ou potte en krale                                                  |
+| Hint                     | Soek die woord 'wys'.                                              |
+| Why (after answering)    | Die teks sê: “Sy wys vir hulle ou potte en krale.”                 |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T4-03-01-Q24: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t4-museum                                                        |
+| Question                 | Waar het hulle dit gekry?                                          |
+| Option a ✔               | in die grond                                                       |
+| Option b                 | in 'n winkel                                                       |
+| Option c                 | in die see                                                         |
+| Answer                   | in die grond                                                       |
+| Hint                     | Lees wat die toergids sê.                                          |
+| Why (after answering)    | Die toergids sê: “Ons het dit uit die grond gegrawe.”              |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T4-03-01-Q25: True or false
+
+|                               | Afrikaans                                                                                                                                                           |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                       | g3t4-museum                                                                                                                                                         |
+| Question                      | Die potte is baie oud.                                                                                                                                              |
+| Answer                        | Waar                                                                                                                                                                |
+| Hint                          | Soek die woorde 'jare gelede'.                                                                                                                                      |
+| Why (after answering)         | Die toergids sê mense het dit “honderde jare gelede” gemaak. Dit is baie oud.                                                                                       |
+| Mix-up if false: WORD_MEANING | Ken dalk nog nie die betekenis van 'n temawoord uit die teks nie (bv. dieselfde en anders, duur en goedkoop). Dit kan 'n taalgaping wees eerder as 'n leesprobleem. |
+
+### AFRFAL-G3-T4-03-01-Q26: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t4-vakansie                                                      |
+| Question                 | Na wie toe gaan Sibusiso?                                          |
+| Option a                 | na sy ouma                                                         |
+| Option b ✔               | na sy oom                                                          |
+| Option c                 | na sy maats                                                        |
+| Answer                   | na sy oom                                                          |
+| Hint                     | Lees die tweede sin.                                               |
+| Why (after answering)    | Die teks sê: “Sibusiso gaan in die vakansie na sy oom in Durban.”  |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T4-03-01-Q27: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t4-vakansie                                                      |
+| Question                 | Waar woon sy oom?                                                  |
+| Option a                 | in Kaapstad                                                        |
+| Option b                 | in Johannesburg                                                    |
+| Option c ✔               | in Durban                                                          |
+| Answer                   | in Durban                                                          |
+| Hint                     | Lees die tweede sin.                                               |
+| Why (after answering)    | Die teks sê: “na sy oom in Durban.”                                |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T4-03-01-Q28: Choose one
+
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g3t4-vakansie                                                      |
+| Question                 | Wat gaan hulle doen?                                               |
+| Option a ✔               | swem en vis vang                                                   |
+| Option b                 | berg klim                                                          |
+| Option c                 | perdry                                                             |
+| Answer                   | swem en vis vang                                                   |
+| Hint                     | Lees die derde sin.                                                |
+| Why (after answering)    | Die teks sê: “Hulle gaan in die see swem en vis vang.”             |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+
+### AFRFAL-G3-T4-03-01-Q29: True or false
+
+|                                 | Afrikaans                                                                      |
+| ------------------------------- | ------------------------------------------------------------------------------ |
+| Passage                         | g3t4-vakansie                                                                  |
+| Question                        | Sibusiso pak 'n hoed in.                                                       |
+| Answer                          | Waar                                                                           |
+| Hint                            | Soek die woord 'pak'.                                                          |
+| Why (after answering)           | Die teks sê: “Sibusiso pak sy klere, 'n hoed en 'n boek in.” Dit is waar.      |
+| Mix-up if false: MISSED_IN_TEXT | Sê 'n ware sin is vals: het dalk die sin in die teks gemis of verkeerd gelees. |
+
+### AFRFAL-G3-T4-03-01-Q30: Choose one
+
+|                          | Afrikaans                                                                                    |
+| ------------------------ | -------------------------------------------------------------------------------------------- |
+| Passage                  | g3t4-vakansie                                                                                |
+| Question                 | Hoekom is hy 'n bietjie hartseer?                                                            |
+| Option a                 | Hy hou nie van die see nie.                                                                  |
+| Option b ✔               | Hy gaan sy maats mis.                                                                        |
+| Option c                 | Sy oom is siek.                                                                              |
+| Answer                   | Hy gaan sy maats mis.                                                                        |
+| Hint                     | Lees die laaste sin.                                                                         |
+| Why (after answering)    | Die teks sê: “Hy gaan sy maats vir ses weke nie sien nie.” Daarom is hy 'n bietjie hartseer. |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                           |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                           |
+
 ## Classroom only (no questions)
 
-| Objective          | Why                                                                                                                                                                                                                                 |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AFRFAL-G3-T1-01-01 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T1-01-02 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T1-01-03 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T1-01-04 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T1-02-01 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-02 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-03 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-04 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-05 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-06 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-07 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-08 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-09 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-10 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-11 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-12 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-13 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-14 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-15 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-16 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-17 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-18 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-19 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-20 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-21 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-22 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-23 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-24 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-25 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-26 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-27 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-37 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-38 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-39 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-40 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-41 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-42 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-02-43 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T1-03-01 | Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book.                                                                                                                       |
-| AFRFAL-G3-T1-03-02 | Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book.                                                                                                                       |
-| AFRFAL-G3-T1-03-03 | Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book.                                                                                                                       |
-| AFRFAL-G3-T1-03-04 | Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book.                                                                                                                       |
-| AFRFAL-G3-T1-04-01 | Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book.                                                                                                                       |
-| AFRFAL-G3-T1-04-02 | Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book.                                                                                                                       |
-| AFRFAL-G3-T1-04-03 | Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book.                                                                                                                       |
-| AFRFAL-G3-T1-04-04 | Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book.                                                                                                                       |
-| AFRFAL-G3-T1-04-05 | Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book.                                                                                                                       |
-| AFRFAL-G3-T1-05-01 | Phonics with the teacher this week: a baseline check, revision or formal assessment. The named sounds are practised in their own weeks.                                                                                             |
-| AFRFAL-G3-T1-06-01 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T1-06-02 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T1-06-03 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T1-06-04 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T1-06-05 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T1-06-06 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T1-06-07 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T1-06-08 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T1-07-05 | Language use with the teacher this week: revision, or drawing and writing about the theme in class. The grammar points are practised in their own weeks.                                                                            |
-| AFRFAL-G3-T1-07-06 | Language use with the teacher this week: revision, or drawing and writing about the theme in class. The grammar points are practised in their own weeks.                                                                            |
-| AFRFAL-G3-T1-07-07 | Language use with the teacher this week: revision, or drawing and writing about the theme in class. The grammar points are practised in their own weeks.                                                                            |
-| AFRFAL-G3-T1-07-08 | Language use with the teacher this week: revision, or drawing and writing about the theme in class. The grammar points are practised in their own weeks.                                                                            |
-| AFRFAL-G3-T2-01-01 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T2-01-02 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T2-01-03 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T2-01-04 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T2-01-05 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T2-01-06 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T2-01-07 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T2-01-08 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T2-01-09 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T2-01-10 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T2-02-01 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-02 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-03 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-04 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-05 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-06 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-07 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-08 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-09 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-10 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-11 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-12 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-13 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-14 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-15 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-16 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-17 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-18 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-19 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-20 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-21 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-22 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-23 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-24 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-25 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-26 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-27 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-28 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-29 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-02-30 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T2-03-01 | Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book.                                                                                                                       |
-| AFRFAL-G3-T2-04-10 | Phonics with the teacher this week: a baseline check, revision or formal assessment. The named sounds are practised in their own weeks.                                                                                             |
-| AFRFAL-G3-T2-05-01 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T2-05-02 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T2-05-03 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T2-05-04 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T2-05-05 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T2-05-06 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T2-05-07 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T2-05-08 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T2-05-09 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T2-05-10 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T3-01-01 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T3-01-02 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T3-01-03 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T3-01-04 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T3-01-05 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T3-01-06 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T3-01-07 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T3-01-08 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T3-01-09 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T3-01-10 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T3-02-01 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-02 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-03 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-04 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-05 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-06 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-07 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-08 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-09 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-10 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-11 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-12 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-13 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-14 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-15 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-16 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-17 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-18 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-19 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-20 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-21 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-22 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-23 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-24 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-25 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-26 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-27 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-28 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-29 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-30 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T3-02-39 | Theme words on a sensitive subject (identity, gender and race; crime and religion; death and funerals): better talked about with the teacher and the family than practised alone on a screen. Flagged for the teacher.              |
-| AFRFAL-G3-T3-02-40 | Theme words on a sensitive subject (identity, gender and race; crime and religion; death and funerals): better talked about with the teacher and the family than practised alone on a screen. Flagged for the teacher.              |
-| AFRFAL-G3-T3-03-01 | Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book.                                                                                                                       |
-| AFRFAL-G3-T3-04-10 | Phonics with the teacher this week: a baseline check, revision or formal assessment. The named sounds are practised in their own weeks.                                                                                             |
-| AFRFAL-G3-T3-05-01 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T3-05-02 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T3-05-03 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T3-05-04 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T3-05-05 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T3-05-06 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T3-05-07 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T3-05-08 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T3-05-09 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T3-05-10 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T3-06-09 | Language use with the teacher this week: revision, or drawing and writing about the theme in class. The grammar points are practised in their own weeks.                                                                            |
-| AFRFAL-G3-T3-06-10 | Language use with the teacher this week: revision, or drawing and writing about the theme in class. The grammar points are practised in their own weeks.                                                                            |
-| AFRFAL-G3-T4-01-01 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T4-01-02 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T4-01-03 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T4-01-04 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T4-01-05 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T4-01-06 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T4-01-07 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T4-01-08 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T4-01-09 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T4-01-10 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                           |
-| AFRFAL-G3-T4-02-01 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-02 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-03 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-04 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-05 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-06 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-07 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-08 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-09 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-10 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-11 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-12 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-13 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-14 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-15 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-16 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-17 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-18 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-19 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-20 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-21 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-22 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-23 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-24 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-25 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-26 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-27 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-28 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-29 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-30 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-35 | Theme words on a sensitive subject (identity, gender and race; crime and religion; death and funerals): better talked about with the teacher and the family than practised alone on a screen. Flagged for the teacher.              |
-| AFRFAL-G3-T4-02-39 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-40 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them. |
-| AFRFAL-G3-T4-02-49 | Sight words: a revision week in the ATP, with no new list. The earlier weeks' words are practised.                                                                                                                                  |
-| AFRFAL-G3-T4-02-50 | Sight words: a revision week in the ATP, with no new list. The earlier weeks' words are practised.                                                                                                                                  |
-| AFRFAL-G3-T4-03-01 | Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book.                                                                                                                       |
-| AFRFAL-G3-T4-04-07 | Phonics with the teacher this week: a baseline check, revision or formal assessment. The named sounds are practised in their own weeks.                                                                                             |
-| AFRFAL-G3-T4-04-09 | Phonics with the teacher this week: a baseline check, revision or formal assessment. The named sounds are practised in their own weeks.                                                                                             |
-| AFRFAL-G3-T4-04-10 | Phonics with the teacher this week: a baseline check, revision or formal assessment. The named sounds are practised in their own weeks.                                                                                             |
-| AFRFAL-G3-T4-05-01 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T4-05-02 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T4-05-03 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T4-05-04 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T4-05-05 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T4-05-06 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T4-05-07 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T4-05-08 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T4-05-09 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T4-05-10 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                              |
-| AFRFAL-G3-T4-06-09 | Language use with the teacher this week: revision, or drawing and writing about the theme in class. The grammar points are practised in their own weeks.                                                                            |
-| AFRFAL-G3-T4-06-10 | Language use with the teacher this week: revision, or drawing and writing about the theme in class. The grammar points are practised in their own weeks.                                                                            |
+| Objective          | Why                                                                                                                                                                                                                                   |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AFRFAL-G3-T1-01-01 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T1-01-02 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T1-01-03 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T1-01-04 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T1-02-01 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-02 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-03 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-04 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-05 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-06 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-07 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-08 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-09 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-10 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-11 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-12 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-13 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-14 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-15 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-16 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-17 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-18 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-19 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-20 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-21 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-22 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-23 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-24 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-25 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-26 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-27 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-37 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-38 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-39 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-40 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-41 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-42 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-02-43 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T1-03-01 | Group guided reading: reading aloud from the group's own book with the teacher, at the group's level, is classroom only. The app's short passages are under shared reading (weeks 1-6, 8 and 10).                                     |
+| AFRFAL-G3-T1-03-02 | Group guided reading: reading aloud from the group's own book with the teacher, at the group's level, is classroom only. The app's short passages are under shared reading (weeks 1-6, 8 and 10).                                     |
+| AFRFAL-G3-T1-03-03 | Group guided reading: reading aloud from the group's own book with the teacher, at the group's level, is classroom only. The app's short passages are under shared reading (weeks 1-6, 8 and 10).                                     |
+| AFRFAL-G3-T1-03-04 | Group guided reading: reading aloud from the group's own book with the teacher, at the group's level, is classroom only. The app's short passages are under shared reading (weeks 1-6, 8 and 10).                                     |
+| AFRFAL-G3-T1-04-02 | Pre-reading and the first reading of the teacher's book (predicting, listening, talking about the pictures) happen in class with the teacher. The app's own short passages practise the questions after the second reading (week 8).  |
+| AFRFAL-G3-T1-04-04 | Pre-reading and the first reading of the teacher's book (predicting, listening, talking about the pictures) happen in class with the teacher. The app's own short passages practise the questions after the second reading (week 10). |
+| AFRFAL-G3-T1-05-01 | Phonics with the teacher this week: a baseline check, revision or formal assessment. The named sounds are practised in their own weeks.                                                                                               |
+| AFRFAL-G3-T1-06-01 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T1-06-02 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T1-06-03 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T1-06-04 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T1-06-05 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T1-06-06 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T1-06-07 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T1-06-08 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T1-07-05 | Language use with the teacher this week: revision, or drawing and writing about the theme in class. The grammar points are practised in their own weeks.                                                                              |
+| AFRFAL-G3-T1-07-06 | Language use with the teacher this week: revision, or drawing and writing about the theme in class. The grammar points are practised in their own weeks.                                                                              |
+| AFRFAL-G3-T1-07-07 | Language use with the teacher this week: revision, or drawing and writing about the theme in class. The grammar points are practised in their own weeks.                                                                              |
+| AFRFAL-G3-T1-07-08 | Language use with the teacher this week: revision, or drawing and writing about the theme in class. The grammar points are practised in their own weeks.                                                                              |
+| AFRFAL-G3-T2-01-01 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T2-01-02 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T2-01-03 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T2-01-04 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T2-01-05 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T2-01-06 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T2-01-07 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T2-01-08 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T2-01-09 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T2-01-10 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T2-02-01 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-02 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-03 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-04 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-05 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-06 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-07 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-08 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-09 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-10 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-11 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-12 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-13 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-14 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-15 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-16 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-17 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-18 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-19 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-20 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-21 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-22 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-23 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-24 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-25 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-26 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-27 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-28 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-29 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-02-30 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T2-04-10 | Phonics with the teacher this week: a baseline check, revision or formal assessment. The named sounds are practised in their own weeks.                                                                                               |
+| AFRFAL-G3-T2-05-01 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T2-05-02 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T2-05-03 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T2-05-04 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T2-05-05 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T2-05-06 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T2-05-07 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T2-05-08 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T2-05-09 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T2-05-10 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T3-01-01 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T3-01-02 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T3-01-03 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T3-01-04 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T3-01-05 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T3-01-06 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T3-01-07 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T3-01-08 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T3-01-09 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T3-01-10 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T3-02-01 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-02 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-03 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-04 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-05 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-06 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-07 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-08 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-09 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-10 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-11 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-12 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-13 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-14 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-15 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-16 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-17 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-18 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-19 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-20 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-21 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-22 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-23 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-24 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-25 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-26 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-27 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-28 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-29 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-30 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T3-02-39 | Theme words on a sensitive subject (identity, gender and race; crime and religion; death and funerals): better talked about with the teacher and the family than practised alone on a screen. Flagged for the teacher.                |
+| AFRFAL-G3-T3-02-40 | Theme words on a sensitive subject (identity, gender and race; crime and religion; death and funerals): better talked about with the teacher and the family than practised alone on a screen. Flagged for the teacher.                |
+| AFRFAL-G3-T3-04-10 | Phonics with the teacher this week: a baseline check, revision or formal assessment. The named sounds are practised in their own weeks.                                                                                               |
+| AFRFAL-G3-T3-05-01 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T3-05-02 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T3-05-03 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T3-05-04 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T3-05-05 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T3-05-06 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T3-05-07 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T3-05-08 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T3-05-09 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T3-05-10 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T3-06-09 | Language use with the teacher this week: revision, or drawing and writing about the theme in class. The grammar points are practised in their own weeks.                                                                              |
+| AFRFAL-G3-T3-06-10 | Language use with the teacher this week: revision, or drawing and writing about the theme in class. The grammar points are practised in their own weeks.                                                                              |
+| AFRFAL-G3-T4-01-01 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T4-01-02 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T4-01-03 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T4-01-04 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T4-01-05 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T4-01-06 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T4-01-07 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T4-01-08 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T4-01-09 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T4-01-10 | The term's themes (topics for talking, reading and writing in class): not a skill to practise on its own.                                                                                                                             |
+| AFRFAL-G3-T4-02-01 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-02 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-03 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-04 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-05 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-06 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-07 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-08 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-09 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-10 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-11 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-12 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-13 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-14 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-15 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-16 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-17 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-18 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-19 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-20 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-21 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-22 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-23 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-24 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-25 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-26 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-27 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-28 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-29 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-30 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-35 | Theme words on a sensitive subject (identity, gender and race; crime and religion; death and funerals): better talked about with the teacher and the family than practised alone on a screen. Flagged for the teacher.                |
+| AFRFAL-G3-T4-02-39 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-40 | Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them.   |
+| AFRFAL-G3-T4-02-49 | Sight words: a revision week in the ATP, with no new list. The earlier weeks' words are practised.                                                                                                                                    |
+| AFRFAL-G3-T4-02-50 | Sight words: a revision week in the ATP, with no new list. The earlier weeks' words are practised.                                                                                                                                    |
+| AFRFAL-G3-T4-04-07 | Phonics with the teacher this week: a baseline check, revision or formal assessment. The named sounds are practised in their own weeks.                                                                                               |
+| AFRFAL-G3-T4-04-09 | Phonics with the teacher this week: a baseline check, revision or formal assessment. The named sounds are practised in their own weeks.                                                                                               |
+| AFRFAL-G3-T4-04-10 | Phonics with the teacher this week: a baseline check, revision or formal assessment. The named sounds are practised in their own weeks.                                                                                               |
+| AFRFAL-G3-T4-05-01 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T4-05-02 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T4-05-03 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T4-05-04 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T4-05-05 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T4-05-06 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T4-05-07 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T4-05-08 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T4-05-09 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T4-05-10 | Writing: planning, writing, editing and publishing the child's own paragraphs with a writing frame, on paper in class.                                                                                                                |
+| AFRFAL-G3-T4-06-09 | Language use with the teacher this week: revision, or drawing and writing about the theme in class. The grammar points are practised in their own weeks.                                                                              |
+| AFRFAL-G3-T4-06-10 | Language use with the teacher this week: revision, or drawing and writing about the theme in class. The grammar points are practised in their own weeks.                                                                              |

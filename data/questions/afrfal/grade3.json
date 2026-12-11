@@ -3,8 +3,176 @@
   "subject": "AFRFAL",
   "grade": 3,
   "language": "af",
-  "note": "Stage 40d: Afrikaans First Additional Language Grade 3, Terms 1-4, from the 2021 revised ATP, written by Claude in Afrikaans only. The ATP's own theme words (choose the word, opposites, meanings), sight words (find the same word), the sounds it names (ei, eu, oe, ou, ui, ie; st-, dr-, gl-, pl-, br-, fr-, kr-, sk-, str-, skr-; -lf, -nt, -rk, -rs; double consonants in plurals; syllables, rhymes, beginning sounds) and its language-use points (pronouns, plurals, tenses, se, adjectives, countable nouns and units, articles, prepositions, degrees of comparison). At most 4 choices. Three weeks of theme words on sensitive subjects, listening and speaking, reading with the teacher and own writing are classroom only. Draft, not teacher-reviewed.",
-  "passages": {},
+  "note": "Stage 40d: Afrikaans First Additional Language Grade 3, Terms 1-4, from the 2021 revised ATP, written by Claude in Afrikaans only. The ATP's own theme words (choose the word, opposites, meanings), sight words (find the same word), the sounds it names (ei, eu, oe, ou, ui, ie; st-, dr-, gl-, pl-, br-, fr-, kr-, sk-, str-, skr-; -lf, -nt, -rk, -rs; double consonants in plurals; syllables, rhymes, beginning sounds) and its language-use points (pronouns, plurals, tenses, se, adjectives, countable nouns and units, articles, prepositions, degrees of comparison). At most 4 choices. Three weeks of theme words on sensitive subjects, listening and speaking, reading with the teacher and own writing are classroom only. Draft, not teacher-reviewed. GAP-21 (11 December 2026, draft): 24 short passages of at most 60 words, written for this app on each term's themes (six per term), with literal questions first and at most one simple inference. Term 1 links them to shared reading (weeks 1-6, 8 and 10). In Terms 2-4 the topic maps have no shared-reading objective (the ATP's shared-reading page is not imported), so they are linked to the term's reading objective (group guided reading); reading aloud with the teacher stays classroom only.",
+  "mixUps": {
+    "NOT_IN_TEXT": {
+      "af": "Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie."
+    },
+    "OTHER_DETAIL": {
+      "af": "Kies 'n ander besonderheid uit die teks (nog 'n naam, plek, getal of ding), nie die een waarna die vraag vra nie."
+    },
+    "WHO_MIXED": {
+      "af": "Verwar wie in die teks wat doen, sê of het."
+    },
+    "ORDER_MIXED": {
+      "af": "Verwar wat eerste en wat later in die teks gebeur, bv. hoe iemand eers voel en hoe hy of sy aan die einde voel."
+    },
+    "OPPOSITE_MEANING": {
+      "af": "Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is."
+    },
+    "WORD_MEANING": {
+      "af": "Ken dalk nog nie die betekenis van 'n temawoord uit die teks nie (bv. dieselfde en anders, duur en goedkoop). Dit kan 'n taalgaping wees eerder as 'n leesprobleem."
+    },
+    "MISSED_IN_TEXT": {
+      "af": "Sê 'n ware sin is vals: het dalk die sin in die teks gemis of verkeerd gelees."
+    }
+  },
+  "passages": {
+    "g3t1-skooldag": {
+      "af": {
+        "title": "Die eerste skooldag",
+        "text": "Dit is die eerste dag in Graad 3. Pieter is 'n bietjie skaam. Hy ken net een seun in die klas. Sy naam is Bongani. Die juffrou gee vir elke kind 'n nuwe boek. Pieter en Bongani het dieselfde boek, maar hulle potlode is anders. Bongani se potlood is rooi en Pieter s'n is geel."
+      }
+    },
+    "g3t1-tuin": {
+      "af": {
+        "title": "Die skooltuin",
+        "text": "Graad 3 plant groente in die skooltuin. Die seuns plant vyf rye wortels. Die meisies plant drie rye spinasie. Elke oggend gee Lindiwe die plante water. Na 'n paar weke is die groente groot. Die klas maak sop vir die ouers. Almal sê die sop is heerlik."
+      }
+    },
+    "g3t1-geheim": {
+      "af": {
+        "title": "'n Goeie vriendin",
+        "text": "Ayesha en Mieke is beste vriende. Een dag fluister Mieke vir Ayesha 'n geheim: “Ek is bang vir die donker.” Ayesha belowe om dit vir niemand te vertel nie. Later terg 'n paar kinders vir Mieke. Ayesha verdedig haar en sê: “Los haar uit!” Nou weet Mieke haar vriendin is betroubaar."
+      }
+    },
+    "g3t1-nuwe-maat": {
+      "af": {
+        "title": "Die nuwe meisie",
+        "text": "'n Nuwe meisie kom na ons klas. Haar naam is Karabo. Sy kom van Polokwane af. Sy is skaam en sit alleen. Ilse is vriendelik. Sy gaan sit by Karabo en deel haar kos. Elke dag speel hulle saam. Nou is Karabo nie meer skaam nie."
+      }
+    },
+    "g3t1-resies": {
+      "af": {
+        "title": "Die groot resies",
+        "text": "Jaco is klein, maar hy is vasbeslote. Hy wil die resies by die skool wen. Elke middag oefen hy op die veld. Hy spring oor die versperrings. Op die dag van die resies val hy amper, maar hy hardloop verder. Jaco kom tweede. Hy kry 'n blou lint. Hy is gelukkig, want hy het sy bes gedoen."
+      }
+    },
+    "g3t1-doel": {
+      "af": {
+        "title": "Zinhle se doel",
+        "text": "Zinhle se doel is om elke week 'n boek te lees. Die eerste week kla sy: “Dit is te moeilik!” Toe besluit sy om elke aand tien bladsye te lees. Haar houding verander. Na 'n maand het sy vier boeke gelees. Die biblioteek gee vir haar 'n nuwe boek as geskenk. Zinhle is baie dankbaar."
+      }
+    },
+    "g3t2-broers": {
+      "af": {
+        "title": "Die drie broers",
+        "text": "Lwazi het twee broers. Sizwe is die oudste en Lwazi is die jongste. Andile is in die middel. Een dag wil Lwazi en Andile albei met die bal speel. Hulle stry hard. Sizwe sê: “Speel saam, dan is dit lekkerder.” Hulle probeer dit. Nou speel al drie broers saam sokker."
+      }
+    },
+    "g3t2-fiets": {
+      "af": {
+        "title": "Aanhouer wen",
+        "text": "Retha kry 'n fiets vir haar verjaardag. Sy trap die pedaal, maar die fiets kantel en sy val om. Sy wil opgee. Haar oupa sê: “Probeer weer. Aanhouer wen!” Elke middag oefen sy en Oupa hou die fiets vas. Na twee weke het sy goeie balans. Nou ry sy alleen."
+      }
+    },
+    "g3t2-omgee": {
+      "af": {
+        "title": "Ma is siek",
+        "text": "Ma is siek en lê in die bed. Die kinders wil help. Tumi maak roosterbrood en tee vir Ma. Sanele was die skottelgoed in die kombuis. Pa hang die wasgoed op. Klein Neo maak 'n poppeskou om Ma te laat lag. Ma sê: “Julle is so nuttig. Ek voel al beter.”"
+      }
+    },
+    "g3t2-sokker": {
+      "af": {
+        "title": "Die sokkerspan",
+        "text": "'n Groep seuns sê vir Lebo: “Meisies kan nie sokker speel nie.” Dit is wreed. Lebo is ontsteld en sit alleen. Haar maat Kabelo sê: “Kom speel by ons span.” Lebo trek haar stewels aan. Sy is talentvol en skop twee doele. Die skare juig. Lebo is trots."
+      }
+    },
+    "g3t2-boodskap": {
+      "af": {
+        "title": "'n Boodskap vir Pa",
+        "text": "Pa\n\nEk is by Ouma. Sy het my gevra om met die wasgoed te help. My skoene was vuil, toe het ek dit skoongemaak. Daar is pap in die pot vir jou. Ek sal om vyfuur tuis wees.\n\nGroete\nSiya"
+      }
+    },
+    "g3t2-speurder": {
+      "af": {
+        "title": "Die speurder",
+        "text": "Mpho se pen is weg. Sy speel speurder en soek 'n leidraad. Op die vloer is daar blou kryt. Die kryt lei na die kas. Agter die kas kruip haar boetie weg. Hy het die pen in sy hand! “Ek wou net teken,” sê hy. Mpho lag en gee vir hom 'n ou pen."
+      }
+    },
+    "g3t3-musa": {
+      "af": {
+        "title": "Die nuwe klasmaat",
+        "text": "Daar is 'n nuwe seun in die klas. Sy naam is Musa. Met pouse staan hy altyd alleen. Hy lyk eensaam. Tumelo dink oor hoe Musa voel. Hy nooi Musa uit om saam te speel. Musa glimlag. Nou sluit die maats hom altyd in. Musa is dankbaar."
+      }
+    },
+    "g3t3-armband": {
+      "af": {
+        "title": "Die blink armband",
+        "text": "Op pad skool toe sien Fatima iets skitter in die gras. Dit is 'n pragtige armband. Sy wil dit hou, maar sy weet dit is nie hare nie. Sy gee dit vir die hoof. Die volgende dag kom 'n tannie na die skool. Die armband is hare. Sy het dit vermis. “Dankie dat jy eerlik was,” sê sy."
+      }
+    },
+    "g3t3-windpomp": {
+      "af": {
+        "title": "Water vir die plaas",
+        "text": "Daar is 'n droogte in die Karoo. Die diere op Oom Sakkie se plaas het nie genoeg water nie. Die windpomp is stukkend. Oom Sakkie en sy seun Dawid is vasberade. Hulle sit 'n nuwe metaalpyp in. Toe die wind begin waai, pomp die windpomp weer water. Die diere drink."
+      }
+    },
+    "g3t3-lamp": {
+      "af": {
+        "title": "Ilse se uitvinding",
+        "text": "Ilse vind ou goed by die skrootwerf: 'n battery, draad en 'n klein gloeilamp. Sy bou 'n lamp vir haar ouma. Die ander kinders spot eers met haar. Maar die lamp werk! 'n Joernalis skryf 'n artikel oor haar uitvinding. Nou is Ilse beroemd in haar dorp."
+      }
+    },
+    "g3t3-biblioteek": {
+      "af": {
+        "title": "In die biblioteek",
+        "text": "Sanele wil leer hoe bye heuning maak. Hy gaan na die biblioteek. Die bibliotekaresse help hom. Sy wys vir hom 'n boek oor bye. Dan soek hulle saam inligting op die rekenaar. In die boekwinkel is boeke duur, maar in die biblioteek kan jy dit gratis leen."
+      }
+    },
+    "g3t3-tablet": {
+      "af": {
+        "title": "Oupa leer iets nuuts",
+        "text": "Oupa Koos het 'n nuwe tablet. Hy weet nie hoe dit werk nie. Sy kleindogter Mia wys hom stap vir stap. Eers druk hy die knoppie om dit aan te skakel. Dan soek hulle 'n video oor voëls op die internet. Oupa lag: “'n Mens is nooit te oud om te leer nie!”"
+      }
+    },
+    "g3t4-gradueer": {
+      "af": {
+        "title": "Nomsa se groot dag",
+        "text": "Thandi se suster, Nomsa, gradueer vandag by die universiteit. Sy het vier jaar lank studeer om 'n onderwyser te word. Die hele familie is daar. Ma huil van blydskap. Nomsa sê vir Thandi: “Opvoeding gee jou 'n geleentheid. Werk hard op skool.” Thandi wil ook eendag studeer."
+      }
+    },
+    "g3t4-geluid": {
+      "af": {
+        "title": "Die vreemde geluid",
+        "text": "Een aand hoor Lukas 'n vreemde geluid buite. Hy is bang. Hy loer deur die venster, maar sien niks. Sy ma sê: “Kom ons bly kalm. Haal stadig asem in en uit.” Hulle tel saam tot vyf. Toe kyk hulle weer. Dit is net die bure se kat op die heining!"
+      }
+    },
+    "g3t4-dagboek": {
+      "af": {
+        "title": "Uit Jana se dagboek",
+        "text": "Maandag\nMôre skryf ons 'n wiskundetoets. Ek voel baie spanning. Ek kan nie slaap nie.\n\nDinsdag\nVoor skool het ek met my hond gaan stap. Ek het na die voëls in die natuur geluister. Toe was ek baie kalmer. Die toets was nie so moeilik nie."
+      }
+    },
+    "g3t4-trek": {
+      "af": {
+        "title": "Lindi trek weg",
+        "text": "Kim se beste maat, Lindi, trek na Bloemfontein. Kim is baie hartseer. Haar ouma is bedagsaam. Sy luister en gee goeie raad: “Maak 'n boek met foto's van julle twee. Dan het jy mooi herinneringe.” Kim maak die boek en gee dit vir Lindi. Hulle belowe om elke week te bel. Kim voel beter."
+      }
+    },
+    "g3t4-museum": {
+      "af": {
+        "title": "'n Uitstappie na die museum",
+        "text": "Graad 3 gaan na die museum. Elke kind kry 'n kaartjie. 'n Toergids lei hulle deur die museum. Sy wys vir hulle ou potte en krale. “Mense het dit honderde jare gelede gemaak,” sê sy. “Ons het dit uit die grond gegrawe.” Die kinders dink dit is wonderlik."
+      }
+    },
+    "g3t4-vakansie": {
+      "af": {
+        "title": "Die vakansie",
+        "text": "Die skooljaar is verby. Sibusiso gaan in die vakansie na sy oom in Durban. Hulle gaan in die see swem en vis vang. Sibusiso pak sy klere, 'n hoed en 'n boek in. Hy is opgewonde, maar ook 'n bietjie hartseer. Hy gaan sy maats vir ses weke nie sien nie."
+      }
+    }
+  },
   "questions": [
     {
       "id": "AFRFAL-G3-T1-02-28-Q1",
@@ -6339,6 +6507,2376 @@
         "why": "Daar is baie sand by die see."
       },
       "answer": "a"
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-01-Q1",
+      "objective": "AFRFAL-G3-T1-04-01",
+      "format": "choose_one",
+      "passage": "g3t1-skooldag",
+      "af": {
+        "prompt": "In watter graad is Pieter?",
+        "options": {
+          "a": "Graad 3",
+          "b": "Graad 2",
+          "c": "Graad 4"
+        },
+        "hint": "Lees die eerste sin.",
+        "why": "Die teks sê: “Dit is die eerste dag in Graad 3.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-01-Q2",
+      "objective": "AFRFAL-G3-T1-04-01",
+      "format": "choose_one",
+      "passage": "g3t1-skooldag",
+      "af": {
+        "prompt": "Hoe voel Pieter?",
+        "options": {
+          "a": "baie kwaad",
+          "b": "'n bietjie skaam",
+          "c": "siek"
+        },
+        "hint": "Lees die tweede sin.",
+        "why": "Die teks sê: “Pieter is 'n bietjie skaam.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-01-Q3",
+      "objective": "AFRFAL-G3-T1-04-01",
+      "format": "choose_one",
+      "passage": "g3t1-skooldag",
+      "af": {
+        "prompt": "Watter kleur is Pieter se potlood?",
+        "options": {
+          "a": "rooi",
+          "b": "blou",
+          "c": "geel"
+        },
+        "hint": "Lees die laaste sin baie mooi.",
+        "why": "Die teks sê: “Bongani se potlood is rooi en Pieter s'n is geel.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "WHO_MIXED",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-01-Q4",
+      "objective": "AFRFAL-G3-T1-04-01",
+      "format": "true_false",
+      "passage": "g3t1-skooldag",
+      "af": {
+        "prompt": "Die seuns het dieselfde boek.",
+        "hint": "Soek die woord 'dieselfde'.",
+        "why": "Die teks sê: “Pieter en Bongani het dieselfde boek.” Dit is waar."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MISSED_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-01-Q5",
+      "objective": "AFRFAL-G3-T1-04-01",
+      "format": "true_false",
+      "passage": "g3t1-skooldag",
+      "af": {
+        "prompt": "Hulle potlode is ook dieselfde.",
+        "hint": "Soek die woord 'anders'.",
+        "why": "Die teks sê: “hulle potlode is anders.” Een is rooi en een is geel."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "WORD_MEANING"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-01-Q6",
+      "objective": "AFRFAL-G3-T1-04-01",
+      "format": "choose_one",
+      "passage": "g3t1-tuin",
+      "af": {
+        "prompt": "Wat plant die seuns?",
+        "options": {
+          "a": "wortels",
+          "b": "spinasie",
+          "c": "aartappels"
+        },
+        "hint": "Lees die tweede sin.",
+        "why": "Die teks sê: “Die seuns plant vyf rye wortels.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WHO_MIXED",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-01-Q7",
+      "objective": "AFRFAL-G3-T1-04-01",
+      "format": "choose_one",
+      "passage": "g3t1-tuin",
+      "af": {
+        "prompt": "Hoeveel rye spinasie is daar?",
+        "options": {
+          "a": "vyf",
+          "b": "drie",
+          "c": "twee"
+        },
+        "hint": "Soek die woord 'spinasie'.",
+        "why": "Die teks sê: “Die meisies plant drie rye spinasie.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "OTHER_DETAIL",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-01-Q8",
+      "objective": "AFRFAL-G3-T1-04-01",
+      "format": "true_false",
+      "passage": "g3t1-tuin",
+      "af": {
+        "prompt": "Daar is meer rye wortels.",
+        "hint": "Vergelyk vyf rye en drie rye.",
+        "why": "Daar is vyf rye wortels en drie rye spinasie. Vyf is meer as drie."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "WORD_MEANING"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-01-Q9",
+      "objective": "AFRFAL-G3-T1-04-01",
+      "format": "choose_one",
+      "passage": "g3t1-tuin",
+      "af": {
+        "prompt": "Wie gee die plante water?",
+        "options": {
+          "a": "die seuns",
+          "b": "die ouers",
+          "c": "Lindiwe"
+        },
+        "hint": "Soek die woord 'water'.",
+        "why": "Die teks sê: “Elke oggend gee Lindiwe die plante water.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-01-Q10",
+      "objective": "AFRFAL-G3-T1-04-01",
+      "format": "choose_one",
+      "passage": "g3t1-tuin",
+      "af": {
+        "prompt": "Vir wie maak die klas sop?",
+        "options": {
+          "a": "vir die ouers",
+          "b": "vir die juffrou",
+          "c": "vir 'n ander skool"
+        },
+        "hint": "Soek die woord 'sop'.",
+        "why": "Die teks sê: “Die klas maak sop vir die ouers.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-03-Q1",
+      "objective": "AFRFAL-G3-T1-04-03",
+      "format": "choose_one",
+      "passage": "g3t1-geheim",
+      "af": {
+        "prompt": "Wie is beste vriende?",
+        "options": {
+          "a": "Mieke en die juffrou",
+          "b": "Ayesha en Mieke",
+          "c": "Ayesha en die kinders"
+        },
+        "hint": "Lees die eerste sin.",
+        "why": "Die teks sê: “Ayesha en Mieke is beste vriende.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "WHO_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-03-Q2",
+      "objective": "AFRFAL-G3-T1-04-03",
+      "format": "choose_one",
+      "passage": "g3t1-geheim",
+      "af": {
+        "prompt": "Hoe vertel Mieke die geheim?",
+        "options": {
+          "a": "sy skree dit",
+          "b": "sy skryf dit",
+          "c": "sy fluister dit"
+        },
+        "hint": "Soek die woord 'geheim'.",
+        "why": "Die teks sê: “Een dag fluister Mieke vir Ayesha 'n geheim.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "OPPOSITE_MEANING",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-03-Q3",
+      "objective": "AFRFAL-G3-T1-04-03",
+      "format": "choose_one",
+      "passage": "g3t1-geheim",
+      "af": {
+        "prompt": "Waarvoor is Mieke bang?",
+        "options": {
+          "a": "vir die donker",
+          "b": "vir honde",
+          "c": "vir die skool"
+        },
+        "hint": "Lees die geheim.",
+        "why": "Mieke sê: “Ek is bang vir die donker.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-03-Q4",
+      "objective": "AFRFAL-G3-T1-04-03",
+      "format": "true_false",
+      "passage": "g3t1-geheim",
+      "af": {
+        "prompt": "Ayesha vertel die geheim vir almal.",
+        "hint": "Soek die woord 'belowe'.",
+        "why": "Die teks sê: “Ayesha belowe om dit vir niemand te vertel nie.”"
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "OPPOSITE_MEANING"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-03-Q5",
+      "objective": "AFRFAL-G3-T1-04-03",
+      "format": "choose_one",
+      "passage": "g3t1-geheim",
+      "af": {
+        "prompt": "Wat beteken betroubaar hier?",
+        "options": {
+          "a": "Sy is baie skaam.",
+          "b": "Jy kan op haar staatmaak.",
+          "c": "Sy praat baie hard."
+        },
+        "hint": "Wat het Ayesha gedoen?",
+        "why": "Ayesha hou die geheim en sy verdedig Mieke. Mieke kan op haar staatmaak: sy is betroubaar."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "WORD_MEANING",
+        "c": "WORD_MEANING"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-03-Q6",
+      "objective": "AFRFAL-G3-T1-04-03",
+      "format": "choose_one",
+      "passage": "g3t1-nuwe-maat",
+      "af": {
+        "prompt": "Waar kom Karabo vandaan?",
+        "options": {
+          "a": "Kaapstad",
+          "b": "Durban",
+          "c": "Polokwane"
+        },
+        "hint": "Lees die derde sin.",
+        "why": "Die teks sê: “Sy kom van Polokwane af.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-03-Q7",
+      "objective": "AFRFAL-G3-T1-04-03",
+      "format": "choose_one",
+      "passage": "g3t1-nuwe-maat",
+      "af": {
+        "prompt": "Wie is vriendelik met Karabo?",
+        "options": {
+          "a": "Ilse",
+          "b": "Karabo",
+          "c": "die juffrou"
+        },
+        "hint": "Soek die woord 'vriendelik'.",
+        "why": "Die teks sê: “Ilse is vriendelik.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WHO_MIXED",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-03-Q8",
+      "objective": "AFRFAL-G3-T1-04-03",
+      "format": "choose_one",
+      "passage": "g3t1-nuwe-maat",
+      "af": {
+        "prompt": "Wat deel Ilse?",
+        "options": {
+          "a": "haar boeke",
+          "b": "haar kos",
+          "c": "haar potlode"
+        },
+        "hint": "Soek die woord 'deel'.",
+        "why": "Die teks sê: “Sy gaan sit by Karabo en deel haar kos.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-03-Q9",
+      "objective": "AFRFAL-G3-T1-04-03",
+      "format": "true_false",
+      "passage": "g3t1-nuwe-maat",
+      "af": {
+        "prompt": "Karabo sit eers alleen.",
+        "hint": "Lees die vierde sin.",
+        "why": "Die teks sê: “Sy is skaam en sit alleen.” Dit is waar."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MISSED_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-03-Q10",
+      "objective": "AFRFAL-G3-T1-04-03",
+      "format": "choose_one",
+      "passage": "g3t1-nuwe-maat",
+      "af": {
+        "prompt": "Hoe is Ilse?",
+        "options": {
+          "a": "skaam en stil",
+          "b": "kwaad en onbeskof",
+          "c": "vrygewig en vriendelik"
+        },
+        "hint": "Wat doen Ilse vir Karabo?",
+        "why": "Ilse is vriendelik en sy deel haar kos. Iemand wat deel, is vrygewig."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "WHO_MIXED",
+        "b": "OPPOSITE_MEANING"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-05-Q1",
+      "objective": "AFRFAL-G3-T1-04-05",
+      "format": "choose_one",
+      "passage": "g3t1-resies",
+      "af": {
+        "prompt": "Wat wil Jaco wen?",
+        "options": {
+          "a": "die resies",
+          "b": "'n sokkerwedstryd",
+          "c": "'n tekenkompetisie"
+        },
+        "hint": "Lees die tweede sin.",
+        "why": "Die teks sê: “Hy wil die resies by die skool wen.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-05-Q2",
+      "objective": "AFRFAL-G3-T1-04-05",
+      "format": "choose_one",
+      "passage": "g3t1-resies",
+      "af": {
+        "prompt": "Wanneer oefen Jaco?",
+        "options": {
+          "a": "elke oggend",
+          "b": "elke middag",
+          "c": "net Saterdae"
+        },
+        "hint": "Soek die woord 'oefen'.",
+        "why": "Die teks sê: “Elke middag oefen hy op die veld.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-05-Q3",
+      "objective": "AFRFAL-G3-T1-04-05",
+      "format": "choose_one",
+      "passage": "g3t1-resies",
+      "af": {
+        "prompt": "In watter plek kom Jaco?",
+        "options": {
+          "a": "eerste",
+          "b": "laaste",
+          "c": "tweede"
+        },
+        "hint": "Lees die sesde sin.",
+        "why": "Die teks sê: “Jaco kom tweede.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-05-Q4",
+      "objective": "AFRFAL-G3-T1-04-05",
+      "format": "choose_one",
+      "passage": "g3t1-resies",
+      "af": {
+        "prompt": "Wat kry Jaco?",
+        "options": {
+          "a": "'n blou lint",
+          "b": "'n trofee",
+          "c": "geld"
+        },
+        "hint": "Soek die woord 'kry'.",
+        "why": "Die teks sê: “Hy kry 'n blou lint.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-05-Q5",
+      "objective": "AFRFAL-G3-T1-04-05",
+      "format": "true_false",
+      "passage": "g3t1-resies",
+      "af": {
+        "prompt": "Jaco gee op.",
+        "hint": "Wat doen Jaco toe hy amper val?",
+        "why": "Die teks sê: “hy val amper, maar hy hardloop verder.” Hy gee nie op nie."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "OPPOSITE_MEANING"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-05-Q6",
+      "objective": "AFRFAL-G3-T1-04-05",
+      "format": "choose_one",
+      "passage": "g3t1-doel",
+      "af": {
+        "prompt": "Wat is Zinhle se doel?",
+        "options": {
+          "a": "vinnig hardloop",
+          "b": "elke week 'n boek lees",
+          "c": "'n boek skryf"
+        },
+        "hint": "Lees die eerste sin.",
+        "why": "Die teks sê: “Zinhle se doel is om elke week 'n boek te lees.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-05-Q7",
+      "objective": "AFRFAL-G3-T1-04-05",
+      "format": "choose_one",
+      "passage": "g3t1-doel",
+      "af": {
+        "prompt": "Hoeveel bladsye lees sy elke aand?",
+        "options": {
+          "a": "vier",
+          "b": "twee",
+          "c": "tien"
+        },
+        "hint": "Soek die woord 'bladsye'.",
+        "why": "Die teks sê: “Toe besluit sy om elke aand tien bladsye te lees.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "OTHER_DETAIL",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-05-Q8",
+      "objective": "AFRFAL-G3-T1-04-05",
+      "format": "choose_one",
+      "passage": "g3t1-doel",
+      "af": {
+        "prompt": "Hoeveel boeke lees sy altesaam?",
+        "options": {
+          "a": "vier",
+          "b": "tien",
+          "c": "een"
+        },
+        "hint": "Soek die woord 'maand'.",
+        "why": "Die teks sê: “Na 'n maand het sy vier boeke gelees.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "OTHER_DETAIL",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-05-Q9",
+      "objective": "AFRFAL-G3-T1-04-05",
+      "format": "true_false",
+      "passage": "g3t1-doel",
+      "af": {
+        "prompt": "Zinhle kla die eerste week.",
+        "hint": "Lees die tweede sin.",
+        "why": "Die teks sê: “Die eerste week kla sy.” Dit is waar."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MISSED_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T1-04-05-Q10",
+      "objective": "AFRFAL-G3-T1-04-05",
+      "format": "choose_one",
+      "passage": "g3t1-doel",
+      "af": {
+        "prompt": "Wat kry Zinhle van die biblioteek?",
+        "options": {
+          "a": "geld",
+          "b": "'n nuwe boek",
+          "c": "'n trofee"
+        },
+        "hint": "Soek die woord 'biblioteek'.",
+        "why": "Die teks sê: “Die biblioteek gee vir haar 'n nuwe boek as geskenk.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q1",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-broers",
+      "af": {
+        "prompt": "Wie is die oudste broer?",
+        "options": {
+          "a": "Lwazi",
+          "b": "Andile",
+          "c": "Sizwe"
+        },
+        "hint": "Soek die woord 'oudste'.",
+        "why": "Die teks sê: “Sizwe is die oudste en Lwazi is die jongste.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "WHO_MIXED",
+        "b": "WHO_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q2",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-broers",
+      "af": {
+        "prompt": "Hoeveel broers het Lwazi?",
+        "options": {
+          "a": "twee",
+          "b": "drie",
+          "c": "een"
+        },
+        "hint": "Lees die eerste sin.",
+        "why": "Die teks sê: “Lwazi het twee broers.” Saam met Lwazi is hulle drie broers."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "OTHER_DETAIL",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q3",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-broers",
+      "af": {
+        "prompt": "Waaroor stry Lwazi en Andile?",
+        "options": {
+          "a": "oor die kos",
+          "b": "oor die bal",
+          "c": "oor 'n boek"
+        },
+        "hint": "Soek die woord 'stry'.",
+        "why": "Lwazi en Andile wil albei met die bal speel. Hulle stry hard."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q4",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "true_false",
+      "passage": "g3t2-broers",
+      "af": {
+        "prompt": "Die broers stry nooit nie.",
+        "hint": "Soek die woord 'stry'.",
+        "why": "Die teks sê: “Hulle stry hard.”"
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "OPPOSITE_MEANING"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q5",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-broers",
+      "af": {
+        "prompt": "Wat is Sizwe se plan?",
+        "options": {
+          "a": "Hulle moet ophou speel.",
+          "b": "Hy wil die bal hou.",
+          "c": "Hulle moet saam speel."
+        },
+        "hint": "Lees wat Sizwe sê.",
+        "why": "Sizwe sê: “Speel saam, dan is dit lekkerder.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q6",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-fiets",
+      "af": {
+        "prompt": "Wat kry Retha vir haar verjaardag?",
+        "options": {
+          "a": "'n fiets",
+          "b": "'n bal",
+          "c": "'n pop"
+        },
+        "hint": "Lees die eerste sin.",
+        "why": "Die teks sê: “Retha kry 'n fiets vir haar verjaardag.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q7",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-fiets",
+      "af": {
+        "prompt": "Wat gebeur eerste?",
+        "options": {
+          "a": "Sy ry alleen.",
+          "b": "Sy val om.",
+          "c": "Sy het goeie balans."
+        },
+        "hint": "Lees die begin van die storie.",
+        "why": "Eers val sy om. Na twee weke het sy goeie balans. Aan die einde ry sy alleen."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ORDER_MIXED",
+        "c": "ORDER_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q8",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-fiets",
+      "af": {
+        "prompt": "Wie help vir Retha?",
+        "options": {
+          "a": "haar ma",
+          "b": "haar maat",
+          "c": "haar oupa"
+        },
+        "hint": "Soek wie praat.",
+        "why": "Haar oupa sê: “Probeer weer.” Oupa hou ook die fiets vas."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q9",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-fiets",
+      "af": {
+        "prompt": "Hoe lank oefen sy?",
+        "options": {
+          "a": "twee weke",
+          "b": "twee dae",
+          "c": "'n hele jaar"
+        },
+        "hint": "Soek die woord 'weke'.",
+        "why": "Die teks sê: “Na twee weke het sy goeie balans.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q10",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-fiets",
+      "af": {
+        "prompt": "Wat beteken “Aanhouer wen”?",
+        "options": {
+          "a": "As dit moeilik is, gee op.",
+          "b": "As jy aanhou probeer, sal jy slaag.",
+          "c": "Net die vinnigste kind wen."
+        },
+        "hint": "Wat het Retha gedoen?",
+        "why": "Retha het aangehou oefen en nou kan sy ry. Wie aanhou probeer, slaag."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "OPPOSITE_MEANING",
+        "c": "WORD_MEANING"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q11",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-omgee",
+      "af": {
+        "prompt": "Wat maak Tumi vir Ma?",
+        "options": {
+          "a": "sop en brood",
+          "b": "'n poppeskou",
+          "c": "roosterbrood en tee"
+        },
+        "hint": "Soek die naam Tumi.",
+        "why": "Die teks sê: “Tumi maak roosterbrood en tee vir Ma.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "WHO_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q12",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-omgee",
+      "af": {
+        "prompt": "Wie was die skottelgoed?",
+        "options": {
+          "a": "Sanele",
+          "b": "Pa",
+          "c": "Tumi"
+        },
+        "hint": "Soek die woord 'skottelgoed'.",
+        "why": "Die teks sê: “Sanele was die skottelgoed in die kombuis.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WHO_MIXED",
+        "c": "WHO_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q13",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-omgee",
+      "af": {
+        "prompt": "Wat doen Pa?",
+        "options": {
+          "a": "Hy kook kos.",
+          "b": "Hy hang die wasgoed op.",
+          "c": "Hy was die skottelgoed."
+        },
+        "hint": "Soek die woord 'Pa'.",
+        "why": "Die teks sê: “Pa hang die wasgoed op.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "WHO_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q14",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "true_false",
+      "passage": "g3t2-omgee",
+      "af": {
+        "prompt": "Neo wil Ma laat lag.",
+        "hint": "Soek die naam Neo.",
+        "why": "Die teks sê: “Klein Neo maak 'n poppeskou om Ma te laat lag.” Dit is waar."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MISSED_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q15",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "true_false",
+      "passage": "g3t2-omgee",
+      "af": {
+        "prompt": "Ma voel slegter.",
+        "hint": "Lees wat Ma sê.",
+        "why": "Ma sê: “Ek voel al beter.”"
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "OPPOSITE_MEANING"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q16",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-sokker",
+      "af": {
+        "prompt": "Hoe voel Lebo eers?",
+        "options": {
+          "a": "trots",
+          "b": "gelukkig",
+          "c": "ontsteld"
+        },
+        "hint": "Lees die begin van die storie.",
+        "why": "Die teks sê: “Lebo is ontsteld en sit alleen.” Aan die einde is sy trots."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "ORDER_MIXED",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q17",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-sokker",
+      "af": {
+        "prompt": "Wie nooi Lebo om te speel?",
+        "options": {
+          "a": "Kabelo",
+          "b": "die groep seuns",
+          "c": "die skare"
+        },
+        "hint": "Soek wie sê: “Kom speel”.",
+        "why": "Haar maat Kabelo sê: “Kom speel by ons span.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WHO_MIXED",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q18",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-sokker",
+      "af": {
+        "prompt": "Hoeveel doele skop Lebo?",
+        "options": {
+          "a": "een",
+          "b": "twee",
+          "c": "drie"
+        },
+        "hint": "Soek die woord 'doele'.",
+        "why": "Die teks sê: “Sy is talentvol en skop twee doele.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q19",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "true_false",
+      "passage": "g3t2-sokker",
+      "af": {
+        "prompt": "Die groep seuns is vriendelik.",
+        "hint": "Lees die tweede sin.",
+        "why": "Die seuns sê iets lelik. Die teks sê: “Dit is wreed.”"
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "OPPOSITE_MEANING"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q20",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-sokker",
+      "af": {
+        "prompt": "Hoekom is Lebo trots?",
+        "options": {
+          "a": "Die seuns het haar geterg.",
+          "b": "Sy het nuwe stewels.",
+          "c": "Sy het goed gespeel."
+        },
+        "hint": "Wat gebeur voor die laaste sin?",
+        "why": "Lebo skop twee doele en die skare juig. Sy het goed gespeel, daarom is sy trots."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "ORDER_MIXED",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q21",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-boodskap",
+      "af": {
+        "prompt": "Wie skryf die boodskap?",
+        "options": {
+          "a": "Siya",
+          "b": "Pa",
+          "c": "Ouma"
+        },
+        "hint": "Lees die laaste reël.",
+        "why": "Die boodskap eindig met “Groete Siya”. Siya skryf dit vir Pa."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WHO_MIXED",
+        "c": "WHO_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q22",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-boodskap",
+      "af": {
+        "prompt": "Waar is Siya?",
+        "options": {
+          "a": "by die skool",
+          "b": "by Ouma",
+          "c": "by die winkel"
+        },
+        "hint": "Lees die eerste sin.",
+        "why": "Siya skryf: “Ek is by Ouma.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q23",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-boodskap",
+      "af": {
+        "prompt": "Wat is in die pot?",
+        "options": {
+          "a": "sop",
+          "b": "rys",
+          "c": "pap"
+        },
+        "hint": "Soek die woord 'pot'.",
+        "why": "Siya skryf: “Daar is pap in die pot vir jou.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q24",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-boodskap",
+      "af": {
+        "prompt": "Hoe laat kom Siya tuis?",
+        "options": {
+          "a": "om vyfuur",
+          "b": "om drie-uur",
+          "c": "môreoggend"
+        },
+        "hint": "Soek die woord 'tuis'.",
+        "why": "Siya skryf: “Ek sal om vyfuur tuis wees.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q25",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "true_false",
+      "passage": "g3t2-boodskap",
+      "af": {
+        "prompt": "Siya se skoene is nog vuil.",
+        "hint": "Lees die sin oor die skoene.",
+        "why": "Die skoene was vuil, maar Siya het dit skoongemaak. Nou is dit skoon."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "ORDER_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q26",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-speurder",
+      "af": {
+        "prompt": "Wat soek Mpho?",
+        "options": {
+          "a": "haar dagboek",
+          "b": "haar pen",
+          "c": "blou kryt"
+        },
+        "hint": "Lees die eerste sin.",
+        "why": "Die teks sê: “Mpho se pen is weg.” Sy soek haar pen."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "OTHER_DETAIL"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q27",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-speurder",
+      "af": {
+        "prompt": "Wat is die leidraad?",
+        "options": {
+          "a": "'n pen in die kas",
+          "b": "'n brief",
+          "c": "blou kryt op die vloer"
+        },
+        "hint": "Soek die woord 'vloer'.",
+        "why": "Die teks sê: “Op die vloer is daar blou kryt. Die kryt lei na die kas.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q28",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-speurder",
+      "af": {
+        "prompt": "Waar kruip die boetie weg?",
+        "options": {
+          "a": "agter die kas",
+          "b": "onder die bed",
+          "c": "in die tuin"
+        },
+        "hint": "Soek die woord 'wegkruip'.",
+        "why": "Die teks sê: “Agter die kas kruip haar boetie weg.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q29",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "true_false",
+      "passage": "g3t2-speurder",
+      "af": {
+        "prompt": "Die boetie wou teken.",
+        "hint": "Lees wat die boetie sê.",
+        "why": "Die boetie sê: “Ek wou net teken.” Dit is waar."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MISSED_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T2-03-01-Q30",
+      "objective": "AFRFAL-G3-T2-03-01",
+      "format": "choose_one",
+      "passage": "g3t2-speurder",
+      "af": {
+        "prompt": "Is Mpho aan die einde kwaad?",
+        "options": {
+          "a": "Ja, sy skree.",
+          "b": "Nee, sy lag.",
+          "c": "Ja, sy huil."
+        },
+        "hint": "Lees die laaste sin.",
+        "why": "Die teks sê: “Mpho lag en gee vir hom 'n ou pen.” Sy is nie kwaad nie."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q1",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-musa",
+      "af": {
+        "prompt": "Wie is die nuwe seun?",
+        "options": {
+          "a": "Tumelo",
+          "b": "Sipho",
+          "c": "Musa"
+        },
+        "hint": "Lees die eerste twee sinne.",
+        "why": "Die teks sê: “Daar is 'n nuwe seun in die klas. Sy naam is Musa.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "WHO_MIXED",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q2",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-musa",
+      "af": {
+        "prompt": "Wanneer staan Musa alleen?",
+        "options": {
+          "a": "met pouse",
+          "b": "in die klas",
+          "c": "na skool"
+        },
+        "hint": "Soek die woord 'alleen'.",
+        "why": "Die teks sê: “Met pouse staan hy altyd alleen.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q3",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-musa",
+      "af": {
+        "prompt": "Wat doen Tumelo?",
+        "options": {
+          "a": "Hy terg Musa.",
+          "b": "Hy nooi Musa uit om te speel.",
+          "c": "Hy speel alleen."
+        },
+        "hint": "Soek die naam Tumelo.",
+        "why": "Die teks sê: “Hy nooi Musa uit om saam te speel.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q4",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "true_false",
+      "passage": "g3t3-musa",
+      "af": {
+        "prompt": "Die maats sluit Musa nou uit.",
+        "hint": "Lees die tweede laaste sin.",
+        "why": "Die teks sê: “Nou sluit die maats hom altyd in.” Insluit is die teenoorgestelde van uitsluit."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "WORD_MEANING"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q5",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-musa",
+      "af": {
+        "prompt": "Hoe wys Tumelo medelye?",
+        "options": {
+          "a": "Hy wen 'n speletjie.",
+          "b": "Hy bly stil.",
+          "c": "Hy dink oor Musa en help hom."
+        },
+        "hint": "Wat doen Tumelo vir Musa?",
+        "why": "Tumelo dink oor hoe Musa voel en nooi hom uit. Dit is medelye."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q6",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-armband",
+      "af": {
+        "prompt": "Waar kry Fatima die armband?",
+        "options": {
+          "a": "in die gras",
+          "b": "in die klas",
+          "c": "by die hoof"
+        },
+        "hint": "Lees die eerste sin.",
+        "why": "Die teks sê: “sien Fatima iets skitter in die gras.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "ORDER_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q7",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-armband",
+      "af": {
+        "prompt": "Vir wie gee sy die armband?",
+        "options": {
+          "a": "vir haar ma",
+          "b": "vir die hoof",
+          "c": "vir haar maat"
+        },
+        "hint": "Soek die woord 'gee'.",
+        "why": "Die teks sê: “Sy gee dit vir die hoof.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q8",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-armband",
+      "af": {
+        "prompt": "Wie is die eienaar?",
+        "options": {
+          "a": "Fatima",
+          "b": "die hoof",
+          "c": "'n tannie"
+        },
+        "hint": "Wie het die armband vermis?",
+        "why": "Die teks sê: “Die armband is hare. Sy het dit vermis.” Dit is die tannie s'n."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "WHO_MIXED",
+        "b": "WHO_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q9",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "true_false",
+      "passage": "g3t3-armband",
+      "af": {
+        "prompt": "Fatima hou die armband.",
+        "hint": "Lees die derde sin tot die einde.",
+        "why": "Die teks sê: “Sy wil dit hou, maar ...” Sy gee dit vir die hoof."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "OPPOSITE_MEANING"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q10",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-armband",
+      "af": {
+        "prompt": "Watter woord beskryf Fatima?",
+        "options": {
+          "a": "eerlik",
+          "b": "oneerlik",
+          "c": "lui"
+        },
+        "hint": "Lees wat die tannie sê.",
+        "why": "Fatima gee die armband terug. Die tannie sê: “Dankie dat jy eerlik was.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "OPPOSITE_MEANING",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q11",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-windpomp",
+      "af": {
+        "prompt": "Waar is die droogte?",
+        "options": {
+          "a": "in Durban",
+          "b": "in die Karoo",
+          "c": "by die see"
+        },
+        "hint": "Lees die eerste sin.",
+        "why": "Die teks sê: “Daar is 'n droogte in die Karoo.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q12",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-windpomp",
+      "af": {
+        "prompt": "Wat is die probleem?",
+        "options": {
+          "a": "Die diere is siek.",
+          "b": "Dit reën te veel.",
+          "c": "Die diere het nie genoeg water nie."
+        },
+        "hint": "Lees die tweede sin.",
+        "why": "Die teks sê: “Die diere ... het nie genoeg water nie.” Die windpomp is ook stukkend."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "OPPOSITE_MEANING"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q13",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-windpomp",
+      "af": {
+        "prompt": "Wat sit hulle in?",
+        "options": {
+          "a": "'n nuwe pyp",
+          "b": "'n nuwe dak",
+          "c": "'n nuwe hek"
+        },
+        "hint": "Soek die woord 'nuwe'.",
+        "why": "Die teks sê: “Hulle sit 'n nuwe metaalpyp in.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q14",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-windpomp",
+      "af": {
+        "prompt": "Wat laat die windpomp werk?",
+        "options": {
+          "a": "die son",
+          "b": "die wind",
+          "c": "elektrisiteit"
+        },
+        "hint": "Lees die tweede laaste sin.",
+        "why": "Die teks sê: “Toe die wind begin waai, pomp die windpomp weer water.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q15",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "true_false",
+      "passage": "g3t3-windpomp",
+      "af": {
+        "prompt": "Die windpomp werk weer.",
+        "hint": "Lees die einde van die storie.",
+        "why": "Eers was die windpomp stukkend. Aan die einde pomp dit weer water."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "ORDER_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q16",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-lamp",
+      "af": {
+        "prompt": "Waar vind Ilse die goed?",
+        "options": {
+          "a": "by die skool",
+          "b": "in 'n winkel",
+          "c": "by die skrootwerf"
+        },
+        "hint": "Lees die eerste sin.",
+        "why": "Die teks sê: “Ilse vind ou goed by die skrootwerf.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q17",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-lamp",
+      "af": {
+        "prompt": "Wat bou Ilse?",
+        "options": {
+          "a": "'n lamp",
+          "b": "'n radio",
+          "c": "'n windpomp"
+        },
+        "hint": "Lees die tweede sin.",
+        "why": "Die teks sê: “Sy bou 'n lamp vir haar ouma.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q18",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-lamp",
+      "af": {
+        "prompt": "Wat doen die kinders eers?",
+        "options": {
+          "a": "Hulle help haar.",
+          "b": "Hulle spot met haar.",
+          "c": "Hulle skryf 'n artikel."
+        },
+        "hint": "Soek die woord 'eers'.",
+        "why": "Die teks sê: “Die ander kinders spot eers met haar.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "WHO_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q19",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-lamp",
+      "af": {
+        "prompt": "Wie skryf 'n artikel?",
+        "options": {
+          "a": "Ilse",
+          "b": "haar ouma",
+          "c": "'n joernalis"
+        },
+        "hint": "Soek die woord 'artikel'.",
+        "why": "Die teks sê: “'n Joernalis skryf 'n artikel oor haar uitvinding.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "WHO_MIXED",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q20",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "true_false",
+      "passage": "g3t3-lamp",
+      "af": {
+        "prompt": "Die lamp werk nie.",
+        "hint": "Lees die vierde sin.",
+        "why": "Die teks sê: “Maar die lamp werk!”"
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "OPPOSITE_MEANING"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q21",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-biblioteek",
+      "af": {
+        "prompt": "Wat wil Sanele leer?",
+        "options": {
+          "a": "hoe bye heuning maak",
+          "b": "hoe om te swem",
+          "c": "hoe 'n rekenaar werk"
+        },
+        "hint": "Lees die eerste sin.",
+        "why": "Die teks sê: “Sanele wil leer hoe bye heuning maak.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q22",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-biblioteek",
+      "af": {
+        "prompt": "Wie help Sanele?",
+        "options": {
+          "a": "sy juffrou",
+          "b": "die bibliotekaresse",
+          "c": "sy ma"
+        },
+        "hint": "Lees die derde sin.",
+        "why": "Die teks sê: “Die bibliotekaresse help hom.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q23",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-biblioteek",
+      "af": {
+        "prompt": "Wat doen hulle na die boek?",
+        "options": {
+          "a": "Hulle gaan huis toe.",
+          "b": "Hulle koop 'n boek.",
+          "c": "Hulle soek op die rekenaar."
+        },
+        "hint": "Soek die woord 'Dan'.",
+        "why": "Die teks sê: “Dan soek hulle saam inligting op die rekenaar.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q24",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "true_false",
+      "passage": "g3t3-biblioteek",
+      "af": {
+        "prompt": "Boeke in die boekwinkel is goedkoop.",
+        "hint": "Soek die woord 'boekwinkel'.",
+        "why": "Die teks sê: “In die boekwinkel is boeke duur.” Duur is die teenoorgestelde van goedkoop."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "WORD_MEANING"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q25",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-biblioteek",
+      "af": {
+        "prompt": "Hoekom is die biblioteek goed?",
+        "options": {
+          "a": "Jy kan boeke gratis leen.",
+          "b": "Die boeke is duur.",
+          "c": "Jy kan heuning koop."
+        },
+        "hint": "Lees die laaste sin.",
+        "why": "Die teks sê: “in die biblioteek kan jy dit gratis leen.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "OTHER_DETAIL",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q26",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-tablet",
+      "af": {
+        "prompt": "Wat het Oupa Koos?",
+        "options": {
+          "a": "'n nuwe rekenaar",
+          "b": "'n nuwe tablet",
+          "c": "'n nuwe radio"
+        },
+        "hint": "Lees die eerste sin.",
+        "why": "Die teks sê: “Oupa Koos het 'n nuwe tablet.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q27",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-tablet",
+      "af": {
+        "prompt": "Wie wys Oupa hoe dit werk?",
+        "options": {
+          "a": "sy seun",
+          "b": "die juffrou",
+          "c": "Mia"
+        },
+        "hint": "Lees die derde sin.",
+        "why": "Die teks sê: “Sy kleindogter Mia wys hom stap vir stap.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q28",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-tablet",
+      "af": {
+        "prompt": "Wat doen Oupa eerste?",
+        "options": {
+          "a": "Hy druk die knoppie.",
+          "b": "Hy kyk 'n video.",
+          "c": "Hy soek op die internet."
+        },
+        "hint": "Soek die woord 'Eers'.",
+        "why": "Die teks sê: “Eers druk hy die knoppie om dit aan te skakel.” Dan soek hulle 'n video."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ORDER_MIXED",
+        "c": "ORDER_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q29",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "choose_one",
+      "passage": "g3t3-tablet",
+      "af": {
+        "prompt": "Waaroor gaan die video?",
+        "options": {
+          "a": "oor honde",
+          "b": "oor voëls",
+          "c": "oor kos"
+        },
+        "hint": "Soek die woord 'video'.",
+        "why": "Die teks sê: “Dan soek hulle 'n video oor voëls.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T3-03-01-Q30",
+      "objective": "AFRFAL-G3-T3-03-01",
+      "format": "true_false",
+      "passage": "g3t3-tablet",
+      "af": {
+        "prompt": "Oupa dink hy is te oud.",
+        "hint": "Lees wat Oupa sê.",
+        "why": "Oupa sê: “'n Mens is nooit te oud om te leer nie!”"
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "OPPOSITE_MEANING"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q1",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-gradueer",
+      "af": {
+        "prompt": "Waar gradueer Nomsa?",
+        "options": {
+          "a": "by die laerskool",
+          "b": "by die hoërskool",
+          "c": "by die universiteit"
+        },
+        "hint": "Lees die eerste sin.",
+        "why": "Die teks sê: “Nomsa gradueer vandag by die universiteit.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q2",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-gradueer",
+      "af": {
+        "prompt": "Hoe lank het Nomsa studeer?",
+        "options": {
+          "a": "vier jaar",
+          "b": "twee jaar",
+          "c": "een jaar"
+        },
+        "hint": "Soek die woord 'studeer'.",
+        "why": "Die teks sê: “Sy het vier jaar lank studeer.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q3",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-gradueer",
+      "af": {
+        "prompt": "Wat gaan Nomsa word?",
+        "options": {
+          "a": "'n dokter",
+          "b": "'n onderwyser",
+          "c": "'n prokureur"
+        },
+        "hint": "Lees die tweede sin.",
+        "why": "Die teks sê: “Sy het ... studeer om 'n onderwyser te word.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q4",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "true_false",
+      "passage": "g3t4-gradueer",
+      "af": {
+        "prompt": "Ma huil, want sy is hartseer.",
+        "hint": "Lees die sin oor Ma.",
+        "why": "Die teks sê: “Ma huil van blydskap.” Sy is bly, nie hartseer nie."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "OPPOSITE_MEANING"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q5",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-gradueer",
+      "af": {
+        "prompt": "Wat wil Thandi eendag doen?",
+        "options": {
+          "a": "die skool los",
+          "b": "by die huis bly",
+          "c": "studeer"
+        },
+        "hint": "Lees die laaste sin.",
+        "why": "Die teks sê: “Thandi wil ook eendag studeer.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q6",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-geluid",
+      "af": {
+        "prompt": "Wanneer hoor Lukas die geluid?",
+        "options": {
+          "a": "een aand",
+          "b": "een oggend",
+          "c": "met pouse"
+        },
+        "hint": "Lees die eerste sin.",
+        "why": "Die teks sê: “Een aand hoor Lukas 'n vreemde geluid buite.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q7",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-geluid",
+      "af": {
+        "prompt": "Hoe voel Lukas eers?",
+        "options": {
+          "a": "kalm",
+          "b": "bang",
+          "c": "gelukkig"
+        },
+        "hint": "Lees die tweede sin.",
+        "why": "Die teks sê: “Hy is bang.” Later help Ma hom om kalm te bly."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ORDER_MIXED",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q8",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-geluid",
+      "af": {
+        "prompt": "Tot watter getal tel hulle?",
+        "options": {
+          "a": "tien",
+          "b": "drie",
+          "c": "vyf"
+        },
+        "hint": "Soek die woord 'tel'.",
+        "why": "Die teks sê: “Hulle tel saam tot vyf.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q9",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-geluid",
+      "af": {
+        "prompt": "Wat maak die geluid?",
+        "options": {
+          "a": "die bure se kat",
+          "b": "'n hond",
+          "c": "die wind"
+        },
+        "hint": "Lees die laaste sin.",
+        "why": "Die teks sê: “Dit is net die bure se kat op die heining!”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q10",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "true_false",
+      "passage": "g3t4-geluid",
+      "af": {
+        "prompt": "Ma skree vir Lukas.",
+        "hint": "Lees wat Ma sê.",
+        "why": "Ma skree nie. Sy sê rustig: “Kom ons bly kalm.”"
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q11",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-dagboek",
+      "af": {
+        "prompt": "Watter toets skryf Jana?",
+        "options": {
+          "a": "'n spellingtoets",
+          "b": "'n wiskundetoets",
+          "c": "'n leestoets"
+        },
+        "hint": "Lees Maandag se eerste sin.",
+        "why": "Jana skryf: “Môre skryf ons 'n wiskundetoets.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q12",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-dagboek",
+      "af": {
+        "prompt": "Hoe voel Jana op Maandag?",
+        "options": {
+          "a": "baie kalm",
+          "b": "baie lui",
+          "c": "vol spanning"
+        },
+        "hint": "Lees wat Jana op Maandag skryf.",
+        "why": "Jana skryf op Maandag: “Ek voel baie spanning.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "ORDER_MIXED",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q13",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-dagboek",
+      "af": {
+        "prompt": "Met wie gaan stap Jana?",
+        "options": {
+          "a": "met haar hond",
+          "b": "met haar ma",
+          "c": "met haar maat"
+        },
+        "hint": "Lees wat Jana op Dinsdag skryf.",
+        "why": "Jana skryf: “Voor skool het ek met my hond gaan stap.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q14",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "true_false",
+      "passage": "g3t4-dagboek",
+      "af": {
+        "prompt": "Jana gaan stap na skool.",
+        "hint": "Soek die woord 'skool' by Dinsdag.",
+        "why": "Jana skryf: “Voor skool het ek ... gaan stap.” Voor is die teenoorgestelde van na."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "WORD_MEANING"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q15",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-dagboek",
+      "af": {
+        "prompt": "Wat maak Jana kalmer?",
+        "options": {
+          "a": "laat slaap",
+          "b": "stap in die natuur",
+          "c": "televisie kyk"
+        },
+        "hint": "Lees wat Jana op Dinsdag doen.",
+        "why": "Jana het gaan stap en na die voëls in die natuur geluister. “Toe was ek baie kalmer.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q16",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-trek",
+      "af": {
+        "prompt": "Waarheen trek Lindi?",
+        "options": {
+          "a": "Kaapstad",
+          "b": "Pretoria",
+          "c": "Bloemfontein"
+        },
+        "hint": "Lees die eerste sin.",
+        "why": "Die teks sê: “Kim se beste maat, Lindi, trek na Bloemfontein.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q17",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-trek",
+      "af": {
+        "prompt": "Wie gee vir Kim raad?",
+        "options": {
+          "a": "haar ouma",
+          "b": "Lindi",
+          "c": "haar juffrou"
+        },
+        "hint": "Soek die woord 'raad'.",
+        "why": "Die teks sê: “Haar ouma is bedagsaam. Sy luister en gee goeie raad.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WHO_MIXED",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q18",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-trek",
+      "af": {
+        "prompt": "Wat maak Kim?",
+        "options": {
+          "a": "'n koek",
+          "b": "'n boek met foto's",
+          "c": "'n brief"
+        },
+        "hint": "Lees Ouma se raad.",
+        "why": "Ouma sê: “Maak 'n boek met foto's.” Kim maak die boek."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q19",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-trek",
+      "af": {
+        "prompt": "Hoe gereeld gaan hulle bel?",
+        "options": {
+          "a": "elke dag",
+          "b": "een keer 'n jaar",
+          "c": "elke week"
+        },
+        "hint": "Soek die woord 'bel'.",
+        "why": "Die teks sê: “Hulle belowe om elke week te bel.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q20",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "true_false",
+      "passage": "g3t4-trek",
+      "af": {
+        "prompt": "Kim voel aan die einde beter.",
+        "hint": "Lees die laaste sin.",
+        "why": "Eers is Kim baie hartseer. Die teks eindig: “Kim voel beter.”"
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "ORDER_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q21",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-museum",
+      "af": {
+        "prompt": "Waarheen gaan Graad 3?",
+        "options": {
+          "a": "na die museum",
+          "b": "na die dieretuin",
+          "c": "na die biblioteek"
+        },
+        "hint": "Lees die eerste sin.",
+        "why": "Die teks sê: “Graad 3 gaan na die museum.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q22",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-museum",
+      "af": {
+        "prompt": "Wie lei die kinders?",
+        "options": {
+          "a": "hulle juffrou",
+          "b": "'n toergids",
+          "c": "'n boer"
+        },
+        "hint": "Soek die woord 'lei'.",
+        "why": "Die teks sê: “'n Toergids lei hulle deur die museum.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q23",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-museum",
+      "af": {
+        "prompt": "Wat wys die toergids?",
+        "options": {
+          "a": "nuwe speelgoed",
+          "b": "ou motors",
+          "c": "ou potte en krale"
+        },
+        "hint": "Soek die woord 'wys'.",
+        "why": "Die teks sê: “Sy wys vir hulle ou potte en krale.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q24",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-museum",
+      "af": {
+        "prompt": "Waar het hulle dit gekry?",
+        "options": {
+          "a": "in die grond",
+          "b": "in 'n winkel",
+          "c": "in die see"
+        },
+        "hint": "Lees wat die toergids sê.",
+        "why": "Die toergids sê: “Ons het dit uit die grond gegrawe.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q25",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "true_false",
+      "passage": "g3t4-museum",
+      "af": {
+        "prompt": "Die potte is baie oud.",
+        "hint": "Soek die woorde 'jare gelede'.",
+        "why": "Die toergids sê mense het dit “honderde jare gelede” gemaak. Dit is baie oud."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "WORD_MEANING"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q26",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-vakansie",
+      "af": {
+        "prompt": "Na wie toe gaan Sibusiso?",
+        "options": {
+          "a": "na sy ouma",
+          "b": "na sy oom",
+          "c": "na sy maats"
+        },
+        "hint": "Lees die tweede sin.",
+        "why": "Die teks sê: “Sibusiso gaan in die vakansie na sy oom in Durban.”"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q27",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-vakansie",
+      "af": {
+        "prompt": "Waar woon sy oom?",
+        "options": {
+          "a": "in Kaapstad",
+          "b": "in Johannesburg",
+          "c": "in Durban"
+        },
+        "hint": "Lees die tweede sin.",
+        "why": "Die teks sê: “na sy oom in Durban.”"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q28",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-vakansie",
+      "af": {
+        "prompt": "Wat gaan hulle doen?",
+        "options": {
+          "a": "swem en vis vang",
+          "b": "berg klim",
+          "c": "perdry"
+        },
+        "hint": "Lees die derde sin.",
+        "why": "Die teks sê: “Hulle gaan in die see swem en vis vang.”"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q29",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "true_false",
+      "passage": "g3t4-vakansie",
+      "af": {
+        "prompt": "Sibusiso pak 'n hoed in.",
+        "hint": "Soek die woord 'pak'.",
+        "why": "Die teks sê: “Sibusiso pak sy klere, 'n hoed en 'n boek in.” Dit is waar."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MISSED_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G3-T4-03-01-Q30",
+      "objective": "AFRFAL-G3-T4-03-01",
+      "format": "choose_one",
+      "passage": "g3t4-vakansie",
+      "af": {
+        "prompt": "Hoekom is hy 'n bietjie hartseer?",
+        "options": {
+          "a": "Hy hou nie van die see nie.",
+          "b": "Hy gaan sy maats mis.",
+          "c": "Sy oom is siek."
+        },
+        "hint": "Lees die laaste sin.",
+        "why": "Die teks sê: “Hy gaan sy maats vir ses weke nie sien nie.” Daarom is hy 'n bietjie hartseer."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
     }
   ],
   "classroomOnly": [
@@ -6496,39 +9034,27 @@
     },
     {
       "objective": "AFRFAL-G3-T1-03-01",
-      "why": "Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book."
+      "why": "Group guided reading: reading aloud from the group's own book with the teacher, at the group's level, is classroom only. The app's short passages are under shared reading (weeks 1-6, 8 and 10)."
     },
     {
       "objective": "AFRFAL-G3-T1-03-02",
-      "why": "Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book."
+      "why": "Group guided reading: reading aloud from the group's own book with the teacher, at the group's level, is classroom only. The app's short passages are under shared reading (weeks 1-6, 8 and 10)."
     },
     {
       "objective": "AFRFAL-G3-T1-03-03",
-      "why": "Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book."
+      "why": "Group guided reading: reading aloud from the group's own book with the teacher, at the group's level, is classroom only. The app's short passages are under shared reading (weeks 1-6, 8 and 10)."
     },
     {
       "objective": "AFRFAL-G3-T1-03-04",
-      "why": "Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book."
-    },
-    {
-      "objective": "AFRFAL-G3-T1-04-01",
-      "why": "Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book."
+      "why": "Group guided reading: reading aloud from the group's own book with the teacher, at the group's level, is classroom only. The app's short passages are under shared reading (weeks 1-6, 8 and 10)."
     },
     {
       "objective": "AFRFAL-G3-T1-04-02",
-      "why": "Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book."
-    },
-    {
-      "objective": "AFRFAL-G3-T1-04-03",
-      "why": "Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book."
+      "why": "Pre-reading and the first reading of the teacher's book (predicting, listening, talking about the pictures) happen in class with the teacher. The app's own short passages practise the questions after the second reading (week 8)."
     },
     {
       "objective": "AFRFAL-G3-T1-04-04",
-      "why": "Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book."
-    },
-    {
-      "objective": "AFRFAL-G3-T1-04-05",
-      "why": "Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book."
+      "why": "Pre-reading and the first reading of the teacher's book (predicting, listening, talking about the pictures) happen in class with the teacher. The app's own short passages practise the questions after the second reading (week 10)."
     },
     {
       "objective": "AFRFAL-G3-T1-05-01",
@@ -6743,10 +9269,6 @@
       "why": "Listening and speaking: routines, songs, news, show-and-tell and the question of the day, done aloud with the teacher and the class (the app has no sound yet). Theme words and sight words are practised where the ATP lists them."
     },
     {
-      "objective": "AFRFAL-G3-T2-03-01",
-      "why": "Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book."
-    },
-    {
       "objective": "AFRFAL-G3-T2-04-10",
       "why": "Phonics with the teacher this week: a baseline check, revision or formal assessment. The named sounds are practised in their own weeks."
     },
@@ -6957,10 +9479,6 @@
     {
       "objective": "AFRFAL-G3-T3-02-40",
       "why": "Theme words on a sensitive subject (identity, gender and race; crime and religion; death and funerals): better talked about with the teacher and the family than practised alone on a screen. Flagged for the teacher."
-    },
-    {
-      "objective": "AFRFAL-G3-T3-03-01",
-      "why": "Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book."
     },
     {
       "objective": "AFRFAL-G3-T3-04-10",
@@ -7193,10 +9711,6 @@
     {
       "objective": "AFRFAL-G3-T4-02-50",
       "why": "Sight words: a revision week in the ATP, with no new list. The earlier weeks' words are practised."
-    },
-    {
-      "objective": "AFRFAL-G3-T4-03-01",
-      "why": "Reading with the teacher: group guided reading at the group's level, or shared reading of the teacher's book."
     },
     {
       "objective": "AFRFAL-G3-T4-04-07",
