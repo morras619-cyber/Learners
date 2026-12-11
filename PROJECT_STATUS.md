@@ -180,15 +180,15 @@ released. And yes also do I4."
   `src/diagnosis/checkup.db.test.ts`.
 - **Children's pages crashed on the preview (11 December 2026, fixed).** Test journeys started
   under question pool g6-pool-2 could not continue after the pool became g6-pool-3 (a journey
-  keeps the pool it started with), and the child home page crashed on them. Outside production
-  the seed now removes journeys from an older pool or rules (`removeOutdatedJourneys`, made-up
-  data only; refused in production). The children's pages also show a server error's message on
-  the preview (`src/components/PreviewError.tsx`), never in production. **Founder decision
-  (11 December 2026): option 2.** When the pool or rules change, a real child's journey under
-  way is closed with a short note to the parent, and the child starts afresh with the new
-  questions; journeys are never silently removed in production. **To build before real
-  families** (none exist yet): a "closed because the questions changed" record (small schema
-  change), the parent note, and closing instead of crashing in production.
+  keeps the pool it started with), and the child home page crashed on them. The children's
+  pages also show a server error's message on the preview (`src/components/PreviewError.tsx`),
+  never in production. **Founder decision (11 December 2026): option 2, built.** Every deploy's
+  seed (production too) closes an unfinished journey whose question pool or rules are out of date
+  (`closeOutdatedJourneys`): it is kept with `closedReason` "questions_changed", the parent sees
+  "Stopped early" and a plain note ("Nothing {name} did is lost"), no conclusion is claimed, and
+  the child starts afresh with the new questions on the same check-up evidence (no new check-up
+  needed). Nothing is removed. Finished journeys are history and are never changed. Tests:
+  `src/learning/engine/store.db.test.ts`, `src/learning/engine/parent-words.test.ts`.
 
 ## Waiting for the founder
 

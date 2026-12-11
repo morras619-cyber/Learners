@@ -68,6 +68,7 @@ import {
   childJourney,
   dateOfDay,
   dayOf,
+  historyOf,
   journeyStartCheck,
   pickJourney,
   positionOf,
@@ -226,7 +227,8 @@ export async function journeyCards(
       }
     }
     if (placed) continue;
-    const done = rows.find((r) => r.mixUp === code && r.finishedAt);
+    // A journey closed because the questions changed is not a finish to show the child.
+    const done = rows.find((r) => r.mixUp === code && r.finishedAt && !r.closedReason);
     if (done) at(done.skillId).finished.push(done);
   }
 
@@ -257,11 +259,9 @@ export async function journeyCards(
         memoryCheck: soonest.memoryCheck,
       });
     } else if (b.finished.length) {
-      cards.push({
-        ...base,
-        state: "finished",
-        finished: finishedWord(positionOf(b.finished[0]).outcome!),
-      });
+      // historyOf: a finished journey from an older question pool is still history to show.
+      const outcome = historyOf(b.finished[0])?.outcome;
+      if (outcome) cards.push({ ...base, state: "finished", finished: finishedWord(outcome) });
     }
   }
   return cards;
@@ -1268,7 +1268,8 @@ export async function sittingView(db: Db, learnerId: string, sessionId: string) 
   const p = plan.pending;
   const index = p ? p.index : s._count.attempts;
   const item = s.completedAt ? undefined : plan.items[index];
-  const outcome = s.completedAt && plan.end === "finished" ? positionOf(journey).outcome : null;
+  const outcome =
+    s.completedAt && plan.end === "finished" ? (historyOf(journey)?.outcome ?? null) : null;
   return {
     sessionId: s.id,
     skillId: s.skill?.id ?? null,

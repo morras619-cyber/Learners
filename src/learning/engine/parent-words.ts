@@ -37,6 +37,8 @@ export type ParentJourneyInput = {
   startedOn: Date;
   nextDueOn: Date | null;
   finished: boolean;
+  /** "questions_changed": closed unfinished because the questions or rules changed. */
+  closedReason?: string | null;
   decisions: ParentDecision[];
   answers: { day: number; correct: boolean; helped: boolean }[];
   observations: { seenOn: Date }[];
@@ -46,7 +48,14 @@ export type ParentJourneyView = {
   /** One line: where the journey is now. */
   status: string;
   /** A short label for the status. */
-  label: "Learning" | "Practising" | "Checking" | "Waiting" | "Going over it" | "Finished";
+  label:
+    | "Learning"
+    | "Practising"
+    | "Checking"
+    | "Waiting"
+    | "Going over it"
+    | "Finished"
+    | "Stopped early";
   /** What happens next, in plain words. */
   next: string;
   /** Whether the parent is asked to help, and why (null: nothing for the parent to do). */
@@ -152,7 +161,15 @@ export function journeyForParent(
   let label: ParentJourneyView["label"];
   let status: string;
   let next: string;
-  switch (j.phase) {
+  // Founder, 11 December 2026 (option 2): when the questions or rules change, an unfinished
+  // journey is closed and the child starts afresh. It reached no conclusion, so none is claimed.
+  const closed = j.closedReason === "questions_changed";
+  switch (closed ? "closed" : j.phase) {
+    case "closed":
+      label = "Stopped early";
+      status = `We updated the questions for this, so this round stopped before it reached an answer. Nothing ${name} did is lost.`;
+      next = `${name} starts again with the new questions, from the first lesson.`;
+      break;
     case "starting":
     case "explaining":
       label = "Learning";
@@ -216,7 +233,7 @@ export function journeyForParent(
     label,
     status,
     next,
-    parentAsked: asked ? decisionWords(asked, name, j.answers) : null,
+    parentAsked: asked && !closed ? decisionWords(asked, name, j.answers) : null,
     practice,
     timeline: j.decisions.map((d) => ({
       on: fmtDay(d.decidedOn),

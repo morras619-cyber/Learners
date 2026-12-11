@@ -11,11 +11,13 @@ const LABEL_STYLE: Record<ParentJourneyView["label"], string> = {
   Waiting: "bg-zinc-100 text-zinc-900",
   "Going over it": "bg-amber-100 text-amber-950",
   Finished: "bg-green-100 text-green-950",
+  "Stopped early": "bg-zinc-100 text-zinc-900",
 };
 
 export type JourneyBoxProps = {
   mixUpText: string;
   doTogether: string;
+  /** Which time this is taught (a round stopped because the questions changed is not counted). */
   episode: number;
   view: ParentJourneyView;
 };

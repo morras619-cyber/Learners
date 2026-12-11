@@ -1317,6 +1317,9 @@ model SkillJourney {
   phase             JourneyPhase    @default(starting)
   nextDueOn         DateTime?       @db.Date // a later check is not due before this date
   finishedAt        DateTime?
+  /// "questions_changed": closed unfinished because the pack's question pool or rules changed;
+  /// the child starts afresh with the new questions (founder decision, 11 December 2026).
+  closedReason      String?
   createdAt         DateTime        @default(now())
   updatedAt         DateTime        @updatedAt
 

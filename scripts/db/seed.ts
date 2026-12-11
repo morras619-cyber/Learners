@@ -7,7 +7,7 @@ import { seedDemoCheckups } from "@/db/demo-checkup";
 import { seedDemoPractice } from "@/db/demo-practice";
 import { seedCurriculum, seedDemoAdmin, seedDemoFamily } from "@/db/seed";
 import { parseConfig } from "@/lib/config";
-import { removeOutdatedJourneys } from "@/learning/engine/store";
+import { closeOutdatedJourneys } from "@/learning/engine/store";
 
 try {
   process.loadEnvFile?.(".env");
@@ -26,13 +26,14 @@ async function main() {
       console.log(`Draft content updated (${updated.length}):`);
       for (const u of updated) console.log(`  - ${u}`);
     }
+    // An unfinished teaching journey from an older question set or rules is closed with a note
+    // to the parent; the child starts afresh. Nothing is removed (founder, 11 December 2026).
+    const closed = await closeOutdatedJourneys(db);
+    if (closed)
+      console.log(`Closed ${closed} unfinished teaching journeys: the questions changed.`);
     if (cfg.isProduction) {
       console.log("Production: demo family NOT created.");
     } else {
-      // Teaching journeys from an older question set can never continue (founder, 11 Dec 2026).
-      const removed = await removeOutdatedJourneys(db, { isProduction: false });
-      if (removed)
-        console.log(`Removed ${removed} test teaching journeys from an older question set.`);
       await seedDemoFamily(db, { isProduction: false });
       await seedDemoAdmin(db, { isProduction: false, authSecret: cfg.authSecret });
       await seedDemoPractice(db, { isProduction: false });

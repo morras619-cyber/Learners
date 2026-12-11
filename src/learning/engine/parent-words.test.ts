@@ -197,4 +197,29 @@ describe("parent journey words (I4)", () => {
       /without help/,
     );
   });
+
+  // Founder, 11 December 2026 (option 2): an unfinished journey closed because the questions
+  // changed reached no conclusion. The parent is told plainly, nothing is claimed, nothing asked.
+  it("a journey stopped because the questions changed claims no conclusion and asks nothing", () => {
+    for (const phase of PHASES)
+      for (const last of [...KINDS, null]) {
+        const v = journeyForParent(
+          journey({
+            phase: "finished",
+            finished: true,
+            closedReason: "questions_changed",
+            decisions: last ? [decision(last, REFERRAL_NOTES[0], 1)] : [],
+          }),
+          "Thabo",
+          "2027-03-05",
+        );
+        expect(v.label, `${phase} ${last}`).toBe("Stopped early");
+        expect(v.status).toMatch(/updated the questions/);
+        expect(v.status).toMatch(/Nothing Thabo did is lost/);
+        expect(v.next).toMatch(/starts again/);
+        expect(v.parentAsked).toBeNull();
+        expect(`${v.status} ${v.next}`).not.toMatch(/without help|can do|remember/i);
+        expect(allText(v)).not.toMatch(BANNED);
+      }
+  });
 });

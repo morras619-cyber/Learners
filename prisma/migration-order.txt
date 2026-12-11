@@ -33,3 +33,4 @@
 20270509090000_stickers
 20270510090000_skill_journeys
 20270511090000_journey_sessions
+20270512090000_journey_closed_reason

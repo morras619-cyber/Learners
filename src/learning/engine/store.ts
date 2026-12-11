@@ -155,23 +155,50 @@ export function isCurrentJourney(
   return !!pack && pack.rules.version === row.rulesVersion && pack.poolVersion === row.poolVersion;
 }
 
+/** Why a journey was closed unfinished (founder decision, 11 December 2026). */
+export const QUESTIONS_CHANGED = "questions_changed";
+
 /**
- * Development and preview databases only (founder, 11 December 2026): removes teaching journeys
- * started under an older question pool or older rules. They can never continue (see packOf), and
- * on a preview they are made-up test data; their children start afresh with the current pool.
- * Production refuses: real journeys under way need a stated plan, decided by the founder.
- * Returns how many journeys were removed (their conclusions go with them; answers are kept).
+ * Founder decision (11 December 2026), every environment: an unfinished journey whose pack's
+ * question pool or rules have changed can never continue (see packOf). It is closed, never
+ * removed: its record and conclusions stay in the parent's history with a note, and the child
+ * starts a fresh journey with the new questions (no new check-up needed, see journeyStartCheck).
+ * Finished journeys are history already and stay as they are. Returns how many were closed.
  */
-export async function removeOutdatedJourneys(db: Db, { isProduction }: { isProduction: boolean }) {
-  if (isProduction) throw new Error("Refusing to remove teaching journeys in production.");
+export async function closeOutdatedJourneys(db: Db, now = new Date()) {
   const rows = await db.skillJourney.findMany({
-    select: { id: true, packKey: true, rulesVersion: true, poolVersion: true, episode: true },
-    // A later episode points at the one before it, so later episodes go first.
-    orderBy: { episode: "desc" },
+    where: { open: true },
+    select: { id: true, packKey: true, rulesVersion: true, poolVersion: true },
   });
   const outdated = rows.filter((r) => !isCurrentJourney(r));
-  for (const r of outdated) await db.skillJourney.delete({ where: { id: r.id } });
+  for (const r of outdated) {
+    await db.skillJourney.update({
+      where: { id: r.id },
+      data: {
+        open: null,
+        finishedAt: now,
+        phase: "finished",
+        nextDueOn: null,
+        closedReason: QUESTIONS_CHANGED,
+      },
+    });
+  }
   return outdated.length;
+}
+
+/**
+ * A journey's position for showing its history (parent page, a finished sitting): like
+ * positionOf, but a journey from an older question pool can still be replayed, because the pool
+ * only chooses questions and replay uses the rules alone. Null if its rules are no longer known.
+ */
+export function historyOf(row: JourneyRow): (Position & { events: StoredEvent[] }) | null {
+  const pack = packByKey(row.packKey);
+  if (!pack || pack.rules.version !== row.rulesVersion) return null;
+  const events = StoredEvents.parse(row.events);
+  return {
+    ...replay(row.mixUp, pack.rules, events.map(toEngine), optionsOf(row)),
+    events,
+  };
 }
 
 /** The engine's position for a stored journey (replayed from its events). */
@@ -244,7 +271,11 @@ export async function startJourney(
       mixUp,
       episode: last ? last.episode + 1 : 1,
       previousJourneyId: last?.id ?? null,
-      startMethod: last?.worked === "A" || last?.worked === "B" ? last.worked : null,
+      startMethod: last?.closedReason
+        ? last.startMethod // closed because the questions changed: start the way it started
+        : last?.worked === "A" || last?.worked === "B"
+          ? last.worked
+          : null,
       startedOn: dayToDate(todayInSA(now)),
     },
   });
@@ -279,11 +310,20 @@ export async function journeyStartCheck(
   const open = await db.skillJourney.findFirst({ where: { ...where, open: true } });
   if (open) return { ok: false as const, error: null, open, last: open };
   const last = await db.skillJourney.findFirst({ where, orderBy: { episode: "desc" } });
-  const since = last?.finishedAt ?? undefined;
+  // A journey closed because the questions changed never finished: the evidence that started it
+  // still counts, so the child starts afresh without a new check-up. Only a real finish needs
+  // fresh evidence.
+  const done = last?.closedReason
+    ? await db.skillJourney.findFirst({
+        where: { ...where, closedReason: null, finishedAt: { not: null } },
+        orderBy: { episode: "desc" },
+      })
+    : last;
+  const since = done?.finishedAt ?? undefined;
   const finding = (await checkupMixUps(db, learnerId, skill.topicId, since)).find(
     (f) => f.code === mixUp,
   );
-  const fresh = last ? " since the last episode finished" : "";
+  const fresh = done ? " since the last episode finished" : "";
   if (!finding)
     return no(new NotLikelyError(`${mixUp} was not seen in the check-up${fresh}.`), last);
   if (finding.status !== "likely")
@@ -602,7 +642,7 @@ export async function parentJourneys(db: Db, parentId: string, childId: string) 
     orderBy: { answeredAt: "asc" },
   });
   return rows.map((r) => {
-    const pos = positionOf(r);
+    const pos = historyOf(r);
     return {
       skillCode: r.skill.code,
       mixUp: r.mixUp,
@@ -612,10 +652,11 @@ export async function parentJourneys(db: Db, parentId: string, childId: string) 
       startedOn: r.startedOn,
       phase: r.phase,
       nextDueOn: r.nextDueOn,
-      finished: pos.outcome !== null,
-      outcome: pos.outcome,
+      finished: r.finishedAt !== null,
+      outcome: r.closedReason ? null : (pos?.outcome ?? null),
+      closedReason: r.closedReason,
       decisions: r.decisions,
-      answers: pos.trace.answers,
+      answers: pos?.trace.answers ?? [],
       observations: seenElsewhere
         .filter((a) => a.misconceptionCode === r.mixUp && a.skillJourneyId !== r.id)
         .map((a) => ({ seenOn: a.answeredAt, kind: "history" as const })),

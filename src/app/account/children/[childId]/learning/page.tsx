@@ -216,6 +216,8 @@ async function Learning({ params }: { params: Promise<{ childId: string }> }) {
     select: { code: true, parentText: true, doTogether: true },
   });
   const today = todayInSA();
+  const ended = (j: JourneyBoxProps) =>
+    j.view.label === "Finished" || j.view.label === "Stopped early";
   const journeysOf = (code: string): JourneyBoxProps[] =>
     rows
       .filter((r) => r.skillCode === code)
@@ -225,12 +227,20 @@ async function Learning({ params }: { params: Promise<{ childId: string }> }) {
           mixUpText: m?.parentText ?? r.mixUp,
           doTogether:
             m?.doTogether ?? "Work through a few examples together, away from the screen.",
-          episode: r.episode,
+          // A round stopped because the questions changed is not counted as a time taught.
+          episode:
+            rows.filter(
+              (x) =>
+                x.skillCode === r.skillCode &&
+                x.mixUp === r.mixUp &&
+                x.episode < r.episode &&
+                !x.closedReason,
+            ).length + 1,
           view: journeyForParent(r, child.nickname, today),
         };
       })
-      // Open journeys first, then the finished ones (newest first).
-      .sort((a, b) => Number(a.view.label === "Finished") - Number(b.view.label === "Finished"));
+      // Open journeys first, then the finished or stopped ones.
+      .sort((a, b) => Number(ended(a)) - Number(ended(b)));
   return (
     <>
       {topics.some((t) => t.showsDraft) && <PrototypeBanner />}

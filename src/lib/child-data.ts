@@ -242,6 +242,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
         phase: true,
         nextDueOn: true,
         finishedAt: true,
+        closedReason: true,
         createdAt: true,
         updatedAt: true,
         decisions: {

@@ -39,7 +39,9 @@ import {
   parentJourneys,
   pickJourney,
   positionOf,
-  removeOutdatedJourneys,
+  QUESTIONS_CHANGED,
+  closeOutdatedJourneys,
+  historyOf,
   startJourney,
   type StoredEvent,
 } from "./store";
@@ -237,28 +239,64 @@ describe("saving and resuming a journey", () => {
     expect(j.mixUp).toBe("ADDS_TOPS_AND_BOTTOMS");
   });
 
-  // Founder, 11 December 2026: a preview database kept journeys from the old pool (g6-pool-2)
-  // after the pool changed, and every child's home page crashed on them.
-  it("on a preview, journeys from an older pool are removed; current ones stay (never in production)", async () => {
-    const { childId } = await makeFamily("old@example.com", "Olu");
-    const current = await startLikely(childId, "ADDS_TOPS_AND_BOTTOMS");
-    const old = await db.skillJourney.create({
+  // Founder, 11 December 2026 (option 2): a preview database kept journeys from the old pool
+  // (g6-pool-2) after the pool changed, and every child's home page crashed on them. An
+  // unfinished journey from an older pool is closed with a note; nothing is removed; the child
+  // starts afresh on the same check-up evidence.
+  it("closes unfinished journeys from an older pool; keeps everything; the child starts afresh", async () => {
+    const { parentId, childId } = await makeFamily("old@example.com", "Olu");
+    const { p, events } = madeUpJourney("immediate");
+    const old = await startLikely(childId, p.code!);
+    await appendEvents(db, childId, old.id, 0, events.slice(0, 3) as StoredEvent[], NOW);
+    await db.skillJourney.update({ where: { id: old.id }, data: { poolVersion: "g6-pool-2" } });
+    // A finished journey from the older pool is history and stays exactly as it was.
+    const done = await db.skillJourney.create({
       data: {
         learnerProfileId: childId,
-        skillId: current.skillId,
-        packKey: current.packKey,
-        rulesVersion: current.rulesVersion,
+        skillId: old.skillId,
+        packKey: old.packKey,
+        rulesVersion: old.rulesVersion,
         poolVersion: "g6-pool-2",
         mixUp: "WHOLE_NUMBER_THINKING",
-        startedOn: current.startedOn,
+        startedOn: old.startedOn,
+        open: null,
+        finishedAt: NOW,
+        phase: "finished",
       },
     });
-    expect(() => positionOf(old)).toThrow(/differs from pack pool/);
-    await expect(removeOutdatedJourneys(db, { isProduction: true })).rejects.toThrow(/production/);
-    expect(await db.skillJourney.count({ where: { id: old.id } })).toBe(1);
-    expect(await removeOutdatedJourneys(db, { isProduction: false })).toBe(1);
-    expect(await db.skillJourney.count({ where: { id: old.id } })).toBe(0);
-    expect(await db.skillJourney.count({ where: { id: current.id } })).toBe(1);
+    const stale = await db.skillJourney.findUniqueOrThrow({ where: { id: old.id } });
+    expect(() => positionOf(stale)).toThrow(/differs from pack pool/);
+    expect(historyOf(stale)).not.toBeNull();
+
+    expect(await closeOutdatedJourneys(db, NOW)).toBe(1);
+    expect(await closeOutdatedJourneys(db, NOW)).toBe(0);
+    const closed = await db.skillJourney.findUniqueOrThrow({ where: { id: old.id } });
+    expect(closed).toMatchObject({
+      open: null,
+      phase: "finished",
+      nextDueOn: null,
+      closedReason: QUESTIONS_CHANGED,
+    });
+    expect(closed.finishedAt).not.toBeNull();
+    expect(closed.events).toEqual(stale.events);
+    const after = await db.skillJourney.findUniqueOrThrow({ where: { id: done.id } });
+    expect(after.closedReason).toBeNull();
+    expect(after.updatedAt).toEqual(done.updatedAt);
+
+    // The parent still sees the closed journey and its answers, with no conclusion.
+    const view = await parentJourneys(db, parentId, childId);
+    const shown = view.find((v) => v.mixUp === p.code)!;
+    expect(shown).toMatchObject({ closedReason: QUESTIONS_CHANGED, finished: true, outcome: null });
+
+    // The child starts afresh on the current questions, without a new check-up.
+    const again = await startJourney(db, childId, "FR6-ADDSUB", p.code!, NOW);
+    expect(again).toMatchObject({
+      episode: 2,
+      previousJourneyId: old.id,
+      poolVersion: "g6-pool-3",
+      open: true,
+    });
+    expect(again.startMethod).toBe(old.startMethod);
     expect(await nextSitting(db, childId, "FR6-ADDSUB", NOW)).not.toBeNull();
   });
 
