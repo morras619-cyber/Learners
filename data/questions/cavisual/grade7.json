@@ -59,6 +59,62 @@
     "ART_ONE_MEANING": {
       "en": "Thinks an artwork has only one correct meaning for every viewer.",
       "af": "Dink 'n kunswerk het net een korrekte betekenis vir elke kyker."
+    },
+    "ART_TECHNIQUE_MIXUP": {
+      "en": "Mixes up art techniques such as mark-making, collage and patternmaking.",
+      "af": "Verwar kunstegnieke soos merkmaak, collage en patroonmaak."
+    },
+    "ART_CONTRAST_DIFFERENCE": {
+      "en": "Does not yet see that contrast needs a strong difference (light and dark, rough and smooth, big and small).",
+      "af": "Sien nog nie dat kontras 'n sterk verskil vra nie (lig en donker, grof en glad, groot en klein)."
+    },
+    "ART_OBSERVATION": {
+      "en": "Does not yet see that observational drawing means drawing what is really in front of you.",
+      "af": "Sien nog nie dat waarnemingstekening beteken om te teken wat regtig voor jou is nie."
+    },
+    "ART_FORMAT_MIXUP": {
+      "en": "Mixes up portrait and landscape paper format, or does not match the format to the subject.",
+      "af": "Verwar portret- en landskapformaat, of pas nie die formaat by die onderwerp nie."
+    },
+    "ART_LIGHT_TONE": {
+      "en": "Does not yet link where the light falls to where the light and dark tones go.",
+      "af": "Verbind nog nie waar die lig val met waar die ligte en donker toonwaardes kom nie."
+    },
+    "ART_TEXTURE_LINK": {
+      "en": "Does not yet link the marks or materials used to the texture they show.",
+      "af": "Verbind nog nie die merke of materiale wat gebruik word met die tekstuur wat hulle wys nie."
+    },
+    "ART_BALANCE_WEIGHT": {
+      "en": "Does not yet judge visual weight: a composition with everything on one side does not feel balanced.",
+      "af": "Beoordeel nog nie visuele gewig nie: 'n komposisie met alles aan een kant voel nie gebalanseerd nie."
+    },
+    "ART_CRAFT_SKILL": {
+      "en": "Mixes up craft skills such as pasting, wrapping, tying and joining.",
+      "af": "Verwar kunsvlytvaardighede soos plak, toedraai, vasbind en las."
+    },
+    "ART_CRAFTSMANSHIP": {
+      "en": "Does not yet know what good craftsmanship looks like: neat, strong, careful work.",
+      "af": "Weet nog nie hoe goeie vakmanskap lyk nie: netjiese, sterk, versigtige werk."
+    },
+    "ART_TOOL_SAFETY": {
+      "en": "Does not yet choose the safe and fair way to use, pass or share tools.",
+      "af": "Kies nog nie die veilige en regverdige manier om gereedskap te gebruik, aan te gee of te deel nie."
+    },
+    "ART_COLOUR_WHEEL": {
+      "en": "Mixes up primary, secondary and complementary colours on the colour wheel.",
+      "af": "Verwar primêre, sekondêre en komplementêre kleure op die kleurwiel."
+    },
+    "ART_COLOUR_EFFECT": {
+      "en": "Does not yet see how complementary colours make each other stand out (contrast and emphasis).",
+      "af": "Sien nog nie hoe komplementêre kleure mekaar laat uitstaan nie (kontras en klem)."
+    },
+    "ART_PATTERN_REPEAT": {
+      "en": "Mixes up ways of repeating a shape in a pattern, such as a block repeat and a mirror repeat.",
+      "af": "Verwar maniere om 'n vorm in 'n patroon te herhaal, soos 'n blokherhaling en 'n spieëlherhaling."
+    },
+    "ART_HERITAGE": {
+      "en": "Does not yet see crafts and buildings as part of a community's heritage.",
+      "af": "Sien nog nie kunsvlyt en geboue as deel van 'n gemeenskap se erfenis nie."
     }
   },
   "questions": [
@@ -145,6 +201,168 @@
         "why": "Hoe meer twee dinge verskil, hoe sterker die kontras."
       },
       "answer": "true"
+    },
+    {
+      "id": "CAVISUAL-G7-T1-01-02-Q4",
+      "objective": "CAVISUAL-G7-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "An artist fills an area with tiny dots, dashes and short strokes so that it looks rough. What is this way of working called?",
+        "options": {
+          "a": "Balance",
+          "b": "Mark-making",
+          "c": "Collage-making",
+          "d": "Proportion"
+        },
+        "hint": "Think about the marks a pencil or pen can leave.",
+        "why": "Mark-making is using different marks, such as dots, dashes and strokes, to build up texture and tone."
+      },
+      "af": {
+        "prompt": "'n Kunstenaar vul 'n area met klein kolletjies, strepies en kort hale sodat dit grof lyk. Wat word hierdie manier van werk genoem?",
+        "options": {
+          "a": "Balans",
+          "b": "Merkmaak",
+          "c": "Collagewerk",
+          "d": "Proporsie"
+        },
+        "hint": "Dink aan die merke wat 'n potlood of pen kan los.",
+        "why": "Merkmaak is om verskillende merke, soos kolletjies, strepies en hale, te gebruik om tekstuur en toonwaarde op te bou."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_ELEMENT_PRINCIPLE",
+        "c": "ART_TECHNIQUE_MIXUP",
+        "d": "ART_ELEMENT_PRINCIPLE"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-01-02-Q5",
+      "objective": "CAVISUAL-G7-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Learners cut out the same leaf shape six times and stick the leaves in a row across the page. What have they made?",
+        "options": {
+          "a": "A tonal range from light to dark",
+          "b": "A repeat pattern",
+          "c": "A still life of real leaves",
+          "d": "A life drawing"
+        },
+        "hint": "The same shape, again and again.",
+        "why": "Cutting and sticking the same shape in a series makes a repeated pattern."
+      },
+      "af": {
+        "prompt": "Leerders knip ses keer dieselfde blaarvorm uit en plak die blare in 'n ry oor die bladsy. Wat het hulle gemaak?",
+        "options": {
+          "a": "'n Tonale reeks van lig na donker",
+          "b": "'n Herhaalpatroon",
+          "c": "'n Stillewe van regte blare",
+          "d": "'n Lewetekening"
+        },
+        "hint": "Dieselfde vorm, oor en oor.",
+        "why": "Om dieselfde vorm in 'n reeks te knip en te plak, maak 'n herhaalde patroon."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_TECHNIQUE_MIXUP",
+        "c": "ART_TECHNIQUE_MIXUP",
+        "d": "ART_LIFE_DRAWING"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-01-02-Q6",
+      "objective": "CAVISUAL-G7-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "On a poster, one word is written much bigger than all the others. Which design principle makes that word stand out?",
+        "options": {
+          "a": "Balance",
+          "b": "Emphasis",
+          "c": "Proportion",
+          "d": "Texture"
+        },
+        "hint": "Which principle is about what the eye sees first?",
+        "why": "Making one part much bigger gives it emphasis: it becomes the first thing the viewer notices."
+      },
+      "af": {
+        "prompt": "Op 'n plakkaat is een woord baie groter as al die ander geskryf. Watter ontwerpbeginsel laat daardie woord uitstaan?",
+        "options": {
+          "a": "Balans",
+          "b": "Klem",
+          "c": "Proporsie",
+          "d": "Tekstuur"
+        },
+        "hint": "Watter beginsel gaan oor wat die oog eerste sien?",
+        "why": "Om een deel baie groter te maak, gee dit klem: dit word die eerste ding wat die kyker raaksien."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_PRINCIPLE_MIXUP",
+        "c": "ART_PRINCIPLE_MIXUP",
+        "d": "ART_ELEMENT_PRINCIPLE"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-01-02-Q7",
+      "objective": "CAVISUAL-G7-T1-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are drawing or colour media?",
+        "options": {
+          "a": "Pencil",
+          "b": "Charcoal",
+          "c": "Wax crayons",
+          "d": "Scissors",
+          "e": "Glue stick"
+        },
+        "hint": "Media are what an artist draws or colours with.",
+        "why": "Pencil, charcoal and wax crayons make marks and colour. Scissors and a glue stick are tools for cutting and sticking."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is teken- of kleurmedia?",
+        "options": {
+          "a": "Potlood",
+          "b": "Houtskool",
+          "c": "Waskryte",
+          "d": "Skêr",
+          "e": "Gomstafie"
+        },
+        "hint": "Media is waarmee 'n kunstenaar teken of inkleur.",
+        "why": "Potlood, houtskool en waskryte maak merke en kleur. 'n Skêr en 'n gomstafie is gereedskap om te knip en te plak."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "CAVISUAL-G7-T1-01-02-Q8",
+      "objective": "CAVISUAL-G7-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a lettering design, each letter is filled with stripes, zigzags and wavy lines. Which art element do these mainly use?",
+        "options": {
+          "a": "Tone",
+          "b": "Line",
+          "c": "Balance",
+          "d": "Proportion"
+        },
+        "hint": "A stripe, a zigzag and a wave are all made the same way.",
+        "why": "Stripes, zigzags and waves are all kinds of line, so line is the main art element here."
+      },
+      "af": {
+        "prompt": "In 'n letterontwerp is elke letter gevul met strepe, sigsae en golwende lyne. Watter kunselement gebruik dit hoofsaaklik?",
+        "options": {
+          "a": "Toonwaarde",
+          "b": "Lyn",
+          "c": "Balans",
+          "d": "Proporsie"
+        },
+        "hint": "'n Streep, 'n sigsag en 'n golf word almal op dieselfde manier gemaak.",
+        "why": "Strepe, sigsae en golwe is almal soorte lyn, so lyn is hier die hoofkunselement."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_ELEMENT_MIXUP",
+        "c": "ART_ELEMENT_PRINCIPLE",
+        "d": "ART_ELEMENT_PRINCIPLE"
+      }
     },
     {
       "id": "CAVISUAL-G7-T1-02-01-Q1",
@@ -236,6 +454,161 @@
       "answer": "true"
     },
     {
+      "id": "CAVISUAL-G7-T1-02-01-Q4",
+      "objective": "CAVISUAL-G7-T1-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "An artist sets a teapot, two oranges and a folded cloth on a table, then draws them while looking at them. What kind of artwork is this?",
+        "options": {
+          "a": "A life drawing of a posing model",
+          "b": "An observational still life",
+          "c": "A drawing made from memory",
+          "d": "A collage of cut paper"
+        },
+        "hint": "Think about what is being drawn and how the artist knows what it looks like.",
+        "why": "Objects arranged on a table and drawn while looking at them make an observational still life."
+      },
+      "af": {
+        "prompt": "'n Kunstenaar sit 'n teepot, twee lemoene en 'n gevoude lap op 'n tafel, en teken dit terwyl sy daarna kyk. Watter soort kunswerk is dit?",
+        "options": {
+          "a": "'n Lewetekening van 'n model wat poseer",
+          "b": "'n Waarnemingstillewe",
+          "c": "'n Tekening uit die geheue",
+          "d": "'n Collage van geknipte papier"
+        },
+        "hint": "Dink aan wat geteken word en hoe die kunstenaar weet hoe dit lyk.",
+        "why": "Voorwerpe wat op 'n tafel gerangskik is en geteken word terwyl die kunstenaar daarna kyk, is 'n waarnemingstillewe."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_LIFE_DRAWING",
+        "c": "ART_OBSERVATION",
+        "d": "ART_TECHNIQUE_MIXUP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-02-01-Q5",
+      "objective": "CAVISUAL-G7-T1-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "An artist wants a tall, narrow bottle to fill the page from top to bottom. Which paper format suits it best?",
+        "options": {
+          "a": "Landscape: wider than it is tall",
+          "b": "Portrait: taller than it is wide",
+          "c": "Square: as wide as it is tall"
+        },
+        "hint": "Match the shape of the page to the shape of the object.",
+        "why": "A tall object fits best on a page that is taller than it is wide: portrait format."
+      },
+      "af": {
+        "prompt": "'n Kunstenaar wil hê 'n hoë, smal bottel moet die bladsy van bo tot onder vul. Watter papierformaat pas die beste?",
+        "options": {
+          "a": "Landskap: breër as wat dit hoog is",
+          "b": "Portret: hoër as wat dit breed is",
+          "c": "Vierkant: ewe breed as hoog"
+        },
+        "hint": "Pas die vorm van die bladsy by die vorm van die voorwerp.",
+        "why": "'n Hoë voorwerp pas die beste op 'n bladsy wat hoër as breed is: portretformaat."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_FORMAT_MIXUP",
+        "c": "ART_FORMAT_MIXUP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-02-01-Q6",
+      "objective": "CAVISUAL-G7-T1-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A ball on a table is lit by a lamp on its left side. Where will the darkest tone on the ball usually be?",
+        "options": {
+          "a": "On the left, nearest the lamp",
+          "b": "On the right, away from the lamp",
+          "c": "Exactly in the middle of the ball",
+          "d": "The same tone all over the ball"
+        },
+        "hint": "Think about which side the light cannot reach.",
+        "why": "The side facing away from the light gets the least light, so the darkest tone is on the right, away from the lamp."
+      },
+      "af": {
+        "prompt": "'n Bal op 'n tafel word deur 'n lamp aan sy linkerkant belig. Waar sal die donkerste toonwaarde op die bal gewoonlik wees?",
+        "options": {
+          "a": "Links, naaste aan die lamp",
+          "b": "Regs, weg van die lamp",
+          "c": "Presies in die middel van die bal",
+          "d": "Dieselfde toonwaarde oral op die bal"
+        },
+        "hint": "Dink aan watter kant die lig nie kan bereik nie.",
+        "why": "Die kant wat van die lig af wegdraai, kry die minste lig, so die donkerste toonwaarde is regs, weg van die lamp."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_LIGHT_TONE",
+        "c": "ART_LIGHT_TONE",
+        "d": "ART_LIGHT_TONE"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-02-01-Q7",
+      "objective": "CAVISUAL-G7-T1-02-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each object in a still life to the texture an artist would show.",
+        "options": {
+          "a": "The skin of a pineapple",
+          "b": "A glass jar",
+          "c": "A woollen blanket"
+        },
+        "targets": {
+          "p": "Soft and fuzzy",
+          "q": "Rough and bumpy",
+          "r": "Smooth and shiny"
+        },
+        "hint": "Imagine touching each object.",
+        "why": "A pineapple's skin is rough and bumpy, a glass jar is smooth and shiny, and a woollen blanket is soft and fuzzy."
+      },
+      "af": {
+        "prompt": "Pas elke voorwerp in 'n stillewe by die tekstuur wat 'n kunstenaar sou wys.",
+        "options": {
+          "a": "Die skil van 'n pynappel",
+          "b": "'n Glasfles",
+          "c": "'n Wolkombers"
+        },
+        "targets": {
+          "p": "Sag en donserig",
+          "q": "Grof en bulterig",
+          "r": "Glad en blink"
+        },
+        "hint": "Verbeel jou jy raak aan elke voorwerp.",
+        "why": "'n Pynappel se skil is grof en bulterig, 'n glasfles is glad en blink, en 'n wolkombers is sag en donserig."
+      },
+      "answer": {
+        "a": "q",
+        "b": "r",
+        "c": "p"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-02-01-Q8",
+      "objective": "CAVISUAL-G7-T1-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "In observational drawing, the artist draws mainly from imagination instead of looking at the real object.",
+        "hint": "Think about what 'observe' means.",
+        "why": "False. To observe is to look carefully, so in observational drawing the artist draws what is really in front of them."
+      },
+      "af": {
+        "prompt": "By waarnemingstekening teken die kunstenaar hoofsaaklik uit die verbeelding in plaas daarvan om na die regte voorwerp te kyk.",
+        "hint": "Dink aan wat 'waarneem' beteken.",
+        "why": "Onwaar. Om waar te neem, is om mooi te kyk, so by waarnemingstekening teken die kunstenaar wat regtig voor hom of haar is."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "ART_OBSERVATION"
+      }
+    },
+    {
       "id": "CAVISUAL-G7-T1-04-01-Q1",
       "objective": "CAVISUAL-G7-T1-04-01",
       "format": "choose_one",
@@ -315,6 +688,154 @@
       "answer": "true"
     },
     {
+      "id": "CAVISUAL-G7-T1-04-01-Q4",
+      "objective": "CAVISUAL-G7-T1-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a still life, a white egg is placed in front of a very dark cloth. What does this mainly add to the drawing?",
+        "options": {
+          "a": "Strong contrast, so the egg stands out",
+          "b": "Symmetrical balance on both sides of the page",
+          "c": "A rhythm of shapes that repeat",
+          "d": "A rough texture on the egg"
+        },
+        "hint": "Compare how light the egg is with how dark the cloth is.",
+        "why": "A very light shape against a very dark one gives strong contrast, so the egg stands out."
+      },
+      "af": {
+        "prompt": "In 'n stillewe word 'n wit eier voor 'n baie donker lap geplaas. Wat voeg dit hoofsaaklik by die tekening?",
+        "options": {
+          "a": "Sterk kontras, sodat die eier uitstaan",
+          "b": "Simmetriese balans aan albei kante van die bladsy",
+          "c": "'n Ritme van vorms wat herhaal",
+          "d": "'n Growwe tekstuur op die eier"
+        },
+        "hint": "Vergelyk hoe lig die eier is met hoe donker die lap is.",
+        "why": "'n Baie ligte vorm teen 'n baie donker vorm gee sterk kontras, sodat die eier uitstaan."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ART_PRINCIPLE_MIXUP",
+        "c": "ART_PRINCIPLE_MIXUP",
+        "d": "ART_ELEMENT_PRINCIPLE"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-04-01-Q5",
+      "objective": "CAVISUAL-G7-T1-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which marks would best show the hairy texture of a coconut shell in a pencil drawing?",
+        "options": {
+          "a": "One smooth outline and nothing inside it",
+          "b": "Even, flat shading with no marks showing",
+          "c": "Many short, rough strokes in different directions",
+          "d": "Neat straight lines drawn with a ruler"
+        },
+        "hint": "Think about what the surface of the shell would feel like.",
+        "why": "Many short, rough strokes going different ways copy the hairy fibres, so they show the texture best."
+      },
+      "af": {
+        "prompt": "Watter merke sal die harige tekstuur van 'n klapperdop die beste in 'n potloodtekening wys?",
+        "options": {
+          "a": "Een gladde buitelyn en niks daarbinne nie",
+          "b": "Egalige, plat skaduwerk sonder sigbare merke",
+          "c": "Baie kort, growwe hale in verskillende rigtings",
+          "d": "Netjiese reguit lyne wat met 'n liniaal getrek is"
+        },
+        "hint": "Dink aan hoe die oppervlak van die dop sou voel.",
+        "why": "Baie kort, growwe hale in verskillende rigtings boots die harige vesels na, so dit wys die tekstuur die beste."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "ART_TEXTURE_LINK",
+        "b": "ART_TEXTURE_LINK",
+        "d": "ART_TEXTURE_LINK"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-04-01-Q6",
+      "objective": "CAVISUAL-G7-T1-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "On a table of objects, an artist draws one old shoe in great detail and shows everything else as simple outlines. Which design principle is she using?",
+        "options": {
+          "a": "Balance",
+          "b": "Emphasis",
+          "c": "Proportion",
+          "d": "Texture"
+        },
+        "hint": "Where does the viewer's eye go first?",
+        "why": "Giving one object much more detail than the rest makes it the focal point. This is emphasis."
+      },
+      "af": {
+        "prompt": "Op 'n tafel vol voorwerpe teken 'n kunstenaar een ou skoen in groot detail en wys al die ander as eenvoudige buitelyne. Watter ontwerpbeginsel gebruik sy?",
+        "options": {
+          "a": "Balans",
+          "b": "Klem",
+          "c": "Proporsie",
+          "d": "Tekstuur"
+        },
+        "hint": "Waarheen gaan die kyker se oog eerste?",
+        "why": "Om een voorwerp baie meer detail as die res te gee, maak dit die fokuspunt. Dit is klem."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_PRINCIPLE_MIXUP",
+        "c": "ART_PRINCIPLE_MIXUP",
+        "d": "ART_ELEMENT_PRINCIPLE"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-04-01-Q7",
+      "objective": "CAVISUAL-G7-T1-04-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A drawing with every object pushed to the left edge and nothing on the right usually feels balanced.",
+        "hint": "Imagine the drawing on a see-saw.",
+        "why": "False. With all the visual weight on one side, the drawing feels heavy on the left and unbalanced."
+      },
+      "af": {
+        "prompt": "'n Tekening met elke voorwerp na die linkerkant gedruk en niks aan die regterkant nie, voel gewoonlik gebalanseerd.",
+        "hint": "Verbeel jou die tekening op 'n wipplank.",
+        "why": "Onwaar. Met al die visuele gewig aan een kant voel die tekening links swaar en ongebalanseerd."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "ART_BALANCE_WEIGHT"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-04-01-Q8",
+      "objective": "CAVISUAL-G7-T1-04-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these pairs show contrast?",
+        "options": {
+          "a": "A black shape beside a white shape",
+          "b": "A rough rock beside a smooth egg",
+          "c": "A huge pot beside a tiny thimble",
+          "d": "Two grey squares of the same size",
+          "e": "Two smooth eggs side by side"
+        },
+        "hint": "Contrast needs a strong difference.",
+        "why": "Black beside white, rough beside smooth and huge beside tiny are strong differences. Two things that are alike show little contrast."
+      },
+      "af": {
+        "prompt": "Watter van hierdie pare wys kontras?",
+        "options": {
+          "a": "'n Swart vorm langs 'n wit vorm",
+          "b": "'n Growwe klip langs 'n gladde eier",
+          "c": "'n Reusagtige pot langs 'n piepklein vingerhoed",
+          "d": "Twee grys vierkante van dieselfde grootte",
+          "e": "Twee gladde eiers langs mekaar"
+        },
+        "hint": "Kontras vra 'n sterk verskil.",
+        "why": "Swart langs wit, grof langs glad en reusagtig langs piepklein is sterk verskille. Twee dinge wat eenders is, wys min kontras."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
       "id": "CAVISUAL-G7-T1-07-01-Q1",
       "objective": "CAVISUAL-G7-T1-07-01",
       "format": "choose_one",
@@ -385,6 +906,157 @@
         "why": "Lig-, donker- en heldergroen is almal groen. Oranje is 'n ander kleur."
       },
       "answer": ["b", "c", "d"]
+    },
+    {
+      "id": "CAVISUAL-G7-T1-07-01-Q4",
+      "objective": "CAVISUAL-G7-T1-07-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A learner makes a craft doll by winding strips of cloth tightly around a bundle of dry grass. Which craft skill is this?",
+        "options": {
+          "a": "Pasting",
+          "b": "Wrapping",
+          "c": "Tying",
+          "d": "Scoring"
+        },
+        "hint": "The cloth goes round and round.",
+        "why": "Winding material around a shape to cover it is wrapping."
+      },
+      "af": {
+        "prompt": "'n Leerder maak 'n kunsvlytpop deur repe lap styf om 'n bondel droë gras te draai. Watter kunsvlytvaardigheid is dit?",
+        "options": {
+          "a": "Plak",
+          "b": "Toedraai",
+          "c": "Vasbind",
+          "d": "Inkerf"
+        },
+        "hint": "Die lap gaan rond en rond.",
+        "why": "Om materiaal om 'n vorm te draai om dit te bedek, is toedraai."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_CRAFT_SKILL",
+        "c": "ART_CRAFT_SKILL",
+        "d": "ART_3D_TERMS"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-07-01-Q5",
+      "objective": "CAVISUAL-G7-T1-07-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which of these shows good craftsmanship in a finished craft piece?",
+        "options": {
+          "a": "It was finished as quickly as possible",
+          "b": "The joins are strong and neat",
+          "c": "It uses as much glue as possible so that it holds",
+          "d": "It is bigger than anyone else's in the class"
+        },
+        "hint": "Think about how carefully it was made.",
+        "why": "Good craftsmanship means careful work: strong, neat joins with no messy glue showing."
+      },
+      "af": {
+        "prompt": "Watter van hierdie wys goeie vakmanskap in 'n voltooide kunsvlytstuk?",
+        "options": {
+          "a": "Dit is so vinnig moontlik klaargemaak",
+          "b": "Die lasse is sterk en netjies",
+          "c": "Dit gebruik soveel gom as moontlik sodat dit hou",
+          "d": "Dit is groter as enigiemand anders s'n in die klas"
+        },
+        "hint": "Dink aan hoe versigtig dit gemaak is.",
+        "why": "Goeie vakmanskap beteken versigtige werk: sterk, netjiese lasse sonder morsige gom wat wys."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_CRAFTSMANSHIP",
+        "c": "ART_CRAFTSMANSHIP",
+        "d": "ART_CRAFTSMANSHIP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-07-01-Q6",
+      "objective": "CAVISUAL-G7-T1-07-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Four learners share one pair of scissors. Which is the safest and fairest way to work?",
+        "options": {
+          "a": "The first person keeps the scissors until the whole project is done",
+          "b": "Take turns, and pass the scissors closed, handles first",
+          "c": "Slide the open scissors quickly across the table",
+          "d": "Everyone grabs the scissors whenever they need them"
+        },
+        "hint": "Think about both turns and safe handing over.",
+        "why": "Taking turns is fair, and passing scissors closed with the handles first keeps everyone safe."
+      },
+      "af": {
+        "prompt": "Vier leerders deel een skêr. Wat is die veiligste en regverdigste manier om te werk?",
+        "options": {
+          "a": "Die eerste persoon hou die skêr totdat die hele projek klaar is",
+          "b": "Neem beurte, en gee die skêr toe aan, handvatsels eerste",
+          "c": "Skuif die oop skêr vinnig oor die tafel",
+          "d": "Almal gryp die skêr wanneer hulle dit nodig het"
+        },
+        "hint": "Dink aan beurte sowel as om veilig aan te gee.",
+        "why": "Om beurte te neem, is regverdig, en om die skêr toe met die handvatsels eerste aan te gee, hou almal veilig."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_TOOL_SAFETY",
+        "c": "ART_TOOL_SAFETY",
+        "d": "ART_TOOL_SAFETY"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-07-01-Q7",
+      "objective": "CAVISUAL-G7-T1-07-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A woven grass mat is described as 'rough, with a zigzag pattern of thick and thin lines'. Which two art elements does this description name?",
+        "options": {
+          "a": "Texture and line",
+          "b": "Balance and emphasis",
+          "c": "Colour and tone",
+          "d": "Proportion and contrast"
+        },
+        "hint": "Which words are about how it feels, and which about the marks?",
+        "why": "'Rough' describes texture, and 'thick and thin lines' describes line."
+      },
+      "af": {
+        "prompt": "'n Gevlegte grasmat word beskryf as 'grof, met 'n sigsagpatroon van dik en dun lyne'. Watter twee kunselemente noem hierdie beskrywing?",
+        "options": {
+          "a": "Tekstuur en lyn",
+          "b": "Balans en klem",
+          "c": "Kleur en toonwaarde",
+          "d": "Proporsie en kontras"
+        },
+        "hint": "Watter woorde gaan oor hoe dit voel, en watter oor die merke?",
+        "why": "'Grof' beskryf tekstuur, en 'dik en dun lyne' beskryf lyn."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ART_ELEMENT_PRINCIPLE",
+        "c": "ART_ELEMENT_MIXUP",
+        "d": "ART_ELEMENT_PRINCIPLE"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-07-01-Q8",
+      "objective": "CAVISUAL-G7-T1-07-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A monochromatic artwork can use red, yellow and blue together.",
+        "hint": "Think about what 'mono' means.",
+        "why": "False. Monochromatic means one colour, in lighter and darker tones. Red, yellow and blue are three different colours."
+      },
+      "af": {
+        "prompt": "'n Monochromatiese kunswerk kan rooi, geel en blou saam gebruik.",
+        "hint": "Dink aan wat 'mono' beteken.",
+        "why": "Onwaar. Monochromaties beteken een kleur, in ligter en donkerder tone. Rooi, geel en blou is drie verskillende kleure."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "ART_COLOUR_MIXUP"
+      }
     },
     {
       "id": "CAVISUAL-G7-T1-09-01-Q1",
@@ -471,6 +1143,157 @@
       "answer": "true"
     },
     {
+      "id": "CAVISUAL-G7-T1-09-01-Q4",
+      "objective": "CAVISUAL-G7-T1-09-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A clay sculpture shows three figures holding hands in a circle. What idea does this most likely stand for?",
+        "options": {
+          "a": "That clay is a heavy material to work with",
+          "b": "Unity and togetherness",
+          "c": "Three people waiting in a queue for a taxi",
+          "d": "A map of the town the artist lives in"
+        },
+        "hint": "Look past the objects to the idea they suggest.",
+        "why": "Figures joined hand in hand in a circle are a common symbol of unity and togetherness."
+      },
+      "af": {
+        "prompt": "'n Kleibeeldhouwerk wys drie figure wat hande vashou in 'n kring. Watter idee staan dit waarskynlik voor?",
+        "options": {
+          "a": "Dat klei 'n swaar materiaal is om mee te werk",
+          "b": "Eenheid en samehorigheid",
+          "c": "Drie mense wat in 'n tou vir 'n taxi wag",
+          "d": "'n Kaart van die dorp waar die kunstenaar woon"
+        },
+        "hint": "Kyk verby die voorwerpe na die idee wat hulle voorstel.",
+        "why": "Figure wat hand aan hand in 'n kring verbind is, is 'n bekende simbool van eenheid en samehorigheid."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_SYMBOL_LITERAL",
+        "c": "ART_SYMBOL_LITERAL",
+        "d": "ART_SYMBOL_LITERAL"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-09-01-Q5",
+      "objective": "CAVISUAL-G7-T1-09-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Figures for a group of musicians are made from earthenware. What is earthenware?",
+        "options": {
+          "a": "Clay that is shaped and then fired until hard",
+          "b": "Strips of newspaper glued in layers over a balloon or frame",
+          "c": "Thin wire bent and twisted into shapes",
+          "d": "A kind of paint for paper"
+        },
+        "hint": "It starts soft and ends hard.",
+        "why": "Earthenware is clay that is shaped and then fired (baked hard), for example in a kiln."
+      },
+      "af": {
+        "prompt": "Figure vir 'n groep musikante word van erdewerk (erdeware) gemaak. Wat is erdewerk (erdeware)?",
+        "options": {
+          "a": "Klei wat gevorm en dan hard gebak word",
+          "b": "Repe koerantpapier wat in lae oor 'n ballon of raam geplak word",
+          "c": "Dun draad wat in vorms gebuig en gedraai word",
+          "d": "'n Soort verf vir papier"
+        },
+        "hint": "Dit begin sag en eindig hard.",
+        "why": "Erdewerk (erdeware) is klei wat gevorm en dan gebak (hard gebrand) word, byvoorbeeld in 'n oond."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ART_3D_TERMS",
+        "c": "ART_3D_TERMS",
+        "d": "ART_3D_TERMS"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-09-01-Q6",
+      "objective": "CAVISUAL-G7-T1-09-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a clay group of musicians, all the figures share the same rounded shapes, the same brown colour and similar poses. Which design principle does this create?",
+        "options": {
+          "a": "Contrast",
+          "b": "Harmony",
+          "c": "Emphasis",
+          "d": "Proportion"
+        },
+        "hint": "Do the parts look as if they belong together or stand apart?",
+        "why": "Parts that share shapes, colours and poses look as if they belong together. This is harmony."
+      },
+      "af": {
+        "prompt": "In 'n kleigroep musikante het al die figure dieselfde ronde vorms, dieselfde bruin kleur en soortgelyke houdings. Watter ontwerpbeginsel skep dit?",
+        "options": {
+          "a": "Kontras",
+          "b": "Harmonie",
+          "c": "Klem",
+          "d": "Proporsie"
+        },
+        "hint": "Lyk die dele asof hulle bymekaar hoort of asof hulle apart staan?",
+        "why": "Dele met dieselfde vorms, kleure en houdings lyk asof hulle bymekaar hoort. Dit is harmonie."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_PRINCIPLE_MIXUP",
+        "c": "ART_PRINCIPLE_MIXUP",
+        "d": "ART_PRINCIPLE_MIXUP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-09-01-Q7",
+      "objective": "CAVISUAL-G7-T1-09-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Five clay dancers stand in a row, each with arms raised a little higher than the one before. Which design principle does this repeated, changing pose create?",
+        "options": {
+          "a": "Rhythm",
+          "b": "Proportion",
+          "c": "Texture",
+          "d": "Balance"
+        },
+        "hint": "Repeating something with a small change each time leads the eye along.",
+        "why": "A pose that repeats and changes step by step leads the eye along the row. This is rhythm."
+      },
+      "af": {
+        "prompt": "Vyf kleidansers staan in 'n ry, elkeen met die arms 'n bietjie hoër gelig as die een voor hom. Watter ontwerpbeginsel skep hierdie herhaalde, veranderende houding?",
+        "options": {
+          "a": "Ritme",
+          "b": "Proporsie",
+          "c": "Tekstuur",
+          "d": "Balans"
+        },
+        "hint": "Om iets te herhaal met elke keer 'n klein verandering, lei die oog saam.",
+        "why": "'n Houding wat herhaal en stap vir stap verander, lei die oog langs die ry. Dit is ritme."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ART_PRINCIPLE_MIXUP",
+        "c": "ART_ELEMENT_PRINCIPLE",
+        "d": "ART_PRINCIPLE_MIXUP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T1-09-01-Q8",
+      "objective": "CAVISUAL-G7-T1-09-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "In a group of figures, making one figure larger than the others can show that it is the most important.",
+        "hint": "Think about what size can say, not only what it shows.",
+        "why": "True. In symbolic language, size can show importance, so a larger figure can stand for the most important person."
+      },
+      "af": {
+        "prompt": "In 'n groep figure kan een figuur wat groter as die ander gemaak is, wys dat dit die belangrikste is.",
+        "hint": "Dink aan wat grootte kan sê, nie net wat dit wys nie.",
+        "why": "Waar. In simboliese taal kan grootte belangrikheid wys, so 'n groter figuur kan vir die belangrikste persoon staan."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "ART_SYMBOL_LITERAL"
+      }
+    },
+    {
       "id": "CAVISUAL-G7-T2-02-03-Q1",
       "objective": "CAVISUAL-G7-T2-02-03",
       "format": "match",
@@ -553,6 +1376,143 @@
         "why": "Komplementêre kleure lê oorkant mekaar op die kleurwiel."
       },
       "answer": "d"
+    },
+    {
+      "id": "CAVISUAL-G7-T2-02-03-Q4",
+      "objective": "CAVISUAL-G7-T2-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a still life, an artist paints bright oranges. Which background colour is the complementary colour of orange?",
+        "options": {
+          "a": "Blue",
+          "b": "Yellow",
+          "c": "Red",
+          "d": "Green"
+        },
+        "hint": "Look across the colour wheel, not next to orange.",
+        "why": "Blue sits opposite orange on the colour wheel, so it is orange's complementary colour and makes the fruit stand out."
+      },
+      "af": {
+        "prompt": "In 'n stillewe verf 'n kunstenaar helder lemoene. Watter agtergrondkleur is die komplementêre kleur van oranje?",
+        "options": {
+          "a": "Blou",
+          "b": "Geel",
+          "c": "Rooi",
+          "d": "Groen"
+        },
+        "hint": "Kyk oorkant op die kleurwiel, nie langs oranje nie.",
+        "why": "Blou is oorkant oranje op die kleurwiel, so dit is oranje se komplementêre kleur en laat die vrugte uitstaan."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ART_COLOUR_WHEEL",
+        "c": "ART_COLOUR_WHEEL",
+        "d": "ART_COLOUR_WHEEL"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T2-02-03-Q5",
+      "objective": "CAVISUAL-G7-T2-02-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "Purple is the complementary colour of green.",
+        "hint": "Find the colour opposite green on the colour wheel.",
+        "why": "False. Red is the complementary colour of green. Purple is the complementary colour of yellow."
+      },
+      "af": {
+        "prompt": "Pers is die komplementêre kleur van groen.",
+        "hint": "Soek die kleur oorkant groen op die kleurwiel.",
+        "why": "Onwaar. Rooi is die komplementêre kleur van groen. Pers is die komplementêre kleur van geel."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "ART_COLOUR_WHEEL"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T2-02-03-Q6",
+      "objective": "CAVISUAL-G7-T2-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Each complementary pair on the colour wheel is made of one primary colour and ...",
+        "options": {
+          "a": "another primary colour",
+          "b": "the secondary colour mixed from the other two primaries",
+          "c": "black or white",
+          "d": "a lighter tint of that same primary colour, made by adding white"
+        },
+        "hint": "Think of red and green: which colours mix to make green?",
+        "why": "Each pair is one primary colour and the secondary colour made from the other two primaries: red and green (yellow + blue), blue and orange (red + yellow), yellow and purple (red + blue)."
+      },
+      "af": {
+        "prompt": "Elke komplementêre paar op die kleurwiel bestaan uit een primêre kleur en ...",
+        "options": {
+          "a": "nog 'n primêre kleur",
+          "b": "die sekondêre kleur wat van die ander twee primêre kleure gemeng word",
+          "c": "swart of wit",
+          "d": "'n ligter tint van daardie selfde primêre kleur, gemaak deur wit by te voeg"
+        },
+        "hint": "Dink aan rooi en groen: watter kleure meng om groen te maak?",
+        "why": "Elke paar is een primêre kleur en die sekondêre kleur wat van die ander twee primêre kleure gemeng word: rooi en groen (geel + blou), blou en oranje (rooi + geel), geel en pers (rooi + blou)."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_COLOUR_WHEEL",
+        "c": "ART_COLOUR_MIXUP",
+        "d": "ART_COLOUR_MIXUP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T2-02-03-Q7",
+      "objective": "CAVISUAL-G7-T2-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What usually happens when two complementary colours, such as red and green, are mixed together in about equal amounts?",
+        "options": {
+          "a": "They make a bright yellow",
+          "b": "They make a dull brown or grey",
+          "c": "They make pure white",
+          "d": "They make a tint of red"
+        },
+        "hint": "Opposite colours cancel out each other's brightness.",
+        "why": "Mixing complementary colours dulls them, so they usually make a brownish or greyish colour."
+      },
+      "af": {
+        "prompt": "Wat gebeur gewoonlik wanneer twee komplementêre kleure, soos rooi en groen, in omtrent gelyke hoeveelhede gemeng word?",
+        "options": {
+          "a": "Hulle maak 'n helder geel",
+          "b": "Hulle maak 'n dowwe bruin of grys",
+          "c": "Hulle maak suiwer wit",
+          "d": "Hulle maak 'n tint van rooi"
+        },
+        "hint": "Teenoorgestelde kleure kanselleer mekaar se helderheid.",
+        "why": "Om komplementêre kleure te meng, maak hulle dof, so hulle maak gewoonlik 'n bruinerige of gryserige kleur."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_COLOUR_WHEEL",
+        "c": "ART_COLOUR_MIXUP",
+        "d": "ART_COLOUR_MIXUP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T2-02-03-Q8",
+      "objective": "CAVISUAL-G7-T2-02-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "A small patch of orange in a painting that is mostly blue can create emphasis.",
+        "hint": "Think about how opposite colours look side by side.",
+        "why": "True. Orange and blue are complementary, so a small patch of orange stands out strongly against the blue and draws the eye."
+      },
+      "af": {
+        "prompt": "'n Klein kolletjie oranje in 'n skildery wat meestal blou is, kan klem skep.",
+        "hint": "Dink aan hoe teenoorgestelde kleure langs mekaar lyk.",
+        "why": "Waar. Oranje en blou is komplementêr, so 'n klein kolletjie oranje staan sterk uit teen die blou en trek die oog."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "ART_COLOUR_EFFECT"
+      }
     },
     {
       "id": "CAVISUAL-G7-T2-02-07-Q1",
@@ -651,6 +1611,151 @@
       "answer": ["b", "c", "a", "d"]
     },
     {
+      "id": "CAVISUAL-G7-T2-02-07-Q4",
+      "objective": "CAVISUAL-G7-T2-02-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a still life, all the objects are drawn in the same style and similar colours, and they overlap so they look like one group. Which design principle is this?",
+        "options": {
+          "a": "Unity",
+          "b": "Rhythm",
+          "c": "Contrast",
+          "d": "Emphasis"
+        },
+        "hint": "Do the parts look like one whole?",
+        "why": "When all the parts work together and look like one whole, the artwork has unity."
+      },
+      "af": {
+        "prompt": "In 'n stillewe word al die voorwerpe in dieselfde styl en soortgelyke kleure geteken, en hulle oorvleuel sodat hulle soos een groep lyk. Watter ontwerpbeginsel is dit?",
+        "options": {
+          "a": "Eenheid",
+          "b": "Ritme",
+          "c": "Kontras",
+          "d": "Klem"
+        },
+        "hint": "Lyk die dele soos een geheel?",
+        "why": "Wanneer al die dele saamwerk en soos een geheel lyk, het die kunswerk eenheid."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ART_PRINCIPLE_MIXUP",
+        "c": "ART_PRINCIPLE_MIXUP",
+        "d": "ART_PRINCIPLE_MIXUP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T2-02-07-Q5",
+      "objective": "CAVISUAL-G7-T2-02-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "An artist wants a darker shade of blue for the shadow under a jug. What should she add to the blue?",
+        "options": {
+          "a": "A little white",
+          "b": "A little black",
+          "c": "A little yellow"
+        },
+        "hint": "A shade is darker than the colour you start with.",
+        "why": "A shade is made by adding black. Adding white would make a tint, and yellow would turn the blue green."
+      },
+      "af": {
+        "prompt": "'n Kunstenaar wil 'n donkerder skakering blou hê vir die skaduwee onder 'n beker. Wat moet sy by die blou voeg?",
+        "options": {
+          "a": "'n Bietjie wit",
+          "b": "'n Bietjie swart",
+          "c": "'n Bietjie geel"
+        },
+        "hint": "'n Skakering is donkerder as die kleur waarmee jy begin.",
+        "why": "'n Skakering word gemaak deur swart by te voeg. Wit sou 'n tint maak, en geel sou die blou groen maak."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_COLOUR_MIXUP",
+        "c": "ART_COLOUR_WHEEL"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T2-02-07-Q6",
+      "objective": "CAVISUAL-G7-T2-02-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Pink is a tint of red. Which of these is also a tint?",
+        "options": {
+          "a": "Navy blue: blue with some black added",
+          "b": "Light blue: blue with white added",
+          "c": "Green: blue with yellow added",
+          "d": "Brown: red with green added"
+        },
+        "hint": "Think about what is added to red to make pink.",
+        "why": "A tint is a colour with white added, so light blue (blue + white) is a tint."
+      },
+      "af": {
+        "prompt": "Pienk is 'n tint van rooi. Watter van hierdie is ook 'n tint?",
+        "options": {
+          "a": "Vlootblou: blou met swart bygevoeg",
+          "b": "Ligblou: blou met wit bygevoeg",
+          "c": "Groen: blou met geel bygevoeg",
+          "d": "Bruin: rooi met groen bygevoeg"
+        },
+        "hint": "Dink aan wat by rooi gevoeg word om pienk te maak.",
+        "why": "'n Tint is 'n kleur met wit bygevoeg, so ligblou (blou + wit) is 'n tint."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_COLOUR_MIXUP",
+        "c": "ART_COLOUR_WHEEL",
+        "d": "ART_COLOUR_WHEEL"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T2-02-07-Q7",
+      "objective": "CAVISUAL-G7-T2-02-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "A tonal range shows many different colours side by side.",
+        "hint": "Think about what 'tonal' refers to.",
+        "why": "False. A tonal range shows one colour in steps from light to dark, using tints and shades."
+      },
+      "af": {
+        "prompt": "'n Tonale reeks wys baie verskillende kleure langs mekaar.",
+        "hint": "Dink aan waarna 'tonaal' verwys.",
+        "why": "Onwaar. 'n Tonale reeks wys een kleur in stappe van lig na donker, met tinte en skakerings."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "ART_COLOUR_MIXUP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T2-02-07-Q8",
+      "objective": "CAVISUAL-G7-T2-02-07",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which choices help to create unity in an artwork?",
+        "options": {
+          "a": "Repeating similar colours across the whole picture",
+          "b": "Using one drawing style for all the objects",
+          "c": "Grouping or overlapping objects so they belong together",
+          "d": "Drawing every object in a completely different style",
+          "e": "Spreading objects far apart with nothing linking them"
+        },
+        "hint": "Unity makes the parts look as if they belong to one whole.",
+        "why": "Repeating similar colours, keeping one style and grouping objects make the parts belong together. Very different styles and scattered objects pull the work apart."
+      },
+      "af": {
+        "prompt": "Watter keuses help om eenheid in 'n kunswerk te skep?",
+        "options": {
+          "a": "Soortgelyke kleure oor die hele prent herhaal",
+          "b": "Een tekenstyl vir al die voorwerpe gebruik",
+          "c": "Voorwerpe groepeer of laat oorvleuel sodat hulle bymekaar hoort",
+          "d": "Elke voorwerp in 'n heeltemal ander styl teken",
+          "e": "Voorwerpe ver uitmekaar versprei met niks wat hulle verbind nie"
+        },
+        "hint": "Eenheid laat die dele lyk asof hulle aan een geheel behoort.",
+        "why": "Om soortgelyke kleure te herhaal, een styl te hou en voorwerpe te groepeer, laat die dele bymekaar hoort. Heel verskillende style en verspreide voorwerpe trek die werk uitmekaar."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
       "id": "CAVISUAL-G7-T3-03-01-Q1",
       "objective": "CAVISUAL-G7-T3-03-01",
       "format": "choose_all",
@@ -725,6 +1830,157 @@
       "answer": "true"
     },
     {
+      "id": "CAVISUAL-G7-T3-03-01-Q4",
+      "objective": "CAVISUAL-G7-T3-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "For a pattern, a learner traces a window shape, then flips the tracing over each time, so every second window faces the other way. What kind of repeat is this?",
+        "options": {
+          "a": "A mirror repeat",
+          "b": "A block repeat, with every shape the same way up",
+          "c": "A random scatter with no repeat",
+          "d": "An organic shape"
+        },
+        "hint": "What happens to a shape when it is flipped over?",
+        "why": "Flipping the shape each time makes every second one a mirror image, so this is a mirror repeat."
+      },
+      "af": {
+        "prompt": "Vir 'n patroon trek 'n leerder 'n venstervorm oor, en draai die oortreksel dan elke keer om, sodat elke tweede venster na die ander kant kyk. Watter soort herhaling is dit?",
+        "options": {
+          "a": "'n Spieëlherhaling",
+          "b": "'n Blokherhaling, met elke vorm dieselfde kant bo",
+          "c": "'n Lukrake verspreiding sonder herhaling",
+          "d": "'n Organiese vorm"
+        },
+        "hint": "Wat gebeur met 'n vorm as dit omgedraai word?",
+        "why": "Om die vorm elke keer om te draai, maak elke tweede een 'n spieëlbeeld, so dit is 'n spieëlherhaling."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ART_PATTERN_REPEAT",
+        "c": "ART_PATTERN_REPEAT",
+        "d": "ART_SHAPE_MIXUP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T3-03-01-Q5",
+      "objective": "CAVISUAL-G7-T3-03-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A collage made only from light, medium and dark brown paper has a monochromatic colour scheme.",
+        "hint": "How many different colours are used?",
+        "why": "True. Light, medium and dark brown are tones of one colour, so the collage is monochromatic."
+      },
+      "af": {
+        "prompt": "'n Collage wat net van ligbruin, middelbruin en donkerbruin papier gemaak is, het 'n monochromatiese kleurskema.",
+        "hint": "Hoeveel verskillende kleure word gebruik?",
+        "why": "Waar. Ligbruin, middelbruin en donkerbruin is tone van een kleur, so die collage is monochromaties."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "ART_COLOUR_MIXUP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T3-03-01-Q6",
+      "objective": "CAVISUAL-G7-T3-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a paper-cut collage of an old railway station, which part would most likely be cut as an organic shape?",
+        "options": {
+          "a": "The rectangular windows",
+          "b": "The triangular roof",
+          "c": "The tree growing beside the station",
+          "d": "The round clock face above the main entrance door"
+        },
+        "hint": "Organic shapes are irregular, like things that grow.",
+        "why": "A tree has free-flowing, irregular edges, so it is an organic shape. Rectangles, triangles and circles are geometric."
+      },
+      "af": {
+        "prompt": "In 'n geknipte papiercollage van 'n ou spoorwegstasie, watter deel sal waarskynlik as 'n organiese vorm geknip word?",
+        "options": {
+          "a": "Die reghoekige vensters",
+          "b": "Die driehoekige dak",
+          "c": "Die boom wat langs die stasie groei",
+          "d": "Die ronde horlosie bo die hoofingang"
+        },
+        "hint": "Organiese vorms is onreëlmatig, soos dinge wat groei.",
+        "why": "'n Boom het vrylopende, onreëlmatige rande, so dit is 'n organiese vorm. Reghoeke, driehoeke en sirkels is geometries."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "ART_SHAPE_MIXUP",
+        "b": "ART_SHAPE_MIXUP",
+        "d": "ART_SHAPE_MIXUP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T3-03-01-Q7",
+      "objective": "CAVISUAL-G7-T3-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "To show the rough bricks of an old building in a paper collage, which paper would work best?",
+        "options": {
+          "a": "Smooth, shiny gift-wrap paper",
+          "b": "Paper with a rubbing taken from a rough brick wall",
+          "c": "Clear plastic film",
+          "d": "Plain white printer paper"
+        },
+        "hint": "Which surface looks most like the bricks?",
+        "why": "A rubbing taken from a rough brick wall carries the real bumpy texture, so it shows the bricks best."
+      },
+      "af": {
+        "prompt": "Om die growwe bakstene van 'n ou gebou in 'n papiercollage te wys, watter papier sal die beste werk?",
+        "options": {
+          "a": "Gladde, blink geskenkpapier",
+          "b": "Papier met 'n vryfsel van 'n growwe baksteenmuur",
+          "c": "Deursigtige plastiekfilm",
+          "d": "Gewone wit drukkerpapier"
+        },
+        "hint": "Watter oppervlak lyk die meeste soos die bakstene?",
+        "why": "'n Vryfsel wat van 'n growwe baksteenmuur geneem is, dra die regte bulterige tekstuur, so dit wys die bakstene die beste."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_TEXTURE_LINK",
+        "c": "ART_TEXTURE_LINK",
+        "d": "ART_TEXTURE_LINK"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T3-03-01-Q8",
+      "objective": "CAVISUAL-G7-T3-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Under the teacher's supervision, learners cut paper shapes with a craft knife for their collage. Which is the safest way to work?",
+        "options": {
+          "a": "Cut on a cutting mat, away from the body, other hand behind the blade",
+          "b": "Cut on the bare desk, pulling the blade towards the body",
+          "c": "Hold the paper up in the air and cut through it quickly",
+          "d": "Leave the blade open on the desk between cuts so it is ready"
+        },
+        "hint": "Think about where the blade is going and where the other hand is.",
+        "why": "A cutting mat protects the desk, and cutting away from the body with the other hand behind the blade keeps fingers safe."
+      },
+      "af": {
+        "prompt": "Onder die onderwyser se toesig sny leerders papiervorms met 'n snymes vir hul collage. Wat is die veiligste manier om te werk?",
+        "options": {
+          "a": "Sny op 'n snymat, weg van die liggaam, ander hand agter die lem",
+          "b": "Sny op die kaal lessenaar en trek die lem na die liggaam toe",
+          "c": "Hou die papier in die lug en sny vinnig daardeur",
+          "d": "Los die lem oop op die lessenaar tussen snye sodat dit gereed is"
+        },
+        "hint": "Dink aan waarheen die lem gaan en waar die ander hand is.",
+        "why": "'n Snymat beskerm die lessenaar, en om weg van die liggaam te sny met die ander hand agter die lem, hou vingers veilig."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ART_TOOL_SAFETY",
+        "c": "ART_TOOL_SAFETY",
+        "d": "ART_TOOL_SAFETY"
+      }
+    },
+    {
       "id": "CAVISUAL-G7-T3-04-01-Q1",
       "objective": "CAVISUAL-G7-T3-04-01",
       "format": "choose_all",
@@ -795,6 +2051,161 @@
         "why": "Respek vir ander se menings is deel van gesprekke oor kuns."
       },
       "answer": "true"
+    },
+    {
+      "id": "CAVISUAL-G7-T3-04-01-Q4",
+      "objective": "CAVISUAL-G7-T3-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which sentence describes a building using art elements?",
+        "options": {
+          "a": "The building is the best one in the whole town.",
+          "b": "It has tall vertical lines and smooth, white walls.",
+          "c": "A rich family probably built it a long time ago.",
+          "d": "It would be a nice place to live."
+        },
+        "hint": "Art elements include line, shape, colour and texture.",
+        "why": "Lines, colour and smooth texture are art elements, so this sentence describes. The others judge, guess or give a wish."
+      },
+      "af": {
+        "prompt": "Watter sin beskryf 'n gebou met kunselemente?",
+        "options": {
+          "a": "Die gebou is die beste een in die hele dorp.",
+          "b": "Dit het hoë vertikale lyne en gladde, wit mure.",
+          "c": "'n Ryk gesin het dit waarskynlik lank gelede gebou.",
+          "d": "Dit sal 'n lekker plek wees om te woon."
+        },
+        "hint": "Kunselemente sluit lyn, vorm, kleur en tekstuur in.",
+        "why": "Lyne, kleur en gladde tekstuur is kunselemente, so hierdie sin beskryf. Die ander oordeel, raai of gee 'n wens."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_LOOKING_STEPS",
+        "c": "ART_LOOKING_STEPS",
+        "d": "ART_LOOKING_STEPS"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T3-04-01-Q5",
+      "objective": "CAVISUAL-G7-T3-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Two learners disagree about a woven basket: one finds it beautiful and the other does not. Which reply shows respect for the other person's opinion?",
+        "options": {
+          "a": "'That opinion does not count.'",
+          "b": "'I see it differently. Tell me what you notice in it.'",
+          "c": "'There is only one correct answer about art.'"
+        },
+        "hint": "Respect means listening, even when you see it differently.",
+        "why": "Saying you see it differently and asking what the other person notices respects their opinion and keeps the talk going."
+      },
+      "af": {
+        "prompt": "Twee leerders verskil oor 'n gevlegte mandjie: een vind dit mooi en die ander nie. Watter antwoord wys respek vir die ander persoon se mening?",
+        "options": {
+          "a": "'Daardie mening tel nie.'",
+          "b": "'Ek sien dit anders. Vertel my wat jy daarin raaksien.'",
+          "c": "'Daar is net een korrekte antwoord oor kuns.'"
+        },
+        "hint": "Respek beteken om te luister, selfs wanneer jy dit anders sien.",
+        "why": "Om te sê jy sien dit anders en te vra wat die ander persoon raaksien, respekteer hul mening en hou die gesprek aan die gang."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_ONE_MEANING",
+        "c": "ART_ONE_MEANING"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T3-04-01-Q6",
+      "objective": "CAVISUAL-G7-T3-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "An artist runs free weekend classes where young people learn traditional pottery. Which role is the artist playing in society?",
+        "options": {
+          "a": "Keeping the pottery methods secret from everyone else",
+          "b": "Passing on heritage skills",
+          "c": "Recording the weather for the town every weekend",
+          "d": "Making sure that only adults are allowed to make pottery"
+        },
+        "hint": "What is being handed on, and to whom?",
+        "why": "Teaching traditional skills to young people passes heritage on to the next generation."
+      },
+      "af": {
+        "prompt": "'n Kunstenaar bied gratis naweekklasse aan waar jongmense tradisionele pottebakkery leer. Watter rol speel die kunstenaar in die samelewing?",
+        "options": {
+          "a": "Die pottebakmetodes vir almal anders geheim hou",
+          "b": "Erfenisvaardighede oordra",
+          "c": "Elke naweek die weer vir die dorp aanteken",
+          "d": "Sorg dat net volwassenes toegelaat word om potte te maak"
+        },
+        "hint": "Wat word oorgedra, en aan wie?",
+        "why": "Om tradisionele vaardighede aan jongmense te leer, dra erfenis aan die volgende geslag oor."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "ART_ROLE_MIXUP",
+        "c": "ART_ROLE_MIXUP",
+        "d": "ART_ROLE_MIXUP"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T3-04-01-Q7",
+      "objective": "CAVISUAL-G7-T3-04-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each question about a building to the kind of looking it does.",
+        "options": {
+          "a": "What shapes and lines can be seen in this building?",
+          "b": "What might this building say about the people who built it?",
+          "c": "Does the design work well for the people who use it?"
+        },
+        "targets": {
+          "p": "Judging",
+          "q": "Describing",
+          "r": "Interpreting"
+        },
+        "hint": "Is it about what is seen, what it might mean, or how good it is?",
+        "why": "Asking what can be seen is describing, asking what it might say about its builders is interpreting, and asking whether the design works well is judging."
+      },
+      "af": {
+        "prompt": "Pas elke vraag oor 'n gebou by die soort kyk wat dit doen.",
+        "options": {
+          "a": "Watter vorms en lyne kan in hierdie gebou gesien word?",
+          "b": "Wat kan hierdie gebou oor die mense sê wat dit gebou het?",
+          "c": "Werk die ontwerp goed vir die mense wat dit gebruik?"
+        },
+        "targets": {
+          "p": "Beoordeel",
+          "q": "Beskryf",
+          "r": "Vertolk"
+        },
+        "hint": "Gaan dit oor wat gesien word, wat dit kan beteken, of hoe goed dit is?",
+        "why": "Om te vra wat gesien kan word, is beskryf, om te vra wat dit oor die bouers kan sê, is vertolk, en om te vra of die ontwerp goed werk, is beoordeel."
+      },
+      "answer": {
+        "a": "q",
+        "b": "r",
+        "c": "p"
+      }
+    },
+    {
+      "id": "CAVISUAL-G7-T3-04-01-Q8",
+      "objective": "CAVISUAL-G7-T3-04-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Buildings, like crafts, can be part of a community's heritage.",
+        "hint": "Heritage is what a community values and passes on.",
+        "why": "True. Old buildings, like crafts, can carry a community's history and identity, so they can be part of its heritage."
+      },
+      "af": {
+        "prompt": "Geboue, soos kunsvlyt, kan deel van 'n gemeenskap se erfenis wees.",
+        "hint": "Erfenis is wat 'n gemeenskap waardeer en oordra.",
+        "why": "Waar. Ou geboue kan, soos kunsvlyt, 'n gemeenskap se geskiedenis en identiteit dra, so hulle kan deel van sy erfenis wees."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "ART_HERITAGE"
+      }
     },
     {
       "id": "CAVISUAL-G7-T4-01-01-Q1",

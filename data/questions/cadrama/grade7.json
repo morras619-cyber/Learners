@@ -51,6 +51,42 @@
     "DRAMA_VOCAL_SKILL_MIXUP": {
       "en": "Mixes up voice skills: breathing, resonance, articulation and projection.",
       "af": "Verwar stemvaardighede: asemhaling, resonansie, artikulasie en projeksie."
+    },
+    "DRAMA_STORY_STRUCTURE": {
+      "en": "Mixes up the beginning, middle and end of a storyline, or which of who, what, where and when a detail answers.",
+      "af": "Verwar die begin, middel en einde van 'n storielyn, of watter van wie, wat, waar en wanneer 'n besonderheid beantwoord."
+    },
+    "DRAMA_WARMUP_PURPOSE": {
+      "en": "Does not yet link a warm-up (relaxation, breathing, imagery, mirror work, trust exercises) to what it trains.",
+      "af": "Verbind nog nie 'n opwarming (ontspanning, asemhaling, beelde, spieëlwerk, vertrouensoefeninge) met wat dit oefen nie."
+    },
+    "DRAMA_SPACE_TERMS": {
+      "en": "Mixes up how actors use stage space: levels, proximity, focus points and where the audience sits.",
+      "af": "Verwar hoe akteurs die verhoogruimte gebruik: vlakke, nabyheid, fokuspunte en waar die gehoor sit."
+    },
+    "DRAMA_TABLEAU_READING": {
+      "en": "Reads a tableau only as a picture of bodies, not for the moment or meaning it shows.",
+      "af": "Lees 'n tableau net as 'n prent van liggame, nie vir die oomblik of betekenis wat dit wys nie."
+    },
+    "DRAMA_PRODUCTION_MIXUP": {
+      "en": "Mixes up costumes, props, special effects, mime and accompaniment.",
+      "af": "Verwar kostuums, rekwisiete, spesiale effekte, mimiek en begeleiding."
+    },
+    "DRAMA_AUDIENCE_LINK": {
+      "en": "Does not yet see how actors and audience affect each other during a performance.",
+      "af": "Sien nog nie hoe akteurs en gehoor mekaar tydens 'n opvoering beïnvloed nie."
+    },
+    "DRAMA_RESEARCH_SOURCE": {
+      "en": "Does not yet tell a reliable research source apart from a guess or a rumour.",
+      "af": "Onderskei nog nie 'n betroubare navorsingsbron van 'n raaiskoot of 'n gerug nie."
+    },
+    "DRAMA_SAFETY": {
+      "en": "Does not yet choose the safe way to make a stage effect or use equipment.",
+      "af": "Kies nog nie die veilige manier om 'n verhoogeffek te maak of toerusting te gebruik nie."
+    },
+    "DRAMA_TERM_MIXUP": {
+      "en": "Mixes up two drama words taught close together (for example tableau, dialogue, mime, imagery).",
+      "af": "Verwar twee dramawoorde wat naby mekaar geleer word (byvoorbeeld tableau, dialoog, mimiek, beelde)."
     }
   },
   "questions": [
@@ -127,6 +163,164 @@
       "answer": "true"
     },
     {
+      "id": "CADRAMA-G7-T1-01-02-Q4",
+      "objective": "CADRAMA-G7-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A group plans a drama: 'Two cousins find a lost puppy on the beach.' Which question has the group not answered yet?",
+        "options": {
+          "a": "Who is in it?",
+          "b": "When does it happen?",
+          "c": "Where does it happen?",
+          "d": "What happens?"
+        },
+        "hint": "Check each of the four W questions against the sentence.",
+        "why": "The cousins answer who, finding the puppy answers what, and the beach answers where. Nothing says when it happens."
+      },
+      "af": {
+        "prompt": "'n Groep beplan 'n drama: 'Twee neefs kry 'n verlore hondjie op die strand.' Watter vraag het die groep nog nie beantwoord nie?",
+        "options": {
+          "a": "Wie is daarin?",
+          "b": "Wanneer gebeur dit?",
+          "c": "Waar vind dit plaas?",
+          "d": "Wat gebeur?"
+        },
+        "hint": "Toets elkeen van die vier W-vrae teen die sin.",
+        "why": "Die neefs beantwoord wie, om die hondjie te kry, beantwoord wat, en die strand beantwoord waar. Niks sê wanneer dit gebeur nie."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_STORY_STRUCTURE",
+        "c": "DRAMA_STORY_STRUCTURE",
+        "d": "DRAMA_STORY_STRUCTURE"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T1-01-02-Q5",
+      "objective": "CADRAMA-G7-T1-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Slow, deep breaths that fill the lower ribs give an actor's voice more support than quick, shallow breaths high in the chest.",
+        "hint": "Think about which breath gives the voice more air to work with.",
+        "why": "True. Deep, controlled breathing gives the voice a steady supply of air, so it sounds stronger and lasts longer."
+      },
+      "af": {
+        "prompt": "Stadige, diep asemteue wat die onderste ribbes vul, gee 'n akteur se stem meer steun as vinnige, vlak asemteue hoog in die bors.",
+        "hint": "Dink aan watter asemteug die stem meer lug gee om mee te werk.",
+        "why": "Waar. Diep, beheerde asemhaling gee die stem 'n bestendige toevoer van lug, sodat dit sterker klink en langer hou."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "DRAMA_VOCAL_SKILL_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T1-01-02-Q6",
+      "objective": "CADRAMA-G7-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a warm-up the teacher says, 'Walk as if you are wading through thick mud.' What is this warm-up using?",
+        "options": {
+          "a": "Resonance, to make the voice fuller",
+          "b": "A tableau of the scene",
+          "c": "Imagery",
+          "d": "Dialogue between characters"
+        },
+        "hint": "The actors move as if something were really there.",
+        "why": "This is imagery: actors picture something that is not there, and it changes how the body moves."
+      },
+      "af": {
+        "prompt": "In 'n opwarming sê die onderwyser: 'Loop asof julle deur dik modder waad.' Wat gebruik hierdie opwarming?",
+        "options": {
+          "a": "Resonansie, om die stem voller te maak",
+          "b": "'n Tableau van die toneel",
+          "c": "Beelde",
+          "d": "Dialoog tussen karakters"
+        },
+        "hint": "Die akteurs beweeg asof iets regtig daar is.",
+        "why": "Dit is die gebruik van beelde: akteurs stel hulle iets voor wat nie daar is nie, en dit verander hoe die liggaam beweeg."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "DRAMA_BODY_VOICE",
+        "b": "DRAMA_TERM_MIXUP",
+        "d": "DRAMA_TERM_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T1-01-02-Q7",
+      "objective": "CADRAMA-G7-T1-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Actors hum 'mmm' with their lips closed and feel a buzz in the lips, nose and chest. Which voice skill are they warming up?",
+        "options": {
+          "a": "Articulation",
+          "b": "Pace",
+          "c": "Resonance",
+          "d": "Projection"
+        },
+        "hint": "Which skill is about the voice vibrating in the body?",
+        "why": "Humming lets the sound vibrate in the spaces of the head and chest. This trains resonance, which makes the voice full."
+      },
+      "af": {
+        "prompt": "Akteurs neurie 'mmm' met toe lippe en voel 'n gegons in die lippe, neus en bors. Watter stemvaardigheid word opgewarm?",
+        "options": {
+          "a": "Artikulasie",
+          "b": "Pas",
+          "c": "Resonansie",
+          "d": "Projeksie"
+        },
+        "hint": "Watter vaardigheid gaan oor die stem wat in die liggaam vibreer?",
+        "why": "Neurie laat die klank in die ruimtes van die kop en bors vibreer. Dit oefen resonansie, wat die stem vol maak."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "DRAMA_VOCAL_SKILL_MIXUP",
+        "b": "DRAMA_VOICE_TERMS",
+        "d": "DRAMA_VOCAL_SKILL_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T1-01-02-Q8",
+      "objective": "CADRAMA-G7-T1-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each moment of this drama to its part of the storyline.",
+        "options": {
+          "a": "Thandi walks into the school hall to practise her speech.",
+          "b": "The lights go out just as she starts.",
+          "c": "She finishes her speech by torchlight and everyone claps."
+        },
+        "targets": {
+          "p": "End",
+          "q": "Beginning",
+          "r": "Middle"
+        },
+        "hint": "Where does a story start, where does trouble come, and how does it finish?",
+        "why": "Thandi arriving to practise sets the scene (beginning). The lights going out is the problem (middle). Finishing by torchlight solves it (end)."
+      },
+      "af": {
+        "prompt": "Pas elke oomblik van hierdie drama by sy deel van die storielyn.",
+        "options": {
+          "a": "Thandi stap die skoolsaal binne om haar toespraak te oefen.",
+          "b": "Die ligte gaan af net toe sy begin.",
+          "c": "Sy maak haar toespraak by flitslig klaar en almal klap hande."
+        },
+        "targets": {
+          "p": "Einde",
+          "q": "Begin",
+          "r": "Middel"
+        },
+        "hint": "Waar begin 'n storie, waar kom die moeilikheid, en hoe eindig dit?",
+        "why": "Thandi wat kom oefen, stel die toneel (begin). Die ligte wat afgaan, is die probleem (middel). Om by flitslig klaar te maak, los dit op (einde)."
+      },
+      "answer": {
+        "a": "q",
+        "b": "r",
+        "c": "p"
+      }
+    },
+    {
       "id": "CADRAMA-G7-T1-01-03-Q1",
       "objective": "CADRAMA-G7-T1-01-03",
       "format": "choose_one",
@@ -197,6 +391,150 @@
         "why": "Vlakke, uitdrukkings en oop liggame maak 'n tableau maklik om te lees."
       },
       "answer": ["a", "c", "d"]
+    },
+    {
+      "id": "CADRAMA-G7-T1-01-03-Q4",
+      "objective": "CADRAMA-G7-T1-01-03",
+      "format": "order",
+      "en": {
+        "prompt": "A group tells a story in three tableaux. Put the tableaux in story order.",
+        "options": {
+          "a": "The children help the neighbour replant the flattened beans.",
+          "b": "Children play soccer in the street.",
+          "c": "The ball lands in a neighbour's bean patch and everyone freezes, shocked."
+        },
+        "hint": "What must happen first for the others to make sense?",
+        "why": "First the children play, then the ball lands in the garden and everyone freezes in shock, and last they help fix the garden."
+      },
+      "af": {
+        "prompt": "'n Groep vertel 'n storie in drie tableaux. Rangskik die tableaux in die volgorde van die storie.",
+        "options": {
+          "a": "Die kinders help die buurman om die platgetrapte boontjies weer te plant.",
+          "b": "Kinders speel sokker in die straat.",
+          "c": "Die bal land in 'n buurman se boontjiebedding en almal vries, geskok."
+        },
+        "hint": "Wat moet eerste gebeur sodat die ander sin maak?",
+        "why": "Eers speel die kinders, dan land die bal in die tuin en almal vries geskok, en laaste help hulle om die tuin reg te maak."
+      },
+      "answer": ["b", "c", "a"]
+    },
+    {
+      "id": "CADRAMA-G7-T1-01-03-Q5",
+      "objective": "CADRAMA-G7-T1-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a tableau, one actor stands on a chair while the others crouch low around her, looking up. What does this most likely show?",
+        "options": {
+          "a": "That she is the tallest actor and needs the chair to be seen",
+          "b": "That she has the most power in this moment",
+          "c": "That the scene is about chairs",
+          "d": "That the others are resting"
+        },
+        "hint": "Think about what high and low positions can say about the characters.",
+        "why": "A character placed high, with others low and looking up, usually shows power or importance in that moment."
+      },
+      "af": {
+        "prompt": "In 'n tableau staan een akteur op 'n stoel terwyl die ander laag om haar hurk en opkyk. Wat wys dit waarskynlik?",
+        "options": {
+          "a": "Dat sy die langste akteur is en die stoel nodig het om gesien te word",
+          "b": "Dat sy op hierdie oomblik die meeste mag het",
+          "c": "Dat die toneel oor stoele gaan",
+          "d": "Dat die ander rus"
+        },
+        "hint": "Dink aan wat hoë en lae posisies oor die karakters kan sê.",
+        "why": "'n Karakter wat hoog geplaas is, met ander wat laag is en opkyk, wys gewoonlik mag of belangrikheid in daardie oomblik."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_TABLEAU_READING",
+        "c": "DRAMA_TABLEAU_READING",
+        "d": "DRAMA_TABLEAU_READING"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T1-01-03-Q6",
+      "objective": "CADRAMA-G7-T1-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why might a group make a series of tableaux before they act out a scene in full?",
+        "options": {
+          "a": "To learn every line of the script by heart before they move",
+          "b": "To plan the key moments of the story",
+          "c": "To choose which costumes and props to buy",
+          "d": "To warm up their voices for speaking"
+        },
+        "hint": "Think about planning the story before adding words and movement.",
+        "why": "A series of tableaux lets a group plan and show the key moments of the story clearly before they add words and movement."
+      },
+      "af": {
+        "prompt": "Hoekom sal 'n groep 'n reeks tableaux maak voordat hulle 'n toneel volledig opvoer?",
+        "options": {
+          "a": "Om elke reël van die teks uit die kop te leer voordat hulle beweeg",
+          "b": "Om die sleuteloomblikke van die storie te beplan",
+          "c": "Om te kies watter kostuums en rekwisiete om te koop",
+          "d": "Om hul stemme op te warm om te praat"
+        },
+        "hint": "Dink aan die storie beplan voordat woorde en beweging bygevoeg word.",
+        "why": "'n Reeks tableaux laat 'n groep die sleuteloomblikke van die storie duidelik beplan en wys voordat hulle woorde en beweging byvoeg."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_STORY_PURPOSE",
+        "c": "DRAMA_PRODUCTION_MIXUP",
+        "d": "DRAMA_WARMUP_PURPOSE"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T1-01-03-Q7",
+      "objective": "CADRAMA-G7-T1-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Before shaping scenes, actors breathe in slowly for four counts and out for four counts. What is the main aim?",
+        "options": {
+          "a": "To make the voice sound higher",
+          "b": "To learn the order of the scenes",
+          "c": "To relax and control the breath",
+          "d": "To practise speaking as fast as possible"
+        },
+        "hint": "Think about what calm, even breathing does for the body and the voice.",
+        "why": "Slow, counted breathing relaxes the body and gives control over the breath that supports the voice."
+      },
+      "af": {
+        "prompt": "Voordat hulle tonele vorm, asem akteurs stadig in vir vier tellings en uit vir vier tellings. Wat is die hoofdoel?",
+        "options": {
+          "a": "Om die stem hoër te laat klink",
+          "b": "Om die volgorde van die tonele te leer",
+          "c": "Om te ontspan en die asem te beheer",
+          "d": "Om te oefen om so vinnig moontlik te praat"
+        },
+        "hint": "Dink aan wat kalm, egalige asemhaling vir die liggaam en die stem doen.",
+        "why": "Stadige, getelde asemhaling ontspan die liggaam en gee beheer oor die asem wat die stem ondersteun."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "DRAMA_VOICE_TERMS",
+        "b": "DRAMA_WARMUP_PURPOSE",
+        "d": "DRAMA_VOICE_TERMS"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T1-01-03-Q8",
+      "objective": "CADRAMA-G7-T1-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "When a group changes from one tableau to the next, the change can show the audience that time has passed in the story.",
+        "hint": "Think of two frozen pictures from different moments.",
+        "why": "True. Each tableau is a different moment, so moving to a new one can show that time has moved on."
+      },
+      "af": {
+        "prompt": "Wanneer 'n groep van een tableau na die volgende verander, kan die verandering vir die gehoor wys dat tyd in die storie verbygegaan het.",
+        "hint": "Dink aan twee gevriesde prente van verskillende oomblikke.",
+        "why": "Waar. Elke tableau is 'n ander oomblik, so om na 'n nuwe een te skuif, kan wys dat tyd verbygegaan het."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "DRAMA_TABLEAU_READING"
+      }
     },
     {
       "id": "CADRAMA-G7-T1-01-04-Q1",
@@ -288,6 +626,164 @@
       "answer": "true"
     },
     {
+      "id": "CADRAMA-G7-T1-01-04-Q4",
+      "objective": "CADRAMA-G7-T1-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The theme of a drama is honesty. Which sentence states its message?",
+        "options": {
+          "a": "Honesty",
+          "b": "Honesty builds trust, even when it is hard.",
+          "c": "Two brothers and their grandmother, who run a small shop",
+          "d": "A small corner shop in Soweto"
+        },
+        "hint": "The message is what the audience should take away about the big idea.",
+        "why": "'Honesty' names the theme. The message is what the drama says about it: honesty builds trust, even when it is hard."
+      },
+      "af": {
+        "prompt": "Die tema van 'n drama is eerlikheid. Watter sin gee die boodskap?",
+        "options": {
+          "a": "Eerlikheid",
+          "b": "Eerlikheid bou vertroue, selfs wanneer dit moeilik is.",
+          "c": "Twee broers en hul ouma, wat saam 'n klein winkeltjie bestuur",
+          "d": "'n Klein hoekwinkeltjie in Soweto"
+        },
+        "hint": "Die boodskap is wat die gehoor oor die groot idee moet saamneem.",
+        "why": "'Eerlikheid' noem die tema. Die boodskap is wat die drama daaroor sê: eerlikheid bou vertroue, selfs wanneer dit moeilik is."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_ELEMENT_MIXUP",
+        "c": "DRAMA_ELEMENT_MIXUP",
+        "d": "DRAMA_ELEMENT_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T1-01-04-Q5",
+      "objective": "CADRAMA-G7-T1-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "An actor moves her arms slowly and smoothly, then suddenly fast and sharp. What is she exploring?",
+        "options": {
+          "a": "Articulation of her words",
+          "b": "Movement dynamics",
+          "c": "A frozen tableau of the scene",
+          "d": "The dialogue of her character"
+        },
+        "hint": "Think about the speed, strength and flow of the movement.",
+        "why": "Movement dynamics are the qualities of movement, such as slow or fast, smooth or sharp, light or strong."
+      },
+      "af": {
+        "prompt": "'n Akteur beweeg haar arms stadig en glad, en dan skielik vinnig en skerp. Wat verken sy?",
+        "options": {
+          "a": "Die artikulasie van haar woorde",
+          "b": "Bewegingsdinamika",
+          "c": "'n Gevriesde tableau van die toneel",
+          "d": "Die dialoog van haar karakter"
+        },
+        "hint": "Dink aan die spoed, krag en vloei van die beweging.",
+        "why": "Bewegingsdinamika is die eienskappe van beweging, soos stadig of vinnig, glad of skerp, lig of sterk."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_BODY_VOICE",
+        "c": "DRAMA_TERM_MIXUP",
+        "d": "DRAMA_TERM_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T1-01-04-Q6",
+      "objective": "CADRAMA-G7-T1-01-04",
+      "format": "match",
+      "en": {
+        "prompt": "Match each way of moving to the character it suits best.",
+        "options": {
+          "a": "Heavy, slow, dragging steps",
+          "b": "Quick, light, darting steps",
+          "c": "Strong, steady, upright steps"
+        },
+        "targets": {
+          "p": "A confident team captain",
+          "q": "A tired giant at the end of a long day",
+          "r": "A nervous little mouse"
+        },
+        "hint": "Think of weight, speed and strength.",
+        "why": "Heavy, slow steps suit a tired giant; quick, light steps suit a nervous mouse; strong, steady, upright steps suit a confident team captain."
+      },
+      "af": {
+        "prompt": "Pas elke manier van beweeg by die karakter wat die beste daarby pas.",
+        "options": {
+          "a": "Swaar, stadige, slepende treë",
+          "b": "Vinnige, ligte, rondskietende treë",
+          "c": "Sterk, bestendige, regop treë"
+        },
+        "targets": {
+          "p": "'n Selfversekerde spankaptein",
+          "q": "'n Moeë reus aan die einde van 'n lang dag",
+          "r": "'n Senuweeagtige muisie"
+        },
+        "hint": "Dink aan gewig, spoed en krag.",
+        "why": "Swaar, stadige treë pas by 'n moeë reus; vinnige, ligte treë pas by 'n senuweeagtige muis; sterk, bestendige, regop treë pas by 'n selfversekerde spankaptein."
+      },
+      "answer": {
+        "a": "q",
+        "b": "r",
+        "c": "p"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T1-01-04-Q7",
+      "objective": "CADRAMA-G7-T1-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "An actor is developing her character, a market seller. Which question helps her most?",
+        "options": {
+          "a": "How many seats are there in the school hall for the audience?",
+          "b": "What does the seller want, and how does she feel?",
+          "c": "What time does the show finish?",
+          "d": "Which lights will the technician use?"
+        },
+        "hint": "Building a character is about who the person is, inside and out.",
+        "why": "Asking what the character wants and how she feels about the others helps the actor build a believable character."
+      },
+      "af": {
+        "prompt": "'n Akteur bou haar karakter, 'n markverkoper. Watter vraag help haar die meeste?",
+        "options": {
+          "a": "Hoeveel sitplekke is daar in die skoolsaal vir die gehoor?",
+          "b": "Wat wil die verkoper hê, en hoe voel sy?",
+          "c": "Hoe laat is die vertoning klaar?",
+          "d": "Watter ligte sal die tegnikus gebruik?"
+        },
+        "hint": "Om 'n karakter te bou, gaan oor wie die persoon is, binne en buite.",
+        "why": "Om te vra wat die karakter wil hê en hoe sy oor die ander voel, help die akteur om 'n geloofwaardige karakter te bou."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_ELEMENT_MIXUP",
+        "c": "DRAMA_ELEMENT_MIXUP",
+        "d": "DRAMA_CAREER_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T1-01-04-Q8",
+      "objective": "CADRAMA-G7-T1-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Tongue twisters are mainly used to make an actor's voice louder.",
+        "hint": "Which part of speaking do tongue twisters exercise?",
+        "why": "False. Tongue twisters train articulation: shaping sounds clearly with the lips, tongue and teeth. Projection is what carries the voice."
+      },
+      "af": {
+        "prompt": "Tongknopers word hoofsaaklik gebruik om 'n akteur se stem harder te maak.",
+        "hint": "Watter deel van praat oefen tongknopers?",
+        "why": "Onwaar. Tongknopers oefen artikulasie: om klanke duidelik met die lippe, tong en tande te vorm. Projeksie is wat die stem laat dra."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "DRAMA_VOCAL_SKILL_MIXUP"
+      }
+    },
+    {
       "id": "CADRAMA-G7-T1-01-05-Q1",
       "objective": "CADRAMA-G7-T1-01-05",
       "format": "choose_one",
@@ -370,6 +866,164 @@
         "why": "Akteurs plaas hulself sodat die gehoor gesigte kan sien en stemme kan hoor."
       },
       "answer": "true"
+    },
+    {
+      "id": "CADRAMA-G7-T1-01-05-Q4",
+      "objective": "CADRAMA-G7-T1-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A scene shows a strict head chef and a nervous new cook. Which staging shows most clearly who is in charge?",
+        "options": {
+          "a": "Both stand side by side at the same height, facing the front",
+          "b": "The chef stands tall; the cook sits on a low stool",
+          "c": "The chef sits on the floor behind the cook",
+          "d": "Both turn their backs to the audience"
+        },
+        "hint": "Think about how levels can show power.",
+        "why": "Putting the head chef high and the new cook low uses levels to show who has power."
+      },
+      "af": {
+        "prompt": "'n Toneel wys 'n streng hoofsjef en 'n senuweeagtige nuwe kok. Watter verhoogplasing wys die duidelikste wie in beheer is?",
+        "options": {
+          "a": "Albei staan langs mekaar ewe hoog en kyk na voor",
+          "b": "Die sjef staan regop; die kok sit op 'n lae stoeltjie",
+          "c": "Die sjef sit op die vloer agter die kok",
+          "d": "Albei draai hul rûe na die gehoor"
+        },
+        "hint": "Dink aan hoe vlakke mag kan wys.",
+        "why": "Om die hoofsjef hoog en die nuwe kok laag te plaas, gebruik vlakke om te wys wie mag het."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_SPACE_TERMS",
+        "c": "DRAMA_SPACE_TERMS",
+        "d": "DRAMA_SPACE_TERMS"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T1-01-05-Q5",
+      "objective": "CADRAMA-G7-T1-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "For a school show, the audience sits on three sides of the acting space. What should the actors do?",
+        "options": {
+          "a": "Face only the middle section for the whole show",
+          "b": "Speak more softly so the sound does not travel",
+          "c": "Turn and move so all three sides can see them",
+          "d": "Stand in one straight line across the back"
+        },
+        "hint": "Everyone who is watching needs to see faces and actions.",
+        "why": "When the audience sits on three sides, actors turn and move so that people on every side can see them."
+      },
+      "af": {
+        "prompt": "Vir 'n skoolvertoning sit die gehoor aan drie kante van die speelruimte. Wat moet die akteurs doen?",
+        "options": {
+          "a": "Net na die middelste deel kyk vir die hele vertoning",
+          "b": "Sagter praat sodat die klank nie dra nie",
+          "c": "Draai en beweeg sodat al drie kante hulle kan sien",
+          "d": "In een reguit lyn oor die agterkant staan"
+        },
+        "hint": "Almal wat kyk, moet gesigte en aksies kan sien.",
+        "why": "Wanneer die gehoor aan drie kante sit, draai en beweeg akteurs sodat mense aan elke kant hulle kan sien."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "DRAMA_SPACE_TERMS",
+        "b": "DRAMA_VOICE_TERMS",
+        "d": "DRAMA_SPACE_TERMS"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T1-01-05-Q6",
+      "objective": "CADRAMA-G7-T1-01-05",
+      "format": "match",
+      "en": {
+        "prompt": "Match each word about stage space to its meaning.",
+        "options": {
+          "a": "Level",
+          "b": "Proximity",
+          "c": "Focus point"
+        },
+        "targets": {
+          "p": "The place on stage that the audience's eyes are drawn to",
+          "q": "How high or low an actor is",
+          "r": "How near or far characters are from each other"
+        },
+        "hint": "One is about height, one about distance, one about where eyes go.",
+        "why": "Level is how high or low an actor is, proximity is how near or far characters are, and a focus point is where the audience's attention is drawn."
+      },
+      "af": {
+        "prompt": "Pas elke woord oor verhoogruimte by sy betekenis.",
+        "options": {
+          "a": "Vlak",
+          "b": "Nabyheid",
+          "c": "Fokuspunt"
+        },
+        "targets": {
+          "p": "Die plek op die verhoog waarheen die gehoor se oë getrek word",
+          "q": "Hoe hoog of laag 'n akteur is",
+          "r": "Hoe naby of ver karakters van mekaar is"
+        },
+        "hint": "Een gaan oor hoogte, een oor afstand, een oor waarheen oë gaan.",
+        "why": "Vlak is hoe hoog of laag 'n akteur is, nabyheid is hoe naby of ver karakters is, en 'n fokuspunt is waarheen die gehoor se aandag getrek word."
+      },
+      "answer": {
+        "a": "q",
+        "b": "r",
+        "c": "p"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T1-01-05-Q7",
+      "objective": "CADRAMA-G7-T1-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a busy market scene, the director wants the audience to notice one quiet child at the back. Which choice works best?",
+        "options": {
+          "a": "The other actors all turn to look at the child",
+          "b": "The child stands behind the tallest actor",
+          "c": "Everyone faces a different way at the same level",
+          "d": "The child whispers so softly that nobody hears"
+        },
+        "hint": "Where the other actors look can guide where the audience looks.",
+        "why": "When the other actors turn to look at the child, they create a focus point, and the audience looks there too."
+      },
+      "af": {
+        "prompt": "In 'n besige marktoneel wil die regisseur hê die gehoor moet een stil kind agter raaksien. Watter keuse werk die beste?",
+        "options": {
+          "a": "Die ander akteurs draai almal om na die kind te kyk",
+          "b": "Die kind staan agter die langste akteur",
+          "c": "Almal kyk in 'n ander rigting op dieselfde vlak",
+          "d": "Die kind fluister so sag dat niemand hoor nie"
+        },
+        "hint": "Waarheen die ander akteurs kyk, kan lei waarheen die gehoor kyk.",
+        "why": "Wanneer die ander akteurs omdraai om na die kind te kyk, skep hulle 'n fokuspunt, en die gehoor kyk ook daarheen."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DRAMA_SPACE_TERMS",
+        "c": "DRAMA_SPACE_TERMS",
+        "d": "DRAMA_VOICE_TERMS"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T1-01-05-Q8",
+      "objective": "CADRAMA-G7-T1-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "A character who starts a scene sitting on the floor and ends it standing on a box can show that the character is gaining confidence or power.",
+        "hint": "Think about what moving from low to high can suggest.",
+        "why": "True. Changing levels during a scene can show a change in the character, such as growing confidence or power."
+      },
+      "af": {
+        "prompt": "'n Karakter wat 'n toneel op die vloer sittend begin en dit op 'n kissie staande eindig, kan wys dat die karakter selfvertroue of mag kry.",
+        "hint": "Dink aan wat dit kan beteken om van laag na hoog te beweeg.",
+        "why": "Waar. Om vlakke tydens 'n toneel te verander, kan 'n verandering in die karakter wys, soos groeiende selfvertroue of mag."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "DRAMA_SPACE_TERMS"
+      }
     },
     {
       "id": "CADRAMA-G7-T1-02-01-Q1",
@@ -461,6 +1115,166 @@
       "answer": "true"
     },
     {
+      "id": "CADRAMA-G7-T1-02-01-Q4",
+      "objective": "CADRAMA-G7-T1-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Lindiwe wants a career where she creates and performs steps and movement to music. Which performing career fits best?",
+        "options": {
+          "a": "Stand-up comedian",
+          "b": "Singer",
+          "c": "Dancer",
+          "d": "Clown"
+        },
+        "hint": "Which performer works mostly with the body and music?",
+        "why": "A dancer creates and performs movement to music."
+      },
+      "af": {
+        "prompt": "Lindiwe wil 'n beroep hê waar sy passies en beweging op musiek skep en uitvoer. Watter uitvoerende beroep pas die beste?",
+        "options": {
+          "a": "Staande komediant",
+          "b": "Sanger",
+          "c": "Danser",
+          "d": "Nar"
+        },
+        "hint": "Watter kunstenaar werk hoofsaaklik met die liggaam en musiek?",
+        "why": "'n Danser skep en voer beweging op musiek uit."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "DRAMA_CAREER_MIXUP",
+        "b": "DRAMA_CAREER_MIXUP",
+        "d": "DRAMA_CAREER_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T1-02-01-Q5",
+      "objective": "CADRAMA-G7-T1-02-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "A learner researches the career of an actor. Which of these are part of an actor's own work?",
+        "options": {
+          "a": "Learning lines from a script",
+          "b": "Selling tickets at the door before the show",
+          "c": "Rehearsing scenes with the other actors",
+          "d": "Planning which lights shine, and when",
+          "e": "Building and playing a character"
+        },
+        "hint": "Think about what the actor does on stage and in rehearsals.",
+        "why": "Actors learn lines, rehearse with the cast and build their characters. Selling tickets is front-of-house work, and planning the lights is the lighting designer's job."
+      },
+      "af": {
+        "prompt": "'n Leerder vors die beroep van 'n akteur na. Watter van hierdie is deel van 'n akteur se eie werk?",
+        "options": {
+          "a": "Reëls uit 'n teks leer",
+          "b": "Kaartjies by die deur verkoop voor die vertoning",
+          "c": "Tonele saam met die ander akteurs repeteer",
+          "d": "Beplan watter ligte skyn, en wanneer",
+          "e": "'n Karakter bou en speel"
+        },
+        "hint": "Dink aan wat die akteur op die verhoog en tydens repetisies doen.",
+        "why": "Akteurs leer reëls, repeteer saam met die rolverdeling en bou hul karakters. Kaartjies verkoop is voorhuiswerk, en die ligte beplan is die beligtingsontwerper se werk."
+      },
+      "answer": ["a", "c", "e"]
+    },
+    {
+      "id": "CADRAMA-G7-T1-02-01-Q6",
+      "objective": "CADRAMA-G7-T1-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Thabo is researching what a stand-up comedian's working life is like. Which source is likely to be the most reliable?",
+        "options": {
+          "a": "An interview with a working stand-up comedian",
+          "b": "A guess from a friend about what comedians do",
+          "c": "An online comment with no name and no source",
+          "d": "A cartoon about a clown"
+        },
+        "hint": "Who would really know about this job?",
+        "why": "Someone who does the job can give first-hand facts. A guess or an unnamed comment may not be true."
+      },
+      "af": {
+        "prompt": "Thabo vors na hoe 'n staande komediant se werklewe lyk. Watter bron is waarskynlik die betroubaarste?",
+        "options": {
+          "a": "'n Onderhoud met 'n werkende staande komediant",
+          "b": "'n Raaiskoot van 'n vriend oor wat komediante doen",
+          "c": "'n Aanlyn kommentaar sonder 'n naam of bron",
+          "d": "'n Spotprent oor 'n nar"
+        },
+        "hint": "Wie sal regtig van hierdie werk weet?",
+        "why": "Iemand wat die werk doen, kan eerstehandse feite gee. 'n Raaiskoot of 'n naamlose kommentaar is dalk nie waar nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DRAMA_RESEARCH_SOURCE",
+        "c": "DRAMA_RESEARCH_SOURCE",
+        "d": "DRAMA_CAREER_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T1-02-01-Q7",
+      "objective": "CADRAMA-G7-T1-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A stand-up comedian usually performs as part of a large cast of actors in a play.",
+        "hint": "Think about how a stand-up comedian's act is set up.",
+        "why": "False. A stand-up comedian usually performs alone, speaking straight to the audience."
+      },
+      "af": {
+        "prompt": "'n Staande komediant tree gewoonlik op as deel van 'n groot rolverdeling akteurs in 'n toneelstuk.",
+        "hint": "Dink aan hoe 'n staande komediant se optrede ingerig is.",
+        "why": "Onwaar. 'n Staande komediant tree gewoonlik alleen op en praat reguit met die gehoor."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "DRAMA_CAREER_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T1-02-01-Q8",
+      "objective": "CADRAMA-G7-T1-02-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each skill to the performing career that needs it most.",
+        "options": {
+          "a": "Breath control to hold long notes",
+          "b": "Timing a punchline so the audience laughs",
+          "c": "Becoming a different person in a role",
+          "d": "Strength, flexibility and remembering steps"
+        },
+        "targets": {
+          "p": "Dancer",
+          "q": "Actor",
+          "r": "Singer",
+          "s": "Stand-up comedian"
+        },
+        "hint": "Think about what each performer does on stage.",
+        "why": "Singers need breath control for long notes, stand-up comedians need timing for punchlines, actors need to become someone else, and dancers need strength and memory for steps."
+      },
+      "af": {
+        "prompt": "Pas elke vaardigheid by die uitvoerende beroep wat dit die meeste nodig het.",
+        "options": {
+          "a": "Asembeheer om lang note te hou",
+          "b": "Die trefreël so tydsbereken dat die gehoor lag",
+          "c": "'n Ander persoon in 'n rol word",
+          "d": "Krag, soepelheid en passies onthou"
+        },
+        "targets": {
+          "p": "Danser",
+          "q": "Akteur",
+          "r": "Sanger",
+          "s": "Staande komediant"
+        },
+        "hint": "Dink aan wat elke kunstenaar op die verhoog doen.",
+        "why": "Sangers het asembeheer vir lang note nodig, staande komediante tydsberekening vir die trefreël, akteurs moet iemand anders word, en dansers het krag en geheue vir passies nodig."
+      },
+      "answer": {
+        "a": "r",
+        "b": "s",
+        "c": "q",
+        "d": "p"
+      }
+    },
+    {
       "id": "CADRAMA-G7-T2-01-02-Q1",
       "objective": "CADRAMA-G7-T2-01-02",
       "format": "match",
@@ -550,6 +1364,154 @@
       "answer": "true"
     },
     {
+      "id": "CADRAMA-G7-T2-01-02-Q4",
+      "objective": "CADRAMA-G7-T2-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a choral verse, one sentence is split: Group A says the first half and Group B finishes it. Which method is this?",
+        "options": {
+          "a": "Unison",
+          "b": "A solo line",
+          "c": "Sharing lines",
+          "d": "Cumulative speaking"
+        },
+        "hint": "One line, more than one group.",
+        "why": "When the speakers divide one line between them, they are sharing lines."
+      },
+      "af": {
+        "prompt": "In koorspraak word een sin verdeel: Groep A sê die eerste helfte en Groep B maak dit klaar. Watter metode is dit?",
+        "options": {
+          "a": "In eenheid (gelyk)",
+          "b": "'n Solo-reël",
+          "c": "Die deel van 'n versreël",
+          "d": "Kumulatiewe spraak"
+        },
+        "hint": "Een versreël, meer as een groep.",
+        "why": "Wanneer die sprekers een versreël tussen hulle verdeel, is dit die deel van 'n versreël."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "DRAMA_CHORAL_MIXUP",
+        "b": "DRAMA_CHORAL_MIXUP",
+        "d": "DRAMA_CHORAL_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T2-01-02-Q5",
+      "objective": "CADRAMA-G7-T2-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A theatre group needs someone to plan what the set and costumes will look like. Who should they ask?",
+        "options": {
+          "a": "The composer",
+          "b": "A designer",
+          "c": "The lighting designer, who plans the lights",
+          "d": "The producer, who arranges the money"
+        },
+        "hint": "Who on the creative team plans the look of the stage and the clothes?",
+        "why": "A designer plans how the set and costumes will look. A composer writes music and a lighting designer plans the lights."
+      },
+      "af": {
+        "prompt": "'n Teatergroep het iemand nodig om te beplan hoe die stel en kostuums gaan lyk. Vir wie moet hulle vra?",
+        "options": {
+          "a": "Die komponis",
+          "b": "'n Ontwerper",
+          "c": "Die beligtingsontwerper, wat die ligte beplan",
+          "d": "Die vervaardiger, wat die geld reël"
+        },
+        "hint": "Wie in die kreatiewe span beplan die voorkoms van die verhoog en die klere?",
+        "why": "'n Ontwerper beplan hoe die stel en kostuums sal lyk. 'n Komponis skryf musiek en 'n beligtingsontwerper beplan die ligte."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_CAREER_MIXUP",
+        "c": "DRAMA_CAREER_MIXUP",
+        "d": "DRAMA_CAREER_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T2-01-02-Q6",
+      "objective": "CADRAMA-G7-T2-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The last line of a choral verse poem is 'We stand together, side by side.' Which method suits this line best?",
+        "options": {
+          "a": "A solo line by one quiet voice",
+          "b": "Unison: the whole group together",
+          "c": "Antiphonal: two groups taking turns, one after the other"
+        },
+        "hint": "Which method sounds like many people as one?",
+        "why": "Unison, with the whole group speaking together, matches the meaning of standing together."
+      },
+      "af": {
+        "prompt": "Die laaste reël van 'n koorspraakgedig is 'Ons staan saam, sy aan sy.' Watter metode pas die beste by hierdie reël?",
+        "options": {
+          "a": "'n Solo-reël deur een sagte stem",
+          "b": "In eenheid (gelyk): die hele groep saam",
+          "c": "Antifoon (beurtspraak): twee groepe om die beurt"
+        },
+        "hint": "Watter metode klink soos baie mense as een?",
+        "why": "In eenheid (gelyk), met die hele groep wat saam praat, pas by die betekenis van saamstaan."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_CHORAL_MIXUP",
+        "c": "DRAMA_CHORAL_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T2-01-02-Q7",
+      "objective": "CADRAMA-G7-T2-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "In unison speaking, each speaker chooses their own speed.",
+        "hint": "What does speaking in unison sound like?",
+        "why": "False. In unison everyone speaks the same words together, at the same speed, as if they were one voice."
+      },
+      "af": {
+        "prompt": "By spraak in eenheid (gelyk) kies elke spreker sy of haar eie spoed.",
+        "hint": "Hoe klink spraak in eenheid (gelyk)?",
+        "why": "Onwaar. In eenheid (gelyk) praat almal dieselfde woorde saam, teen dieselfde spoed, asof hulle een stem is."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "DRAMA_CHORAL_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T2-01-02-Q8",
+      "objective": "CADRAMA-G7-T2-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Before choral verse, the class shakes out their arms and legs and rolls their shoulders. What is the main aim?",
+        "options": {
+          "a": "To practise the words of the poem",
+          "b": "To release tension and energise the body",
+          "c": "To make a tableau for the opening",
+          "d": "To learn which cue comes next in the poem"
+        },
+        "hint": "Think about what shaking and rolling do to stiff muscles.",
+        "why": "Shaking out and rolling the shoulders releases tension and energises the body, so the group is ready to perform."
+      },
+      "af": {
+        "prompt": "Voor koorspraak skud die klas hul arms en bene los en rol hul skouers. Wat is die hoofdoel?",
+        "options": {
+          "a": "Om die woorde van die gedig te oefen",
+          "b": "Om spanning los te laat en die liggaam energie te gee",
+          "c": "Om 'n tableau vir die begin te maak",
+          "d": "Om te leer watter wagwoord volgende in die gedig kom"
+        },
+        "hint": "Dink aan wat skud en rol aan stywe spiere doen.",
+        "why": "Om los te skud en die skouers te rol, laat spanning los en gee die liggaam energie, sodat die groep gereed is om op te tree."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_WARMUP_PURPOSE",
+        "c": "DRAMA_TERM_MIXUP",
+        "d": "DRAMA_WARMUP_PURPOSE"
+      }
+    },
+    {
       "id": "CADRAMA-G7-T3-01-02-Q1",
       "objective": "CADRAMA-G7-T3-01-02",
       "format": "match",
@@ -632,6 +1594,151 @@
         "why": "Drama word vir 'n gehoor gemaak. Oefen sonder een is 'n repetisie."
       },
       "answer": "b"
+    },
+    {
+      "id": "CADRAMA-G7-T3-01-02-Q4",
+      "objective": "CADRAMA-G7-T3-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A Heritage Day concert takes place in a community hall. In drama terms, the hall is the ... of the performance.",
+        "options": {
+          "a": "audience",
+          "b": "space",
+          "c": "actors",
+          "d": "script"
+        },
+        "hint": "Each drama element answers a different question about a performance.",
+        "why": "The hall is where the performance happens, so it is the space."
+      },
+      "af": {
+        "prompt": "'n Erfenisdagkonsert vind in 'n gemeenskapsaal plaas. In dramaterme is die saal die ... van die opvoering.",
+        "options": {
+          "a": "gehoor",
+          "b": "ruimte",
+          "c": "akteurs",
+          "d": "teks"
+        },
+        "hint": "Elke drama-element beantwoord 'n ander vraag oor 'n opvoering.",
+        "why": "Die saal is waar die opvoering plaasvind, so dit is die ruimte."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_ELEMENT_MIXUP",
+        "c": "DRAMA_ELEMENT_MIXUP",
+        "d": "DRAMA_ELEMENT_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T3-01-02-Q5",
+      "objective": "CADRAMA-G7-T3-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these could be the space for an improvised drama?",
+        "options": {
+          "a": "A classroom with the desks pushed back",
+          "b": "A corner of the school field",
+          "c": "The stage in a hall",
+          "d": "The script the actors wrote",
+          "e": "The audience's applause"
+        },
+        "hint": "A space is a place where actors can perform and an audience can watch.",
+        "why": "A classroom, a school field and a hall stage are all places where a drama can happen. A script and applause are not places."
+      },
+      "af": {
+        "prompt": "Watter van hierdie kan die ruimte vir 'n geïmproviseerde drama wees?",
+        "options": {
+          "a": "'n Klaskamer met die banke teruggeskuif",
+          "b": "'n Hoek van die skoolveld",
+          "c": "Die verhoog in 'n saal",
+          "d": "Die teks wat die akteurs geskryf het",
+          "e": "Die gehoor se applous"
+        },
+        "hint": "'n Ruimte is 'n plek waar akteurs kan optree en 'n gehoor kan kyk.",
+        "why": "'n Klaskamer, 'n skoolveld en 'n saalverhoog is almal plekke waar 'n drama kan gebeur. 'n Teks en applous is nie plekke nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "CADRAMA-G7-T3-01-02-Q6",
+      "objective": "CADRAMA-G7-T3-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "During an improvised drama, the audience laughs loudly at a joke. What should the actors do?",
+        "options": {
+          "a": "Stop the drama and walk off the stage",
+          "b": "Speak over the laughter at the same volume",
+          "c": "Wait briefly for the laughter to settle, then go on",
+          "d": "Turn their backs to the audience"
+        },
+        "hint": "Actors and audience affect each other.",
+        "why": "Actors pause briefly so the laughter can settle and the next words can be heard, then carry on."
+      },
+      "af": {
+        "prompt": "Tydens 'n geïmproviseerde drama lag die gehoor hard vir 'n grap. Wat moet die akteurs doen?",
+        "options": {
+          "a": "Die drama stop en van die verhoog af stap",
+          "b": "Oor die gelag praat op dieselfde volume",
+          "c": "Kort wag tot die gelag bedaar, en dan voortgaan",
+          "d": "Hul rûe na die gehoor draai"
+        },
+        "hint": "Akteurs en gehoor beïnvloed mekaar.",
+        "why": "Akteurs wag kort sodat die gelag kan bedaar en die volgende woorde gehoor kan word, en gaan dan voort."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "DRAMA_AUDIENCE_LINK",
+        "b": "DRAMA_AUDIENCE_LINK",
+        "d": "DRAMA_SPACE_TERMS"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T3-01-02-Q7",
+      "objective": "CADRAMA-G7-T3-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "In an improvised drama, the actors make up much of what they say and do, instead of learning a full script.",
+        "hint": "Think about what 'improvise' means.",
+        "why": "True. To improvise is to make it up as you go, so improvised drama does not start from a full written script."
+      },
+      "af": {
+        "prompt": "In 'n geïmproviseerde drama maak die akteurs baie van wat hulle sê en doen self op, in plaas daarvan om 'n volledige teks te leer.",
+        "hint": "Dink aan wat 'improviseer' beteken.",
+        "why": "Waar. Om te improviseer is om dit op te maak terwyl jy aangaan, so geïmproviseerde drama begin nie met 'n volledige geskrewe teks nie."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "DRAMA_ELEMENT_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T3-01-02-Q8",
+      "objective": "CADRAMA-G7-T3-01-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do actors in an improvised drama need to stay aware of the audience?",
+        "options": {
+          "a": "So they can be seen and heard, and can react to the audience",
+          "b": "Because the audience writes the script for the actors",
+          "c": "Because the audience must join the actors on stage in every drama"
+        },
+        "hint": "Think about seeing, hearing and reacting.",
+        "why": "Actors need the audience to see and hear them, and they adjust to how the audience responds, for example by pausing for laughter."
+      },
+      "af": {
+        "prompt": "Hoekom moet akteurs in 'n geïmproviseerde drama bewus bly van die gehoor?",
+        "options": {
+          "a": "Sodat hulle gesien en gehoor word, en op die gehoor kan reageer",
+          "b": "Omdat die gehoor die teks vir die akteurs skryf",
+          "c": "Omdat die gehoor by elke drama saam met die akteurs op die verhoog moet kom"
+        },
+        "hint": "Dink aan sien, hoor en reageer.",
+        "why": "Akteurs het nodig dat die gehoor hulle sien en hoor, en hulle pas aan by hoe die gehoor reageer, byvoorbeeld deur vir gelag te wag."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DRAMA_ELEMENT_MIXUP",
+        "c": "DRAMA_AUDIENCE_LINK"
+      }
     },
     {
       "id": "CADRAMA-G7-T3-01-03-Q1",
@@ -718,6 +1825,165 @@
       }
     },
     {
+      "id": "CADRAMA-G7-T3-01-03-Q4",
+      "objective": "CADRAMA-G7-T3-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a trust exercise, one partner closes their eyes and the other gently guides them around the room. What does this mainly build?",
+        "options": {
+          "a": "A strong singing voice",
+          "b": "Trust and care between partners",
+          "c": "Ideas for costumes and props",
+          "d": "Faster speech for the scene"
+        },
+        "hint": "What must partners feel about each other to do this?",
+        "why": "Guiding a partner who cannot see builds trust and care, which actors need when they work closely together."
+      },
+      "af": {
+        "prompt": "In 'n vertrouensoefening maak een maat sy oë toe en die ander lei hom saggies deur die kamer. Wat bou dit hoofsaaklik?",
+        "options": {
+          "a": "'n Sterk sangstem",
+          "b": "Vertroue en sorg tussen maats",
+          "c": "Idees vir kostuums en rekwisiete",
+          "d": "Vinniger spraak vir die toneel"
+        },
+        "hint": "Wat moet maats oor mekaar voel om dit te doen?",
+        "why": "Om 'n maat te lei wat nie kan sien nie, bou vertroue en sorg, wat akteurs nodig het wanneer hulle nou saamwerk."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_WARMUP_PURPOSE",
+        "c": "DRAMA_PRODUCTION_MIXUP",
+        "d": "DRAMA_WARMUP_PURPOSE"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T3-01-03-Q5",
+      "objective": "CADRAMA-G7-T3-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A drama shows a character as a child, then jumps ahead to show her grown up. How can the group make this jump in time clear?",
+        "options": {
+          "a": "Speak faster in the second scene",
+          "b": "Keep the same costume and say nothing about it",
+          "c": "A narrator says 'Years later...' and her costume changes",
+          "d": "Switch off the lights for the whole second scene"
+        },
+        "hint": "The audience needs a clue that time has passed.",
+        "why": "A narrator's words and a change of costume both tell the audience that years have passed."
+      },
+      "af": {
+        "prompt": "'n Drama wys 'n karakter as kind, en spring dan vorentoe om haar as volwassene te wys. Hoe kan die groep hierdie sprong in tyd duidelik maak?",
+        "options": {
+          "a": "Vinniger praat in die tweede toneel",
+          "b": "Dieselfde kostuum hou en niks daaroor sê nie",
+          "c": "'n Verteller sê 'Jare later ...' en haar kostuum verander",
+          "d": "Die ligte vir die hele tweede toneel afskakel"
+        },
+        "hint": "Die gehoor het 'n leidraad nodig dat tyd verbygegaan het.",
+        "why": "'n Verteller se woorde en 'n verandering van kostuum vertel albei vir die gehoor dat jare verbygegaan het."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "DRAMA_VOICE_TERMS",
+        "b": "DRAMA_ELEMENT_MIXUP",
+        "d": "DRAMA_PRODUCTION_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T3-01-03-Q6",
+      "objective": "CADRAMA-G7-T3-01-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these can show the audience the time of day in a drama?",
+        "options": {
+          "a": "A rooster crowing at the start of the scene",
+          "b": "A character saying 'Good morning!'",
+          "c": "A character lighting a candle and yawning at bedtime",
+          "d": "The actor's real name in the programme",
+          "e": "The number of seats in the hall"
+        },
+        "hint": "Look for clues about morning, afternoon or night.",
+        "why": "A rooster's crow, a 'Good morning!' and a character lighting a candle at bedtime all point to a time of day. An actor's real name and the number of seats do not."
+      },
+      "af": {
+        "prompt": "Watter van hierdie kan vir die gehoor die tyd van die dag in 'n drama wys?",
+        "options": {
+          "a": "'n Haan wat aan die begin van die toneel kraai",
+          "b": "'n Karakter wat 'Goeiemôre!' sê",
+          "c": "'n Karakter wat by slapenstyd 'n kers aansteek en gaap",
+          "d": "Die akteur se regte naam in die program",
+          "e": "Die getal sitplekke in die saal"
+        },
+        "hint": "Soek leidrade oor oggend, middag of nag.",
+        "why": "'n Haan wat kraai, 'n 'Goeiemôre!' en 'n karakter wat 'n kers aansteek by slapenstyd, wys almal na 'n tyd van die dag. 'n Akteur se regte naam en die getal sitplekke nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "CADRAMA-G7-T3-01-03-Q7",
+      "objective": "CADRAMA-G7-T3-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A class has no money for costumes. Which plan still lets costumes show who the characters are?",
+        "options": {
+          "a": "Leave costumes out and tell the audience to guess",
+          "b": "Give each character one simple item, like a cap or an apron",
+          "c": "Ask the audience to bring costumes from home",
+          "d": "Have every actor wear the same black clothes and nothing else"
+        },
+        "hint": "Costumes can be very simple and still give clues.",
+        "why": "One simple item, such as a cap for a taxi driver or an apron for a cook, can be enough to show a character."
+      },
+      "af": {
+        "prompt": "'n Klas het geen geld vir kostuums nie. Watter plan laat kostuums steeds wys wie die karakters is?",
+        "options": {
+          "a": "Laat kostuums weg en sê vir die gehoor om te raai",
+          "b": "Gee elke karakter een eenvoudige item, soos 'n pet of 'n voorskoot",
+          "c": "Vra die gehoor om kostuums van die huis af te bring",
+          "d": "Laat elke akteur dieselfde swart klere dra en niks anders nie"
+        },
+        "hint": "Kostuums kan baie eenvoudig wees en steeds leidrade gee.",
+        "why": "Een eenvoudige item, soos 'n pet vir 'n taxibestuurder of 'n voorskoot vir 'n kok, kan genoeg wees om 'n karakter te wys."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_PRODUCTION_MIXUP",
+        "c": "DRAMA_AUDIENCE_LINK",
+        "d": "DRAMA_PRODUCTION_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T3-01-03-Q8",
+      "objective": "CADRAMA-G7-T3-01-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "A scene that jumps back in time to show something that happened earlier is called a ___.",
+        "options": {
+          "a": "tableau",
+          "b": "flashback",
+          "c": "special effect"
+        },
+        "hint": "The story goes back, as if in a quick look over the shoulder.",
+        "why": "A flashback shows events from earlier in the story."
+      },
+      "af": {
+        "prompt": "'n Toneel wat terugspring in tyd om iets te wys wat vroeër gebeur het, word 'n ___ genoem.",
+        "options": {
+          "a": "tableau",
+          "b": "terugflits",
+          "c": "spesiale effek"
+        },
+        "hint": "Die storie gaan terug, soos 'n vinnige kyk oor die skouer.",
+        "why": "'n Terugflits wys gebeure van vroeër in die storie."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_TERM_MIXUP",
+        "c": "DRAMA_PRODUCTION_MIXUP"
+      }
+    },
+    {
       "id": "CADRAMA-G7-T3-01-04-Q1",
       "objective": "CADRAMA-G7-T3-01-04",
       "format": "choose_one",
@@ -790,6 +2056,161 @@
       "answer": "true"
     },
     {
+      "id": "CADRAMA-G7-T3-01-04-Q4",
+      "objective": "CADRAMA-G7-T3-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In mirror work, two partners face each other and one leads. What should the 'mirror' partner do?",
+        "options": {
+          "a": "Wait until the leader stops, then repeat the whole sequence",
+          "b": "Copy the leader's movements at the same time",
+          "c": "Say the leader's lines out loud",
+          "d": "Make up different movements of their own"
+        },
+        "hint": "Think of a real mirror.",
+        "why": "The mirror partner copies the leader's movements at the same time, slowly and exactly, like a reflection."
+      },
+      "af": {
+        "prompt": "By spieëlwerk staan twee maats teenoor mekaar en een lei. Wat moet die 'spieël'-maat doen?",
+        "options": {
+          "a": "Wag tot die leier stop, en herhaal dan die hele reeks",
+          "b": "Doen die leier se bewegings gelyktydig na",
+          "c": "Sê die leier se reëls hardop",
+          "d": "Maak sy eie, ander bewegings op"
+        },
+        "hint": "Dink aan 'n regte spieël.",
+        "why": "Die spieël-maat doen die leier se bewegings gelyktydig na, stadig en presies, soos 'n weerkaatsing."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_WARMUP_PURPOSE",
+        "c": "DRAMA_BODY_VOICE",
+        "d": "DRAMA_WARMUP_PURPOSE"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T3-01-04-Q5",
+      "objective": "CADRAMA-G7-T3-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "An actor pulls open a heavy door that is not there, straining with both hands. What is the actor using?",
+        "options": {
+          "a": "A prop",
+          "b": "A special effect",
+          "c": "Mime",
+          "d": "Dialogue"
+        },
+        "hint": "There is no real object on stage.",
+        "why": "Mime shows an action and an object without the real object being there."
+      },
+      "af": {
+        "prompt": "'n Akteur trek 'n swaar deur oop wat nie daar is nie, en span albei hande in. Wat gebruik die akteur?",
+        "options": {
+          "a": "'n Rekwisiet",
+          "b": "'n Spesiale effek",
+          "c": "Mimiek",
+          "d": "Dialoog"
+        },
+        "hint": "Daar is geen regte voorwerp op die verhoog nie.",
+        "why": "Mimiek wys 'n aksie en 'n voorwerp sonder dat die regte voorwerp daar is."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "DRAMA_PRODUCTION_MIXUP",
+        "b": "DRAMA_PRODUCTION_MIXUP",
+        "d": "DRAMA_TERM_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T3-01-04-Q6",
+      "objective": "CADRAMA-G7-T3-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A class drama needs a thunder sound effect. Which is the safest way to make it?",
+        "options": {
+          "a": "Shake a large sheet of thin cardboard",
+          "b": "Light candles near the curtains for flashes",
+          "c": "Spray water over the audience as rain"
+        },
+        "hint": "Which choice keeps the actors and the audience safe?",
+        "why": "Shaking a large sheet of thin cardboard makes a rumbling sound safely. Flames near curtains and water near the audience can hurt people or damage things."
+      },
+      "af": {
+        "prompt": "'n Klasdrama het 'n donderklankeffek nodig. Wat is die veiligste manier om dit te maak?",
+        "options": {
+          "a": "Skud 'n groot vel dun karton",
+          "b": "Steek kerse naby die gordyne aan vir flitse",
+          "c": "Spuit water oor die gehoor as reën"
+        },
+        "hint": "Watter keuse hou die akteurs en die gehoor veilig?",
+        "why": "Om 'n groot vel dun karton te skud, maak veilig 'n dreunende klank. Vlamme naby gordyne en water naby die gehoor kan mense seermaak of dinge beskadig."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DRAMA_SAFETY",
+        "c": "DRAMA_SAFETY"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T3-01-04-Q7",
+      "objective": "CADRAMA-G7-T3-01-04",
+      "format": "match",
+      "en": {
+        "prompt": "Match each item to the kind of drama element it is.",
+        "options": {
+          "a": "A walking stick an actor leans on",
+          "b": "A recorded sound of rain",
+          "c": "A long robe the king wears"
+        },
+        "targets": {
+          "p": "Costume",
+          "q": "Prop",
+          "r": "Special effect"
+        },
+        "hint": "Is it held and used, heard or seen as an effect, or worn?",
+        "why": "A walking stick that an actor uses is a prop, a recorded rain sound is a special effect, and a robe the king wears is a costume."
+      },
+      "af": {
+        "prompt": "Pas elke item by die soort drama-element wat dit is.",
+        "options": {
+          "a": "'n Kierie waarop 'n akteur leun",
+          "b": "'n Opgeneemde klank van reën",
+          "c": "'n Lang mantel wat die koning dra"
+        },
+        "targets": {
+          "p": "Kostuum",
+          "q": "Rekwisiet",
+          "r": "Spesiale effek"
+        },
+        "hint": "Word dit vasgehou en gebruik, as 'n effek gehoor of gesien, of gedra?",
+        "why": "'n Kierie wat 'n akteur gebruik, is 'n rekwisiet, 'n opgeneemde reënklank is 'n spesiale effek, en 'n mantel wat die koning dra, is 'n kostuum."
+      },
+      "answer": {
+        "a": "q",
+        "b": "r",
+        "c": "p"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T3-01-04-Q8",
+      "objective": "CADRAMA-G7-T3-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "In mirror work, moving quickly makes it easier for the partner to copy exactly.",
+        "hint": "Think about how a partner can follow every detail.",
+        "why": "False. Mirror work uses slow, controlled movements so the partner can follow every detail at the same time."
+      },
+      "af": {
+        "prompt": "By spieëlwerk maak vinnige beweging dit vir die maat makliker om presies na te doen.",
+        "hint": "Dink aan hoe 'n maat elke besonderheid kan volg.",
+        "why": "Onwaar. Spieëlwerk gebruik stadige, beheerde bewegings sodat die maat elke besonderheid gelyktydig kan volg."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "DRAMA_WARMUP_PURPOSE"
+      }
+    },
+    {
       "id": "CADRAMA-G7-T3-01-05-Q1",
       "objective": "CADRAMA-G7-T3-01-05",
       "format": "choose_one",
@@ -837,7 +2258,7 @@
         "options": {
           "a": "Musiek of begeleiding",
           "b": "Beweging of choreografie",
-          "c": "Spreekkore",
+          "c": "Dreunsange",
           "d": "'n Wiskundetoets"
         },
         "hint": "Wat help om die storie op die verhoog te vertel?",
@@ -860,6 +2281,164 @@
         "why": "Dialoog is wat die karakters vir mekaar sê."
       },
       "answer": "true"
+    },
+    {
+      "id": "CADRAMA-G7-T3-01-05-Q4",
+      "objective": "CADRAMA-G7-T3-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A drum beats faster and faster as two characters race to the finish line. What is the drum adding to the drama?",
+        "options": {
+          "a": "Dialogue between the two runners",
+          "b": "Accompaniment that builds excitement",
+          "c": "A costume for the race",
+          "d": "A tableau of the finish"
+        },
+        "hint": "The drum is not a character and does not speak.",
+        "why": "The drum is accompaniment: music played with the action that builds excitement."
+      },
+      "af": {
+        "prompt": "'n Drom slaan al hoe vinniger terwyl twee karakters na die wenstreep jaag. Wat voeg die drom by die drama?",
+        "options": {
+          "a": "Dialoog tussen die twee hardlopers",
+          "b": "Begeleiding wat opwinding bou",
+          "c": "'n Kostuum vir die wedloop",
+          "d": "'n Tableau van die wenstreep"
+        },
+        "hint": "Die drom is nie 'n karakter nie en praat nie.",
+        "why": "Die drom is begeleiding: musiek wat saam met die aksie gespeel word en opwinding bou."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_TERM_MIXUP",
+        "c": "DRAMA_PRODUCTION_MIXUP",
+        "d": "DRAMA_TERM_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T3-01-05-Q5",
+      "objective": "CADRAMA-G7-T3-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "For a market scene, a group plans and practises one set of movements so that they all move together. This planned movement is called ...",
+        "options": {
+          "a": "dialogue",
+          "b": "call and response",
+          "c": "choreography",
+          "d": "a special effect"
+        },
+        "hint": "Look for the word that names planned movement, not speech or sound.",
+        "why": "Choreography is movement that is planned and practised so it can be repeated."
+      },
+      "af": {
+        "prompt": "Vir 'n marktoneel beplan en oefen 'n groep een stel bewegings sodat hulle almal saam beweeg. Hierdie beplande beweging word ... genoem.",
+        "options": {
+          "a": "dialoog",
+          "b": "roep en antwoord",
+          "c": "choreografie",
+          "d": "'n spesiale effek"
+        },
+        "hint": "Soek die woord vir beplande beweging, nie spraak of klank nie.",
+        "why": "Choreografie is beweging wat beplan en geoefen word sodat dit herhaal kan word."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "DRAMA_TERM_MIXUP",
+        "b": "DRAMA_STORY_PURPOSE",
+        "d": "DRAMA_PRODUCTION_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T3-01-05-Q6",
+      "objective": "CADRAMA-G7-T3-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a drama, the villagers repeat 'Rain, come! Rain, come!' together with a strong, steady beat. What is this?",
+        "options": {
+          "a": "A conversation between two characters",
+          "b": "A chant",
+          "c": "A sound effect from a recording",
+          "d": "A solo song by the narrator"
+        },
+        "hint": "Many voices, the same words, again and again.",
+        "why": "A chant is a short group of words repeated together with a strong rhythm."
+      },
+      "af": {
+        "prompt": "In 'n drama herhaal die dorpenaars saam 'Reën, kom! Reën, kom!' met 'n sterk, egalige maat. Wat is dit?",
+        "options": {
+          "a": "'n Gesprek tussen twee karakters",
+          "b": "'n Dreunsang",
+          "c": "'n Klankeffek van 'n opname",
+          "d": "'n Solo-lied deur die verteller"
+        },
+        "hint": "Baie stemme, dieselfde woorde, oor en oor.",
+        "why": "'n Dreunsang is 'n kort groep woorde wat saam met 'n sterk ritme herhaal word."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_TERM_MIXUP",
+        "c": "DRAMA_SOUND_SOURCE",
+        "d": "DRAMA_SOUND_SOURCE"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T3-01-05-Q7",
+      "objective": "CADRAMA-G7-T3-01-05",
+      "format": "match",
+      "en": {
+        "prompt": "Match each example to the part of a drama it shows.",
+        "options": {
+          "a": "'Is this the road to the river?' 'Yes, follow me.'",
+          "b": "Leader: 'Is everybody ready?' Whole group: 'We are ready!'",
+          "c": "A guitar plays softly while the characters talk"
+        },
+        "targets": {
+          "p": "Accompaniment",
+          "q": "Dialogue",
+          "r": "Call and response"
+        },
+        "hint": "Two people talking, a leader and a group, or music under the scene?",
+        "why": "Two characters talking is dialogue, a leader and a group answering is call and response, and a guitar playing under the scene is accompaniment."
+      },
+      "af": {
+        "prompt": "Pas elke voorbeeld by die deel van 'n drama wat dit wys.",
+        "options": {
+          "a": "'Is dit die pad na die rivier?' 'Ja, volg my.'",
+          "b": "Leier: 'Is almal gereed?' Hele groep: 'Ons is gereed!'",
+          "c": "'n Kitaar speel saggies terwyl die karakters praat"
+        },
+        "targets": {
+          "p": "Begeleiding",
+          "q": "Dialoog",
+          "r": "Roep en antwoord"
+        },
+        "hint": "Twee mense wat praat, 'n leier en 'n groep, of musiek onder die toneel?",
+        "why": "Twee karakters wat praat, is dialoog, 'n leier en 'n groep wat antwoord, is roep en antwoord, en 'n kitaar wat onder die toneel speel, is begeleiding."
+      },
+      "answer": {
+        "a": "q",
+        "b": "r",
+        "c": "p"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T3-01-05-Q8",
+      "objective": "CADRAMA-G7-T3-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "Clapping, stamping and body percussion can be used as accompaniment in an improvised drama.",
+        "hint": "Accompaniment is sound that goes along with the action.",
+        "why": "True. Accompaniment does not need bought instruments; clapping, stamping and body percussion can go with the action too."
+      },
+      "af": {
+        "prompt": "Klap, stamp en lyfperkussie kan as begeleiding in 'n geïmproviseerde drama gebruik word.",
+        "hint": "Begeleiding is klank wat saam met die aksie gaan.",
+        "why": "Waar. Begeleiding het nie gekoopte instrumente nodig nie; klap, stamp en lyfperkussie kan ook saam met die aksie gaan."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "DRAMA_SOUND_SOURCE"
+      }
     },
     {
       "id": "CADRAMA-G7-T3-02-01-Q1",
@@ -939,16 +2518,164 @@
       "objective": "CADRAMA-G7-T3-02-01",
       "format": "true_false",
       "en": {
-        "prompt": "The support team usually stays out of sight of the audience during the show.",
+        "prompt": "Stagehands and technicians usually stay out of sight of the audience.",
         "hint": "They work backstage.",
-        "why": "Stagehands and technicians work backstage so the show runs smoothly."
+        "why": "Stagehands and technicians work backstage so the show runs smoothly. Front-of-house staff are the support team the audience does see."
       },
       "af": {
-        "prompt": "Die ondersteuningspan bly gewoonlik tydens die vertoning uit die gehoor se sig.",
+        "prompt": "Verhooghulpe en tegnici bly gewoonlik uit die gehoor se sig.",
         "hint": "Hulle werk agter die skerms.",
-        "why": "Verhooghulpe en tegnici werk agter die skerms sodat die vertoning glad verloop."
+        "why": "Verhooghulpe en tegnici werk agter die skerms sodat die vertoning glad verloop. Voorhuispersoneel is die deel van die ondersteuningspan wat die gehoor wel sien."
       },
       "answer": "true"
+    },
+    {
+      "id": "CADRAMA-G7-T3-02-01-Q4",
+      "objective": "CADRAMA-G7-T3-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Between two scenes, a table and chairs must be moved quickly and quietly while the stage is dark. Who usually does this?",
+        "options": {
+          "a": "The front-of-house staff",
+          "b": "The make-up artist",
+          "c": "The stagehands",
+          "d": "The sound technician"
+        },
+        "hint": "These support-team members move things on and off the stage.",
+        "why": "Stagehands move scenery and furniture between scenes."
+      },
+      "af": {
+        "prompt": "Tussen twee tonele moet 'n tafel en stoele vinnig en stil geskuif word terwyl die verhoog donker is. Wie doen dit gewoonlik?",
+        "options": {
+          "a": "Die voorhuispersoneel",
+          "b": "Die grimeerkunstenaar",
+          "c": "Die verhooghulpe",
+          "d": "Die klanktegnikus"
+        },
+        "hint": "Hierdie lede van die ondersteuningspan skuif dinge op en van die verhoog af.",
+        "why": "Verhooghulpe skuif dekor en meubels tussen tonele."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "DRAMA_CAREER_MIXUP",
+        "b": "DRAMA_CAREER_MIXUP",
+        "d": "DRAMA_CAREER_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T3-02-01-Q5",
+      "objective": "CADRAMA-G7-T3-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "During the show, a doorbell must ring at exactly the right moment. Which support-team member plays this sound?",
+        "options": {
+          "a": "The lighting technician",
+          "b": "The costume mistress",
+          "c": "The sound technician",
+          "d": "The front-of-house staff"
+        },
+        "hint": "Who works the sound equipment?",
+        "why": "The sound technician plays sound effects and music at the right moments during the show."
+      },
+      "af": {
+        "prompt": "Tydens die vertoning moet 'n deurklokkie op presies die regte oomblik lui. Watter lid van die ondersteuningspan speel hierdie klank?",
+        "options": {
+          "a": "Die beligtingstegnikus",
+          "b": "Die kostuumbestuurder",
+          "c": "Die klanktegnikus",
+          "d": "Die voorhuispersoneel"
+        },
+        "hint": "Wie werk met die klanktoerusting?",
+        "why": "Die klanktegnikus speel klankeffekte en musiek op die regte oomblikke tydens die vertoning."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "DRAMA_CAREER_MIXUP",
+        "b": "DRAMA_CAREER_MIXUP",
+        "d": "DRAMA_CAREER_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T3-02-01-Q6",
+      "objective": "CADRAMA-G7-T3-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "An actor's costume tears just before the show starts. Who in the support team should fix it?",
+        "options": {
+          "a": "The props mistress, who looks after objects",
+          "b": "The costume mistress",
+          "c": "A stagehand, who moves the scenery",
+          "d": "The lighting technician"
+        },
+        "hint": "Who looks after the clothes the actors wear?",
+        "why": "The costume mistress looks after, fits and repairs the costumes."
+      },
+      "af": {
+        "prompt": "'n Akteur se kostuum skeur net voordat die vertoning begin. Wie in die ondersteuningspan moet dit regmaak?",
+        "options": {
+          "a": "Die rekwisietebestuurder, wat vir voorwerpe sorg",
+          "b": "Die kostuumbestuurder",
+          "c": "'n Verhooghulp, wat die dekor skuif",
+          "d": "Die beligtingstegnikus"
+        },
+        "hint": "Wie sorg vir die klere wat die akteurs dra?",
+        "why": "Die kostuumbestuurder sorg vir die kostuums, pas dit aan en herstel dit."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DRAMA_CAREER_MIXUP",
+        "c": "DRAMA_CAREER_MIXUP",
+        "d": "DRAMA_CAREER_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T3-02-01-Q7",
+      "objective": "CADRAMA-G7-T3-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Front-of-house staff work mostly backstage, moving the scenery between scenes.",
+        "hint": "Think about which part of the theatre 'front of house' means.",
+        "why": "False. Front-of-house staff work where the audience is: they sell or check tickets, welcome people and show them to their seats."
+      },
+      "af": {
+        "prompt": "Voorhuispersoneel werk meestal agter die skerms, waar hulle die dekor tussen tonele skuif.",
+        "hint": "Dink aan watter deel van die teater 'voorhuis' beteken.",
+        "why": "Onwaar. Voorhuispersoneel werk waar die gehoor is: hulle verkoop of kontroleer kaartjies, verwelkom mense en wys hulle na hul sitplekke."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "DRAMA_CAREER_MIXUP"
+      }
+    },
+    {
+      "id": "CADRAMA-G7-T3-02-01-Q8",
+      "objective": "CADRAMA-G7-T3-02-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these jobs belong to the support team of a production?",
+        "options": {
+          "a": "Stage manager",
+          "b": "Make-up artist",
+          "c": "Lighting technician",
+          "d": "Director",
+          "e": "Writer of the play"
+        },
+        "hint": "The support team keeps the show running; the creative team plans and creates it.",
+        "why": "The stage manager, make-up artist and lighting technician are support team. The director and the writer belong to the creative team."
+      },
+      "af": {
+        "prompt": "Watter van hierdie werke behoort aan die ondersteuningspan van 'n produksie?",
+        "options": {
+          "a": "Verhoogbestuurder",
+          "b": "Grimeerkunstenaar",
+          "c": "Beligtingstegnikus",
+          "d": "Regisseur",
+          "e": "Skrywer van die toneelstuk"
+        },
+        "hint": "Die ondersteuningspan hou die vertoning aan die gang; die kreatiewe span beplan en skep dit.",
+        "why": "Die verhoogbestuurder, grimeerkunstenaar en beligtingstegnikus is deel van die ondersteuningspan. Die regisseur en die skrywer behoort aan die kreatiewe span."
+      },
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "CADRAMA-G7-T4-01-01-Q1",

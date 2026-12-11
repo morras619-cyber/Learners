@@ -67,6 +67,14 @@
     "MUSIC_MISREAD": {
       "en": "Misreads the question, for example counts a pattern once when it is played twice.",
       "af": "Lees die vraag verkeerd, byvoorbeeld tel 'n patroon een keer wanneer dit twee keer gespeel word."
+    },
+    "MUSIC_COUNTS_NOTES": {
+      "en": "Counts how many notes there are instead of adding up how many beats they last.",
+      "af": "Tel hoeveel note daar is in plaas daarvan om bymekaar te tel hoeveel slae hulle duur."
+    },
+    "MUSIC_SCORE_FOLLOW": {
+      "en": "Does not yet follow a score from left to right, in time with the music.",
+      "af": "Volg nog nie 'n partituur van links na regs, in tyd met die musiek, nie."
     }
   },
   "questions": [
@@ -184,7 +192,7 @@
           "b": "FACE",
           "c": "BEAD"
         },
-        "hint": "It is something on the front of your head.",
+        "hint": "Read the four space letters from the bottom up.",
         "why": "The treble clef spaces are F, A, C, E."
       },
       "af": {
@@ -194,10 +202,128 @@
           "b": "FACE",
           "c": "BEAD"
         },
-        "hint": "Dit is die Engelse woord vir 'gesig'.",
+        "hint": "Lees die vier spasie-letters van onder na bo.",
         "why": "Die diskantsleutel se spasies is F, A, C, E."
       },
       "answer": "b"
+    },
+    {
+      "id": "CAMUSIC-G7-T1-01-01-Q5",
+      "objective": "CAMUSIC-G7-T1-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A note sits in the second space from the bottom of the treble clef. What is its letter name?",
+        "options": {
+          "a": "G",
+          "b": "A",
+          "c": "C",
+          "d": "F"
+        },
+        "hint": "Count the spaces only, starting at the bottom.",
+        "why": "The treble clef spaces from the bottom are F, A, C, E, so the second space is A."
+      },
+      "af": {
+        "prompt": "'n Noot sit in die tweede spasie van onder af in die diskantsleutel. Wat is sy letternaam?",
+        "options": {
+          "a": "G",
+          "b": "A",
+          "c": "C",
+          "d": "F"
+        },
+        "hint": "Tel net die spasies, van onder af.",
+        "why": "Die diskantsleutel se spasies van onder af is F, A, C, E, so die tweede spasie is A."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "MUSIC_LINE_SPACE",
+        "c": "MUSIC_LINE_SPACE",
+        "d": "MUSIC_LINE_SPACE"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T1-01-01-Q6",
+      "objective": "CAMUSIC-G7-T1-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A learner claps this rhythm: quaver, quaver, minim, minim. How many crotchet beats does it last altogether?",
+        "options": {
+          "a": "4",
+          "b": "5",
+          "c": "6",
+          "d": "3"
+        },
+        "hint": "Give each note its own number of beats, then add them.",
+        "why": "Quaver = half a beat, so two quavers = 1 beat. Each minim = 2 beats. 1 + 2 + 2 = 5 beats."
+      },
+      "af": {
+        "prompt": "'n Leerder klap hierdie ritme: agstenoot, agstenoot, halfnoot, halfnoot. Hoeveel kwartnootslae duur dit altesaam?",
+        "options": {
+          "a": "4",
+          "b": "5",
+          "c": "6",
+          "d": "3"
+        },
+        "hint": "Gee elke noot sy eie getal slae, en tel dit dan bymekaar.",
+        "why": "Agstenoot = 'n halwe slag, so twee agstenote = 1 slag. Elke halfnoot = 2 slae. 1 + 2 + 2 = 5 slae."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "MUSIC_COUNTS_NOTES",
+        "c": "MUSIC_NOTE_VALUE",
+        "d": "MUSIC_NOTE_VALUE"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T1-01-01-Q7",
+      "objective": "CAMUSIC-G7-T1-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which note sits on the top line of the treble clef?",
+        "options": {
+          "a": "E",
+          "b": "A",
+          "c": "F",
+          "d": "D"
+        },
+        "hint": "Say the line notes from the bottom up and stop at the fifth.",
+        "why": "The treble clef lines from the bottom are E, G, B, D, F, so the top line is F."
+      },
+      "af": {
+        "prompt": "Watter noot sit op die boonste lyn van die diskantsleutel?",
+        "options": {
+          "a": "E",
+          "b": "A",
+          "c": "F",
+          "d": "D"
+        },
+        "hint": "Sê die lynnote van onder na bo en stop by die vyfde.",
+        "why": "Die diskantsleutel se lyne van onder af is E, G, B, D, F, so die boonste lyn is F."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "MUSIC_LINE_SPACE",
+        "b": "MUSIC_CLEF_MIXUP",
+        "d": "MUSIC_LINE_SPACE"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T1-01-01-Q8",
+      "objective": "CAMUSIC-G7-T1-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "On the treble clef, going up from the bottom line and taking every line and space in turn, the notes follow the musical alphabet: E, F, G, A, B, C, D, E, F.",
+        "hint": "Put the line notes and the space notes together, one after the other.",
+        "why": "True. Lines E, G, B, D, F and spaces F, A, C, E fit together as E, F, G, A, B, C, D, E, F, one step at a time."
+      },
+      "af": {
+        "prompt": "Op die diskantsleutel, as jy van die onderste lyn opgaan en elke lyn en spasie om die beurt neem, volg die note die musiekalfabet: E, F, G, A, B, C, D, E, F.",
+        "hint": "Sit die lynnote en die spasienote saam, een na die ander.",
+        "why": "Waar. Lyne E, G, B, D, F en spasies F, A, C, E pas inmekaar as E, F, G, A, B, C, D, E, F, een stap op 'n slag."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MUSIC_LINE_SPACE"
+      }
     },
     {
       "id": "CAMUSIC-G7-T1-03-01-Q1",
@@ -316,6 +442,132 @@
       "answer": "true"
     },
     {
+      "id": "CAMUSIC-G7-T1-03-01-Q5",
+      "objective": "CAMUSIC-G7-T1-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Ayanda counts along to a song: ONE-two-three-four, ONE-two-three-four. What is the meter?",
+        "options": {
+          "a": "Duple time",
+          "b": "Triple time",
+          "c": "Quadruple time"
+        },
+        "hint": "How many counts come before the strong ONE returns?",
+        "why": "Four beats in each bar, with the strong beat on one, is quadruple time."
+      },
+      "af": {
+        "prompt": "Ayanda tel saam met 'n lied: EEN-twee-drie-vier, EEN-twee-drie-vier. Wat is die tydmaat?",
+        "options": {
+          "a": "Tweeslagmaat",
+          "b": "Drieslagmaat",
+          "c": "Vierslagmaat"
+        },
+        "hint": "Hoeveel tellings kom voor die sterk EEN terugkom?",
+        "why": "Vier slae in elke maat, met die sterk slag op een, is vierslagmaat."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "MUSIC_METER_MIXUP",
+        "b": "MUSIC_METER_MIXUP"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T1-03-01-Q6",
+      "objective": "CAMUSIC-G7-T1-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which tonic sol-fa note comes between 'fa' and 'la'?",
+        "options": {
+          "a": "mi",
+          "b": "so",
+          "c": "ti",
+          "d": "re"
+        },
+        "hint": "Sing up the scale from 'do' and listen for the gap.",
+        "why": "The scale goes do, re, mi, fa, so, la, ti, do. 'So' comes between 'fa' and 'la'."
+      },
+      "af": {
+        "prompt": "Watter solfa-noot kom tussen 'fa' en 'la'?",
+        "options": {
+          "a": "mi",
+          "b": "so",
+          "c": "ti",
+          "d": "re"
+        },
+        "hint": "Sing die toonleer op van 'do' af en luister vir die gaping.",
+        "why": "Die toonleer gaan do, re, mi, fa, so, la, ti, do. 'So' kom tussen 'fa' en 'la'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "MUSIC_SOLFA_ORDER",
+        "c": "MUSIC_SOLFA_ORDER",
+        "d": "MUSIC_SOLFA_ORDER"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T1-03-01-Q7",
+      "objective": "CAMUSIC-G7-T1-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "While music plays, the class follows a simple score. What should their eyes do?",
+        "options": {
+          "a": "Move along the music from left to right, in time with the sound",
+          "b": "Start at the right-hand end and read towards the left",
+          "c": "Stay on the first bar until the music has stopped",
+          "d": "Look only at the last line on the page"
+        },
+        "hint": "Music is written in the same direction as words on a page.",
+        "why": "A score is read from left to right, so the eyes move along the music in time with what is heard."
+      },
+      "af": {
+        "prompt": "Terwyl musiek speel, volg die klas 'n eenvoudige partituur. Wat moet hulle oë doen?",
+        "options": {
+          "a": "Van links na regs langs die musiek beweeg, in tyd met die klank",
+          "b": "By die regterkant begin en na links lees",
+          "c": "Op die eerste maat bly totdat die musiek stop",
+          "d": "Net na die laaste reël op die bladsy kyk"
+        },
+        "hint": "Musiek word in dieselfde rigting as woorde op 'n bladsy geskryf.",
+        "why": "'n Partituur word van links na regs gelees, so die oë beweeg met die musiek saam in tyd met wat gehoor word."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MUSIC_SCORE_FOLLOW",
+        "c": "MUSIC_SCORE_FOLLOW",
+        "d": "MUSIC_SCORE_FOLLOW"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T1-03-01-Q8",
+      "objective": "CAMUSIC-G7-T1-03-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are ways to listen actively to music?",
+        "options": {
+          "a": "Clapping along to the beat",
+          "b": "Humming the tune quietly",
+          "c": "Moving or swaying to the music",
+          "d": "Doing homework while the music plays",
+          "e": "Chatting about something else while it plays"
+        },
+        "hint": "Active listening means taking part while the music plays.",
+        "why": "Clapping, humming and moving to the music are active listening. Doing homework or chatting while it plays is not listening actively."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is maniere om aktief na musiek te luister?",
+        "options": {
+          "a": "Saam met die slag klap",
+          "b": "Die wysie saggies neurie",
+          "c": "Op die musiek beweeg of wieg",
+          "d": "Huiswerk doen terwyl die musiek speel",
+          "e": "Oor iets anders gesels terwyl dit speel"
+        },
+        "hint": "Aktief luister beteken om deel te neem terwyl die musiek speel.",
+        "why": "Klap, neurie en beweeg op die musiek is aktiewe luister. Huiswerk doen of gesels terwyl dit speel, is nie aktiewe luister nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
       "id": "CAMUSIC-G7-T2-01-01-Q1",
       "objective": "CAMUSIC-G7-T2-01-01",
       "format": "choose_one",
@@ -400,6 +652,164 @@
       "answer": "true"
     },
     {
+      "id": "CAMUSIC-G7-T2-01-01-Q4",
+      "objective": "CAMUSIC-G7-T2-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A dotted crotchet is followed by a quaver. How many crotchet beats do they last together?",
+        "options": {
+          "a": "2",
+          "b": "1 and a half",
+          "c": "2 and a half",
+          "d": "3"
+        },
+        "hint": "Work out the dotted note first: its own value plus half of it.",
+        "why": "A dotted crotchet = 1 + a half = 1 and a half beats. A quaver = half a beat. Together: 2 beats."
+      },
+      "af": {
+        "prompt": "'n Gepunteerde kwartnoot word deur 'n agstenoot gevolg. Hoeveel kwartnootslae duur hulle saam?",
+        "options": {
+          "a": "2",
+          "b": "1 en 'n half",
+          "c": "2 en 'n half",
+          "d": "3"
+        },
+        "hint": "Werk eers die gepunteerde noot uit: sy eie waarde plus die helfte daarvan.",
+        "why": "'n Gepunteerde kwartnoot = 1 + 'n half = 1 en 'n half slae. 'n Agstenoot = 'n halwe slag. Saam: 2 slae."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MUSIC_MISREAD",
+        "c": "MUSIC_DOT_RULE",
+        "d": "MUSIC_NOTE_VALUE"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T2-01-01-Q5",
+      "objective": "CAMUSIC-G7-T2-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which single note lasts exactly as long as three quavers?",
+        "options": {
+          "a": "A crotchet",
+          "b": "A dotted crotchet",
+          "c": "A minim",
+          "d": "A dotted minim"
+        },
+        "hint": "Three quavers = three half-beats. Which note lasts that long?",
+        "why": "Three quavers last 1 and a half beats. A dotted crotchet lasts 1 + a half = 1 and a half beats."
+      },
+      "af": {
+        "prompt": "Watter enkele noot duur presies so lank soos drie agstenote?",
+        "options": {
+          "a": "'n Kwartnoot",
+          "b": "'n Gepunteerde kwartnoot",
+          "c": "'n Halfnoot",
+          "d": "'n Gepunteerde halfnoot"
+        },
+        "hint": "Drie agstenote = drie halwe slae. Watter noot duur so lank?",
+        "why": "Drie agstenote duur 1 en 'n half slae. 'n Gepunteerde kwartnoot duur 1 + 'n half = 1 en 'n half slae."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "MUSIC_NOTE_VALUE",
+        "c": "MUSIC_NOTE_VALUE",
+        "d": "MUSIC_DOT_RULE"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T2-01-01-Q6",
+      "objective": "CAMUSIC-G7-T2-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A dotted minim lasts longer than a semibreve.",
+        "hint": "Work out the dotted minim first, then compare it with 4 beats.",
+        "why": "False. A dotted minim lasts 2 + 1 = 3 beats, and a semibreve lasts 4 beats, so the semibreve is longer."
+      },
+      "af": {
+        "prompt": "'n Gepunteerde halfnoot duur langer as 'n heelnoot.",
+        "hint": "Werk eers die gepunteerde halfnoot uit, en vergelyk dit dan met 4 slae.",
+        "why": "Onwaar. 'n Gepunteerde halfnoot duur 2 + 1 = 3 slae, en 'n heelnoot duur 4 slae, so die heelnoot is langer."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "MUSIC_DOT_RULE"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T2-01-01-Q7",
+      "objective": "CAMUSIC-G7-T2-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which notes fill exactly one bar of triple time (3 crotchet beats)?",
+        "options": {
+          "a": "A dotted crotchet and a crotchet",
+          "b": "A dotted crotchet, a quaver and a crotchet",
+          "c": "A dotted minim and a crotchet",
+          "d": "A minim followed by one quaver only"
+        },
+        "hint": "Work out each dotted note first, then add.",
+        "why": "Dotted crotchet (1 and a half) + quaver (a half) + crotchet (1) = 3 beats."
+      },
+      "af": {
+        "prompt": "Watter note vul presies een maat drieslagmaat (3 kwartnootslae)?",
+        "options": {
+          "a": "'n Gepunteerde kwartnoot en 'n kwartnoot",
+          "b": "'n Gepunteerde kwartnoot, 'n agstenoot en 'n kwartnoot",
+          "c": "'n Gepunteerde halfnoot en 'n kwartnoot",
+          "d": "'n Halfnoot gevolg deur net een agstenoot"
+        },
+        "hint": "Werk eers elke gepunteerde noot uit, en tel dan bymekaar.",
+        "why": "Gepunteerde kwartnoot (1 en 'n half) + agstenoot ('n half) + kwartnoot (1) = 3 slae."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "MUSIC_DOT_RULE",
+        "c": "MUSIC_DOT_RULE",
+        "d": "MUSIC_NOTE_VALUE"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T2-01-01-Q8",
+      "objective": "CAMUSIC-G7-T2-01-01",
+      "format": "match",
+      "en": {
+        "prompt": "Each bar below is full. Count the crotchet beats and match each bar to its meter.",
+        "options": {
+          "a": "A dotted minim",
+          "b": "A dotted crotchet, a quaver and a minim",
+          "c": "A dotted crotchet and a quaver"
+        },
+        "targets": {
+          "p": "Duple time",
+          "q": "Triple time",
+          "r": "Quadruple time"
+        },
+        "hint": "Work out each dotted note: its value plus half.",
+        "why": "A dotted minim = 3 beats (triple). A dotted crotchet, a quaver and a minim = 1 and a half + a half + 2 = 4 beats (quadruple). A dotted crotchet and a quaver = 2 beats (duple)."
+      },
+      "af": {
+        "prompt": "Elke maat hieronder is vol. Tel die kwartnootslae en pas elke maat by sy tydmaat.",
+        "options": {
+          "a": "'n Gepunteerde halfnoot",
+          "b": "'n Gepunteerde kwartnoot, 'n agstenoot en 'n halfnoot",
+          "c": "'n Gepunteerde kwartnoot en 'n agstenoot"
+        },
+        "targets": {
+          "p": "Tweeslagmaat",
+          "q": "Drieslagmaat",
+          "r": "Vierslagmaat"
+        },
+        "hint": "Werk elke gepunteerde noot uit: sy waarde plus die helfte.",
+        "why": "'n Gepunteerde halfnoot = 3 slae (drieslag). 'n Gepunteerde kwartnoot, 'n agstenoot en 'n halfnoot = 1 en 'n half + 'n half + 2 = 4 slae (vierslag). 'n Gepunteerde kwartnoot en 'n agstenoot = 2 slae (tweeslag)."
+      },
+      "answer": {
+        "a": "q",
+        "b": "r",
+        "c": "p"
+      }
+    },
+    {
       "id": "CAMUSIC-G7-T2-01-03-Q1",
       "objective": "CAMUSIC-G7-T2-01-03",
       "format": "choose_one",
@@ -468,6 +878,154 @@
         "why": "Die toonleer gaan do, re, mi, fa, so, la, ti, dan weer do."
       },
       "answer": "a"
+    },
+    {
+      "id": "CAMUSIC-G7-T2-01-03-Q4",
+      "objective": "CAMUSIC-G7-T2-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A choir sings the first chorus at a medium level. In the second chorus, every singer uses more breath and power, and the sound fills the hall. How have the dynamics changed?",
+        "options": {
+          "a": "Faster",
+          "b": "Louder",
+          "c": "Higher",
+          "d": "Longer"
+        },
+        "hint": "Dynamics are about one thing only. Which one?",
+        "why": "More power that fills the hall means the music became louder. Louder or softer is a change in dynamics."
+      },
+      "af": {
+        "prompt": "'n Koor sing die eerste refrein op 'n middelvlak. In die tweede refrein gebruik elke sanger meer asem en krag, en die klank vul die saal. Hoe het die dinamiek verander?",
+        "options": {
+          "a": "Vinniger",
+          "b": "Harder",
+          "c": "Hoër",
+          "d": "Langer"
+        },
+        "hint": "Dinamiek gaan oor net een ding. Watter een?",
+        "why": "Meer krag wat die saal vul, beteken die musiek het harder geword. Harder of sagter is 'n verandering in dinamiek."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "MUSIC_TEMPO_DYNAMICS",
+        "c": "MUSIC_PITCH_DURATION",
+        "d": "MUSIC_PITCH_DURATION"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T2-01-03-Q5",
+      "objective": "CAMUSIC-G7-T2-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A melody in tonic sol-fa moves one step down from 'so'. Which note does it land on?",
+        "options": {
+          "a": "la",
+          "b": "fa",
+          "c": "mi",
+          "d": "ti"
+        },
+        "hint": "Going down means going backwards through do, re, mi, fa, so ...",
+        "why": "The order is do, re, mi, fa, so. One step down from 'so' is 'fa'."
+      },
+      "af": {
+        "prompt": "'n Melodie in solfa beweeg een stap af van 'so'. Op watter noot land dit?",
+        "options": {
+          "a": "la",
+          "b": "fa",
+          "c": "mi",
+          "d": "ti"
+        },
+        "hint": "Afwaarts beteken agteruit deur do, re, mi, fa, so ...",
+        "why": "Die volgorde is do, re, mi, fa, so. Een stap af van 'so' is 'fa'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "MUSIC_SOLFA_ORDER",
+        "c": "MUSIC_SOLFA_ORDER",
+        "d": "MUSIC_SOLFA_ORDER"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T2-01-03-Q6",
+      "objective": "CAMUSIC-G7-T2-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "The dynamics of a piece of music describe how fast or slow it is.",
+        "hint": "Think about which music word is about speed.",
+        "why": "False. Dynamics describe how loud or soft the music is. How fast or slow it is, is the tempo."
+      },
+      "af": {
+        "prompt": "Die dinamiek van 'n musiekstuk beskryf hoe vinnig of stadig dit is.",
+        "hint": "Dink aan watter musiekwoord oor spoed gaan.",
+        "why": "Onwaar. Dinamiek beskryf hoe hard of sag die musiek is. Hoe vinnig of stadig dit is, is die tempo."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "MUSIC_TEMPO_DYNAMICS"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T2-01-03-Q7",
+      "objective": "CAMUSIC-G7-T2-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A choir gets a new song written in tonic sol-fa and sings it straight from the page the first time they see it. What is this skill called?",
+        "options": {
+          "a": "Improvising",
+          "b": "Sight singing",
+          "c": "Call and response",
+          "d": "Accompanying"
+        },
+        "hint": "They have never heard the song before.",
+        "why": "Sight singing means singing music from the page at first sight, for example by reading the sol-fa names."
+      },
+      "af": {
+        "prompt": "'n Koor kry 'n nuwe lied in solfa geskryf en sing dit reguit van die bladsy af die eerste keer dat hulle dit sien. Wat word hierdie vaardigheid genoem?",
+        "options": {
+          "a": "Improviseer",
+          "b": "Bladsing",
+          "c": "Roep en antwoord",
+          "d": "Begeleiding"
+        },
+        "hint": "Hulle het die lied nog nooit gehoor nie.",
+        "why": "Bladsing beteken om musiek met die eerste oogopslag van die bladsy af te sing, byvoorbeeld deur die solfa-name te lees."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "MUSIC_REPEAT_TERMS",
+        "c": "MUSIC_REPEAT_TERMS",
+        "d": "MUSIC_TERM_MIXUP"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T2-01-03-Q8",
+      "objective": "CAMUSIC-G7-T2-01-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "A learner describes the dynamics of a song. Which words could she use?",
+        "options": {
+          "a": "Soft",
+          "b": "Louder",
+          "c": "Very loud",
+          "d": "Faster",
+          "e": "Higher"
+        },
+        "hint": "Dynamics are about volume.",
+        "why": "Soft, louder and very loud all describe volume, so they describe dynamics. Faster is tempo and higher is pitch."
+      },
+      "af": {
+        "prompt": "'n Leerder beskryf die dinamiek van 'n lied. Watter woorde kan sy gebruik?",
+        "options": {
+          "a": "Sag",
+          "b": "Harder",
+          "c": "Baie hard",
+          "d": "Vinniger",
+          "e": "Hoër"
+        },
+        "hint": "Dinamiek gaan oor volume.",
+        "why": "Sag, harder en baie hard beskryf almal volume, so hulle beskryf dinamiek. Vinniger is tempo en hoër is toonhoogte."
+      },
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "CAMUSIC-G7-T3-01-01-Q1",
@@ -589,6 +1147,124 @@
       "answer": "true"
     },
     {
+      "id": "CAMUSIC-G7-T3-01-01-Q5",
+      "objective": "CAMUSIC-G7-T3-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which note sits in the top space of the bass clef?",
+        "options": {
+          "a": "E",
+          "b": "G",
+          "c": "A",
+          "d": "F"
+        },
+        "hint": "Say the bass clef spaces from the bottom up.",
+        "why": "The bass clef spaces from the bottom are A, C, E, G, so the top space is G."
+      },
+      "af": {
+        "prompt": "Watter noot sit in die boonste spasie van die bassleutel?",
+        "options": {
+          "a": "E",
+          "b": "G",
+          "c": "A",
+          "d": "F"
+        },
+        "hint": "Sê die bassleutel se spasies van onder na bo.",
+        "why": "Die bassleutel se spasies van onder af is A, C, E, G, so die boonste spasie is G."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "MUSIC_CLEF_MIXUP",
+        "c": "MUSIC_LINE_SPACE",
+        "d": "MUSIC_LINE_SPACE"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-01-Q6",
+      "objective": "CAMUSIC-G7-T3-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A note sits on the middle (third) line of the bass clef. What is its letter name?",
+        "options": {
+          "a": "B",
+          "b": "D",
+          "c": "F",
+          "d": "C"
+        },
+        "hint": "Count the lines only, from the bottom, in the bass clef.",
+        "why": "The bass clef lines from the bottom are G, B, D, F, A, so the middle line is D. (In the treble clef the middle line is B.)"
+      },
+      "af": {
+        "prompt": "'n Noot sit op die middelste (derde) lyn van die bassleutel. Wat is sy letternaam?",
+        "options": {
+          "a": "B",
+          "b": "D",
+          "c": "F",
+          "d": "C"
+        },
+        "hint": "Tel net die lyne, van onder af, in die bassleutel.",
+        "why": "Die bassleutel se lyne van onder af is G, B, D, F, A, so die middelste lyn is D. (In die diskantsleutel is die middelste lyn B.)"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "MUSIC_CLEF_MIXUP",
+        "c": "MUSIC_LINE_SPACE",
+        "d": "MUSIC_LINE_SPACE"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-01-Q7",
+      "objective": "CAMUSIC-G7-T3-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "After listening to a lullaby, a learner writes: 'slow, soft, three beats in a bar'. Which music ideas has she described, in that order?",
+        "options": {
+          "a": "Tempo, dynamics, meter",
+          "b": "Dynamics, tempo, meter",
+          "c": "Tempo, pitch, texture",
+          "d": "Meter, dynamics, tempo"
+        },
+        "hint": "Speed, volume and the grouping of beats each have their own music word.",
+        "why": "'Slow' describes the tempo, 'soft' describes the dynamics and 'three beats in a bar' describes the meter."
+      },
+      "af": {
+        "prompt": "Nadat sy na 'n wiegeliedjie geluister het, skryf 'n leerder: 'stadig, sag, drie slae in 'n maat'. Watter musiekbegrippe het sy beskryf, in daardie volgorde?",
+        "options": {
+          "a": "Tempo, dinamiek, tydmaat",
+          "b": "Dinamiek, tempo, tydmaat",
+          "c": "Tempo, toonhoogte, tekstuur",
+          "d": "Tydmaat, dinamiek, tempo"
+        },
+        "hint": "Spoed, volume en die groepering van slae het elkeen hul eie musiekwoord.",
+        "why": "'Stadig' beskryf die tempo, 'sag' beskryf die dinamiek en 'drie slae in 'n maat' beskryf die tydmaat."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MUSIC_TEMPO_DYNAMICS",
+        "c": "MUSIC_TEXTURE_MIXUP",
+        "d": "MUSIC_METER_MIXUP"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-01-Q8",
+      "objective": "CAMUSIC-G7-T3-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "When singing up the tonic sol-fa scale, 'ti' comes just before 'la'.",
+        "hint": "Sing up from 'do' and check which of the two comes first.",
+        "why": "False. Going up, the order is ... so, la, ti, do. 'La' comes just before 'ti'."
+      },
+      "af": {
+        "prompt": "Wanneer 'n mens die solfa-toonleer opwaarts sing, kom 'ti' net voor 'la'.",
+        "hint": "Sing op van 'do' af en kyk watter een van die twee eerste kom.",
+        "why": "Onwaar. Opwaarts is die volgorde ... so, la, ti, do. 'La' kom net voor 'ti'."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "MUSIC_SOLFA_ORDER"
+      }
+    },
+    {
       "id": "CAMUSIC-G7-T3-01-03-Q1",
       "objective": "CAMUSIC-G7-T3-01-03",
       "format": "choose_one",
@@ -659,6 +1335,166 @@
         "why": "Poliritmes lê verskillende patrone oor 'n vaste slag."
       },
       "answer": ["b", "c", "d"]
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-03-Q4",
+      "objective": "CAMUSIC-G7-T3-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How many quavers last as long as one semibreve?",
+        "options": {
+          "a": "4",
+          "b": "8",
+          "c": "16",
+          "d": "2"
+        },
+        "hint": "A semibreve lasts 4 crotchet beats. How many quavers fit in one beat?",
+        "why": "A semibreve = 4 beats, and each beat holds 2 quavers, so 4 × 2 = 8 quavers."
+      },
+      "af": {
+        "prompt": "Hoeveel agstenote duur so lank soos een heelnoot?",
+        "options": {
+          "a": "4",
+          "b": "8",
+          "c": "16",
+          "d": "2"
+        },
+        "hint": "'n Heelnoot duur 4 kwartnootslae. Hoeveel agstenote pas in een slag?",
+        "why": "'n Heelnoot = 4 slae, en elke slag hou 2 agstenote, so 4 × 2 = 8 agstenote."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "MUSIC_NOTE_VALUE",
+        "c": "MUSIC_NOTE_VALUE",
+        "d": "MUSIC_NOTE_VALUE"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-03-Q5",
+      "objective": "CAMUSIC-G7-T3-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which of these is a polyrhythm?",
+        "options": {
+          "a": "Everyone in the class claps exactly the same rhythm together",
+          "b": "One person claps a rhythm alone",
+          "c": "Feet stamp a steady beat while hands clap another pattern",
+          "d": "A drummer plays a pattern, stops, then plays it again"
+        },
+        "hint": "Look for more than one different rhythm happening at the same moment.",
+        "why": "Feet stamping one pattern while hands clap a different pattern at the same time layers two rhythms: a polyrhythm."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is 'n poliritme?",
+        "options": {
+          "a": "Almal in die klas klap presies dieselfde ritme saam",
+          "b": "Een persoon klap alleen 'n ritme",
+          "c": "Voete stamp 'n vaste slag terwyl hande 'n ander patroon klap",
+          "d": "'n Tromspeler speel 'n patroon, stop, en speel dit weer"
+        },
+        "hint": "Soek meer as een verskillende ritme wat op dieselfde oomblik gebeur.",
+        "why": "Voete wat een patroon stamp terwyl hande gelyktydig 'n ander patroon klap, lê twee ritmes oor mekaar: 'n poliritme."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "MUSIC_POLYRHYTHM",
+        "b": "MUSIC_POLYRHYTHM",
+        "d": "MUSIC_REPEAT_TERMS"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-03-Q6",
+      "objective": "CAMUSIC-G7-T3-01-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each rhythm to how many crotchet beats it lasts.",
+        "options": {
+          "a": "Minim + minim",
+          "b": "Dotted minim",
+          "c": "Crotchet + two quavers",
+          "d": "Semibreve + minim"
+        },
+        "targets": {
+          "p": "2 beats",
+          "q": "3 beats",
+          "r": "4 beats",
+          "s": "6 beats"
+        },
+        "hint": "Semibreve 4, minim 2, crotchet 1, quaver a half. A dot adds half.",
+        "why": "Minim + minim = 4. Dotted minim = 3. Crotchet + two quavers = 1 + 1 = 2. Semibreve + minim = 4 + 2 = 6."
+      },
+      "af": {
+        "prompt": "Pas elke ritme by hoeveel kwartnootslae dit duur.",
+        "options": {
+          "a": "Halfnoot + halfnoot",
+          "b": "Gepunteerde halfnoot",
+          "c": "Kwartnoot + twee agstenote",
+          "d": "Heelnoot + halfnoot"
+        },
+        "targets": {
+          "p": "2 slae",
+          "q": "3 slae",
+          "r": "4 slae",
+          "s": "6 slae"
+        },
+        "hint": "Heelnoot 4, halfnoot 2, kwartnoot 1, agstenoot 'n half. 'n Punt tel die helfte by.",
+        "why": "Halfnoot + halfnoot = 4. Gepunteerde halfnoot = 3. Kwartnoot + twee agstenote = 1 + 1 = 2. Heelnoot + halfnoot = 4 + 2 = 6."
+      },
+      "answer": {
+        "a": "r",
+        "b": "q",
+        "c": "p",
+        "d": "s"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-03-Q7",
+      "objective": "CAMUSIC-G7-T3-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "To play a polyrhythm well, each group has to keep its own pattern steady and not slip into the other group's pattern.",
+        "hint": "What happens to the layers if everyone ends up clapping the same thing?",
+        "why": "True. A polyrhythm needs different rhythms at the same time, so each group must hold its own pattern."
+      },
+      "af": {
+        "prompt": "Om 'n poliritme goed te speel, moet elke groep sy eie patroon vas hou en nie in die ander groep se patroon ingly nie.",
+        "hint": "Wat gebeur met die lae as almal uiteindelik dieselfde ding klap?",
+        "why": "Waar. 'n Poliritme het verskillende ritmes gelyktydig nodig, so elke groep moet sy eie patroon hou."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MUSIC_POLYRHYTHM"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-03-Q8",
+      "objective": "CAMUSIC-G7-T3-01-03",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "A class builds a polyrhythm in three groups. Why do they first clap one steady beat all together?",
+        "options": {
+          "a": "So everyone feels the same beat, and each group can fit its own pattern over it",
+          "b": "Because a polyrhythm is really just one single rhythm that the whole class claps together",
+          "c": "Because the steady beat decides how loud each group should play"
+        },
+        "hint": "What do all the different patterns have to fit against?",
+        "why": "A shared steady beat holds the groups together, so each group can fit its own pattern over it without losing time."
+      },
+      "af": {
+        "prompt": "'n Klas bou 'n poliritme in drie groepe. Hoekom klap hulle eers almal saam een vaste slag?",
+        "options": {
+          "a": "Sodat almal dieselfde slag voel, en elke groep sy eie patroon daaroor kan pas",
+          "b": "Omdat 'n poliritme eintlik net een enkele ritme is wat die hele klas saam klap",
+          "c": "Omdat die vaste slag bepaal hoe hard elke groep moet speel"
+        },
+        "hint": "Waarteen moet al die verskillende patrone pas?",
+        "why": "'n Gedeelde vaste slag hou die groepe bymekaar, sodat elke groep sy eie patroon daaroor kan pas sonder om uit tyd te raak."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MUSIC_POLYRHYTHM",
+        "c": "MUSIC_TEMPO_DYNAMICS"
+      }
     },
     {
       "id": "CAMUSIC-G7-T3-01-04-Q1",
@@ -743,6 +1579,152 @@
         "why": "Grootte wys dikwels dinamiek in 'n grafiese partituur."
       },
       "answer": "true"
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-04-Q4",
+      "objective": "CAMUSIC-G7-T3-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Another name for a graphic score is a ...",
+        "options": {
+          "a": "sound picture",
+          "b": "treble clef",
+          "c": "tonic sol-fa scale",
+          "d": "lyric sheet"
+        },
+        "hint": "It shows sounds as a kind of drawing.",
+        "why": "A graphic score is also called a sound picture, because it uses drawn symbols to show sounds."
+      },
+      "af": {
+        "prompt": "Nog 'n naam vir 'n grafiese partituur is 'n ...",
+        "options": {
+          "a": "klankprent",
+          "b": "diskantsleutel",
+          "c": "solfa-toonleer",
+          "d": "liedwoordeblad"
+        },
+        "hint": "Dit wys klanke as 'n soort tekening.",
+        "why": "'n Grafiese partituur word ook 'n klankprent genoem, omdat dit getekende simbole gebruik om klanke te wys."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MUSIC_CLEF_MIXUP",
+        "c": "MUSIC_TERM_MIXUP",
+        "d": "MUSIC_TERM_MIXUP"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-04-Q5",
+      "objective": "CAMUSIC-G7-T3-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A graphic score shows a row of small dots that get closer and closer together. What does it most likely tell the players?",
+        "options": {
+          "a": "Play short sounds that get faster and faster",
+          "b": "Play one long, smooth sound",
+          "c": "Stop playing and stay silent",
+          "d": "Play lower and lower notes until the very end"
+        },
+        "hint": "The score is read from left to right, like time passing.",
+        "why": "Short dots are short sounds, and dots closer together mean the sounds come sooner after each other, so they get faster."
+      },
+      "af": {
+        "prompt": "'n Grafiese partituur wys 'n ry klein kolletjies wat al hoe nader aan mekaar kom. Wat sê dit waarskynlik vir die spelers?",
+        "options": {
+          "a": "Speel kort klanke wat al hoe vinniger word",
+          "b": "Speel een lang, gladde klank",
+          "c": "Hou op speel en bly stil",
+          "d": "Speel al hoe laer note tot heel aan die einde"
+        },
+        "hint": "Die partituur word van links na regs gelees, soos tyd wat verbygaan.",
+        "why": "Kort kolletjies is kort klanke, en kolletjies nader aan mekaar beteken die klanke kom gouer na mekaar, so hulle word vinniger."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MUSIC_GRAPHIC_SCORE",
+        "c": "MUSIC_GRAPHIC_SCORE",
+        "d": "MUSIC_PITCH_DURATION"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-04-Q6",
+      "objective": "CAMUSIC-G7-T3-01-04",
+      "format": "order",
+      "en": {
+        "prompt": "A group makes a sound picture of a poem. Put the steps in a sensible order.",
+        "options": {
+          "a": "Practise playing the sounds from the symbols",
+          "b": "Read the poem and list the sounds it describes",
+          "c": "Perform the sound picture for the class",
+          "d": "Draw a symbol for each sound, in the order the sounds happen"
+        },
+        "hint": "You cannot draw a symbol for a sound before you know which sounds there are.",
+        "why": "First find the sounds in the poem, then draw a symbol for each in order, then practise from the symbols, and last perform it."
+      },
+      "af": {
+        "prompt": "'n Groep maak 'n klankprent van 'n gedig. Rangskik die stappe in 'n sinvolle volgorde.",
+        "options": {
+          "a": "Oefen om die klanke van die simbole af te speel",
+          "b": "Lees die gedig en maak 'n lys van die klanke wat dit beskryf",
+          "c": "Voer die klankprent vir die klas op",
+          "d": "Teken 'n simbool vir elke klank, in die volgorde wat die klanke gebeur"
+        },
+        "hint": "Jy kan nie 'n simbool vir 'n klank teken voordat jy weet watter klanke daar is nie.",
+        "why": "Vind eers die klanke in die gedig, teken dan 'n simbool vir elkeen in volgorde, oefen dan van die simbole af, en voer dit laaste op."
+      },
+      "answer": ["b", "d", "a", "c"]
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-04-Q7",
+      "objective": "CAMUSIC-G7-T3-01-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Two groups can play the same graphic score in slightly different ways, because players interpret the symbols.",
+        "hint": "Is a drawn symbol as exact as a note on a staff?",
+        "why": "True. Graphic score symbols are open to interpretation, so two groups may play the same score a little differently."
+      },
+      "af": {
+        "prompt": "Twee groepe kan dieselfde grafiese partituur effens verskillend speel, omdat spelers die simbole vertolk.",
+        "hint": "Is 'n getekende simbool so presies soos 'n noot op 'n notebalk?",
+        "why": "Waar. Grafiese partituursimbole kan verskillend vertolk word, so twee groepe kan dieselfde partituur effens anders speel."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MUSIC_GRAPHIC_SCORE"
+      }
+    },
+    {
+      "id": "CAMUSIC-G7-T3-01-04-Q8",
+      "objective": "CAMUSIC-G7-T3-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A graphic score has a key: red shapes are for drums and blue shapes are for shakers. What does the colour of a shape tell the players?",
+        "options": {
+          "a": "How loud to play the sound",
+          "b": "Which instrument plays the sound",
+          "c": "How high the note must be",
+          "d": "Which clef the music uses"
+        },
+        "hint": "Read the key above the score again.",
+        "why": "In this score the key links each colour to an instrument, so the colour shows which instrument plays."
+      },
+      "af": {
+        "prompt": "'n Grafiese partituur het 'n verklaring: rooi vorms is vir tromme en blou vorms is vir skudders. Wat sê die kleur van 'n vorm vir die spelers?",
+        "options": {
+          "a": "Hoe hard om die klank te speel",
+          "b": "Watter instrument die klank speel",
+          "c": "Hoe hoog die noot moet wees",
+          "d": "Watter sleutel die musiek gebruik"
+        },
+        "hint": "Lees weer die verklaring bo die partituur.",
+        "why": "In hierdie partituur koppel die verklaring elke kleur aan 'n instrument, so die kleur wys watter instrument speel."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "MUSIC_GRAPHIC_SCORE",
+        "c": "MUSIC_PITCH_DURATION",
+        "d": "MUSIC_CLEF_MIXUP"
+      }
     },
     {
       "id": "CAMUSIC-G7-T4-01-01-Q1",
