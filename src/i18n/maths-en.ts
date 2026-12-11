@@ -280,6 +280,8 @@ export const mathsEn = {
     `The fewer parts the whole is cut into, the bigger each part: ${big}.`,
   commonBottomStep: (a: S, b: S, big: S) =>
     `Write ${a} and ${b} with the same bottom number. ${big} is bigger.`,
+  commonBottomWorked: (bottom: S, rewrite: S, bigOver: S, big: S) =>
+    `Make the bottom numbers the same (${bottom}): ${rewrite}. ${bigOver} is more, so ${big} is bigger.`,
   equivalentIdea: "Multiply the top and bottom by the same number.",
   equivalentStep: (k: S, eq: S) => `Multiply top and bottom by ${k}: ${eq}.`,
   simplest: (given: S) => `Write ${given} in its simplest form.`,

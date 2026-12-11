@@ -245,9 +245,9 @@
       "type": "multiple_choice",
       "params": {
         "denominators": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "mode": ["same", "unit", "any"]
+        "mode": ["same", "unit", "related"]
       },
-      "basis": "Compare and order common fractions to at least twelfths"
+      "basis": "Compare and order common fractions to at least twelfths (different denominators where one is a multiple of the other, CAPS IP 2011 p.16, PDF p.21)"
     },
     {
       "objectiveCode": "G5-T2-03-03",

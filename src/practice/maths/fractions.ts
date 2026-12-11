@@ -91,11 +91,14 @@ export const FRACTION_TEMPLATES = {
   "compare-fractions": define({
     type: "multiple_choice",
     description:
-      "Which fraction is bigger? same: same bottom number; unit: unit fractions; any: different bottom numbers.",
-    params: z.object({ denominators, mode: z.array(z.enum(["same", "unit", "any"])).min(1) }),
+      "Which fraction is bigger? same: same bottom number; unit: unit fractions; related: one bottom number a multiple of the other (CAPS IP p.16); any: different bottom numbers.",
+    params: z.object({
+      denominators,
+      mode: z.array(z.enum(["same", "unit", "related", "any"])).min(1),
+    }),
     easier: (p, level) => ({
       denominators: firstPart(p.denominators, level),
-      mode: level === 1 ? (["same"] as ("same" | "unit" | "any")[]) : p.mode,
+      mode: level === 1 ? (["same"] as ("same" | "unit" | "related" | "any")[]) : p.mode,
     }),
     generate: ({ denominators, mode }, rng, m) => {
       const ds = denominators.filter((x) => x >= 2).length
@@ -112,19 +115,31 @@ export const FRACTION_TEMPLATES = {
           a = frac(1, pick(rng, ds));
           b = frac(1, pick(rng, ds));
         } else {
-          const d1 = pick(rng, ds);
-          const d2 = pick(rng, ds);
+          // related: one bottom number is a multiple of the other (thirds and sixths).
+          const partnersOf = (d: number) =>
+            ds.filter((x) => x !== d && (x % d === 0 || d % x === 0));
+          const paired = ds.filter((d) => partnersOf(d).length > 0);
+          const related = kind === "related" && paired.length > 0;
+          const d1 = pick(rng, related ? paired : ds);
+          const d2 = related ? pick(rng, partnersOf(d1)) : pick(rng, ds);
           a = frac(randomInt(rng, 1, d1 - 1), d1);
           b = frac(randomInt(rng, 1, d2 - 1), d2);
         }
       } while (compareFractions(a, b) === 0);
       const big = compareFractions(a, b) > 0 ? a : b;
+      // Different bottom numbers: write both over the smallest common bottom number, shown.
+      const common = (a.d * b.d) / gcd(a.d, b.d);
+      const over = (x: Fraction) => ft(frac((x.n * common) / x.d, common));
+      const rewrite = [a, b]
+        .filter((x) => x.d !== common)
+        .map((x) => `${ft(x)} = ${over(x)}`)
+        .join(", ");
       const reason =
-        kind === "same"
+        kind === "same" || a.d === b.d
           ? m.mq.sameBottomStep(ft(big))
           : kind === "unit"
             ? m.mq.unitFractionStep(ft(big))
-            : m.mq.commonBottomStep(ft(a), ft(b), ft(big));
+            : m.mq.commonBottomWorked(f(common), rewrite, over(big), ft(big));
       return {
         type: "multiple_choice",
         prompt: m.mq.biggerFraction,

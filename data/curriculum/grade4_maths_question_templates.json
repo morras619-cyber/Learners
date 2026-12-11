@@ -522,9 +522,9 @@
       "type": "multiple_choice",
       "params": {
         "denominators": [2, 3, 4, 5, 6, 7, 8],
-        "mode": ["unit", "any"]
+        "mode": ["unit", "related"]
       },
-      "basis": "Compare and order common fractions with different denominators (halves, thirds, quarters, fifths, sixths, sevenths and eighths)"
+      "basis": "Compare and order common fractions with different denominators (halves, thirds, quarters, fifths, sixths, sevenths and eighths) (different denominators where one is a multiple of the other, CAPS IP 2011 p.16, PDF p.21)"
     },
     {
       "objectiveCode": "G4-T3-02-02",

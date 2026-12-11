@@ -268,6 +268,8 @@ export const mathsAf: MathsMessages = {
   unitFractionStep: (big: S) => `Hoe minder dele die geheel het, hoe groter is elke deel: ${big}.`,
   commonBottomStep: (a: S, b: S, big: S) =>
     `Skryf ${a} en ${b} met dieselfde onderste getal. ${big} is groter.`,
+  commonBottomWorked: (bottom: S, rewrite: S, bigOver: S, big: S) =>
+    `Maak die onderste getalle dieselfde (${bottom}): ${rewrite}. ${bigOver} is meer, dus is ${big} groter.`,
   equivalentIdea: "Maal die boonste en onderste getal met dieselfde getal.",
   equivalentStep: (k: S, eq: S) => `Maal bo en onder met ${k}: ${eq}.`,
   simplest: (given: S) => `Skryf ${given} in die eenvoudigste vorm.`,

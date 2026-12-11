@@ -98,6 +98,7 @@ const SAMPLES: Record<Key, unknown[]> = {
   "compare-fractions": [
     { denominators: [2, 4, 8], mode: ["same", "unit"] },
     { denominators: [2, 3, 4, 5, 6, 8, 10, 12], mode: ["same", "unit", "any"] },
+    { denominators: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 100], mode: ["related"] },
   ],
   "equivalent-fraction": [
     { denominators: [2, 3, 4], maxFactor: 3 },
