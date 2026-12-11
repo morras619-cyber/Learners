@@ -1775,14 +1775,14 @@
       "objective": "AFRHL-G3-T1-02-13",
       "format": "word_bank",
       "af": {
-        "prompt": "Die kinders speel buite, ___ dit is warm.",
+        "prompt": "Die kinders speel buite, ___ dit warm is.",
         "options": {
           "a": "omdat",
           "b": "ondat",
           "c": "omdad"
         },
         "hint": "Die woord is om + dat.",
-        "why": "Omdat: om + dat."
+        "why": "Omdat: om + dat. Ná omdat staan die werkwoord aan die einde."
       },
       "answer": "a"
     },
@@ -3519,7 +3519,7 @@
       "af": {
         "prompt": "Pienk eindig op -nk.",
         "hint": "Kyk na die laaste twee letters.",
-        "why": "Pi-e-n-k: pienk eindig op -nk."
+        "why": "P-ie-n-k: pienk eindig op -nk."
       },
       "answer": "true"
     },
@@ -4496,7 +4496,7 @@
       "objective": "AFRHL-G3-T2-03-05",
       "format": "choose_one",
       "af": {
-        "prompt": "Wie melk koeie op 'n plaas?",
+        "prompt": "Wie weet die meeste van koeie?",
         "options": {
           "a": "'n Boer",
           "b": "'n Vlieënier",
@@ -4571,7 +4571,7 @@
       "objective": "AFRHL-G3-T2-03-05",
       "format": "choose_all",
       "af": {
-        "prompt": "Wat leer jou van plante?",
+        "prompt": "Wie of wat leer jou van plante?",
         "options": {
           "a": "'n Tuinier",
           "b": "'n Boek oor plante",
@@ -4963,7 +4963,7 @@
       "af": {
         "prompt": "Hoe weet ons Kameelperd het verander?",
         "options": {
-          "a": "Hy sê dankie en ons het mekaar nodig",
+          "a": "Hy sê dankie en dat hulle mekaar nodig het",
           "b": "Hy word korter",
           "c": "Hy eet nie meer blare nie"
         },
@@ -5093,7 +5093,7 @@
           "c": "!"
         },
         "hint": "Watter teken kom voor die woorde wat iemand sê?",
-        "why": "Ons skryf 'n dubbelpunt voor die aanhalingstekens: Ma sê: \"Was julle hande.\""
+        "why": "As die woorde ná 'Ma sê' kom, skryf ons 'n dubbelpunt: Ma sê: \"Was julle hande.\""
       },
       "answer": "a"
     },
@@ -11268,7 +11268,7 @@
     },
     {
       "objective": "AFRHL-G3-T1-03-13",
-      "why": "Pair and independent reading: the child reads aloud to a friend, reads their own writing or chooses books in the reading corner."
+      "why": "Independent reading of picture books and simple storybooks from the class reading corner."
     },
     {
       "objective": "AFRHL-G3-T1-03-14",
@@ -11420,7 +11420,7 @@
     },
     {
       "objective": "AFRHL-G3-T2-03-14",
-      "why": "Pair and independent reading: the child reads aloud to a friend, reads their own writing or chooses books in the reading corner."
+      "why": "Group guided reading: reading aloud fluently and with expression with the teacher (the app has no sound yet)."
     },
     {
       "objective": "AFRHL-G3-T2-03-15",
@@ -11460,7 +11460,7 @@
     },
     {
       "objective": "AFRHL-G3-T2-04-12",
-      "why": "Writing: the child's own drawings, sentences, paragraphs, stories and planning, done on paper in class."
+      "why": "Reading their own and others' writing aloud to a partner or group: done aloud in class (the app has no sound yet)."
     },
     {
       "objective": "AFRHL-G3-T2-05-01",
