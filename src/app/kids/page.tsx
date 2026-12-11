@@ -20,7 +20,7 @@ function Welcome() {
       <Logo className="origin-center scale-125" />
       <div className="relative mt-2">
         <div className="absolute inset-3 rounded-full bg-[#ffe1a8]" aria-hidden />
-        <Mascot className="relative h-32 w-32" />
+        <Mascot crop="full" className="relative h-32 w-32" />
       </div>
       <p className="text-brand-teal max-w-xs text-xl leading-snug font-extrabold">
         Learn with confidence, one step at a time.

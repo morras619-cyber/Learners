@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { LION_ICONS } from "@/lib/app-icons";
 
 /**
  * The parents' app ("Learners"). Children's screens link their own app instead
@@ -14,7 +15,7 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     background_color: "#ffffff",
-    theme_color: "#1d4ed8",
-    icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }],
+    theme_color: "#105b56",
+    icons: LION_ICONS,
   };
 }

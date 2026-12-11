@@ -372,14 +372,26 @@ export function SubjectIcon({ code, className }: { code: string; className?: str
   return <Icon className={className} />;
 }
 
-/** The Learners logo: an open teal book with a yellow dot, as on the brand sheet. */
+/** The Learners lion's head on a small cream circle (founder, 11 December 2026). */
 export function LogoMark({ className = "h-9 w-9", light = false }: P & { light?: boolean }) {
   return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden focusable="false">
-      <circle cx="24" cy="8" r="5.5" fill={YELLOW} />
-      <path d="M23 18c-5-3-12-4-18-3v26c6-1 13 0 18 3z" fill={light ? "#ffffff" : TEAL} />
-      <path d="M25 18c5-3 12-4 18-3v26c-6-1-13 0-18 3z" fill={light ? "#bdeee8" : "#1a7a72"} />
-    </svg>
+    <span
+      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full ${
+        light ? "bg-brand-cream ring-2 ring-white/60" : "bg-brand-cream ring-1 ring-black/5"
+      } ${className}`}
+      aria-hidden
+    >
+      {/* A small local picture file with a fixed size: next/image would add nothing here. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/mascot/lion-head-192.webp"
+        alt=""
+        width={192}
+        height={192}
+        draggable={false}
+        className="h-full w-full object-contain"
+      />
+    </span>
   );
 }
 

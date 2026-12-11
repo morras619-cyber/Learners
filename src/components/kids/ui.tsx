@@ -334,43 +334,35 @@ function Confetti() {
 // ---- The helper character ------------------------------------------------------------------
 
 /**
- * PLACEHOLDER helper character, drawn in code (no download), until the founder has final
- * artwork (open question 51). A round teal friend with a leaf sprout, as on the brand sheet.
+ * The Learners lion (founder, 11 December 2026): the app's mascot and the guide in the speech
+ * bubble. A small local picture file; decorative, because the words beside it carry the meaning.
+ * "head" is the head-and-shoulders crop without the thumbs-up (safe after any answer);
+ * "full" is the whole lion for welcome screens.
  */
-export function Mascot({ className = "h-14 w-14" }: { className?: string }) {
+export function Mascot({
+  className = "h-14 w-14",
+  crop = "head",
+}: {
+  className?: string;
+  crop?: "head" | "full";
+}) {
+  const file =
+    crop === "full"
+      ? { src: "/mascot/lion-full-256.webp", w: 256, h: 237 }
+      : { src: "/mascot/lion-head-192.webp", w: 192, h: 192 };
   return (
-    <svg viewBox="0 0 100 100" className={className} aria-hidden focusable="false">
-      <defs>
-        <radialGradient id="mascot-body" cx="38%" cy="32%" r="75%">
-          <stop offset="0" stopColor="#5fd6c8" />
-          <stop offset="0.6" stopColor="#25a99b" />
-          <stop offset="1" stopColor="#13807a" />
-        </radialGradient>
-      </defs>
-      <path d="M50 24 C 47 12, 54 5, 64 6 C 63 15, 57 21, 50 24 Z" fill="#2e9e5b" />
-      <path d="M50 24 C 46 15, 38 12, 31 15 C 35 22, 43 25, 50 24 Z" fill="#4cc07a" />
-      <ellipse cx="50" cy="92" rx="26" ry="4" fill="#0b3f3b" opacity="0.12" />
-      <circle cx="50" cy="58" r="34" fill="url(#mascot-body)" />
-      <ellipse
-        cx="38"
-        cy="40"
-        rx="9"
-        ry="5"
-        fill="#fff"
-        opacity="0.25"
-        transform="rotate(-25 38 40)"
-      />
-      <ellipse cx="38" cy="55" rx="9.5" ry="10.5" fill="#fff" />
-      <ellipse cx="62" cy="55" rx="9.5" ry="10.5" fill="#fff" />
-      <circle cx="40" cy="57" r="6" fill="#1b2540" />
-      <circle cx="60" cy="57" r="6" fill="#1b2540" />
-      <circle cx="42.5" cy="54" r="2.2" fill="#fff" />
-      <circle cx="62.5" cy="54" r="2.2" fill="#fff" />
-      <ellipse cx="27" cy="68" rx="5" ry="3.2" fill="#ffb84d" opacity="0.75" />
-      <ellipse cx="73" cy="68" rx="5" ry="3.2" fill="#ffb84d" opacity="0.75" />
-      <path d="M41 70 Q 50 81 59 70 Q 50 74 41 70 Z" fill="#c0392b" />
-      <path d="M45 73.5 Q 50 77 55 73.5 Q 50 79 45 73.5 Z" fill="#e98270" />
-    </svg>
+    // A small local picture file with a fixed size: next/image would add nothing here.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={file.src}
+      alt=""
+      width={file.w}
+      height={file.h}
+      aria-hidden
+      draggable={false}
+      className={`object-contain ${className}`}
+      data-testid="mascot"
+    />
   );
 }
 

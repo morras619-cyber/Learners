@@ -76,7 +76,7 @@ export const LOOKS: Record<AvatarKey, Look> = {
     line: "#c9771e",
     belly: "#fde7b0",
     back: (
-      <g fill="#d9822b" stroke="#b5651d" strokeWidth={1.2}>
+      <g fill="#c8642a" stroke="#9c4a1e" strokeWidth={1.2}>
         {lionMane.map((m, i) => (
           <circle key={i} cx={m.x} cy={m.y} r={10} />
         ))}

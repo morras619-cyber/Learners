@@ -418,7 +418,10 @@ export function Tutor({
           )}
 
           <div className="flex items-center gap-3">
-            <Buddy {...buddy} mood={last ? "happy" : (step.mood ?? "idle")} size="sm" />
+            {/* One lion per screen: the guide above is the lion, so a lion buddy steps back. */}
+            {buddy.avatarKey !== "lion" && (
+              <Buddy {...buddy} mood={last ? "happy" : (step.mood ?? "idle")} size="sm" />
+            )}
             <div className="flex flex-1 flex-col gap-1.5">
               <p
                 className="text-right text-base font-extrabold text-[#1b2540]"

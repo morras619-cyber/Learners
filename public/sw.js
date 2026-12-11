@@ -15,7 +15,7 @@ self.addEventListener("push", (event) => {
   event.waitUntil(
     self.registration.showNotification(String(data.title).slice(0, 60), {
       body: String(data.body).slice(0, 160),
-      icon: "/icon.svg",
+      icon: "/icon-192.png",
       data: { url },
     }),
   );

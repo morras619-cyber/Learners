@@ -143,5 +143,14 @@ app: no hover-only actions, big touch targets, pictures sized for phone screens 
   the **guide in the helper speech bubble** on child screens. Children still choose their own buddy
   from the 12 animals; the buddy lion is matched to him.
 - **Name:** none yet; docs call him "the Learners lion".
-- **Files:** web copies follow the real-art rule (see-through background, at most 30 KB each).
-  Placement: `docs/design/mascot/placement-spec.md`.
+- **Files:** web copies follow the real-art rule (see-through background, at most 30 KB each):
+  `public/mascot/lion-head-192.webp` (head and shoulders, thumbs-up removed, soft round edge; the
+  guide in speech bubbles, "Let's learn!" and the logo), `lion-full-256.webp` ("Who is learning?")
+  and `lion-full-384.webp` (parents' front page). Home-screen icons (`public/icon-192.png`,
+  `public/icon-512.png`, `src/app/apple-icon.png`) and `src/app/favicon.ico` show his head on a
+  cream circle on brand teal. Placement: `docs/design/mascot/placement-spec.md`.
+- **One lion per screen:** in "Let's learn!" the guide is the lion, so a child whose buddy is the
+  lion does not also see their small buddy there. The buddy lion's code drawing keeps its own look
+  (no glasses or hoodie) with a mane closer to the mascot's colour.
+- **Still open:** open question 131 (icon size, the welcome screen, parent-page colours) and more
+  expressions of the lion (thinking, cheering, a gentle "let's try another way"): spec section 4.
