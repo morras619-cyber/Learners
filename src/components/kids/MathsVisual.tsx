@@ -71,7 +71,13 @@ export function describeMaths(v: MathsVisual, m: Messages): string {
     case "table":
       return p.table(v.columns.map(([a, b]) => `${a ?? "?"} → ${b ?? "?"}`).join("; "));
     case "barGraph":
-      return p.barGraph(v.bars.map((b) => `${b.label} ${f(b.value)}`).join(", "));
+      return p.barGraph(
+        v.bars
+          .map(
+            (b) => `${b.label} ${f(b.value)}${b.value2 === undefined ? "" : ` / ${f(b.value2)}`}`,
+          )
+          .join(", "),
+      );
     case "pictograph":
       return p.pictograph(
         f(v.per),

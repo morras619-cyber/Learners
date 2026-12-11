@@ -729,9 +729,10 @@
       "params": {
         "pairs": ["l-ml"],
         "maxBig": 20,
-        "bothWays": true
+        "bothWays": true,
+        "fractions": [2, 4, 5, 10]
       },
-      "basis": "Convert between millilitres and litres (limited to examples with whole numbers and fractions) [whole litres up to 20 NOT FROM ATP]"
+      "basis": "Convert between millilitres and litres (limited to examples with whole numbers and fractions) [whole litres up to 20 NOT FROM ATP; fraction parts with bottoms 2/4/5/10]"
     },
     {
       "objectiveCode": "G5-T4-03-02",
@@ -761,9 +762,10 @@
       "params": {
         "pairs": ["kg-g"],
         "maxBig": 20,
-        "bothWays": true
+        "bothWays": true,
+        "fractions": [2, 4, 5, 10]
       },
-      "basis": "Convert between grams and kilograms limited to examples with whole numbers and fractions [whole kilograms up to 20 NOT FROM ATP]"
+      "basis": "Convert between grams and kilograms limited to examples with whole numbers and fractions [whole kilograms up to 20 NOT FROM ATP; fraction parts with bottoms 2/4/5/10]"
     },
     {
       "objectiveCode": "G5-T4-04-01",

@@ -157,6 +157,10 @@ const SAMPLES: Record<Key, unknown[]> = {
     { ops: ["compare"], max: 10 },
     { ops: ["compare", "+", "−"], max: 50 },
   ],
+  "read-double-bar-graph": [
+    { max: 10, bars: 2 },
+    { max: 200, bars: 5 },
+  ],
   "share-equally": [
     { maxPeople: 4, maxThings: 3 },
     { maxPeople: 10, maxThings: 25 },
@@ -209,7 +213,8 @@ const SAMPLES: Record<Key, unknown[]> = {
   ],
   "convert-units": [
     { pairs: ["m-cm"], maxBig: 5, bothWays: false },
-    { pairs: ["cm-mm", "m-cm", "km-m", "kg-g", "l-ml"], maxBig: 1000, bothWays: true },
+    { pairs: ["cm-mm", "m-cm", "km-m", "kg-g", "l-ml", "kl-l"], maxBig: 1000, bothWays: true },
+    { pairs: ["kg-g", "l-ml", "kl-l"], maxBig: 20, bothWays: true, fractions: [2, 4, 5, 8, 10] },
   ],
   "convert-decimal-units": [
     { pairs: ["kg-g"], maxBig: 9, maxPlaces: 2 },

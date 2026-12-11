@@ -300,4 +300,63 @@ export const DATA_TEMPLATES = {
       };
     },
   }),
+  // Grade 6 ATP: "Critically read and interpret data represented in ... Double bar graphs".
+  "read-double-bar-graph": define({
+    type: "numeric",
+    description:
+      "Read a double bar graph (two groups per category): one value, the difference between the two groups, or a group's total.",
+    params: z.object({
+      max: z.number().int().min(5).max(1000),
+      bars: z.number().int().min(2).max(5),
+    }),
+    easier: (p, level) => ({ max: smaller(p.max, level, 10), bars: Math.min(p.bars, 2 + level) }),
+    generate: ({ max, bars }, rng, m) => {
+      const stepSize = max <= 10 ? 1 : max <= 20 ? 2 : max <= 50 ? 5 : max <= 100 ? 10 : 100;
+      const [groupA, groupB] = m.mq.doubleBarGroups;
+      const labels = shuffle(rng, m.mq.fruits).slice(0, bars);
+      const top = Math.max(1, Math.floor(max / stepSize));
+      const rows = labels.map((label) => {
+        const a = stepSize * randomInt(rng, 1, top);
+        let b = stepSize * randomInt(rng, 1, top);
+        if (b === a) b = a === stepSize ? a + stepSize : a - stepSize;
+        return { label, a, b };
+      });
+      const row = pick(rng, rows);
+      const ask = pick(rng, ["value", "between", "total"] as const);
+      const group = rng() < 0.5 ? 0 : 1;
+      const name = group ? groupB : groupA;
+      let prompt: string, answer: number, work: string;
+      if (ask === "value") {
+        answer = group ? row.b : row.a;
+        prompt = m.mq.doubleBarValue(name, row.label);
+        work = `${row.label}, ${name}: ${f(answer)}`;
+      } else if (ask === "between") {
+        const [hi, lo] = row.a >= row.b ? [row.a, row.b] : [row.b, row.a];
+        answer = hi - lo;
+        prompt = m.mq.doubleBarBetween(row.label);
+        work = `${f(hi)} − ${f(lo)} = ${f(answer)}`;
+      } else {
+        const values = rows.map((r) => (group ? r.b : r.a));
+        answer = values.reduce((x, y) => x + y, 0);
+        prompt = m.mq.doubleBarTotal(name);
+        work = `${values.map(f).join(" + ")} = ${f(answer)}`;
+      }
+      return {
+        type: "numeric",
+        prompt: `${m.mq.favouriteFruitTwoGrades}\n${prompt}`,
+        answer,
+        visual: {
+          kind: "barGraph",
+          bars: rows.map((r) => ({ label: r.label, value: r.a, value2: r.b })),
+          step: stepSize,
+          legend: [groupA, groupB],
+        },
+        workedStep: m.mq.graphStep(work),
+        facts: {
+          kind: "steps",
+          steps: [step(m.mq.readDoubleBars), step(m.mq.graphStep(work), work)],
+        },
+      };
+    },
+  }),
 } as const;

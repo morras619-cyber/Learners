@@ -727,6 +727,14 @@ export const mathsAf: MathsMessages = {
   sports: ["Sokker", "Netbal", "Krieket", "Rugby", "Swem"],
   favouriteFruit: "Kinders het hulle gunstelingvrugte gekies.",
   favouriteColour: "Kinders het hulle gunstelingkleur gekies.",
+  favouriteFruitTwoGrades: "Kinders in twee grade het hulle gunstelingvrugte gekies.",
+  doubleBarGroups: ["Graad 5", "Graad 6"] as [S, S],
+  doubleBarValue: (group: S, label: S) => `Hoeveel kinders in ${group} het ${label} gekies?`,
+  doubleBarBetween: (label: S) =>
+    `Hoeveel meer kinders in die een graad as in die ander het ${label} gekies?`,
+  doubleBarTotal: (group: S) => `Hoeveel kinders is daar altesaam in ${group}?`,
+  readDoubleBars:
+    "Elke vrug het twee stawe, een vir elke graad. Die sleutel wys watter kleur watter is.",
   graphValue: (label: S) => `Hoeveel het ${label} gekies?`,
   graphDifference: (a: S, b: S) => `Hoeveel meer het ${a} as ${b} gekies?`,
   graphTotal: "Hoeveel kinders is daar altesaam?",

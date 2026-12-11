@@ -17,6 +17,7 @@ const UNITS = {
   "km-m": ["km", "m", 1000],
   "kg-g": ["kg", "g", 1000],
   "l-ml": ["ℓ", "mℓ", 1000],
+  "kl-l": ["kℓ", "ℓ", 1000],
 } as const;
 type UnitPair = keyof typeof UNITS;
 
@@ -243,10 +244,44 @@ export const MEASUREMENT_TEMPLATES = {
       pairs: z.array(z.enum(Object.keys(UNITS) as [UnitPair, ...UnitPair[]])).min(1),
       maxBig: z.number().int().min(1).max(1000),
       bothWays: z.boolean(),
+      /**
+       * ATP "limited to examples with whole numbers and fractions": sometimes the big amount
+       * has a fraction part with one of these bottom numbers (2 1/2 kg = 2 500 g).
+       */
+      fractions: z.array(z.number().int().min(2).max(10)).optional(),
     }),
     easier: (p) => ({ ...p, maxBig: Math.min(p.maxBig, 5), bothWays: false }),
-    generate: ({ pairs, maxBig, bothWays }, rng, m) => {
+    generate: ({ pairs, maxBig, bothWays, fractions }, rng, m) => {
       const [big, small, per] = UNITS[pick(rng, pairs)];
+      const bottoms = (fractions ?? []).filter((d) => per % d === 0);
+      if (bottoms.length && rng() < 0.5) {
+        // A whole number and a fraction of the big unit, into the small unit.
+        const d = pick(rng, bottoms);
+        // Simplest form only: 1/2, not 2/4.
+        const tops = Array.from({ length: d - 1 }, (_, i) => i + 1).filter((t) =>
+          [2, 3, 5, 7].every((q) => !(t % q === 0 && d % q === 0)),
+        );
+        const n = pick(rng, tops);
+        const w = randomInt(rng, 0, maxBig - 1);
+        const part = (per / d) * n;
+        const total = w * per + part;
+        const amount = w ? `${f(w)} ${n}/${d}` : `${n}/${d}`;
+        const each = per / d;
+        const fracWork = `${f(per)} ÷ ${d} = ${f(each)}, ${f(each)} × ${n} = ${f(part)}`;
+        const work = w
+          ? `${fracWork}; ${f(w)} × ${f(per)} = ${f(w * per)}; ${f(w * per)} + ${f(part)} = ${f(total)}`
+          : fracWork;
+        return {
+          type: "numeric",
+          prompt: m.mq.fillBox(`${amount} ${big} = □ ${small}`),
+          answer: total,
+          workedStep: m.mq.unitStep(`1 ${big}`, `${f(per)} ${small}`, work),
+          facts: {
+            kind: "steps",
+            steps: [step(m.mq.unitStep(`1 ${big}`, `${f(per)} ${small}`, work))],
+          },
+        };
+      }
       const k = randomInt(rng, 1, maxBig);
       const down = !bothWays || rng() < 0.5; // big -> small
       const sentence = down ? `${f(k)} ${big} = □ ${small}` : `${f(k * per)} ${small} = □ ${big}`;
@@ -348,7 +383,8 @@ export const MEASUREMENT_TEMPLATES = {
       const textA = `${f(whole)} ${big} ${f(part)} ${small}`;
       const textB = `${f(b)} ${small}`;
       const answer = a > b ? textA : textB;
-      const kind = pair === "kg-g" ? "mass" : pair === "l-ml" ? "capacity" : "length";
+      const kind =
+        pair === "kg-g" ? "mass" : pair === "l-ml" || pair === "kl-l" ? "capacity" : "length";
       return {
         type: "multiple_choice",
         prompt: m.mq.whichMore(kind),

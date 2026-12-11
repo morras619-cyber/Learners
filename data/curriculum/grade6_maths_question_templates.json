@@ -824,9 +824,10 @@
       "params": {
         "pairs": ["kg-g"],
         "maxBig": 20,
-        "bothWays": true
+        "bothWays": true,
+        "fractions": [2, 4, 5, 8, 10]
       },
-      "basis": "Convert between grams and kilograms to include fraction and decimal forms (to 2 decimal places) [whole kilograms up to 20 NOT FROM ATP]"
+      "basis": "Convert between grams and kilograms to include fraction and decimal forms (to 2 decimal places) [whole kilograms up to 20 NOT FROM ATP; fraction parts with bottoms 2/4/5/8/10]"
     },
     {
       "objectiveCode": "G6-T4-01-04",
@@ -892,7 +893,7 @@
       "templateKey": "compare-measures",
       "type": "multiple_choice",
       "params": {
-        "pairs": ["l-ml"],
+        "pairs": ["l-ml", "kl-l"],
         "maxBig": 20
       },
       "basis": "Record, compare and order capacity and volume of 3D objects in millilitres (ml), litres (l) and kilolitres (kl) [amounts up to 20 big units NOT FROM ATP]"
@@ -913,9 +914,10 @@
       "templateKey": "convert-units",
       "type": "numeric",
       "params": {
-        "pairs": ["l-ml"],
+        "pairs": ["l-ml", "kl-l"],
         "maxBig": 20,
-        "bothWays": true
+        "bothWays": true,
+        "fractions": [2, 4, 5, 8, 10]
       },
       "basis": "Convert between kilolitres, litres and millilitres to include fraction and decimal forms (to 2 decimal places) [whole litres up to 20 NOT FROM ATP; kilolitres still to come]"
     },
@@ -924,7 +926,7 @@
       "templateKey": "convert-decimal-units",
       "type": "multiple_choice",
       "params": {
-        "pairs": ["l-ml"],
+        "pairs": ["l-ml", "kl-l"],
         "maxBig": 20,
         "maxPlaces": 2
       },
@@ -964,6 +966,16 @@
       "basis": "Draw a variety of graphs to display and interpret data including: – Pictographs with many-to-one representations – Bar graphs and double bar graphs"
     },
     {
+      "objectiveCode": "G6-T4-04-04",
+      "templateKey": "read-double-bar-graph",
+      "type": "numeric",
+      "params": {
+        "max": 100,
+        "bars": 4
+      },
+      "basis": "Draw a variety of graphs to display and interpret data including: – Pictographs with many-to-one representations – Bar graphs and double bar graphs [values up to 100 NOT FROM ATP]"
+    },
+    {
       "objectiveCode": "G6-T4-04-05",
       "templateKey": "read-bar-graph",
       "type": "numeric",
@@ -983,6 +995,16 @@
         "maxTotal": 200
       },
       "basis": "Critically read and interpret data represented in: – Words – Pictographs – Bar graphs – Double bar graphs – Pie charts"
+    },
+    {
+      "objectiveCode": "G6-T4-04-05",
+      "templateKey": "read-double-bar-graph",
+      "type": "numeric",
+      "params": {
+        "max": 100,
+        "bars": 4
+      },
+      "basis": "Critically read and interpret data represented in: – Words – Pictographs – Bar graphs – Double bar graphs – Pie charts [values up to 100 NOT FROM ATP]"
     },
     {
       "objectiveCode": "G6-T4-04-06",

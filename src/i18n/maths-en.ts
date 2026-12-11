@@ -728,6 +728,14 @@ export const mathsEn = {
   sports: ["Soccer", "Netball", "Cricket", "Rugby", "Swimming"],
   favouriteFruit: "Children chose their favourite fruit.",
   favouriteColour: "Children chose their favourite colour.",
+  favouriteFruitTwoGrades: "Children in two grades chose their favourite fruit.",
+  doubleBarGroups: ["Grade 5", "Grade 6"] as [S, S],
+  doubleBarValue: (group: S, label: S) => `How many children in ${group} chose ${label}?`,
+  doubleBarBetween: (label: S) =>
+    `How many more children in one grade than in the other chose ${label}?`,
+  doubleBarTotal: (group: S) => `How many children are there in ${group} altogether?`,
+  readDoubleBars:
+    "Each fruit has two bars, one for each grade. The key shows which colour is which.",
   graphValue: (label: S) => `How many chose ${label}?`,
   graphDifference: (a: S, b: S) => `How many more chose ${a} than ${b}?`,
   graphTotal: "How many children are there altogether?",
