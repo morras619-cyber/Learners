@@ -147,6 +147,33 @@ function packOf(row: JourneyRow): SubjectPack {
   return pack;
 }
 
+/** Whether a stored journey can still be replayed: its pack exists with the same rules and pool. */
+export function isCurrentJourney(
+  row: Pick<JourneyRow, "packKey" | "rulesVersion" | "poolVersion">,
+) {
+  const pack = packByKey(row.packKey);
+  return !!pack && pack.rules.version === row.rulesVersion && pack.poolVersion === row.poolVersion;
+}
+
+/**
+ * Development and preview databases only (founder, 11 December 2026): removes teaching journeys
+ * started under an older question pool or older rules. They can never continue (see packOf), and
+ * on a preview they are made-up test data; their children start afresh with the current pool.
+ * Production refuses: real journeys under way need a stated plan, decided by the founder.
+ * Returns how many journeys were removed (their conclusions go with them; answers are kept).
+ */
+export async function removeOutdatedJourneys(db: Db, { isProduction }: { isProduction: boolean }) {
+  if (isProduction) throw new Error("Refusing to remove teaching journeys in production.");
+  const rows = await db.skillJourney.findMany({
+    select: { id: true, packKey: true, rulesVersion: true, poolVersion: true, episode: true },
+    // A later episode points at the one before it, so later episodes go first.
+    orderBy: { episode: "desc" },
+  });
+  const outdated = rows.filter((r) => !isCurrentJourney(r));
+  for (const r of outdated) await db.skillJourney.delete({ where: { id: r.id } });
+  return outdated.length;
+}
+
 /** The engine's position for a stored journey (replayed from its events). */
 export function positionOf(row: JourneyRow): Position & { events: StoredEvent[] } {
   const events = StoredEvents.parse(row.events);

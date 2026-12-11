@@ -178,6 +178,14 @@ released. And yes also do I4."
   reviewed (non-draft) content is never changed by an import anywhere. Tested on a copy of the
   stuck preview database (exactly the 39 rows updated; a second run changes nothing) and in
   `src/diagnosis/checkup.db.test.ts`.
+- **Children's pages crashed on the preview (11 December 2026, fixed).** Test journeys started
+  under question pool g6-pool-2 could not continue after the pool became g6-pool-3 (a journey
+  keeps the pool it started with), and the child home page crashed on them. Outside production
+  the seed now removes journeys from an older pool or rules (`removeOutdatedJourneys`, made-up
+  data only; refused in production). The children's pages also show a server error's message on
+  the preview (`src/components/PreviewError.tsx`), never in production. **Open for the founder
+  before real families:** what happens to a real child's journey under way when the pool or
+  rules change (finish it on the old pool, or close it with a note and start afresh).
 
 ## Waiting for the founder
 

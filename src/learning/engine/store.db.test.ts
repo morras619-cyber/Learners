@@ -39,6 +39,7 @@ import {
   parentJourneys,
   pickJourney,
   positionOf,
+  removeOutdatedJourneys,
   startJourney,
   type StoredEvent,
 } from "./store";
@@ -234,6 +235,31 @@ describe("saving and resuming a journey", () => {
     expect(j.open).toBe(true);
     expect(j.poolVersion).toBe("g6-pool-3");
     expect(j.mixUp).toBe("ADDS_TOPS_AND_BOTTOMS");
+  });
+
+  // Founder, 11 December 2026: a preview database kept journeys from the old pool (g6-pool-2)
+  // after the pool changed, and every child's home page crashed on them.
+  it("on a preview, journeys from an older pool are removed; current ones stay (never in production)", async () => {
+    const { childId } = await makeFamily("old@example.com", "Olu");
+    const current = await startLikely(childId, "ADDS_TOPS_AND_BOTTOMS");
+    const old = await db.skillJourney.create({
+      data: {
+        learnerProfileId: childId,
+        skillId: current.skillId,
+        packKey: current.packKey,
+        rulesVersion: current.rulesVersion,
+        poolVersion: "g6-pool-2",
+        mixUp: "WHOLE_NUMBER_THINKING",
+        startedOn: current.startedOn,
+      },
+    });
+    expect(() => positionOf(old)).toThrow(/differs from pack pool/);
+    await expect(removeOutdatedJourneys(db, { isProduction: true })).rejects.toThrow(/production/);
+    expect(await db.skillJourney.count({ where: { id: old.id } })).toBe(1);
+    expect(await removeOutdatedJourneys(db, { isProduction: false })).toBe(1);
+    expect(await db.skillJourney.count({ where: { id: old.id } })).toBe(0);
+    expect(await db.skillJourney.count({ where: { id: current.id } })).toBe(1);
+    expect(await nextSitting(db, childId, "FR6-ADDSUB", NOW)).not.toBeNull();
   });
 
   it("sets the date a later check is due (calendar time), never earlier than a week", async () => {
