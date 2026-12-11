@@ -32,6 +32,7 @@ const SAMPLES: Record<Key, unknown[]> = {
   ],
   "compare-symbol": [
     { min: 0, max: 20 },
+    { min: 0, max: 20, words: true },
     { min: 1000, max: 999999 },
   ],
   "number-names": [
@@ -293,6 +294,25 @@ const SAMPLES: Record<Key, unknown[]> = {
   ],
   "triangle-type": [{ by: ["sides"] }, { by: ["sides", "angles"] }],
   "unknown-angle": [{ kinds: ["straight"] }, { kinds: ["triangle", "straight", "point"] }],
+  "repeated-addition": [
+    { sizes: [2], maxTotal: 10 },
+    { sizes: [2, 3, 5, 10], maxTotal: 50, maxGroups: 5 },
+  ],
+  "shape-pattern": [{ lengths: [2] }, { lengths: [2, 3, 4] }],
+  "time-passed": [{ halves: false }, { halves: true, maxHours: 4 }],
+  "shape-property-problem": [
+    { kinds: ["equilateralSide"] },
+    {
+      kinds: [
+        "equilateralSide",
+        "isoscelesSide",
+        "kiteSide",
+        "rhombusSide",
+        "rectangleSide",
+        "squareAngle",
+      ],
+    },
+  ],
   "circle-part": [
     { parts: ["centre", "radius", "diameter"] },
     { parts: ["centre", "radius", "diameter", "circumference", "chord"] },

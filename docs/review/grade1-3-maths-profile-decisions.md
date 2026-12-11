@@ -149,3 +149,22 @@ Rule used (founder, 10 December 2026): CAPS gives the requirements and year-end 
 - Grade 1 Term 4 fractions: the profile says “taught”, but CAPS has only one sharing example (p196, “Learners are not required to name the fraction part”). The reviewer suggests “not taught” and keeping this under sharing. Teacher to decide.
 - Grade 2 Term 2 fraction parts: CAPS p65 also lists quarters; the ATP Term 2 does not.
 - Grade 3: CAPS word problems allow up to 75 in Terms 2–3 for multiplication and division, but context-free calculation uses 50 and 100. This is a difference within CAPS.
+
+## Signs, story problems and counting (researcher report, 11 December 2026, AI-checked)
+
+What the app now does is the safest reading of the documents. Each line is a question for the founder or a teacher.
+
+- **Grade 2 × sign.** CAPS introduces it in Term 1 (PDF p236, p259), but the CAPS term overview (p64) and the ATP (p8) only from Term 3. _App now:_ the Grade 2 multiplication objective shows ×. Story problems before Term 3 are written as repeated addition (3 + 3 + 3 = 9).
+- **Grade 1 + − = signs in Term 1.** The ATP uses them from Term 1 (p2). CAPS says they come in Term 2 (p48, p117). _App now:_ unchanged. Grade 1 Term 1 sums show + and −.
+- **Grade 3 < and >.** Only the Grade 3 ATP uses them (Term 1, p1). CAPS and the Grade 1–2 plans use words only. _App now:_ Grades 1–2 compare in words ("more than / less than / equal to"). Grade 3 keeps the signs.
+- **Grade 1 skip counting backwards.** CAPS p165 has 80, 70, 60 in Term 3. CAPS p45, p53, p242 and the ATP say backwards in 1s only. _App now:_ Grade 1 counts backwards in 1s only.
+- **Grade 3 Term 3 story problems.** The ATP gives 700, CAPS 800. _App now:_ 700.
+- **Grouping and sharing ranges.** The CAPS year-end notes say 99 (Gr 2, p229) and 200 (Gr 3, p354, p457). The phase overview says 50 and 100 (p26). _App now:_ the smaller numbers. Grade 1: 5/10/15/20. Grade 2: 20/30/40/50. Grade 3: 50/50/75/100.
+- **Money.**
+  - Grade 2 notes mix rands and cents (R2,50, p230). The term ranges keep cents and rands apart (p63).
+  - Grade 2 Term 4 range: 90c (p63) or 99c (p323).
+  - Grade 3 rand–cent conversion: Term 3 (p80) or already Term 1 (notes p356).
+  - Grade 1 Term 3 example: R30 against the R20 range (p171).
+  - _App now:_ money items unchanged, pending these answers.
+- **Remainders.** All grades have sharing with some left over. Only Grade 3 writes "remainder" (p432, p474). _App now:_ in Grades 1–3, sharing stories sometimes leave a few over, said in words ("and 2 left over").
+- **Missing plans.** There are no 2026 Grade 1–3 Mathematics ATPs in the project. The 2023-24 plans are used.

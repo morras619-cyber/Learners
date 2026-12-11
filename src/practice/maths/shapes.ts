@@ -226,6 +226,7 @@ export const SHAPE_TEMPLATES = {
                   ? 10 * randomInt(rng, 20, 34)
                   : 360;
       const answer = m.mq.angleName[kind];
+      const rule = (showDegrees ? m.mq.angleRule : m.mq.angleRuleWords)[kind];
       return {
         type: "multiple_choice",
         prompt: showDegrees ? m.mq.whatAngleDegrees(f(degrees)) : m.mq.whatAngle,
@@ -236,10 +237,15 @@ export const SHAPE_TEMPLATES = {
         ),
         answer,
         visual: { kind: "angle", degrees },
-        workedStep: m.mq.angleStep(answer, m.mq.angleRule[kind]),
+        // Without degrees (Grades 4-6 compare angles with a right angle; degrees come in
+        // Grade 7), the rule is worded without any degree sizes.
+        workedStep: m.mq.angleStep(answer, rule),
         facts: {
           kind: "steps",
-          steps: [step(m.mq.compareRightAngle), step(m.mq.angleStep(answer, m.mq.angleRule[kind]))],
+          steps: [
+            step(showDegrees ? m.mq.compareRightAngle : m.mq.compareRightAngleWords),
+            step(m.mq.angleStep(answer, rule)),
+          ],
         },
       };
     },
@@ -356,6 +362,47 @@ export const SHAPE_TEMPLATES = {
         facts: {
           kind: "steps",
           steps: [step(m.mq.angleSum(kind)), step(m.mq.angleSumStep(work), work)],
+        },
+      };
+    },
+  }),
+
+  // Grade 7 (CAPS SP 2011 p.46-47): "simple geometric problems to find unknown sides in
+  // equilateral and isosceles triangles, and unknown sides and angles in quadrilaterals",
+  // using known properties. Angle sums of triangles and angles on a line are Grade 8.
+  "shape-property-problem": define({
+    type: "numeric",
+    description:
+      "Find an unknown side or angle from a shape's properties (equilateral, isosceles, kite, rhombus, rectangle, square).",
+    params: z.object({
+      kinds: z
+        .array(
+          z.enum([
+            "equilateralSide",
+            "isoscelesSide",
+            "kiteSide",
+            "rhombusSide",
+            "rectangleSide",
+            "squareAngle",
+          ]),
+        )
+        .min(1),
+    }),
+    generate: ({ kinds }, rng, m) => {
+      const kind = pick(rng, kinds);
+      const a = randomInt(rng, 3, 12);
+      let b = randomInt(rng, 3, 12);
+      if (b === a) b = a + 2;
+      const answer = kind === "kiteSide" ? b : kind === "squareAngle" ? 90 : a;
+      const work = kind === "squareAngle" ? `${f(answer)}°` : `${f(answer)} cm`;
+      return {
+        type: "numeric",
+        prompt: m.mq.shapeProblem(kind, f(a), f(b)),
+        answer,
+        workedStep: `${m.mq.shapeProblemRule(kind)} ${m.mq.shapeProblemStep(work)}`,
+        facts: {
+          kind: "steps",
+          steps: [step(m.mq.shapeProblemRule(kind)), step(m.mq.shapeProblemStep(work), work)],
         },
       };
     },

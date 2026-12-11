@@ -85,7 +85,7 @@ export const NUMBER_TEMPLATES = {
       const hi = ask === "after" || ask === "between" || ask === "more" ? max - k : max;
       const n = randomInt(rng, lo, Math.max(lo, hi));
       const answer = ask === "after" || ask === "more" ? n + k : ask === "between" ? n : n - k;
-      const line = [n - 2, n - 1, n, n + 1, n + 2].filter((x) => x >= 0);
+      const line = [n - 2, n - 1, n, n + 1, n + 2].filter((x) => x >= 0 && x <= max);
       const prompt =
         ask === "after"
           ? m.mq.after(f(n))
@@ -152,12 +152,28 @@ export const NUMBER_TEMPLATES = {
 
   "compare-symbol": define({
     type: "multiple_choice",
-    description: "Choose <, > or = between two numbers.",
-    params: range,
-    easier: (p, level) => smallerRange(p, level),
-    generate: ({ min, max }, rng, m) => {
+    description:
+      "Choose <, > or = between two numbers (or, with words, more than / less than / equal to).",
+    // words: Grades 1-3 compare in words, never with < or > (CAPS FP 2011).
+    params: range.and(z.object({ words: z.boolean().optional() })),
+    easier: (p, level) => ({ ...p, ...smallerRange(p, level) }),
+    generate: ({ min, max, words }, rng, m) => {
       const a = randomInt(rng, min, max);
       const b = rng() < 0.2 ? a : randomInt(rng, min, max);
+      if (words) {
+        const said = m.mq.compareWord[a > b ? "more" : a < b ? "less" : "equal"];
+        return {
+          type: "multiple_choice",
+          prompt: m.mq.compareWordsPrompt(f(a), f(b)),
+          choices: [m.mq.compareWord.more, m.mq.compareWord.equal, m.mq.compareWord.less],
+          answer: said,
+          workedStep: m.mq.compareWordsStep(f(a), said, f(b)),
+          facts: {
+            kind: "steps",
+            steps: [step(m.mq.compareWordsMeaning), step(m.mq.compareWordsStep(f(a), said, f(b)))],
+          },
+        };
+      }
       const answer = a < b ? "<" : a > b ? ">" : "=";
       return {
         type: "multiple_choice",
@@ -301,15 +317,21 @@ export const NUMBER_TEMPLATES = {
       tables: numberList,
       upTo: z.number().int().min(2).max(12),
       divide: z.boolean(),
+      /** Biggest product allowed ("... to a total of 50", CAPS FP 2011 p81). */
+      maxProduct: z.number().int().min(2).optional(),
     }),
     easier: (p, level) => ({
       ...p,
       tables: firstPart(p.tables, level),
       upTo: Math.min(p.upTo, level === 1 ? 5 : 10),
     }),
-    generate: ({ tables, upTo, divide }, rng, m) => {
+    generate: ({ tables, upTo, divide, maxProduct }, rng, m) => {
       const t = pick(rng, tables);
-      const k = randomInt(rng, 1, upTo);
+      const k = randomInt(
+        rng,
+        1,
+        maxProduct ? Math.max(1, Math.min(upTo, Math.floor(maxProduct / t))) : upTo,
+      );
       const product = t * k;
       const asDivide = divide && rng() < 0.5;
       const prompt = asDivide ? `${f(product)} ÷ ${f(t)} = □` : `${f(k)} × ${f(t)} = □`;
@@ -386,13 +408,31 @@ export const NUMBER_TEMPLATES = {
       /** Biggest number of groups / biggest group for × and ÷. */
       factorMax: z.number().int().min(2).max(100).default(10),
       money: z.boolean().default(false),
+      /**
+       * Foundation Phase settings (CAPS FP 2011 p47, 63-64, 80-81; researcher report 11 Dec
+       * 2026). groupMax: biggest total for × and ÷ stories (grouping and sharing have their own
+       * range). tables: group sizes allowed for ×. divisors: how many children share in ÷.
+       * noSigns: "times-divide" writes × and ÷ stories as repeated addition (Grade 1, and Grade 2
+       * before the × sign); "divide" does that for ÷ only (no ÷ sign before Grade 3).
+       * remainders: some sharing stories leave a few over (all FP grades, said in words).
+       */
+      groupMax: z.number().int().min(2).optional(),
+      tables: z.array(z.number().int().min(1).max(10)).min(1).optional(),
+      divisors: z.array(z.number().int().min(2).max(10)).min(1).optional(),
+      noSigns: z.enum(["times-divide", "divide"]).optional(),
+      remainders: z.boolean().optional(),
     }),
     easier: (p, level) => ({
       ...p,
       max: smaller(p.max, level),
       factorMax: Math.min(p.factorMax, level === 1 ? 5 : 10),
+      ...(p.groupMax !== undefined ? { groupMax: Math.max(4, smaller(p.groupMax, level)) } : {}),
     }),
-    generate: ({ ops, max, factorMax, money }, rng, m) => {
+    generate: (
+      { ops, max, factorMax, money, groupMax, tables, divisors, noSigns, remainders },
+      rng,
+      m,
+    ) => {
       const op = pick(rng, ops);
       const who = pick(rng, m.mq.names);
       const thing = pick(rng, m.mq.storyThings);
@@ -414,6 +454,59 @@ export const NUMBER_TEMPLATES = {
             : m.mq.storySub(who, f(total), f(b), thing);
           sum = `${f(total)} − ${f(b)} = ${f(answer)}`;
         }
+      } else if (groupMax !== undefined || tables || divisors || noSigns || remainders) {
+        // Foundation Phase stories: a = number of bags (×) or children (÷), b = how many in
+        // each. Totals stay within groupMax (or max).
+        const cap = groupMax ?? max;
+        const noSign = noSigns === "times-divide" || (noSigns === "divide" && op === "÷");
+        if (op === "×") {
+          const fits = (tables ?? []).filter((t) => t >= 2 && 2 * t <= cap);
+          b = fits.length
+            ? pick(rng, fits)
+            : randomInt(rng, 2, Math.max(2, Math.min(factorMax, Math.floor(cap / 2))));
+          a = randomInt(rng, 2, Math.max(2, Math.min(factorMax, Math.floor(cap / b))));
+          answer = a * b;
+          prompt = money
+            ? m.mq.storyTimesMoney(who, f(a), f(b))
+            : m.mq.storyTimes(f(a), f(b), thing);
+          sum = noSign
+            ? `${Array.from({ length: a }, () => f(b)).join(" + ")} = ${f(answer)}`
+            : `${f(a)} × ${f(b)} = ${f(answer)}`;
+        } else {
+          const ds = (divisors ?? tables ?? []).filter((d) => d >= 2 && 2 * d <= cap);
+          a = ds.length
+            ? pick(rng, ds)
+            : randomInt(rng, 2, Math.max(2, Math.min(factorMax, Math.floor(cap / 2))));
+          b = randomInt(rng, 1, Math.max(1, Math.min(factorMax, Math.floor(cap / a))));
+          const left =
+            remainders && !money && rng() < 0.5 && a * b + 1 <= cap
+              ? randomInt(rng, 1, Math.min(a - 1, cap - a * b))
+              : 0;
+          const n = a * b + left;
+          answer = b;
+          prompt = money
+            ? m.mq.storyShareMoney(f(n), f(a))
+            : left
+              ? m.mq.storyShareLeft(f(n), thing, f(a))
+              : m.mq.storyShare(f(n), thing, f(a));
+          const each = noSign
+            ? `${Array.from({ length: a }, () => f(b)).join(" + ")} = ${f(a * b)}`
+            : `${f(a * b)} ÷ ${f(a)} = ${f(b)}`;
+          sum = left ? m.mq.leftOverWords(each, f(left)) : each;
+        }
+        return {
+          type: "numeric",
+          prompt,
+          answer,
+          workedStep: m.mq.storyStep(sum),
+          facts: {
+            kind: "steps",
+            steps: [
+              step(noSign ? m.mq.whatHappensWords(op) : m.mq.whatHappens(op)),
+              step(m.mq.storyStep(sum), sum),
+            ],
+          },
+        };
       } else {
         a = randomInt(rng, 2, factorMax);
         b = randomInt(rng, 2, Math.max(2, Math.min(factorMax, Math.floor(max / a))));

@@ -23,10 +23,13 @@ const BASE_TEMPLATES = {
     params: z.object({
       steps: z.array(z.number().int().positive()).min(1),
       max: z.number().int().positive(),
+      // Steps that may also be counted backwards; left out, every step may. Grade 1
+      // counts backwards in 1s only (CAPS FP 2011: backwards in 10s, 5s, 2s starts in Grade 2).
+      backSteps: z.array(z.number().int().positive()).optional(),
     }),
-    generate: ({ steps, max }, rng, m) => {
+    generate: ({ steps, max, backSteps }, rng, m) => {
       const step = pick(rng, steps);
-      const forwards = rng() < 0.5;
+      const forwards = rng() < 0.5 || (backSteps !== undefined && !backSteps.includes(step));
       // Start on a multiple of the step, leaving room for 4 numbers within 0..max.
       const k = randomInt(rng, 0, Math.floor(max / step) - 3);
       const seq = [0, 1, 2, 3].map((i) => step * (k + i));
@@ -110,8 +113,9 @@ const BASE_TEMPLATES = {
   "place-value": define({
     type: "numeric",
     description: "Give the value of one digit in a whole number.",
-    params: range,
-    generate: ({ min, max }, rng, m) => {
+    // words: explain without the × sign (Grades 1-2 have no × sign yet, CAPS FP 2011).
+    params: range.and(z.object({ words: z.boolean().optional() })),
+    generate: ({ min, max, words }, rng, m) => {
       for (;;) {
         const n = randomInt(rng, min, max);
         const s = String(n);
@@ -127,8 +131,10 @@ const BASE_TEMPLATES = {
           prompt: m.q.placeValue(d, f(n)),
           answer: value,
           visual: { kind: "placeValue", numbers: [n], highlightPlace: place },
-          facts: { kind: "place-value", n, digit: Number(d), place },
-          workedStep: m.q.placeValueStep(d, m.places[place], f(10 ** place), f(value)),
+          facts: { kind: "place-value", n, digit: Number(d), place, ...(words ? { words } : {}) },
+          workedStep: words
+            ? m.q.placeValueWords(d, m.places[place], f(value))
+            : m.q.placeValueStep(d, m.places[place], f(10 ** place), f(value)),
         };
       }
     },

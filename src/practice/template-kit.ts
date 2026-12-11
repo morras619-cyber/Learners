@@ -30,7 +30,7 @@ export type Facts =
   | { kind: "count-on"; seq: number[]; step: number; forwards: boolean }
   | { kind: "compare-numbers"; a: number; b: number; bigger: boolean }
   | { kind: "odd-even"; n: number }
-  | { kind: "place-value"; n: number; digit: number; place: number }
+  | { kind: "place-value"; n: number; digit: number; place: number; words?: boolean }
   | { kind: "round-off"; n: number; unit: number; below: number; above: number }
   | { kind: "missing-addend"; a: number; total: number }
   | { kind: "add-zero"; n: number; zeroFirst: boolean }

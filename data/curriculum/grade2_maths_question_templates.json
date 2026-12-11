@@ -79,7 +79,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 15
+        "max": 15,
+        "words": true
       },
       "basis": "compare numbers to 15 and say which is: 1, 2, more or 1, 2, less – use relationship between + and –"
     },
@@ -122,7 +123,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 20
+        "max": 20,
+        "words": true
       },
       "basis": "Compare numbers to 20 and say which is: 1, 2, 10 more or 1, 2, 10 less – use relationship between + and –"
     },
@@ -144,7 +146,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 25
+        "max": 25,
+        "words": true
       },
       "basis": "Compare numbers to 25 and say which is: 1, 2, 10 more or 1, 2, 10 less – use relationship between + and –"
     },
@@ -248,7 +251,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 15
+        "max": 15,
+        "words": true
       },
       "basis": "Describe and compare numbers to 15 – smaller than, greater than; – 1 more than, 1 less than; is equal to"
     },
@@ -281,7 +285,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 20
+        "max": 20,
+        "words": true
       },
       "basis": "Describe and compare numbers to 20 – smaller than, greater than – 2 more than, 2 less than; is equal to"
     },
@@ -303,7 +308,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 20
+        "max": 20,
+        "words": true
       },
       "basis": "Describe and compare numbers to 20 – smaller than, greater than – 3 more than, 3 less than; is equal to"
     },
@@ -325,7 +331,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 25
+        "max": 25,
+        "words": true
       },
       "basis": "Describe and compare numbers to 25 – smaller than, greater than – 4 more than, 4 less than; is equal to"
     },
@@ -335,7 +342,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 25
+        "max": 25,
+        "words": true
       },
       "basis": "Describe and compare numbers to 25 – smaller than, greater than"
     },
@@ -355,7 +363,8 @@
       "type": "numeric",
       "params": {
         "min": 10,
-        "max": 25
+        "max": 25,
+        "words": true
       },
       "basis": "Identify and state the value of each digit [range 25 from the topic heading]"
     },
@@ -385,10 +394,15 @@
       "type": "numeric",
       "params": {
         "ops": ["+", "−", "×"],
-        "max": 100,
-        "factorMax": 10
+        "max": 20,
+        "factorMax": 10,
+        "groupMax": 20,
+        "tables": [2],
+        "divisors": [2],
+        "noSigns": "times-divide",
+        "remainders": true
       },
-      "basis": "Solve problems in context and explain solutions to problems – addition and subtraction – repeated addition leading to multiplication [range 100 NOT FROM ATP]"
+      "basis": "Solve problems in context and explain solutions to problems – addition and subtraction – repeated addition leading to multiplication [range 100 NOT FROM ATP] [term settings: Grade 2: + and − to 20/50/75/99, grouping and sharing to 20/30/40/50, tables 2 | 2,5 | 2,5,4 | 2,5,3,4; no × sign before Term 3 (ATP p8) and no ÷ sign: CAPS FP 2011 p63-64 (PDF)]"
     },
     {
       "objectiveCode": "G2-T1-07-02",
@@ -406,10 +420,15 @@
       "type": "numeric",
       "params": {
         "ops": ["÷"],
-        "max": 100,
-        "factorMax": 10
+        "max": 20,
+        "factorMax": 10,
+        "groupMax": 20,
+        "tables": [2],
+        "divisors": [2],
+        "noSigns": "times-divide",
+        "remainders": true
       },
-      "basis": "Solve problems in context and explain solutions to problems – equal grouping and sharing leading to division that may include remainders. [range 100 from the objective before]"
+      "basis": "Solve problems in context and explain solutions to problems – equal grouping and sharing leading to division that may include remainders. [range 100 from the objective before] [term settings: Grade 2: + and − to 20/50/75/99, grouping and sharing to 20/30/40/50, tables 2 | 2,5 | 2,5,4 | 2,5,3,4; no × sign before Term 3 (ATP p8) and no ÷ sign: CAPS FP 2011 p63-64 (PDF)]"
     },
     {
       "objectiveCode": "G2-T1-07-04",
@@ -417,10 +436,15 @@
       "type": "numeric",
       "params": {
         "ops": ["×", "÷"],
-        "max": 100,
-        "factorMax": 10
+        "max": 20,
+        "factorMax": 10,
+        "groupMax": 20,
+        "tables": [2],
+        "divisors": [2],
+        "noSigns": "times-divide",
+        "remainders": true
       },
-      "basis": "Solve problems in context and explain solutions to problems – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders. [range 100 from the objective before]"
+      "basis": "Solve problems in context and explain solutions to problems – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders. [range 100 from the objective before] [term settings: Grade 2: + and − to 20/50/75/99, grouping and sharing to 20/30/40/50, tables 2 | 2,5 | 2,5,4 | 2,5,3,4; no × sign before Term 3 (ATP p8) and no ÷ sign: CAPS FP 2011 p63-64 (PDF)]"
     },
     {
       "objectiveCode": "G2-T1-07-05",
@@ -428,10 +452,15 @@
       "type": "numeric",
       "params": {
         "ops": ["+", "−", "÷"],
-        "max": 100,
-        "factorMax": 10
+        "max": 20,
+        "factorMax": 10,
+        "groupMax": 20,
+        "tables": [2],
+        "divisors": [2],
+        "noSigns": "times-divide",
+        "remainders": true
       },
-      "basis": "Solve problems in context and explain solutions to problems – addition and subtraction – equal grouping and sharing leading to division that may include remainders. [range 100 from the objective before]"
+      "basis": "Solve problems in context and explain solutions to problems – addition and subtraction – equal grouping and sharing leading to division that may include remainders. [range 100 from the objective before] [term settings: Grade 2: + and − to 20/50/75/99, grouping and sharing to 20/30/40/50, tables 2 | 2,5 | 2,5,4 | 2,5,3,4; no × sign before Term 3 (ATP p8) and no ÷ sign: CAPS FP 2011 p63-64 (PDF)]"
     },
     {
       "objectiveCode": "G2-T1-08-01",
@@ -452,6 +481,17 @@
         "max": 10
       },
       "basis": "Calculations (context-free): Practise number bonds to 10"
+    },
+    {
+      "objectiveCode": "G2-T1-08-03",
+      "templateKey": "repeated-addition",
+      "type": "numeric",
+      "params": {
+        "sizes": [2, 3, 4, 5, 10],
+        "maxTotal": 20,
+        "maxGroups": 5
+      },
+      "basis": "Add the same number repeatedly to 20 [ATP wording; Grade 1 uses + only (CAPS FP 2011 PDF p48, p151)]"
     },
     {
       "objectiveCode": "G2-T1-08-04",
@@ -487,14 +527,14 @@
     },
     {
       "objectiveCode": "G2-T1-08-07",
-      "templateKey": "times-table",
+      "templateKey": "repeated-addition",
       "type": "numeric",
       "params": {
-        "tables": [2],
-        "upTo": 10,
-        "divide": false
+        "sizes": [2],
+        "maxTotal": 20,
+        "maxGroups": 10
       },
-      "basis": "Repeated + to 20 leading to multiplication"
+      "basis": "Repeated + to 20 leading to multiplication [repeated addition of 2s, written with + (the ATP adds the × sign in Term 3)]"
     },
     {
       "objectiveCode": "G2-T1-09-01",
@@ -515,6 +555,16 @@
       "basis": "Tell 12-hour time in hours, half hours on analogue clock"
     },
     {
+      "objectiveCode": "G2-T1-09-03",
+      "templateKey": "time-passed",
+      "type": "multiple_choice",
+      "params": {
+        "halves": true,
+        "maxHours": 4
+      },
+      "basis": "Use clocks to calculate the length of time in hours and half hours [hours and half hours on a 12-hour clock (ATP wording)]"
+    },
+    {
       "objectiveCode": "G2-T1-11-01",
       "templateKey": "calendar",
       "type": "multiple_choice",
@@ -531,6 +581,16 @@
         "kinds": ["hour", "half"]
       },
       "basis": "Tell 12-hour time in hours, half hours on analogue clock"
+    },
+    {
+      "objectiveCode": "G2-T1-11-03",
+      "templateKey": "time-passed",
+      "type": "multiple_choice",
+      "params": {
+        "halves": true,
+        "maxHours": 4
+      },
+      "basis": "Use clocks to calculate the length of time in hours and half hours [hours and half hours on a 12-hour clock (ATP wording)]"
     },
     {
       "objectiveCode": "G2-T1-12-03",
@@ -553,6 +613,17 @@
         "steps": [1, 2, 5, 10]
       },
       "basis": "Number patterns: Copy, extend and describe number sequences to 150 [steps 1, 2, 5, 10 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G2-T1-13-02",
+      "templateKey": "puzzle.number-chain",
+      "type": "numeric",
+      "params": {
+        "kinds": ["difference"],
+        "max": 150,
+        "steps": [1, 2, 5, 10]
+      },
+      "basis": "Number patterns: Copy, extend and describe number sequences to 150 [steps 1, 2, 5, 10 NOT FROM ATP] [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number pattern with a missing number, the same rules as the objective's number-pattern question; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
     },
     {
       "objectiveCode": "G2-T1-14-01",
@@ -672,7 +743,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 30
+        "max": 30,
+        "words": true
       },
       "basis": "Compare numbers to 30 and say which is: 1, 2, 10 more or 1, 2, 10 less – use relationship between + and –"
     },
@@ -704,7 +776,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 40
+        "max": 40,
+        "words": true
       },
       "basis": "Compare numbers to 40 and say which is: 1, 2, 3, 4 more or 1, 2, 3, 4 less – use relationship between + and –"
     },
@@ -726,7 +799,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 40
+        "max": 40,
+        "words": true
       },
       "basis": "Compare numbers to 40 and say which is: 2, 5, 10 more or 2, 5, 10 less – use relationship between + and –"
     },
@@ -748,7 +822,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 50
+        "max": 50,
+        "words": true
       },
       "basis": "Compare numbers to 50 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
     },
@@ -830,7 +905,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 30
+        "max": 30,
+        "words": true
       },
       "basis": "Describe and compare numbers to 30 – smaller than, greater than"
     },
@@ -851,7 +927,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 40
+        "max": 40,
+        "words": true
       },
       "basis": "Describe and compare numbers to 40 – smaller than, greater than"
     },
@@ -861,7 +938,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 50
+        "max": 50,
+        "words": true
       },
       "basis": "Describe and compare numbers to 50 – smaller than, greater than"
     },
@@ -881,7 +959,8 @@
       "type": "numeric",
       "params": {
         "min": 10,
-        "max": 30
+        "max": 30,
+        "words": true
       },
       "basis": "Identify and state the value of each digit [range 30 from the objective before]"
     },
@@ -912,9 +991,14 @@
       "params": {
         "ops": ["+", "−", "×", "÷"],
         "max": 50,
-        "factorMax": 10
+        "factorMax": 10,
+        "groupMax": 30,
+        "tables": [2, 5],
+        "divisors": [2, 5],
+        "noSigns": "times-divide",
+        "remainders": true
       },
-      "basis": "Solve problems in context and explain solutions to problems – addition and subtraction – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders [range 50 from the topic heading]"
+      "basis": "Solve problems in context and explain solutions to problems – addition and subtraction – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders [range 50 from the topic heading] [term settings: Grade 2: + and − to 20/50/75/99, grouping and sharing to 20/30/40/50, tables 2 | 2,5 | 2,5,4 | 2,5,3,4; no × sign before Term 3 (ATP p8) and no ÷ sign: CAPS FP 2011 p63-64 (PDF)]"
     },
     {
       "objectiveCode": "G2-T2-07-02",
@@ -945,6 +1029,17 @@
         "max": 10
       },
       "basis": "Calculations (context-free): Practise number bonds to 10"
+    },
+    {
+      "objectiveCode": "G2-T2-08-03",
+      "templateKey": "repeated-addition",
+      "type": "numeric",
+      "params": {
+        "sizes": [2, 3, 4, 5, 10],
+        "maxTotal": 30,
+        "maxGroups": 5
+      },
+      "basis": "Add the same number repeatedly to 30 [ATP wording; Grade 1 uses + only (CAPS FP 2011 PDF p48, p151)]"
     },
     {
       "objectiveCode": "G2-T2-08-04",
@@ -988,6 +1083,17 @@
       "basis": "Calculations (context-free): Practise number bonds to 15"
     },
     {
+      "objectiveCode": "G2-T2-08-08",
+      "templateKey": "repeated-addition",
+      "type": "numeric",
+      "params": {
+        "sizes": [2, 3, 4, 5, 10],
+        "maxTotal": 40,
+        "maxGroups": 5
+      },
+      "basis": "Add the same number repeatedly to 40 [ATP wording; Grade 1 uses + only (CAPS FP 2011 PDF p48, p151)]"
+    },
+    {
       "objectiveCode": "G2-T2-08-09",
       "templateKey": "times-table",
       "type": "numeric",
@@ -1007,6 +1113,17 @@
         "ops": ["+", "−"]
       },
       "basis": "Addition and subtraction to 50 (+, -, =, □)"
+    },
+    {
+      "objectiveCode": "G2-T2-08-11",
+      "templateKey": "repeated-addition",
+      "type": "numeric",
+      "params": {
+        "sizes": [2, 3, 4, 5, 10],
+        "maxTotal": 50,
+        "maxGroups": 5
+      },
+      "basis": "Add the same number repeatedly to 50 [ATP wording; Grade 1 uses + only (CAPS FP 2011 PDF p48, p151)]"
     },
     {
       "objectiveCode": "G2-T2-09-01",
@@ -1057,6 +1174,16 @@
       "basis": "Tell 12-hour time in hours, half hours on analogue clock"
     },
     {
+      "objectiveCode": "G2-T2-10-03",
+      "templateKey": "time-passed",
+      "type": "multiple_choice",
+      "params": {
+        "halves": true,
+        "maxHours": 4
+      },
+      "basis": "Use clocks to calculate the length of time in hours and half hours (factor in problem solving) [hours and half hours on a 12-hour clock (ATP wording)]"
+    },
+    {
       "objectiveCode": "G2-T2-12-02",
       "templateKey": "number-pattern",
       "type": "numeric",
@@ -1066,6 +1193,17 @@
         "steps": [1, 2, 5, 10]
       },
       "basis": "Number patterns to 150 (link to purposeful group counting) [steps 1, 2, 5, 10 NOT FROM ATP]"
+    },
+    {
+      "objectiveCode": "G2-T2-12-02",
+      "templateKey": "puzzle.number-chain",
+      "type": "numeric",
+      "params": {
+        "kinds": ["difference"],
+        "max": 150,
+        "steps": [1, 2, 5, 10]
+      },
+      "basis": "Number patterns to 150 (link to purposeful group counting) [steps 1, 2, 5, 10 NOT FROM ATP] [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number pattern with a missing number, the same rules as the objective's number-pattern question; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
     },
     {
       "objectiveCode": "G2-T2-13-01",
@@ -1204,7 +1342,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 50
+        "max": 50,
+        "words": true
       },
       "basis": "Compare numbers to 50 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
     },
@@ -1248,7 +1387,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 60
+        "max": 60,
+        "words": true
       },
       "basis": "Compare numbers to 60 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
     },
@@ -1270,7 +1410,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 70
+        "max": 70,
+        "words": true
       },
       "basis": "Compare numbers to 70 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
     },
@@ -1292,7 +1433,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 75
+        "max": 75,
+        "words": true
       },
       "basis": "Compare numbers to 75 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
     },
@@ -1374,7 +1516,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 50
+        "max": 50,
+        "words": true
       },
       "basis": "Describe and compare numbers to 50 – smaller than, greater than"
     },
@@ -1395,7 +1538,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 60
+        "max": 60,
+        "words": true
       },
       "basis": "Describe and compare numbers to 60 – smaller than, greater than"
     },
@@ -1405,7 +1549,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 70
+        "max": 70,
+        "words": true
       },
       "basis": "Describe and compare numbers to 70 – smaller than, greater than"
     },
@@ -1415,7 +1560,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 75
+        "max": 75,
+        "words": true
       },
       "basis": "Describe and compare numbers to 75 – smaller than, greater than"
     },
@@ -1435,7 +1581,8 @@
       "type": "numeric",
       "params": {
         "min": 10,
-        "max": 50
+        "max": 50,
+        "words": true
       },
       "basis": "Identify and state the value of each digit [range 50 from the objective before]"
     },
@@ -1476,9 +1623,14 @@
       "params": {
         "ops": ["+", "−", "×", "÷"],
         "max": 75,
-        "factorMax": 10
+        "factorMax": 10,
+        "groupMax": 40,
+        "tables": [2, 5, 4],
+        "divisors": [2, 5, 4],
+        "noSigns": "divide",
+        "remainders": true
       },
-      "basis": "Solve problems in context and explain solutions to problems – addition and subtraction – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders [range 75 from the topic heading]"
+      "basis": "Solve problems in context and explain solutions to problems – addition and subtraction – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders [range 75 from the topic heading] [term settings: Grade 2: + and − to 20/50/75/99, grouping and sharing to 20/30/40/50, tables 2 | 2,5 | 2,5,4 | 2,5,3,4; no × sign before Term 3 (ATP p8) and no ÷ sign: CAPS FP 2011 p63-64 (PDF)]"
     },
     {
       "objectiveCode": "G2-T3-07-02",
@@ -1624,6 +1776,16 @@
       "basis": "Tell 12-hour time in hours, half hours and quarter hours"
     },
     {
+      "objectiveCode": "G2-T3-09-03",
+      "templateKey": "time-passed",
+      "type": "multiple_choice",
+      "params": {
+        "halves": true,
+        "maxHours": 4
+      },
+      "basis": "Use clocks to calculate length of time in hours and half hours [hours and half hours on a 12-hour clock (ATP wording)]"
+    },
+    {
       "objectiveCode": "G2-T3-10-04",
       "templateKey": "measure-story",
       "type": "numeric",
@@ -1644,6 +1806,17 @@
         "steps": [2, 3, 4, 5, 10]
       },
       "basis": "Number patterns: Copy, extend and describe to 150 (multiples of 10, 5, 2, 3, 4) – create own number patterns"
+    },
+    {
+      "objectiveCode": "G2-T3-11-02",
+      "templateKey": "puzzle.number-chain",
+      "type": "numeric",
+      "params": {
+        "kinds": ["difference"],
+        "max": 150,
+        "steps": [2, 3, 4, 5, 10]
+      },
+      "basis": "Number patterns: Copy, extend and describe to 150 (multiples of 10, 5, 2, 3, 4) – create own number patterns [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number pattern with a missing number, the same rules as the objective's number-pattern question; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
     },
     {
       "objectiveCode": "G2-T3-13-01",
@@ -1719,10 +1892,10 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 100,
+        "max": 99,
         "count": 4
       },
-      "basis": "Mental maths: Number range 100: Order a given set of numbers [range 100 from the topic heading]"
+      "basis": "Mental maths: Number range 100: Order a given set of numbers [range 100 from the topic heading] [capped to 99: the Grade 2 term limit in data/curriculum/profiles/grade2_maths_profile.json]"
     },
     {
       "objectiveCode": "G2-T4-02-02",
@@ -1742,7 +1915,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 75
+        "max": 75,
+        "words": true
       },
       "basis": "Compare numbers to 75 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
     },
@@ -1786,7 +1960,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 80
+        "max": 80,
+        "words": true
       },
       "basis": "Compare numbers to 80 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
     },
@@ -1820,7 +1995,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 100
+        "max": 100,
+        "words": true
       },
       "basis": "Compare numbers to 100 and say which is: 1, 2, 3, 4, 5, 10 more or 1, 2, 3, 4, 5, 10 less – use relationship between + and –"
     },
@@ -1904,7 +2080,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 75
+        "max": 75,
+        "words": true
       },
       "basis": "Describe and compare numbers to 75 – smaller than, greater than"
     },
@@ -1925,7 +2102,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 80
+        "max": 80,
+        "words": true
       },
       "basis": "Describe and compare numbers to 80 – smaller than, greater than"
     },
@@ -1944,7 +2122,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 99
+        "max": 99,
+        "words": true
       },
       "basis": "Describe and compare numbers to 99 – smaller than, greater than"
     },
@@ -1973,7 +2152,8 @@
       "type": "numeric",
       "params": {
         "min": 10,
-        "max": 75
+        "max": 75,
+        "words": true
       },
       "basis": "Identify and state the value of each digit [range 75 from the objective before]"
     },
@@ -2004,9 +2184,14 @@
       "params": {
         "ops": ["×", "÷"],
         "max": 99,
-        "factorMax": 10
+        "factorMax": 10,
+        "groupMax": 50,
+        "tables": [2, 5, 3, 4],
+        "divisors": [2, 5, 3, 4],
+        "noSigns": "divide",
+        "remainders": true
       },
-      "basis": "Solve problems in context and explain solutions to problems – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders [range 99 from the topic heading]"
+      "basis": "Solve problems in context and explain solutions to problems – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders [range 99 from the topic heading] [term settings: Grade 2: + and − to 20/50/75/99, grouping and sharing to 20/30/40/50, tables 2 | 2,5 | 2,5,4 | 2,5,3,4; no × sign before Term 3 (ATP p8) and no ÷ sign: CAPS FP 2011 p63-64 (PDF)]"
     },
     {
       "objectiveCode": "G2-T4-07-02",
@@ -2025,9 +2210,14 @@
       "params": {
         "ops": ["+", "−", "÷"],
         "max": 99,
-        "factorMax": 10
+        "factorMax": 10,
+        "groupMax": 50,
+        "tables": [2, 5, 3, 4],
+        "divisors": [2, 5, 3, 4],
+        "noSigns": "divide",
+        "remainders": true
       },
-      "basis": "Solve problems in context and explain solutions to problems – addition and subtraction – equal grouping and sharing leading to division that may include remainders [range 99 from the topic heading]"
+      "basis": "Solve problems in context and explain solutions to problems – addition and subtraction – equal grouping and sharing leading to division that may include remainders [range 99 from the topic heading] [term settings: Grade 2: + and − to 20/50/75/99, grouping and sharing to 20/30/40/50, tables 2 | 2,5 | 2,5,4 | 2,5,3,4; no × sign before Term 3 (ATP p8) and no ÷ sign: CAPS FP 2011 p63-64 (PDF)]"
     },
     {
       "objectiveCode": "G2-T4-07-04",
@@ -2036,9 +2226,14 @@
       "params": {
         "ops": ["+", "−", "×", "÷"],
         "max": 99,
-        "factorMax": 10
+        "factorMax": 10,
+        "groupMax": 50,
+        "tables": [2, 5, 3, 4],
+        "divisors": [2, 5, 3, 4],
+        "noSigns": "divide",
+        "remainders": true
       },
-      "basis": "Solve problems in context and explain solutions to problems – addition and subtraction – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders [range 99 from the topic heading]"
+      "basis": "Solve problems in context and explain solutions to problems – addition and subtraction – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders [range 99 from the topic heading] [term settings: Grade 2: + and − to 20/50/75/99, grouping and sharing to 20/30/40/50, tables 2 | 2,5 | 2,5,4 | 2,5,3,4; no × sign before Term 3 (ATP p8) and no ÷ sign: CAPS FP 2011 p63-64 (PDF)]"
     },
     {
       "objectiveCode": "G2-T4-07-05",
@@ -2047,9 +2242,14 @@
       "params": {
         "ops": ["÷"],
         "max": 99,
-        "factorMax": 10
+        "factorMax": 10,
+        "groupMax": 50,
+        "tables": [2, 5, 3, 4],
+        "divisors": [2, 5, 3, 4],
+        "noSigns": "divide",
+        "remainders": true
       },
-      "basis": "Solve problems in context and explain solutions to problems – equal grouping and sharing leading to division that may include remainders [range 99 from the topic heading]"
+      "basis": "Solve problems in context and explain solutions to problems – equal grouping and sharing leading to division that may include remainders [range 99 from the topic heading] [term settings: Grade 2: + and − to 20/50/75/99, grouping and sharing to 20/30/40/50, tables 2 | 2,5 | 2,5,4 | 2,5,3,4; no × sign before Term 3 (ATP p8) and no ÷ sign: CAPS FP 2011 p63-64 (PDF)]"
     },
     {
       "objectiveCode": "G2-T4-08-01",
@@ -2184,6 +2384,16 @@
       "basis": "Tell 12-hour time in hours, half hours on analogue clock"
     },
     {
+      "objectiveCode": "G2-T4-09-04",
+      "templateKey": "time-passed",
+      "type": "multiple_choice",
+      "params": {
+        "halves": true,
+        "maxHours": 4
+      },
+      "basis": "Use clocks to calculate the length of time in hours and half hours [hours and half hours on a 12-hour clock (ATP wording)]"
+    },
+    {
       "objectiveCode": "G2-T4-10-01",
       "templateKey": "measure-story",
       "type": "numeric",
@@ -2262,6 +2472,17 @@
       "basis": "Number patterns: – copy, extend and describe to 200 – create own number patterns [steps 1, 2, 5, 10 NOT FROM ATP]"
     },
     {
+      "objectiveCode": "G2-T4-12-02",
+      "templateKey": "puzzle.number-chain",
+      "type": "numeric",
+      "params": {
+        "kinds": ["difference"],
+        "max": 200,
+        "steps": [1, 2, 5, 10]
+      },
+      "basis": "Number patterns: – copy, extend and describe to 200 – create own number patterns [steps 1, 2, 5, 10 NOT FROM ATP] [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number pattern with a missing number, the same rules as the objective's number-pattern question; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
+    },
+    {
       "objectiveCode": "G2-T4-13-02",
       "templateKey": "read-pictograph",
       "type": "numeric",
@@ -2282,50 +2503,6 @@
         "rows": 4
       },
       "basis": "Interpret data, analyse and answer questions"
-    },
-    {
-      "objectiveCode": "G2-T1-13-02",
-      "templateKey": "puzzle.number-chain",
-      "type": "numeric",
-      "params": {
-        "kinds": ["difference"],
-        "max": 150,
-        "steps": [1, 2, 5, 10]
-      },
-      "basis": "Number patterns: Copy, extend and describe number sequences to 150 [steps 1, 2, 5, 10 NOT FROM ATP] [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number pattern with a missing number, the same rules as the objective's number-pattern question; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
-    },
-    {
-      "objectiveCode": "G2-T2-12-02",
-      "templateKey": "puzzle.number-chain",
-      "type": "numeric",
-      "params": {
-        "kinds": ["difference"],
-        "max": 150,
-        "steps": [1, 2, 5, 10]
-      },
-      "basis": "Number patterns to 150 (link to purposeful group counting) [steps 1, 2, 5, 10 NOT FROM ATP] [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number pattern with a missing number, the same rules as the objective's number-pattern question; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
-    },
-    {
-      "objectiveCode": "G2-T3-11-02",
-      "templateKey": "puzzle.number-chain",
-      "type": "numeric",
-      "params": {
-        "kinds": ["difference"],
-        "max": 150,
-        "steps": [2, 3, 4, 5, 10]
-      },
-      "basis": "Number patterns: Copy, extend and describe to 150 (multiples of 10, 5, 2, 3, 4) – create own number patterns [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number pattern with a missing number, the same rules as the objective's number-pattern question; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
-    },
-    {
-      "objectiveCode": "G2-T4-12-02",
-      "templateKey": "puzzle.number-chain",
-      "type": "numeric",
-      "params": {
-        "kinds": ["difference"],
-        "max": 200,
-        "steps": [1, 2, 5, 10]
-      },
-      "basis": "Number patterns: – copy, extend and describe to 200 – create own number patterns [steps 1, 2, 5, 10 NOT FROM ATP] [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number pattern with a missing number, the same rules as the objective's number-pattern question; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
     }
   ],
   "activities": [
@@ -2410,42 +2587,5 @@
       "why": "Collecting, sorting and drawing real things at home; a 'try this at home' card."
     }
   ],
-  "later": [
-    {
-      "objectiveCode": "G2-T1-08-03",
-      "why": "Repeated addition (2 + 2 + 2) needs its own question kind (still to build)."
-    },
-    {
-      "objectiveCode": "G2-T1-09-03",
-      "why": "Lengths of time in hours on a 12-hour clock need their own question kind (still to build)."
-    },
-    {
-      "objectiveCode": "G2-T1-11-03",
-      "why": "Lengths of time in hours on a 12-hour clock need their own question kind (still to build)."
-    },
-    {
-      "objectiveCode": "G2-T2-08-03",
-      "why": "Repeated addition (2 + 2 + 2) needs its own question kind (still to build)."
-    },
-    {
-      "objectiveCode": "G2-T2-08-08",
-      "why": "Repeated addition (2 + 2 + 2) needs its own question kind (still to build)."
-    },
-    {
-      "objectiveCode": "G2-T2-08-11",
-      "why": "Repeated addition (2 + 2 + 2) needs its own question kind (still to build)."
-    },
-    {
-      "objectiveCode": "G2-T2-10-03",
-      "why": "Lengths of time in hours on a 12-hour clock need their own question kind (still to build)."
-    },
-    {
-      "objectiveCode": "G2-T3-09-03",
-      "why": "Lengths of time in hours on a 12-hour clock need their own question kind (still to build)."
-    },
-    {
-      "objectiveCode": "G2-T4-09-04",
-      "why": "Lengths of time in hours on a 12-hour clock need their own question kind (still to build)."
-    }
-  ]
+  "later": []
 }

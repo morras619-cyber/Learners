@@ -367,6 +367,8 @@ export const en = {
     placeValue: (d: S, n: S) => `What is the value of the digit ${d} in ${n}?`,
     placeValueStep: (d: S, place: S, pv: S, value: S) =>
       `The ${d} is in the ${place} place, so its value is ${d} × ${pv} = ${value}.`,
+    placeValueWords: (d: S, place: S, value: S) =>
+      `The ${d} is in the ${place} place, so it is worth ${value}.`,
     roundOff: (n: S, unit: S) => `Round ${n} off to the nearest ${unit}.`,
     roundAlready: (n: S, unit: S) => `${n} is already a multiple of ${unit}, so it stays ${n}.`,
     roundStep: (n: S, below: S, above: S, place: S, digit: S, up: boolean, ans: S) =>
@@ -470,6 +472,8 @@ export const en = {
     putInChart: (n: S) => `Put ${n} in the place value chart.`,
     digitIn: (digit: S, place: S) => `The ${digit} is in the ${place} column.`,
     worth: (digit: S, pv: S, value: S) => `${digit} × ${pv} = ${value}. That's what it is worth!`,
+    worthWords: (digit: S, place: S, value: S) =>
+      `The ${digit} in the ${place} column is worth ${value}.`,
 
     // Rounding off
     between: (n: S, below: S, above: S) => `${n} is between ${below} and ${above}.`,

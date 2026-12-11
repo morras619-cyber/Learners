@@ -359,6 +359,8 @@ export const af: Messages = {
     placeValue: (d: S, n: S) => `Wat is die waarde van die syfer ${d} in ${n}?`,
     placeValueStep: (d: S, place: S, pv: S, value: S) =>
       `Die ${d} staan by die ${place}, dus is sy waarde ${d} × ${pv} = ${value}.`,
+    placeValueWords: (d: S, place: S, value: S) =>
+      `Die ${d} staan by die ${place}, dus is dit ${value} werd.`,
     roundOff: (n: S, unit: S) => `Rond ${n} af tot die naaste ${unit}.`,
     roundAlready: (n: S, unit: S) => `${n} is reeds 'n veelvoud van ${unit}, dus bly dit ${n}.`,
     roundStep: (n: S, below: S, above: S, place: S, digit: S, up: boolean, ans: S) =>
@@ -455,6 +457,8 @@ export const af: Messages = {
     putInChart: (n: S) => `Sit ${n} in die plekwaardetabel.`,
     digitIn: (digit: S, place: S) => `Die ${digit} staan in die ${place}-kolom.`,
     worth: (digit: S, pv: S, value: S) => `${digit} × ${pv} = ${value}. Dis wat dit werd is!`,
+    worthWords: (digit: S, place: S, value: S) =>
+      `Die ${digit} in die ${place}-kolom is ${value} werd.`,
 
     between: (n: S, below: S, above: S) => `${n} is tussen ${below} en ${above}.`,
     halfway: (half: S) => `Halfpad is ${half}.`,

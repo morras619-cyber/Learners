@@ -12,6 +12,13 @@ type Pattern = "squares" | "triangles" | "dotSquares";
 type Stat = "mode" | "median" | "mean" | "range";
 type Measure = "length" | "mass" | "capacity";
 type AngleKind = "triangle" | "straight" | "point";
+type ShapeProblemKind =
+  | "equilateralSide"
+  | "isoscelesSide"
+  | "kiteSide"
+  | "rhombusSide"
+  | "rectangleSide"
+  | "squareAngle";
 type Part = "faces" | "edges" | "vertices";
 
 const ONES = [
@@ -127,6 +134,12 @@ export const mathsEn = {
   signMeaning: "< means smaller than, > means bigger than, = means the same as.",
   signStep: (a: S, sign: S, b: S) =>
     `${a} is ${sign === "<" ? "smaller than" : sign === ">" ? "bigger than" : "the same as"} ${b}.`,
+  // Foundation Phase compares in words only (CAPS FP 2011: "smaller than, greater than,
+  // more than, less than, is equal to"); the signs < and > are not used in Grades 1-3.
+  compareWordsPrompt: (a: S, b: S) => `Which words fit?\n${a} is ____ ${b}.`,
+  compareWord: { more: "more than", less: "less than", equal: "equal to" } as Record<string, S>,
+  compareWordsMeaning: "More than means bigger. Less than means smaller. Equal to means the same.",
+  compareWordsStep: (a: S, words: S, b: S) => `${a} is ${words} ${b}.`,
 
   // Number names
   numberName: englishNumberName,
@@ -164,6 +177,13 @@ export const mathsEn = {
     `There are ${a} bags with ${b} ${things} in each bag. How many ${things} are there altogether?`,
   storyShare: (n: S, things: S, k: S) =>
     `${n} ${things} are shared equally between ${k} children. How many does each child get?`,
+  storyShareLeft: (n: S, things: S, k: S) =>
+    `${n} ${things} are shared equally between ${k} children. Each child gets the same number, and any left over stay in the box. How many does each child get?`,
+  leftOverWords: (each: S, left: S) => `${each}, and ${left} left over`,
+  whatHappensWords: (op: Op): S =>
+    op === "×"
+      ? "Equal groups, so we add the same number again and again."
+      : "Shared equally: give each one the same number until there are not enough left to go round.",
   storyAddMoney: (who: S, a: S, b: S) =>
     `${who} has R${a} and gets R${b} more. How many rand does ${who} have now?`,
   storySubMoney: (who: S, a: S, b: S) =>
@@ -343,6 +363,27 @@ export const mathsEn = {
   substitute: (x: S, expr: S) => `If x = ${x}, what is ${expr}?`,
   putIn: (x: S) => `Put ${x} in place of x.`,
   substituteStep: (work: S, ans: S) => `${work} = ${ans}.`,
+  // ---- Foundation Phase: repeated addition, shape patterns, time passed ----
+  countInGroupsOf: (size: S) => `Count in groups of ${size}.`,
+  groupsMake: (groups: S, size: S, total: S) => `${groups} groups of ${size} make ${total}.`,
+  patternShape: {
+    circle: "circle",
+    triangle: "triangle",
+    square: "square",
+    star: "star",
+  } as Record<string, S>,
+  whatComesNext: (row: S) => `What comes next?\n${row}`,
+  findRepeat: "Find the part that repeats.",
+  patternRepeats: (part: S, next: S) => `The pattern repeats ${part}, so next is ${next}.`,
+  hoursLong: (hours: number, half: boolean): S =>
+    hours === 0
+      ? "half an hour"
+      : `${hours}${half ? " and a half" : ""} ${hours === 1 && !half ? "hour" : "hours"}`,
+  howLongParty: (start: S, end: S) =>
+    `A party starts at ${start} and ends at ${end}. How long is the party?`,
+  countWholeHours: "Count on in whole hours on the clock.",
+  addHalfHour: "Then add half an hour more.",
+  timePassedStep: (start: S, end: S, length: S) => `From ${start} to ${end} is ${length}.`,
   // ---- Measurement ----
   whatTime: "What time does the clock show?",
   shortHand: "The short hand shows the hour.",
@@ -521,6 +562,7 @@ export const mathsEn = {
   whatAngle: "What kind of angle is this?",
   whatAngleDegrees: (d: S) => `What kind of angle is ${d}°?`,
   compareRightAngle: "Compare it with a right angle (a square corner, 90°).",
+  compareRightAngleWords: "Compare it with a right angle (a square corner).",
   angleName: {
     acute: "acute angle",
     right: "right angle",
@@ -536,6 +578,14 @@ export const mathsEn = {
     straight: "exactly 180°",
     reflex: "between 180° and 360°",
     revolution: "a full turn, 360°",
+  } as Record<string, S>,
+  angleRuleWords: {
+    acute: "smaller than a right angle",
+    right: "exactly a square corner",
+    obtuse: "bigger than a right angle but smaller than a straight angle",
+    straight: "a straight line, like two right angles side by side",
+    reflex: "bigger than a straight angle but smaller than a full turn",
+    revolution: "a full turn, all the way round",
   } as Record<string, S>,
   angleStep: (name: S, rule: S) => `An ${name} is ${rule}.`.replace(/^An ([^aeiou])/, "A $1"),
   triangleSides: (sides: S) => `A triangle has sides of ${sides}. What kind of triangle is it?`,
@@ -570,6 +620,25 @@ export const mathsEn = {
       point: "Angles around a point add up to 360°.",
     })[kind],
   angleSumStep: (work: S) => `${work}.`,
+  shapeProblem: (kind: ShapeProblemKind, a: S, b: S): S =>
+    ({
+      equilateralSide: `Triangle ABC is equilateral. AB = ${a} cm. How long is BC, in cm?`,
+      isoscelesSide: `Triangle PQR is isosceles, with PQ = PR. PQ = ${a} cm and QR = ${b} cm. How long is PR, in cm?`,
+      kiteSide: `ABCD is a kite, with AB = AD and CB = CD. AB = ${a} cm and BC = ${b} cm. How long is CD, in cm?`,
+      rhombusSide: `PQRS is a rhombus. PQ = ${a} cm. How long is RS, in cm?`,
+      rectangleSide: `ABCD is a rectangle. AB = ${a} cm and BC = ${b} cm. How long is CD, in cm?`,
+      squareAngle: `ABCD is a square with sides of ${a} cm. How big is angle B, in degrees?`,
+    })[kind],
+  shapeProblemRule: (kind: ShapeProblemKind): S =>
+    ({
+      equilateralSide: "All three sides of an equilateral triangle are equal.",
+      isoscelesSide: "An isosceles triangle has two equal sides. Here PQ = PR.",
+      kiteSide: "A kite has two pairs of equal sides next to each other. Here CD = CB.",
+      rhombusSide: "All four sides of a rhombus are equal.",
+      rectangleSide: "Opposite sides of a rectangle are equal. CD is opposite AB.",
+      squareAngle: "All four angles of a square are right angles.",
+    })[kind],
+  shapeProblemStep: (work: S) => `So the answer is ${work}.`,
   whatCirclePart: "What is the marked part of the circle called?",
   circlePart: {
     centre: "centre",

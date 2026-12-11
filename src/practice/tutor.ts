@@ -689,8 +689,26 @@ export function explain(facts: Facts, m: Messages): Lesson {
     }
 
     case "place-value": {
-      const { n, digit, place } = facts;
+      const { n, digit, place, words } = facts;
       const pv = 10 ** place;
+      if (words) {
+        return {
+          method: "Place value (our explanation)",
+          steps: [
+            { say: t.putInChart(f(n)), scene: { kind: "chart", numbers: [n] } },
+            {
+              say: t.digitIn(String(digit), m.places[place]),
+              scene: { kind: "chart", numbers: [n], highlight: place },
+              mood: "thinking",
+            },
+            {
+              say: t.worthWords(String(digit), m.places[place], f(digit * pv)),
+              scene: { kind: "chart", numbers: [digit * pv], highlight: place },
+              mood: "happy",
+            },
+          ],
+        };
+      }
       return {
         method: "Place value (our explanation)",
         steps: [

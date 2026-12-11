@@ -666,7 +666,7 @@
       "type": "multiple_choice",
       "params": {
         "kinds": ["acute", "right", "obtuse", "straight", "reflex", "revolution"],
-        "showDegrees": true
+        "showDegrees": false
       },
       "basis": "Recognise and name the following angles in 2D shapes: – Acute – Right – Obtuse – Straight – Reflex – Revolution"
     },

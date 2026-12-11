@@ -70,7 +70,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 5
+        "max": 5,
+        "words": true
       },
       "basis": "Compare numbers to 5 say which is more, less: – use relationship between adding on, taking away – subitise (immediate recognition of how many objects in a group without counting, e.g. use the dot cards)"
     },
@@ -80,7 +81,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 5
+        "max": 5,
+        "words": true
       },
       "basis": "Compare numbers to 5 say which is more, less: – use relationship between adding on, taking away – subitise (immediate recognition of how many objects in a group without counting) – big, small"
     },
@@ -102,7 +104,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 5
+        "max": 5,
+        "words": true
       },
       "basis": "Compare numbers to 5 say which is more, less: – use relationship between more & less (+, -) – one more, one less, two more, two less – subitise (immediate recognition of how many objects in a group without counting) – what number comes after, before, between – position: after, before, between"
     },
@@ -124,7 +127,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 5
+        "max": 5,
+        "words": true
       },
       "basis": "Compare numbers to 5 say which is more, less: – use relationship between more & less (+, -) – one more, one less, two more, two less – what number comes after, before, between – subitise (immediate recognition of how many objects in a group of without counting)"
     },
@@ -236,7 +240,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 5
+        "max": 5,
+        "words": true
       },
       "basis": "Describe compare numbers: – smaller than, greater than [range 5 from the topic heading]"
     },
@@ -269,7 +274,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 5
+        "max": 5,
+        "words": true
       },
       "basis": "Describe and compare numbers: – more than, less than, 1 more, 1 less [range 5 from the topic heading]"
     },
@@ -290,7 +296,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 5
+        "max": 5,
+        "words": true
       },
       "basis": "Describe and compare numbers: – greater than, smaller than – more than, less than, is equal to [range 5 from the topic heading]"
     },
@@ -334,7 +341,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 5
+        "max": 5,
+        "words": true
       },
       "basis": "Describe and compare numbers: – one more, one less – 2 more, 2 less than [range 5 from the topic heading]"
     },
@@ -367,7 +375,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 5
+        "max": 5,
+        "words": true
       },
       "basis": "Compare numbers – which is more, less: – 1, 2 more, 1, 2 less [range 5 from the topic heading]"
     },
@@ -388,7 +397,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 5
+        "max": 5,
+        "words": true
       },
       "basis": "Describe, compare and order numbers to 5 (use a number line): Describe, compare numbers [range 5 from the topic heading]"
     },
@@ -398,10 +408,13 @@
       "type": "numeric",
       "params": {
         "ops": ["+", "−", "÷"],
-        "max": 20,
-        "factorMax": 5
+        "max": 5,
+        "factorMax": 5,
+        "groupMax": 5,
+        "noSigns": "times-divide",
+        "remainders": true
       },
-      "basis": "Practically solve problems in context and explain solutions to problems involving: – addition and subtraction – equal sharing and grouping that may include remainders [range 20 NOT FROM ATP]"
+      "basis": "Practically solve problems in context and explain solutions to problems involving: – addition and subtraction – equal sharing and grouping that may include remainders [range 20 NOT FROM ATP] [term settings: Grade 1 term ranges 5/10/15/20, no × or ÷ signs (repeated addition), remainders in words: CAPS FP 2011 p47-48 (PDF), p112]"
     },
     {
       "objectiveCode": "G1-T1-08-01",
@@ -484,17 +497,6 @@
       "basis": "Context-free calculations to 5: Practise number bonds up to 5"
     },
     {
-      "objectiveCode": "G1-T1-11-02",
-      "templateKey": "read-pictograph",
-      "type": "numeric",
-      "params": {
-        "asks": ["value"],
-        "per": [1],
-        "rows": 3
-      },
-      "basis": "DATA HANDLING (integrates with NOR): Answer questions of sorting process"
-    },
-    {
       "objectiveCode": "G1-T1-12-02",
       "templateKey": "calendar",
       "type": "multiple_choice",
@@ -524,6 +526,17 @@
       "basis": "Copy, extend and describe number sequences in 1s to 50 forwards and backwards"
     },
     {
+      "objectiveCode": "G1-T1-14-02",
+      "templateKey": "puzzle.number-chain",
+      "type": "numeric",
+      "params": {
+        "kinds": ["difference"],
+        "max": 50,
+        "steps": [1]
+      },
+      "basis": "Copy, extend and describe number sequences in 1s to 50 forwards and backwards [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number pattern with a missing number, the same rules as the objective's number-pattern question; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
+    },
+    {
       "objectiveCode": "G1-T1-15-01",
       "templateKey": "position",
       "type": "multiple_choice",
@@ -538,9 +551,10 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 20
+        "max": 5,
+        "words": true
       },
-      "basis": "Relevant vocabulary for comparing number. [range 20 from the objective before]"
+      "basis": "Relevant vocabulary for comparing number. [range 20 from the objective before] [capped to 5: the Grade 1 term limit in data/curriculum/profiles/grade1_maths_profile.json]"
     },
     {
       "objectiveCode": "G1-T2-01-01",
@@ -558,7 +572,8 @@
       "type": "numeric",
       "params": {
         "steps": [2, 5],
-        "max": 20
+        "max": 20,
+        "backSteps": [1]
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 20"
     },
@@ -568,11 +583,11 @@
       "type": "numeric",
       "params": {
         "min": 0,
-        "max": 20,
+        "max": 10,
         "asks": ["more", "less"],
         "by": [1, 2]
       },
-      "basis": "Counting – integrate with number patterns and mental maths: see the relationship with addition [range 20 from the objective before]"
+      "basis": "Counting – integrate with number patterns and mental maths: see the relationship with addition [range 20 from the objective before] [capped to 10: the Grade 1 term limit in data/curriculum/profiles/grade1_maths_profile.json]"
     },
     {
       "objectiveCode": "G1-T2-01-04",
@@ -580,9 +595,10 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 20
+        "max": 10,
+        "words": true
       },
-      "basis": "Counting – integrate with number patterns and mental maths: emphasise more than [range 20 from the objective before]"
+      "basis": "Counting – integrate with number patterns and mental maths: emphasise more than [range 20 from the objective before] [capped to 10: the Grade 1 term limit in data/curriculum/profiles/grade1_maths_profile.json]"
     },
     {
       "objectiveCode": "G1-T2-01-05",
@@ -590,10 +606,10 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 20,
+        "max": 10,
         "count": 4
       },
-      "basis": "Counting – integrate with number patterns and mental maths: ascending order [range 20 from the objective before]"
+      "basis": "Counting – integrate with number patterns and mental maths: ascending order [range 20 from the objective before] [capped to 10: the Grade 1 term limit in data/curriculum/profiles/grade1_maths_profile.json]"
     },
     {
       "objectiveCode": "G1-T2-01-06",
@@ -611,7 +627,8 @@
       "type": "numeric",
       "params": {
         "steps": [2, 5],
-        "max": 30
+        "max": 30,
+        "backSteps": [1]
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 30"
     },
@@ -631,7 +648,8 @@
       "type": "numeric",
       "params": {
         "steps": [2, 5, 10],
-        "max": 40
+        "max": 40,
+        "backSteps": [1]
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 40"
     },
@@ -651,7 +669,8 @@
       "type": "numeric",
       "params": {
         "steps": [2, 5, 10],
-        "max": 50
+        "max": 50,
+        "backSteps": [1]
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 50"
     },
@@ -683,7 +702,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 5
+        "max": 5,
+        "words": true
       },
       "basis": "Compare numbers to 5 say which is more, less: – use relationship between more & less (+, -) – recognition of dot formation 1-5 – position: after, before, between first, last, in the middle"
     },
@@ -704,7 +724,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 7
+        "max": 7,
+        "words": true
       },
       "basis": "Compare numbers to 7 say which is more, less: – use relationship between more and less (+, -) – recognition of dot formation 1-7 – position: after, before, between first, last, in the middle, use number line"
     },
@@ -736,7 +757,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 9
+        "max": 9,
+        "words": true
       },
       "basis": "Compare numbers to 9 say which is more, less: – use relationship between more & less (+, -) – recognition of dot formation 1-9 – position: after, before, between, first, last, in the middle, use number line"
     },
@@ -768,7 +790,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 10
+        "max": 10,
+        "words": true
       },
       "basis": "Compare numbers to 10 say which is more, less: – use relationship between more & less (+, -) – recognition of dot formation 1-10 – position: after, before, between, first, last, in the middle, left, right, use number line"
     },
@@ -789,7 +812,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 10
+        "max": 10,
+        "words": true
       },
       "basis": "Compare numbers to 10 say which is more, less – use relationship between more & less (+, -) – recognition of dot formation 1-10 – position: after, before, between, to the left, to the right of, use number line"
     },
@@ -901,7 +925,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 10
+        "max": 10,
+        "words": true
       },
       "basis": "Describe and compare numbers: – smaller than, greater than; is equal to [range 10 from the topic heading]"
     },
@@ -934,7 +959,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 10
+        "max": 10,
+        "words": true
       },
       "basis": "Describe and compare numbers: – more than, less than (1 more, 1 less) [range 10 from the topic heading]"
     },
@@ -978,7 +1004,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 10
+        "max": 10,
+        "words": true
       },
       "basis": "Describe and compare numbers: – greater than, smaller than – more than, less than (2 more, 2 less) – is equal to [range 10 from the topic heading]"
     },
@@ -1022,7 +1049,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 10
+        "max": 10,
+        "words": true
       },
       "basis": "Describe and compare numbers: – 2 more, 2 less than [range 10 from the topic heading]"
     },
@@ -1066,7 +1094,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 10
+        "max": 10,
+        "words": true
       },
       "basis": "Compare numbers- which is more, less: – 1, 2 more, 1, 2 less [range 10 from the topic heading]"
     },
@@ -1098,7 +1127,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 10
+        "max": 10,
+        "words": true
       },
       "basis": "Describe, compare numbers – before, after, in the middle [range 10 from the topic heading]"
     },
@@ -1108,10 +1138,13 @@
       "type": "numeric",
       "params": {
         "ops": ["+", "−", "÷"],
-        "max": 20,
-        "factorMax": 5
+        "max": 10,
+        "factorMax": 5,
+        "groupMax": 10,
+        "noSigns": "times-divide",
+        "remainders": true
       },
-      "basis": "Solve problems in context and explain own solutions to problems involving: – addition and subtraction – equal sharing and grouping that may include remainders [range 20 NOT FROM ATP]"
+      "basis": "Solve problems in context and explain own solutions to problems involving: – addition and subtraction – equal sharing and grouping that may include remainders [range 20 NOT FROM ATP] [term settings: Grade 1 term ranges 5/10/15/20, no × or ÷ signs (repeated addition), remainders in words: CAPS FP 2011 p47-48 (PDF), p112]"
     },
     {
       "objectiveCode": "G1-T2-07-02",
@@ -1139,10 +1172,13 @@
       "type": "numeric",
       "params": {
         "ops": ["+", "−", "×", "÷"],
-        "max": 20,
-        "factorMax": 5
+        "max": 10,
+        "factorMax": 5,
+        "groupMax": 10,
+        "noSigns": "times-divide",
+        "remainders": true
       },
-      "basis": "Solve problems in context and explain own solutions to problems involving: – addition and subtraction – repeated addition – equal sharing and grouping that may include remainders [range 20 from the objective before]"
+      "basis": "Solve problems in context and explain own solutions to problems involving: – addition and subtraction – repeated addition – equal sharing and grouping that may include remainders [range 20 from the objective before] [term settings: Grade 1 term ranges 5/10/15/20, no × or ÷ signs (repeated addition), remainders in words: CAPS FP 2011 p47-48 (PDF), p112]"
     },
     {
       "objectiveCode": "G1-T2-08-01",
@@ -1163,6 +1199,17 @@
         "max": 5
       },
       "basis": "Context-free calculations to 10: Practise number bonds up to 5"
+    },
+    {
+      "objectiveCode": "G1-T2-08-03",
+      "templateKey": "repeated-addition",
+      "type": "numeric",
+      "params": {
+        "sizes": [2, 3, 5],
+        "maxTotal": 10,
+        "maxGroups": 5
+      },
+      "basis": "Repeated addition, use (+, =, □) [ATP wording; Grade 1 uses + only (CAPS FP 2011 PDF p48, p151)]"
     },
     {
       "objectiveCode": "G1-T2-08-04",
@@ -1252,6 +1299,15 @@
       "basis": "Estimate and compare lengths: Shorter, taller"
     },
     {
+      "objectiveCode": "G1-T2-11-01",
+      "templateKey": "shape-pattern",
+      "type": "multiple_choice",
+      "params": {
+        "lengths": [2]
+      },
+      "basis": "Copy, extend, describe simple patterns [repeating shape patterns (ATP wording)]"
+    },
+    {
       "objectiveCode": "G1-T2-13-02",
       "templateKey": "name-shape",
       "type": "multiple_choice",
@@ -1287,7 +1343,8 @@
       "type": "numeric",
       "params": {
         "steps": [2, 5, 10],
-        "max": 50
+        "max": 50,
+        "backSteps": [1]
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 50 – see the relationship with addition – emphasise more than – ascending order"
     },
@@ -1307,7 +1364,8 @@
       "type": "numeric",
       "params": {
         "steps": [2, 5, 10],
-        "max": 60
+        "max": 60,
+        "backSteps": [1]
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 60 – see the relationship with addition – emphasise more than – ascending order"
     },
@@ -1327,7 +1385,8 @@
       "type": "numeric",
       "params": {
         "steps": [2, 5, 10],
-        "max": 70
+        "max": 70,
+        "backSteps": [1]
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 70 – see the relationship with addition – emphasise more than – ascending order"
     },
@@ -1347,7 +1406,8 @@
       "type": "numeric",
       "params": {
         "steps": [2, 5, 10],
-        "max": 80
+        "max": 80,
+        "backSteps": [1]
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 80 – see the relationship with addition – emphasise more than – ascending order"
     },
@@ -1379,7 +1439,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 10
+        "max": 10,
+        "words": true
       },
       "basis": "Compare numbers to 10 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between first, last, in the middle"
     },
@@ -1431,7 +1492,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 12
+        "max": 12,
+        "words": true
       },
       "basis": "Compare numbers to 12 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between first, last, in the middle, use number line"
     },
@@ -1463,7 +1525,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 15
+        "max": 15,
+        "words": true
       },
       "basis": "Compare numbers to 15 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between, first, last, in the middle, use number line"
     },
@@ -1505,7 +1568,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 15
+        "max": 15,
+        "words": true
       },
       "basis": "Compare numbers to 15 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between, first, last, in the middle, left, right, use number line"
     },
@@ -1526,7 +1590,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 15
+        "max": 15,
+        "words": true
       },
       "basis": "Compare numbers to 15 say which is more, less: – use relationship between more and less (+, -) – position: after, before, between, to the left, to the right of…, use number line"
     },
@@ -1638,7 +1703,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 15
+        "max": 15,
+        "words": true
       },
       "basis": "Describe and compare numbers: – smaller than, greater than [range 15 from the topic heading]"
     },
@@ -1670,7 +1736,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 15
+        "max": 15,
+        "words": true
       },
       "basis": "Describe and compare numbers: – more than, less than; is equal to [range 15 from the topic heading]"
     },
@@ -1796,10 +1863,13 @@
       "type": "numeric",
       "params": {
         "ops": ["+", "−", "÷"],
-        "max": 20,
-        "factorMax": 5
+        "max": 15,
+        "factorMax": 5,
+        "groupMax": 15,
+        "noSigns": "times-divide",
+        "remainders": true
       },
-      "basis": "Solve problems in context and explain own solutions to problems involving: – addition and subtraction – equal sharing and grouping that may include remainders [range 20 NOT FROM ATP]"
+      "basis": "Solve problems in context and explain own solutions to problems involving: – addition and subtraction – equal sharing and grouping that may include remainders [range 20 NOT FROM ATP] [term settings: Grade 1 term ranges 5/10/15/20, no × or ÷ signs (repeated addition), remainders in words: CAPS FP 2011 p47-48 (PDF), p112]"
     },
     {
       "objectiveCode": "G1-T3-08-02",
@@ -1830,6 +1900,17 @@
         "max": 7
       },
       "basis": "Context-free calculations to 15: Practise number bonds up to 7"
+    },
+    {
+      "objectiveCode": "G1-T3-09-03",
+      "templateKey": "repeated-addition",
+      "type": "numeric",
+      "params": {
+        "sizes": [2, 3, 5],
+        "maxTotal": 15,
+        "maxGroups": 5
+      },
+      "basis": "Repeated addition, use (+, =, □) [ATP wording; Grade 1 uses + only (CAPS FP 2011 PDF p48, p151)]"
     },
     {
       "objectiveCode": "G1-T3-09-04",
@@ -1871,6 +1952,15 @@
       "basis": "Recognise & name: circles, triangles, squares"
     },
     {
+      "objectiveCode": "G1-T3-11-01",
+      "templateKey": "shape-pattern",
+      "type": "multiple_choice",
+      "params": {
+        "lengths": [2, 3]
+      },
+      "basis": "Copy, extend, describe simple patterns [repeating shape patterns (ATP wording)]"
+    },
+    {
       "objectiveCode": "G1-T3-13-01",
       "templateKey": "calendar",
       "type": "multiple_choice",
@@ -1895,7 +1985,8 @@
       "type": "numeric",
       "params": {
         "steps": [2, 5, 10],
-        "max": 80
+        "max": 80,
+        "backSteps": [1]
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 & 80 – see the relationship with addition – emphasise more than – ascending order"
     },
@@ -1915,7 +2006,8 @@
       "type": "numeric",
       "params": {
         "steps": [2, 5, 10],
-        "max": 90
+        "max": 90,
+        "backSteps": [1]
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 90 – see the relationship with addition – emphasise more than, less than – ascending order"
     },
@@ -1925,7 +2017,8 @@
       "type": "numeric",
       "params": {
         "steps": [2, 5, 10],
-        "max": 90
+        "max": 90,
+        "backSteps": [1]
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 & 90 – see the relationship with addition – emphasise more than – ascending order"
     },
@@ -1945,7 +2038,8 @@
       "type": "numeric",
       "params": {
         "steps": [2, 5, 10],
-        "max": 100
+        "max": 100,
+        "backSteps": [1]
       },
       "basis": "Count forwards in multiples of 10s, 5s, 2s from any multiple of 10, 5, 2 between 0 and 100 – see the relationship with addition – emphasise more than – ascending order"
     },
@@ -1977,7 +2071,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 16
+        "max": 16,
+        "words": true
       },
       "basis": "Compare numbers to 16 say which is more, less: – use relationship between more, less – position: after, before, between first, last, in the middle"
     },
@@ -2029,7 +2124,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 17
+        "max": 17,
+        "words": true
       },
       "basis": "Compare numbers to 17 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between first, last, in the middle, use number line"
     },
@@ -2061,7 +2157,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 18
+        "max": 18,
+        "words": true
       },
       "basis": "Compare numbers to 18 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between, first, last, in the middle, use number line"
     },
@@ -2113,7 +2210,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 15
+        "max": 15,
+        "words": true
       },
       "basis": "Compare numbers to 15 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between, first, last, in the middle, left, right, use number line"
     },
@@ -2165,7 +2263,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 15
+        "max": 15,
+        "words": true
       },
       "basis": "Compare numbers to 15 say which is more, less: – use relationship between more, less (+, -) – position: after, before, between, to the left, to the right of…, use number line"
     },
@@ -2287,7 +2386,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 20
+        "max": 20,
+        "words": true
       },
       "basis": "Describe and compare numbers: – smaller than, greater than [range 20 from the topic heading]"
     },
@@ -2317,7 +2417,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 20
+        "max": 20,
+        "words": true
       },
       "basis": "Describe and compare numbers: – more than, less than; is equal to [range 20 from the topic heading]"
     },
@@ -2349,7 +2450,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 20
+        "max": 20,
+        "words": true
       },
       "basis": "Describe and compare numbers: – is equal to [range 20 from the topic heading]"
     },
@@ -2368,7 +2470,8 @@
       "type": "multiple_choice",
       "params": {
         "min": 0,
-        "max": 20
+        "max": 20,
+        "words": true
       },
       "basis": "Describe and compare numbers: – more than, less than [range 20 from the topic heading]"
     },
@@ -2460,9 +2563,12 @@
       "params": {
         "ops": ["+", "−", "÷"],
         "max": 20,
-        "factorMax": 5
+        "factorMax": 5,
+        "groupMax": 20,
+        "noSigns": "times-divide",
+        "remainders": true
       },
-      "basis": "Solve problems in context and explain own solutions to problems involving: – addition and subtraction – equal sharing and grouping that may include remainders [range 20 NOT FROM ATP]"
+      "basis": "Solve problems in context and explain own solutions to problems involving: – addition and subtraction – equal sharing and grouping that may include remainders [range 20 NOT FROM ATP] [term settings: Grade 1 term ranges 5/10/15/20, no × or ÷ signs (repeated addition), remainders in words: CAPS FP 2011 p47-48 (PDF), p112]"
     },
     {
       "objectiveCode": "G1-T4-08-02",
@@ -2495,6 +2601,17 @@
       "basis": "Context-free calculations to 20: Practise number bonds up to 8"
     },
     {
+      "objectiveCode": "G1-T4-09-03",
+      "templateKey": "repeated-addition",
+      "type": "numeric",
+      "params": {
+        "sizes": [2, 3, 4, 5],
+        "maxTotal": 20,
+        "maxGroups": 5
+      },
+      "basis": "Repeated addition, use (+, =, □) [ATP wording; Grade 1 uses + only (CAPS FP 2011 PDF p48, p151)]"
+    },
+    {
       "objectiveCode": "G1-T4-12-04",
       "templateKey": "number-pattern",
       "type": "numeric",
@@ -2504,17 +2621,6 @@
         "steps": [1, 2, 5, 10]
       },
       "basis": "Number patterns are integrated with counting [range 20 from the objective before; steps 1, 2, 5, 10 NOT FROM ATP]"
-    },
-    {
-      "objectiveCode": "G1-T1-14-02",
-      "templateKey": "puzzle.number-chain",
-      "type": "numeric",
-      "params": {
-        "kinds": ["difference"],
-        "max": 50,
-        "steps": [1]
-      },
-      "basis": "Copy, extend and describe number sequences in 1s to 50 forwards and backwards [Stage 34 puzzle (optional activity, our choice of puzzle shape): a number pattern with a missing number, the same rules as the objective's number-pattern question; numbers within the objective's range, NOT FROM ATP where the objective gives none]"
     },
     {
       "objectiveCode": "G1-T4-12-04",
@@ -2636,28 +2742,11 @@
     {
       "objectiveCode": "G1-T4-12-03",
       "why": "Making, drawing or packing out with real things; a 'try this at home' card."
+    },
+    {
+      "objectiveCode": "G1-T1-11-02",
+      "why": "Sorting real objects with a parent and talking about the groups: not marked. (Pictographs come in Term 3, CAPS FP 2011.)"
     }
   ],
-  "later": [
-    {
-      "objectiveCode": "G1-T2-08-03",
-      "why": "Repeated addition (2 + 2 + 2) needs its own question kind (still to build)."
-    },
-    {
-      "objectiveCode": "G1-T2-11-01",
-      "why": "Copying and extending repeating shape patterns needs its own question kind (still to build)."
-    },
-    {
-      "objectiveCode": "G1-T3-09-03",
-      "why": "Repeated addition (2 + 2 + 2) needs its own question kind (still to build)."
-    },
-    {
-      "objectiveCode": "G1-T3-11-01",
-      "why": "Copying and extending repeating shape patterns needs its own question kind (still to build)."
-    },
-    {
-      "objectiveCode": "G1-T4-09-03",
-      "why": "Repeated addition (2 + 2 + 2) needs its own question kind (still to build)."
-    }
-  ]
+  "later": []
 }

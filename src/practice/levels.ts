@@ -75,6 +75,7 @@ export function paramsForLevel(templateKey: string, params: unknown, level: Leve
       const chosen = allowed.length ? allowed : steps.slice(0, 1);
       // Room for at least three steps of the biggest count, so the answer is never below 0.
       return {
+        ...p,
         steps: chosen,
         max: Math.min(
           p.max as number,
@@ -106,7 +107,8 @@ export function paramsForLevel(templateKey: string, params: unknown, level: Leve
       return { denominators: partOf(p.denominators as number[], level) };
     default:
       // Templates that take a plain number range: compare, odd/even, place value, add, ...
-      return rangeForLevel(p as Range, level);
+      // Other settings (such as words-only explanations) are kept.
+      return { ...p, ...rangeForLevel(p as Range, level) };
   }
 }
 

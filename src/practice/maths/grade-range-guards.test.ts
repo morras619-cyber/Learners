@@ -77,7 +77,10 @@ describe.each([1, 2, 3])("Grade %i maths stays in the grade's number range", (gr
  * Founder decisions, 10 December 2026. (1) Grades 1-3 never show fraction symbols: words and
  * pictures only (CAPS FP p9: "learners are not expected to read or write fraction symbols").
  * (2) Number-names wrong options stay inside the range the link teaches (never 110 for
- * "eleven" in Grade 1). Checked in English and Afrikaans.
+ * "eleven" in Grade 1). (3) Grades 1-2 compare numbers in words, never with < or > (CAPS FP
+ * 2011 and the Grade 1-2 2023/24 ATPs use only "smaller than, greater than, more than, less than,
+ * is equal to"; the signs first appear in the Grade 3 ATP, Term 1 p1). Checked in English and
+ * Afrikaans.
  */
 describe.each([1, 2, 3])("Grade %i maths follows the Foundation Phase decisions", (grade) => {
   it.each([
@@ -110,6 +113,34 @@ describe.each([1, 2, 3])("Grade %i maths follows the Foundation Phase decisions"
                 `${link.objectiveCode} ${key}: fraction symbol in "${seen.join(" | ")}"`,
               );
             }
+            // (4) Signs follow CAPS FP 2011 (researcher report, 11 Dec 2026): Grade 1 has no ×
+            // or ÷ (repeated addition and sharing in words, p27, p48, p112); Grade 2 has no ÷
+            // (p27, p363). Grade 2's × sign is introduced in Term 1 by CAPS (p236) but only in
+            // Term 3 by the ATP (p8): an open founder question, so the multiplication objective
+            // keeps it and story problems before Term 3 use repeated addition.
+            // "Remainder" is written only in Grade 3 (p432, p474).
+            const term = Number(link.objectiveCode.split("-")[1].slice(1));
+            const signs =
+              grade === 1
+                ? /[×÷]/
+                : grade === 2
+                  ? key === "word-problem" && term < 3
+                    ? /[×÷]/
+                    : /÷/
+                  : null;
+            if (signs && seen.some((t) => signs.test(t)) && problems.length < 10) {
+              problems.push(`${link.objectiveCode} ${key}: × or ÷ sign in "${seen.join(" | ")}"`);
+            }
+            if (
+              grade < 3 &&
+              seen.some((t) => /remainder|res\b|\d r \d/i.test(t)) &&
+              problems.length < 10
+            ) {
+              problems.push(`${link.objectiveCode} ${key}: remainder notation in "${seen[0]}"`);
+            }
+            if (grade < 3 && seen.some((t) => /[<>]/.test(t)) && problems.length < 10) {
+              problems.push(`${link.objectiveCode} ${key}: < or > sign in "${seen.join(" | ")}"`);
+            }
             if (key === "number-names") {
               const { min, max } = p as { min: number; max: number };
               const toNumber = (c: string) => (/^\d/.test(c) ? Number(c.replace(/\s/g, "")) : NaN);
@@ -126,4 +157,38 @@ describe.each([1, 2, 3])("Grade %i maths follows the Foundation Phase decisions"
     },
     120_000,
   );
+});
+
+/**
+ * Grades 4-6 name angles by comparing them with a right angle; measuring in degrees starts in
+ * Grade 7 (CAPS IP 2011 Gr 6 "recognise, describe and name angles"; CAPS SP 2011 Gr 7
+ * "use a protractor to measure and classify angles"). Grade 7 has no Grade 8 work: scientific
+ * notation and angle sums on straight lines (CAPS SP 2011 phase overview, Grade 8 column; Grade 7
+ * clarification notes p.46-47 limit unknown angles to quadrilaterals).
+ */
+describe("Intermediate and Senior Phase grade fit", () => {
+  it.each([4, 5, 6])("Grade %i angle questions use no degrees", (grade) => {
+    const file = readTemplateFile(`data/curriculum/grade${grade}_maths_question_templates.json`);
+    const rng = seededRng(grade * 13);
+    const problems: string[] = [];
+    for (const link of file.questions.filter((l) => l.templateKey === "angle-type")) {
+      for (const messages of [en, af]) {
+        for (let i = 0; i < DRAWS; i++) {
+          const q = generateQuestion("angle-type", link.params, rng, messages);
+          const seen = [q.prompt, q.workedStep ?? "", JSON.stringify(q.facts)].join(" | ");
+          if (seen.includes("°") && problems.length < 10)
+            problems.push(`${link.objectiveCode}: ${seen}`);
+        }
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+
+  it("Grade 7 links no Grade 8 templates", () => {
+    const file = readTemplateFile("data/curriculum/grade7_maths_question_templates.json");
+    const grade8 = new Set(["scientific-notation", "unknown-angle"]);
+    expect(
+      file.questions.filter((l) => grade8.has(l.templateKey)).map((l) => l.objectiveCode),
+    ).toEqual([]);
+  });
 });

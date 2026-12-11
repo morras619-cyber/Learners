@@ -134,6 +134,11 @@ export const mathsAf: MathsMessages = {
   signMeaning: "< beteken kleiner as, > beteken groter as, = beteken dieselfde as.",
   signStep: (a: S, sign: S, b: S) =>
     `${a} is ${sign === "<" ? "kleiner as" : sign === ">" ? "groter as" : "dieselfde as"} ${b}.`,
+  compareWordsPrompt: (a: S, b: S) => `Watter woorde pas?\n${a} is ____ ${b}.`,
+  compareWord: { more: "groter as", less: "kleiner as", equal: "gelyk aan" },
+  compareWordsMeaning:
+    "Groter as beteken meer. Kleiner as beteken minder. Gelyk aan beteken dieselfde.",
+  compareWordsStep: (a: S, words: S, b: S) => `${a} is ${words} ${b}.`,
 
   numberName: afrikaansNumberName,
   nameOf: (n: S) => `Hoe skryf ons ${n} in woorde?`,
@@ -167,6 +172,13 @@ export const mathsAf: MathsMessages = {
     `Daar is ${a} sakkies met ${b} ${things} in elke sakkie. Hoeveel ${things} is daar altesaam?`,
   storyShare: (n: S, things: S, k: S) =>
     `${n} ${things} word gelykop tussen ${k} kinders gedeel. Hoeveel kry elke kind?`,
+  storyShareLeft: (n: S, things: S, k: S) =>
+    `${n} ${things} word gelykop tussen ${k} kinders gedeel. Elke kind kry ewe veel, en wat oorbly, bly in die doos. Hoeveel kry elke kind?`,
+  leftOverWords: (each: S, left: S) => `${each}, en ${left} bly oor`,
+  whatHappensWords: (op) =>
+    op === "×"
+      ? "Gelyke groepe, so ons tel dieselfde getal oor en oor bymekaar."
+      : "Gelykop gedeel: gee elkeen ewe veel totdat daar nie genoeg oorbly om rond te gaan nie.",
   storyAddMoney: (who: S, a: S, b: S) =>
     `${who} het R${a} en kry nog R${b}. Hoeveel rand het ${who} nou?`,
   storySubMoney: (who: S, a: S, b: S) =>
@@ -341,6 +353,24 @@ export const mathsAf: MathsMessages = {
   substitute: (x: S, expr: S) => `As x = ${x}, wat is ${expr}?`,
   putIn: (x: S) => `Sit ${x} in die plek van x.`,
   substituteStep: (work: S, ans: S) => `${work} = ${ans}.`,
+  countInGroupsOf: (size: S) => `Tel in groepe van ${size}.`,
+  groupsMake: (groups: S, size: S, total: S) => `${groups} groepe van ${size} maak ${total}.`,
+  patternShape: {
+    circle: "sirkel",
+    triangle: "driehoek",
+    square: "vierkant",
+    star: "ster",
+  },
+  whatComesNext: (row: S) => `Wat kom volgende?\n${row}`,
+  findRepeat: "Soek die deel wat herhaal.",
+  patternRepeats: (part: S, next: S) => `Die patroon herhaal ${part}, dus kom ${next} volgende.`,
+  hoursLong: (hours: number, half: boolean): S =>
+    hours === 0 ? "'n halfuur" : `${hours}${half ? " en 'n half" : ""} uur`,
+  howLongParty: (start: S, end: S) =>
+    `'n Partytjie begin om ${start} en eindig om ${end}. Hoe lank duur die partytjie?`,
+  countWholeHours: "Tel op die horlosie in hele ure aan.",
+  addHalfHour: "Tel dan nog 'n halfuur by.",
+  timePassedStep: (start: S, end: S, length: S) => `Van ${start} tot ${end} is ${length}.`,
   whatTime: "Hoe laat wys die horlosie?",
   shortHand: "Die kort wyser wys die uur.",
   longHand: "Die lang wyser wys die minute.",
@@ -529,6 +559,7 @@ export const mathsAf: MathsMessages = {
   whatAngle: "Watter soort hoek is dit?",
   whatAngleDegrees: (d: S) => `Watter soort hoek is ${d}°?`,
   compareRightAngle: "Vergelyk dit met 'n regte hoek ('n vierkantige hoek, 90°).",
+  compareRightAngleWords: "Vergelyk dit met 'n regte hoek ('n vierkantige hoek).",
   angleName: {
     acute: "skerp hoek",
     right: "regte hoek",
@@ -544,6 +575,14 @@ export const mathsAf: MathsMessages = {
     straight: "presies 180°",
     reflex: "tussen 180° en 360°",
     revolution: "'n volle draai, 360°",
+  },
+  angleRuleWords: {
+    acute: "kleiner as 'n regte hoek",
+    right: "presies 'n vierkantige hoek",
+    obtuse: "groter as 'n regte hoek, maar kleiner as 'n gestrekte hoek",
+    straight: "'n reguit lyn, soos twee regte hoeke langs mekaar",
+    reflex: "groter as 'n gestrekte hoek, maar kleiner as 'n volle draai",
+    revolution: "'n volle draai, heeltemal in die rondte",
   },
   angleStep: (name: S, rule: S) => `'n ${cap(name)} is ${rule}.`,
   triangleSides: (sides: S) => `'n Driehoek het sye van ${sides}. Watter soort driehoek is dit?`,
@@ -579,6 +618,25 @@ export const mathsAf: MathsMessages = {
       point: "Hoeke om 'n punt tel op tot 360°.",
     })[kind],
   angleSumStep: (work: S) => `${work}.`,
+  shapeProblem: (kind, a: S, b: S): S =>
+    ({
+      equilateralSide: `Driehoek ABC is gelyksydig. AB = ${a} cm. Hoe lank is BC, in cm?`,
+      isoscelesSide: `Driehoek PQR is gelykbenig, met PQ = PR. PQ = ${a} cm en QR = ${b} cm. Hoe lank is PR, in cm?`,
+      kiteSide: `ABCD is 'n vlieër, met AB = AD en CB = CD. AB = ${a} cm en BC = ${b} cm. Hoe lank is CD, in cm?`,
+      rhombusSide: `PQRS is 'n ruit. PQ = ${a} cm. Hoe lank is RS, in cm?`,
+      rectangleSide: `ABCD is 'n reghoek. AB = ${a} cm en BC = ${b} cm. Hoe lank is CD, in cm?`,
+      squareAngle: `ABCD is 'n vierkant met sye van ${a} cm. Hoe groot is hoek B, in grade?`,
+    })[kind],
+  shapeProblemRule: (kind): S =>
+    ({
+      equilateralSide: "Al drie sye van 'n gelyksydige driehoek is ewe lank.",
+      isoscelesSide: "'n Gelykbenige driehoek het twee ewe lang sye. Hier is PQ = PR.",
+      kiteSide: "'n Vlieër het twee pare ewe lang sye langs mekaar. Hier is CD = CB.",
+      rhombusSide: "Al vier sye van 'n ruit is ewe lank.",
+      rectangleSide: "Oorstaande sye van 'n reghoek is ewe lank. CD is oorkant AB.",
+      squareAngle: "Al vier hoeke van 'n vierkant is regte hoeke.",
+    })[kind],
+  shapeProblemStep: (work: S) => `Die antwoord is dus ${work}.`,
   whatCirclePart: "Wat word die gemerkte deel van die sirkel genoem?",
   circlePart: {
     centre: "middelpunt",

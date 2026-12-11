@@ -329,15 +329,6 @@
       "basis": "Compare and represent whole numbers in exponential form: aᵇ = a × a × a × ... for b number of factors"
     },
     {
-      "objectiveCode": "G7-T2-02-03",
-      "templateKey": "scientific-notation",
-      "type": "multiple_choice",
-      "params": {
-        "maxExp": 9
-      },
-      "basis": "Compare and represent whole numbers in exponential form: aᵇ = a × a × a × ... for b number of factors [scientific notation NOT IN this objective's wording; a teacher should confirm]"
-    },
-    {
       "objectiveCode": "G7-T2-02-05",
       "templateKey": "squares-cubes",
       "type": "numeric",
@@ -514,12 +505,19 @@
     },
     {
       "objectiveCode": "G7-T3-03-04",
-      "templateKey": "unknown-angle",
+      "templateKey": "shape-property-problem",
       "type": "numeric",
       "params": {
-        "kinds": ["triangle", "straight", "point"]
+        "kinds": [
+          "equilateralSide",
+          "isoscelesSide",
+          "kiteSide",
+          "rhombusSide",
+          "rectangleSide",
+          "squareAngle"
+        ]
       },
-      "basis": "Solve simple geometric problems involving unknown sides and angles in triangles and quadrilaterals, using known properties"
+      "basis": "Solve simple geometric problems involving unknown sides and angles in triangles and quadrilaterals, using known properties [CAPS SP 2011 p.47: unknown sides in equilateral and isosceles triangles, unknown sides and angles in quadrilaterals; angle sums are Grade 8]"
     },
     {
       "objectiveCode": "G7-T3-04-01",
