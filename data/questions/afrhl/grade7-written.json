@@ -32,7 +32,7 @@
       "marks": 2,
       "passage": "t1-kortverhaal",
       "af": {
-        "prompt": "Waarom het Karabo geaarsel voordat sy die ou man gehelp het?",
+        "prompt": "Hoekom het Karabo geaarsel voordat sy die ou man gehelp het?",
         "model": "Sy was laat vir die wiskundetoets. As sy dadelik begin stap, kon sy die skool betyds haal.",
         "points": ["Sy was laat vir die (wiskunde)toets", "As sy gestap het, kon sy betyds wees"]
       },
@@ -45,7 +45,7 @@
       "marks": 2,
       "passage": "t1-kortverhaal",
       "af": {
-        "prompt": "“Karabo se hart het in haar skoene gesink.” Verduidelik wat hierdie uitdrukking beteken en waarom sy so gevoel het.",
+        "prompt": "“Karabo se hart het in haar skoene gesink.” Verduidelik wat hierdie uitdrukking beteken en hoekom sy so gevoel het.",
         "model": "Sy het baie bang of bekommerd geword. Sy het gedink sy is in die moeilikheid omdat sy die toets gemis het.",
         "points": [
           "Sy was baie bang / bekommerd / moedeloos",
@@ -157,7 +157,7 @@
       "marks": 2,
       "passage": "t1-roman",
       "af": {
-        "prompt": "Waarom moes Ma die laaste koei na buurman Dlamini se plaas bring, en hoe het sy gevoel?",
+        "prompt": "Hoekom moes Ma die laaste koei na buurman Dlamini se plaas bring, en hoe het sy gevoel?",
         "model": "Daar was nog water in Dlamini se boorgat. Sy was hartseer: haar oë was rooi toe sy terugkom.",
         "points": [
           "Daar was nog water in sy boorgat (geen water op hul plaas nie)",
@@ -176,7 +176,7 @@
       "marks": 2,
       "passage": "t1-pikkewyne",
       "af": {
-        "prompt": "Gee twee redes waarom die getal Afrikaanse pikkewyne gedaal het.",
+        "prompt": "Gee twee redes hoekom die getal Afrikaanse pikkewyne gedaal het.",
         "model": "Daar is minder sardyne en ansjovis omdat mense te veel vis vang. Olie in die see en warmer water maak dit ook moeiliker.",
         "points": ["Minder vis (oorbevissing)", "Olie in die see of warmer water"]
       },
@@ -378,7 +378,7 @@
       "passage": "t2-plakkaat",
       "spellingCounts": false,
       "af": {
-        "prompt": "Hoeveel kos dit per maand om by die klub aan te sluit?",
+        "prompt": "Hoeveel is die lidmaatskapgeld per maand?",
         "model": "R50",
         "points": ["R50"],
         "accept": ["R50", "R50 per maand", "50", "R 50", "vyftig rand"]
@@ -392,7 +392,7 @@
       "marks": 2,
       "passage": "t2-resep",
       "af": {
-        "prompt": "Waarom mag mens NOOIT die water uit hierdie filter drink nie?",
+        "prompt": "Hoekom mag mens NOOIT die water uit hierdie filter drink nie?",
         "model": "Die filter maak die water net helderder. Dit maak nie kieme dood nie, so die water kan jou siek maak.",
         "points": [
           "Dit maak water net helderder",
@@ -456,7 +456,7 @@
       "marks": 2,
       "passage": "t2-vorm",
       "af": {
-        "prompt": "Waarom moet 'n mens in drukletters skryf, en waarom moet die vorm geteken word?",
+        "prompt": "Hoekom moet 'n mens in drukletters skryf, en hoekom moet die vorm geteken word?",
         "model": "Drukletters maak die skrif vir almal leesbaar. Met die handtekening bevestig jy dat alles waar is; sonder dit is die vorm nie geldig nie.",
         "points": [
           "Sodat almal dit kan lees",
@@ -588,8 +588,8 @@
       "marks": 2,
       "passage": "t3-radiodrama",
       "af": {
-        "prompt": "“Oupa is nie meer hier nie. Maar ons is.” Wat wys dit oor Ouma Ria se karakter?",
-        "model": "Sy is dapper en verantwoordelik: al is sy hartseer oor Oupa, neem sy self die verantwoordelikheid om die vissers te help.",
+        "prompt": "“Oupa is vanaand nie hier nie. Maar ons is.” Wat wys dit oor Ouma Ria se karakter?",
+        "model": "Sy is dapper en verantwoordelik: al is Oupa vanaand nie daar nie, neem sy self die verantwoordelikheid om die vissers te help.",
         "points": [
           "Dapper / sterk / vasberade",
           "Sy neem verantwoordelikheid / sal die vissers help"
@@ -607,9 +607,9 @@
       "marks": 2,
       "passage": "t3-volksverhaal",
       "af": {
-        "prompt": "Waarom het die diere Skilpad gejaag, en wat het met hom gebeur?",
-        "model": "Hy het al die kos by Leeu se fees opgeëet voordat die ander daar was. Hy het in 'n gat gestruikel en 'n plat klip het aan sy rug vasgesit.",
-        "points": ["Hy het al die kos opgeëet", "'n Klip het aan sy rug vasgesit (sy dop)"]
+        "prompt": "Hoekom het die diere Skilpad gejaag, en wat het met hom gebeur?",
+        "model": "Hy het al die voedsel by Leeu se fees opgeëet voordat die ander daar was. Hy het in 'n gat gestruikel en 'n plat klip het aan sy rug vasgesit.",
+        "points": ["Hy het al die voedsel opgeëet", "'n Klip het aan sy rug vasgesit (sy dop)"]
       },
       "pointsEn": ["He ate all the food", "A stone stuck to his back (his shell)"]
     },
@@ -633,7 +633,7 @@
       "marks": 2,
       "passage": "t3-kortverhaal",
       "af": {
-        "prompt": "Waarom het Jabu sy spaargeld vir Pule gegee, en wat wys dit van hom?",
+        "prompt": "Hoekom het Jabu sy spaargeld vir Pule gegee, en wat wys dit van hom?",
         "model": "Pule se ma was siek en hulle het nie geld vir die dokter gehad nie. Dit wys Jabu is onselfsugtig en 'n goeie vriend.",
         "points": [
           "Pule se ma was siek / geen geld vir die dokter nie",
@@ -652,7 +652,7 @@
       "marks": 2,
       "passage": "t3-kortverhaal",
       "af": {
-        "prompt": "Waarom het Jabu gedink die ou blou fiets is die mooiste fiets wat hy nog gesien het?",
+        "prompt": "Hoekom het Jabu gedink die ou blou fiets is die mooiste fiets wat hy nog gesien het?",
         "model": "Dit was 'n geskenk uit dankbaarheid: Pule het elke aand daaraan gewerk. Die liefde en moeite was vir Jabu meer werd as 'n nuwe fiets.",
         "points": [
           "Pule het self daaraan gewerk / dit was 'n geskenk",
@@ -747,7 +747,7 @@
       "marks": 2,
       "passage": "t4-kaart",
       "af": {
-        "prompt": "Waarom is die Blou Roete van Junie tot Augustus gesluit, en wat is by die waterval?",
+        "prompt": "Hoekom is die Blou Roete van Junie tot Augustus gesluit, en wat is by die waterval?",
         "model": "Dit is gesluit weens oorstromings. By die waterval is 'n piekniekplek met toilette.",
         "points": ["Weens oorstromings", "'n Piekniekplek met toilette"]
       },

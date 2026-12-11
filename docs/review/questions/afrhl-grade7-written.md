@@ -18,7 +18,7 @@ Reading passage: t1-kortverhaal (Die tweede kans).
 
 |                | Afrikaans                                                                                  |
 | -------------- | ------------------------------------------------------------------------------------------ |
-| Question       | Waarom het Karabo geaarsel voordat sy die ou man gehelp het?                               |
+| Question       | Hoekom het Karabo geaarsel voordat sy die ou man gehelp het?                               |
 | Model answer   | Sy was laat vir die wiskundetoets. As sy dadelik begin stap, kon sy die skool betyds haal. |
 | Marking points | 1. Sy was laat vir die (wiskunde)toets; 2. As sy gestap het, kon sy betyds wees            |
 
@@ -30,7 +30,7 @@ Reading passage: t1-kortverhaal (Die tweede kans).
 
 |                | Afrikaans                                                                                                           |
 | -------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Question       | “Karabo se hart het in haar skoene gesink.” Verduidelik wat hierdie uitdrukking beteken en waarom sy so gevoel het. |
+| Question       | “Karabo se hart het in haar skoene gesink.” Verduidelik wat hierdie uitdrukking beteken en hoekom sy so gevoel het. |
 | Model answer   | Sy het baie bang of bekommerd geword. Sy het gedink sy is in die moeilikheid omdat sy die toets gemis het.          |
 | Marking points | 1. Sy was baie bang / bekommerd / moedeloos; 2. Sy het gedink sy is in die moeilikheid (oor die gemiste toets)      |
 
@@ -109,7 +109,7 @@ Reading passage: t1-roman (Uit die roman 'Seisoen van Stof' - Hoofstuk 3).
 
 |                | Afrikaans                                                                                       |
 | -------------- | ----------------------------------------------------------------------------------------------- |
-| Question       | Waarom moes Ma die laaste koei na buurman Dlamini se plaas bring, en hoe het sy gevoel?         |
+| Question       | Hoekom moes Ma die laaste koei na buurman Dlamini se plaas bring, en hoe het sy gevoel?         |
 | Model answer   | Daar was nog water in Dlamini se boorgat. Sy was hartseer: haar oë was rooi toe sy terugkom.    |
 | Marking points | 1. Daar was nog water in sy boorgat (geen water op hul plaas nie); 2. Sy was hartseer (rooi oë) |
 
@@ -123,7 +123,7 @@ Reading passage: t1-pikkewyne (Die pikkewyne van Boulders).
 
 |                | Afrikaans                                                                                                                |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Question       | Gee twee redes waarom die getal Afrikaanse pikkewyne gedaal het.                                                         |
+| Question       | Gee twee redes hoekom die getal Afrikaanse pikkewyne gedaal het.                                                         |
 | Model answer   | Daar is minder sardyne en ansjovis omdat mense te veel vis vang. Olie in die see en warmer water maak dit ook moeiliker. |
 | Marking points | 1. Minder vis (oorbevissing); 2. Olie in die see of warmer water                                                         |
 
@@ -275,12 +275,12 @@ Marking points in English for the parent: 1. One technique (testimonial, urgency
 
 Reading passage: t2-plakkaat (Plakkaat).
 
-|                        | Afrikaans                                              |
-| ---------------------- | ------------------------------------------------------ |
-| Question               | Hoeveel kos dit per maand om by die klub aan te sluit? |
-| Model answer           | R50                                                    |
-| Marking points         | 1. R50                                                 |
-| Accepted typed answers | R50; R50 per maand; 50; R 50; vyftig rand              |
+|                        | Afrikaans                                 |
+| ---------------------- | ----------------------------------------- |
+| Question               | Hoeveel is die lidmaatskapgeld per maand? |
+| Model answer           | R50                                       |
+| Marking points         | 1. R50                                    |
+| Accepted typed answers | R50; R50 per maand; 50; R 50; vyftig rand |
 
 Marking points in English for the parent: 1. R50
 
@@ -294,7 +294,7 @@ Reading passage: t2-resep (Hoe om 'n eenvoudige waterfilter te maak).
 
 |                | Afrikaans                                                                                             |
 | -------------- | ----------------------------------------------------------------------------------------------------- |
-| Question       | Waarom mag mens NOOIT die water uit hierdie filter drink nie?                                         |
+| Question       | Hoekom mag mens NOOIT die water uit hierdie filter drink nie?                                         |
 | Model answer   | Die filter maak die water net helderder. Dit maak nie kieme dood nie, so die water kan jou siek maak. |
 | Marking points | 1. Dit maak water net helderder; 2. Dit maak nie kieme dood nie (die water kan mens siek maak)        |
 
@@ -346,7 +346,7 @@ Reading passage: t2-vorm (Hoe om 'n aansoekvorm in te vul).
 
 |                | Afrikaans                                                                                                                                 |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Question       | Waarom moet 'n mens in drukletters skryf, en waarom moet die vorm geteken word?                                                           |
+| Question       | Hoekom moet 'n mens in drukletters skryf, en hoekom moet die vorm geteken word?                                                           |
 | Model answer   | Drukletters maak die skrif vir almal leesbaar. Met die handtekening bevestig jy dat alles waar is; sonder dit is die vorm nie geldig nie. |
 | Marking points | 1. Sodat almal dit kan lees; 2. Die handtekening bevestig dat alles waar is (anders nie geldig nie)                                       |
 
@@ -444,11 +444,11 @@ Marking points in English for the parent: 1. The listener cannot see; sounds cre
 
 Reading passage: t3-radiodrama (Radiodrama: 'Stemme in die Storm').
 
-|                | Afrikaans                                                                                                                 |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Question       | “Oupa is nie meer hier nie. Maar ons is.” Wat wys dit oor Ouma Ria se karakter?                                           |
-| Model answer   | Sy is dapper en verantwoordelik: al is sy hartseer oor Oupa, neem sy self die verantwoordelikheid om die vissers te help. |
-| Marking points | 1. Dapper / sterk / vasberade; 2. Sy neem verantwoordelikheid / sal die vissers help                                      |
+|                | Afrikaans                                                                                                                      |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question       | “Oupa is vanaand nie hier nie. Maar ons is.” Wat wys dit oor Ouma Ria se karakter?                                             |
+| Model answer   | Sy is dapper en verantwoordelik: al is Oupa vanaand nie daar nie, neem sy self die verantwoordelikheid om die vissers te help. |
+| Marking points | 1. Dapper / sterk / vasberade; 2. Sy neem verantwoordelikheid / sal die vissers help                                           |
 
 Marking points in English for the parent: 1. Brave / strong / determined; 2. She takes responsibility / will help the fishermen
 
@@ -456,13 +456,13 @@ Marking points in English for the parent: 1. Brave / strong / determined; 2. She
 
 ### AFRHL-G7-T3-02-02-W1: Written answer, typed (the parent marks it with the memo), 2 marks
 
-Reading passage: t3-volksverhaal (Waarom die skilpad 'n dop dra (volksverhaal)).
+Reading passage: t3-volksverhaal (Hoekom die skilpad 'n dop dra (volksverhaal)).
 
-|                | Afrikaans                                                                                                                                  |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Question       | Waarom het die diere Skilpad gejaag, en wat het met hom gebeur?                                                                            |
-| Model answer   | Hy het al die kos by Leeu se fees opgeëet voordat die ander daar was. Hy het in 'n gat gestruikel en 'n plat klip het aan sy rug vasgesit. |
-| Marking points | 1. Hy het al die kos opgeëet; 2. 'n Klip het aan sy rug vasgesit (sy dop)                                                                  |
+|                | Afrikaans                                                                                                                                      |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question       | Hoekom het die diere Skilpad gejaag, en wat het met hom gebeur?                                                                                |
+| Model answer   | Hy het al die voedsel by Leeu se fees opgeëet voordat die ander daar was. Hy het in 'n gat gestruikel en 'n plat klip het aan sy rug vasgesit. |
+| Marking points | 1. Hy het al die voedsel opgeëet; 2. 'n Klip het aan sy rug vasgesit (sy dop)                                                                  |
 
 Marking points in English for the parent: 1. He ate all the food; 2. A stone stuck to his back (his shell)
 
@@ -488,7 +488,7 @@ Reading passage: t3-kortverhaal (Die rooi fiets).
 
 |                | Afrikaans                                                                                                            |
 | -------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Question       | Waarom het Jabu sy spaargeld vir Pule gegee, en wat wys dit van hom?                                                 |
+| Question       | Hoekom het Jabu sy spaargeld vir Pule gegee, en wat wys dit van hom?                                                 |
 | Model answer   | Pule se ma was siek en hulle het nie geld vir die dokter gehad nie. Dit wys Jabu is onselfsugtig en 'n goeie vriend. |
 | Marking points | 1. Pule se ma was siek / geen geld vir die dokter nie; 2. Onselfsugtig / gulhartig / 'n goeie vriend                 |
 
@@ -500,7 +500,7 @@ Reading passage: t3-kortverhaal (Die rooi fiets).
 
 |                | Afrikaans                                                                                                                             |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Question       | Waarom het Jabu gedink die ou blou fiets is die mooiste fiets wat hy nog gesien het?                                                  |
+| Question       | Hoekom het Jabu gedink die ou blou fiets is die mooiste fiets wat hy nog gesien het?                                                  |
 | Model answer   | Dit was 'n geskenk uit dankbaarheid: Pule het elke aand daaraan gewerk. Die liefde en moeite was vir Jabu meer werd as 'n nuwe fiets. |
 | Marking points | 1. Pule het self daaraan gewerk / dit was 'n geskenk; 2. Dit wys dankbaarheid / vriendskap, wat meer werd is as geld                  |
 
@@ -585,7 +585,7 @@ Reading passage: t4-kaart (Kaart van die natuurreservaat, in woorde).
 
 |                | Afrikaans                                                                           |
 | -------------- | ----------------------------------------------------------------------------------- |
-| Question       | Waarom is die Blou Roete van Junie tot Augustus gesluit, en wat is by die waterval? |
+| Question       | Hoekom is die Blou Roete van Junie tot Augustus gesluit, en wat is by die waterval? |
 | Model answer   | Dit is gesluit weens oorstromings. By die waterval is 'n piekniekplek met toilette. |
 | Marking points | 1. Weens oorstromings; 2. 'n Piekniekplek met toilette                              |
 
