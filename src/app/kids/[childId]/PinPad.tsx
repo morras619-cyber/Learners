@@ -4,6 +4,7 @@ import { startTransition, useActionState, useState } from "react";
 import type { PinState } from "../actions";
 import { messagesFor } from "@/i18n";
 import { Backspace } from "@/components/kids/icons";
+import { PreviewError } from "@/components/PreviewErrorBox";
 
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "back", "0"] as const;
 
@@ -44,6 +45,7 @@ export function PinPad({
       <p className="min-h-8 text-xl font-semibold text-red-800" role="alert">
         {pending || !state?.message ? "" : t[state.message]}
       </p>
+      {state?.previewError && <PreviewError text={state.previewError} />}
       <div className="grid w-full max-w-xs grid-cols-3 gap-3">
         {KEYS.map((k) => (
           <button

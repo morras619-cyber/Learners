@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { ErrorOnPreview } from "@/components/PreviewError";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { getDb } from "@/db/client";
 import {
@@ -497,7 +498,7 @@ export default function KidsHomePage() {
   return (
     <KidsPage>
       <Suspense fallback={<p className="text-xl">Loading...</p>}>
-        <ChildHome />
+        <ErrorOnPreview render={() => ChildHome()} />
       </Suspense>
     </KidsPage>
   );

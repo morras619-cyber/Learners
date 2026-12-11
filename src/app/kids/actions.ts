@@ -1,6 +1,6 @@
 "use server";
 
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 import { z } from "zod";
 import { getDb } from "@/db/client";
 import {
@@ -10,16 +10,35 @@ import {
   setChildCookie,
 } from "@/lib/child-session";
 import { childLogin, endLearnerSession } from "@/lib/family-device";
+import { getConfig } from "@/lib/config";
+import { previewErrorText } from "@/components/PreviewError";
 
 /** `message` names the words to show (in the child's language, see src/i18n). */
 export type PinState =
-  { message?: "pinWrong" | "pinLocked" | "pinDeviceBusy"; locked?: boolean } | undefined;
+  | {
+      message?: "pinWrong" | "pinLocked" | "pinDeviceBusy";
+      locked?: boolean;
+      /** Outside production only: a server error's message, for testers (never in production). */
+      previewError?: string;
+    }
+  | undefined;
 
 export async function pinLoginAction(
   childId: string,
   _prev: PinState,
   form: FormData,
 ): Promise<PinState> {
+  try {
+    return await pinLogin(childId, form);
+  } catch (err) {
+    unstable_rethrow(err); // the redirects below are not errors
+    if (getConfig().isProduction) throw err;
+    console.error(err);
+    return { previewError: previewErrorText(err) };
+  }
+}
+
+async function pinLogin(childId: string, form: FormData): Promise<PinState> {
   const pin = z.string().max(10).safeParse(form.get("pin"));
   const result = await childLogin(getDb(), await getDeviceToken(), childId, pin.data ?? "");
   if (result.ok) {

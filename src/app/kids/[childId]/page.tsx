@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { ErrorOnPreview } from "@/components/PreviewError";
 import { getDb } from "@/db/client";
 import { getDeviceToken } from "@/lib/child-session";
 import { childForDevice } from "@/lib/family-device";
@@ -47,7 +48,7 @@ export default function PinPage({ params }: PageProps<"/kids/[childId]">) {
   return (
     <KidsPage>
       <Suspense fallback={<p className="text-xl">Loading...</p>}>
-        <PinScreen params={params} />
+        <ErrorOnPreview render={() => PinScreen({ params })} />
       </Suspense>
     </KidsPage>
   );

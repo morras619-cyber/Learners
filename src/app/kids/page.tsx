@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { ErrorOnPreview } from "@/components/PreviewError";
 import { getDb } from "@/db/client";
 import { getChildToken, getDeviceToken } from "@/lib/child-session";
 import { childrenForDevice, findLearnerSession } from "@/lib/family-device";
@@ -120,7 +121,7 @@ export default function KidsHome() {
   return (
     <KidsPage>
       <Suspense fallback={<p className="text-xl">Loading...</p>}>
-        <Picker />
+        <ErrorOnPreview render={() => Picker()} />
       </Suspense>
     </KidsPage>
   );
