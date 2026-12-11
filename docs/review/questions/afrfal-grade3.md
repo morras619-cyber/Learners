@@ -70,7 +70,7 @@ Written for this app, not copied from a book.
 
 **Die sokkerspan**
 
-> 'n Groep seuns sê vir Lebo: “Meisies kan nie sokker speel nie.” Dit is wreed. Lebo is ontsteld en sit alleen. Haar maat Kabelo sê: “Kom speel by ons span.” Lebo trek haar stewels aan. Sy is talentvol en skop twee doele. Die skare juig. Lebo is trots.
+> 'n Groep seuns sê vir Lebo: “Meisies kan nie sokker speel nie.” Dit is wreed en nie waar nie. Lebo is ontsteld en sit alleen. Haar maat Kabelo sê: “Kom speel by ons span.” Lebo trek haar stewels aan. Sy is talentvol en skop twee doele. Die skare juig. Lebo is trots.
 
 ### Passage g3t2-boodskap
 
@@ -78,7 +78,7 @@ Written for this app, not copied from a book.
 
 > Pa
 >
-> Ek is by Ouma. Sy het my gevra om met die wasgoed te help. My skoene was vuil, toe het ek dit skoongemaak. Daar is pap in die pot vir jou. Ek sal om vyfuur tuis wees.
+> Ek is by Ouma. Sy het my gevra om met die wasgoed te help. My skoene was vuil, toe het ek hulle skoongemaak. Daar is pap in die pot vir jou. Ek sal om vyfuur tuis wees.
 >
 > Groete\
 > Siya
@@ -111,13 +111,13 @@ Written for this app, not copied from a book.
 
 **Ilse se uitvinding**
 
-> Ilse vind ou goed by die skrootwerf: 'n battery, draad en 'n klein gloeilamp. Sy bou 'n lamp vir haar ouma. Die ander kinders spot eers met haar. Maar die lamp werk! 'n Joernalis skryf 'n artikel oor haar uitvinding. Nou is Ilse beroemd in haar dorp.
+> Ilse en haar pa vind ou goed by die skrootwerf: 'n battery, draad en 'n klein gloeilamp. Sy bou 'n lamp vir haar ouma. Die ander kinders spot eers met haar. Maar die lamp werk! 'n Joernalis skryf 'n artikel oor haar uitvinding. Nou is Ilse beroemd in haar dorp.
 
 ### Passage g3t3-biblioteek
 
 **In die biblioteek**
 
-> Sanele wil leer hoe bye heuning maak. Hy gaan na die biblioteek. Die bibliotekaresse help hom. Sy wys vir hom 'n boek oor bye. Dan soek hulle saam inligting op die rekenaar. In die boekwinkel is boeke duur, maar in die biblioteek kan jy dit gratis leen.
+> Sanele wil leer hoe bye heuning maak. Hy gaan na die biblioteek. Die bibliotekaresse help hom. Sy wys vir hom 'n boek oor bye. Dan soek hulle saam inligting op die rekenaar. In die boekwinkel is boeke duur, maar in die biblioteek kan jy hulle gratis leen.
 
 ### Passage g3t3-tablet
 
@@ -142,7 +142,7 @@ Written for this app, not copied from a book.
 **Uit Jana se dagboek**
 
 > Maandag\
-> Môre skryf ons 'n wiskundetoets. Ek voel baie spanning. Ek kan nie slaap nie.
+> Môre skryf ons 'n wiskundetoets. Ek is baie gespanne. Ek kan nie slaap nie.
 >
 > Dinsdag\
 > Voor skool het ek met my hond gaan stap. Ek het na die voëls in die natuur geluister. Toe was ek baie kalmer. Die toets was nie so moeilik nie.
@@ -5463,18 +5463,18 @@ The gap is shown as `___`.
 
 ### AFRFAL-G3-T1-04-01-Q9: Choose one
 
-|                          | Afrikaans                                                          |
-| ------------------------ | ------------------------------------------------------------------ |
-| Passage                  | g3t1-tuin                                                          |
-| Question                 | Wie gee die plante water?                                          |
-| Option a                 | die seuns                                                          |
-| Option b                 | die ouers                                                          |
-| Option c ✔               | Lindiwe                                                            |
-| Answer                   | Lindiwe                                                            |
-| Hint                     | Soek die woord 'water'.                                            |
-| Why (after answering)    | Die teks sê: “Elke oggend gee Lindiwe die plante water.”           |
-| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
-| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+|                        | Afrikaans                                                |
+| ---------------------- | -------------------------------------------------------- |
+| Passage                | g3t1-tuin                                                |
+| Question               | Wie gee die plante water?                                |
+| Option a               | die seuns                                                |
+| Option b               | die ouers                                                |
+| Option c ✔             | Lindiwe                                                  |
+| Answer                 | Lindiwe                                                  |
+| Hint                   | Soek die woord 'water'.                                  |
+| Why (after answering)  | Die teks sê: “Elke oggend gee Lindiwe die plante water.” |
+| Mix-up if a: WHO_MIXED | Verwar wie in die teks wat doen, sê of het.              |
+| Mix-up if b: WHO_MIXED | Verwar wie in die teks wat doen, sê of het.              |
 
 ### AFRFAL-G3-T1-04-01-Q10: Choose one
 
@@ -6176,7 +6176,7 @@ The gap is shown as `___`.
 | Option b                 | onder die bed                                                      |
 | Option c                 | in die tuin                                                        |
 | Answer                   | agter die kas                                                      |
-| Hint                     | Soek die woord 'wegkruip'.                                         |
+| Hint                     | Soek die woord 'kruip'.                                            |
 | Why (after answering)    | Die teks sê: “Agter die kas kruip haar boetie weg.”                |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
@@ -6433,7 +6433,7 @@ The gap is shown as `___`.
 | Option c ✔               | by die skrootwerf                                                  |
 | Answer                   | by die skrootwerf                                                  |
 | Hint                     | Lees die eerste sin.                                               |
-| Why (after answering)    | Die teks sê: “Ilse vind ou goed by die skrootwerf.”                |
+| Why (after answering)    | Die teks sê: “Ilse en haar pa vind ou goed by die skrootwerf.”     |
 | Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 
@@ -6528,7 +6528,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t3-biblioteek                                                    |
-| Question                 | Wat doen hulle na die boek?                                        |
+| Question                 | Wat doen hulle daarna?                                             |
 | Option a                 | Hulle gaan huis toe.                                               |
 | Option b                 | Hulle koop 'n boek.                                                |
 | Option c ✔               | Hulle soek op die rekenaar.                                        |
@@ -6776,7 +6776,7 @@ The gap is shown as `___`.
 | Question                    | Ma skree vir Lukas.                                                |
 | Answer                      | Onwaar                                                             |
 | Hint                        | Lees wat Ma sê.                                                    |
-| Why (after answering)       | Ma skree nie. Sy sê rustig: “Kom ons bly kalm.”                    |
+| Why (after answering)       | Ma skree nie. Sy sê: “Kom ons bly kalm.”                           |
 | Mix-up if true: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 
 ### AFRFAL-G3-T4-03-01-Q11: Choose one
@@ -6802,10 +6802,10 @@ The gap is shown as `___`.
 | Question                 | Hoe voel Jana op Maandag?                                                                                       |
 | Option a                 | baie kalm                                                                                                       |
 | Option b                 | baie lui                                                                                                        |
-| Option c ✔               | vol spanning                                                                                                    |
-| Answer                   | vol spanning                                                                                                    |
+| Option c ✔               | baie gespanne                                                                                                   |
+| Answer                   | baie gespanne                                                                                                   |
 | Hint                     | Lees wat Jana op Maandag skryf.                                                                                 |
-| Why (after answering)    | Jana skryf op Maandag: “Ek voel baie spanning.”                                                                 |
+| Why (after answering)    | Jana skryf op Maandag: “Ek is baie gespanne.”                                                                   |
 | Mix-up if a: ORDER_MIXED | Verwar wat eerste en wat later in die teks gebeur, bv. hoe iemand eers voel en hoe hy of sy aan die einde voel. |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                                              |
 
@@ -6829,10 +6829,10 @@ The gap is shown as `___`.
 |                              | Afrikaans                                                                                                                                                           |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Passage                      | g3t4-dagboek                                                                                                                                                        |
-| Question                     | Jana gaan stap na skool.                                                                                                                                            |
+| Question                     | Jana gaan stap ná skool.                                                                                                                                            |
 | Answer                       | Onwaar                                                                                                                                                              |
 | Hint                         | Soek die woord 'skool' by Dinsdag.                                                                                                                                  |
-| Why (after answering)        | Jana skryf: “Voor skool het ek ... gaan stap.” Voor is die teenoorgestelde van na.                                                                                  |
+| Why (after answering)        | Jana skryf: “Voor skool het ek ... gaan stap.” Voor is die teenoorgestelde van ná.                                                                                  |
 | Mix-up if true: WORD_MEANING | Ken dalk nog nie die betekenis van 'n temawoord uit die teks nie (bv. dieselfde en anders, duur en goedkoop). Dit kan 'n taalgaping wees eerder as 'n leesprobleem. |
 
 ### AFRFAL-G3-T4-03-01-Q15: Choose one
@@ -6994,18 +6994,18 @@ The gap is shown as `___`.
 
 ### AFRFAL-G3-T4-03-01-Q26: Choose one
 
-|                          | Afrikaans                                                          |
-| ------------------------ | ------------------------------------------------------------------ |
-| Passage                  | g3t4-vakansie                                                      |
-| Question                 | Na wie toe gaan Sibusiso?                                          |
-| Option a                 | na sy ouma                                                         |
-| Option b ✔               | na sy oom                                                          |
-| Option c                 | na sy maats                                                        |
-| Answer                   | na sy oom                                                          |
-| Hint                     | Lees die tweede sin.                                               |
-| Why (after answering)    | Die teks sê: “Sibusiso gaan in die vakansie na sy oom in Durban.”  |
-| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
-| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+|                           | Afrikaans                                                                                                         |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Passage                   | g3t4-vakansie                                                                                                     |
+| Question                  | Na wie toe gaan Sibusiso?                                                                                         |
+| Option a                  | na sy ouma                                                                                                        |
+| Option b ✔                | na sy oom                                                                                                         |
+| Option c                  | na sy maats                                                                                                       |
+| Answer                    | na sy oom                                                                                                         |
+| Hint                      | Lees die tweede sin.                                                                                              |
+| Why (after answering)     | Die teks sê: “Sibusiso gaan in die vakansie na sy oom in Durban.”                                                 |
+| Mix-up if a: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                                                |
+| Mix-up if c: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks (nog 'n naam, plek, getal of ding), nie die een waarna die vraag vra nie. |
 
 ### AFRFAL-G3-T4-03-01-Q27: Choose one
 

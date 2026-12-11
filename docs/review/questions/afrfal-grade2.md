@@ -3804,7 +3804,7 @@ The child sees the pictures without their words.
 |                                  | Afrikaans                                                                                   |
 | -------------------------------- | ------------------------------------------------------------------------------------------- |
 | Passage                          | g2t3-idee                                                                                   |
-| Question                         | Naledi het 'n nuwe instrument.                                                              |
+| Question                         | Eers het Naledi 'n instrument.                                                              |
 | Answer                           | Onwaar                                                                                      |
 | Hint                             | Lees die eerste sin baie mooi.                                                              |
 | Why (after answering)            | Die teks sê: “Sy het nie 'n instrument nie.” Sy maak self een.                              |
@@ -3859,18 +3859,18 @@ The child sees the pictures without their words.
 
 ### AFRFAL-G2-T3-03-08-Q3: Choose one
 
-|                               | Afrikaans                                                                                   |
-| ----------------------------- | ------------------------------------------------------------------------------------------- |
-| Passage                       | g2t3-kos                                                                                    |
-| Question                      | Wat is die kinders se happie?                                                               |
-| Option a                      | lekkers                                                                                     |
-| Option b ✔                    | 'n appel                                                                                    |
-| Option c                      | koek                                                                                        |
-| Answer                        | 'n appel                                                                                    |
-| Hint                          | Soek die woord 'happie'.                                                                    |
-| Why (after answering)         | Die teks sê: “Vir 'n happie eet die kinders 'n appel.”                                      |
-| Mix-up if a: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is. |
-| Mix-up if c: NOT_IN_TEXT      | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                          |
+|                           | Afrikaans                                                                                                         |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Passage                   | g2t3-kos                                                                                                          |
+| Question                  | Wat is die kinders se happie?                                                                                     |
+| Option a                  | lekkers                                                                                                           |
+| Option b ✔                | 'n appel                                                                                                          |
+| Option c                  | koek                                                                                                              |
+| Answer                    | 'n appel                                                                                                          |
+| Hint                      | Soek die woord 'happie'.                                                                                          |
+| Why (after answering)     | Die teks sê: “Vir 'n happie eet die kinders 'n appel.”                                                            |
+| Mix-up if a: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks (nog 'n naam, plek, getal of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if c: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                                                |
 
 ### AFRFAL-G2-T3-03-08-Q4: True or false
 
@@ -4092,7 +4092,7 @@ The child sees the pictures without their words.
 |                                  | Afrikaans                                                                                   |
 | -------------------------------- | ------------------------------------------------------------------------------------------- |
 | Passage                          | g2t4-verlede                                                                                |
-| Question                         | Daar was lank gelede winkels.                                                               |
+| Question                         | Hul dorp het vroeër winkels gehad.                                                          |
 | Answer                           | Onwaar                                                                                      |
 | Hint                             | Lees die tweede sin baie mooi.                                                              |
 | Why (after answering)            | Die teks sê: “Lank gelede was daar nie winkels in hulle dorp nie.”                          |
@@ -4245,7 +4245,7 @@ The child sees the pictures without their words.
 |                                  | Afrikaans                                                                                   |
 | -------------------------------- | ------------------------------------------------------------------------------------------- |
 | Passage                          | g2t4-energie                                                                                |
-| Question                         | Die lig moet aan bly.                                                                       |
+| Question                         | Lig bly aan as jy uitgaan.                                                                  |
 | Answer                           | Onwaar                                                                                      |
 | Hint                             | Lees reël 1.                                                                                |
 | Why (after answering)            | Reël 1: “Skakel die lig af as jy uitgaan.”                                                  |

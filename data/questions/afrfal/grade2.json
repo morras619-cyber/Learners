@@ -4793,7 +4793,7 @@
       "format": "true_false",
       "passage": "g2t3-idee",
       "af": {
-        "prompt": "Naledi het 'n nuwe instrument.",
+        "prompt": "Eers het Naledi 'n instrument.",
         "hint": "Lees die eerste sin baie mooi.",
         "why": "Die teks sê: “Sy het nie 'n instrument nie.” Sy maak self een."
       },
@@ -4882,7 +4882,7 @@
       },
       "answer": "b",
       "mixUps": {
-        "a": "OPPOSITE_MEANING",
+        "a": "OTHER_DETAIL",
         "c": "NOT_IN_TEXT"
       }
     },
@@ -5183,7 +5183,7 @@
       "format": "true_false",
       "passage": "g2t4-verlede",
       "af": {
-        "prompt": "Daar was lank gelede winkels.",
+        "prompt": "Hul dorp het vroeër winkels gehad.",
         "hint": "Lees die tweede sin baie mooi.",
         "why": "Die teks sê: “Lank gelede was daar nie winkels in hulle dorp nie.”"
       },
@@ -5390,7 +5390,7 @@
       "format": "true_false",
       "passage": "g2t4-energie",
       "af": {
-        "prompt": "Die lig moet aan bly.",
+        "prompt": "Lig bly aan as jy uitgaan.",
         "hint": "Lees reël 1.",
         "why": "Reël 1: “Skakel die lig af as jy uitgaan.”"
       },

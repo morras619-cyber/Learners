@@ -85,13 +85,13 @@
     "g3t2-sokker": {
       "af": {
         "title": "Die sokkerspan",
-        "text": "'n Groep seuns sê vir Lebo: “Meisies kan nie sokker speel nie.” Dit is wreed. Lebo is ontsteld en sit alleen. Haar maat Kabelo sê: “Kom speel by ons span.” Lebo trek haar stewels aan. Sy is talentvol en skop twee doele. Die skare juig. Lebo is trots."
+        "text": "'n Groep seuns sê vir Lebo: “Meisies kan nie sokker speel nie.” Dit is wreed en nie waar nie. Lebo is ontsteld en sit alleen. Haar maat Kabelo sê: “Kom speel by ons span.” Lebo trek haar stewels aan. Sy is talentvol en skop twee doele. Die skare juig. Lebo is trots."
       }
     },
     "g3t2-boodskap": {
       "af": {
         "title": "'n Boodskap vir Pa",
-        "text": "Pa\n\nEk is by Ouma. Sy het my gevra om met die wasgoed te help. My skoene was vuil, toe het ek dit skoongemaak. Daar is pap in die pot vir jou. Ek sal om vyfuur tuis wees.\n\nGroete\nSiya"
+        "text": "Pa\n\nEk is by Ouma. Sy het my gevra om met die wasgoed te help. My skoene was vuil, toe het ek hulle skoongemaak. Daar is pap in die pot vir jou. Ek sal om vyfuur tuis wees.\n\nGroete\nSiya"
       }
     },
     "g3t2-speurder": {
@@ -121,13 +121,13 @@
     "g3t3-lamp": {
       "af": {
         "title": "Ilse se uitvinding",
-        "text": "Ilse vind ou goed by die skrootwerf: 'n battery, draad en 'n klein gloeilamp. Sy bou 'n lamp vir haar ouma. Die ander kinders spot eers met haar. Maar die lamp werk! 'n Joernalis skryf 'n artikel oor haar uitvinding. Nou is Ilse beroemd in haar dorp."
+        "text": "Ilse en haar pa vind ou goed by die skrootwerf: 'n battery, draad en 'n klein gloeilamp. Sy bou 'n lamp vir haar ouma. Die ander kinders spot eers met haar. Maar die lamp werk! 'n Joernalis skryf 'n artikel oor haar uitvinding. Nou is Ilse beroemd in haar dorp."
       }
     },
     "g3t3-biblioteek": {
       "af": {
         "title": "In die biblioteek",
-        "text": "Sanele wil leer hoe bye heuning maak. Hy gaan na die biblioteek. Die bibliotekaresse help hom. Sy wys vir hom 'n boek oor bye. Dan soek hulle saam inligting op die rekenaar. In die boekwinkel is boeke duur, maar in die biblioteek kan jy dit gratis leen."
+        "text": "Sanele wil leer hoe bye heuning maak. Hy gaan na die biblioteek. Die bibliotekaresse help hom. Sy wys vir hom 'n boek oor bye. Dan soek hulle saam inligting op die rekenaar. In die boekwinkel is boeke duur, maar in die biblioteek kan jy hulle gratis leen."
       }
     },
     "g3t3-tablet": {
@@ -151,7 +151,7 @@
     "g3t4-dagboek": {
       "af": {
         "title": "Uit Jana se dagboek",
-        "text": "Maandag\nMôre skryf ons 'n wiskundetoets. Ek voel baie spanning. Ek kan nie slaap nie.\n\nDinsdag\nVoor skool het ek met my hond gaan stap. Ek het na die voëls in die natuur geluister. Toe was ek baie kalmer. Die toets was nie so moeilik nie."
+        "text": "Maandag\nMôre skryf ons 'n wiskundetoets. Ek is baie gespanne. Ek kan nie slaap nie.\n\nDinsdag\nVoor skool het ek met my hond gaan stap. Ek het na die voëls in die natuur geluister. Toe was ek baie kalmer. Die toets was nie so moeilik nie."
       }
     },
     "g3t4-trek": {
@@ -6675,8 +6675,8 @@
       },
       "answer": "c",
       "mixUps": {
-        "a": "NOT_IN_TEXT",
-        "b": "NOT_IN_TEXT"
+        "a": "WHO_MIXED",
+        "b": "WHO_MIXED"
       }
     },
     {
@@ -7645,7 +7645,7 @@
           "b": "onder die bed",
           "c": "in die tuin"
         },
-        "hint": "Soek die woord 'wegkruip'.",
+        "hint": "Soek die woord 'kruip'.",
         "why": "Die teks sê: “Agter die kas kruip haar boetie weg.”"
       },
       "answer": "a",
@@ -8000,7 +8000,7 @@
           "c": "by die skrootwerf"
         },
         "hint": "Lees die eerste sin.",
-        "why": "Die teks sê: “Ilse vind ou goed by die skrootwerf.”"
+        "why": "Die teks sê: “Ilse en haar pa vind ou goed by die skrootwerf.”"
       },
       "answer": "c",
       "mixUps": {
@@ -8134,7 +8134,7 @@
       "format": "choose_one",
       "passage": "g3t3-biblioteek",
       "af": {
-        "prompt": "Wat doen hulle na die boek?",
+        "prompt": "Wat doen hulle daarna?",
         "options": {
           "a": "Hulle gaan huis toe.",
           "b": "Hulle koop 'n boek.",
@@ -8475,7 +8475,7 @@
       "af": {
         "prompt": "Ma skree vir Lukas.",
         "hint": "Lees wat Ma sê.",
-        "why": "Ma skree nie. Sy sê rustig: “Kom ons bly kalm.”"
+        "why": "Ma skree nie. Sy sê: “Kom ons bly kalm.”"
       },
       "answer": "false",
       "mixUps": {
@@ -8513,10 +8513,10 @@
         "options": {
           "a": "baie kalm",
           "b": "baie lui",
-          "c": "vol spanning"
+          "c": "baie gespanne"
         },
         "hint": "Lees wat Jana op Maandag skryf.",
-        "why": "Jana skryf op Maandag: “Ek voel baie spanning.”"
+        "why": "Jana skryf op Maandag: “Ek is baie gespanne.”"
       },
       "answer": "c",
       "mixUps": {
@@ -8551,9 +8551,9 @@
       "format": "true_false",
       "passage": "g3t4-dagboek",
       "af": {
-        "prompt": "Jana gaan stap na skool.",
+        "prompt": "Jana gaan stap ná skool.",
         "hint": "Soek die woord 'skool' by Dinsdag.",
-        "why": "Jana skryf: “Voor skool het ek ... gaan stap.” Voor is die teenoorgestelde van na."
+        "why": "Jana skryf: “Voor skool het ek ... gaan stap.” Voor is die teenoorgestelde van ná."
       },
       "answer": "false",
       "mixUps": {
@@ -8797,7 +8797,7 @@
       "answer": "b",
       "mixUps": {
         "a": "NOT_IN_TEXT",
-        "c": "NOT_IN_TEXT"
+        "c": "OTHER_DETAIL"
       }
     },
     {
