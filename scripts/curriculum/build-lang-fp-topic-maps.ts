@@ -8,18 +8,19 @@
  * revised Annual Teaching Plans are used and labelled as such on every topic.
  *
  * The DBE publishes these plans one file per term (one file per year for Afrikaans Home
- * Language), so there is one spreadsheet per file:
+ * Language; Grade 3 English First Additional Language is one file for Terms 1-4, found on the
+ * DBE 'Recovery plan' page), so there is one spreadsheet per term or file:
  * data/curriculum/grade{1,2,3}_{english,afrikaans}_{hl,fal}_2021_atp[_term{n}]_topic_map.xlsx,
  * in the same format as Mathematics (so the same importer reads them), plus a "Weekly notes
  * (not imported)" sheet with the guidelines, resources, assessment and other notes.
  *
- * Plans that are not on the DBE website (Grade 3 English First Additional Language and
- * Afrikaans Huistaal) or whose link gives another plan (Grade 1 Afrikaans FAL Term 4 and
- * Grade 2 English HL Term 3) are filled from the official CAPS / KABV books (2011), as the
- * founder decided on 11 December 2026:
+ * Plans that are not on the DBE website (Grade 3 Afrikaans Huistaal) or whose link gives
+ * another plan (Grade 1 Afrikaans FAL Term 4 and Grade 2 English HL Term 3) are filled from the
+ * official CAPS / KABV books (2011), as the founder decided on 11 December 2026:
  * data/curriculum/grade{n}_{english,afrikaans}_{hl,fal}_caps_2011[_term{n}]_topic_map.xlsx.
- * Grade 3 English FAL is one file per term like the other English plans; Grade 3 Afrikaans
- * Huistaal is one file per year like the other Afrikaans Huistaal plans.
+ * Grade 3 Afrikaans Huistaal is one file per year like the other Afrikaans Huistaal plans.
+ * (Grade 3 English FAL also came from the CAPS book until its 2021 plan was found on
+ * 11 December 2026; open question 26.)
  */
 import { mkdirSync } from "node:fs";
 import { buildWorkbook, type Map } from "./build-g5-g7-topic-maps";
@@ -46,10 +47,10 @@ import * as enFal2t1 from "./lang-english-fal-g2-t1-2021-atp.transcription";
 import * as enFal2t2 from "./lang-english-fal-g2-t2-2021-atp.transcription";
 import * as enFal2t3 from "./lang-english-fal-g2-t3-2021-atp.transcription";
 import * as enFal2t4 from "./lang-english-fal-g2-t4-2021-atp.transcription";
-import * as enFal3t1Caps from "./lang-english-fal-g3-t1-caps-2011.transcription";
-import * as enFal3t2Caps from "./lang-english-fal-g3-t2-caps-2011.transcription";
-import * as enFal3t3Caps from "./lang-english-fal-g3-t3-caps-2011.transcription";
-import * as enFal3t4Caps from "./lang-english-fal-g3-t4-caps-2011.transcription";
+import * as enFal3t1 from "./lang-english-fal-g3-t1-2021-atp.transcription";
+import * as enFal3t2 from "./lang-english-fal-g3-t2-2021-atp.transcription";
+import * as enFal3t3 from "./lang-english-fal-g3-t3-2021-atp.transcription";
+import * as enFal3t4 from "./lang-english-fal-g3-t4-2021-atp.transcription";
 import * as enHl1t1 from "./lang-english-hl-g1-t1-2021-atp.transcription";
 import * as enHl1t2 from "./lang-english-hl-g1-t2-2021-atp.transcription";
 import * as enHl1t3 from "./lang-english-hl-g1-t3-2021-atp.transcription";
@@ -100,10 +101,10 @@ const PLANS: { grade: number; part: string; term?: number; edition?: string; map
   { grade: 3, part: "english_hl", term: 2, map: enHl3t2 },
   { grade: 3, part: "english_hl", term: 3, map: enHl3t3 },
   { grade: 3, part: "english_hl", term: 4, map: enHl3t4 },
-  { grade: 3, part: "english_fal", term: 1, edition: CAPS, map: enFal3t1Caps },
-  { grade: 3, part: "english_fal", term: 2, edition: CAPS, map: enFal3t2Caps },
-  { grade: 3, part: "english_fal", term: 3, edition: CAPS, map: enFal3t3Caps },
-  { grade: 3, part: "english_fal", term: 4, edition: CAPS, map: enFal3t4Caps },
+  { grade: 3, part: "english_fal", term: 1, map: enFal3t1 },
+  { grade: 3, part: "english_fal", term: 2, map: enFal3t2 },
+  { grade: 3, part: "english_fal", term: 3, map: enFal3t3 },
+  { grade: 3, part: "english_fal", term: 4, map: enFal3t4 },
   { grade: 3, part: "afrikaans_hl", term: undefined, edition: CAPS, map: afHl3Caps },
   { grade: 3, part: "afrikaans_fal", term: 1, map: afFal3t1 },
   { grade: 3, part: "afrikaans_fal", term: 2, map: afFal3t2 },

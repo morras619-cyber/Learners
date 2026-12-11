@@ -28,9 +28,11 @@ const FOUNDATION_LANGUAGE_PLANS: [number, string, number][] = [
   ...[1, 2, 3, 4].map((t): [number, string, number] => [2, "english_fal", t]),
   [2, "afrikaans_hl", 0],
   ...[1, 2, 3, 4].map((t): [number, string, number] => [2, "afrikaans_fal", t]),
-  // Grade 3 English First Additional Language and Afrikaans Huistaal: no plan on the DBE
-  // website, so the CAPS / KABV book is used (see FOUNDATION_LANGUAGE_CAPS_PLANS).
+  // Grade 3 Afrikaans Huistaal: no plan on the DBE website, so the KABV book is used (see
+  // FOUNDATION_LANGUAGE_CAPS_PLANS). Grade 3 English FAL: one PDF for Terms 1-4 on the DBE
+  // 'Recovery plan' page, loaded as one spreadsheet per term.
   ...[1, 2, 3, 4].map((t): [number, string, number] => [3, "english_hl", t]),
+  ...[1, 2, 3, 4].map((t): [number, string, number] => [3, "english_fal", t]),
   ...[1, 2, 3, 4].map((t): [number, string, number] => [3, "afrikaans_fal", t]),
 ];
 
@@ -42,7 +44,6 @@ const FOUNDATION_LANGUAGE_PLANS: [number, string, number][] = [
 const FOUNDATION_LANGUAGE_CAPS_PLANS: [number, string, number][] = [
   [1, "afrikaans_fal", 4],
   [2, "english_hl", 3],
-  ...[1, 2, 3, 4].map((t): [number, string, number] => [3, "english_fal", t]),
   [3, "afrikaans_hl", 0],
 ];
 
@@ -82,9 +83,9 @@ export const TOPIC_MAPS = [
   ),
   // English and Afrikaans Grades 1-3: the 2021 revised ATP is the newest on the DBE website
   // (labelled on every topic). One file per term, as the DBE publishes them; Afrikaans
-  // Huistaal is one file per year. Plans missing from the DBE website (Grade 3 English FAL and
-  // Afrikaans Huistaal, Grade 1 Afrikaans FAL Term 4, Grade 2 English HL Term 3) come from the
-  // CAPS / KABV book instead (founder, 11 December 2026), labelled on every topic.
+  // Huistaal is one file per year. Plans missing from the DBE website (Grade 3 Afrikaans
+  // Huistaal, Grade 1 Afrikaans FAL Term 4, Grade 2 English HL Term 3) come from the CAPS / KABV
+  // book instead (founder, 11 December 2026), labelled on every topic.
   ...FOUNDATION_LANGUAGE_PLANS.map(
     ([grade, part, term]) =>
       `data/curriculum/grade${grade}_${part}_2021_atp${term ? `_term${term}` : ""}_topic_map.xlsx`,

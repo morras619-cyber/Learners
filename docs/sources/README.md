@@ -76,6 +76,7 @@ data. Every topic and objective in the database cites one of these (document, ve
 | `2021_ATP_English_FAL_Grade_2_Term_2.pdf`                  | 2021 Revised Annual Teaching Plan: English First Additional Language: Grade 2, Term 2 (no newer plan published)                                                   | 2021 revised ATP            | 10             |
 | `2021_ATP_English_FAL_Grade_2_Term_3.pdf`                  | 2021 Revised Annual Teaching Plan: English First Additional Language: Grade 2, Term 3 (no newer plan published)                                                   | 2021 revised ATP            | 9              |
 | `2021_ATP_English_FAL_Grade_2_Term_4.pdf`                  | 2021 Revised Annual Teaching Plan: English First Additional Language: Grade 2, Term 4 (no newer plan published)                                                   | 2021 revised ATP            | 11             |
+| `2021_ATP_English_FAL_Grade_3.pdf`                         | 2021 Revised Annual Teaching Plan: English First Additional Language: Grade 3 ("Revised National Teaching Plan", Terms 1-4 in one file; no newer plan published)  | 2021 revised ATP            | 46 (Terms 1-4) |
 | `2021_ATP_English_HL_Grade_1_Term_1.pdf`                   | 2021 Revised Annual Teaching Plan: English Home Language: Grade 1, Term 1 (no newer plan published)                                                               | 2021 revised ATP            | 5              |
 | `2021_ATP_English_HL_Grade_1_Term_2.pdf`                   | 2021 Revised Annual Teaching Plan: English Home Language: Grade 1, Term 2 (no newer plan published)                                                               | 2021 revised ATP            | 4              |
 | `2021_ATP_English_HL_Grade_1_Term_3.pdf`                   | 2021 Revised Annual Teaching Plan: English Home Language: Grade 1, Term 3 (no newer plan published)                                                               | 2021 revised ATP            | 4              |
@@ -134,6 +135,11 @@ above (listed per term, e.g. "English HL (Term 1)"; the files are the 2021 revis
 links give a copy of another file (identical bytes): Grade 1 "Afrikaans FAL (Term 4)" gives the
 Term 2 plan and Grade 2 "English HL (Term 3)" gives the English FAL Term 3 plan. Those two are
 not kept. There is no Grade 3 English FAL or Afrikaans HL plan on the page.
+
+Grade 3 English First Additional Language is not on that page. Its 2021 plan (one 46-page file
+for Terms 1-4) is on the DBE 'Recovery plan' page and was downloaded on 11 December 2026 from
+https://www.education.gov.za/Portals/0/Documents/Recovery%20plan%20page/2021%20ATPs/Foundation%20Phase/Grade%203%20FAL/English%20FAL.pdf?ver=2021-01-29-165645-573
+(SHA-256 c0949ea8591017723e8cd85b14b35a1b4c98f1e70d17b18c86e6a741080eb864; open question 26).
 
 Economic and Management Sciences, Life Orientation, Technology and Creative Arts (Dance, Drama,
 Music, Visual Arts) Grade 7 were downloaded in December 2026 from the Senior Phase page above

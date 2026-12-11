@@ -471,10 +471,6 @@ describe("English and Afrikaans (Grades 1-3, 2021 revised plans and CAPS books)"
       "data/curriculum/grade1_afrikaans_fal_caps_2011_term4_topic_map.xlsx",
       "data/curriculum/grade2_english_hl_caps_2011_term3_topic_map.xlsx",
       "data/curriculum/grade3_afrikaans_hl_caps_2011_topic_map.xlsx",
-      "data/curriculum/grade3_english_fal_caps_2011_term1_topic_map.xlsx",
-      "data/curriculum/grade3_english_fal_caps_2011_term2_topic_map.xlsx",
-      "data/curriculum/grade3_english_fal_caps_2011_term3_topic_map.xlsx",
-      "data/curriculum/grade3_english_fal_caps_2011_term4_topic_map.xlsx",
     ]);
     const docs = await db.topic.findMany({
       where: { subject: { code: { in: LANGUAGE_CODES } }, grade: { number: { lte: 3 } } },
@@ -482,18 +478,24 @@ describe("English and Afrikaans (Grades 1-3, 2021 revised plans and CAPS books)"
       distinct: ["sourceDocumentId"],
     });
     const atp = docs.filter((d) => d.sourceDocument.versionLabel === "2021 revised ATP");
-    expect(atp).toHaveLength(ATPS.length);
+    // The four Grade 3 English FAL terms are one published PDF, so one source document.
+    expect(atp).toHaveLength(ATPS.length - 3);
     expect(atp.every((d) => d.sourceDocument.year === 2021)).toBe(true);
-    // The four Grade 3 English FAL terms share one CAPS book.
+    expect(
+      atp.filter(
+        (d) =>
+          d.sourceDocument.title ===
+          "2021 Revised Annual Teaching Plan: English First Additional Language: Grade 3",
+      ),
+    ).toHaveLength(1);
     const books = docs.filter((d) => d.sourceDocument.versionLabel !== "2021 revised ATP");
     expect(books.map((d) => d.sourceDocument.versionLabel).sort()).toEqual([
-      "CAPS 2011",
       "CAPS 2011",
       "KABV 2011",
       "KABV 2011",
     ]);
     expect(books.every((d) => d.sourceDocument.year === 2011)).toBe(true);
-    expect(docs).toHaveLength(ATPS.length + 4);
+    expect(docs).toHaveLength(ATPS.length - 3 + 3);
   });
 
   it("Grade 3 has all four language subjects (the CAPS book where no plan was published)", async () => {
