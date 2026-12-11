@@ -28,7 +28,7 @@ Written for this app, not copied from a book.
 
 **A strong queen**
 
-> Long ago, Queen Amina ruled a big city. She was brave and clever. She built strong walls to keep her people safe. Traders came to sell salt and cloth. People still tell stories about her.
+> Long ago, Amina became queen of a big city. She was brave and clever. Then she built strong walls to keep her people safe. Traders came to sell salt and cloth. Today, people still tell stories about her.
 
 ### Passage bully
 
@@ -1026,19 +1026,19 @@ The gap is shown as `___`.
 
 ### ENGFAL-G2-T2-02-31-Q3: Choose one
 
-|                              | English                                                                                                                        |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Question                     | Which one is a snack?                                                                                                          |
-| Option a                     | 🪑 chair                                                                                                                       |
-| Option b                     | 🎒 bag                                                                                                                         |
-| Option c ✔                   | 🍎 apple                                                                                                                       |
-| Option d                     | ✏️ pencil                                                                                                                      |
-| Answer                       | apple                                                                                                                          |
-| Hint                         | Which one can you eat?                                                                                                         |
-| Why (after answering)        | An apple is a snack. We can eat it.                                                                                            |
-| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
-| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
-| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+|                                    | English                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                           | Which one is a snack?                                                                 |
+| Option a                           | 🪑 chair                                                                              |
+| Option b                           | 🎒 bag                                                                                |
+| Option c ✔                         | 🍎 apple                                                                              |
+| Option d                           | ✏️ pencil                                                                             |
+| Answer                             | apple                                                                                 |
+| Hint                               | Which one can you eat?                                                                |
+| Why (after answering)              | An apple is a snack. We can eat it.                                                   |
+| Mix-up if a: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if b: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if d: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
 ## ENGFAL-G2-T2-02-32
 
@@ -1118,7 +1118,7 @@ The gap is shown as `___`.
 
 |                                        | English                                                                               |
 | -------------------------------------- | ------------------------------------------------------------------------------------- |
-| Question                               | Practise helps you get better.                                                        |
+| Question                               | Practising helps you get better.                                                      |
 | Answer                                 | True                                                                                  |
 | Hint                                   | Think about what the words mean.                                                      |
 | Why (after answering)                  | Yes. When you practise, you get better.                                               |
@@ -2400,19 +2400,19 @@ The gap is shown as `___`.
 
 ### ENGFAL-G2-T3-02-36-Q3: Choose one
 
-|                              | English                                                                                                                        |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Question                     | Which one is an instrument?                                                                                                    |
-| Option a                     | 🪑 chair                                                                                                                       |
-| Option b                     | 🍎 apple                                                                                                                       |
-| Option c ✔                   | 🎸 guitar                                                                                                                      |
-| Option d                     | 🎩 hat                                                                                                                         |
-| Answer                       | guitar                                                                                                                         |
-| Hint                         | Which one can make music?                                                                                                      |
-| Why (after answering)        | A guitar is an instrument. We play music on it.                                                                                |
-| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
-| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
-| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+|                                    | English                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                           | Which one is an instrument?                                                           |
+| Option a                           | 🪑 chair                                                                              |
+| Option b                           | 🍎 apple                                                                              |
+| Option c ✔                         | 🎸 guitar                                                                             |
+| Option d                           | 🎩 hat                                                                                |
+| Answer                             | guitar                                                                                |
+| Hint                               | Which one can make music?                                                             |
+| Why (after answering)              | A guitar is an instrument. We play music on it.                                       |
+| Mix-up if a: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if b: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if d: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
 ## ENGFAL-G2-T3-02-37
 
@@ -3455,19 +3455,19 @@ The gap is shown as `___`.
 
 ### ENGFAL-G2-T3-05-10-Q3: Choose one
 
-|                          | English                                                                                              |
-| ------------------------ | ---------------------------------------------------------------------------------------------------- |
-| Question                 | Which word ends with ch?                                                                             |
-| Option a                 | rip                                                                                                  |
-| Option b ✔               | rich                                                                                                 |
-| Option c                 | ring                                                                                                 |
-| Option d                 | rid                                                                                                  |
-| Answer                   | rich                                                                                                 |
-| Hint                     | Say each word. Listen to the last sound.                                                             |
-| Why (after answering)    | Rich: r-i-ch. It ends with ch.                                                                       |
-| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
-| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
-| Mix-up if d: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | Which word ends with ch?                                                                            |
+| Option a                      | rip                                                                                                 |
+| Option b ✔                    | rich                                                                                                |
+| Option c                      | ring                                                                                                |
+| Option d                      | rid                                                                                                 |
+| Answer                        | rich                                                                                                |
+| Hint                          | Say each word. Listen to the last sound.                                                            |
+| Why (after answering)         | Rich: r-i-ch. It ends with ch.                                                                      |
+| Mix-up if a: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if d: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
 
 ## ENGFAL-G2-T4-02-21
 
@@ -4185,10 +4185,10 @@ The gap is shown as `___`.
 |                             | English                                                                      |
 | --------------------------- | ---------------------------------------------------------------------------- |
 | Passage                     | queen                                                                        |
-| Question                    | Queen Amina ruled a small village.                                           |
+| Question                    | Amina was queen of a village.                                                |
 | Answer                      | False                                                                        |
 | Hint                        | Read the story again.                                                        |
-| Why (after answering)       | No. The story says she ruled a big city.                                     |
+| Why (after answering)       | No. The story says she became queen of a big city.                           |
 | Mix-up if true: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
 
 ## ENGFAL-G2-T4-04-04
@@ -4224,16 +4224,16 @@ The gap is shown as `___`.
 
 ### ENGFAL-G2-T4-04-04-Q3: Put in order
 
-|                       | English                                                                                    |
-| --------------------- | ------------------------------------------------------------------------------------------ |
-| Passage               | queen                                                                                      |
-| Question              | Put the story in order.                                                                    |
-| Option a (place 3)    | People still tell stories about her.                                                       |
-| Option b (place 1)    | Queen Amina ruled a city.                                                                  |
-| Option c (place 2)    | She built strong walls.                                                                    |
-| Answer                | Queen Amina ruled a city. → She built strong walls. → People still tell stories about her. |
-| Hint                  | Which part is long ago? Which part is now?                                                 |
-| Why (after answering) | Long ago she ruled a city and built walls. Today people still tell stories about her.      |
+|                       | English                                                                                             |
+| --------------------- | --------------------------------------------------------------------------------------------------- |
+| Passage               | queen                                                                                               |
+| Question              | Put the story in order.                                                                             |
+| Option a (place 3)    | People still tell stories about her.                                                                |
+| Option b (place 1)    | Amina became queen of a city.                                                                       |
+| Option c (place 2)    | She built strong walls.                                                                             |
+| Answer                | Amina became queen of a city. → She built strong walls. → People still tell stories about her.      |
+| Hint                  | What happened first? What happens today?                                                            |
+| Why (after answering) | First, Amina became queen. Then she built strong walls. Today, people still tell stories about her. |
 
 ## ENGFAL-G2-T4-04-05
 
@@ -4794,8 +4794,6 @@ The child sees the pictures without their words.
 | Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
 | Mix-up if d: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
 
-The child sees the pictures without their words.
-
 ## ENGFAL-G2-T4-05-09
 
 ### ENGFAL-G2-T4-05-09-Q1: Make the word (letter tiles)
@@ -4886,19 +4884,19 @@ The child sees the pictures without their words.
 
 ### ENGFAL-G2-T4-05-10-Q3: Choose one
 
-|                          | English                                                                                              |
-| ------------------------ | ---------------------------------------------------------------------------------------------------- |
-| Question                 | Which one ends with sh?                                                                              |
-| Option a                 | 🦊 fox                                                                                               |
-| Option b                 | 🐸 frog                                                                                              |
-| Option c ✔               | 🐟 fish                                                                                              |
-| Option d                 | 🚩 flag                                                                                              |
-| Answer                   | fish                                                                                                 |
-| Hint                     | Say the name of each picture. Listen to the last sound.                                              |
-| Why (after answering)    | Fish ends with sh: f-i-sh.                                                                           |
-| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
-| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
-| Mix-up if d: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | Which one ends with sh?                                                                             |
+| Option a                      | 🦊 fox                                                                                              |
+| Option b                      | 🐸 frog                                                                                             |
+| Option c ✔                    | 🐟 fish                                                                                             |
+| Option d                      | 🚩 flag                                                                                             |
+| Answer                        | fish                                                                                                |
+| Hint                          | Say the name of each picture. Listen to the last sound.                                             |
+| Why (after answering)         | Fish ends with sh: f-i-sh.                                                                          |
+| Mix-up if a: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if d: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
 
 The child sees the pictures without their words.
 
@@ -4934,17 +4932,17 @@ The child sees the pictures without their words.
 
 ### ENGFAL-G2-T4-06-06-Q3: Choose one
 
-|                               | English                                                              |
-| ----------------------------- | -------------------------------------------------------------------- |
-| Question                      | Which sentence is in order?                                          |
-| Option a                      | High fly can birds.                                                  |
-| Option b ✔                    | Birds can fly high.                                                  |
-| Option c                      | Can high fly birds.                                                  |
-| Answer                        | Birds can fly high.                                                  |
-| Hint                          | Read each one. Which one makes sense?                                |
-| Why (after answering)         | Birds can fly high. It starts with a capital letter and makes sense. |
-| Mix-up if a: WORD_ORDER_MIXED | Does not yet see which word order makes a sentence.                  |
-| Mix-up if c: WORD_ORDER_MIXED | Does not yet see which word order makes a sentence.                  |
+|                               | English                                                         |
+| ----------------------------- | --------------------------------------------------------------- |
+| Question                      | Which sentence is in order?                                     |
+| Option a                      | High fly can birds.                                             |
+| Option b ✔                    | Birds can fly high.                                             |
+| Option c                      | Can high fly birds.                                             |
+| Answer                        | Birds can fly high.                                             |
+| Hint                          | Read each one. Which one makes sense?                           |
+| Why (after answering)         | Birds can fly high. The words are in an order that makes sense. |
+| Mix-up if a: WORD_ORDER_MIXED | Does not yet see which word order makes a sentence.             |
+| Mix-up if c: WORD_ORDER_MIXED | Does not yet see which word order makes a sentence.             |
 
 ## ENGFAL-G2-T4-06-07
 
@@ -5021,20 +5019,17 @@ The child sees the pictures without their words.
 
 ### ENGFAL-G2-T4-06-08-Q3: Choose one
 
-|                          | English                                                                      |
-| ------------------------ | ---------------------------------------------------------------------------- |
-| Passage                  | phones                                                                       |
-| Question                 | How many children were asked?                                                |
-| Option a                 | 18                                                                           |
-| Option b                 | 7                                                                            |
-| Option c ✔               | 25                                                                           |
-| Option d                 | 11                                                                           |
-| Answer                   | 25                                                                           |
-| Hint                     | Add the yes and the no children.                                             |
-| Why (after answering)    | 18 said yes and 7 said no. 18 + 7 = 25.                                      |
-| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
-| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
-| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+|                       | English                                 |
+| --------------------- | --------------------------------------- |
+| Passage               | phones                                  |
+| Question              | How many children were asked?           |
+| Option a              | 18                                      |
+| Option b              | 7                                       |
+| Option c ✔            | 25                                      |
+| Option d              | 11                                      |
+| Answer                | 25                                      |
+| Hint                  | Add the yes and the no children.        |
+| Why (after answering) | 18 said yes and 7 said no. 18 + 7 = 25. |
 
 ## ENGFAL-G2-T4-06-09
 
@@ -5070,7 +5065,7 @@ The child sees the pictures without their words.
 |                                  | English                                                  |
 | -------------------------------- | -------------------------------------------------------- |
 | Passage                          | fruit                                                    |
-| Question                         | More like apples than bananas.                           |
+| Question                         | More children like apples than bananas.                  |
 | Answer                           | False                                                    |
 | Hint                             | Look at the numbers for apples and bananas.              |
 | Why (after answering)            | No. 5 like apples and 9 like bananas. More like bananas. |

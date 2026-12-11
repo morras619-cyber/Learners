@@ -49,7 +49,7 @@
     "queen": {
       "en": {
         "title": "A strong queen",
-        "text": "Long ago, Queen Amina ruled a big city. She was brave and clever. She built strong walls to keep her people safe. Traders came to sell salt and cloth. People still tell stories about her."
+        "text": "Long ago, Amina became queen of a big city. She was brave and clever. Then she built strong walls to keep her people safe. Traders came to sell salt and cloth. Today, people still tell stories about her."
       }
     },
     "bully": {
@@ -1269,9 +1269,9 @@
       },
       "answer": "c",
       "mixUps": {
-        "a": "SAME_THEME_WORD",
-        "b": "SAME_THEME_WORD",
-        "d": "SAME_THEME_WORD"
+        "a": "MEANING_NOT_YET_KNOWN",
+        "b": "MEANING_NOT_YET_KNOWN",
+        "d": "MEANING_NOT_YET_KNOWN"
       },
       "pictures": {
         "a": "chair",
@@ -1368,7 +1368,7 @@
       "objective": "ENGFAL-G2-T2-02-33",
       "format": "true_false",
       "en": {
-        "prompt": "Practise helps you get better.",
+        "prompt": "Practising helps you get better.",
         "hint": "Think about what the words mean.",
         "why": "Yes. When you practise, you get better."
       },
@@ -2909,9 +2909,9 @@
       },
       "answer": "c",
       "mixUps": {
-        "a": "SAME_THEME_WORD",
-        "b": "SAME_THEME_WORD",
-        "d": "SAME_THEME_WORD"
+        "a": "MEANING_NOT_YET_KNOWN",
+        "b": "MEANING_NOT_YET_KNOWN",
+        "d": "MEANING_NOT_YET_KNOWN"
       },
       "pictures": {
         "a": "chair",
@@ -4200,9 +4200,9 @@
       },
       "answer": "b",
       "mixUps": {
-        "a": "SOUND_MIXED",
-        "c": "SOUND_MIXED",
-        "d": "SOUND_MIXED"
+        "a": "LOOKS_ALIKE_WORD",
+        "c": "LOOKS_ALIKE_WORD",
+        "d": "LOOKS_ALIKE_WORD"
       }
     },
     {
@@ -5035,9 +5035,9 @@
       "format": "true_false",
       "passage": "queen",
       "en": {
-        "prompt": "Queen Amina ruled a small village.",
+        "prompt": "Amina was queen of a village.",
         "hint": "Read the story again.",
-        "why": "No. The story says she ruled a big city."
+        "why": "No. The story says she became queen of a big city."
       },
       "answer": "false",
       "mixUps": {
@@ -5092,11 +5092,11 @@
         "prompt": "Put the story in order.",
         "options": {
           "a": "People still tell stories about her.",
-          "b": "Queen Amina ruled a city.",
+          "b": "Amina became queen of a city.",
           "c": "She built strong walls."
         },
-        "hint": "Which part is long ago? Which part is now?",
-        "why": "Long ago she ruled a city and built walls. Today people still tell stories about her."
+        "hint": "What happened first? What happens today?",
+        "why": "First, Amina became queen. Then she built strong walls. Today, people still tell stories about her."
       },
       "answer": ["b", "c", "a"]
     },
@@ -5841,7 +5841,7 @@
         "c": "pin",
         "d": "bin"
       },
-      "showWords": false
+      "showWords": true
     },
     {
       "id": "ENGFAL-G2-T4-05-09-Q1",
@@ -5968,9 +5968,9 @@
       },
       "answer": "c",
       "mixUps": {
-        "a": "SOUND_MIXED",
-        "b": "SOUND_MIXED",
-        "d": "SOUND_MIXED"
+        "a": "LOOKS_ALIKE_WORD",
+        "b": "LOOKS_ALIKE_WORD",
+        "d": "LOOKS_ALIKE_WORD"
       },
       "pictures": {
         "a": "fox",
@@ -6028,7 +6028,7 @@
           "c": "Can high fly birds."
         },
         "hint": "Read each one. Which one makes sense?",
-        "why": "Birds can fly high. It starts with a capital letter and makes sense."
+        "why": "Birds can fly high. The words are in an order that makes sense."
       },
       "answer": "b",
       "mixUps": {
@@ -6141,12 +6141,7 @@
         "hint": "Add the yes and the no children.",
         "why": "18 said yes and 7 said no. 18 + 7 = 25."
       },
-      "answer": "c",
-      "mixUps": {
-        "a": "NOT_IN_TEXT",
-        "b": "NOT_IN_TEXT",
-        "d": "NOT_IN_TEXT"
-      }
+      "answer": "c"
     },
     {
       "id": "ENGFAL-G2-T4-06-09-Q1",
@@ -6189,7 +6184,7 @@
       "format": "true_false",
       "passage": "fruit",
       "en": {
-        "prompt": "More like apples than bananas.",
+        "prompt": "More children like apples than bananas.",
         "hint": "Look at the numbers for apples and bananas.",
         "why": "No. 5 like apples and 9 like bananas. More like bananas."
       },
