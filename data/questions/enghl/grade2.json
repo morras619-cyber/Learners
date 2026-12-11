@@ -2162,13 +2162,13 @@
       "en": {
         "prompt": "Which one starts with w?",
         "options": {
-          "a": "web",
+          "a": "watermelon",
           "b": "violin",
           "c": "ring",
           "d": "bed"
         },
         "hint": "Say the name of each picture. Listen for the sound.",
-        "why": "Web starts with w."
+        "why": "Watermelon starts with w."
       },
       "answer": "a",
       "mixUps": {
@@ -2176,7 +2176,7 @@
         "c": "WRONG_START_SOUND"
       },
       "pictures": {
-        "a": "web",
+        "a": "watermelon",
         "b": "violin",
         "c": "ring",
         "d": "bed"
@@ -2379,7 +2379,7 @@
         "options": {
           "a": "pin",
           "b": "spi",
-          "c": "sip"
+          "c": "sin"
         },
         "hint": "Cover the s. Read what is left.",
         "why": "spin without the s is pin."
@@ -2859,7 +2859,7 @@
         "options": {
           "a": "pass",
           "b": "past",
-          "c": "pat"
+          "c": "pas"
         },
         "hint": "Read the sentence. Which word makes sense?",
         "why": "Please pass me the salt. pass ends with ss."
@@ -3818,7 +3818,7 @@
         "options": {
           "a": "were",
           "b": "wer",
-          "c": "whre"
+          "c": "wree"
         },
         "hint": "Say the word. Look carefully at each letter.",
         "why": "The children were happy. were is spelled w-e-r-e."
@@ -3876,16 +3876,16 @@
       "en": {
         "prompt": "Make the word.",
         "options": {
-          "a": "m",
+          "a": "b",
           "b": "oo",
-          "c": "n",
+          "c": "t",
           "d": "ou"
         },
         "hint": "Say the name of the picture slowly. Find each sound.",
-        "why": "Moon: m-oo-n."
+        "why": "Boot: b-oo-t."
       },
-      "answer": "moon",
-      "picture": "moon",
+      "answer": "boot",
+      "picture": "boot",
       "showWords": false
     },
     {
@@ -4055,7 +4055,7 @@
       "objective": "ENGHL-G2-T3-03-03",
       "format": "choose_one",
       "en": {
-        "prompt": "What if Kagiso left his umbrella?",
+        "prompt": "What if Kagiso forgot his umbrella?",
         "options": {
           "a": "He would get wet.",
           "b": "He would stay dry.",
@@ -4202,7 +4202,7 @@
       "objective": "ENGHL-G2-T3-03-03",
       "format": "choose_one",
       "en": {
-        "prompt": "What if Fatima forgot the freezer?",
+        "prompt": "What if there was no freezer?",
         "options": {
           "a": "The juice would not freeze.",
           "b": "The lollies would be hard.",
@@ -4415,8 +4415,7 @@
       },
       "answer": "a",
       "mixUps": {
-        "b": "TABLE_WRONG_ROW",
-        "c": "TABLE_WRONG_ROW"
+        "b": "TABLE_WRONG_ROW"
       },
       "passage": "week-plan"
     },
@@ -4428,7 +4427,7 @@
         "prompt": "Which day is Library day?",
         "options": {
           "a": "Monday",
-          "b": "Friday",
+          "b": "Tuesday",
           "c": "Sunday"
         },
         "hint": "Find the right line in the table.",
@@ -4446,7 +4445,7 @@
       "objective": "ENGHL-G2-T3-03-06",
       "format": "choose_one",
       "en": {
-        "prompt": "What comes the day after Music?",
+        "prompt": "What is the day after Music?",
         "options": {
           "a": "Show and tell",
           "b": "Art",
@@ -4457,8 +4456,7 @@
       },
       "answer": "a",
       "mixUps": {
-        "b": "TABLE_WRONG_ROW",
-        "c": "TABLE_WRONG_ROW"
+        "b": "TABLE_WRONG_ROW"
       },
       "passage": "week-plan"
     },
@@ -4492,14 +4490,13 @@
         "options": {
           "a": "12 May",
           "b": "20 May",
-          "c": "3 March"
+          "c": "9 August"
         },
         "hint": "Find the right line in the table.",
         "why": "Johan: 12 May."
       },
       "answer": "a",
       "mixUps": {
-        "b": "TABLE_WRONG_ROW",
         "c": "TABLE_WRONG_ROW"
       },
       "passage": "birthdays"
@@ -4737,10 +4734,7 @@
         "hint": "Is it asking, telling, or showing a strong feeling?",
         "why": "Wow shows a strong feeling, so it takes an exclamation mark."
       },
-      "answer": "a",
-      "mixUps": {
-        "b": "PUNCT_ASK_TELL"
-      }
+      "answer": "a"
     },
     {
       "id": "ENGHL-G2-T3-04-05-Q3",
@@ -5296,7 +5290,7 @@
         "options": {
           "a": "teacher",
           "b": "teach",
-          "c": "teaching"
+          "c": "teaches"
         },
         "hint": "A noun names a person, animal, place or thing.",
         "why": "teacher names a person."
@@ -5479,11 +5473,7 @@
         "hint": "A pronoun takes the place of a name: he, she, it, we, they.",
         "why": "they is a pronoun: it takes the place of names."
       },
-      "answer": "a",
-      "mixUps": {
-        "b": "NOUN_VERB",
-        "c": "NOUN_VERB"
-      }
+      "answer": "a"
     },
     {
       "id": "ENGHL-G2-T3-04-09-Q8",
@@ -5562,7 +5552,7 @@
         "options": {
           "a": "snail",
           "b": "city",
-          "c": "zebra"
+          "c": "cereal"
         },
         "hint": "Look at the first letter, not the first sound.",
         "why": "snail starts with the letter s."
@@ -5582,7 +5572,7 @@
         "options": {
           "a": "kite",
           "b": "cake",
-          "c": "goat"
+          "c": "car"
         },
         "hint": "Look at the first letter, not the first sound.",
         "why": "kite starts with the letter k."

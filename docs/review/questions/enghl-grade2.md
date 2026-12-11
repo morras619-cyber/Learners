@@ -1699,13 +1699,13 @@ The child sees the pictures without their words.
 |                                | English                                                                                              |
 | ------------------------------ | ---------------------------------------------------------------------------------------------------- |
 | Question                       | Which one starts with w?                                                                             |
-| Option a ✔                     | 🕸️ web                                                                                               |
+| Option a ✔                     | 🍉 watermelon                                                                                        |
 | Option b                       | 🎻 violin                                                                                            |
 | Option c                       | 💍 ring                                                                                              |
 | Option d                       | 🛏️ bed                                                                                               |
-| Answer                         | web                                                                                                  |
+| Answer                         | watermelon                                                                                           |
 | Hint                           | Say the name of each picture. Listen for the sound.                                                  |
-| Why (after answering)          | Web starts with w.                                                                                   |
+| Why (after answering)          | Watermelon starts with w.                                                                            |
 | Mix-up if b: WRONG_START_SOUND | Picks a word with a different first sound, often one that sounds alike (j and ch, z and s, w and r). |
 | Mix-up if c: WRONG_START_SOUND | Picks a word with a different first sound, often one that sounds alike (j and ch, z and s, w and r). |
 
@@ -1872,7 +1872,7 @@ The gap is shown as `___`.
 | Question                        | Take the s off spin.                                  |
 | Option a ✔                      | pin                                                   |
 | Option b                        | spi                                                   |
-| Option c                        | sip                                                   |
+| Option c                        | sin                                                   |
 | Answer                          | pin                                                   |
 | Hint                            | Cover the s. Read what is left.                       |
 | Why (after answering)           | spin without the s is pin.                            |
@@ -2234,7 +2234,7 @@ The gap is shown as `___`.
 | Question                       | Please ___ me the salt.                                                             |
 | Option a ✔                     | pass                                                                                |
 | Option b                       | past                                                                                |
-| Option c                       | pat                                                                                 |
+| Option c                       | pas                                                                                 |
 | Answer                         | pass                                                                                |
 | Hint                           | Read the sentence. Which word makes sense?                                          |
 | Why (after answering)          | Please pass me the salt. pass ends with ss.                                         |
@@ -2987,7 +2987,7 @@ The gap is shown as `___`.
 | Question                           | The children ___ happy.                                       |
 | Option a ✔                         | were                                                          |
 | Option b                           | wer                                                           |
-| Option c                           | whre                                                          |
+| Option c                           | wree                                                          |
 | Answer                             | were                                                          |
 | Hint                               | Say the word. Look carefully at each letter.                  |
 | Why (after answering)              | The children were happy. were is spelled w-e-r-e.             |
@@ -3034,14 +3034,14 @@ The child sees the pictures without their words.
 |                       | English                                              |
 | --------------------- | ---------------------------------------------------- |
 | Question              | Make the word.                                       |
-| Picture               | 🌙 moon                                              |
-| Tile a                | m                                                    |
+| Picture               | 👢 boot                                              |
+| Tile a                | b                                                    |
 | Tile b                | oo                                                   |
-| Tile c                | n                                                    |
+| Tile c                | t                                                    |
 | Tile d                | ou                                                   |
-| Answer                | moon                                                 |
+| Answer                | boot                                                 |
 | Hint                  | Say the name of the picture slowly. Find each sound. |
-| Why (after answering) | Moon: m-oo-n.                                        |
+| Why (after answering) | Boot: b-oo-t.                                        |
 
 The child sees the pictures without their words.
 
@@ -3172,7 +3172,7 @@ The child sees the pictures without their words.
 |                                 | English                                                      |
 | ------------------------------- | ------------------------------------------------------------ |
 | Passage                         | umbrella                                                     |
-| Question                        | What if Kagiso left his umbrella?                            |
+| Question                        | What if Kagiso forgot his umbrella?                          |
 | Option a ✔                      | He would get wet.                                            |
 | Option b                        | He would stay dry.                                           |
 | Option c                        | It would not rain.                                           |
@@ -3277,7 +3277,7 @@ The child sees the pictures without their words.
 |                                 | English                                                                   |
 | ------------------------------- | ------------------------------------------------------------------------- |
 | Passage                         | ice-lolly                                                                 |
-| Question                        | What if Fatima forgot the freezer?                                        |
+| Question                        | What if there was no freezer?                                             |
 | Option a ✔                      | The juice would not freeze.                                               |
 | Option b                        | The lollies would be hard.                                                |
 | Option c                        | Yusuf would be cold.                                                      |
@@ -3435,7 +3435,6 @@ The gap is shown as `___`.
 | Hint                         | Find the right line in the table.                    |
 | Why (after answering)        | Friday: Show and tell.                               |
 | Mix-up if b: TABLE_WRONG_ROW | Reads the answer from the row next to the right one. |
-| Mix-up if c: TABLE_WRONG_ROW | Reads the answer from the row next to the right one. |
 
 ### ENGHL-G2-T3-03-06-Q3: Choose one
 
@@ -3444,7 +3443,7 @@ The gap is shown as `___`.
 | Passage                      | week-plan                                            |
 | Question                     | Which day is Library day?                            |
 | Option a ✔                   | Monday                                               |
-| Option b                     | Friday                                               |
+| Option b                     | Tuesday                                              |
 | Option c                     | Sunday                                               |
 | Answer                       | Monday                                               |
 | Hint                         | Find the right line in the table.                    |
@@ -3457,7 +3456,7 @@ The gap is shown as `___`.
 |                              | English                                                       |
 | ---------------------------- | ------------------------------------------------------------- |
 | Passage                      | week-plan                                                     |
-| Question                     | What comes the day after Music?                               |
+| Question                     | What is the day after Music?                                  |
 | Option a ✔                   | Show and tell                                                 |
 | Option b                     | Art                                                           |
 | Option c                     | Library day                                                   |
@@ -3465,7 +3464,6 @@ The gap is shown as `___`.
 | Hint                         | Find Music. Look at the next line.                            |
 | Why (after answering)        | Music is on Thursday. The next day, Friday, is Show and tell. |
 | Mix-up if b: TABLE_WRONG_ROW | Reads the answer from the row next to the right one.          |
-| Mix-up if c: TABLE_WRONG_ROW | Reads the answer from the row next to the right one.          |
 
 ### ENGHL-G2-T3-03-06-Q5: Choose one
 
@@ -3490,11 +3488,10 @@ The gap is shown as `___`.
 | Question                     | When is Johan's birthday?                            |
 | Option a ✔                   | 12 May                                               |
 | Option b                     | 20 May                                               |
-| Option c                     | 3 March                                              |
+| Option c                     | 9 August                                             |
 | Answer                       | 12 May                                               |
 | Hint                         | Find the right line in the table.                    |
 | Why (after answering)        | Johan: 12 May.                                       |
-| Mix-up if b: TABLE_WRONG_ROW | Reads the answer from the row next to the right one. |
 | Mix-up if c: TABLE_WRONG_ROW | Reads the answer from the row next to the right one. |
 
 ### ENGHL-G2-T3-03-06-Q7: Choose one
@@ -3663,15 +3660,14 @@ The gap is shown as `___`.
 
 ### ENGHL-G2-T3-04-05-Q2: Word bank
 
-|                             | English                                                      |
-| --------------------------- | ------------------------------------------------------------ |
-| Question                    | Wow ___ What a big cake!                                     |
-| Option a ✔                  | !                                                            |
-| Option b                    | ?                                                            |
-| Answer                      | !                                                            |
-| Hint                        | Is it asking, telling, or showing a strong feeling?          |
-| Why (after answering)       | Wow shows a strong feeling, so it takes an exclamation mark. |
-| Mix-up if b: PUNCT_ASK_TELL | Mixes up a question mark (asking) and a full stop (telling). |
+|                       | English                                                      |
+| --------------------- | ------------------------------------------------------------ |
+| Question              | Wow ___ What a big cake!                                     |
+| Option a ✔            | !                                                            |
+| Option b              | ?                                                            |
+| Answer                | !                                                            |
+| Hint                  | Is it asking, telling, or showing a strong feeling?          |
+| Why (after answering) | Wow shows a strong feeling, so it takes an exclamation mark. |
 
 The gap is shown as `___`.
 
@@ -4107,7 +4103,7 @@ The gap is shown as `___`.
 | Question               | Which one is a naming word?                            |
 | Option a ✔             | teacher                                                |
 | Option b               | teach                                                  |
-| Option c               | teaching                                               |
+| Option c               | teaches                                                |
 | Answer                 | teacher                                                |
 | Hint                   | A noun names a person, animal, place or thing.         |
 | Why (after answering)  | teacher names a person.                                |
@@ -4240,17 +4236,15 @@ The gap is shown as `___`.
 
 ### ENGHL-G2-T3-04-09-Q7: Choose one
 
-|                        | English                                                     |
-| ---------------------- | ----------------------------------------------------------- |
-| Question               | Which word is a pronoun?                                    |
-| Option a ✔             | they                                                        |
-| Option b               | table                                                       |
-| Option c               | run                                                         |
-| Answer                 | they                                                        |
-| Hint                   | A pronoun takes the place of a name: he, she, it, we, they. |
-| Why (after answering)  | they is a pronoun: it takes the place of names.             |
-| Mix-up if b: NOUN_VERB | Mixes up naming words (nouns) and doing words (verbs).      |
-| Mix-up if c: NOUN_VERB | Mixes up naming words (nouns) and doing words (verbs).      |
+|                       | English                                                     |
+| --------------------- | ----------------------------------------------------------- |
+| Question              | Which word is a pronoun?                                    |
+| Option a ✔            | they                                                        |
+| Option b              | table                                                       |
+| Option c              | run                                                         |
+| Answer                | they                                                        |
+| Hint                  | A pronoun takes the place of a name: he, she, it, we, they. |
+| Why (after answering) | they is a pronoun: it takes the place of names.             |
 
 ### ENGHL-G2-T3-04-09-Q8: Choose one
 
@@ -4311,7 +4305,7 @@ The gap is shown as `___`.
 | Question                      | Which goes on the s page?                                                                   |
 | Option a ✔                    | snail                                                                                       |
 | Option b                      | city                                                                                        |
-| Option c                      | zebra                                                                                       |
+| Option c                      | cereal                                                                                      |
 | Answer                        | snail                                                                                       |
 | Hint                          | Look at the first letter, not the first sound.                                              |
 | Why (after answering)         | snail starts with the letter s.                                                             |
@@ -4325,7 +4319,7 @@ The gap is shown as `___`.
 | Question                      | Which goes on the k page?                                                                   |
 | Option a ✔                    | kite                                                                                        |
 | Option b                      | cake                                                                                        |
-| Option c                      | goat                                                                                        |
+| Option c                      | car                                                                                         |
 | Answer                        | kite                                                                                        |
 | Hint                          | Look at the first letter, not the first sound.                                              |
 | Why (after answering)         | kite starts with the letter k.                                                              |
